@@ -171,6 +171,15 @@ FSR 是零參數宇宙學模型（Ωb, Ωm, Ω_Λ, h, ns, τ 全部不存在）�
 | 18 | 10-09 | 閉合水位 + 本索引 | docs/01_problem_record.md §十一/十二 | 建立 | o140 closeout |
 | 19 | 10-09 | final_result.md | RESULT_TEMPLATE | 🟡 keep open | o140 closeout |
 | 20 | 10-09 | git commit | o140 closeout | 全部產物落庫 (T6) | o140 closeout |
+| 21 | 10-09/11 | 困難2 質量譜選取規則：乘法律 EXACT + 三期 null | scripts/12-13, docs/11 | 4/3 FAIL = 負結果 | 第 2 輪 |
+| 22 | 10-09/11 | ℓ 分解 + 本地 ℓ 層統一 | scripts/11,14, docs/10,12 | 4/4 + 6/6 | 第 2 輪 |
+| 23 | 10-09/11 | spectral-zeta 奇 s 全閉式 | scripts/15, docs/13 | s=1..7 ✅ | 第 2 輪 |
+| 24 | 10-09/11 | collective boost + FSR→SR | scripts/16,17, docs/14,15 | 7/7 + 17/17 | 第 2 輪 |
+| 25 | 10-10 | 質量語義裁定（m_k=M₀ε_k ≡ O137 正典） | docs/16 | O137/O244 handoff 閉環 | 第 2 輪 |
+| 26 | 10-11 | O246 handoff 四項門審（不接納） | docs/17 | Σtan²=1247 非新結構 | 第 2 輪 |
+| 27 | 10-11 | ζ_N(1) 母結構頭緒（Σtan²=4ζ_N(1)−N） | docs/18 | N=2..64 EXACT | 第 2 輪 |
+| 28 | 10-24 | M4 → O140 兩條 handoff 處理 | docs/19 | ℤ[γ₁] 核實 + 4/γ₁=784.96 | 第 3 輪 |
+| 29 | 10-24/25 | **全檔案 audit & verify**（62 檔） | docs/20 + logs/09-17 | 19/19 重跑、水位 18→38 項 | 第 3 輪 |
 
 ### 時序完整性確認
 
@@ -204,8 +213,27 @@ FSR 是零參數宇宙學模型（Ωb, Ωm, Ω_Λ, h, ns, τ 全部不存在）�
 | 18 | final_result.md | 2026-10-09 14:12 | 2026-10-09 | 全文 | ✅ 已驗 |
 | 19 | docs/18_o246_insight_zeta_primacy.md | 2026-10-11 | 2026-10-11 | 全文（Σtan²=4ζ_N(1)−N 通用 N=2..64；ζ_N=csc 家族母結構；tan⁴ 反例收窄） | ✅ 已驗 |
 | 20 | docs/19_m4_handoff_processing.md | 2026-10-24 | 2026-10-24 | 全文（M4 R2 ℤ[γ₁] 核實 ✅；可交付三約束；flavour→mode 不可交付） | ✅ 已驗 |
+| 21 | scripts/09_difficulty_diagnosis.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 exit 0, 4 診斷項複現) | ✅ 已驗 (log 本輪補) |
+| 22 | scripts/10_gemini_breakthroughs_verify.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 12/12) | ✅ 已驗 (log 本輪補) |
+| 23 | scripts/11_ell_decomposition.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 4/4) | ✅ 已驗 (log 本輪補) |
+| 24 | scripts/12_mass_selection_rules.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 3 PASS/1 FAIL null) | ✅ 已驗 (log 本輪補) |
+| 25 | scripts/12b_mass_product_law.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 5 PASS/1 FAIL null) | ✅ 已驗 (log 本輪補) |
+| 26 | scripts/12c_mass_product_null.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 1 PASS/1 FAIL null) | ✅ 已驗 (log 本輪補) |
+| 27 | scripts/13_mass_product_chain.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 4 PASS/3 FAIL 三期 null) | ✅ 已驗 (log 本輪補) |
+| 28 | scripts/14_local_l_level.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 6/6) | ✅ 已驗 (log 本輪補) |
+| 29 | scripts/15_spectral_zeta_odd_s.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 s=1..7 全閉式, 樣本外 rel≤1.9e-12) | ✅ 已驗 (log 本輪補) |
+| 30 | scripts/16_collective_boost.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 7/7) | ✅ 已驗 (log 本輪補) |
+| 31 | scripts/17_fsr_to_sr.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 17/17) | ✅ 已驗 (log 本輪補) |
+| 32 | docs/14_collective_boost.md | 2026-10-15 | 2026-10-24 | 全文（7/7；M²=4m² 同速可加，(1,7)≈9.18 重算 ✅） | ✅ 已驗 |
+| 33 | docs/15_fsr_to_sr.md | 2026-10-15 | 2026-10-24 | 全文（17/17；Δv=3π²/2N_ℓ²，ℓ=0→1.912e-3、ℓ=5→1.82e-9 重算 ✅） | ✅ 已驗 |
+| 34 | docs/16_mass_semantics_ruling.md | 2026-10-15 | 2026-10-24 | 全文（ε₇/ε₂₀=0.142618、√=0.3776 重算 ✅） | ✅ 已驗 |
+| 35 | docs/17_o246_handoff_audit.md | 2026-10-15 | 2026-10-24 | 全文（Σtan²=1247 exact 複現） | ✅ 已驗 |
+| 36 | docs/20_full_audit_verify.md | 2026-10-25 | 2026-10-25 | 全文（本輪 audit 報告：19/19 重跑、data 14/14、引用 0 斷） | ✅ 已驗 |
+| 37 | data/*.json (14 檔) | 2026-10-25 | 2026-10-25 | 全 parse ✅；0 時間戳；重跑後 byte-identical | ✅ 已驗 |
+| 38 | logs/09..17*.out (11 檔) | 2026-10-25 | 2026-10-25 | 本輪新建（此前從無 log） | ✅ 已補 |
 
 水位初始化: 2026-10-09。下次 closeout 只驗水位後改動。
+**水位更新 2026-10-24/25（docs/20 audit）**: 由 18 檔擴至 **38 項**（含 scripts 09–17 ×11 + docs 14–20 ×7 + data ×14 + logs ×11）。O140 全部 62 檔現已全數覆蓋，**未驗殘留 = 0**。
 
 ## 十三、ℓ(E) 結構拆解 (2026-10-09)
 
