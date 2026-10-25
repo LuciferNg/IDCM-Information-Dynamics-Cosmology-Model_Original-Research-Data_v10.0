@@ -1,44 +1,139 @@
-# IDCM v10.0 — 共震點宇宙學（It-From-Beat）
+# IDCM v10.0 — It-From-Beat
 
-**Information Dynamics Cosmology Model — 10th Generation**
+**Information Dynamics Cosmology Model（資訊動力學宇宙論模型）— 10th Generation**
 
-K_Chain 44 個模式之間的共震點 (beat frequency) 經 CY₃(36,98) 幾何投影激化為物質與 CMB。
-
-## 核心假設
-
-> 物質 = K_Chain 44 個頻率之間嘅共震點，經 CY₃ 幾何投影激化
+> `It-From-Beat` 係向 John Wheeler「It from bit」致敬嘅**同音命名**，唔係理論名稱。理論名稱由 v1.0 到 v11.0 一直係 Information Dynamics Cosmology Model，從未改變。
 >
-> 結構強逼（structural necessity）≫ 數值吻合；零參數絕對主義；盲測＋預測閉合為驗證鐵律。
+> v10.0 自 2026-10-14 起由 v11.0（Reality-Architecture）接手收束；本 repo 為凍結記錄。
+
+## 版本演進：v9.0 → v10.0
+
+IDCM 係**逆向工程**：由已觀測的常數與結構反推生成機制，唔預設公理、唔設「核心假設」。因此版本之間的分野唔係假設改變，而係**逆推對象改變**。
+
+### v9.0 — W-Field-Lattice
+
+- 本體：W-field 作為基本標量場
+- 質量：W-field 對 K_Chain 模態的二階微擾自能，`m_n ∝ ω_n`（O36 路線）
+- 方法：連續場論（散射振幅、QCD 膠子、P(k) 鏈譜、σ8 歸一化、runtime ISA）
+
+### 根因：單模態譜的動態範圍不足
+
+`m_n ∝ ω_n` 給出的質量譜，動態範圍只有
+
+```
+ω₄₄/ω₁ = 1/sin(π/88) ≈ 28
+```
+
+而實測費米子質量階層為 `m_t/m_u ≈ 8×10⁴`——**相差約 3.5 個數量級**。單一指數 n 的譜無法容納，無論怎樣指派模式。
+
+### v10.0 — It-From-Beat
+
+- 本體：質量 = **44 模態之間的拍頻**（模態對之差），唔係單模態能量
+- 算子：`B(d,s) = 4 sin(dπ/176) cos(sπ/176)`（和差化積的必然結果）
+- 指數：由 1 個（n）擴展為 2 個（模態對 d,s）⟹ 44 模式 → 946 個 beat frequency
+- 投影：`CY₃(36,98)` 的 134×946 選擇律投影算子
+- 後果：質量比可由模態對解釋，唔再受限於單模態比
+
+### 代價：v9.0 遺留在 v10.0 大面積失效
+
+非膨脹框架下的譜離散化令 v9.0 的連續場論結果失效（存活率見各 O 記錄）：
+
+| v9.0 遺留 | 在 v10.0 的處置 | 依據 |
+|---|---|---|
+| 散射振幅（連續 φ⁴ + dim-reg） | 整體失效（6 衝突：有限譜圈和／κ 混淆／GeV 標度） | O125 |
+| QCD 膠子散射 | 存活 5/13；15/15 PASS 全屬自指或恆真 | O124 |
+| `P(k) = Σγₙ·G(k−kₙ)` | 失效（2/9 PASS，r = −0.914，χ²/dof = 1.4×10⁴） | O133 |
+| σ8 歸一化 | 無可遷移結構內容（0.1 手調、PASS 準則 post-hoc） | O128 |
+| `structural_forcing.py` | 純代數骨架 8 項遷移，物理量層 8 項失效 | O135 |
+| Runtime ISA | 膨脹機制鏈全斷，需重建而非遷移 | O126 |
+
+### 再向後：v10.0 自身的收束
+
+v10.0 期間發現部分結果以結構標籤命名而無算子推導（分支閉合、轉移矩陣不變量等）。此問題由 v11.0 接手：逐條追源至 `𝒯 = K_Chain ⊗ K_Tree` 譜結構，只保留能回答「算子身份」者。
 
 ## 研究路線
 
-1. **K_Chain 44 模式** — 離散 Laplacian 本徵值 γₙ = 4sin²(πn/88)
-2. **946 個 beat frequency** — 44×43/2 對組合，物質 = 共振態
-3. **CY₃(36,98) 投影** — 134×946 選擇律投影算子
-4. **Z₃ Orbifold** — 36→12 維不變子空間
-5. **WDVV 方程求解** — 三重相交張量，11 正 + 1 零個本徵值
-6. **SM 閉合** — 質量譜/混合角/Ω 比例逐項閉合（見 problem_register）
+八層，每層只做一件事，上層不能借用下層的結論：
+
+**L1 生成層** — 由種子 `x²+x−1=0` 生成兩個結構物件
+
+- `K_Chain`：88-site 對偶鏈（44 模式），離散 Laplacian 本徵值 `γₙ = 4sin²(πn/88)`
+- `K_Tree`：33 層分支（B=4），`μ_ℓ = φ^(−ℓ)`
+- 複合光譜 `λ{n,m} = γₙ·μ_ℓ`（1496 維）
+
+**L2 譜層** — 譜分解與代數封閉性
+
+- 全譜 ∈ ℤ[γ₁]；遞推 `γ_{n+1} = 2cγₙ − γ_{n−1} + 2γ₁`（c = cos(π/88)）
+- 累積量整數性（觀察者 sector `κₙ ∈ ℤ`）
+- 譜和恆等式 `Σγ = 90`、`Σγ_odd = 88`、`Σ√γ = cot(π/176)+1`
+
+**L3 拍頻層** — 946 個 beat frequency
+
+- `B(d,s) = 4 sin(dπ/176) cos(sπ/176)`，44×43/2 = 946 對
+- 物質 = 模態對之差（共振態），唔係單模態能量
+- 三角質量公式：質量比必然為 sin 比值（和差化積的必然結果）
+
+**L4 幾何投影層** — `CY₃(36,98)`
+
+- `h¹¹ = N_d − 2B = 36`、`h²¹ = 98`（由生成算子導出，非硬編碼）
+- 134×946 選擇律投影算子
+- `Z₃ Orbifold`：36 → 12 維不變子空間
+
+**L5 選擇律層** — 邊個模態對存活
+
+- 雙重篩選：相位 `s = ℓ mod 44 ∈ (ℤ/44ℤ)^×` ∩ A₅ 動差等向
+- WDVV 三重相交張量：11 正 + 1 零本徵值
+- 9 費米子模式 = 3 輕子 + 6 夸克 = `L₄ + L₀`
+
+**L6 質量讀數層** — `m = M₀·γₙ·C_f`
+
+- 只讀譜（γₙ）＋扇區標籤（C_f），禁加自由參數
+- 比值可證偽：`m_u/m_d`、`m_μ/m_e` 等純 γ 比
+- 絕對標度 M₀ 為唯一錨（維度側閉合、無量綱側未閉合）
+
+**L7 宇宙學閉合層** — 由譜量推宏觀量
+
+- Ω 三分量：`3/60 : 16/60 : 41/60`
+- `η_B = 6.2116e-10`、`H₀ = 67.4071`、`c = R_world·ω_ring`
+- CMB：`C_ℓ` 峰位、冷斑 `A = 5ε⁵/8`、A₅ 60 節點拓撲
+- 旋轉曲線：`v² = a₀r` EXACT（零暗物質粒子）
+
+**L8 驗證層** — 每層都要過閘
+
+- 密度基準分位數（入場券）：候選式必須擊敗同族隨機分佈
+- 盲測協議：先寫死預言，再開數據
+- 結構剛性：擾動測試（改任一參數，結論必須崩）
+- 見下「驗證紀律」
+
+> 完整逐題記錄見 `../problem_register/`（register.py + register.jsonl，append-only 權威）；本 repo 內 `open_problems_fresh/` 為逐題目錄。
 
 ## 項目結構
 
 ```
 IDCM-v10.0--It-From-Beat/
-├── README.md                    # 本檔
-├── open_problems_fresh/         # O 系列（O1–O255）：逐題 docs/scripts/data
-├── main_problems/               # P 系列（P1–P15）：跨題主問題（bbn/cmb_cl/ckm…）
-├── problem_register/            # register.py + register.sqlite/jsonl（append-only 權威）
-├── dag/                         # v10 DAG（cron 每 60m 重新生成）
-├── data/                        # 研究產出 json（nz_results 等）
-└── memory_archive/              # MEMORY/USER 完整導出（.gitignore，唔上傳）
+├── README.md                       # 本檔
+├── open_problems_fresh/            # O 系列（O1–O255）：逐題 docs/scripts/data
+├── main_problems/                  # P 系列（P1–P15 + P3/high-l-tail-transfer）
+├── dag/                            # v10 DAG（cron 每 60m 重新生成）
+├── data/                           # 研究產出 json（nz_results 等）
+├── notebooks/                      # 分析用 notebook
+├── path_hygiene_audit_20261002/    # 路徑衛生審計快照（歷史）
+└── memory_archive/                 # MEMORY/USER 完整導出（.gitignore，唔上傳）
 ```
 
-## 狀態快照（register 2026-10-18）
+> `problem_register/` **不在本 repo** — 已移至 `../problem_register/`（跨版本共用：v6.0–v11.0 同一個 append-only 權威）。本 repo 內任何舊路徑引用應視為過時。
+
+## 狀態快照（表格統計 2026-10-25；權威以 register 為準）
 
 ```
-O 系列：255 個（O1–O255）— closed 128 / open 62 / partial 55 / registered 6 / retracted 3 / merged 1
-P 系列：15 個（P1–P15）＋子項 P3/high-l-tail-transfer
-M 系列：0（M1–M4 屬 v11.0--Reality-Architecture）
+O 系列：255 個（O1–O255）
+  全部閉合 129 ｜ 開放 75 ｜ 部分閉合 58 ｜ 已註冊 6 ｜ 已合併 1 ｜ 撤回 2
+P 系列：16 個（P1–P15 ＋ P3/high-l-tail-transfer）
+合計：271 個
 ```
+
+> M 系列屬 v11.0（Reality-Architecture），不在本 repo。
+> v10.0 已凍結：2026-10-14 起由 v11.0 接手收束（標籤 vs 結構分離）。
 
 P 系列目錄：p1_bbn / p2_ckm_reconstruction / p3_cmb_cl / p4_cmb_cold_spot / p5_crystal_stress /
 p6_neutrino / p7_reionization / p8_h0_tension / p9_kchain_number_field / p10_ktree_structure /
@@ -60,12 +155,55 @@ p11_little_red_dots / p12_uhecrs / p13_beat_periodic_table / p14_global_routing_
 
 ## 驗證紀律
 
-- 閉合主張必過 4 Hard Tests：①零參數自由度 ②MC null（10⁷, 5σ）③樣本外盲測 ④結構剛性
-- 質量公式盲測＋預測閉合；禁見 target 凑算子、禁 φ-power fitting
-- register PID：M/P/S 跟隨 O 大寫（O1/P1/M1…）；folder 細寫；register.jsonl append-only 權威
-- 已否證路線設 FAIL + `-c` tag；跨版本引用先核歸一化
+IDCM 的嚴謹性分六層：入場券 → 結構審計 → 獨立性審計 → 數字紀律 → 記錄紀律 → 路徑紀律。任一層不過，結果只停留「數值候選」。
 
-## O/P/M 系列全列表
+### 一、入場券：4 Hard Tests
+
+| 測試 | 要求 | 失敗處置 |
+|---|---|---|
+| ① 零參數自由度 | dof = 0；每加一個可調參數即扣一級 | 有自由參數 ⟹ 不准稱閉合 |
+| ② MC null | 10⁷ 次隨機對照，5σ | 未過 ⟹ 標「候選」 |
+| ③ 樣本外盲測 | 預言先寫死，數據後開 | 事後調整 ⟹ 作廢 |
+| ④ 結構剛性 | 擾動任一參數，結論必須崩 | 不崩 ⟹ 係恆等式或凑數 |
+
+### 二、結構審計：三鐵律（2026-10-25 立）
+
+- **L1 能證偽**：預言必須零寬度或可被更精確測量殺。禁「約 X%」寫法。
+- **L2 能預言**：至少一個**獨立**樣本外預言；同義反覆不算。
+- **L3 自由度能砸**：dof = 0。禁「枚舉 N 個候選揀中 1 個」——隱藏 dof = N。
+
+> 三律缺一 ⟹ 降級為數值候選，不得升格為結構解。
+
+### 三、獨立性審計：五反模式
+
+1. **同義反覆** — 計放大因子 `δy/y ÷ δx/x`；若對所有候選同一常數，則 `y = f(x)` 為單調變換 ⟹ 同一信息，唔算兩個判據
+2. **循環** — 預言公式內含被解釋量（如 α_s 公式含 sin²θ_W，就唔可以反過來檢驗 sin²θ_W）
+3. **範疇錯** — 樹級 vs RG running、on-shell vs MS-bar、M_Z vs 統一標度
+4. **枚舉即隱藏 dof** — 掃 N 個組合揀中 1 個 ⟹ dof = N
+5. **密度家族依賴** — 家族越小統計力越弱；報密度必須同時報家族大小與定義
+
+### 四、數字紀律
+
+- **密度基準分位數**（入場券）：任何「命中」必須擊敗同族隨機分佈並報出百分位（例：`1/44` 在 `1/n`（n ≤ 200）家族中百分位 0.5%）
+- **反硬編碼**：關鍵常數須三源一致（結構推導／獨立觀測／數值重算）；只有一源 ⟹ 標「未驗」
+- **禁區**：φ-power fitting（`φ^(47+37/528)` 類）、見 target 後凑算子、事後選窗
+- **跨版本引用**：先核歸一化——版本公式不相通
+
+### 五、記錄紀律
+
+- `register.jsonl` 為 **append-only 權威**；不可 rewrite 舊行
+- 已否證路線保留 FAIL 原文 ＋ 校正 tag（`-c`），唔重推、唔刪除
+- 更正用 append-only 附註（原文不動，只加註）
+- 每發現 → 獨立 doc；`01_problem_record.md` 建推導時序索引（禁回溯污染）
+- `final_result.md` 按 `RESULT_TEMPLATE.md` 格式
+
+### 六、路徑與命名
+
+- pid 大寫（`O1` / `P1` / `M1`）；folder 細寫（`o1_…` / `p1_…` / `m1_…`）
+- register 位置：`../problem_register/`（跨版本共用），唔放在任何單一版本 repo 內
+- 引用一律用 pid，禁用資料夾名代替
+
+## O/P 系列全列表
 
 核心發現欄由各問題 `final_result.md` 嘅結論段自動抽取（單句摘要）。
 
@@ -342,8 +480,3 @@ p11_little_red_dots / p12_uhecrs / p13_beat_periodic_table / p14_global_routing_
 | P13 | 拍頻周期表 — 946 無理數可分離三角表 | — | 部分閉合 |
 | P14 | A5 晶網全域路由 + W-field 通信 | 宇宙 = A₅ 晶網（60 節點 Rhombicosidodecahedron）⊗ KChain（88 模態/44 site）：A₅ 節點 = 天球地址簿，阻挫邊 =… | 部分閉合 |
 | P15 | 早期推導三件套 (2026-08 atlas) | — | 開放 |
-| p7_reionization | 再電離 + 光學深度 | — | 已合併 |
-
-## 活躍中 O（open/partial 摘要）
-
-完整狀態以 `problem_register/register.py check` 為準；O 索引見 `problem_register/` 同 register.jsonl。
