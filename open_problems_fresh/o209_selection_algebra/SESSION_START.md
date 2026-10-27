@@ -204,3 +204,39 @@ O238 並行 session（docs/04, R4）handoff 指控 O209 質量集 B 用混標度
 - c/s 離群三套 >0.5（c 0.75–0.89 / s 1.16–1.29）= 真結構 — 維持 C_f 生成層定位
 - docs/16/17/19 已加更正附註（原文保留）；final_result/docs/06/01_problem_record 同步
 - **新準則：質量層 fit 默認 O234 freeze v2（S2 或 S3）**，v1.1 只作歷史對照
+
+## §十七、全 session 鏈 audit-verify（2026-10-27 · T0–T6）
+
+> 用戶指令：「全 session 鏈進行 audit-verify 驗證」。按 `idcm-closeout` T0–T6 執行；水位內檔案唔重複做，今日改動全驗。
+
+### T1 全鏈重跑（每支獨立 foreground，正典 log 落 `logs/`）
+
+| # | script | 結果 | # | script | 結果 |
+|:-:|:--|:--|:-:|:--|:--|
+| 01 | selection_algebra_axioms | 26/26 | 11 | mass_spectrum_extension | 14/14 |
+| 02 | assignment_blindtest | 22/22 | 12 | cf_bridge | 12/13（FAIL=P1.1 誠實負） |
+| 03 | uniqueness_theorem | 22/22 | 13 | cs_offgroup | 8/8 |
+| 04 | doc_crosscheck | **188/188** | 14 | idf_handoff | 9/9 |
+| 05 | neutrino_sector | 26/26 | 15 | incoming_verify | 12/12 |
+| 06 | assignment_struct_audit | 25/25 | 16 | scheme_rerun | 7/8（FAIL=降格 誠實） |
+| 07 | selection_threshold_theorem | 28/28 | 17 | cs_three_layer | 8/9（FAIL=look-elsewhere 誠實） |
+| 08 | role_chirality_audit | 23/23 | 18 | relational_cosmology | 3/3 |
+| 09 | a5_invariant_ring | 21/21 | 19 | inverse_cost | 5/5 |
+| 10 | independent_doc_audit | **152/152** | 20 | o238_incoming_verify | 7/7 |
+
+**總計 = 618/621 PASS**（scripts 01–20 含 10 = 430/433；04 = 188/188 另計；3 FAIL 全誠實，與 docs 記錄一致）
+
+### T2–T4 核對
+
+- **文檔核對**：`scripts/04` = 188/188（section A–T，含 docs/20）；`scripts/10` = 152/152（零 import 獨立重算）
+- **data ↔ script**：18 個 JSON 全部有 producer，**零孤兒**
+- **register check**：HARD DRIFT **0** / STATUS-DRIFT **0** / REF-MISSING **0** / **O209 命中 0**；NO-BLOCK 623（全庫，非本 O）
+- **append-only 驗證**：01_problem_record 改動 = **0 刪改行 / +5 新增行**（水位 +4、時序 +1）；docs/12、15 附註為 append
+- **狀態行三處一致**：SESSION_START 🟡 / final_result 🟡 / 01_problem_record 🟡（partial）
+- **本輪 inline 推導 = 0**：全部計算落碟（scripts + logs），execute_code 只用於 register note 工具腳本（無 headline 數字）
+
+### T5–T6 修正與落庫
+
+- `final_result.md`（活摘要）同步：04 **161→188**、總計 **423→430**、docs/01–19→**01–20**、RMS 0.5872→**0.5802/0.5444**、剩餘開放補 **N1 標度 C / N2 C_f / N3 c/s / N4 φ² vs 79/30 / N5 dof=0 邊界 / N6 rank-parity 偽跡**
+- 水位表 +4 行（docs/12、docs/15、final_result、logs）
+- commit：見 git log

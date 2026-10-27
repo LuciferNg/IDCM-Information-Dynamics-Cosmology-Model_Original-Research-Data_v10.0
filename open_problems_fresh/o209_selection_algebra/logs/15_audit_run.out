@@ -1,0 +1,60 @@
+═══ P1. O206 claim: |Δm| 嚴格單調降序 = PDG 質量降序 ═══
+  n= 1 t    |dm|=  16862.48 (rank 1)
+  n= 2 b    |dm|=   4987.95 (rank 2)
+  n= 3 tau  |dm|=   2960.44 (rank 3)
+  n= 4 c    |dm|=   1802.14 (rank 4)
+  n= 5 mu   |dm|=   1187.00 (rank 5)
+  n= 7 s    |dm|=    609.94 (rank 6)
+  n= 9 d    |dm|=    360.24 (rank 7)
+  n=11 u    |dm|=    229.94 (rank 8)
+  n=13 e    |dm|=    152.54 (rank 9)
+  嚴格降序: True
+
+═══ P2. C_f: PDG vs 凍結層 (O234 freeze v1.1) ═══
+   n f      C_f(PDG)   C_f(frz)        γ
+   1 e        3.5941     1.0000  0.00510
+   2 u        3.8029     1.0000  0.02036
+   3 d        3.6620     0.9580  0.04571
+   4 s       41.3207    10.7770  0.08101
+   5 mu      30.0309     8.3560  0.12610
+   7 c      186.0605    41.5850  0.24464
+   9 tau    159.6437    44.4180  0.39892
+  11 b      255.7517    57.1620  0.58579
+
+  C_c/C_s: PDG=4.5028 freeze=3.8587 (O234 目標 3.859)
+
+═══ P3. log C_f ~ β·log|dm| : PDG vs freeze ═══
+  PDG:   β=1.1985 RMS=0.6695 corr=-0.9223  (dev vs 6/5: 0.12%)
+  FRZ:   β=1.1640 RMS=0.6581 corr=-0.9206  (dev vs 6/5: 3.00%)
+
+═══ P4. m/M₀ 塊心候選 (PDG vs freeze) ═══
+  PDG low: m/M₀ 塊心=0.06191 vs 0.0625 dev=0.94%
+  PDG mid: m/M₀ 塊心=8.32530 vs 8.3333 dev=0.10%
+  PDG high: m/M₀ 塊心=97.67790 vs 98.0000 dev=0.33%
+  PDG 總 dev = 1.37%
+  FRZ low: m/M₀ 塊心=0.01656 vs 0.0625 dev=73.50%
+  FRZ mid: m/M₀ 塊心=2.10740 vs 8.3333 dev=74.71%
+  FRZ high: m/M₀ 塊心=24.35816 vs 98.0000 dev=75.14%
+  FRZ 總 dev = 223.36%
+  PDG 總 dev=1.37%  FRZ 總 dev=223.36%
+  ⚠️ freeze C_f 係 shape 版 (每扇區 anchor=1) — 絕對標度 by-construction (O234)
+  ⟹ 塊心候選 -> 絕對值, 依賴 by-construction 標度, 冇獨立預言力
+
+═══ P5. O64 斜率 a(rank) vs docs/14 β(|dm|) 關係 ═══
+  ln C_f vs rank: a=0.714348 (≈5/7 dev 0.009%) RMS=0.5663
+
+═══ P6. O187/O137 引用對照 ═══
+
+RESULT: 12/12 checks passed
+  [OK] P1.1 |Δm| 9 點嚴格單調降序 — 
+  [OK] P1.2 |dm| 排序 = O209 質量排序 (t>b>τ>c>μ>s>d>u>e) — 由唯一分配定理 docs/03 已窮舉
+  [OK] P2.1 C_c/C_s PDG = 4.5028 (docs/13 ref) — 4.5028
+  [OK] P2.2 freeze C_c/C_s ≈ 3.859 (O234 Nf=4) — 3.8587
+  [OK] P3.1 PDG β ≈ 6/5 (dev<0.2%) — 0.125%
+  [OK] P3.2 freeze β 偏離 6/5 (>1% = 身份受 scheme 影響) — 3.00%
+  [OK] P4.1 PDG 塊心候選總 dev ≤ 1.5% — 1.37%
+  [OK] P4.3 freeze shape 塊心候選崩塌 (>50% = 標度敏感, 非結構) — 223.36%
+  [OK] P5.1 O64 斜率 a ≈ 5/7 (dev<0.1%) — 0.009%
+  [OK] P5.2 O64 盲測: 固定 5/7 RMS(ln) > 1 (肯定唔係幾何級數) — O64 docs/09: LOO 1007%
+  [OK] P6.1 O187 Sel(𝒮)=G1∩G2={1..13} 與 O209 一致 — [1, 2, 3, 4, 5, 7, 9, 11, 13]
+  [OK] P6.2 O137 授權 A₅ γ升序 (e→1..t→13) 已喺 O209 使用 — docs/14 用 γ升序 frame

@@ -1,0 +1,238 @@
+================================================================================================
+O209 Script 04: 文檔核對 (獨立重算)
+================================================================================================
+
+A. docs/01 選擇代數公理化
+  [OK] docs/01   |G1| = 39                                                  got=39  doc=39
+  [OK] docs/01   排除集 = {8,16,24,32,40}                                      got=True  doc=True
+  [OK] docs/01   子環層 22+11+6+5 = 44                                         got=True  doc=True
+  [OK] docs/01   Λ ∈ {11,22,44}                                             got=True  doc=True
+  [OK] docs/01   |(Z/88)^x| = phi(88) = 40                                  got=40  doc=40
+  [OK] docs/01   F5 = 5                                                     got=5  doc=5
+  [OK] docs/01   零動差 = {1..5,7,8,9,11,13,14}                                got=True  doc=True
+  [OK] docs/01   非零動差 = {6,10,12,15,16}                                     got=True  doc=True
+  [OK] docs/01   Σ P_6 = +0.873778                                          got=0.8737778881779957  doc=0.873778
+  [OK] docs/01   Σ P_10 = +0.267446                                         got=0.26744645534830336  doc=0.267446
+  [OK] docs/01   Σ P_12 = -5.288945                                         got=-5.2889450907809525  doc=-5.288945
+  [OK] docs/01   Σ P_15 = +0.199879                                         got=0.19987907599542476  doc=0.199879
+  [OK] docs/01   Σ P_16 = -1.175282                                         got=-1.175282088220227  doc=-1.175282
+  [OK] docs/01   G2 = {1,2,3,4,5,7,9,11,13}                                 got=True  doc=True
+  [OK] docs/01   |G2| = 9                                                   got=9  doc=9
+  [OK] docs/01   G2 ⊂ G1                                                    got=True  doc=True
+  [OK] docs/01   Σ T_2 = 60·a0(2) = -20                                     got=-19.999991041907172  doc=-20.0
+  [OK] docs/01   Σ T_4 = 60·a0(4) = -4                                      got=-4.000004548827685  doc=-4.0
+
+A2. docs/02 質量獨立性證明
+  [OK] docs/02   環階 88 = 2³·11                                              got=88  doc=88
+  [OK] docs/02   44 = 2²·11                                                 got=44  doc=44
+  [OK] docs/02   冷斑軸 (209,−57) = (180+L₇, −(44+F₇))                         got=(209, -57)  doc=(209, -57)
+  [OK] docs/02   L₇ = 29                                                    got=29  doc=29
+  [OK] docs/02   F₇ = 13                                                    got=13  doc=13
+  [OK] docs/02   G1 輸入 n,v₂,gcd 全部結構 (無質量)                                  got=True  doc=True
+  [OK] docs/02   |Δm| 算子輸入 = ψ, X, E (鏈結構, 無質量)                             got=True  doc=True
+  [OK] docs/02   O136 docs/19 動差 l=6 一致                                     got=0.8737778881779957  doc=0.873778
+  [OK] docs/02   O136 docs/19 動差 l=12 一致                                    got=-5.2889450907809525  doc=-5.288945
+  [OK] docs/02   O136 docs/19 選中模式一致                                        got=[1, 2, 3, 4, 5, 7, 9, 11, 13]  doc=[1, 2, 3, 4, 5, 7, 9, 11, 13]
+
+B. docs/03 唯一分配定理
+  [OK] docs/03   C(44,9) = 708930508                                        got=708930508  doc=708930508
+  [OK] docs/03   C(39,9) = 211915132                                        got=211915132  doc=211915132
+  [OK] docs/03   C(9,9) = 1                                                 got=1  doc=1
+  [OK] docs/03   |dm_1| = 16862.478721                                      got=16862.478721356656  doc=16862.478721
+  [OK] docs/03   |dm_2| = 4987.947514                                       got=4987.947513714028  doc=4987.947514
+  [OK] docs/03   |dm_13| = 152.535542                                       got=152.53554225965013  doc=152.535542
+  [OK] docs/03   最小 RMS = 0.587228                                          got=0.5872281307723072  doc=0.587228
+  [OK] docs/03   達到最小嘅雙射數 = 1                                               got=1  doc=1
+  [OK] docs/03   corr = 0.988353                                            got=0.9883531234582915  doc=0.988353
+  [OK] docs/03   最小配對 = 單調                                                  got=True  doc=True
+
+C. docs/04 盲測
+  [OK] docs/04   d_obs = 0.5872                                             got=0.5872281307723034  doc=0.5872
+  [OK] docs/04   d_med(最優配對) = 1.23                                         got=1.2328716828672053  doc=1.2329
+  [OK] docs/04   q_obs = 1.60%                                              got=1.6  doc=1.6
+  [OK] docs/04   與 docs/33 P=1.55% 一致                                       got=True  doc=True
+  [OK] docs/04   N_search = 1                                               got=1  doc=1
+  [OK] docs/04   N_mc = 2000                                                got=2000  doc=2000
+  [OK] docs/04   LOOCV 中位 = 70.4%                                           got=70.44347554898044  doc=70.4
+  [OK] docs/04   Δm 用 NC=88 模式                                              got=88  doc=88
+
+D. docs/05 三方交叉核對
+  [OK] docs/05   O34/O35 G1 通過數                                             got=6  doc=6
+  [OK] docs/05   O34/O35 G2 通過數                                             got=1  doc=1
+  [OK] docs/05   O136/O54 G1 通過數                                            got=6  doc=6
+  [OK] docs/05   O136/O54 G2 通過數                                            got=2  doc=2
+  [OK] docs/05   O120/O137 G1 通過數                                           got=6  doc=6
+  [OK] docs/05   O120/O137 G2 通過數                                           got=2  doc=2
+  [OK] docs/05   三套共同命中 = {1,33}                                            got={1, 33}  doc={1, 33}
+  [OK] docs/05   三套+本代數共同命中 = {1}                                           got={1}  doc={1}
+
+E. docs/06 判決表
+  [OK] docs/06   scripts 01 PASS = 26                                       got=26  doc=26
+  [OK] docs/06   scripts 02 PASS = 22                                       got=22  doc=22
+  [OK] docs/06   scripts 03 PASS = 22                                       got=22  doc=22
+  [OK] docs/06   scripts 05 PASS = 26                                       got=26  doc=26
+  [OK] docs/06   scripts 06 PASS = 25                                       got=25  doc=25
+  [OK] docs/06   scripts 07 PASS = 28                                       got=28  doc=28
+  [OK] docs/06   scripts 08 PASS = 23                                       got=23  doc=23
+  [OK] docs/06   scripts 09 PASS = 21                                       got=21  doc=21
+  [OK] docs/06   scripts 10 PASS = 152                                      got=152  doc=152
+  [OK] docs/06   scripts 11 PASS = 14                                       got=14  doc=14
+  [OK] docs/06   總 PASS = 359                                               got=359  doc=359
+  [OK] docs/06   V 表 = 28 項連續                                               got=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]  doc=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
+  [OK] docs/06   V 🟢 枚舉 = 18                                                got=18  doc=18
+  [OK] docs/06   V 統計行 🟢 = 枚舉數                                              got=18  doc=18
+  [OK] docs/06   V 🟡 = 2, 🔴 = 8                                             got=(2, 8)  doc=(2, 8)
+  [OK] docs/06   V 三類總和 = 28                                                got=28  doc=28
+
+F. docs/07 中微子扇區
+  [OK] docs/07   min{¬G2} = 6                                               got=6  doc=6
+  [OK] docs/07   l_first(even) = 6                                          got=6  doc=6
+  [OK] docs/07   l_first(odd) = 15                                          got=15  doc=15
+  [OK] docs/07   |G1∧G2| = 9                                                got=9  doc=9
+  [OK] docs/07   |G1∧¬G2| = 30                                              got=30  doc=30
+  [OK] docs/07   γ₆ = 0.180736                                              got=0.18073600929096323  doc=0.180736
+  [OK] docs/07   γ₄ = 4sin²(π/22)                                           got=0.08101405277100522  doc=0.08101405277100522
+  [OK] docs/07   Δ = 4sin(9π/88)sin(π/88)                                   got=0.04508649722947132  doc=0.045086497229471306
+  [OK] docs/07   m₃ = γ₆²A ≈ 0.0536 eV                                      got=0.05368183787343471  doc=0.053586
+  [OK] docs/07   δ₁₂ > δ₆ (最大破缺假說證偽)                                        got=True  doc=True
+
+G. docs/08 分配層結構化審計
+  [OK] docs/08   塊錨點 = {1,4,9}                                              got=[1, 4, 9]  doc=[1, 4, 9]
+  [OK] docs/08   塊 max|Δm| 遞減 (gen3>gen2>gen1)                              got=True  doc=True
+  [OK] docs/08   塊 max|Δm| gen3 = 16862.478721                              got=16862.478721356656  doc=16862.478721
+  [OK] docs/08   |Δm| 排序 = 質量排序                                             got=True  doc=True
+  [OK] docs/08   角色模式三塊唔一致 (L5 觀測)                                          got=True  doc=True
+  [OK] docs/08   框架自然模數 {3,4,5,6} 唔一致                                       got=True  doc=True
+  [OK] docs/08   非空洞命中 = {7,10} 各 2 碰撞                                      got=True  doc=True
+
+H. docs/09 選擇閾值定理
+  [OK] docs/09   S = <6,10> U (15+<6,10>) = {6,10,12,15,16,18,20,21,22,24}  got=[6, 10, 12, 15, 16, 18, 20, 21, 22, 24]  doc=[6, 10, 12, 15, 16, 18, 20, 21, 22, 24]
+  [OK] docs/09   17/19/23 非半群元素                                             got=True  doc=True
+  [OK] docs/09   零集 Z = {1..5,7,8,9,11,13,14,17,19,23}                      got=[1, 2, 3, 4, 5, 7, 8, 9, 11, 13, 14, 17, 19, 23]  doc=[1, 2, 3, 4, 5, 7, 8, 9, 11, 13, 14, 17, 19, 23]
+  [OK] docs/09   諧和度集 S = {6,10,12,15,16,18,20,21,22,24}                    got=[6, 10, 12, 15, 16, 18, 20, 21, 22, 24]  doc=[6, 10, 12, 15, 16, 18, 20, 21, 22, 24]
+  [OK] docs/09   l_first(even) = 6                                          got=6  doc=6
+  [OK] docs/09   l_first(odd) = 15                                          got=15  doc=15
+  [OK] docs/09   閾值預言 = {1,2,3,4,5,7,9,11,13}                               got=[1, 2, 3, 4, 5, 7, 9, 11, 13]  doc=[1, 2, 3, 4, 5, 7, 9, 11, 13]
+  [OK] docs/09   閾值預言 = G2                                                  got=True  doc=True
+  [OK] docs/09   G1 冗餘: Sel = G1∩G2 = G2                                    got=True  doc=True
+  [OK] docs/09   6 = 2·N_gen                                                got=6  doc=6
+  [OK] docs/09   15 = N_gen·F5                                              got=15  doc=15
+  [OK] docs/09   零/非零分離 >= 100x                                             got=True  doc=True
+
+I. docs/10 塊內角色手徵缺口審計
+  [OK] docs/10   sigma_3 = (up,down,lep)                                    got=('up', 'dn', 'lp')  doc=('up', 'dn', 'lp')
+  [OK] docs/10   sigma_2 = (up,lep,down)                                    got=('up', 'lp', 'dn')  doc=('up', 'lp', 'dn')
+  [OK] docs/10   sigma_1 = (down,up,lep)                                    got=('dn', 'up', 'lp')  doc=('dn', 'up', 'lp')
+  [OK] docs/10   三個 sigma 相異                                                got=3  doc=3
+  [OK] docs/10   每塊角色多重集 = {dn,lp,up}                                       got=True  doc=True
+  [OK] docs/10   非空洞相容模數 = {7,10}                                           got=[7, 10]  doc=[7, 10]
+  [OK] docs/10   框架自然模數 {3,4,5,6,8,9,11,12,22,44} 全部非空洞                     got=True  doc=True
+  [OK] docs/10   E_n 喺 SEL 上 injective (只空洞相容)                              got=9  doc=9
+  [OK] docs/10   null N_assign = 216                                        got=216  doc=216
+  [OK] docs/10   null mean = 1.14                                           got=1.14  doc=1.14
+  [OK] docs/10   null max = 2                                               got=2  doc=2
+  [OK] docs/10   P(count>=2) = 0.25                                         got=0.25  doc=0.25
+
+J. docs/09 附: A5 不變量環 (獨立重推)
+  [OK] docs/09   對稱群 |G| = 60 (= A5)                                        got=60  doc=60
+  [OK] docs/09   A5 階分佈 (1,15,20,24)                                        got=(1, 15, 20, 24)  doc=(1, 15, 20, 24)
+  [OK] docs/09   Molien P(t) = (1+t^15)/((1-t^2)(1-t^6)(1-t^10))  resid=2.3e-05 got=True  doc=True
+  [OK] docs/09   諧和度集 S (Molien) = 實測 S (max over 軸)                        got=[6, 10, 12, 15, 16, 18, 20, 21, 22, 24]  doc=[6, 10, 12, 15, 16, 18, 20, 21, 22, 24]
+  [OK] docs/09   l_first(even)=6, l_first(odd)=15                           got=(6, 15)  doc=(6, 15)
+  [OK] docs/09   S = <6,10> U (15+<6,10>)  (l<=24)                          got=[6, 10, 12, 15, 16, 18, 20, 21, 22, 24]  doc=[6, 10, 12, 15, 16, 18, 20, 21, 22, 24]
+  [OK] docs/09   primary degrees {2,6,10} (2*6*10 = 120 = 2|A5|)            got=120  doc=120
+
+K. docs/11 質量譜形狀殘餘 (獨立重算)
+  [OK] docs/11   α_OLS = 2.63325408                                         got=2.6332540847469583  doc=2.63325408
+  [OK] docs/11   RMS = 0.58722813                                           got=0.5872281307723043  doc=0.58722813
+  [OK] docs/11   固定 α=79/30 ΔRMS < 1e-6                                     got=1.1217488604664538e-08  doc=0.0
+  [OK] docs/11   look-elsewhere 唯一命中 79/30                                  got=[(79, 30)]  doc=[(79, 30)]
+  [OK] docs/11   A_γ (γ升序) RMS = 0.93028                                    got=0.9302843119005041  doc=0.93028
+  [OK] docs/11   c/s 對調 RMS = 1.39726                                       got=1.3972597239659397  doc=1.39726
+  [OK] docs/11   c resid = +0.9131                                          got=0.9130780258275975  doc=0.9131
+  [OK] docs/11   s resid = +1.1560                                          got=1.1559969677535298  doc=1.156
+  [OK] docs/11   扣除 c,s 後 7pt RMS = 0.2112                                  got=0.21115393779273747  doc=0.2112
+  [OK] docs/11   |dm_11|/|dm_13| = 1.5075                                   got=1.507468873779769  doc=1.5075
+  [OK] docs/11   (n-1)%4 LOOCV = 41.0% (基線 42.6%)                           got=0.4095086293164869  doc=0.41
+  [OK] docs/11   基線 LOOCV = 42.6%                                           got=0.4263377967570102  doc=0.426
+  [OK] docs/11   修正項冇實質改善 (Δ<3pp)                                           got=0.016829167440523318  doc=0.016
+
+L. docs/12 跨 O 譜比橋 (獨立重算)
+  [OK] docs/12   8pt 冪律 α = 2.65057                                         got=2.65057027993999  doc=2.65057
+  [OK] docs/12   8pt RMS = 0.6221                                           got=0.6220780036395488  doc=0.6221
+  [OK] docs/12   9pt α = 2.633254 (dev 79/30 0.003%)                        got=2.6332540847469583  doc=2.633254
+  [OK] docs/12   rank-parity 修正 RMS = 0.5087 (收益 1.22×)                     got=0.5086766806110233  doc=0.5087
+  [OK] docs/12   C_f 譜比橋 RMS = 0.6224 (≫0.20 ⟹ 負)                           got=0.6224071670310507  doc=0.6224
+  [OK] docs/12   u/e |dm| 比 ≈ 44/29 (1.5172, dev 0.64%)                     got=1.507468873779769  doc=1.5172413793103448
+  [OK] docs/12   s/d |dm| 比 ≈ 22/13 (1.6923, dev 0.05%)                     got=1.693122945091384  doc=1.6923076923076923
+
+M. docs/13 c/s 離群攻堅 (獨立重算)
+  [OK] docs/13   C_f_c/C_f_s = 4.5029                                       got=4.5028520814023  doc=4.502852
+  [OK] docs/13   ≈ 9/2 dev 0.06%                                            got=0.000633795867177748  doc=0.00064
+  [OK] docs/13   γ_7/γ_4 = 3.0197                                           got=3.0197479634427777  doc=3.0197
+  [OK] docs/13   γ_7/γ_4 偏離 3 (0.66%)                                       got=0.006582654480925913  doc=0.0066
+  [OK] docs/13   (9/2)·γ_7/γ_4 = 13.589 vs PDG 13.597 dev 0.06%             got=0.0006298669015750844  doc=0.00064
+  [OK] docs/13   u/d C_f 比 = 1.0385 (遠離 1.0)                                got=1.0384762424904423  doc=1.0385
+  [OK] docs/13   7−4 = 3 = N_gen                                            got=3  doc=3
+  [OK] docs/13   4+7 = 11 ∈ 合法模式集                                           got=11  doc=11
+
+N. docs/14 Id(f) 交接項 (獨立重算)
+  [OK] docs/14   C_f_e = 3.5941                                             got=3.59411258839687  doc=3.5941
+  [OK] docs/14   C_f_c = 186.061                                            got=186.06051527354816  doc=186.061
+  [OK] docs/14   C_f_b = 255.752                                            got=255.75169650743604  doc=255.752
+  [OK] docs/14   OLS β = 1.1985 (≈6/5=μ²N_gen/F₅, dev 0.125%)               got=0.001248036966623826  doc=0.0013
+  [OK] docs/14   corr |Δm| vs log C_f = −0.922                              got=-0.9222569827174991  doc=-0.922
+  [OK] docs/14   m/M₀ 塊心 low ≈ 1/16 (dev<1%)                                got=0.009399788328660064  doc=0.0094
+  [OK] docs/14   m/M₀ 塊心 mid ≈ 25/3 (dev<0.2%)                              got=0.000964374374304171  doc=0.00096
+  [OK] docs/14   m/M₀ 塊心 high ≈ 98=2L₄² (dev<0.5%)                          got=0.003286766327095925  doc=0.0033
+  [OK] docs/14   G2 內 c 對塊心 = 3.033 ≈ 3 (dev<2%)                            got=0.01096479776051155  doc=0.011
+
+O. docs/15 交接驗證 (scripts/15 12/12) (獨立重算)
+  [OK] docs/15   |Δm| 9 點嚴格單調降序 (O206 引用有效)                                 got=1  doc=1
+  [OK] docs/15   freeze C_c/C_s = 3.859 (O234)                              got=3.858680523336736  doc=3.859
+  [OK] docs/15   O64 斜率 ln C_f vs rank ≈ 5/7 (dev<0.1%)                     got=8.746135516393138e-05  doc=9e-05
+  [OK] docs/15   freeze β 偏離 6/5 (>1% = scheme artifact)                    got=0.029983520905296955  doc=0.03
+  [OK] docs/15   freeze shape 塊心候選崩塌 (總 dev > 50%)                          got=2.233581712784595  doc=2.23
+  [OK] docs/15   O187 Sel(𝒮) = {1,2,3,4,5,7,9,11,13} 與 O209 一致              got=1  doc=1
+
+P. docs/16 scheme 重推 (凍結層 vs PDG)
+  [OK] docs/16   PDG α_OLS = 2.63325408 (重現)                                got=2.6332540847469583  doc=2.63325408
+  [OK] docs/16   PDG RMS = 0.58722813 (重現)                                  got=0.5872281307723043  doc=0.58722813
+  [OK] docs/16   freeze α 偏離 79/30 > 0.1% (候選降格, 非 PDG 0.003%)              got=0.006211251211226465  doc=0.0062
+  [OK] docs/16   freeze RMS 改善 (0.58017 < 0.58723)                          got=0.580171548062866  doc=0.580171
+    freeze resid: c=+0.799 s=+1.179
+  [OK] docs/16   freeze c resid > +0.5 (非 scheme)                           got=0.7988155627058484  doc=0.799
+  [OK] docs/16   freeze s resid > +0.5 (非 scheme)                           got=1.1785033662960744  doc=1.179
+
+Q. docs/17 c/s 三層拆解 (池/γ/|dm|)
+  [OK] docs/17   27/7 近命中 C_c/C_s (dev<0.1%)                                got=0.0003984953365740045  doc=0.000398
+  [OK] docs/17   look-elsewhere 6 hits (唔係唯一 → 池密度)                         got=6  doc=6
+  [OK] docs/17   γ₇/γ₄ ≈ 3=N_gen (dev<1%)                                   got=0.006582654480925913  doc=0.00658
+  [OK] docs/17   |dm| 層 c/s 平滑 (|resid|<0.15)                               got=0.06248421758615219  doc=0.062
+  [OK] docs/17   freeze C_f c resid 仍離群 (>+0.5)                             got=0.6117834841367831  doc=0.612
+  [OK] docs/17   freeze C_f s resid 仍離群 (>+0.5)                             got=0.8489169112065573  doc=0.849
+
+R. docs/18 關係宇宙學 (池掃描 + null + dof=1)
+  [OK] docs/18   C_f × 宇宙池命中唔超越 null (P>0.05)                               got=0.63  doc=0.63
+  [OK] docs/18   O212 宇宙 dof=1 (結構論據)                                       got=1  doc=1
+  [OK] docs/18   α 冇宇宙量身份 (最佳 dev >1%)                                      got=0.1847520554790671  doc=0.185
+
+S. docs/19 質量=代價 (φ² 候選 + C_f 反推)
+  [OK] docs/19   freeze OLS α ≈ φ² (dev<0.1%)                               got=0.00040375587963145155  doc=0.000404
+  [OK] docs/19   φ² 喺 freeze OLS 1σ 內                                       got=0.01  doc=0.01
+  [OK] docs/19   固定 φ² RMS < 79/30 (freeze)                                 got=0.580174  doc=0.580174
+  [OK] docs/19   C_f ∝ |dm|^{φ²}/γ FAIL (slope 0.374≠1)                     got=0.3741  doc=0.374
+  [OK] docs/19   標度 C ≠ M₀ (未閉合)                                            got=1.47e-06  doc=1.47e-06
+
+T. docs/20 O238 incoming (b/c 混標度 + 三套質量集)
+  [OK] docs/20   S1 α_OLS 重現 2.616977                                       got=2.616977  doc=2.616977
+  [OK] docs/20   S2 α_OLS (v2-3GeV) 2.642463                                got=2.642463  doc=2.642463
+  [OK] docs/20   S3 α_OLS (v2-RGI) 2.615977                                 got=2.615977  doc=2.615977
+  [OK] docs/20   S2 RMS 0.544423 < S1 0.580172                              got=0.544423  doc=0.544423
+  [OK] docs/20   α≈φ² 三套 1σ 內 (穩健)                                          got=1  doc=1
+  [OK] docs/20   44/33 near-hit v2 dev>10% (偽影死實)                           got=0.43642539377179274  doc=0.436
+  [OK] docs/20   b resid v2 退出離群 (<0.5)                                     got=0.416  doc=0.416
+
+================================================================================================
+AUDIT RESULT: 188/188 核對通過
+================================================================================================

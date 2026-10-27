@@ -1,0 +1,27 @@
+═══ P1. 幾何中心性候選 (freeze 9 點) ═══
+  |dm| (幾何連結代價)             : RMS=0.5802 slope=+2.6170
+  eigenvector               : RMS=0.6223 slope=-2.4309
+  1/eigenvector             : RMS=0.6223 slope=+2.4309
+  degree                    : RMS=1.9307 slope=+6.3419
+  betweenness               : RMS=2.7711 slope=-0.2460
+  closeness                 : RMS=3.2145 slope=-1.5723
+
+═══ P2. freeze OLS ≈ φ²? + σ_α 檢定 ═══
+  freeze OLS α = 2.61697704 ± 0.15140 (1σ)
+  φ²    = 2.61803399  → -0.01σ   4cos²(π/5) 二十面體角
+  79/30 = 2.63333333  → -0.11σ
+  固定 φ² freeze RMS = 0.580174 (OLS 0.580172; 79/30 0.580655)
+
+═══ P3. C_f 算子身份: C_f ∝ |dm|^{φ²}/γ? ═══
+  log C_f ~ log(|dm|^{φ²}/γ): slope=0.3741 (需 1) RMS=0.5552
+
+═══ P4. 質量=代價 現狀 ═══
+  m_n ≈ C·|dm|_n^{φ²} (freeze):  φ² = 4cos²(π/5) 二十面體角; |dm| = 幾何連結代價
+  C = 1.466e-06 MeV — 唔等於 M₀ = 27.9 (未閉合)
+
+RESULT: 5/5 checks passed
+  [OK] P1.1 |dm| 仍係最佳候選 — best=|dm| (幾何連結代價) RMS=0.5802
+  [OK] P2.1 φ² 喺 freeze OLS 1σ 內 — -0.01σ
+  [OK] P2.2 固定 φ² RMS 好過 79/30 (少過 0.0006) — 0.580174 vs 0.580655
+  [OK] P3.1 C_f ∝ |dm|^{φ²}/γ FAIL (slope 遠離 1) — slope=0.374
+  [OK] P4.1 C ≠ M₀ (標度未閉合, 誠實記錄) — C≠M₀ 差 100%
