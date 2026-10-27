@@ -1,0 +1,14 @@
+{
+  "W88_definition": "2cos(m*pi/88), m=0..87",
+  "omega_definition": "2sin(n*pi/88), n=1..44",
+  "closure_size": 87,
+  "closure_has_zero": false,
+  "neg_mirror_count": 43,
+  "pairs_44plusn": 43,
+  "omega_44": 2.0,
+  "omega_88": 1.133107779529596e-15,
+  "gamma_44": 4.0,
+  "closure_identity": "87 = 2*N_d - 1",
+  "checks_pass": 12,
+  "checks_total": 12
+}

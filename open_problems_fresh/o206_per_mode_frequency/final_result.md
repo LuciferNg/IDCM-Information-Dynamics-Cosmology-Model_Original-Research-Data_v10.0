@@ -1,6 +1,6 @@
 # O206 — 逐模式頻率 (Per-Mode Frequency: Breaking the Common-Frequency Degeneracy)
 
-## 狀態: 🔴 Reopened（2026-10-11，調律者指示處理未收據交接；主體成果保留——26 腳本 / 145 checks，PASS 140 + 誠實 FAIL 5；CSSG-v3 承接；宇宙預算已移交 O215）
+## 狀態: 🟡 partial — Reopened + audit-verify 完成（2026-10-27；L1 30 scripts/172 checks PASS 165 + 誠實 FAIL 7 ｜ L2 27/27 ｜ L3 28/28 ｜ 主體 verdict=partial 不變；CSSG-v3 承接；宇宙預算已移交 O215）
 
 ## 結論
 逐模式頻率 f(n) 假說已**證偽**（驗證標準或然分支 2 達成——缺口唔喺頻率層）；
@@ -12,6 +12,7 @@ O206 簇結構 = A₅ 模式分配**偽影**（物理 assignment 下水平回 1.
 **⚠️ C_f 降級修正**（docs/45 §七 + docs/46 §七, 2026-10-11）：C_f 已降級為數值後驗（O64 closeout）——反粒子恆等改 **C_f 無關論證**（γ 偶函數）；體驗層階級改用 **|Δm| csc² 閉式**（O209 L4 結構預言），v1 嘅 C_f 池論證（含 PDG cyclic E4a）已修正。
 **⚠️「負頻譜」字眼撤回**（docs/45 §七 + docs/44 §6, 2026-10-11）：**IDCM 88-site 物理譜冇負頻率**（γ_n、ω_n 全非負，唯一零點 n=88=真空）——±ω_n 只係 P9 A3 嘅 Galois closure 代數鏡像，非物理譜成員；反粒子對稱正確基礎 = **γ_n = γ_{88−n} 譜內鏡像**。
 **✅ O238 交接收據**（docs/47, 2026-10-11）：CSSG-v2 docs/22「好 78 倍」= 混標度結論（freeze v2 下 c=1270→1088.3/b=4180→4990.9 ⟹ RMS 0.0076→0.0833），docs/22 原文保留需 scheme 審計；O206-OPEN-4 裁決輸入——A₅ 唯一共線（R²=0.992 p=0.00015）⟹ **A₅ 模式分配維持、CSG 網格挑戰被拒**。
+**✅ audit-verify 完成**（2026-10-27，`01_problem_record.md` §十三）：L1 30 scripts/172 checks（PASS 165 + 誠實 FAIL 7，data 28/28 sha256 決定性）；L2 27/27（獨立重推導，解析閉式 vs 矩陣）；L3 28/28（6 檔 100%）；路徑衛生 CLEAN；四件套補齊（root `01_problem_record.md` 搬遷 + `README.md` 新建）；新增 `scripts/run_chain.sh`、`l2_independent_verify.py`、`l3_doc_crosscheck.py`、`data/MANIFEST.json`（135 files）。**無新物理結論。**
 
 ## 關鍵公式
 - |Δm| 零參數閉式：`V_nm = (1/178)[csc²(π(n+m)/178) − csc²(π(n−m)/178)]`（n+m 奇）

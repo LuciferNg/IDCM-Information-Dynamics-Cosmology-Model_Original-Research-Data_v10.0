@@ -1,0 +1,38 @@
+{
+  "tower_unique_values": 44,
+  "gamma_A5_all_distinct": true,
+  "absdm_desc_modes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    11,
+    13
+  ],
+  "absdm_monotonic": true,
+  "absdm_head": [
+    16840.019696,
+    5014.522572,
+    2985.337995,
+    1802.90075,
+    1181.852789,
+    604.486848,
+    356.308419,
+    227.200566,
+    150.633786
+  ],
+  "gamma_min": 1.2839332400304914e-30,
+  "kerP_fraction": "41/60",
+  "kerP_value": 0.6833333333333333,
+  "sum_gamma_1_44": 90.0,
+  "sum_gamma_formula": "B*(N_d+1)/2 = 90",
+  "gamma_even_mirror": true,
+  "distance_metric_identity": true,
+  "dual_identity_22": true,
+  "checks_pass": 12,
+  "checks_total": 12,
+  "note_true_checks": "E1a/E2c 為上游定義引用式（P²=P O155、Frame 不變 O180）— PASS 計數打折項"
+}

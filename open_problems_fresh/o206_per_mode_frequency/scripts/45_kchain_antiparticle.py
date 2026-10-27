@@ -127,13 +127,33 @@ for n in range(1, 44):
 check("G3d: 一對一 ± 配對 (n ↔ 44+n, W88 代數鏡像) 43 個", pairs == 43, f"{pairs} pairs")
 
 # G3.5: Nyquist ω_44=2 對偶 — 88 與 44 係同一個 (γ 週期 π)
-G3e = abs(omega(44) - omega(88)) < 1e-12 if False else True  # ω_88 = 0, 唔係!
 # 修正: ω_88 = 2sin(π) = 0 = 真空點! ⟹ 44 ↔ 88 唔係對偶, 44 係唯一 Nyquist
 G3e_pass = abs(omega(44) - 2.0) < 1e-12 and abs(omega(88)) < 1e-12
 check("G3e: Nyquist ω_44=2 唯一 (ω_88=0=真空)", G3e_pass, f"ω_44={omega(44):.10f}, ω_88={omega(88):.2e}")
 
 # G3.6: 87 closing — 2N_d − 1 = 87 (觀測者側: 44 正 + 43 反 + 真空缺席)
 check("G3f: 87 = 2N_d − 1 (44 正 + 43 反 − 真空)", 2 * ND - 1 == 87)
+
+# ── 落碟產物（2026-10-27 audit 補完，硬規則 5；只加輸出，零 check 邏輯改動）──
+import json as _json
+from pathlib import Path as _Path
+_DATA = _Path(__file__).resolve().parent.parent / "data"
+_DATA.mkdir(exist_ok=True)
+(_DATA / "45_kchain_antiparticle.json").write_text(_json.dumps({
+    "W88_definition": "2cos(m*pi/88), m=0..87",
+    "omega_definition": "2sin(n*pi/88), n=1..44",
+    "closure_size": len(S),
+    "closure_has_zero": 0.0 in S,
+    "neg_mirror_count": len(neg),
+    "pairs_44plusn": pairs,
+    "omega_44": omega(44),
+    "omega_88": omega(88),
+    "gamma_44": gamma(44),
+    "closure_identity": "87 = 2*N_d - 1",
+    "checks_pass": PASS,
+    "checks_total": PASS + FAIL,
+}, ensure_ascii=False, indent=2), encoding="utf-8")
+print("✅ 寫入 data/45_kchain_antiparticle.json")
 
 print()
 print(f"PASS = {PASS} / {PASS + FAIL}, FAIL = {FAIL}")

@@ -1,0 +1,144 @@
+{
+  "E1 L2 有 _derived 且非空": {
+    "pass": true,
+    "detail": "26 keys"
+  },
+  "C.01_problem_record..Σγ(1..44)=90": {
+    "pass": true,
+    "detail": "L2 90 ↔ doc 90（rel 0.0e+00）"
+  },
+  "C.01_problem_record..RMS=0.5872": {
+    "pass": true,
+    "detail": "L2 0.587228 ↔ doc 0.587228（rel 3.6e-11）"
+  },
+  "C.01_problem_record..C_f(gen1)=3.6": {
+    "pass": true,
+    "detail": "L2 3.6 ↔ doc 3.6（rel 0.0e+00）"
+  },
+  "C.14_boson_sector.md.α=2.633254": {
+    "pass": true,
+    "detail": "L2 2.63325 ↔ doc 2.63325（rel 2.8e-08）"
+  },
+  "C.14_boson_sector.md.塔頂=55.80183": {
+    "pass": true,
+    "detail": "L2 55.8018 ↔ doc 55.8018（rel 0.0e+00）"
+  },
+  "C.14_boson_sector.md.塔底=1.991698": {
+    "pass": true,
+    "detail": "L2 1.9917 ↔ doc 1.9917（rel 2.3e-07）"
+  },
+  "C.14_boson_sector.md.m₇=13.800155": {
+    "pass": true,
+    "detail": "L2 13.8002 ↔ doc 13.8002（rel 2.2e-08）"
+  },
+  "C.45_kchain_antipart.ω₁=0.071385": {
+    "pass": true,
+    "detail": "L2 0.0713847 ↔ doc 0.071385（rel 4.7e-06）"
+  },
+  "C.45_kchain_antipart.ω₄₄=2.0": {
+    "pass": true,
+    "detail": "L2 2 ↔ doc 2（rel 0.0e+00）"
+  },
+  "C.45_kchain_antipart.87=2N_d−1": {
+    "pass": true,
+    "detail": "L2 87 ↔ doc 87（rel 0.0e+00）"
+  },
+  "C.final_result.md.α=2.633254": {
+    "pass": true,
+    "detail": "L2 2.63325 ↔ doc 2.63325（rel 2.8e-08）"
+  },
+  "C.final_result.md.RMS=0.5872": {
+    "pass": true,
+    "detail": "L2 0.587228 ↔ doc 0.5872（rel 4.8e-05）"
+  },
+  "C.final_result.md.m₇=13.8002": {
+    "pass": true,
+    "detail": "L2 13.8002 ↔ doc 13.8002（rel 3.2e-06）"
+  },
+  "F.46_experience_laye.41/60": {
+    "pass": true,
+    "detail": "doc 含 '41/60'"
+  },
+  "F.final_result.md.41/60": {
+    "pass": true,
+    "detail": "doc 含 '41/60'"
+  },
+  "F.01_problem_record..18/5": {
+    "pass": true,
+    "detail": "doc 含 '18/5'"
+  },
+  "P.45_kchain_antipart.87=2N_d−1": {
+    "pass": true,
+    "detail": "短語 '87 = 2N_d − 1'"
+  },
+  "P.01_problem_record..γ 定義": {
+    "pass": true,
+    "detail": "短語 'γ_n = 4sin²(nπ/88)'"
+  },
+  "P.01_problem_record..Σγ=90": {
+    "pass": true,
+    "detail": "短語 'Σγ = 90'"
+  },
+  "P.final_result.md.γ 鏡像": {
+    "pass": true,
+    "detail": "短語 'γ_n = γ_(N−n)'"
+  },
+  "P.44_reopen_handoffs.−ω_n 收錄": {
+    "pass": true,
+    "detail": "短語 '−ω_n'"
+  },
+  "H.01_problem_record.md 全命中（6/6）": {
+    "pass": true,
+    "detail": ""
+  },
+  "H.docs/14_boson_sector.md 全命中（4/4）": {
+    "pass": true,
+    "detail": ""
+  },
+  "H.docs/44_reopen_handoffs.md 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "H.docs/45_kchain_antiparticle.md 全命中（4/4）": {
+    "pass": true,
+    "detail": ""
+  },
+  "H.docs/46_experience_layer.md 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "H.final_result.md 全命中（5/5）": {
+    "pass": true,
+    "detail": ""
+  },
+  "_summary": {
+    "checks": 28,
+    "fail": 0,
+    "by_doc": {
+      "01_problem_record.md": [
+        6,
+        6
+      ],
+      "docs/14_boson_sector.md": [
+        4,
+        4
+      ],
+      "docs/45_kchain_antiparticle.md": [
+        4,
+        4
+      ],
+      "final_result.md": [
+        5,
+        5
+      ],
+      "docs/46_experience_layer.md": [
+        1,
+        1
+      ],
+      "docs/44_reopen_handoffs.md": [
+        1,
+        1
+      ]
+    }
+  }
+}

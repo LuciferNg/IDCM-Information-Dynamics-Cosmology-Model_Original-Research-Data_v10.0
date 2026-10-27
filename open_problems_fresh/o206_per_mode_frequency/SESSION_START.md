@@ -683,3 +683,14 @@ CSSG-v3 開放項 2: 33/37/44 = N_d 偏移 ∩ φ9 labels【線索級】
 剩餘開放項: ① Σm_ν 完整裁決 (IDCM 宇宙學) ② C_f label 盲測 (線索級)
            ③ 玻色塔盲測 (O207)
 ```
+
+---
+
+## F. 狀態更新（append-only — 2026-10-27，快照本體不改）
+
+```
+✅ 全 Session 鏈 audit-verify 完成（01_problem_record.md §十三）:
+   L1 30 scripts / 172 checks (PASS 165 + 誠實 FAIL 7) — data 28/28 sha256 決定性
+   L2 27/27 ｜ L3 28/28 ｜ 路徑衛生 CLEAN ｜ 四件套 4/4
+   主體 verdict = partial 不變（本輪為驗證輪，無新物理結論）
+```

@@ -150,6 +150,31 @@ check("E4b: γ = |1−U|² 距離度量 (質量 = Object−Frame 脫相位距離
 dual = all(abs(gamma(22 - m) + gamma(22 + m) - 4.0) < 1e-9 for m in range(1, 22))
 check("E4c: γ_{22−m} + γ_{22+m} = 4 EXACT (N_d 對偶, O210 T1)", dual)
 
+# ── 落碟產物（2026-10-27 audit 補完，硬規則 5；只加輸出，零 check 邏輯改動）──
+import json as _json
+from pathlib import Path as _Path
+_DATA = _Path(__file__).resolve().parent.parent / "data"
+_DATA.mkdir(exist_ok=True)
+(_DATA / "46_experience_layer.json").write_text(_json.dumps({
+    "tower_unique_values": len(vals),
+    "gamma_A5_all_distinct": len(set(gam9)) == 9,
+    "absdm_desc_modes": sorted_desc,
+    "absdm_monotonic": mono,
+    "absdm_head": [round(d, 6) for d in dvals],
+    "gamma_min": min(G),
+    "kerP_fraction": "41/60",
+    "kerP_value": 41.0 / 60.0,
+    "sum_gamma_1_44": s90,
+    "sum_gamma_formula": "B*(N_d+1)/2 = 90",
+    "gamma_even_mirror": E4a,
+    "distance_metric_identity": E4b,
+    "dual_identity_22": dual,
+    "checks_pass": PASS,
+    "checks_total": PASS + FAIL,
+    "note_true_checks": "E1a/E2c 為上游定義引用式（P²=P O155、Frame 不變 O180）— PASS 計數打折項",
+}, ensure_ascii=False, indent=2), encoding="utf-8")
+print("✅ 寫入 data/46_experience_layer.json")
+
 print()
 print(f"PASS = {PASS} / {PASS + FAIL}, FAIL = {FAIL}")
 print("RESULT:", "ALL PASS" if FAIL == 0 else "FAIL PRESENT")
