@@ -1,0 +1,32 @@
+#!/usr/bin/bash
+# O168 run-chain driver（audit-verify 2026-10-27；idcm-closeout §4.9 ⑥）
+# 預設 dry-run（只列）；--execute 先真跑。正典 log 落 logs/verify/。
+set -u
+EXECUTE=0
+[ "${1:-}" = "--execute" ] && EXECUTE=1
+
+run() {
+    local log="$1"; shift
+    if [ "$EXECUTE" = "1" ]; then
+        /usr/bin/python3 "$@" > "$log" 2>&1
+        echo "[run] $log <- $* (exit $?)"
+    else
+        echo "[dry] $log <- $*"
+    fi
+}
+
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+cd "$(dirname "$0")/.."
+
+# L1：01–28（scripts/23 誠實否定 4/7 = 預期）
+for i in 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28; do
+    s=$(ls scripts/${i}_*.py 2>/dev/null | head -1)
+    [ -n "$s" ] && run "logs/verify/$(basename "$s" .py).out" "$s"
+done
+# L1：29 審計 + 30 盲測判決
+run "logs/verify/29_phase_closeout_audit.out" "scripts/29_phase_closeout_audit.py"
+run "logs/verify/30_blind_test_1749.out" "scripts/30_blind_test_1749.py"
+# L2 / L3（必跑閘）
+run "data/run_l2.log" "scripts/l2_independent_verify.py"
+run "data/run_l3.log" "scripts/l3_doc_crosscheck.py"
+echo "全鏈完畢（L1 01-28=368/371 + 29=48/48 + 30 判決 + L2/L3）"

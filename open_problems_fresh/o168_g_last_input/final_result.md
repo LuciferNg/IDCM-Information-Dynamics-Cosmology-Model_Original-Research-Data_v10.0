@@ -1,6 +1,6 @@
 # O168 — G/M_Pl 最後絕對尺度輸入審計: η_B 三投影閉合 + e 冪跨 O 審計
 
-## 狀態: 🟡 已裁決 (2026-09-10; 6 scripts 38 PASS / 0 FAIL 含獨立審計 8/8)
+## 狀態: 🟡 部分閉合 (10-16 phase-closeout + 10-27 audit-verify 全鏈重驗: 30 scripts, 368/371 + 48/48 + 判決 + L2 12/12 + L3 35/35)
 
 ## 結論
 
@@ -93,6 +93,16 @@
 - **「仍開放 4 項」已更正 (10-16, register 核對)**: ① ω_ring 純譜 → **O73 已閉合** (09-25, BBN+CMB 雙鎖 0.07%) ② 「點解 9 = 世代平方」→ **O139 已閉合** (docs/09, B=4⟹N_gen=3⟹running=N_gen², 27/27) ③ O38/O34 H₀ 錨 → O73 docs/16 已量化 m_7 −4.01% + O38/O34 closed; 真正剩 = **O38/m0-scale** (M₀ 標度) ④ Ω_DM/Ω_b → **O73 docs/16 已裁定 16/3** (13/2 17.6σ 排除) ⟹ **O168 真正剩餘 = 兩項: M₀ 標度 (O38/m0-scale) + 1/1749 盲測** (docs/28 附註)
 - **後續 11 (同日, 1/1749 盲測否證)**: scripts/30 樣本外判決 — **1/1749 降級 🔴**: 獨立樣本外 0/2 命中 (λ_sync 殘餘 1/2484 = B·N_gen³·23; e 殘餘 1/6098 = 2·3049; 兩者都唔係 1749); r₁ (137^E 比率鎖) ≡ r₀ (M_P 算子) EXACT — 同一恆等兩面, 剔除; η_B (4/5)e⁻²¹ 教訓第三次重演 — 0.04–0.06% 殘餘喺 1000–5000 掃描必有靚最近整數, 結構門檻 = 樣本外命中; **M_P(ω_ring) = ħ·137^{E_proj}·ω_ring/c² dev 0.057% 維持無結構殘餘**; **O168 真正剩餘 = 1 項: M₀ 標度 (O38/m0-scale)**
 - register: close --verdict partial (2026-10-16)
+
+## 後續 12 (10-27, ★全 session 鏈 audit-verify + 階段性 closeout — O168 保持開放)
+
+- **① register 交付**: 已解決 handoff 全部交付 — O250→O168 incoming 已答閉合 (docs/06 15/15, Goldstone+Wirtinger ⟹ q=2π/88 唯一); O168→O38/m0-scale 發還已被承接 (docs/36-41 + scripts/56-61, 10-19~24) — register note 10-27 確認 ✅
+- **② L1 全鏈重跑** (logs/verify/ 30 支正典): **29 PASS scripts 368/371** (3 FAIL = scripts/23 誠實否定) + scripts/29 審計 **48/48** + scripts/30 盲測判決確認 (1/1749 🔴)
+- **③ L2 獨立重推導 12/12** (scripts/l2_independent_verify.py, 零 import): 由原始常數重算 M_P 0.0572% / 137^E 鎖 / λ_sync=14 / 兩兩和 137·210 / Δα⁻¹=9 / η_B 2.34% / Ω_b=1/20 / H₀ 鎖 67.4062 (0.0013%) / crack 1/134 / N 分解 / β_top / e 0.016% / 18π 89 — 5 恆等 + 5 交叉核全 PASS; I1 假 FAIL (1e60 指數放大) → log 空間修正
+- **④ L3 文檔交叉核 35/35** (scripts/l3_doc_crosscheck.py, 唯讀): 12 docs × 21 claims 全命中, docs 零改動
+- **⑤ 六項核對全過**: 腳本對稱 32 支 ✅ / 逆向綁定 ✅ / 路徑衛生 0 / 產物綁定 ✅ / 幽靈推導 0 (session 鏈 518 語料抽查) / driver run_chain.sh (dry-run 預設)
+- **⑥ 水位首次建立** (docs/29 §七)
+- **O168 保持開放**: register state=partial; 內剩 **N-規律統一 🟡** (docs/24/25, 非他 O) + 執行體 **M₀ 標度 → O38/m0-scale** (O168 禁推)
 
 ## 依賴
 

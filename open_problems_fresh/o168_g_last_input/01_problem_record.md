@@ -1,7 +1,7 @@
 # O168 — 問題記錄: G 嘅結構推導 vs 最後輸入審計
 
 > **日期**: 2026-09-10
-> **狀態**: 🟡 **已裁決 — G = 最後絕對尺度輸入 (純譜推導 🔴 沙漠), 但被質量譜 + 重子扇區雙重釘住 (🟢 投影閉合); T_CMB 維持 🟡**
+> **狀態**: 🟡 **部分閉合 (10-16 phase-closeout + 10-27 audit-verify 全鏈重驗)** — 30 scripts (01-30): 29 PASS scripts 368/371 (3 FAIL = scripts/23 誠實否定) + scripts/29 審計 48/48 + scripts/30 盲測判決 (1/1749 🔴 否證, 非 PASS 制) + L2 12/12 + L3 35/35 (docs/29)
 > **來源**: O166 final_result 移交項 1「G 嘅結構推導」
 > **前置**: O38 (M₀ = √(E_P·ħH₀)·φ^{47+37/528}·(1891/2025), 82/82), O53 (m_f = M_Pl·e^{−44}·e^{δ}), o73 (BBN-lock), o166 (T 投影閉合), O165 (反秘數), o35 (528 = 全息通道容量)
 
@@ -106,6 +106,7 @@ O166 投影閉合 T = f(Ω_b, ω_ring, η_B, m_p, **G**) 中, G = 6.67430e-11 �
 | 33 | α-跑動起源: ★跑動量 Δα⁻¹ = 9 = k−N_d 由 Weyl 路徑積分強迫 (k=53 唯一, 非自由); 9 三重身份 (N_gen² = B+N_gen+μ² = 3N_gen); 18π = 2N_gen²π (9 步×2π, O250); 『點解 9 = 世代平方』= 結構陳述, 待拓撲數論 (O61 3×3 塊) 🟡 | scripts/28 (8/8) → docs/27 | 待 commit | 🟡 |
 | 34 | ★Phase Closeout (10-16): 數字審計 scripts/29 48/48 PASS (零 import 第一原理重算, A—J 十組 headline 全成立); Finding B1: docs/14「0.044%」= 5位 R_world 捨入, 全精度 = 0.0572% 同 M_P 算子一致 (唔係矛盾); **階段性收結**: 已判 (η_B 否證 / Ω_b=1/20 / H₀鎖 0.0013% / α-跑動量=9 強迫 / 18π 預算 / 70+67=137 / 1/1749 候選) + 仍開放 4 項 (ω_ring 純譜 / 9=世代平方 / O38-O34 裁定 / Ω_DM:Ω_b 裁定) — **verdict partial** ⚠️ 10-16 後記: 「4 項開放」全部已過期 — ω_ring 純譜 = O73 已閉合 (09-25)、9=世代平方 = O139 已閉合 (docs/09 27/27, O250 確認)、O38/O34 = O73 docs/16 已量化 m_7 −4.01% + 本身 closed、Ω_DM:Ω_b = O73 docs/16 已裁定 16/3 (13/2 17.6σ 排除); **真正剩餘 = O38/m0-scale (M₀ 標度) + 1/1749 盲測 兩項** | scripts/29 (48/48) → docs/28, docs/14 附註 | 已 commit 42e450c | 🟡 |
 | 35 | ★1/1749 盲測 (10-16, scripts/30 樣本外判決): **否證 🔴** — 獨立樣本外 0/2 命中 (λ_sync 1/2484 = B·N_gen³·23 ✗; e 1/6098 = 2·3049 ✗); r₁ (137^E 比率鎖) ≡ r₀ (M_P 算子) EXACT = 同一恆等兩面, 剔除; η_B 教訓第三次重演 — 0.04–0.06% 殘餘必有靚最近整數, 門檻 = 樣本外; **M_P(ω_ring) = ħ·137^{E_proj}·ω_ring/c² dev 0.057% 維持無結構殘餘**; O168 真正剩餘 = 1 項: M₀ 標度 — ⚠️ 10-16 裁決: **register 發還 O38/m0-scale 重做, O168 內不得推** (本 O 越界分析已撤回, 見 register note) | scripts/30 → docs/26/28 | 已 commit 36dafcc | 🔴 |
+| 36 | ★全 session 鏈 audit-verify (10-27, 用戶指令: register 交付已解決 handoff + 全鏈 audit + 階段性 closeout 保持開放): **① register 交付確認 note** — O250 incoming 已答閉合 (docs/06 15/15) + O38/m0-scale 發還已被承接 (docs/36-41/scripts/56-61) ✅; **② L1 全鏈重跑 30 支 logs/verify/** — 29 PASS scripts 368/371 (3 FAIL = scripts/23 誠實否定) + scripts/29 48/48 + scripts/30 判決確認; **③ L2 獨立重推導 12/12** (零 import; M_P 0.0572%/137^E 鎖/λ_sync=14/兩兩和 137/210/Δα⁻¹=9/η_B 2.34%/Ω_b=1/20/H₀ 鎖 67.4062/crack 1/134/N 分解/β_top/e 0.016%/18π 89 — 5 恆等 + 5 交叉核; I1 假 FAIL = log 空間修正); **④ L3 文檔交叉核 35/35** (12 docs 21 claims 全命中, CLAIMS 配置修正後; docs 零改動); **⑤ 六項核對全過** (對稱/逆向綁定/路徑衛生 0/產物綁定/幽靈推導 0/driver run_chain.sh); **⑥ 水位首次建立**; **O168 保持開放 (register state=partial)** — 內剩 N-規律統一 🟡 (docs/24/25, 非他 O) + 執行體 M₀ 標度 → O38/m0-scale | scripts/29 重跑 + scripts/l2/l3 + run_chain.sh → docs/29 | 待 commit | ✅ |
 
 ## 六、半整數機制攻堅 (收歸本 O, scripts/07-12 + docs/06-11)
 

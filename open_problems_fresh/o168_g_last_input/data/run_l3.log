@@ -1,0 +1,51 @@
+
+==============================================================================
+§0 讀 L2（期望值唯一來源）
+==============================================================================
+[PASS] E1 L2 有 _derived 且非空  |  keys = ['E_proj', 'H0_BBN_km', 'MP_cod', 'MP_pred', 'Omega_b', 'Omega_b_inv', 'R_world', 'S118']...
+
+==============================================================================
+§1 逐 claim 交叉核（唯讀）
+==============================================================================
+[PASS] C.17_mp_absolute_s.M_P 算子 dev 0.057%  |  L2 0.0571747 ↔ 文檔 0.057（rel 3.1e-03）
+[PASS] C.26_mp_ring_resid.殘餘 0.057% 無結構  |  L2 0.0571747 ↔ 文檔 0.0572（rel 4.4e-04）
+[PASS] C.14_mp_internal_l.137^E 全精度 dev 0.0572%  |  L2 0.0571747 ↔ 文檔 0.0572（rel 4.4e-04）
+[PASS] C.14_mp_internal_l.5 位 R_world dev 0.044%  |  L2 0.0441155 ↔ 文檔 0.044（rel 2.6e-03）
+[PASS] C.21_omega_ring_cl.R_world/λ_sync = 14  |  L2 14 ↔ 文檔 14（rel 0.0e+00）
+[PASS] C.25_n_law_pairs_s.70+67 = 137  |  L2 137 ↔ 文檔 137（rel 0.0e+00）
+[PASS] C.25_n_law_pairs_s.92+118 = 210  |  L2 210 ↔ 文檔 210（rel 0.0e+00）
+[PASS] C.27_alpha_run_ori.Δα⁻¹ = 9 = k−N_d  |  L2 9 ↔ 文檔 9（rel 0.0e+00）
+[PASS] C.22_etaB_structur.(4/5)e⁻²¹ dev 2.34%  |  L2 2.34322 ↔ 文檔 2.3432（rel 9.9e-06）
+[PASS] C.22_etaB_structur.Ω_b = 1/20（分母 20）  |  L2 20 ↔ 文檔 20（rel 0.0e+00）
+[PASS] C.28_phase_closeou.H₀_BBN = 67.4062  |  L2 67.4062 ↔ 文檔 67.4062（rel 6.0e-07）
+[PASS] C.18_casimir_shado.2(2K_tree+1) = 134  |  L2 134 ↔ 文檔 134（rel 0.0e+00）
+[PASS] C.24_n_law_search..92 = 2(N_d+μ²)  |  L2 92 ↔ 文檔 92（rel 0.0e+00）
+[PASS] C.24_n_law_search..118 = 2(k+2N_gen)  |  L2 118 ↔ 文檔 118（rel 0.0e+00）
+[PASS] C.24_n_law_search..70 = 2(2N_d−k)  |  L2 70 ↔ 文檔 70（rel 0.0e+00）
+[PASS] C.24_n_law_search..67 = 2K_tree+1  |  L2 67 ↔ 文檔 67（rel 0.0e+00）
+[PASS] C.20_n_law_unifica.β 分母 5 = N_gen+μ²  |  L2 5 ↔ 文檔 5（rel 0.0e+00）
+[PASS] C.20_n_law_unifica.β 分母 7 = N_gen+B  |  L2 7 ↔ 文檔 7（rel 0.0e+00）
+[PASS] C.20_n_law_unifica.β 分母 9 = 3N_gen  |  L2 9 ↔ 文檔 9（rel 0.0e+00）
+[PASS] C.13_ebase_bridge..e 公式 dev 0.016%  |  L2 0.0163992 ↔ 文檔 0.0164（rel 5.2e-05）
+[PASS] C.19_anomaly_phase.F₁₁ = k+2μ²Δα⁻¹ = 89  |  L2 89 ↔ 文檔 89（rel 0.0e+00）
+
+==============================================================================
+§2 逐檔命中率
+==============================================================================
+[PASS] F.docs/17_mp_absolute_scale.md 全命中（1/1）
+[PASS] F.docs/26_mp_ring_residual.md 全命中（1/1）
+[PASS] F.docs/14_mp_internal_lock.md 全命中（2/2）
+[PASS] F.docs/21_omega_ring_closure.md 全命中（1/1）
+[PASS] F.docs/25_n_law_pairs_sum.md 全命中（2/2）
+[PASS] F.docs/27_alpha_run_origin.md 全命中（1/1）
+[PASS] F.docs/22_etaB_structure.md 全命中（2/2）
+[PASS] F.docs/28_phase_closeout.md 全命中（1/1）
+[PASS] F.docs/18_casimir_shadow.md 全命中（1/1）
+[PASS] F.docs/24_n_law_search.md 全命中（4/4）
+[PASS] F.docs/20_n_law_unification.md 全命中（3/3）
+[PASS] F.docs/13_ebase_bridge.md 全命中（1/1）
+[PASS] F.docs/19_anomaly_phase.md 全命中（1/1）
+
+==============================================================================
+§3 匯總
+==============================================================================
