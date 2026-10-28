@@ -153,6 +153,7 @@ def main():
     hdr("§3 匯總")
     n = len([k for k in RES if not k.startswith("_")])
     print(f"檢查項 = {n}，FAIL = {NFAIL}")
+    LOG.append(f"檢查項 = {n}，FAIL = {NFAIL}")
     RES["_summary"] = {"checks": n, "fail": NFAIL, "by_doc": by_doc}
 
     (DATA / "l3_doc_crosscheck.json").write_text(

@@ -195,6 +195,7 @@ def main():
     hdr("§4 匯總")
     nchk = len([k for k in RES if not k.startswith("_")])
     print(f"檢查項 = {nchk}，FAIL = {NFAIL}")
+    LOG.append(f"檢查項 = {nchk}，FAIL = {NFAIL}")
 
     RES["_inputs"] = {k: (v if not isinstance(v, mp.mpf) else mp.nstr(v, 30)) for k, v in I.items()}
     RES["_derived"] = {k: ser(v) for k, v in D.items()}
