@@ -1,7 +1,7 @@
 {
-  "D 全部 key 可推導（37 個）": {
+  "D 全部 key 可推導（43 個）": {
     "pass": true,
-    "detail": "成功 37/37"
+    "detail": "成功 43/43"
   },
   "I1 log(137^{28.5}) = 28.5·ln137（log 空間，避免 1e60 指數放大）": {
     "pass": true,
@@ -224,11 +224,35 @@
     "beta_9": {
       "float": 9.0,
       "str": "9.0"
+    },
+    "alpha_no_k": {
+      "float": 137.0,
+      "str": "137.0"
+    },
+    "sumN_8Nd": {
+      "float": 347.0,
+      "str": "347.0"
+    },
+    "comp318": {
+      "float": 318.0,
+      "str": "318.0"
+    },
+    "comp181": {
+      "float": 181.0,
+      "str": "181.0"
+    },
+    "diff73": {
+      "float": 73.0,
+      "str": "73.0"
+    },
+    "beta210": {
+      "float": 210.0,
+      "str": "210.0"
     }
   },
   "_summary": {
     "checks": 11,
     "fail": 0,
-    "n_derived": 37
+    "n_derived": 43
   }
 }

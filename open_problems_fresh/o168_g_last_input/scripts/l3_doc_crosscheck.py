@@ -55,6 +55,12 @@ CLAIMS = [
     {"doc": "docs/13_ebase_bridge.md", "key": "devJ_pct", "label": "e 公式 dev 0.016%"},
     # K. 18π 預算 (docs/19)
     {"doc": "docs/19_anomaly_phase.md", "key": "k_18pi", "label": "F₁₁ = k+2μ²Δα⁻¹ = 89"},
+    # L. N-規律續推第三輪 (docs/30, 10-27)
+    {"doc": "docs/30_n_law_completion_phase3.md", "key": "alpha_no_k", "label": "137 = 4N_d−N_gen·F₇ (無 k)"},
+    {"doc": "docs/30_n_law_completion_phase3.md", "key": "sumN_8Nd", "label": "ΣN = 8N_d−F₅ = 347"},
+    {"doc": "docs/30_n_law_completion_phase3.md", "key": "comp318", "label": "528−210 = 318 = 2N_gen·k"},
+    {"doc": "docs/30_n_law_completion_phase3.md", "key": "comp181", "label": "528−ΣN = 181 = 137+N_d"},
+    {"doc": "docs/30_n_law_completion_phase3.md", "key": "diff73", "label": "210−137 = 73"},
 ]
 
 TOK = re.compile(r"(\d+(?:\.\d+)?)(?:[eE]([+\u2212-]?\d+))?")

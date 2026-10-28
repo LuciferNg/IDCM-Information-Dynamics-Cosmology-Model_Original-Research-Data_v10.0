@@ -117,6 +117,13 @@ DERIVE = {
     "beta_5":         lambda I: mp.mpf(I["N_gen"]) + mp.mpf(I["mu2"]),
     "beta_7":         lambda I: mp.mpf(I["N_gen"]) + mp.mpf(I["B"]),
     "beta_9":         lambda I: mp.mpf(I["N_gen"]) + 2 * mp.mpf(I["N_gen"]),
+    # — N-規律續推 (10-27, docs/30): 新獨立式 —
+    "alpha_no_k":     lambda I: 4 * mp.mpf(I["N_d"]) - mp.mpf(I["N_gen"]) * mp.mpf(I["F7"]),
+    "sumN_8Nd":       lambda I: 8 * mp.mpf(I["N_d"]) - mp.mpf(I["F5"]),
+    "comp318":        lambda I: 2 * mp.mpf(I["N_gen"]) * mp.mpf(I["k"]),
+    "comp181":        lambda I: mp.mpf("137") + mp.mpf(I["N_d"]),
+    "diff73":         lambda I: 2 * (mp.mpf(I["K_tree"]) + mp.mpf(I["B"])) - 1,
+    "beta210":        lambda I: 4 * mp.mpf(I["N_d"]) + 2 * (mp.mpf(I["F7"]) + mp.mpf(I["B"])),
 }
 
 # ============================================================================

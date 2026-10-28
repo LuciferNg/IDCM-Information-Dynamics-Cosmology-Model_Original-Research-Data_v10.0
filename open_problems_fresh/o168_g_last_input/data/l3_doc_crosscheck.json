@@ -87,6 +87,26 @@
     "pass": true,
     "detail": "L2 89 ↔ 文檔 89（rel 0.0e+00）"
   },
+  "C.30_n_law_complet.137 = 4N_d−N_gen·F₇ (無 k)": {
+    "pass": true,
+    "detail": "L2 137 ↔ 文檔 137（rel 0.0e+00）"
+  },
+  "C.30_n_law_complet.ΣN = 8N_d−F₅ = 347": {
+    "pass": true,
+    "detail": "L2 347 ↔ 文檔 347（rel 0.0e+00）"
+  },
+  "C.30_n_law_complet.528−210 = 318 = 2N_gen·k": {
+    "pass": true,
+    "detail": "L2 318 ↔ 文檔 318（rel 0.0e+00）"
+  },
+  "C.30_n_law_complet.528−ΣN = 181 = 137+N_d": {
+    "pass": true,
+    "detail": "L2 181 ↔ 文檔 181（rel 0.0e+00）"
+  },
+  "C.30_n_law_complet.210−137 = 73": {
+    "pass": true,
+    "detail": "L2 73 ↔ 文檔 73（rel 0.0e+00）"
+  },
   "F.docs/17_mp_absolute_scale.md 全命中（1/1）": {
     "pass": true,
     "detail": ""
@@ -139,8 +159,12 @@
     "pass": true,
     "detail": ""
   },
+  "F.docs/30_n_law_completion_phase3.md 全命中（5/5）": {
+    "pass": true,
+    "detail": ""
+  },
   "_summary": {
-    "checks": 35,
+    "checks": 41,
     "fail": 0,
     "by_doc": {
       "docs/17_mp_absolute_scale.md": [
@@ -194,6 +218,10 @@
       "docs/19_anomaly_phase.md": [
         1,
         1
+      ],
+      "docs/30_n_law_completion_phase3.md": [
+        5,
+        5
       ]
     }
   }

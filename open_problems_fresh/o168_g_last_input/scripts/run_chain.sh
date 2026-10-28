@@ -26,6 +26,9 @@ done
 # L1：29 審計 + 30 盲測判決
 run "logs/verify/29_phase_closeout_audit.out" "scripts/29_phase_closeout_audit.py"
 run "logs/verify/30_blind_test_1749.out" "scripts/30_blind_test_1749.py"
+# N-規律續推 (10-27): 31 補數網絡 / 32 環錨+冗餘+null test (32 含誠實否定 T2)
+run "logs/verify/31_n_law_completion.out" "scripts/31_n_law_completion.py"
+run "logs/verify/32_n_law_ring_anchor.out" "scripts/32_n_law_ring_anchor.py"
 # L2 / L3（必跑閘）
 run "data/run_l2.log" "scripts/l2_independent_verify.py"
 run "data/run_l3.log" "scripts/l3_doc_crosscheck.py"
