@@ -87,3 +87,10 @@ Miras = 73.29 = H₀_idcm × (1+κφ⁻¹/4) ✅ (0.01%)
 - **R2 生成規律 🏆**: κ = 1/16 = 4⁻² = **B⁻²**；L1 M = B²·n, n ∈ {1, B, L₄−1}；TRGB/Miras 係連續 B 冪 (16=B², 64=B³)；全部 M 由 {B 冪, Lucas, Fibonacci, N_d} 生成，**零新常數**
 - **R1 二次結構**: 34 = F₉ = F₁₀−F₈ = 55−21 ✅ EXACT（F₈ = 3×7 = N_gen×L₄）— 但係 Fibonacci 普遍恆等，非獨立結構；34 = N_d−10 依然主要身份
 - **R4 補充**: L1 成員判準 (a) 標準燭光端點非載體 (b) n ∈ {1,B,L₄−1} (c) 符號=能量流；Cepheid 唔符合 (a) → 缺席自洽
+
+## Register 同步 (2026-10-29)
+
+- **檢查**: O186 register 雙向 handoff = 0（全 jsonl 掃描；6 條事件全屬生命週期：tombstone×2 / unreserve / registered / closed / conclusion）；全 repo 亦無文件級交接指向 O186（僅 o257 引用「O186 先例」，非交接）
+- **處理**: ① `note` 補記四輪攻堅結果（ref docs/07，append-only，state 保持 closed）；② `handoff` O186→P8（H0 張力）載兩個觀測閘觸發條件：RR Lyrae Hubble-flow H₀ σ<0.5（判 P3=73.06）、MCP N≳124 星系（判候選 φ⁻¹/34=73.9095 vs 幾何 72.59）
+- **驗證**: `check` HARD DRIFT 0 / STATUS-DRIFT 0 / REF-MISSING 0；P8 incoming 已見 O186 條目
+- **時間戳**: register 事件 ts=2026-10-29（發佈日）；攻堅工作本身 2026-10-10（git commit 日期一致）
