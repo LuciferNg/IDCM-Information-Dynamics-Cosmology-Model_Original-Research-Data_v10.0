@@ -1,0 +1,53 @@
+{
+  "script": "25_equipartition_nogo",
+  "T1": {
+    "delta": 0.008294927935470117,
+    "identities": [
+      "ZP-19*1.5",
+      "T00-90",
+      "(cot-56)/2"
+    ],
+    "anchor_56": "2*K(F_proj) = 2*B*L4"
+  },
+  "T2": {
+    "phi_352": 160,
+    "degree_bound_if_rational": 4,
+    "verdict": "cot(pi/176) not in Q",
+    "pslq": "None",
+    "best_rational": [
+      23639,
+      422,
+      2.17814582175194e-06
+    ],
+    "cf": [
+      56,
+      60,
+      3,
+      1,
+      1,
+      2
+    ]
+  },
+  "T3": {
+    "176_over_pi_minus_56": 0.02253996834715819,
+    "pi_over_528": 0.005949986086344305,
+    "x3_over_45": 1.2638603836132102e-07,
+    "decomposition_residual": -1.917644298935306e-12,
+    "identity": "176/pi=56 <=> pi=22/7"
+  },
+  "T4": {
+    "Lambda_per_dof": "3/2 EXACT",
+    "matter_budget": 28.5,
+    "ZP": 28.50829492793547,
+    "delta_in_matter_only": true
+  },
+  "T5": {
+    "omega_b": 0.022718518245,
+    "Omega_b_shift_pct": -0.009215737218565685
+  },
+  "verdict": "equipartition not exact (cot not in Q; phi(352)=160>4). Delta=(cot(pi/176)-56)/2 = 1/2[(176/pi-56) - pi/528 - ...]. No mechanism required; 5% unaffected.",
+  "total": {
+    "pass": 23,
+    "fail": 0
+  }
+}
