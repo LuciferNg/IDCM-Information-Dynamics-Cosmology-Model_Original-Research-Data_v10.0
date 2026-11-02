@@ -44,7 +44,11 @@ O169 (來源 + 裁決方法論 + 回歸 test set) → O51 (譜基) → O192/O193
 - 無量綱層 **0 個真反例**; one_over_137 = 語法表達力邊界 (需倒數-組合規則, 唔係反例)
 
 ## 剩餘 🔴
-**0** — 三個剩餘全部處理完: ℓ_Nyq ✅ 閉合 / δ 🔒 超越性裁定 (結構上不可能) / Z_N Abel ✅ 條件閉合。
+**1** — 語言層清零，唯一殘項 = **equipartition 本身**：
+為何凝聚池每 dof (⟨W⟩²/41 = 3/2, EXACT) 等於零點池每 dof (ZP/19 = 3/2 + 界面項/19, 0.029%)？
+兩個池來源完全不同（SSB 凝聚 vs 真空零點），相等無推導 ⇒ 屬動力學，非語言層。已 register。
+
+其餘三個歷史剩餘全部處理完: ℓ_Nyq ✅ 閉合 / δ 🔒 超越性裁定 / Z_N Abel ✅ 條件閉合。
 上游「為何 88」→ O95/O96 (44 必然性 ×2 已閉合, 屬上游)。Abel 項 T3 (預算均勻 ⇒ 平移不變) 標 🟡 結構論證。
 
 **O163 handoff ×8（信息=能量）已裁定** (docs/24, scripts/23 12/12):
@@ -79,10 +83,11 @@ o201_basis.py                       共用譜基 (2382 原子池 / depth1-2 引�
 21_abelian_axiom.py                 ★★ Z_N Abel 公設 (v2 真算)      9/9
 22_audit_independent.py             ★★ 獨立審計 (零 import 重算)  58/58
 23_info_energy_adjudication.py     ★★ 信息=能量裁定 (O163 handoff) 12/12
-                                                    總計 423/423 PASS
+24_baryon_fraction_origin.py       ★★ 5% 重子比來源 (分子/分母/橋)  34/34
+                                                    總計 457/457 PASS
 ```
 
-## 文檔 (23 份)
+## 文檔 (24 份)
 ```
 01_problem_record   開題 + 攻擊路線 + 完整推導時序索引 (Session 1-6, append-only)
 02-08               Session 2 (路線 1-6 + 目標集審計)
