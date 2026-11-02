@@ -47,7 +47,13 @@ O169 (來源 + 裁決方法論 + 回歸 test set) → O51 (譜基) → O192/O193
 **0** — 三個剩餘全部處理完: ℓ_Nyq ✅ 閉合 / δ 🔒 超越性裁定 (結構上不可能) / Z_N Abel ✅ 條件閉合。
 上游「為何 88」→ O95/O96 (44 必然性 ×2 已閉合, 屬上游)。Abel 項 T3 (預算均勻 ⇒ 平移不變) 標 🟡 結構論證。
 
-## Scripts (22 個, 全部 exit 0)
+**O163 handoff ×8（信息=能量）已裁定** (docs/24, scripts/23 12/12):
+普遍命題 ❌ **證偽** (3:16 差 50×, 重子模態 n=0,1,2 低 γ);
+19:41 僅 0.03% 數值退化 (⟺ cot(π/176) = 56, π 近似族, 非結構身份);
+★ 能量超額精確閉式 **T⁰₀ − Σγ = (cot(π/176) − 56)/2 ≈ 1/(2·60)** (界面律第三次現身);
+O163「T⁰₀ − Σγ = δ/2」量綱錯 (101×)。C1–C4 **唔覆蓋** (測度選擇/equipartition 屬動力學)。
+
+## Scripts (23 個, 全部 exit 0)
 ```
 o201_basis.py                       共用譜基 (2382 原子池 / depth1-2 引擎 / null control)
 01_spectral_dictionary.py           譜字典掃描                    24/24
@@ -72,7 +78,8 @@ o201_basis.py                       共用譜基 (2382 原子池 / depth1-2 引�
 20_delta_transcendence.py           ★★ δ 超越性裁定 (v2 審計修正)  12/12
 21_abelian_axiom.py                 ★★ Z_N Abel 公設 (v2 真算)      9/9
 22_audit_independent.py             ★★ 獨立審計 (零 import 重算)  58/58
-                                                    總計 411/411 PASS
+23_info_energy_adjudication.py     ★★ 信息=能量裁定 (O163 handoff) 12/12
+                                                    總計 423/423 PASS
 ```
 
 ## 文檔 (23 份)
