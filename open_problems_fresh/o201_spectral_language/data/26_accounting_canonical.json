@@ -1,0 +1,53 @@
+{
+  "script": "26_accounting_canonical",
+  "T1": {
+    "twelve": 12,
+    "visible_own": 0.025452887017627452,
+    "hidden_mirror": 11.974547112982373,
+    "hidden_fraction": 0.9978789260818643,
+    "mirrors_hidden": true
+  },
+  "T2": {
+    "gamma_measure_pct": 0.028280985575141613,
+    "sqrt_gamma_measure_pct": 0.11891294810540168,
+    "count_44": 0.06818181818181818,
+    "count_60": 0.05
+  },
+  "T3": {
+    "objects_mixed": [
+      "44-chain modes",
+      "45-value half spectrum",
+      "pairing constant B"
+    ],
+    "n44_is_mode": false
+  },
+  "T4": {
+    "partition": [
+      3,
+      16,
+      41
+    ],
+    "total": 60,
+    "chain": [
+      3,
+      41
+    ]
+  },
+  "T5": {
+    "B2": 16,
+    "kappa_inv": 16,
+    "K_tree": 12,
+    "note": "B^2 = ordered pairs; 12 = N_gen*B"
+  },
+  "T6": {
+    "ratio_obs": 5.3017434063477875,
+    "sigma": 0.06067793542043036,
+    "z_16_3": 0.5206163783698834,
+    "z_78_12": 19.747814182365175
+  },
+  "verdict": "(A) invalid by category error (99.79% of its 'visible energy' is hidden-mode energy); (B) canonical; Omega_b = 3/60 theorem given kappa gate",
+  "total": {
+    "pass": 28,
+    "fail": 0
+  }
+}
