@@ -2,6 +2,7 @@
 
 > 對應 `scripts/15_observer_remaining.py` · 資料 `data/15_observer_remaining.json`
 > 狀態: B1 ✅ 還原 · B2 ✅ 形式由邊界強迫 · B3 🟡 · 剩餘 🔴 = 端點 21/28 來源
+> **零新常數**: ✓（K = L₄·N_eff、⟨sec⟩ 均由譜定義）
 
 ## 一、B1「為何乘 L₄」→ 端點公因數還原 ✅
 

@@ -2,6 +2,7 @@
 
 > 對應 `scripts/18_zn_carrier.py` · 資料 `data/18_zn_carrier.json`
 > 狀態: 🟡 1D + cyclic + 2-regular 由觀測量強迫 · Abel 公設 ✅ 閉合 (Session 6 更正, 原 🔴 → docs/22)
+> **零新常數**: ✓（只用 88-site 譜與 γ_n）
 
 ## 一、T1 ★ 1D 強迫 — 單指標譜 ⇒ 循環群
 

@@ -2,6 +2,7 @@
 
 > 對應 `scripts/14_interface_residuals.py` · 資料 `data/14_interface_residuals.json`
 > 狀態: δ 🔴 維持未導出 · N 選擇律 🟡 統一規則未閉合（誠實記錄）
+> **零新常數**: ✓（δ 由 e/φ² 比值定義；N 由 r_exact 反解）
 
 ## 一、δ = e/(φ²·27/26) − 1
 

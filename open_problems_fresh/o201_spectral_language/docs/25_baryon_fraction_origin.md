@@ -1,7 +1,7 @@
 # O201/25 — 5% 重子比嘅來源 (Origin of the 5% Baryon Fraction)
 
 > 對應 `scripts/24_baryon_fraction_origin.py` (34/34 PASS) · `data/24_baryon_fraction_origin.json`
-> 承接 S7 (`docs/24`): 3 模態零點能 0.1189% vs 計數 5% = 42× 缺口 · 2026-11-02
+> 承接 S7 (`docs/24`): 3 模態零點能 0.1189% vs 計數 5% = 42× 缺口（★ 42× 非結構，見 §六）· 2026-11-02
 
 ## 〇、問題
 

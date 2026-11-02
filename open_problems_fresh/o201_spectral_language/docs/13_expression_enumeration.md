@@ -2,6 +2,7 @@
 
 > 對應 `scripts/12_expression_enumeration.py` (v4) · 資料 `data/12_expression_enumeration.json`
 > 狀態: 🟢 **閉合** (docs/09 §八 剩餘 🔴「表達層自動枚舉」→ ✅)
+> **零新常數**: ✓（只用 γ_n = 4sin²(πn/88) 及已註冊結構常數）
 
 ## 一、問題
 

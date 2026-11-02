@@ -2,6 +2,7 @@
 
 > 對應 `scripts/13_upstream_uniqueness.py` · 資料 `data/13_upstream_uniqueness.json`
 > 狀態: 環 Laplacian ✅ 結構強迫 (條件閉合) · 二次自指 ✅ · 譜分解語言 🟡 · Z_N 🔴 → O95/O96
+> **零新常數**: ✓（只用 γ_n、λ_max = 2d、μ² = 2 等已註冊量）
 
 ## 一、U1 環 Laplacian 唯一性 — 強迫鏈
 
