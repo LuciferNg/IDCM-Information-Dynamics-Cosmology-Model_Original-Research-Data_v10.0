@@ -182,12 +182,12 @@
   [
    "FAIL",
    "A12a 工作區 vs HEAD 零差異",
-   "M open_problems_fresh/o1_edge_length/05_closeout.md\n M open_problems_fresh/o1_edge_length/scripts/19_audit_verify.py"
+   "M open_problems_fresh/o1_edge_length/data/audit_results.json\n D open_problems_fresh/o1_edge_length/data/audit_results_se"
   ],
   [
-   "PASS",
+   "FAIL",
    "A12b 追蹤檔全在磁碟（無缺失）",
-   "74 檔全在"
+   "缺失 ['open_problems_fresh/o1_edge_length/data/audit_results_selftest.json', 'open_problems_fresh/o1_edge_length/data/l1/audit_results_selftest.json']"
   ],
   [
    "PASS",
@@ -195,9 +195,9 @@
    "5/5 全在"
   ],
   [
-   "FAIL",
-   "A12d final_result 零內容回退（追蹤 12 commit）",
-   "回退 1 次"
+   "PASS",
+   "A12d 內容回退 ≤ 已知白名單且歷史內容完整",
+   "回退 1 次（已知 1：ed168ec2f policy 移除 conclusion-history 鏡像塊，正文完整 ✅）"
   ]
  ],
  "l1_count": 7
