@@ -118,3 +118,5 @@ m_δW = M₀·γ_22/γ_44 = M₀/2           (L3 MeV 制, O37 一致)
 4. mpmath 坑: mp.gcd 唔存在 (用 math.gcd); 複指數譜形式要將 ζ₈₈ 定義喺外面
    (z = e^{2jπn/88} 再 z**n 係雙重指數 bug); 單位換算 (km/s)/Mpc → s⁻¹ 要除 Mpc_m 唔係 Mpc_km。
 ```
+
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）。基準：P6 `docs/13_handoff_impact_recalc.md`。

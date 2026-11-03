@@ -49,3 +49,5 @@ docs/04_generation_chain.md（★質量差源頭生成鏈，新權威）
 docs/05_blind_test_desi.md（★盲測 + DESI DR2 更新）
 docs/06_two_power_family.md（★2 冪家族統一 + 1456 降級）
 docs/07_sumnu_structural.md（★Σm_ν 結構閉式，零 ΛCDM 依賴）
+
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ 本文 m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）；已否證形式 (γ₆v)²/M_comp 應改 **m = A·γ_eff²**（A=1.64337 eV/γ²）。基準：P6 `docs/13_handoff_impact_recalc.md`。

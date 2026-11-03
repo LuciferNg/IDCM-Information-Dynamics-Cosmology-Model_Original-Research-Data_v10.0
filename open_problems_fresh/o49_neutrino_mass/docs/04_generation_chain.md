@@ -127,3 +127,5 @@ A   = v²/M_comp×1e9 = 1.640454 eV/γ²     [O66 propagator]
 - 零新常數, 全 operator identity, 密度測試唯一鎖定
 - Δm² 比 = 32 自動出現 (生成鏈輸出, 非輸入)
 - 剩餘 🔴: Σm_ν DESI 張力 (質量標度問題, 非質量差問題)
+
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ 本文 m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）；已否證形式 (γ₆v)²/M_comp 應改 **m = A·γ_eff²**（A=1.64337 eV/γ²）。基準：P6 `docs/13_handoff_impact_recalc.md`。

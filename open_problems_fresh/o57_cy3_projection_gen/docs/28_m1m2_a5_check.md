@@ -100,3 +100,4 @@ O137 完整推導鏈明確收錄 O65 混合公式為主鏈:
 docs/18_dm2_ratio.md      📌 append-only 附註 (O49 生成鏈)
 docs/28_m1m2_a5_check.md  ✅ 本文件
 ```
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）。基準：P6 `docs/13_handoff_impact_recalc.md`。

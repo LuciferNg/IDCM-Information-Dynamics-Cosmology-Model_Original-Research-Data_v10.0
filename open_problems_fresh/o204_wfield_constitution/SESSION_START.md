@@ -354,3 +354,5 @@ C5 已 🟢 條件閉合 (docs/13, scripts/19-22):
 ## 驗證標準
 - φ_n-electron 無量綱耦合有結構唯一值 ⟹ O207 塔觀察判決可終結（存活/排除）
 - 若 B4 延伸唔屬 O204 範圍 → 標註並交回 O207 新 O（遵開新 O 授權紀律）
+
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）。基準：P6 `docs/13_handoff_impact_recalc.md`。

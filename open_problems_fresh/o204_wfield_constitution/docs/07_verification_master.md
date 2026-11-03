@@ -134,3 +134,5 @@ data/10_gravity_all_results.txt      500 bytes
 - 全部 FAIL 先分流為「檢查 bug / 已註冊家族 / 誠實負結果」，唔改上游記錄。
 - 本輪只新增 O204 內檔案；上游 O 正文零改動。
 - 無憑證出現。
+
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）。基準：P6 `docs/13_handoff_impact_recalc.md`。

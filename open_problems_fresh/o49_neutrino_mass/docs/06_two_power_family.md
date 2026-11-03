@@ -107,3 +107,5 @@ m₃ = A·γ₆²                                    = 0.053586 eV (獨立 mode 
 3. 🟢 **生成鏈統一形式**: γ_eff(n) = γ_B + (γ_F₅−γ_B)cos(π/n), n ∈ {B, F₅}
 4. 🟢 **實驗交叉**: KATRIN/KamLAND-Zen ✅, LEGEND 部分可檢驗,
    DESI Σm_ν 模型依賴 (ΛCDM 🔴 / w₀wₐ ✅)
+
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ 本文 m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）；已否證形式 (γ₆v)²/M_comp 應改 **m = A·γ_eff²**（A=1.64337 eV/γ²）。基準：P6 `docs/13_handoff_impact_recalc.md`。

@@ -105,3 +105,5 @@ scripts/99: 完整驗證 + 統計 → 5/5 PASS!
 scripts/94-99_pmns_*.py  ✅ PMNS 探索 (94-97 fail, 98-99 閉合)
 docs/21_pmns_closure.md  ✅ 本文件
 ```
+
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）。基準：P6 `docs/13_handoff_impact_recalc.md`。

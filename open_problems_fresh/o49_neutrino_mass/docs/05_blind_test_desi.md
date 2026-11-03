@@ -119,3 +119,5 @@ m_ββ = |Σ U_ei² m_i| ∈ [6.4, 22.1] meV
    但 IDCM 非 ΛCDM; w₀wₐ 邊界 (0.16) 內 ✅
 4. 🔴 **證偽路徑清晰**: 如果 ΛCDM 正確 + 邊界確立, IDCM m₃/M_comp
    鏈被證偽 (O66 0.0277% 閉合同時受挑戰)
+
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ 本文 m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）；已否證形式 (γ₆v)²/M_comp 應改 **m = A·γ_eff²**（A=1.64337 eV/γ²）。基準：P6 `docs/13_handoff_impact_recalc.md`。

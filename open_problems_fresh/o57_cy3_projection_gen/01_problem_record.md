@@ -21,3 +21,4 @@ CY₃ 幾何從 K_Chain 投影結構的生成機制 — 非平凡問題，需大
 | 14-19 | 深入閉合 | Q_matrix、ν_l、盲測、外部閉合、Δm²、MBB |
 | 20-24 | 進一步閉合 | PMNS、CKM、Mcomp、γ₆、開放問題 |
 | 25 | Session 驗證 | 最終驗證 |
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ 本文 m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）；已否證形式 (γ₆v)²/M_comp 應改 **m = A·γ_eff²**（A=1.64337 eV/γ²）。基準：P6 `docs/13_handoff_impact_recalc.md`。

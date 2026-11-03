@@ -153,3 +153,5 @@ M_ν (味道基) = U_PMNS · diag(m₁, m₂, m₃) · U_PMNS†
 2. 🔴 M_ν 元素級閉式 (M₂₃ = 15.2 meV 嘅直接 γ 表達式) — 可選, 唔係必需
 3. 🟢 中微子 = W-field 激發嘅完整描述已齊:
    一個激發 (mode 6) → 三世代 (主凝聚 + 雙干涉分裂) + PMNS 混合
+
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ 本文 m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）；已否證形式 (γ₆v)²/M_comp 應改 **m = A·γ_eff²**（A=1.64337 eV/γ²）。基準：P6 `docs/13_handoff_impact_recalc.md`。

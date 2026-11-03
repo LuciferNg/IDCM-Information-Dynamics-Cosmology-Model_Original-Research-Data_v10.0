@@ -242,3 +242,6 @@ scripts/10_wfield_excitation.py   ✅ ★★★ W-field 激發機制鏈 (13/13 P
 docs/09_wfield_excitation_chain.md ✅ ★★★ 機制鏈: mode 6 凝聚 + 能隙雙干涉束縛態 + 3×3 質量矩陣閉合
 scripts/11_neutrino_mass_matrix.py ✅ ★★★ 3×3 質量矩陣 M_ν = U_PMNS·diag(m)·U† (10/10 PASS)
 ```
+
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ 本文 m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）；已否證形式 (γ₆v)²/M_comp 應改 **m = A·γ_eff²**（A=1.64337 eV/γ²）。基準：P6 `docs/13_handoff_impact_recalc.md`。
+- **本 O 全部 docs/RESULT 嘅 m_i/Σm 數字按此精度重估**：m₃=0.0536815±3%、m₁=0.0209452±3%、m₂=0.0226848±3%、Σm=0.0973116±3% eV（v_SM）。

@@ -223,3 +223,5 @@ G7 裁決值 `E_J = 2⟨W⟩² = 123`（sine-Gordon 相位剛度），而 `Σγ 
 - 跨 O 結論一律以純新增 `POINTER_o204_*.md` 交付（見 docs/06 §六）。
 - 所有 FAIL 首跑一律先分流為「檢查 bug / 已註冊 ε⁰ 家族 / 誠實負結果」再決定是否改記錄（本輪 3 次：U4 陷阱窗、U2 符號 scheme、A2 null bug）。
 - 無憑證出現。
+
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）。基準：P6 `docs/13_handoff_impact_recalc.md`。

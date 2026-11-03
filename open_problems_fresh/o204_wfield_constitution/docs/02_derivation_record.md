@@ -386,3 +386,5 @@ o204_wfield_constitution/
     ├── 04_principle_results.txt
     └── 05_audit_results.txt
 ```
+
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）。基準：P6 `docs/13_handoff_impact_recalc.md`。

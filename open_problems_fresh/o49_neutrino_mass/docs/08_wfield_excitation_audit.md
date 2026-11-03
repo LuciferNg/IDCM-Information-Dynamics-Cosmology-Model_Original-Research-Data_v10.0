@@ -130,3 +130,5 @@ M_ν = A·(mode 6 凝聚喺 K_Tree 世代 block 空間嘅投影)
 3. 3×3 本徵值 → m₁, m₂, m₃
 
 **如果 3×3 矩陣由 block 幾何唯一決定 → 三世代質量第一性原理閉合。**
+
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ 本文 m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）；已否證形式 (γ₆v)²/M_comp 應改 **m = A·γ_eff²**（A=1.64337 eV/γ²）。基準：P6 `docs/13_handoff_impact_recalc.md`。

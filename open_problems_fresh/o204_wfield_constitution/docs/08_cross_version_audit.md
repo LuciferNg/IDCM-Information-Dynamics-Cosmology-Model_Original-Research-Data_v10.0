@@ -396,3 +396,5 @@ mode count 亦只算 Hubble 體積內有質量模 ⟹ **Goldstone（相位模）
 - 本節之「自我更正」（§〇）係對 O204 首輪判斷之修正 — 依「data 與 stdout 不一致要修正」紀律主動記錄，唔掩飾。
 - 所有數值 mpmath dps=40；v6.0 文檔值逐項核對。
 - 無憑證出現。
+
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）。基準：P6 `docs/13_handoff_impact_recalc.md`。

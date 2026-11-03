@@ -104,3 +104,5 @@ scripts/100_ckm_candidates.py   ✅ CKM 候選搜索
 scripts/101_ckm_wolfenstein.py  ✅ ★★★ CKM 閉合 (5/5)
 docs/22_ckm_closure.md          ✅ 本文件
 ```
+
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）。基準：P6 `docs/13_handoff_impact_recalc.md`。

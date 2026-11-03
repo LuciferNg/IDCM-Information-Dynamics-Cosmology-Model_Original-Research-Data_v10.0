@@ -87,3 +87,5 @@ O37 V''(W₀) = 4μ² = 8 ✓         O122 g_n = κω_n ✓
 - O73 / O81 目錄: 只加 POINTER_o204_*.md (純新增), 正文零改動
 - 冇寫入任何 O204 以外嘅推導內容
 ```
+
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）。基準：P6 `docs/13_handoff_impact_recalc.md`。

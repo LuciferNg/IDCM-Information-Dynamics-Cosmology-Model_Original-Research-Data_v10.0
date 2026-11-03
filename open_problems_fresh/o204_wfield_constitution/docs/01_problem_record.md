@@ -278,3 +278,5 @@
 O204 終局: 五判準 C1–C5 🟢 (C5 條件閉合) + U8 🟢 + 閉合紀律 14/14 + Lensing 攻關 12/12
 剩餘: C3 執行 (等 m₇ 觀測) + 🔴 IDCM lensing 精確重建 (上游 O169/O170 系)
 ```
+
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）。基準：P6 `docs/13_handoff_impact_recalc.md`。

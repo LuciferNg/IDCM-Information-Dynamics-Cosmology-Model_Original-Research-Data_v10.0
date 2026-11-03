@@ -75,3 +75,5 @@ scripts/102_mcomp_structure.py   ✅ M_comp 結構搜索
 scripts/103_gamma6_2power.py     ✅ γ₆ 2 冪家族 (3/3)
 docs/23_mcomp_gamma6.md          ✅ 本文件
 ```
+
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）。基準：P6 `docs/13_handoff_impact_recalc.md`。

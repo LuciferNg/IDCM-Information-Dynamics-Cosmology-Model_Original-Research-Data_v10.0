@@ -331,3 +331,5 @@ Gemini 主張「宏觀宇宙與微觀粒子共用同一套 A₅ chiral icosahedr
 **狀態**: [ ] 未處理
 > 只加註，未改本 O 結論檔（01_problem_record.md / docs/ / final_result.md）；處理後由本 O 自行寫入。
 > 全鏈收口（集合 + 證偽）由 2026-09-24 session 統一裁決，本 O 只需完成自己嘅切片。
+
+> ⚠️ **2026-10-24 P6 handoff 傳播**：O257（M_comp 0.051%→量級 ±3%）＋ M4（A 譜身份 negative）⟹ m_i/Σm 精度：絕對值 **±3%**、Δm² **±6%**、比值精確（A cancel）。基準：P6 `docs/13_handoff_impact_recalc.md`。
