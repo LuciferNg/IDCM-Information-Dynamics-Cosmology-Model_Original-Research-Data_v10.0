@@ -34,7 +34,7 @@ print(f"O1/edge-length 全鏈審計{'【SELFTEST 負控制模式】' if MODE els
 print("=" * 78)
 
 # ══════════ A1 腳本集對稱（磁碟 NN ↔ L1 宣告）══════════
-disk = sorted(p for p in glob.glob(os.path.join(SCRIPTS, "[01][0-9]_*.py"))
+disk = sorted(p for p in glob.glob(os.path.join(SCRIPTS, "[0-9][0-9]_*.py"))
               if os.path.basename(p) != SELF)
 DECLARED_L1 = [p for p in disk]  # 01-18 全鏈（13-18 係本輪新增）
 chk("A1a 腳本集非空（分母閘）", len(disk) > 0, f"磁碟 {len(disk)} 支 NN 腳本")
@@ -53,7 +53,8 @@ chk("A1e L2/L3 唔入 NN 跑集（陷阱 18 自查）",
 
 # ══════════ A2 L1 byte-identical（13-18）══════════
 L1_NEW = ["13_open_problem_graph_identity", "14_graph_structure_v2", "15_verify_cycle_axis",
-          "16_verify_orbit_provenance", "17_audit_true_axes", "18_true_orbit_closure"]
+          "16_verify_orbit_provenance", "17_audit_true_axes", "18_true_orbit_closure",
+          "20_residual_mr4_mr5"]
 l1_ok = 0
 for s in L1_NEW:
     r1 = os.path.join(DATA, "l1", f"{s}_r1.out")

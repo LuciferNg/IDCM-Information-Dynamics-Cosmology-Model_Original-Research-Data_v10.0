@@ -108,6 +108,10 @@ CLAIMS = [
     ("04_audit_full.md", "a5_nodes_nm_mean_deg" if False else "a5_nodes_nn_mean_deg", "26.091346", "1e-6", "rel", "26.091346"),
     ("04_audit_full.md", "coldspot_delta5_true_deg", "26.09279326", "1e-6", "rel", "26.09279326"),
     ("04_audit_full.md", "d3_plus_d5_true_deg", "41.201309", "1e-5", "rel", "41.201309"),
+    # ── 06 §10.4b MR4/MR5 解答
+    ("06_open_problems.md", "coldspot_delta2_deg", "9.7340944390991", "1e-6", "rel", "δ2（冷斑到最近 **2-fold 邊中點軸**）"),
+    ("06_open_problems.md", "mr4_2delta2_deg", "19.4681888781982", "1e-6", "rel", "2δ2（= 真 orbit 最近鄰 = 180° 旋轉角距離）"),
+    ("06_open_problems.md", "input_edge_axis_count", "30", "0", "abs", "邊中點軸數（2-fold）"),
 ]
 
 # ══════════ (B) 舊值掃描（A8a：每出現點須帶標註詞）══════════

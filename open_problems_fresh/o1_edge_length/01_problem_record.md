@@ -72,6 +72,7 @@ source:  o1_edge_length scripts 01-10 (2026-08-16)
 | 11-04 | scripts/l3_doc_crosscheck.py | **L3 文檔對賬**: 46/46 claims + A8a 36/0 + 身份層 6/6 | 驗證 |
 | 11-04 | scripts/19_audit_verify.py | **audit 34/34 PASS** (12 閘 + 負控制 9 閘全正確 FAIL) | 審計 |
 | 11-04 | 03/04/final_result/SESSION_START | 加 ⚠️ 指針 (MR1/MR2/MR3 傳播，原文保留) | 傳播 |
+| 11-04 | scripts/20_residual_mr4_mr5.py | **MR4/MR5 解答**: 真 orbit 最近鄰 = 2δ2; 37 角值 = 階2(15)+階3(10)+階5(12) | 攻堅 |
 
 **時序完整性:** ✅ 腳本順序 = 推導順序; 文檔寫入匹配; 無回溯污染。
 ⚠️ 4 個 md (01/02/03/final_result) mtime 全部 2026-10-15 23:34:45 = 批次搬移/touch (非逐檔寫入證據, 內容與本索引一致)。
@@ -98,18 +99,18 @@ source:  o1_edge_length scripts 01-10 (2026-08-16)
 | 檔類 | 檔案 | 上次更新 | 上次驗 | 四數 |
 |:---|:---|:---|:---|:---|
 | 文檔 | 01/02/03/04/05/06/final_result/SESSION_START（8 份）| 2026-11-04 | 2026-11-04 | L3 46/46 claims；A8a 36/0；身份層 6/6 |
-| L1 腳本 | 13–18（6 支，本輪新增）| 2026-11-04 | 2026-11-04 | L1 6/6 byte-identical（各跑 2 次）；sanity 0 nan/inf |
+| L1 腳本 | 13–18 + 20（7 支，本輪新增）| 2026-11-04 | 2026-11-04 | L1 7/7 byte-identical（各跑 2 次）；sanity 0 nan/inf |
 | L1 腳本 | 01–12（12 支，上輪已驗）| 2026-08-16 / 10-22 | 2026-10-22 | 水位內 skip（mtime ≤ 10-23）|
-| L2 | `l2_independent_verify.py` | 2026-11-04 | 2026-11-04 | 48 keys + 6/6 identities（dps=50，×2 identical）|
-| L3 | `l3_doc_crosscheck.py` | 2026-11-04 | 2026-11-04 | 46 claims + A8a + 身份層（×2 identical）|
-| audit | `19_audit_verify.py` | 2026-11-04 | 2026-11-04 | 34/34 PASS，FAIL 0，WARN 0（×2 identical）|
+| L2 | `l2_independent_verify.py` | 2026-11-04 | 2026-11-04 | 53 keys + 8/8 identities（dps=50，×2 identical）|
+| L3 | `l3_doc_crosscheck.py` | 2026-11-04 | 2026-11-04 | 49 claims + A8a 39/0 + 身份層 6/6（×2 identical）|
+| audit | `19_audit_verify.py` | 2026-11-04 | 2026-11-04 | 35/35 PASS，FAIL 0，WARN 0（×2 identical）|
 
-**四數（2026-11-04）**：
+**四數（2026-11-04 終值，含 MR4/MR5 解答輪）**：
 ```
-L1    6/6    byte-identical（13-18 各跑 2 次；sanity 0 nan/inf）
-L2    48 keys + 6/6 identities（mpmath dps=50；零 import scripts / 零讀 docs）
-L3    46/46 claims ｜ A8a 36 已標註 / 0 未標註 ｜ 身份層 6/6
-audit 34/34  PASS / 0 FAIL / 0 WARN（12 閘；負控制 9 閘全正確 FAIL）
+L1    7/7    byte-identical（13-18 + 20 各跑 2 次；sanity 0 nan/inf）
+L2    53 keys + 8/8 identities（mpmath dps=50；零 import scripts / 零讀 docs）
+L3    49/49 claims ｜ A8a 39 已標註 / 0 未標註 ｜ 身份層 6/6
+audit 35/35  PASS / 0 FAIL / 0 WARN（19 支 NN 全覆蓋；負控制 9 閘全正確 FAIL）
 ```
 
 **負控制（§3.6 鑑別力證明）**：`--selftest` 注入後 **A1c / A2×2 / A3 / A4d / A5e / A7 / A9 / A10 共 9 閘正確 FAIL**，exit=1。

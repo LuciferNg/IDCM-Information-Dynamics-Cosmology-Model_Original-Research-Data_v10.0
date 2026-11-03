@@ -150,6 +150,21 @@ put("a5_nodes_delta3_cluster_centers",
     [str(sum(c) / len(c)) for c in clusters])
 put("a5_nodes_delta3_cluster_sizes", [len(c) for c in clusters])
 
+# 8b. δ2（冷斑到最近 2-fold 邊中點軸）+ 2δ2（MR4 解答）
+E2 = []
+for i in range(20):
+    for j in adj[i]:
+        if j > i:
+            m = [(V[i][c] + V[j][c]) / 2 for c in range(3)]
+            nn2 = sqrt(sum(x * x for x in m)); E2.append(tuple(x / nn2 for x in m))
+put("input_edge_axis_count", len(E2))
+d2_cs = min(ang(v_cs, e) for e in E2)
+put("coldspot_delta2_deg", d2_cs)
+put("mr4_2delta2_deg", 2 * d2_cs)
+# 2-fold 旋轉 180° 之角距離（用 cos 公式驗 = 2δ2）
+th_2fold = degrees(acos(cos(radians(d2_cs)) ** 2 - sin(radians(d2_cs)) ** 2))
+put("theta_180_from_d2_deg", th_2fold)
+
 # 9. 真 A₅ 群（繞真面中心 72° + 繞頂點 120°）
 def rot(axis, a):
     nn = sqrt(sum(x * x for x in axis))
@@ -270,6 +285,10 @@ ident("60 = 12×5", put("id_60_eq_12x5", 60), 12 * 5, "0")
 ident("真 orbit size = 20×3", len(orbit), 60, "0")
 ident("cycle3 × 3 = 節點數", len(c3) * 3, 60, "0")
 ident("cycle5 × 5 = 節點數", len(c5) * 5, 60, "0")
+ident("MR4: 2δ2 = 180°旋轉角距離", 2 * d2_cs, th_2fold, "1e-25")
+put("true_orbit_nn_all_equal", all(abs(x - to_nn[0]) < mpf("1e-30") for x in to_nn))
+ident("MR4: 真 orbit 最近鄰[0] = 2δ2", to_nn[0], 2 * d2_cs, "1e-25")
+# ⚠️ 唔用 sum(to_nn)/n：60 個 mpf 累加在 dps=40 有 RMS 誤差，令 |mean−2δ2| 假性放大（實測報 2.27）
 
 # ══════════════ 輸出 ══════════════
 out = {

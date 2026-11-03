@@ -1,4 +1,4 @@
-L2 完成: 43 derived keys, 6 identities
+L2 完成: 47 derived keys, 8 identities
   coldspot_delta3_deg = 15.108515743684968964872998351149267401237708855848
   theta_120_deg = 26.091357144484630238512571372759049279577580499287
   coldspot_delta5_true_deg = 26.092793263298963934990114593451424904238416848079
@@ -18,5 +18,7 @@ L2 完成: 43 derived keys, 6 identities
 [PASS] 真 orbit size = 20×3: diff=0.0
 [PASS] cycle3 × 3 = 節點數: diff=0.0
 [PASS] cycle5 × 5 = 節點數: diff=0.0
-IDENTITIES: 6/6
+[PASS] MR4: 2δ2 = 180°旋轉角距離: diff=0.0
+[PASS] MR4: 真 orbit 最近鄰[0] = 2δ2: diff=2.0526832973508062562359320067723380829300712039207e-48
+IDENTITIES: 8/8
 JSON → /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o1_edge_length/data/l2_independent_verify.json
