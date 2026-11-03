@@ -52,6 +52,11 @@ L3 文檔 claim 對賬（期望值只來自 L2）
 [PASS] 06_open_problems.md: input_edge_axis_count = 30 (L2=30.0, mode=abs, tol=0)
 [PASS] final_result.md: coldspot_delta2_deg = 9.7340944390991 (L2=9.7340944391, mode=rel, tol=1e-6)
 [PASS] final_result.md: d3_plus_d5_oldaxis_deg = 37.7595 (L2=37.75945389, mode=rel, tol=1e-4)
+[PASS] 07_r2_upstream_fix_spec.md: axis_3_5_angle_deg = 37.377368140650 (L2=37.3773681406, mode=rel, tol=1e-6)
+[PASS] 07_r2_upstream_fix_spec.md: old_axis_to_true_face_min_deg = 26.5651 (L2=26.5650511771, mode=rel, tol=1e-4)
+[PASS] 07_r2_upstream_fix_spec.md: coldspot_delta3_deg = 15.108515743685 (L2=15.1085157437, mode=rel, tol=1e-6)
+[PASS] 06_open_problems.md: r1_pool_size = 143 (L2=143.0, mode=abs, tol=0)
+[PASS] 06_open_problems.md: r1_total_checks = 858 (L2=858.0, mode=abs, tol=0)
 
 ==============================================================================
 A8a 舊值標註掃描（每出現點須帶標註詞）
@@ -71,15 +76,16 @@ A8a 舊值標註掃描（每出現點須帶標註詞）
   03_delta_closure.md        4/4  100.0%  ✅
   04_audit_full.md           3/3  100.0%  ✅
   05_closeout.md             4/4  100.0%  ✅
-  06_open_problems.md        21/21  100.0%  ✅
+  06_open_problems.md        23/23  100.0%  ✅
+  07_r2_upstream_fix_spec.md 3/3  100.0%  ✅
   SESSION_START.md           4/4  100.0%  ✅
   final_result.md            7/7  100.0%  ✅
 
-磁碟 doc 數 = 8；有 claim 的 doc 數 = 8
+磁碟 doc 數 = 9；有 claim 的 doc 數 = 9
 無 claim 的 doc：無
 
 ==============================================================================
-L3 CLAIMS: 51/51 PASS   FAIL=0
+L3 CLAIMS: 56/56 PASS   FAIL=0
 A8a: 已標註 38 / 未標註 0
 (C) 身份層: 已標註 5 / 未標註 0
 ==============================================================================

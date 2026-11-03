@@ -223,8 +223,8 @@ timestamp ⟹ 每次跑輸出不同 ⟹ 不滿足 byte-identical；其修正結�
 
 | # | 項 | 狀態 | 承接入口 |
 |:-:|:---|:---|:---|
-| **O1R1** | 真 A₅ orbit 37 個角距離中**其餘 36 個**之 IDCM 物理身份 | ⚪️ 未推導 | `06_open_problems.md` §7（MR5 表）；群論分類已完成，物理映射未做 |
-| **O1R2** | `cmb_cold_spot/scripts/09_healpix_simulation.py` 之 5-fold 軸修正 | ⚪️ 跨 O（已發還） | 已 handoff 12 個 O（O2/O3/O4/O5/O7/O26/O136/O137/O143/O150/O182/O223）；**本 O 不修**（硬規則 2）|
+| **O1R1** | 真 A₅ orbit 37 個角距離中其餘 36 個之 IDCM 物理身份 | 🔴 **已判：無物理身份**（`scripts/21`，register `O1/R1` negative）| 858 次檢驗（143 個事前池 × 6 種讀法）**真命中 0**；Null 2000 次 p=1.0（median 0、max 2）⟹ 純幾何量，無獨立物理讀法 |
+| **O1R2** | `cmb_cold_spot/scripts/09` 之 5-fold 軸修正 | 🟡 **規格已備**（register `O1/R2` partial；handoff → **P4**）| `07_r2_upstream_fix_spec.md`：精確 line + 可套用代碼 + 三條驗收判準；**本 O 不修**（硬規則 2）|
 
 **已消化入向 handoff（§0.5，1 條）**：
 `2026-11-04T02:45:22` O2 → O1/edge-length：核心結論 F6/F7/F8 **零依賴 a5_nodes ⟹ 不受影響維持原判**；
@@ -235,8 +235,8 @@ O2 本輪同時完成首次 audit 建鏈。**明示「無需 O1 進一步行動�
 
 | 針對 | 觸發器 |
 |:---|:---|
-| **O1R1** | 有 IDCM 算子把群角距離映射到物理量（質量譜／耦合／截面）⟹ 立即以本 O 之三軸三式為腳本重驗 36 個角值 |
-| **O1R2** | `cmb_cold_spot/` 上游有 session 修正 `scripts/09` ⟹ 重跑 `a5_nodes.txt` 生成 ＋ 用真 A₅ orbit 重算全部依賴節點位置之下游 |
+| ~~O1R1~~ | **已判死（🔴）** —— 若日後出現**新**物理讀法池（例如新註冊算子之譜），可重開並以 `scripts/21` 框架重掃（該框架已備 143 池 × 6 讀法 + Null test）|
+| **O1R2** | P4 修正 `scripts/09` ⟹ 按 `07_r2_upstream_fix_spec.md §四` 三條判準驗收（頂點→面心 37.377368140650° 單一值 / g1 保持 20-20 / a5_nodes δ3 單一值 15.108515743685°）⟹ 再重算 12 個下游 O |
 | O2 降標項 | O2 完成「真 A₅ orbit 重算」⟹ 其 🟡 節點結論回讀本 O 之 δ3 invariant 判準 |
 
 ### 5. 邊界與發還

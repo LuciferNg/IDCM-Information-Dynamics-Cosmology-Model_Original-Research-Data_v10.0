@@ -24,7 +24,7 @@ for k, v in L2["derived"].items():
 
 DOCS = ["01_problem_record.md", "02_results.md", "03_delta_closure.md",
         "04_audit_full.md", "05_closeout.md", "06_open_problems.md",
-        "SESSION_START.md", "final_result.md"]
+        "SESSION_START.md", "final_result.md", "07_r2_upstream_fix_spec.md"]
 
 def txt(fn):
     p = os.path.join(BASE, fn)
@@ -115,6 +115,13 @@ CLAIMS = [
     # ── final_result.md 重寫後（最終態）
     ("final_result.md", "coldspot_delta2_deg", "9.7340944390991", "1e-6", "rel", "δ2 = 9.7340944390991°"),
     ("final_result.md", "d3_plus_d5_oldaxis_deg", "37.7595", "1e-4", "rel", "MR2 δ5 = 22.650938°，δ3+δ5 = 37.7595°"),
+    # ── 07_r2_upstream_fix_spec.md（O1R2 規格）
+    ("07_r2_upstream_fix_spec.md", "axis_3_5_angle_deg", "37.377368140650", "1e-6", "rel", "單一值 **37.377368140650°**"),
+    ("07_r2_upstream_fix_spec.md", "old_axis_to_true_face_min_deg", "26.5651", "1e-4", "rel", "距最近**真**面中心"),
+    ("07_r2_upstream_fix_spec.md", "coldspot_delta3_deg", "15.108515743685", "1e-6", "rel", "單一值 15.108515743685°"),
+    # ── 06 §7b（O1R1 判定）
+    ("06_open_problems.md", "r1_pool_size", "143", "0", "abs", "143 個**事前指定**無量綱結構池"),
+    ("06_open_problems.md", "r1_total_checks", "858", "0", "abs", "**858 次檢驗**"),
 ]
 
 # ══════════ (B) 舊值掃描（A8a：每出現點須帶標註詞）══════════

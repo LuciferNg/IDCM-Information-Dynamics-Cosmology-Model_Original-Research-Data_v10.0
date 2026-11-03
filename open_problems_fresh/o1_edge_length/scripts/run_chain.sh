@@ -68,6 +68,7 @@ run 16_verify_orbit_provenance     16_verify_orbit_provenance.py
 run 17_audit_true_axes             17_audit_true_axes.py
 run 18_true_orbit_closure          18_true_orbit_closure.py
 run 20_residual_mr4_mr5            20_residual_mr4_mr5.py   # MR4/MR5 解答
+run 21_residual_r1_attack          21_residual_r1_attack.py # O1R1 攻堅 (858 檢驗 + null test)
 
 # ── L2 獨立重算 / L3 文檔對賬（canonical 由 shell redirect 產生）──
 run l2_independent_verify  l2_independent_verify.py

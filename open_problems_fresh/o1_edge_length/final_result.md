@@ -44,6 +44,6 @@
 - L3 51/51 claims ｜ A8a 38/0 ｜ 身份層 5/5
 - audit 54/54 PASS（負控制 13 閘）
 
-## ⚪️ 殘餘（保留，帶可觀測觸發器）
-- **O1R1** 真 A₅ orbit 37 個角距離中其餘 36 個之 IDCM 物理身份 —— 觸發器：有算子把群角距離映射到物理量（質量譜／耦合／截面）
-- **O1R2** `cmb_cold_spot/scripts/09_healpix_simulation.py` 之 5-fold 軸修正（跨 O，已 handoff 12 個 O）—— 觸發器：上游修正該 script ⟹ 重跑 a5_nodes 生成並重算依賴節點位置之下游
+## 殘餘
+- **O1R1** 🔴 **判死：37 個角距離無 IDCM 物理身份** —— 143 個事前指定無量綱池 × 6 種物理讀法 = 858 次檢驗，**真命中 0**；Null test 2000 次 p=1.0（median 0、max 2）⟹ 全部由 δ2/δ3/δ5 × 群元素階決定，純幾何量
+- **O1R2** 🟡 **規格已備（跨 O，handoff → P4）** —— `07_r2_upstream_fix_spec.md`：上游 L69-75 faces 定義 + L86 g1 錯軸之修正代碼與三條驗收判準

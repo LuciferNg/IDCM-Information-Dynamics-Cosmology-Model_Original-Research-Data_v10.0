@@ -273,6 +273,35 @@ for M in group:
         angs.add(mp.nint(a * 10**4))
 put("group_angle_distinct_count", len(angs))
 
+# 12b. O1R1：物理讀法池規模（獨立重建，供 claim 對賬）
+_pool = {}
+_g2 = {k: 4 * sin(pi * k / 88) ** 2 for k in range(1, 45)}
+_S = sum(_g2.values())
+for _k in range(1, 45):
+    _pool[f"g{_k}/Sg"] = _g2[_k] / _S
+    _pool[f"g{_k}/gmax"] = _g2[_k] / _g2[44]
+for _k in range(1, 13):
+    _pool[f"phi^-{_k}"] = ip ** _k
+_L = [2, 1]
+for _ in range(14):
+    _L.append(_L[-1] + _L[-2])
+for _k in range(2, 14):
+    _pool[f"L{_k}/L{_k+1}"] = mpf(_L[_k]) / mpf(_L[_k + 1])
+    _pool[f"L{_k-1}/L{_k+1}"] = mpf(_L[_k - 1]) / mpf(_L[_k + 1])
+for _n, _v in (("1/60", mpf(1)/60), ("19/60", mpf(19)/60), ("41/60", mpf(41)/60),
+               ("3/60", mpf(3)/60), ("16/60", mpf(16)/60), ("1/44", mpf(1)/44),
+               ("1/16", mpf(1)/16), ("3/19", mpf(3)/19), ("16/3", mpf(16)/3),
+               ("Ngen/Nd", mpf(3)/44), ("B/Nd", mpf(4)/44)):
+    _pool[_n] = _v
+for _n, _v in (("cos(pi/5)", cos(pi/5)), ("cos(2pi/5)", cos(2*pi/5)),
+               ("cos(pi/3)", cos(pi/3)), ("cos(pi/4)", cos(pi/4)),
+               ("1/sqrt5", 1/sqrt(5)), ("2/sqrt5", 2/sqrt(5)),
+               ("cos36", cos(radians(mpf(36)))), ("sin36", sin(radians(mpf(36))))):
+    _pool[_n] = _v
+put("r1_pool_size", len(_pool))
+put("r1_read_count", 6)
+put("r1_total_checks", len(_pool) * 6)
+
 # ══════════════ IDENTITIES（兩路徑恆等）══════════════
 IDS = []
 def ident(name, a, b, tol="1e-30"):

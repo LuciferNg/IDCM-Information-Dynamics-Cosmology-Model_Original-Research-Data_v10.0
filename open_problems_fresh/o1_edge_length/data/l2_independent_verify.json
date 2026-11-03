@@ -1,6 +1,6 @@
 {
  "dps": 50,
- "n_derive_keys": 47,
+ "n_derive_keys": 50,
  "derived": {
   "input_phi": "1.6180339887498948482045868343656381177203091798058",
   "input_coldspot_ra_deg": "48.2999",
@@ -52,6 +52,9 @@
   "a5_cycle3_lengths": "[3]",
   "a5_cycle5_lengths": "[5]",
   "group_angle_distinct_count": "37",
+  "r1_pool_size": "143",
+  "r1_read_count": "6",
+  "r1_total_checks": "858",
   "id_60_eq_20x3": "60",
   "id_60_eq_12x5": "60",
   "true_orbit_nn_all_equal": "True"
