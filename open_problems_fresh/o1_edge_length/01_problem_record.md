@@ -66,6 +66,12 @@ source:  o1_edge_length scripts 01-10 (2026-08-16)
 | 10-22 | 04_audit_full.md | 全量審計報告 (10/10 script exit=0 重現 + 文檔核對 + bug 記錄) | 審計 |
 | 10-22 | scripts/12_audit_independent.py | **獨立重驗 21/21 PASS** (quaternion + mpmath dps40, 零 import 原 script; θ 三路徑差 1.1e-39°) | 驗證 |
 | 10-22 | 05_closeout.md | 階段性 closeout (T0-T6 + §4.9 落碟 + §4.10 登記面) | closeout |
+| 11-04 | scripts/13–18 | 開放問題審計 (圖論 / 真軸 / 真 orbit / 閉合重算) | 審計 |
+| 11-04 | 06_open_problems.md | 開放問題整理 10 項 + §10 核心數值表 | 記錄 |
+| 11-04 | scripts/l2_independent_verify.py | **L2 獨立重算**: 48 derived keys + 6/6 identities (mpmath dps=50, 零 import) | 驗證 |
+| 11-04 | scripts/l3_doc_crosscheck.py | **L3 文檔對賬**: 46/46 claims + A8a 36/0 + 身份層 6/6 | 驗證 |
+| 11-04 | scripts/19_audit_verify.py | **audit 34/34 PASS** (12 閘 + 負控制 9 閘全正確 FAIL) | 審計 |
+| 11-04 | 03/04/final_result/SESSION_START | 加 ⚠️ 指針 (MR1/MR2/MR3 傳播，原文保留) | 傳播 |
 
 **時序完整性:** ✅ 腳本順序 = 推導順序; 文檔寫入匹配; 無回溯污染。
 ⚠️ 4 個 md (01/02/03/final_result) mtime 全部 2026-10-15 23:34:45 = 批次搬移/touch (非逐檔寫入證據, 內容與本索引一致)。
@@ -86,6 +92,29 @@ source:  o1_edge_length scripts 01-10 (2026-08-16)
 | 20-27 | data/*.txt + 1 備份 | 2026-10-22 19:57-20:03 | 2026-10-22 | 內容核對 | ✅ 已驗 |
 
 > 增量規則: `mtime ≤ 上次 closed-out` ⟹ skip; `mtime >` ⟹ 只驗新增/改動部分。下次 closeout 沿用本表。
+
+### §檔案閉合水位 v2（2026-11-04 audit-verify 後）
+
+| 檔類 | 檔案 | 上次更新 | 上次驗 | 四數 |
+|:---|:---|:---|:---|:---|
+| 文檔 | 01/02/03/04/05/06/final_result/SESSION_START（8 份）| 2026-11-04 | 2026-11-04 | L3 46/46 claims；A8a 36/0；身份層 6/6 |
+| L1 腳本 | 13–18（6 支，本輪新增）| 2026-11-04 | 2026-11-04 | L1 6/6 byte-identical（各跑 2 次）；sanity 0 nan/inf |
+| L1 腳本 | 01–12（12 支，上輪已驗）| 2026-08-16 / 10-22 | 2026-10-22 | 水位內 skip（mtime ≤ 10-23）|
+| L2 | `l2_independent_verify.py` | 2026-11-04 | 2026-11-04 | 48 keys + 6/6 identities（dps=50，×2 identical）|
+| L3 | `l3_doc_crosscheck.py` | 2026-11-04 | 2026-11-04 | 46 claims + A8a + 身份層（×2 identical）|
+| audit | `19_audit_verify.py` | 2026-11-04 | 2026-11-04 | 34/34 PASS，FAIL 0，WARN 0（×2 identical）|
+
+**四數（2026-11-04）**：
+```
+L1    6/6    byte-identical（13-18 各跑 2 次；sanity 0 nan/inf）
+L2    48 keys + 6/6 identities（mpmath dps=50；零 import scripts / 零讀 docs）
+L3    46/46 claims ｜ A8a 36 已標註 / 0 未標註 ｜ 身份層 6/6
+audit 34/34  PASS / 0 FAIL / 0 WARN（12 閘；負控制 9 閘全正確 FAIL）
+```
+
+**負控制（§3.6 鑑別力證明）**：`--selftest` 注入後 **A1c / A2×2 / A3 / A4d / A5e / A7 / A9 / A10 共 9 閘正確 FAIL**，exit=1。
+
+**傳播（任務 2）**：跨 O 掃描真錯值（22.650938 / 37.7595 / 26.5651）**零引用** ⟹ 值層無下游需重算；身份層（MR3/MR4）已發 **12 個 handoff**（O2/O3/O4/O5/O7/O26/O136/O137/O143/O150/O182/O223）。
 
 ## 驗證路徑
 

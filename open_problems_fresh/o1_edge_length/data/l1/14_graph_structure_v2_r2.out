@@ -1,0 +1,29 @@
+短邊 (≈26.09°): 60 條
+長邊 (≈26.17°): 60 條
+短邊長範圍: 26.091319 – 26.091405
+長邊長範圍: 26.166309 – 26.166418
+
+短邊子圖 (3-fold 生成, 120°): 度數分佈 {2: 60}
+  cycle 數: 20, 長度: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+
+長邊子圖 (5-fold 生成, 72°): 度數分佈 {2: 60}
+  cycle 數: 12, 長度: [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+
+=== 圖論身份判定 ===
+n = 60, k = 4, E = 120
+vertex-transitive: ✅ (A₅ orbit, 60 個相異置換)
+edge-transitive:  ❌ (2 種邊長: 26.0914 / 26.1664, 各 60 條)
+結構: 2 個邊不相交嘅支撐子圖 —— 短邊 = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3] cycle(s), 長邊 = [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5] cycle(s)
+
+每節點: 短邊 2 條 + 長邊 2 條 = 4
+兩族邊集不相交: True
+
+=== known graph 對照 ===
+  rhombicosidodecahedron skeleton : 60V, 120E, 4-regular, **edge-transitive (單一棱長)**
+      → ✗ 本圖有 2 種棱長 ⟹ 唔同構 (本圖係 A₅ 對一般位置點之 orbit graph)
+  truncated icosahedron (C60)     : 60V, 90E, 3-regular  → ✗
+  dodecahedron                    : 20V, 30E, 3-regular  → ✗
+  A₅ Cayley graph (12 生成元)     : 60V, 360E, 12-reg    → ✗
+  ⟹ 本圖 = A₅ 對 S² 一般位置點嘅 orbit graph (60 = |A₅|)
+     圖論意義候選: 2 個 Hamiltonian cycle 之並 (double-cycle / 雙環結構)
+

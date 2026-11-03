@@ -60,6 +60,18 @@ run 10_delta_group_word   10_delta_group_word.py
 run 11_audit_fix_theta_field 11_audit_fix_theta_field.py   # ⚠️ 必須在 07 之後
 run 12_audit_independent     12_audit_independent.py
 
+# ── 開放問題審計層 (2026-11-04) ──
+run 13_open_problem_graph_identity 13_open_problem_graph_identity.py
+run 14_graph_structure_v2          14_graph_structure_v2.py
+run 15_verify_cycle_axis           15_verify_cycle_axis.py
+run 16_verify_orbit_provenance     16_verify_orbit_provenance.py
+run 17_audit_true_axes             17_audit_true_axes.py
+run 18_true_orbit_closure          18_true_orbit_closure.py
+
+# ── L2 獨立重算 / L3 文檔對賬（canonical 由 shell redirect 產生）──
+run l2_independent_verify  l2_independent_verify.py
+run l3_doc_crosscheck      l3_doc_crosscheck.py
+
 echo "=============================================================================="
 if [ "$EXECUTE" -eq 1 ]; then
   echo "全部腳本執行完畢。核對要點:"
@@ -67,6 +79,6 @@ if [ "$EXECUTE" -eq 1 ]; then
   echo "  · 11_audit_fix        → theta_formula=26.09135714 (修正 07 bug)"
   echo "  · 12_audit_independent → RESULT: 21/21 PASS"
 else
-  echo "DRY-RUN 完畢 — 以上 12 支腳本。加 --execute 真跑。"
+  echo "DRY-RUN 完畢 — 以上 20 支腳本。加 --execute 真跑。"
 fi
 echo "=============================================================================="

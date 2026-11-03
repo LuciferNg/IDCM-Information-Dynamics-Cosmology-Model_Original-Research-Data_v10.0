@@ -1,0 +1,22 @@
+L2 完成: 43 derived keys, 6 identities
+  coldspot_delta3_deg = 15.108515743684968964872998351149267401237708855848
+  theta_120_deg = 26.091357144484630238512571372759049279577580499287
+  coldspot_delta5_true_deg = 26.092793263298963934990114593451424904238416848079
+  old_axis_to_true_face_min_deg = 26.565051177077989351572193720453294671204214299645
+  axis_3_5_angle_deg = 37.377368140649695642857138494937517570095047381872
+  true_orbit_nn_deg = 19.468188878198238229786282363710142588863851009765
+  a5_nodes_nn_mean_deg = 26.091345605049524771078956352089295241976360592934
+  true_group_size = 60
+  a5_cycle3_count = 20
+  a5_cycle5_count = 12
+  a5_nodes_delta3_distinct_count = 15
+  true_orbit_delta3_distinct_count = 1
+  group_angle_distinct_count = 37
+[PASS] theta 兩式等價: diff=0.0
+[PASS] 60 = 20×3: diff=0.0
+[PASS] 60 = 12×5: diff=0.0
+[PASS] 真 orbit size = 20×3: diff=0.0
+[PASS] cycle3 × 3 = 節點數: diff=0.0
+[PASS] cycle5 × 5 = 節點數: diff=0.0
+IDENTITIES: 6/6
+JSON → /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o1_edge_length/data/l2_independent_verify.json

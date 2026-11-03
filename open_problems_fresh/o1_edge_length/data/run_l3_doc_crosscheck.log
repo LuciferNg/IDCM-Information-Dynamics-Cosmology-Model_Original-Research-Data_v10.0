@@ -1,0 +1,80 @@
+==============================================================================
+L3 文檔 claim 對賬（期望值只來自 L2）
+==============================================================================
+[PASS] 06_open_problems.md: coldspot_delta3_deg = 15.108515743685 (L2=15.1085157437, mode=rel, tol=1e-6)
+[PASS] 06_open_problems.md: coldspot_delta5_true_deg = 26.092793263299 (L2=26.0927932633, mode=rel, tol=1e-6)
+[PASS] 06_open_problems.md: theta_120_deg = 26.091357144485 (L2=26.0913571445, mode=rel, tol=1e-6)
+[PASS] 06_open_problems.md: axis_3_5_angle_deg = 37.377368140650 (L2=37.3773681406, mode=rel, tol=1e-6)
+[PASS] 06_open_problems.md: old_axis_to_true_face_min_deg = 26.565051177 (L2=26.5650511771, mode=rel, tol=1e-6)
+[PASS] 06_open_problems.md: old_axis_to_vertex_min_deg = 10.8123 (L2=10.8123169636, mode=rel, tol=1e-5)
+[PASS] 06_open_problems.md: true_orbit_nn_deg = 19.468188878198 (L2=19.4681888782, mode=rel, tol=1e-6)
+[PASS] 06_open_problems.md: d3_plus_d5_true_deg = 41.201309007 (L2=41.201309007, mode=rel, tol=1e-6)
+[PASS] 06_open_problems.md: d3_plus_d5_oldaxis_deg = 37.759454 (L2=37.75945389, mode=rel, tol=1e-6)
+[PASS] 06_open_problems.md: a5_nodes_nn_mean_deg = 26.091345605050 (L2=26.091345605, mode=rel, tol=1e-6)
+[PASS] 06_open_problems.md: 20 個 3-cycle / 12 個 5-cycle (L2 c3=20, c5=12)
+[PASS] 06_open_problems.md: true_group_size = 60 (L2=60.0, mode=abs, tol=0)
+[PASS] 06_open_problems.md: a5_nodes_delta3_cluster_count = 4 (L2=4.0, mode=abs, tol=0)
+[PASS] 06_open_problems.md: group_angle_distinct_count = 37 (L2=37.0, mode=abs, tol=0)
+[PASS] 06_open_problems.md: dodeca_edge_angle_deg = 41.8103148957786 (L2=41.8103148958, mode=rel, tol=1e-6)
+[PASS] 06_open_problems.md: a5_short_edge_count = 60 (L2=60.0, mode=abs, tol=0)
+[PASS] 06_open_problems.md: a5_cycle3_count = 20 (L2=20.0, mode=abs, tol=0)
+[PASS] 06_open_problems.md: a5_cycle5_count = 12 (L2=12.0, mode=abs, tol=0)
+[PASS] 02_results.md: a5_nodes_nn_mean_deg = 26.091346 (L2=26.091345605, mode=rel, tol=1e-6)
+[PASS] 02_results.md: theta_120_deg = 26.091357 (L2=26.0913571445, mode=rel, tol=1e-6)
+[PASS] 02_results.md: coldspot_delta3_deg = 15.1085 (L2=15.1085157437, mode=rel, tol=1e-4)
+[PASS] 03_delta_closure.md: coldspot_delta3_deg = 15.108516 (L2=15.1085157437, mode=rel, tol=1e-6)
+[PASS] 03_delta_closure.md: axis_3_5_angle_deg = 37.3774 (L2=37.3773681406, mode=rel, tol=1e-5)
+[PASS] 03_delta_closure.md: coldspot_delta5_true_deg = 26.09279326 (L2=26.0927932633, mode=rel, tol=1e-6)
+[PASS] 03_delta_closure.md: d3_plus_d5_true_deg = 41.201309 (L2=41.201309007, mode=rel, tol=1e-5)
+[PASS] 01_problem_record.md: coldspot_delta3_deg = 15.108515744 (L2=15.1085157437, mode=rel, tol=1e-6)
+[PASS] 01_problem_record.md: coldspot_delta5_true_deg = 26.09279326 (L2=26.0927932633, mode=rel, tol=1e-6)
+[PASS] 01_problem_record.md: a5_nodes_nn_mean_deg = 26.091346 (L2=26.091345605, mode=rel, tol=1e-6)
+[PASS] 01_problem_record.md: theta_120_deg = 26.091357 (L2=26.0913571445, mode=rel, tol=1e-6)
+[PASS] 01_problem_record.md: true_orbit_nn_deg = 19.4682 (L2=19.4681888782, mode=rel, tol=1e-4)
+[PASS] 05_closeout.md: old_axis_to_true_face_min_deg = 26.5651 (L2=26.5650511771, mode=rel, tol=1e-4)
+[PASS] 05_closeout.md: coldspot_delta5_true_deg = 26.09279326 (L2=26.0927932633, mode=rel, tol=1e-6)
+[PASS] 05_closeout.md: true_orbit_nn_deg = 19.4682 (L2=19.4681888782, mode=rel, tol=1e-4)
+[PASS] 05_closeout.md: d3_plus_d5_true_deg = 41.2013 (L2=41.201309007, mode=rel, tol=1e-4)
+[PASS] SESSION_START.md: coldspot_delta5_true_deg = 26.09279326 (L2=26.0927932633, mode=rel, tol=1e-6)
+[PASS] SESSION_START.md: true_orbit_nn_deg = 19.4682 (L2=19.4681888782, mode=rel, tol=1e-4)
+[PASS] SESSION_START.md: old_axis_to_true_face_min_deg = 26.565 (L2=26.5650511771, mode=rel, tol=1e-4)
+[PASS] SESSION_START.md: d3_plus_d5_true_deg = 41.2013 (L2=41.201309007, mode=rel, tol=1e-4)
+[PASS] final_result.md: theta_120_deg = 26.0913571445 (L2=26.0913571445, mode=rel, tol=1e-6)
+[PASS] final_result.md: a5_nodes_nn_mean_deg = 26.091346 (L2=26.091345605, mode=rel, tol=1e-6)
+[PASS] final_result.md: coldspot_delta5_true_deg = 26.09279326 (L2=26.0927932633, mode=rel, tol=1e-6)
+[PASS] final_result.md: d3_plus_d5_true_deg = 41.201309 (L2=41.201309007, mode=rel, tol=1e-5)
+[PASS] final_result.md: true_orbit_nn_deg = 19.468188878198 (L2=19.4681888782, mode=rel, tol=1e-6)
+[PASS] 04_audit_full.md: a5_nodes_nn_mean_deg = 26.091346 (L2=26.091345605, mode=rel, tol=1e-6)
+[PASS] 04_audit_full.md: coldspot_delta5_true_deg = 26.09279326 (L2=26.0927932633, mode=rel, tol=1e-6)
+[PASS] 04_audit_full.md: d3_plus_d5_true_deg = 41.201309 (L2=41.201309007, mode=rel, tol=1e-5)
+
+==============================================================================
+A8a 舊值標註掃描（每出現點須帶標註詞）
+==============================================================================
+舊值出現 36 處：已標註 36、未標註 0
+
+==============================================================================
+(C) 身份層掃描（值不變、斷言已假 ⟹ 短語出現處 ±3 行須有標註）
+==============================================================================
+身份短語出現 6 處：已標註 6、未標註 0
+
+==============================================================================
+逐檔命中率
+==============================================================================
+  01_problem_record.md       5/5  100.0%  ✅
+  02_results.md              3/3  100.0%  ✅
+  03_delta_closure.md        4/4  100.0%  ✅
+  04_audit_full.md           3/3  100.0%  ✅
+  05_closeout.md             4/4  100.0%  ✅
+  06_open_problems.md        18/18  100.0%  ✅
+  SESSION_START.md           4/4  100.0%  ✅
+  final_result.md            5/5  100.0%  ✅
+
+磁碟 doc 數 = 8；有 claim 的 doc 數 = 8
+無 claim 的 doc：無
+
+==============================================================================
+L3 CLAIMS: 46/46 PASS   FAIL=0
+A8a: 已標註 36 / 未標註 0
+(C) 身份層: 已標註 6 / 未標註 0
+==============================================================================

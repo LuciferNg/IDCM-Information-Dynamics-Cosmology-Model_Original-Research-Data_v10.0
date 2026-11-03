@@ -1,0 +1,42 @@
+節點數: 60
+
+度數分佈: {np.int64(4): np.int64(60)}
+邊數: 120
+邊長種類: [np.float64(26.0913), np.float64(26.0914), np.float64(26.1663), np.float64(26.1664)]
+連通分量大小: 60 (n=60)
+
+圖譜 (eigenvalue: 重數):
+    -2.618034: 8
+    -2.477352: 5
+    -2.236068: 4
+         -1.0: 4
+    -0.381966: 8
+         -0.0: 6
+     0.551929: 5
+          1.0: 4
+     1.381966: 3
+     2.236068: 4
+     2.925423: 5
+     3.618034: 3
+          4.0: 1
+   trace (頂點數) = -0.000000  = 60
+   Σλ² (2×邊數)  = 239.999993  = 480
+
+A₅ 群大小: 60
+相異置換數: 60
+orbit of node0: 60 (60 = vertex-transitive)
+edge-transitive? 邊集在群作用下: 1 種
+
+=== 圖論身份判定 ===
+度數 4, 邊數 120, 連通 60/60
+n=60, k=4 ⟹ 邊數 120
+候選 known graphs:
+  · 十二面體 flag graph (60 flags): degree 4? — dodecahedron 有 20V/30E/12F
+      flags = 20×3 (vertex 有 3 面) = 60 ✓; 但 flag 鄰接通常 3 (唔係 4)
+  · truncated icosahedron (C60 buckyball): 60V, degree 3 — 唔符 (degree 4)
+  · icosidodecahedron: 30V, degree 4 — 唔符 (n=60)
+  · rhombicosidodecahedron: 60V, degree 4 ✓✓ — 但本題節點係 A₅ orbit of generic point
+      (一般位置 orbit = 60 = |A₅|), 而 rhombicosidodecahedron 頂點係 orbit of specific點
+  · A₅ Cayley graph (生成集 12 元素): 60V, degree 12 — 唔符
+  · 一般位置 orbit 圖 = "orbit graph" of A5 acting on S²
+

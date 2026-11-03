@@ -120,3 +120,62 @@ g1 = 繞真面中心轉 72°                : 保持 20/20 頂點 ✅
 - MR1–MR5 係 **2026-11-04 本輪 audit 新發現**；舊文檔（02_results / 03_delta_closure / 04_audit_full / 05_closeout）當時**唔知**呢啲問題，保留原樣作時序歷史。
 - `05_closeout.md` §殘留表「零結構性缺口」之判定**已被本文檔取代**：MR1–MR3 屬結構性缺口（見 05 檔尾 ⚠️ cross-reference 附註）。
 - 修正工具：`scripts/13`–`18`（圖論 / 真軸 / 真 orbit / 閉合重算）。
+
+---
+
+## §10 核心數值表（2026-11-04 L2 獨立重算，mpmath dps=50）
+
+> 下表全部由 `scripts/l2_independent_verify.py` 由**原始輸入**（dodecahedron 幾何定義 + `a5_nodes.txt` 座標）獨立算出，零 import 13–18、零讀 docs。L2 JSON：`data/l2_independent_verify.json`。
+
+### §10.1 幾何基元（INPUTS → DERIVE）
+
+| 量 | 值（度） | L2 key |
+|:---|:---|:---|
+| dodecahedron 邊長角 | **41.8103148957786** | `dodeca_edge_angle_deg` |
+| 頂點數 / 真面中心數 | 20 / **12** | `input_vertex_count` / `true_face_count` |
+| 頂點→最近真面中心（= 3-5 軸角）| **37.377368140650** | `axis_3_5_angle_deg` |
+| 舊軸 `(0,±1,±φ)` → 最近真面中心 | **26.565051177** | `old_axis_to_true_face_min_deg` |
+| 舊軸 `(0,±1,±φ)` → 最近頂點 | **10.8123** | `old_axis_to_vertex_min_deg` |
+
+### §10.2 冷斑相關
+
+| 量 | 值（度） | L2 key | 判定 |
+|:---|:---|:---|:---|
+| δ3（到最近頂點）| **15.108515743685** | `coldspot_delta3_deg` | ✅ 正確 |
+| δ5（到最近**真** 5-fold 軸）| **26.092793263299** | `coldspot_delta5_true_deg` | 真值 |
+| δ5（舊 `(0,±1,±φ)` 定義）| 22.650938 | `coldspot_delta5_oldaxis_deg` | ❌ 作廢 |
+| δ3 + δ5（真）| **41.201309007** | `d3_plus_d5_true_deg` | ❌ 唔共面 |
+| δ3 + δ5（舊軸）| 37.759454 | `d3_plus_d5_oldaxis_deg` | ❌ 作廢 |
+| θ = arccos(cos²δ3 − sin²δ3/2) | **26.091357144485** | `theta_120_deg` | ✅ 數學正確 |
+
+### §10.3 邊長 / orbit 身份
+
+| 對象 | 最近鄰（度）| degree | L2 key |
+|:---|:---|:---:|:---|
+| 現存 `a5_nodes.txt` | **26.091345605050**（4 群）| 4 | `a5_nodes_nn_mean_deg` |
+| **真 A₅ orbit** | **19.468188878198** | **3** | `true_orbit_nn_deg` |
+| 真 orbit 第二殼層（120° 旋轉距離）| 26.091357 | — | `theta_120_deg` |
+
+- 真 orbit δ3 相異值數 = **1**（`true_orbit_delta3_distinct_count`）；現存 a5_nodes δ3 = **4 群**（14.1546 / 15.1085 / 16.3894 / 33.4081，`a5_nodes_delta3_cluster_count` = 4；1e-6 精度下 15 個 distinct 值，因 txt 只存 4 位小數）
+- 真 A₅ 群大小 = **60**（`true_group_size`）；g1（繞真面中心 72°）保持 **20/20** 頂點
+
+### §10.4 圖結構（現存 a5_nodes）
+
+| 量 | 值 | L2 key |
+|:---|:---|:---|
+| 短邊數 / 長邊數 | **60 / 60** | `a5_short_edge_count` / `a5_long_edge_count` |
+| 3-cycle 數（長度）| **20**（全 3）| `a5_cycle3_count` |
+| 5-cycle 數（長度）| **12**（全 5）| `a5_cycle5_count` |
+| 恆等 | 60 = 20×3 = 12×5 ✅ | `id_60_eq_20x3` / `id_60_eq_12x5` |
+| 真 A₅ 群角距離相異值 | **37** | `group_angle_distinct_count` |
+
+### §10.5 L2 恆等式（6/6）
+
+```
+theta 兩式等價        diff = 0.0
+60 = 20×3             diff = 0.0
+60 = 12×5             diff = 0.0
+真 orbit size = 60     diff = 0.0
+cycle3 × 3 = 60        diff = 0.0
+cycle5 × 5 = 60        diff = 0.0
+```
