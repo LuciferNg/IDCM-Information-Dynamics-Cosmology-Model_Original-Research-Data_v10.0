@@ -173,3 +173,16 @@ scripts/00_verification_check.py          ✅ 完整核對 (69/69 PASS)
 docs/02_verdict.md                       ✅ 完整分析報告
 data/01-09.json                          ✅ 全部結果
 ```
+
+---
+
+## ⚠️ P6 handoff 影響傳播（2026-10-24，append-only 附註）
+
+來源：O257 → P6（M_comp「0.051% 閉合」降級**量級 ±3%**：1/76 修正後驗、M_cal 係 PDG 反推 ⟹ 三重 fit 循環）
+＋ M4 → P6（**A 譜身份 negative**：13104 組合 0 命中、密度 5.21%）。
+重算基準：P6 `docs/13_handoff_impact_recalc.md` + `scripts/10`（mpmath 40-digit）。
+
+- **本 O（M_comp 第一性原理）受直接影響**：docs/02_verdict 嘅 **0.051% 精度聲稱降級為量級 ±3%**——M_comp = M_pl·10^-(1/γ₆−1/76) 主項 1/γ₆ 保留（量級 operator），1/76 修正層係後驗（O257 R1-R6 falsified）。
+- **docs/02 用嘅 m₃ = (γ₆v)²/M_comp 係已否證路線**（P6 docs/02 §1 判 fail：1.6e-7 eV）；P6 現行結構式 = **m = A·γ_eff²，A = v_SM²/M_comp×1e9 = 1.64337 eV/γ²**，m₃ = 0.0536815 ± 3% eV。
+- Σm：docs/02 嘅 0.0971 → **0.0973116 ± 3% eV**（v_SM）。
+- 下游：o71/o86/o209/o237/P6 已同步；M4 已接手 A 譜身份攻堅。
