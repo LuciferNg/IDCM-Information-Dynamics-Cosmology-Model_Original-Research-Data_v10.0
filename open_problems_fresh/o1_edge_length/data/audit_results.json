@@ -1,7 +1,7 @@
 {
  "mode": "normal",
- "pass": 37,
- "fail": 2,
+ "pass": 38,
+ "fail": 1,
  "warn": 0,
  "rows": [
   [
@@ -181,13 +181,13 @@
   ],
   [
    "FAIL",
-   "A12a 工作區 vs HEAD 零差異",
-   "M open_problems_fresh/o1_edge_length/data/audit_results.json\n D open_problems_fresh/o1_edge_length/data/audit_results_se"
+   "A12a 工作區 vs HEAD 零差異（排除審計自身產物）",
+   " M open_problems_fresh/o1_edge_length/scripts/19_audit_verify.py"
   ],
   [
-   "FAIL",
+   "PASS",
    "A12b 追蹤檔全在磁碟（無缺失）",
-   "缺失 ['open_problems_fresh/o1_edge_length/data/audit_results_selftest.json', 'open_problems_fresh/o1_edge_length/data/l1/audit_results_selftest.json']"
+   "72 檔全在"
   ],
   [
    "PASS",

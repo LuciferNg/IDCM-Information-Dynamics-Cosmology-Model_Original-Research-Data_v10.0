@@ -214,8 +214,13 @@ if not _git_ok:
 else:
     O1REL = "open_problems_fresh/o1_edge_length"
     st, _ = _git("status", "--short", "--", O1REL)
+    # 排除審計自身產物（每次跑必變 ⟹ 自我指涉假 FAIL；skill 陷阱 12 同族）
+    SELF_OUT = ("audit_results.json", "run_19_audit_verify.log", "run_19_selftest.log",
+                "audit_results_selftest.json")
+    st = "\n".join(l for l in st.splitlines() if not any(x in l for x in SELF_OUT))
     if MODE: st = st + "\n M inject"
-    chk("A12a 工作區 vs HEAD 零差異", st == "", st[:120] if st else "乾淨")
+    chk("A12a 工作區 vs HEAD 零差異（排除審計自身產物）", st.strip() == "",
+        st[:120] if st.strip() else "乾淨")
     tracked, _ = _git("ls-files", "--", O1REL)
     tl = [x for x in tracked.splitlines() if x]
     missing = [x for x in tl if not os.path.exists(os.path.join(REPO, x))]
