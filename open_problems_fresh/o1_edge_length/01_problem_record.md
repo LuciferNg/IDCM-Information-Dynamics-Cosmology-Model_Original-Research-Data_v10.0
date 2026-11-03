@@ -199,15 +199,15 @@ audit 35/35  PASS / 0 FAIL / 0 WARN（19 支 NN 全覆蓋；負控制 9 閘全�
 ### 1. 四數（本輪全鏈重跑，非引用舊輪）
 
 ```
-L1    18/18   byte-identical（scripts 01-10, 12-18, 20 各跑兩次；11 豁免見下）
-L2    53 keys（47 derived + 6 input）+ 8/8 identities（mpmath dps=50）
-L3    51/51 claims ｜ A8a 38 已標註 / 0 未標註 ｜ 身份層 5/5
-audit 54/54   PASS / 0 FAIL / 0 WARN（負控制 13 閘）
+L1    19/19   byte-identical（scripts 01-10, 12-18, 20, 21 各跑兩次；11 豁免見下）
+L2    56 keys（50 derived + 6 input）+ 8/8 identities（mpmath dps=50）
+L3    56/56 claims ｜ A8a 38 已標註 / 0 未標註 ｜ 身份層 5/5（9 份 doc 全覆蓋）
+audit 55/55   PASS / 0 FAIL / 0 WARN（負控制 13 閘；20 支 NN 全覆蓋）
 ```
 
 **L1 豁免 1 支（A1f 閘記錄）**：`11_audit_fix_theta_field.py` 係一次性資料修正工具，其備份檔名含
 timestamp ⟹ 每次跑輸出不同 ⟹ 不滿足 byte-identical；其修正結果已由 `12_audit_independent.py` 覆蓋。
-**L1 分母 = 磁碟 19 − 豁免 1 = 18**（A1c 閘斷言兩側相等）。
+**L1 分母 = 磁碟 20 − 豁免 1 = 19**（A1c 閘斷言兩側相等）。
 
 ### 2. 結論（只列最終式）
 

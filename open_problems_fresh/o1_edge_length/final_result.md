@@ -39,10 +39,10 @@
 詳見 `06_open_problems.md` §10；register `O1/MR1`–`O1/MR5`（全 closed）。
 
 ## 驗證（終態，全鏈重跑）
-- L1 18/18 byte-identical（11 豁免：一次性修正工具備份名含 timestamp ⟹ 非確定性）
-- L2 53 keys（47 derived + 6 input）+ 8/8 identities
-- L3 51/51 claims ｜ A8a 38/0 ｜ 身份層 5/5
-- audit 54/54 PASS（負控制 13 閘）
+- L1 19/19 byte-identical（11 豁免：一次性修正工具備份名含 timestamp ⟹ 非確定性）
+- L2 56 keys（50 derived + 6 input）+ 8/8 identities
+- L3 56/56 claims ｜ A8a 38/0 ｜ 身份層 5/5（9 份 doc）
+- audit 55/55 PASS（負控制 13 閘；20 支 NN 全覆蓋）
 
 ## 殘餘
 - **O1R1** 🔴 **判死：37 個角距離無 IDCM 物理身份** —— 143 個事前指定無量綱池 × 6 種物理讀法 = 858 次檢驗，**真命中 0**；Null test 2000 次 p=1.0（median 0、max 2）⟹ 全部由 δ2/δ3/δ5 × 群元素階決定，純幾何量
