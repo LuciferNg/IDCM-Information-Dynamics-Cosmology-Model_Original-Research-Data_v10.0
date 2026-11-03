@@ -1,7 +1,7 @@
 {
  "mode": "normal",
- "pass": 39,
- "fail": 0,
+ "pass": 38,
+ "fail": 1,
  "warn": 0,
  "rows": [
   [
@@ -117,17 +117,17 @@
   [
    "PASS",
    "A5b L3 claims 全過",
-   "49/49"
+   "51/51"
   ],
   [
    "PASS",
    "A5c A8a 舊值零未標註",
-   "39/39"
+   "38/38"
   ],
   [
    "PASS",
    "A5d 身份層零未標註",
-   "6/6"
+   "4/4"
   ],
   [
    "PASS",
@@ -180,9 +180,9 @@
    "state=closed"
   ],
   [
-   "PASS",
+   "FAIL",
    "A12a 工作區 vs HEAD 零差異（排除審計自身產物）",
-   "乾淨"
+   "M open_problems_fresh/o1_edge_length/data/l3_doc_crosscheck.json\n M open_problems_fresh/o1_edge_length/data/run_l3_doc_c"
   ],
   [
    "PASS",
@@ -192,7 +192,7 @@
   [
    "PASS",
    "A12c final_result 關鍵歷史內容無丟失",
-   "5/5 全在"
+   "8/8 全在"
   ],
   [
    "PASS",

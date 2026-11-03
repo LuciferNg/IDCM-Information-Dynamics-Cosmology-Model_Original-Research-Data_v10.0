@@ -112,6 +112,9 @@ CLAIMS = [
     ("06_open_problems.md", "coldspot_delta2_deg", "9.7340944390991", "1e-6", "rel", "δ2（冷斑到最近 **2-fold 邊中點軸**）"),
     ("06_open_problems.md", "mr4_2delta2_deg", "19.4681888781982", "1e-6", "rel", "2δ2（= 真 orbit 最近鄰 = 180° 旋轉角距離）"),
     ("06_open_problems.md", "input_edge_axis_count", "30", "0", "abs", "邊中點軸數（2-fold）"),
+    # ── final_result.md 重寫後（最終態）
+    ("final_result.md", "coldspot_delta2_deg", "9.7340944390991", "1e-6", "rel", "δ2 = 9.7340944390991°"),
+    ("final_result.md", "d3_plus_d5_oldaxis_deg", "37.7595", "1e-4", "rel", "δ3+δ5 = 37.7595° 錯"),
 ]
 
 # ══════════ (B) 舊值掃描（A8a：每出現點須帶標註詞）══════════

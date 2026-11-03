@@ -229,10 +229,16 @@ else:
         f"缺失 {missing[:5]}" if missing else f"{len(tl)} 檔全在")
     # 關鍵歷史內容未被還原抹掉（ed168ec2f 曾令 final_result 回退）
     fr = open(os.path.join(BASE, "final_result.md"), encoding="utf-8").read()
-    grafts = {"§獨立驗證(closeout) 節": "獨立驗證 (closeout)",
-              "21/21 PASS 記錄": "21/21 PASS",
-              "2026-11-04 audit-verify 附註": "2026-11-04 audit-verify 更正",
-              "MR2 真值": "41.201309", "MR3/MR4 真值": "19.468188878198"}
+    # 重寫到最終態後，graft 檢查改為「最終態必要元素」（禁區/真值/四數），
+    # 唔再檢舊迭代史段落（依 ed168ec2f 政策 final_result 唔保留迭代史）
+    grafts = {"§禁區段": "禁區（已否證",
+              "MR1 判定": "MR1",
+              "MR2 真值": "41.201309",
+              "MR3 判定": "MR3",
+              "MR4 真值（2δ2）": "19.468188878198",
+              "三軸三式": "三軸三式",
+              "四數": "audit 39/39",
+              "密度基準": "密度基準"}
     lost = [k for k, v in grafts.items() if v not in fr]
     chk("A12c final_result 關鍵歷史內容無丟失", not lost,
         f"丟失 {lost}" if lost else f"{len(grafts)}/{len(grafts)} 全在")

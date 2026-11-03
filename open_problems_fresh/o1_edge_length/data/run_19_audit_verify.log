@@ -23,9 +23,9 @@ O1/edge-length 全鏈審計
 [PASS] A4d L2 identity_all_ok  
 [PASS] A4e L2 canonical log 存在  
 [PASS] A5a L3 JSON 存在  
-[PASS] A5b L3 claims 全過  49/49
-[PASS] A5c A8a 舊值零未標註  39/39
-[PASS] A5d 身份層零未標註  6/6
+[PASS] A5b L3 claims 全過  51/51
+[PASS] A5c A8a 舊值零未標註  38/38
+[PASS] A5d 身份層零未標註  4/4
 [PASS] A5e L3 覆蓋分母 > 0  8 docs
 [PASS] A6a 逐檔命中率 100%  8 docs
 [PASS] A6b doc 分母 == 磁碟 doc 數  8 vs 8
@@ -36,12 +36,13 @@ O1/edge-length 全鏈審計
 [PASS] A10 產物時序（log ≥ producer）  7 支全通過
 [PASS] A11 三份狀態皆可讀  {'01_problem_record.md': 'closed(block)', 'final_result.md': '🟢(line)', 'SESSION_START.md': '🟢(line)'}
 [PASS] A11b 01 機器塊 state = closed  state=closed
-[PASS] A12a 工作區 vs HEAD 零差異（排除審計自身產物）  乾淨
+[FAIL] A12a 工作區 vs HEAD 零差異（排除審計自身產物）  M open_problems_fresh/o1_edge_length/data/l3_doc_crosscheck.json
+ M open_problems_fresh/o1_edge_length/data/run_l3_doc_c
 [PASS] A12b 追蹤檔全在磁碟（無缺失）  72 檔全在
-[PASS] A12c final_result 關鍵歷史內容無丟失  5/5 全在
+[PASS] A12c final_result 關鍵歷史內容無丟失  8/8 全在
 [PASS] A12d 內容回退 ≤ 已知白名單且歷史內容完整  回退 1 次（已知 1：ed168ec2f policy 移除 conclusion-history 鏡像塊，正文完整 ✅）
 
 ==============================================================================
-AUDIT: PASS=39  FAIL=0  WARN=0
+AUDIT: PASS=38  FAIL=1  WARN=0
 ==============================================================================
 JSON → /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o1_edge_length/data/audit_results.json
