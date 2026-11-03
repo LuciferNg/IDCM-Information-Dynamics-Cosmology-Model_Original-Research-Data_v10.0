@@ -78,3 +78,10 @@ S-duality: γ₆ × 1/γ₆ = 1
 
 結論: O66 檔案已還原至純 O66 內容, 驗證 script 為誠實計算版本, 69/69 PASS
 ```
+
+---
+
+## ⚠️ P6 handoff 影響傳播（2026-10-24，append-only 指針）
+
+O257（M_comp 0.051%→**量級 ±3%**）＋ M4（**A 譜身份 negative**）⟹ 文中質量數字精度：絕對值 ±3%、Δm² ±6%、比值（A cancel）精確。
+基準：P6 `docs/13_handoff_impact_recalc.md`。下文補充各檔具體影響。

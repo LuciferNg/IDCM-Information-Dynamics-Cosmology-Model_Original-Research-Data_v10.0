@@ -69,3 +69,13 @@ docs/04_generation_chain.md（★質量差源頭生成鏈，新權威）
 docs/05_blind_test_desi.md（★盲測 + DESI DR2 更新，Σm_ν 模型依賴）
 docs/06_two_power_family.md（★2 冪家族統一 + 1456 降級 + 實驗交叉）
 docs/07_sumnu_structural.md（★Σm_ν 第一性原理結構閉式，零 ΛCDM 依賴）
+
+---
+
+## ⚠️ P6 handoff 影響傳播（2026-10-24，append-only 指針）
+
+O257（M_comp 0.051%→**量級 ±3%**）＋ M4（**A 譜身份 negative**）⟹ 文中質量數字精度：絕對值 ±3%、Δm² ±6%、比值（A cancel）精確。
+基準：P6 `docs/13_handoff_impact_recalc.md`。下文補充各檔具體影響。
+- **本檔 m₃ = (γ₆×v)²/M_comp = 0.053586 eV 係已否證形式**（P6 docs/02 §1 判 fail：1.6e-7 eV）；O49 生成鏈現行式 = **m = A·γ_eff²（A=1.64337 eV/γ², v_SM）**，m₃ = **0.0536815 ± 3% eV**、m₁ = **0.0209452 ± 3%**、m₂ = **0.0226848 ± 3%**。
+- **Σm = 0.097139 → 0.0973116 ± 3% eV**（v_SM）。
+- γ_eff 干涉角結構（cos π/4、cos π/5）**不變且精確**（A cancel）。
