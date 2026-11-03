@@ -1,0 +1,2445 @@
+{
+ "new_claims": [
+  {
+   "doc": "01_problem_record.md",
+   "claim": "6.2116e-10",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "6.2116238",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "0.0227186",
+   "key": "Omega_b_h2",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "0.0227185937",
+   "key": "Omega_b_h2",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "2.456846e-5",
+   "key": "D_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "9.3843e-6",
+   "key": "He3_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "9.384318e-6",
+   "key": "He3_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "1.6229e-10",
+   "key": "Li7_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "0.142618",
+   "key": "n_over_p",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "0.2496",
+   "key": "Yp",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "0.249633",
+   "key": "Yp",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "16/3",
+   "key": "ratio_DM_b",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "3/19",
+   "key": "ratio_b_m",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "41/60",
+   "key": "Omega_L",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "67.407112",
+   "key": "H0_cmb",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "67.423",
+   "key": "H0_BBN_O5-3",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "0.0165898559",
+   "key": "delta",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "4.9724",
+   "key": "Omega_b_mass",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "0.154508",
+   "key": "eps",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "0.0625",
+   "key": "kappa",
+   "status": "PASS"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "claim": "1.618033",
+   "key": "phi",
+   "status": "PASS"
+  },
+  {
+   "doc": "03_first_results.md",
+   "claim": "6.2116×10⁻¹⁰",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "03_first_results.md",
+   "claim": "0.0227186",
+   "key": "Omega_b_h2",
+   "status": "PASS"
+  },
+  {
+   "doc": "03_first_results.md",
+   "claim": "2.457×10⁻⁵",
+   "key": "D_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "03_first_results.md",
+   "claim": "0.142618",
+   "key": "n_over_p",
+   "status": "PASS"
+  },
+  {
+   "doc": "03_first_results.md",
+   "claim": "0.14262",
+   "key": "n_over_p",
+   "status": "PASS"
+  },
+  {
+   "doc": "03_first_results.md",
+   "claim": "0.2496",
+   "key": "Yp",
+   "status": "PASS"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "claim": "6.2116e-10",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "claim": "6.2116×10⁻¹⁰",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "claim": "1.6229e-10",
+   "key": "Li7_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "claim": "0.14262",
+   "key": "n_over_p",
+   "status": "PASS"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "claim": "0.2496",
+   "key": "Yp",
+   "status": "PASS"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "claim": "0.67407112",
+   "key": "h_cmb",
+   "status": "PASS"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "claim": "0.674071",
+   "key": "h_cmb",
+   "status": "PASS"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "claim": "0.309017",
+   "key": "two_eps",
+   "status": "PASS"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "claim": "0.845492",
+   "key": "one_minus_eps",
+   "status": "PASS"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "claim": "0.154508",
+   "key": "eps",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "6.2116e-10",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "6.2116×10⁻¹⁰",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "6.2116238",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "0.0227186",
+   "key": "Omega_b_h2",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "0.0227185937",
+   "key": "Omega_b_h2",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "2.457×10⁻⁵",
+   "key": "D_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "1.623×10⁻¹⁰",
+   "key": "Li7_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "0.142618",
+   "key": "n_over_p",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "0.14262",
+   "key": "n_over_p",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "0.2496",
+   "key": "Yp",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "16/3",
+   "key": "ratio_DM_b",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "3/19",
+   "key": "ratio_b_m",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "41/60",
+   "key": "Omega_L",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "19/60",
+   "key": "Omega_m",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "67.407112",
+   "key": "H0_cmb",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "67.423",
+   "key": "H0_BBN_O5-3",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "5.3333",
+   "key": "ratio_DM_b",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "0.157895",
+   "key": "ratio_b_m",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "0.309017",
+   "key": "two_eps",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "0.845492",
+   "key": "one_minus_eps",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "0.154508",
+   "key": "eps",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "0.0625",
+   "key": "kappa",
+   "status": "PASS"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "claim": "1.618033",
+   "key": "phi",
+   "status": "PASS"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "claim": "0.0227186",
+   "key": "Omega_b_h2",
+   "status": "PASS"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "claim": "16/3",
+   "key": "ratio_DM_b",
+   "status": "PASS"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "claim": "3/19",
+   "key": "ratio_b_m",
+   "status": "PASS"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "claim": "41/60",
+   "key": "Omega_L",
+   "status": "PASS"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "claim": "19/60",
+   "key": "Omega_m",
+   "status": "PASS"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "claim": "67.407112",
+   "key": "H0_cmb",
+   "status": "PASS"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "claim": "5.3333",
+   "key": "ratio_DM_b",
+   "status": "PASS"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "claim": "0.157895",
+   "key": "ratio_b_m",
+   "status": "PASS"
+  },
+  {
+   "doc": "09_summary.md",
+   "claim": "6.2116×10⁻¹⁰",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "09_summary.md",
+   "claim": "6.2116238",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "09_summary.md",
+   "claim": "0.0227186",
+   "key": "Omega_b_h2",
+   "status": "PASS"
+  },
+  {
+   "doc": "09_summary.md",
+   "claim": "0.0227185937",
+   "key": "Omega_b_h2",
+   "status": "PASS"
+  },
+  {
+   "doc": "09_summary.md",
+   "claim": "2.457×10⁻⁵",
+   "key": "D_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "09_summary.md",
+   "claim": "2.456846e-5",
+   "key": "D_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "09_summary.md",
+   "claim": "9.384318e-6",
+   "key": "He3_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "09_summary.md",
+   "claim": "0.142618",
+   "key": "n_over_p",
+   "status": "PASS"
+  },
+  {
+   "doc": "09_summary.md",
+   "claim": "0.2496",
+   "key": "Yp",
+   "status": "PASS"
+  },
+  {
+   "doc": "09_summary.md",
+   "claim": "16/3",
+   "key": "ratio_DM_b",
+   "status": "PASS"
+  },
+  {
+   "doc": "09_summary.md",
+   "claim": "3/19",
+   "key": "ratio_b_m",
+   "status": "PASS"
+  },
+  {
+   "doc": "09_summary.md",
+   "claim": "41/60",
+   "key": "Omega_L",
+   "status": "PASS"
+  },
+  {
+   "doc": "09_summary.md",
+   "claim": "19/60",
+   "key": "Omega_m",
+   "status": "PASS"
+  },
+  {
+   "doc": "09_summary.md",
+   "claim": "67.407112",
+   "key": "H0_cmb",
+   "status": "PASS"
+  },
+  {
+   "doc": "09_summary.md",
+   "claim": "67.423",
+   "key": "H0_BBN_O5-3",
+   "status": "PASS"
+  },
+  {
+   "doc": "09_summary.md",
+   "claim": "4.9724",
+   "key": "Omega_b_mass",
+   "status": "PASS"
+  },
+  {
+   "doc": "09_summary.md",
+   "claim": "5.3333",
+   "key": "ratio_DM_b",
+   "status": "PASS"
+  },
+  {
+   "doc": "09_summary.md",
+   "claim": "0.157895",
+   "key": "ratio_b_m",
+   "status": "PASS"
+  },
+  {
+   "doc": "10_residual_resolution.md",
+   "claim": "6.2116238",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "10_residual_resolution.md",
+   "claim": "0.0227185937",
+   "key": "Omega_b_h2",
+   "status": "PASS"
+  },
+  {
+   "doc": "10_residual_resolution.md",
+   "claim": "2.456846e-5",
+   "key": "D_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "10_residual_resolution.md",
+   "claim": "9.384e-6",
+   "key": "He3_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "10_residual_resolution.md",
+   "claim": "9.384318e-6",
+   "key": "He3_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "10_residual_resolution.md",
+   "claim": "4.9724",
+   "key": "Omega_b_mass",
+   "status": "PASS"
+  },
+  {
+   "doc": "10_residual_resolution.md",
+   "claim": "9.7592",
+   "key": "circ_check_9p76",
+   "status": "PASS"
+  },
+  {
+   "doc": "10_residual_resolution.md",
+   "claim": "0.309017",
+   "key": "two_eps",
+   "status": "PASS"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "claim": "6.2116e-10",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "claim": "6.2116238",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "claim": "0.0227186",
+   "key": "Omega_b_h2",
+   "status": "PASS"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "claim": "0.0227185937",
+   "key": "Omega_b_h2",
+   "status": "PASS"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "claim": "9.3843e-6",
+   "key": "He3_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "claim": "1.6229e-10",
+   "key": "Li7_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "claim": "41/60",
+   "key": "Omega_L",
+   "status": "PASS"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "claim": "0.67407112",
+   "key": "h_cmb",
+   "status": "PASS"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "claim": "0.674071",
+   "key": "h_cmb",
+   "status": "PASS"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "claim": "0.0165898558709",
+   "key": "delta",
+   "status": "PASS"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "claim": "4.9724",
+   "key": "Omega_b_mass",
+   "status": "PASS"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "claim": "4.972350",
+   "key": "Omega_b_mass",
+   "status": "PASS"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "claim": "6.2116e-10",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "claim": "6.2116238",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "claim": "0.0227186",
+   "key": "Omega_b_h2",
+   "status": "PASS"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "claim": "0.0227185937",
+   "key": "Omega_b_h2",
+   "status": "PASS"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "claim": "2.457×10⁻⁵",
+   "key": "D_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "claim": "9.384e-6",
+   "key": "He3_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "claim": "1.623×10⁻¹⁰",
+   "key": "Li7_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "claim": "0.142618",
+   "key": "n_over_p",
+   "status": "PASS"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "claim": "0.2496",
+   "key": "Yp",
+   "status": "PASS"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "claim": "19/60",
+   "key": "Omega_m",
+   "status": "PASS"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "claim": "67.407112",
+   "key": "H0_cmb",
+   "status": "PASS"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "claim": "67.423",
+   "key": "H0_BBN_O5-3",
+   "status": "PASS"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "claim": "5.3333",
+   "key": "ratio_DM_b",
+   "status": "PASS"
+  },
+  {
+   "doc": "README.md",
+   "claim": "6.2116e-10",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "README.md",
+   "claim": "0.0227186",
+   "key": "Omega_b_h2",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/12_audit_verify.md",
+   "claim": "6.2116238",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/12_audit_verify.md",
+   "claim": "0.0227185937",
+   "key": "Omega_b_h2",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/12_audit_verify.md",
+   "claim": "1.622918",
+   "key": "Li7_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/12_audit_verify.md",
+   "claim": "67.423",
+   "key": "H0_BBN_O5-3",
+   "status": "PASS"
+  },
+  {
+   "doc": "final_result.md",
+   "claim": "6.2116×10⁻¹⁰",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "final_result.md",
+   "claim": "9.3843e-6",
+   "key": "He3_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "final_result.md",
+   "claim": "0.142618",
+   "key": "n_over_p",
+   "status": "PASS"
+  },
+  {
+   "doc": "final_result.md",
+   "claim": "0.2496",
+   "key": "Yp",
+   "status": "PASS"
+  },
+  {
+   "doc": "final_result.md",
+   "claim": "0.249633",
+   "key": "Yp",
+   "status": "PASS"
+  },
+  {
+   "doc": "final_result.md",
+   "claim": "67.407112",
+   "key": "H0_cmb",
+   "status": "PASS"
+  },
+  {
+   "doc": "final_result.md",
+   "claim": "67.423",
+   "key": "H0_BBN_O5-3",
+   "status": "PASS"
+  },
+  {
+   "doc": "final_result.md",
+   "claim": "0.67407112",
+   "key": "h_cmb",
+   "status": "PASS"
+  },
+  {
+   "doc": "final_result.md",
+   "claim": "0.674071",
+   "key": "h_cmb",
+   "status": "PASS"
+  }
+ ],
+ "old_values": [
+  {
+   "doc": "01_problem_record.md",
+   "line": 76,
+   "value": "72.59",
+   "status": "OK(tail-note-covers)",
+   "text": "H₀_idcm = 72.59 km/s/Mpc"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "line": 79,
+   "value": "6.5030",
+   "status": "OK(tail-note-covers)",
+   "text": "Ω_DM/Ω_b = 6.5030 (幾何分配)"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "line": 123,
+   "value": "6.0622e-10",
+   "status": "OK(line-marker)",
+   "text": "| η_B = 6.0622e-10 (0.62%) | **η_B = 6.2116e-10** (+1.558% = 2.32σ vs Planck 6.1163e-10) | O73 O5-3 "
+  },
+  {
+   "doc": "01_problem_record.md",
+   "line": 124,
+   "value": "19/450",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b = 0.04221 / 19/450 | **Ω_b = 3/60 = 1/20 = N_gen/60** | O73 O5-1 (16/3, 3/19 通過) |"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "line": 124,
+   "value": "0.04221",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b = 0.04221 / 19/450 | **Ω_b = 3/60 = 1/20 = N_gen/60** | O73 O5-1 (16/3, 3/19 通過) |"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "line": 125,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "| Ω_DM/Ω_b = 6.5030 (幾何分配 P_n) | **Ω_DM/Ω_b = 16/3** (vs Planck 5.3643, −0.48σ) | O73 O5-1 |"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "line": 126,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "| Ω_DM/Ω_b = 13/2 (O169 中間版) | **16/3** (13/2 = +17.58σ 被排除) | O73 O5-1 |"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "line": 127,
+   "value": "2/15",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b/Ω_m = 2/15 (O169 中間版) | **Ω_b/Ω_m = 3/19** (vs Planck 0.156434, +0.92σ; 2/15 = −14.47σ 排除) | O"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "line": 128,
+   "value": "72.59",
+   "status": "OK(line-marker)",
+   "text": "| H₀_idcm = 72.59 km/s/Mpc | **H₀ = h_cmb × 100 = 67.407112** (c 恆等結構強制) | O73 O5-3 |"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "line": 129,
+   "value": "0.02224",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b h² = 0.02224 | **Ω_b h² = 0.0227186** (+1.558% = 2.32σ) | O73 O5-3 |"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "line": 131,
+   "value": "6.0622e-10",
+   "status": "OK(line-marker)",
+   "text": "**2. 舊 η_B = 6.0622e-10 嘅真正機制 (O215 docs/04 §2)**: 係兩個已放棄值"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "line": 132,
+   "value": "19/450",
+   "status": "OK(line-marker)",
+   "text": "(Ω_b = 19/450 O14 鏈 + h = 0.7259 裸 ω_ring) 嘅 **h² 意外互補**, 唔係結構閉合。"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "line": 132,
+   "value": "0.7259",
+   "status": "OK(line-marker)",
+   "text": "(Ω_b = 19/450 O14 鏈 + h = 0.7259 裸 ω_ring) 嘅 **h² 意外互補**, 唔係結構閉合。"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 19,
+   "value": "4/(φ⁴-1)",
+   "status": "OK(line-marker)",
+   "text": "**推導鏈：** 0,1 → φ → Ω_Λ = 4/(φ⁴-1) → Ω_m = 1-Ω_Λ → Ω_b = Ω_m/(1+Ω_DM/Ω_b) → η_B"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 22,
+   "value": "4/(φ⁴-1)",
+   "status": "OK(line-marker)",
+   "text": "Ω_Λ = 4/(φ⁴-1)     = 0.68328   (已閉合, MERA 分支閉合常數)"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 22,
+   "value": "0.68328",
+   "status": "OK(line-marker)",
+   "text": "Ω_Λ = 4/(φ⁴-1)     = 0.68328   (已閉合, MERA 分支閉合常數)"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 24,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "Ω_b = Ω_m/(1+6.5030) = 0.04221"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 24,
+   "value": "0.04221",
+   "status": "OK(line-marker)",
+   "text": "Ω_b = Ω_m/(1+6.5030) = 0.04221"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 25,
+   "value": "0.02224",
+   "status": "OK(line-marker)",
+   "text": "Ω_b h² = 0.02224   vs Planck 0.02237 ± 0.00015  → 偏差 0.57%"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 26,
+   "value": "6.0622×10⁻¹⁰",
+   "status": "OK(line-marker)",
+   "text": "η_B = n_b/n_γ = 6.0622×10⁻¹⁰  vs BBN 擬合 6.1×10⁻¹⁰  → 偏差 0.62% ✅"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 54,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(line-marker)",
+   "text": "D/H_pred = 2.53×10⁻⁵ × (η_B/6.1×10⁻¹⁰)^(-1.6) = 2.555×10⁻⁵"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 64,
+   "value": "0.02224",
+   "status": "OK(tail-note-covers)",
+   "text": "| Ω_b h² | 0.02224 | 0.02237 ± 0.00015 | 0.57% | 🟢 |"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 65,
+   "value": "6.062×10⁻¹⁰",
+   "status": "OK(numeric-normalized)",
+   "text": "| η_B | 6.062×10⁻¹⁰ | 6.1×10⁻¹⁰ | 0.62% | 🟢 |"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 68,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(tail-note-covers)",
+   "text": "| D/H | 2.555×10⁻⁵ | 2.527×10⁻⁵ | 1.12% | 🟢 |"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 126,
+   "value": "6.0622e-10",
+   "status": "OK(line-marker)",
+   "text": "> **原文保留不改（禁回溯改寫）**。本檔首推結果 (2026-08-15) 之 η_B = 6.0622e-10 /"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 127,
+   "value": "72.59",
+   "status": "OK(line-marker)",
+   "text": "> Ω_b = 0.04221 / H₀ = 72.59 已全部作廢, 取代如下 (O73 O5-1/O5-3 判定, 2026-09-23):"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 127,
+   "value": "0.04221",
+   "status": "OK(line-marker)",
+   "text": "> Ω_b = 0.04221 / H₀ = 72.59 已全部作廢, 取代如下 (O73 O5-1/O5-3 判定, 2026-09-23):"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 131,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b | Ω_m/(1+6.5030) = 0.04221 | **3/60 = 1/20 = 0.05** (N_gen/60) | ✅ O5-1 |"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 131,
+   "value": "0.04221",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b | Ω_m/(1+6.5030) = 0.04221 | **3/60 = 1/20 = 0.05** (N_gen/60) | ✅ O5-1 |"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 132,
+   "value": "0.02224",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b h² | 0.02224 (0.57%) | **0.0227186** (+1.558%, 2.32σ) | 🟡 |"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 133,
+   "value": "6.0622×10⁻¹⁰",
+   "status": "OK(line-marker)",
+   "text": "| η_B | 6.0622×10⁻¹⁰ (0.62%) | **6.2116×10⁻¹⁰** (+1.558%, 2.32σ) | 🟡 預言 |"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 136,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(line-marker)",
+   "text": "| D/H | 2.555×10⁻⁵ (1.12%) | **2.457×10⁻⁵** (−2.74%) | 🟡 η_B 傳播 |"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "line": 10,
+   "value": "1.584×10⁻¹⁰",
+   "status": "OK(numeric-normalized)",
+   "text": "| **狀態** | 🟢 閉合 — ⁷Li/H = η_B × 2ε(1-ε) = 1.584×10⁻¹⁰ (0.25%) |"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "line": 37,
+   "value": "6.0622×10⁻¹⁰",
+   "status": "OK(line-marker)",
+   "text": "| η_B | 6.0622×10⁻¹⁰ | 已閉合 (0.62%) | 重子-光子比 |"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "line": 44,
+   "value": "6.0622×10⁻¹⁰",
+   "status": "OK(line-marker)",
+   "text": "⁷Li/H = 6.0622×10⁻¹⁰ × 0.309017 × 0.845492"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "line": 45,
+   "value": "1.5839",
+   "status": "OK(line-marker)",
+   "text": "= 1.5839×10⁻¹⁰"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "line": 81,
+   "value": "1.584×10⁻¹⁰",
+   "status": "OK(numeric-normalized)",
+   "text": "| ⁷Li/H | 1.584×10⁻¹⁰ | 1.580×10⁻¹⁰ | 0.25% | 🟢 |"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "line": 93,
+   "value": "1.584×10⁻¹⁰",
+   "status": "OK(numeric-normalized)",
+   "text": "| ⁷Li/H | 4.9×10⁻¹⁰ (3.1× 高) | **1.584×10⁻¹⁰ (0.25%)** |"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "line": 102,
+   "value": "1.584×10⁻¹⁰",
+   "status": "OK(line-marker)",
+   "text": "1. **P1:** Primordial ⁷Li/H = 1.584×10⁻¹⁰ ± 0.3%（如果未來量度偏離 → 結構因子失敗）"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "line": 113,
+   "value": "6.062×10⁻¹⁰",
+   "status": "OK(numeric-normalized)",
+   "text": "| η_B | 結構鏈 | 6.062×10⁻¹⁰ | 6.1×10⁻¹⁰ | 0.62% 🟢 |"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "line": 116,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(tail-note-covers)",
+   "text": "| D/H | η_B 冪律 | 2.555×10⁻⁵ | 2.527×10⁻⁵ | 1.12% 🟢 |"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "line": 117,
+   "value": "1.584×10⁻¹⁰",
+   "status": "OK(numeric-normalized)",
+   "text": "| **⁷Li/H** | **η_B×2ε(1-ε)** | **1.584×10⁻¹⁰** | **1.580×10⁻¹⁰** | **0.25% 🟢** |"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "line": 142,
+   "value": "6.0622e-10",
+   "status": "OK(line-marker)",
+   "text": "> **原文保留不改（禁回溯改寫）**。η_B 由 6.0622e-10 → **6.2116e-10** (O73 O5-3,"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "line": 150,
+   "value": "1.5839",
+   "status": "OK(line-marker)",
+   "text": "= 1.6229×10⁻¹⁰   (舊 1.5839e-10)"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "line": 180,
+   "value": "6.0622e-10",
+   "status": "OK(line-marker)",
+   "text": "上文 §6 表列 **D/H = 2.555×10⁻⁵** 係舊 η_B (6.0622e-10) 計算值，已作廢；"
+  },
+  {
+   "doc": "04_li7_suppression.md",
+   "line": 180,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(line-marker)",
+   "text": "上文 §6 表列 **D/H = 2.555×10⁻⁵** 係舊 η_B (6.0622e-10) 計算值，已作廢；"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 44,
+   "value": "6.5030",
+   "status": "OK(tail-note-covers)",
+   "text": "| Ω_DM/Ω_b | 6.5030 | 幾何分配 P_n |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 45,
+   "value": "72.59",
+   "status": "OK(tail-note-covers)",
+   "text": "| H₀_idcm | 72.59 km/s/Mpc | c/R_H |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 57,
+   "value": "4/(φ⁴-1)",
+   "status": "OK(line-marker)",
+   "text": "Ω_Λ = 4/(φ⁴-1)     = 0.68328   (MERA 分支閉合常數)"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 57,
+   "value": "0.68328",
+   "status": "OK(line-marker)",
+   "text": "Ω_Λ = 4/(φ⁴-1)     = 0.68328   (MERA 分支閉合常數)"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 59,
+   "value": "0.04221",
+   "status": "OK(line-marker)",
+   "text": "Ω_b = Ω_m/(1+Ω_DM/Ω_b) = 0.04221"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 60,
+   "value": "0.02224",
+   "status": "OK(line-marker)",
+   "text": "Ω_b h² = 0.02224   vs Planck 0.02237 ± 0.00015  → 偏差 0.57%"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 62,
+   "value": "6.0622×10⁻¹⁰",
+   "status": "OK(line-marker)",
+   "text": "= 6.0622×10⁻¹⁰  vs BBN 擬合 6.1×10⁻¹⁰  → 偏差 0.62% ✅"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 102,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(line-marker)",
+   "text": "D/H_pred = 2.53×10⁻⁵ × (η_B/6.1×10⁻¹⁰)^(-1.6) = 2.555×10⁻⁵"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 110,
+   "value": "6.0622×10⁻¹⁰",
+   "status": "OK(line-marker)",
+   "text": "= 6.0622×10⁻¹⁰ × 0.309017 × 0.845492"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 111,
+   "value": "1.5839",
+   "status": "OK(line-marker)",
+   "text": "= 1.5839×10⁻¹⁰  vs 觀測 1.580×10⁻¹⁰  → 偏差 0.25% ✅"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 116,
+   "value": "6.062×10⁻¹⁰",
+   "status": "OK(line-marker)",
+   "text": "| η_B | 6.062×10⁻¹⁰ | 已閉合 (0.62%) |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 127,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(line-marker)",
+   "text": "D/H = 2.53×10⁻⁵ × (η_B/6.1×10⁻¹⁰)^(-φ) = 2.555×10⁻⁵ (1.12%)"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 132,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(line-marker)",
+   "text": "³He/H = ³He/D × D/H = φ⁻² × 2.555×10⁻⁵ = 9.759×10⁻⁶"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 146,
+   "value": "0.02224",
+   "status": "OK(tail-note-covers)",
+   "text": "| T1 Ω_b h² | 0.02224 | 0.02237 ± 0.00015 | 0.57% | 🟢 |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 147,
+   "value": "6.062×10⁻¹⁰",
+   "status": "OK(tail-note-covers)",
+   "text": "| T2 η_B | 6.062×10⁻¹⁰ | 6.1×10⁻¹⁰ | 0.62% | 🟢 |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 150,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(tail-note-covers)",
+   "text": "| T5 D/H | 2.555×10⁻⁵ | 2.527×10⁻⁵ | 1.12% | 🟢 |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 151,
+   "value": "1.584×10⁻¹⁰",
+   "status": "OK(tail-note-covers)",
+   "text": "| T6 ⁷Li/H | 1.584×10⁻¹⁰ | 1.580×10⁻¹⁰ | 0.25% | 🟢 |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 164,
+   "value": "6.062×10⁻¹⁰",
+   "status": "OK(tail-note-covers)",
+   "text": "| η_B | 結構鏈 | 6.062×10⁻¹⁰ | 6.1×10⁻¹⁰ | 0.62% | 擬合 |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 167,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(tail-note-covers)",
+   "text": "| D/H | η_B^(-φ) 冪律 | 2.555×10⁻⁵ | 2.527×10⁻⁵ | 1.12% | 核網絡 |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 168,
+   "value": "1.584×10⁻¹⁰",
+   "status": "OK(tail-note-covers)",
+   "text": "| **⁷Li/H** | **η_B×2ε(1-ε)** | **1.584×10⁻¹⁰** | **1.580×10⁻¹⁰** | **0.25%** | **3.1× 張力** |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 192,
+   "value": "1.584×10⁻¹⁰",
+   "status": "OK(line-marker)",
+   "text": "1. **P1:** ⁷Li/H(primordial) = 1.584×10⁻¹⁰ ± 0.3%（未來量度偏離 >3% → 結構因子失敗）"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 210,
+   "value": "6.0622e-10",
+   "status": "OK(line-marker)",
+   "text": "**腳本重跑確認：** 02_eta_b_structural.py → η_B=6.0622e-10 (0.62%)；04_li7_suppression.py → ⁷Li=1.5839e-10 ("
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 210,
+   "value": "1.5839",
+   "status": "OK(line-marker)",
+   "text": "**腳本重跑確認：** 02_eta_b_structural.py → η_B=6.0622e-10 (0.62%)；04_li7_suppression.py → ⁷Li=1.5839e-10 ("
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 236,
+   "value": "6.0622e-10",
+   "status": "OK(line-marker)",
+   "text": "**背景**: 本檔 §2.1 嘅 η_B = 6.0622e-10 (0.62%) 係 Ω_b = 19/450 × h = 0.7259"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 236,
+   "value": "19/450",
+   "status": "OK(line-marker)",
+   "text": "**背景**: 本檔 §2.1 嘅 η_B = 6.0622e-10 (0.62%) 係 Ω_b = 19/450 × h = 0.7259"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 236,
+   "value": "0.7259",
+   "status": "OK(line-marker)",
+   "text": "**背景**: 本檔 §2.1 嘅 η_B = 6.0622e-10 (0.62%) 係 Ω_b = 19/450 × h = 0.7259"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 238,
+   "value": "19/450",
+   "status": "OK(line-marker)",
+   "text": "Planck 比值以 14.5σ/17.6σ 排除 19/450 家族; O5-3 裁定 H₀ = h_cmb×100 = 67.407112"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 245,
+   "value": "4/(φ⁴-1)",
+   "status": "OK(line-marker)",
+   "text": "| Ω_Λ | 4/(φ⁴-1) = 0.68328 | **41/60 = 0.68333** (⟨W⟩²/Σγ) | O39/O5-1 |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 245,
+   "value": "0.68328",
+   "status": "OK(line-marker)",
+   "text": "| Ω_Λ | 4/(φ⁴-1) = 0.68328 | **41/60 = 0.68333** (⟨W⟩²/Σγ) | O39/O5-1 |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 247,
+   "value": "0.04221",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b | 0.04221 / 0.042222 | **3/60 = 1/20 = 0.05** | O5-1 |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 247,
+   "value": "0.042222",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b | 0.04221 / 0.042222 | **3/60 = 1/20 = 0.05** | O5-1 |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 248,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "| Ω_DM/Ω_b | 6.5030 / 13/2 | **16/3 = 5.3333** | O5-1 |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 248,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "| Ω_DM/Ω_b | 6.5030 / 13/2 | **16/3 = 5.3333** | O5-1 |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 249,
+   "value": "2/15",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b/Ω_m | 2/15 | **3/19 = 0.157895** | O5-1 |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 250,
+   "value": "72.59",
+   "status": "OK(note-covered)",
+   "text": "| H₀ | 72.59 | **67.407112** (h_cmb×100) | O5-3 |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 251,
+   "value": "0.02224",
+   "status": "OK(note-covered)",
+   "text": "| Ω_b h² | 0.02224 (0.57%) | **0.0227186 (+1.558%, 2.32σ)** | O5-3 |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 252,
+   "value": "6.0622e-10",
+   "status": "OK(note-covered)",
+   "text": "| η_B | 6.0622e-10 (0.62%) | **6.2116e-10 (+1.558%, 2.32σ)** | O5-3 |"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 253,
+   "value": "72.73",
+   "status": "OK(note-covered)",
+   "text": "| BBN 鎖 H₀ | 72.73 (0.19%, fit 裸值) | **67.423 (+0.02% vs h_cmb; 本審計 CODATA-2018 獨立重算 67.4220, 差 0.00"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 274,
+   "value": "72.59",
+   "status": "OK(line-marker)",
+   "text": "72.73 係 fit 裸 ω_ring = 72.59, 已作廢)。O5-4: 「H₀ 由 BBN 鎖定, ω_ring = H₀/(1−π/44)」。"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 274,
+   "value": "72.73",
+   "status": "OK(line-marker)",
+   "text": "72.73 係 fit 裸 ω_ring = 72.59, 已作廢)。O5-4: 「H₀ 由 BBN 鎖定, ω_ring = H₀/(1−π/44)」。"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 291,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(line-marker)",
+   "text": "9.76×10⁻⁶ 本身就係 φ⁻² × 2.555×10⁻⁵（IDCM 自己舊 D/H 預測）—— 循環引用"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 317,
+   "value": "6.0622e-10",
+   "status": "OK(line-marker)",
+   "text": "上文 §3 T6 / §4.1 表列 **⁷Li/H = 1.584×10⁻¹⁰** 係舊 η_B (6.0622e-10) 計算值，已作廢；"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 317,
+   "value": "1.584×10⁻¹⁰",
+   "status": "OK(line-marker)",
+   "text": "上文 §3 T6 / §4.1 表列 **⁷Li/H = 1.584×10⁻¹⁰** 係舊 η_B (6.0622e-10) 計算值，已作廢；"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 319,
+   "value": "6.062×10⁻¹⁰",
+   "status": "OK(line-marker)",
+   "text": "T2 表列 η_B = 6.062×10⁻¹⁰ 同 T5 D/H = 2.555×10⁻⁵ 同屬舊值，作廢（新值見 §更正註 T1-T7）。"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "line": 319,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(line-marker)",
+   "text": "T2 表列 η_B = 6.062×10⁻¹⁰ 同 T5 D/H = 2.555×10⁻⁵ 同屬舊值，作廢（新值見 §更正註 T1-T7）。"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 10,
+   "value": "2/15",
+   "status": "OK(tail-note-covers)",
+   "text": "| **狀態** | 🟢 Ω_b = Ω_m×2/15 (0.04%), 🟡 ³He/H |"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 17,
+   "value": "6.5030",
+   "status": "OK(tail-note-covers)",
+   "text": "### 1.1 之前嘅鏈（需要 Ω_DM/Ω_b = 6.5030 幾何分配）"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 20,
+   "value": "4/(φ⁴-1)",
+   "status": "OK(tail-note-covers)",
+   "text": "Ω_Λ = 4/(φ⁴-1) = 0.68328"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 20,
+   "value": "0.68328",
+   "status": "OK(tail-note-covers)",
+   "text": "Ω_Λ = 4/(φ⁴-1) = 0.68328"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 22,
+   "value": "6.5030",
+   "status": "OK(tail-note-covers)",
+   "text": "Ω_b = Ω_m/(1+6.5030) = 0.04221"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 22,
+   "value": "0.04221",
+   "status": "OK(tail-note-covers)",
+   "text": "Ω_b = Ω_m/(1+6.5030) = 0.04221"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 25,
+   "value": "2/15",
+   "status": "OK(line-marker)",
+   "text": "### 1.2 新發現: Ω_b/Ω_m = 2/15（🟢 0.04%）"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 28,
+   "value": "2/15",
+   "status": "OK(line-marker)",
+   "text": "Ω_b/Ω_m = 0.13328  ≈  2/15 = 0.13333  (偏差 0.04% ✅)"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 29,
+   "value": "2/15",
+   "status": "OK(line-marker)",
+   "text": "2/15 = L₀/(3×F₅) = 2/(3×5)"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 33,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "### 1.3 連帶發現: Ω_DM/Ω_b = 13/2（🟢 0.05%）"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 36,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "Ω_DM/Ω_b = (15-2)/2 = 13/2 = 6.5"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 37,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "vs 幾何分配 P_n 得出嘅 6.5030 → 偏差 0.05% ✅"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 41,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "**意義：** Ω_DM/Ω_b 唔再係幾何分配計算結果，而係純結構比 **13/2 = F₇/L₀**。呢個係「直接推導」嘅真正實現 — 之前嘅鏈要 6.5030，而家 6.5 直接嚟自 Fibon"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 41,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "**意義：** Ω_DM/Ω_b 唔再係幾何分配計算結果，而係純結構比 **13/2 = F₇/L₀**。呢個係「直接推導」嘅真正實現 — 之前嘅鏈要 6.5030，而家 6.5 直接嚟自 Fibon"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 48,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(tail-note-covers)",
+   "text": "D/H = 2.555×10⁻⁵ (已閉合)"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 63,
+   "value": "2/15",
+   "status": "OK(tail-note-covers)",
+   "text": "= (1 - 4/(φ⁴-1)) × 2/15"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 63,
+   "value": "4/(φ⁴-1)",
+   "status": "OK(tail-note-covers)",
+   "text": "= (1 - 4/(φ⁴-1)) × 2/15"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 64,
+   "value": "0.04221",
+   "status": "OK(tail-note-covers)",
+   "text": "= 0.04223  vs Planck 0.04221"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 66,
+   "value": "13/2",
+   "status": "OK(tail-note-covers)",
+   "text": "Ω_DM/Ω_b = 13/2 = 6.5        (0.05%)"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 69,
+   "value": "6.5030",
+   "status": "OK(tail-note-covers)",
+   "text": "**呢個比之前嘅鏈更純結構 — 全部直接由 Fibonacci/Lucas 構成，冇 6.5030 呢個「半幾何半結構」常數。**"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 74,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "*狀態：🟢 Ω_b = Ω_m×2/(3F₅) + Ω_DM/Ω_b = 13/2*"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 79,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "## ⚠️ 更正註 (2026-10-09) — O73 O5-1 判定：13/2 被 16/3 取代 (最終裁定)"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 81,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "> **原文保留不改（禁回溯改寫）**。本檔 (2026-08-16) 已自述 6.5030 → 13/2 方向正確;"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 81,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "> **原文保留不改（禁回溯改寫）**。本檔 (2026-08-16) 已自述 6.5030 → 13/2 方向正確;"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 82,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "> 但 2026-09-23 O73 O5-1 判定 (scripts/27, 19/19 PASS) 更進一步 — **13/2 亦被排除**:"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 86,
+   "value": "2/15",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b | Ω_m × 2/(3F₅) = Ω_m × 2/15 | **Ω_b = N_gen/60 = 3/60 = 1/20** |"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 87,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "| Ω_DM/Ω_b | 13/2 = 6.5 (0.05%) | **16/3 = 5.3333** (vs Planck 5.3643, −0.48σ ✅) |"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 88,
+   "value": "2/15",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b/Ω_m | 2/15 = 0.13333 | **3/19 = 0.157895** (vs Planck 0.156434, +0.92σ ✅) |"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 89,
+   "value": "19/450",
+   "status": "OK(line-marker)",
+   "text": "| 家族 | 19/450 + 247/900 = 19/60 | **(3:16:41)/60** (3+16+41 = 60 EXACT) |"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 91,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "**排除證據 (同 h 無關之 Planck 比值)**: 舊家族 Ω_DM/Ω_b = 13/2 → +21.17% = **+17.58σ** ✗✗;"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 92,
+   "value": "19/450",
+   "status": "OK(line-marker)",
+   "text": "Ω_b/Ω_m = 2/15 → −14.77% = **−14.47σ** ✗✗。兩項獨立 14.5σ/17.6σ 排除 19/450 家族。"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 92,
+   "value": "2/15",
+   "status": "OK(line-marker)",
+   "text": "Ω_b/Ω_m = 2/15 → −14.77% = **−14.47σ** ✗✗。兩項獨立 14.5σ/17.6σ 排除 19/450 家族。"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 102,
+   "value": "72.59",
+   "status": "OK(line-marker)",
+   "text": "**H₀ 更新**: 本檔用 H₀ = 72.59 → 已被 O5-3 裁定 **H₀ = h_cmb × 100 = 67.407112**"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 116,
+   "value": "4/(φ⁴-1)",
+   "status": "OK(line-marker)",
+   "text": "| Ω_Λ = 4/(φ⁴-1) = 0.68328 | **41/60 = 0.683333** (⟨W⟩²/Σγ) | O39/O5-1 |"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 116,
+   "value": "0.68328",
+   "status": "OK(line-marker)",
+   "text": "| Ω_Λ = 4/(φ⁴-1) = 0.68328 | **41/60 = 0.683333** (⟨W⟩²/Σγ) | O39/O5-1 |"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 117,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b = Ω_m/(1+6.5030) = 0.04221 | **3/60 = 1/20 = 0.05** | O5-1 |"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 117,
+   "value": "0.04221",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b = Ω_m/(1+6.5030) = 0.04221 | **3/60 = 1/20 = 0.05** | O5-1 |"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 118,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "| Ω_DM/Ω_b = 6.5030 / 13/2 | **16/3 = 5.3333** (13/2 = +17.58σ 排除) | O5-1 |"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 118,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "| Ω_DM/Ω_b = 6.5030 / 13/2 | **16/3 = 5.3333** (13/2 = +17.58σ 排除) | O5-1 |"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 119,
+   "value": "2/15",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b/Ω_m = 2/15 | **3/19 = 0.157895** (2/15 = −14.47σ 排除) | O5-1 |"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 120,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(line-marker)",
+   "text": "| D/H = 2.555×10⁻⁵ | **2.4568×10⁻⁵** (−2.78%, η_B 傳播) | O5-3 + O13 |"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "line": 121,
+   "value": "72.59",
+   "status": "OK(line-marker)",
+   "text": "| H₀ = 72.59 | **67.407112** (h_cmb×100) | O5-3 |"
+  },
+  {
+   "doc": "09_summary.md",
+   "line": 20,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b | **3/60 = 1/20 = N_gen/60** | O5-1（16/3, 3/19 通過；舊 13/2、2/15 被 14.5σ/17.6σ 排除） |"
+  },
+  {
+   "doc": "09_summary.md",
+   "line": 20,
+   "value": "2/15",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b | **3/60 = 1/20 = N_gen/60** | O5-1（16/3, 3/19 通過；舊 13/2、2/15 被 14.5σ/17.6σ 排除） |"
+  },
+  {
+   "doc": "09_summary.md",
+   "line": 61,
+   "value": "19/450",
+   "status": "OK(line-marker)",
+   "text": "- 舊配置 (Ω_b=19/450, η_B=6.104e-10) → BBN 鎖 72.73（fit 裸 ω_ring, 作廢）"
+  },
+  {
+   "doc": "09_summary.md",
+   "line": 61,
+   "value": "72.73",
+   "status": "OK(line-marker)",
+   "text": "- 舊配置 (Ω_b=19/450, η_B=6.104e-10) → BBN 鎖 72.73（fit 裸 ω_ring, 作廢）"
+  },
+  {
+   "doc": "09_summary.md",
+   "line": 65,
+   "value": "6.0622e-10",
+   "status": "OK(line-marker)",
+   "text": "**4. 舊 η_B = 6.0622e-10「0.62% 閉合」已誠實撤銷:**"
+  },
+  {
+   "doc": "09_summary.md",
+   "line": 66,
+   "value": "19/450",
+   "status": "OK(line-marker)",
+   "text": "- 真實機制 = Ω_b=19/450（O14 已棄）× h=0.7259（裸 ω_ring 已棄）嘅 **h² 意外互補**"
+  },
+  {
+   "doc": "09_summary.md",
+   "line": 66,
+   "value": "0.7259",
+   "status": "OK(line-marker)",
+   "text": "- 真實機制 = Ω_b=19/450（O14 已棄）× h=0.7259（裸 ω_ring 已棄）嘅 **h² 意外互補**"
+  },
+  {
+   "doc": "10_residual_resolution.md",
+   "line": 32,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(line-marker)",
+   "text": "§2.4: D/H_pred = 2.53×10⁻⁵ × (η_B/6.1×10⁻¹⁰)^(-1.6) = 2.555×10⁻⁵"
+  },
+  {
+   "doc": "10_residual_resolution.md",
+   "line": 33,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(line-marker)",
+   "text": "§2.6: D/H = 2.53×10⁻⁵ × (η_B/6.1×10⁻¹⁰)^(-φ)      = 2.555×10⁻⁵"
+  },
+  {
+   "doc": "10_residual_resolution.md",
+   "line": 55,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(line-marker)",
+   "text": "³He/H = φ⁻² × D/H = φ⁻² × 2.555×10⁻⁵ = 9.759×10⁻⁶"
+  },
+  {
+   "doc": "10_residual_resolution.md",
+   "line": 61,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(line-marker)",
+   "text": "9.76×10⁻⁶ = φ⁻² × 2.555×10⁻⁵   (0.381966 × 2.555e-5 = 9.7592e-6)"
+  },
+  {
+   "doc": "10_residual_resolution.md",
+   "line": 61,
+   "value": "2.555e-5",
+   "status": "OK(line-marker)",
+   "text": "9.76×10⁻⁶ = φ⁻² × 2.555×10⁻⁵   (0.381966 × 2.555e-5 = 9.7592e-6)"
+  },
+  {
+   "doc": "10_residual_resolution.md",
+   "line": 63,
+   "value": "2.555e-5",
+   "status": "OK(line-marker)",
+   "text": "即「觀測值」本身就係 IDCM 用舊 D/H=2.555e-5 嘅**預測值** —— **循環引用**。"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 12,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "- `P_n = 1 + 2φ⁻¹n + K₂n²` **亦屬受證偽** (同一個「每層增益」語義, 真值 = 1); v9.0 輸出 `6.5030` → v10.0 `F₇/L₀ = 13/2`"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 12,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "- `P_n = 1 + 2φ⁻¹n + K₂n²` **亦屬受證偽** (同一個「每層增益」語義, 真值 = 1); v9.0 輸出 `6.5030` → v10.0 `F₇/L₀ = 13/2`"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 13,
+   "value": "19/450",
+   "status": "OK(line-marker)",
+   "text": "- `Ω_Λ` 舊 O37 版 `4/(φ⁴−1)` **已撤銷** → O39 版 `41/60`; `Ω_m = 19/60`, `Ω_b = Ω_m × 2/(3F₅) = 19/450`"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 17,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "- `scripts/02_eta_b_structural.py:8,31,71` — `Omega_DM_Ob = 6.5030` (v9.0 P_n 輸出)"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 18,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "- `scripts/07_he3_and_omegab.py:11,67,94,97,132,133,137,138` — `Ω_b = Ω_m/(1+6.5030)`"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 20,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "- `01_problem_record.md:79` — `Ω_DM/Ω_b = 6.5030 (幾何分配)`"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 21,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "- `03_first_results.md:24` — `Ω_b = Ω_m/(1+6.5030) = 0.04221`"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 21,
+   "value": "0.04221",
+   "status": "OK(line-marker)",
+   "text": "- `03_first_results.md:24` — `Ω_b = Ω_m/(1+6.5030) = 0.04221`"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 22,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "- `06_complete_record.md:44` — 表列 `Ω_DM/Ω_b | 6.5030 | 幾何分配 P_n`"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 23,
+   "value": "6.0622×10⁻¹⁰",
+   "status": "OK(line-marker)",
+   "text": "- `06_complete_record.md:59-62,109,116,146,147,164,173,182` — η_B 6.0622×10⁻¹⁰ / Ω_b 0.04221 / 0.62%"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 23,
+   "value": "0.04221",
+   "status": "OK(line-marker)",
+   "text": "- `06_complete_record.md:59-62,109,116,146,147,164,173,182` — η_B 6.0622×10⁻¹⁰ / Ω_b 0.04221 / 0.62%"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 24,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "- `08_omegab_direct.md:17,22,37,41,69` — ⚠️ **本檔已自述 6.5030 被 13/2 取代, 方向正確** (唔使改, 只作佐證)"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 24,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "- `08_omegab_direct.md:17,22,37,41,69` — ⚠️ **本檔已自述 6.5030 被 13/2 取代, 方向正確** (唔使改, 只作佐證)"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 25,
+   "value": "6.0622×10⁻¹⁰",
+   "status": "OK(line-marker)",
+   "text": "- ★★ **η_B 更新**: `6.0622×10⁻¹⁰` → **`6.0636×10⁻¹⁰`**"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 26,
+   "value": "19/450",
+   "status": "OK(line-marker)",
+   "text": "- **Ω_b 更新**: `0.04221` → **`0.042222222`** (= 19/450 = Ω_m×2/15, 純 F-數)"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 26,
+   "value": "2/15",
+   "status": "OK(line-marker)",
+   "text": "- **Ω_b 更新**: `0.04221` → **`0.042222222`** (= 19/450 = Ω_m×2/15, 純 F-數)"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 26,
+   "value": "0.04221",
+   "status": "OK(line-marker)",
+   "text": "- **Ω_b 更新**: `0.04221` → **`0.042222222`** (= 19/450 = Ω_m×2/15, 純 F-數)"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 26,
+   "value": "0.042222",
+   "status": "OK(line-marker)",
+   "text": "- **Ω_b 更新**: `0.04221` → **`0.042222222`** (= 19/450 = Ω_m×2/15, 純 F-數)"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 27,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "- **Ω_DM/Ω_b 更新**: `6.5030` → **`13/2 = F₇/L₀ = 6.5`** (06:44 表)"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 27,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "- **Ω_DM/Ω_b 更新**: `6.5030` → **`13/2 = F₇/L₀ = 6.5`** (06:44 表)"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 28,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "- **腳本更新**: `scripts/02:31` `Omega_DM_Ob = 6.5030` → `13/2`;"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 28,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "- **腳本更新**: `scripts/02:31` `Omega_DM_Ob = 6.5030` → `13/2`;"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 32,
+   "value": "19/450",
+   "status": "OK(line-marker)",
+   "text": "> ★ 2026-10-09 更新: O73 已裁定更徹底版本 (Ω_b = 3/60 而非 19/450), 本段 O169 修正點"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 33,
+   "value": "19/450",
+   "status": "OK(line-marker)",
+   "text": "> 中「Ω_b = 19/450」已被 O5-1 判定取代 — 以下方 O73 判定段為準。"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 43,
+   "value": "19/450",
+   "status": "OK(line-marker)",
+   "text": "- **Ω_b 定義衝突**: O169 修正段上面寫 `Ω_b = 19/450 = 0.042222222`（O14 鏈殘留）,"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 43,
+   "value": "0.042222",
+   "status": "OK(line-marker)",
+   "text": "- **Ω_b 定義衝突**: O169 修正段上面寫 `Ω_b = 19/450 = 0.042222222`（O14 鏈殘留）,"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 46,
+   "value": "0.04221",
+   "status": "OK(line-marker)",
+   "text": "⟹ 上面 O169 段嘅 `Ω_b 更新: 0.04221 → 0.042222222` 本身已過時 → 應為 `3/60`。"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 46,
+   "value": "0.042222",
+   "status": "OK(line-marker)",
+   "text": "⟹ 上面 O169 段嘅 `Ω_b 更新: 0.04221 → 0.042222222` 本身已過時 → 應為 `3/60`。"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 47,
+   "value": "19/450",
+   "status": "OK(line-marker)",
+   "text": "- **η_B 再更新**: `6.0636×10⁻¹⁰`（基於 19/450）→ 用現行 `Ω_b = 3/60` 重算"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 49,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "- **腳本**: `scripts/02` 全段用已證偽 6.5030 + 舊 Ω_Λ + 舊 H0 → 需全面重寫為"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 53,
+   "value": "72.59",
+   "status": "OK(line-marker)",
+   "text": "- `02_eta_b_structural.py` — 全部（6.5030 已證偽, Ω_Λ 舊式, H0_idcm=72.59 舊值）"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 53,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "- `02_eta_b_structural.py` — 全部（6.5030 已證偽, Ω_Λ 舊式, H0_idcm=72.59 舊值）"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 77,
+   "value": "19/450",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b | 19/450 = 0.042222 | 3/60 = 0.05 | **3/60 = 1/20 = 0.05** ✅ |"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 77,
+   "value": "0.042222",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b | 19/450 = 0.042222 | 3/60 = 0.05 | **3/60 = 1/20 = 0.05** ✅ |"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 78,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "| Ω_DM/Ω_b | 13/2 = 6.5 | 16/3 = 5.3333 | **16/3** ✅ (vs Planck 5.3643, −0.48σ; 13/2 = +17.58σ 排除) |"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 79,
+   "value": "2/15",
+   "status": "OK(line-marker)",
+   "text": "| Ω_b/Ω_m | 2/15 = 0.13333 | 3/19 = 0.15789 | **3/19** ✅ (vs Planck 0.156434, +0.92σ; 2/15 = −14.47σ"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 105,
+   "value": "72.59",
+   "status": "OK(line-marker)",
+   "text": "- ★ BBN 通道同 CMB 投影通道一致 — 舊配置 72.73 係 fit 裸 ω_ring = 72.59 (已作廢)"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 105,
+   "value": "72.73",
+   "status": "OK(line-marker)",
+   "text": "- ★ BBN 通道同 CMB 投影通道一致 — 舊配置 72.73 係 fit 裸 ω_ring = 72.59 (已作廢)"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 118,
+   "value": "6.0622e-10",
+   "status": "OK(line-marker)",
+   "text": "| 鏈1 | §2.1 η_B（Ω_Λ→Ω_m→Ω_b→η_B） | **需修正** — Ω_Λ=4/(φ⁴-1) → 41/60 (O39)；Ω_b=19/450 → 3/60 (O5-1)；η_B"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 118,
+   "value": "19/450",
+   "status": "OK(line-marker)",
+   "text": "| 鏈1 | §2.1 η_B（Ω_Λ→Ω_m→Ω_b→η_B） | **需修正** — Ω_Λ=4/(φ⁴-1) → 41/60 (O39)；Ω_b=19/450 → 3/60 (O5-1)；η_B"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 118,
+   "value": "4/(φ⁴-1)",
+   "status": "OK(line-marker)",
+   "text": "| 鏈1 | §2.1 η_B（Ω_Λ→Ω_m→Ω_b→η_B） | **需修正** — Ω_Λ=4/(φ⁴-1) → 41/60 (O39)；Ω_b=19/450 → 3/60 (O5-1)；η_B"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 124,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "| 鏈7 | §2.7 Ω_b 直接推導 (08 檔) | **需修正** — Ω_b=Ω_m×2/15、Ω_DM/Ω_b=13/2 被 O5-1 排除 (17.58σ/14.47σ) → 3/60、"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 124,
+   "value": "2/15",
+   "status": "OK(line-marker)",
+   "text": "| 鏈7 | §2.7 Ω_b 直接推導 (08 檔) | **需修正** — Ω_b=Ω_m×2/15、Ω_DM/Ω_b=13/2 被 O5-1 排除 (17.58σ/14.47σ) → 3/60、"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 163,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "2. 08 舊鏈值缺作廢覆蓋 → append 舊值作廢表（Ω_Λ 0.68328→41/60、Ω_b 0.04221→3/60、D/H 2.555e-5→2.4568e-5、2/15→3/19、13"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 163,
+   "value": "2/15",
+   "status": "OK(line-marker)",
+   "text": "2. 08 舊鏈值缺作廢覆蓋 → append 舊值作廢表（Ω_Λ 0.68328→41/60、Ω_b 0.04221→3/60、D/H 2.555e-5→2.4568e-5、2/15→3/19、13"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 163,
+   "value": "2.555e-5",
+   "status": "OK(line-marker)",
+   "text": "2. 08 舊鏈值缺作廢覆蓋 → append 舊值作廢表（Ω_Λ 0.68328→41/60、Ω_b 0.04221→3/60、D/H 2.555e-5→2.4568e-5、2/15→3/19、13"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 163,
+   "value": "0.04221",
+   "status": "OK(line-marker)",
+   "text": "2. 08 舊鏈值缺作廢覆蓋 → append 舊值作廢表（Ω_Λ 0.68328→41/60、Ω_b 0.04221→3/60、D/H 2.555e-5→2.4568e-5、2/15→3/19、13"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 163,
+   "value": "0.68328",
+   "status": "OK(line-marker)",
+   "text": "2. 08 舊鏈值缺作廢覆蓋 → append 舊值作廢表（Ω_Λ 0.68328→41/60、Ω_b 0.04221→3/60、D/H 2.555e-5→2.4568e-5、2/15→3/19、13"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "line": 165,
+   "value": "2.555e-5",
+   "status": "OK(line-marker)",
+   "text": "4. 04 舊 D/H 2.555e-5 未覆蓋 → append 審計補充"
+  },
+  {
+   "doc": "docs/12_audit_verify.md",
+   "line": 24,
+   "value": "2.555e-5",
+   "status": "OK(line-marker)",
+   "text": "| A2 | L2 結構恆等式（Σγ=90、Ω 和=1、60=44+16、Y_p 公式、n/p=γ₇/γ₂₀、κ=B⁻²、2ε=ε+ε、D/H −φ、³He φ⁻²、⁷Li 2ε(1−ε)、60=Σ√"
+  },
+  {
+   "doc": "docs/12_audit_verify.md",
+   "line": 39,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "| 2 | 08 §1.1-1.3、§2 | 舊鏈值（4/(φ⁴-1)=0.68328、0.04221、2.555×10⁻⁵、2/15、13/2、6.5030）無明確作廢覆蓋 | append 舊值作"
+  },
+  {
+   "doc": "docs/12_audit_verify.md",
+   "line": 39,
+   "value": "2/15",
+   "status": "OK(line-marker)",
+   "text": "| 2 | 08 §1.1-1.3、§2 | 舊鏈值（4/(φ⁴-1)=0.68328、0.04221、2.555×10⁻⁵、2/15、13/2、6.5030）無明確作廢覆蓋 | append 舊值作"
+  },
+  {
+   "doc": "docs/12_audit_verify.md",
+   "line": 39,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(line-marker)",
+   "text": "| 2 | 08 §1.1-1.3、§2 | 舊鏈值（4/(φ⁴-1)=0.68328、0.04221、2.555×10⁻⁵、2/15、13/2、6.5030）無明確作廢覆蓋 | append 舊值作"
+  },
+  {
+   "doc": "docs/12_audit_verify.md",
+   "line": 39,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "| 2 | 08 §1.1-1.3、§2 | 舊鏈值（4/(φ⁴-1)=0.68328、0.04221、2.555×10⁻⁵、2/15、13/2、6.5030）無明確作廢覆蓋 | append 舊值作"
+  },
+  {
+   "doc": "docs/12_audit_verify.md",
+   "line": 39,
+   "value": "4/(φ⁴-1)",
+   "status": "OK(line-marker)",
+   "text": "| 2 | 08 §1.1-1.3、§2 | 舊鏈值（4/(φ⁴-1)=0.68328、0.04221、2.555×10⁻⁵、2/15、13/2、6.5030）無明確作廢覆蓋 | append 舊值作"
+  },
+  {
+   "doc": "docs/12_audit_verify.md",
+   "line": 39,
+   "value": "0.04221",
+   "status": "OK(line-marker)",
+   "text": "| 2 | 08 §1.1-1.3、§2 | 舊鏈值（4/(φ⁴-1)=0.68328、0.04221、2.555×10⁻⁵、2/15、13/2、6.5030）無明確作廢覆蓋 | append 舊值作"
+  },
+  {
+   "doc": "docs/12_audit_verify.md",
+   "line": 39,
+   "value": "0.68328",
+   "status": "OK(line-marker)",
+   "text": "| 2 | 08 §1.1-1.3、§2 | 舊鏈值（4/(φ⁴-1)=0.68328、0.04221、2.555×10⁻⁵、2/15、13/2、6.5030）無明確作廢覆蓋 | append 舊值作"
+  },
+  {
+   "doc": "docs/12_audit_verify.md",
+   "line": 41,
+   "value": "2.555×10⁻⁵",
+   "status": "OK(line-marker)",
+   "text": "| 4 | 04 §6 | 舊 D/H 2.555×10⁻⁵ 未覆蓋 | append 審計補充 |"
+  }
+ ],
+ "doc_refs": [
+  {
+   "doc": "01_problem_record.md",
+   "ref": "01_problem_record.md",
+   "status": "OK"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "ref": "SESSION_START.md",
+   "status": "OK"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "ref": "open_problems_fresh/o163_dm_identity/docs/17_omegab_tension_root.md",
+   "status": "OK"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "ref": "11_o163_handoff_absorption.md",
+   "status": "OK"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "ref": "01_problem_record.md",
+   "status": "OK"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "ref": "final_result.md",
+   "status": "OK"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "ref": "SESSION_START.md",
+   "status": "OK"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "ref": "README.md",
+   "status": "OK"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "ref": "docs/12_audit_verify.md",
+   "status": "OK"
+  },
+  {
+   "doc": "03_first_results.md",
+   "ref": "SESSION_START.md",
+   "status": "OK"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "ref": "open_problems_fresh/o13_np_ratio_mechanism/03_complete_closure.md",
+   "status": "OK"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "ref": "open_problems_fresh/o13_np_ratio_mechanism/03_complete_closure.md",
+   "status": "OK"
+  },
+  {
+   "doc": "06_complete_record.md",
+   "ref": "01_problem_record.md",
+   "status": "OK"
+  },
+  {
+   "doc": "08_omegab_direct.md",
+   "ref": "SESSION_START.md",
+   "status": "OK"
+  },
+  {
+   "doc": "09_summary.md",
+   "ref": "11_o163_handoff_absorption.md",
+   "status": "OK"
+  },
+  {
+   "doc": "10_residual_resolution.md",
+   "ref": "11_o163_handoff_absorption.md",
+   "status": "OK"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "ref": "open_problems_fresh/o163_dm_identity/docs/17_omegab_tension_root.md",
+   "status": "OK"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "ref": "open_problems_fresh/o163_dm_identity/docs/19_gap_attack.md",
+   "status": "OK"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "ref": "11_o163_handoff_absorption.md",
+   "status": "OK"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "ref": "01_problem_record.md",
+   "status": "OK"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "ref": "06_complete_record.md",
+   "status": "OK"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "ref": "09_summary.md",
+   "status": "OK"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "ref": "10_residual_resolution.md",
+   "status": "OK"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "ref": "SESSION_START.md",
+   "status": "OK"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "ref": "01_problem_record.md",
+   "status": "OK"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "ref": "11_o163_handoff_absorption.md",
+   "status": "OK"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "ref": "docs/12_audit_verify.md",
+   "status": "OK"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "ref": "01_problem_record.md",
+   "status": "OK"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "ref": "final_result.md",
+   "status": "OK"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "ref": "README.md",
+   "status": "OK"
+  },
+  {
+   "doc": "README.md",
+   "ref": "01_problem_record.md",
+   "status": "OK"
+  },
+  {
+   "doc": "README.md",
+   "ref": "03_first_results.md",
+   "status": "OK"
+  },
+  {
+   "doc": "README.md",
+   "ref": "04_li7_suppression.md",
+   "status": "OK"
+  },
+  {
+   "doc": "README.md",
+   "ref": "06_complete_record.md",
+   "status": "OK"
+  },
+  {
+   "doc": "README.md",
+   "ref": "08_omegab_direct.md",
+   "status": "OK"
+  },
+  {
+   "doc": "README.md",
+   "ref": "09_summary.md",
+   "status": "OK"
+  },
+  {
+   "doc": "README.md",
+   "ref": "10_residual_resolution.md",
+   "status": "OK"
+  },
+  {
+   "doc": "README.md",
+   "ref": "11_o163_handoff_absorption.md",
+   "status": "OK"
+  },
+  {
+   "doc": "README.md",
+   "ref": "final_result.md",
+   "status": "OK"
+  },
+  {
+   "doc": "README.md",
+   "ref": "SESSION_START.md",
+   "status": "OK"
+  },
+  {
+   "doc": "README.md",
+   "ref": "docs/12_audit_verify.md",
+   "status": "OK"
+  }
+ ]
+}

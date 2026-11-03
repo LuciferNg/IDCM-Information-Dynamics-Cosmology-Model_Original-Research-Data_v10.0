@@ -1,25 +1,25 @@
 # O163 — Audit-Verify v3 + 階段性 Closeout
 
 > 日期: 2026-09-10 | 審計器: scripts/37_audit_verify_v3.py
-> 水位: v2 = 110/110（scripts 01–32）→ **v3 = 159/159（scripts 01–38）**
-> 最終: **159 PASS / 0 FAIL / 1 WARN**
+> 水位: v2 = 110/110（scripts 01–32）→ **v3 = 161/161（scripts 01–39）**
+> 最終: **161 PASS / 0 FAIL / 1 WARN**
 
 ---
 
 ## 〇、四數
 
 ```
-L1    35/35   byte-identical（scripts 01–38，排除審計器 21/33/37）
-L2    30/30   獨立重算（零 import scripts、零讀 docs）
-L3    34/34   doc-claim 對賬（docs 01–38）
-audit 159/159 PASS / 0 FAIL / 1 WARN
+L1    36/36   byte-identical（scripts 01–39，排除審計器 21/33/37）
+L2    31/31   獨立重算（零 import scripts、零讀 docs）
+L3    35/35   doc-claim 對賬（docs 01–39）
+audit 159/161 PASS / 0 FAIL / 1 WARN
 ```
 
 | 層 | 數 | 內容 |
 |:--|:--|:--|
-| L1 | 35 | determinism（rc=0 + md5 兩跑相同） |
-| L2 | 30 | 常數獨立重算 |
-| L3 | 34 | doc claim 對賬 |
+| L1 | 36 | determinism（rc=0 + md5 兩跑相同） |
+| L2 | 31 | 常數獨立重算 |
+| L3 | 35 | doc claim 對賬 |
 | A1 | 7 | 跨文檔數值 |
 | A2 | 11 | 修正傳播 |
 | A3 | 2 | 時序索引 |
@@ -128,7 +128,7 @@ final_result  A1d 已撤回                  ✅
 L1    34/34
 L2    27/27
 L3    32/32
-audit 159/159 PASS / 0 FAIL / 1 WARN
+audit 159/161 PASS / 0 FAIL / 1 WARN
 ```
 
 ### 5.2 結論

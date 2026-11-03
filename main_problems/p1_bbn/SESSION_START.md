@@ -127,3 +127,66 @@
 **鏈4 指數正名（重要）**: 06_complete_record §2.4 同 §2.6 用唔同指數 — O13 已推導
 D/H = 2.53e-5 × (η_B/6.1e-10)^(−φ) 為**結構指數**；§2.4 嘅 −1.6 係 ΛCDM 核網絡經驗近似
 （擬合 D/H≃η_B^−1.6），兩者數值差 0.03% 但結構意義完全唔同。**權威 = −φ**。
+
+---
+
+## ⚠️ 更正註 (2026-11-04) — O163 docs/17 判詞吸收（2.32σ → 通道依賴）
+
+> 上文「O73 O5-1/O5-3 判定」段（L67+）及「推導鏈重驗」段（L107+）中所有「2.32σ 🟡 /
+> CMB-S4 判生死」表述，按 O163 docs/17（17/17 PASS）+ docs/19 附註 + docs/20 更新：
+
+| 項 | 舊 | 新 |
+|:--|:--|:--|
+| Ω_b h² = 0.0227185937 | 🟡 2.32σ 邊緣張力 | 🟡 **通道依賴**（Planck baseline 標籤） |
+| η_B = 6.2116238e-10 | 🟡 2.32σ 可證偽預言 | 🟡 同一預言，通道判詞 −1.07σ ~ +2.72σ |
+| 判死路徑 | CMB-S4 σ→0.00005 | **先解決 Planck 偏振效率校準**（EE vs TE 2σ）；唔需等 CMB-S4 |
+
+**跨通道 z（計數制 3/60）**：TT +2.72／TE +0.91／EE −1.07／baseline +2.32／+BAO +2.13／
+ACT DR6 +1.19／BBN +0.98。Planck 自身通道分散 χ²=9.63 p=0.008 ≈ 2.19σ。
+**數值全部不變**（全鏈 mpmath 50 dps 重算）；詳見 `11_o163_handoff_absorption.md`。
+
+---
+
+## ★ Audit-Verify (2026-11-04) — P1 首次全驗，四數全綠
+
+> 首次建立 audit 基建（audit/），範圍 = 3 scripts + 11 docs。詳見 `docs/12_audit_verify.md`。
+
+```
+L1    3/3    byte-identical（02/04/07 各跑兩次；audit_results.json 自身兩跑 identical）
+L2    78 keys 獨立重算（mpmath 50 dps；零 import scripts / 零讀 docs）
+L3    122/122 claims · 198 舊值 (0 DRIFT) · 30 引用 (0 斷鏈)
+audit 10/10   PASS / FAIL 0  (A1-A10)
+```
+
+**本輪捉到並修正的真缺陷（9 項）**：
+1. D/H 漂移修正: 2.4569e-5 → **2.4568e-5**（06 ×2、10 ×1；canonical 2.4568463e-5）
+2. 08 舊鏈值缺作廢覆蓋 → append 舊值作廢表（Ω_Λ 0.68328→41/60、Ω_b 0.04221→3/60、D/H 2.555e-5→2.4568e-5、2/15→3/19、13/2→16/3）
+3. 06 T6 舊 ⁷Li 1.584e-10 未列作廢 → append 審計補充
+4. 04 舊 D/H 2.555e-5 未覆蓋 → append 審計補充
+5. 01/11 跨 O 引用短名 → 完整 `open_problems_fresh/o163_dm_identity/docs/...`
+6. 06 跨 O 引用 `o13_np_ratio_mechanism/...` → 加 `open_problems_fresh/`
+7. BBN 鎖 H₀ 67.423（O73 常數組）vs 獨立重算 67.4220（0.0015% = G/T 常數版本）→ 加註
+8. README 模板過時（「docs/ 0 檔」）→ 按 README 規範重寫
+9. audit 自身：A2 容差（JSON 30 位）、A9 register 共用層路徑 → 修正
+
+**重跑**：`PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 audit/audit.py`（exit 0 ⟺ 全綠）
+
+---
+
+## ★ 階段性 Closeout (2026-11-04) — verdict: partial
+
+> 四件套已同步：`01_problem_record.md`（§階段性收尾）／`final_result.md`（新建）／
+> `README.md`（狀態 部分閉合）／本檔。register：`P1` closed(verdict=partial, state=partial)。
+
+**四數（終態）**：L1 3/3 · L2 78 keys · L3 134/134 claims（204 舊值 0 DRIFT、41 引用 0 斷鏈）· audit 10/10 PASS。
+
+**結論**：結構核心全閉合（n/p、Y_p、Ω_b、η_B、D/H、³He、⁷Li 七式零參數）；
+唯一外部未決 = Ω_b h² Planck baseline +2.32σ，O163 docs/17 判「通道依賴標籤」，
+終極判定前提 = Planck 偏振效率校準（EE vs TE 2σ）。
+
+**開放全保留（附觸發器）**：
+1. Ω_b 通道收斂 → 偏振校準出結果即重判
+2. ³He/H 數值檢驗（P1/he3 partial）→ 未來 primordial ³He/⁴He 直接測量（非上限）
+3. D/H σ < 0.5% → η_B 1.56% 偏差獨立判讀
+
+**重跑**：`PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 audit/audit.py`（exit 0 ⟺ 全綠）

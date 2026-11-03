@@ -1,0 +1,54 @@
+{
+ "checks": [
+  {
+   "id": "A1 L1 byte-identical",
+   "status": "PASS",
+   "detail": "3/3"
+  },
+  {
+   "id": "A2 L2 結構恆等式",
+   "status": "PASS",
+   "detail": "12/12"
+  },
+  {
+   "id": "A3 L3 claims",
+   "status": "PASS",
+   "detail": "134/134"
+  },
+  {
+   "id": "A7 舊值 0 DRIFT",
+   "status": "PASS",
+   "detail": "204/204"
+  },
+  {
+   "id": "A8 引用 0 斷鏈",
+   "status": "PASS",
+   "detail": "41/41"
+  },
+  {
+   "id": "A4 scripts↔L2 對齊",
+   "status": "PASS",
+   "detail": "8/8"
+  },
+  {
+   "id": "A5 每 doc 有 claim",
+   "status": "PASS",
+   "detail": "12/12"
+  },
+  {
+   "id": "A6 歷史 doc 更正註",
+   "status": "PASS",
+   "detail": "5/5"
+  },
+  {
+   "id": "A9 register P1 refs",
+   "status": "PASS",
+   "detail": "72 ok / 0 missing"
+  },
+  {
+   "id": "A10 D/H 跨檔收斂",
+   "status": "PASS",
+   "detail": "10 docs"
+  }
+ ]
+}
