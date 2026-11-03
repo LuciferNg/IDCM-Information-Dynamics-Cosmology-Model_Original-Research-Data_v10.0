@@ -80,6 +80,12 @@ PAIRS = [
     ("docs/25_baryon_fraction_origin.md", "24_baryon_fraction_origin"),
     ("docs/26_equipartition_nogo.md", "25_equipartition_nogo"),
     ("docs/27_accounting_canonical.md", "26_accounting_canonical"),
+    ("docs/29_r1_generation_identity.md", "27_r1_generation_identity"),
+    ("docs/30_r4_zero_mode_window.md", "28_r4_zero_mode_window"),
+    ("docs/31_r3_interface_law.md", "29_r3_interface_law_density"),
+    ("docs/32_r2_omegab_tension.md", "31_r2_omegab_tension"),
+    ("docs/33_r5_Fgamma_rebuild.md", "30_r5_Fgamma_rebuild"),
+    ("docs/34_r6_c1_metric.md", "32_r6_c1_metric"),
 ]
 for doc, scr in PAIRS:
     txt = rd(os.path.join(ROOT, doc))
@@ -162,17 +168,17 @@ chk("docs/26 Δ 數值 = data/25", m is not None and abs(mp.mpf(m.group(1)) - mp
 sect("L3-C  跨檔一致性 / 全鏈")
 fr = rd(os.path.join(ROOT, "final_result.md"))
 total = sum(a for a, b in TOT.values())
-chk("L1 各 script 總計之和 = 508", total == 508, "sum=%d" % total)
-chk("final_result 宣稱 508/508", "508/508" in fr)
+chk("L1 各 script 總計之和 = 594", total == 594, "sum=%d" % total)
+chk("final_result 宣稱 594/594", "594/594" in fr)
 m = re.search(r"Scripts \((\d+) 個", fr)
 chk("final_result script 數 = 26", m is not None and int(m.group(1)) == len(TOT), "doc=%s actual=%d" % (m.group(1) if m else "?", len(TOT)))
 m = re.search(r"文檔 \((\d+) 份", fr)
 docs = sorted(glob.glob(os.path.join(ROOT, "docs/*.md")))
 chk("final_result doc 數 = 27 = 實際", m is not None and int(m.group(1)) == len(docs), "doc=%s actual=%d" % (m.group(1) if m else "?", len(docs)))
 nums = [int(os.path.basename(d)[:2]) for d in docs]
-chk("docs 編號連續 01..28 無缺無重", nums == list(range(1, 29)), str(nums))
+chk("docs 編號連續 01..34 無缺無重", nums == list(range(1, 35)), str(nums))
 datas = sorted(glob.glob(os.path.join(ROOT, "data/*.json")))
-chk("data JSON 數 = 26 (每 script 一份)", len(datas) == 26, "n=%d" % len(datas))
+chk("data JSON 數 = 32 (每 script 一份)", len(datas) == 32, "n=%d" % len(datas))
 miss = [n for n in TOT if not glob.glob(os.path.join(ROOT, "data", n[:2] + "_*.json"))]
 chk("每個 script 有對應 data JSON (按編號前綴)", not miss, "missing=%s" % miss)
 # data total 與 L1 一致
@@ -192,7 +198,7 @@ chk("data.total.pass 與 L1 總計一致 (有記錄者)", not bad, str(bad))
 readme = rd(os.path.join(ROOT, "..", "README.md"))
 row = [l for l in readme.splitlines() if l.startswith("| **O201**")]
 chk("README O201 列存在且唯一", len(row) == 1)
-chk("README 宣稱 26 scripts 508/508", "26 scripts 508/508" in row[0] if row else False)
+chk("README 宣稱 32 scripts 594/594", "32 scripts 594/594" in row[0] if row else False)
 chk("README 宣稱 剩餘 🔴 = 0", "剩餘 🔴 = 0" in row[0] if row else False)
 ss = rd(os.path.join(ROOT, "SESSION_START.md"))
 CN = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8,
@@ -204,6 +210,7 @@ chk("SESSION_START 節號無重複", len(nums_ss) == len(set(nums_ss)), str(nums
 chk("SESSION_START 節號連續 1..N", nums_ss == list(range(1, len(nums_ss) + 1)), str(nums_ss))
 chk("SESSION_START 有 §十六 (S10)", "十六、Session 10" in ss)
 chk("SESSION_START 有 §十七 (Audit-verify)", "十七、Audit-verify" in ss)
+chk("SESSION_START 有 §十九 (S11)", "十九、R1–R6" in ss)
 chk("SESSION_START 無殘留重複標題", ss.count("## 十一、") == 1 and ss.count("## 十二、") == 1)
 pr = rd(os.path.join(ROOT, "docs/01_problem_record.md"))
 chk("problem_record 有 S10 時序行", "11-02 (S10)" in pr)

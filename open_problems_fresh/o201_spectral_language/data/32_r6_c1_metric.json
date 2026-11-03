@@ -1,0 +1,86 @@
+{
+ "T1": {
+  "1e-9": {
+   "tol": "1e-9",
+   "real_hits": 17,
+   "real_n": 26,
+   "null_real_rate": 0.008333333333333333,
+   "int_hits": 41,
+   "int_n": 41,
+   "null_int_rate": 1.0
+  },
+  "1e-6": {
+   "tol": "1e-6",
+   "real_hits": 22,
+   "real_n": 26,
+   "null_real_rate": 0.7666666666666667,
+   "int_hits": 41,
+   "int_n": 41,
+   "null_int_rate": 1.0
+  },
+  "1e-5": {
+   "tol": "1e-5",
+   "real_hits": 26,
+   "real_n": 26,
+   "null_real_rate": 1.0,
+   "int_hits": 41,
+   "int_n": 41,
+   "null_int_rate": 1.0
+  },
+  "1e-3": {
+   "tol": "1e-3",
+   "real_hits": 26,
+   "real_n": 26,
+   "null_real_rate": 1.0,
+   "int_hits": 41,
+   "int_n": 41,
+   "null_int_rate": 1.0
+  }
+ },
+ "T2": {
+  "null_1e9": 0.008333333333333333,
+  "null_1e6": 0.7666666666666667,
+  "null_1e5": 1.0,
+  "saturation_tol": "1e-5"
+ },
+ "T3": {
+  "hit": 17,
+  "n": 26,
+  "rate": 0.6538461538461539,
+  "p0": 0.008333333333333333,
+  "p_value": "1.3116716e-29",
+  "wilson_ci": [
+   0.46220229009632996,
+   0.8058798502714787
+  ]
+ },
+ "T4": {
+  "pool2": 64428,
+  "expected_false": 0.21666666666666667,
+  "excess": 16.783333333333335
+ },
+ "T5": {
+  "reachability": 0.9850746268656716,
+  "null_range": [
+   0.767,
+   1.0
+  ],
+  "p_value": "~1"
+ },
+ "T6": {
+  "retired": "98.5% reachability",
+  "new_headline": {
+   "rate": 0.6538,
+   "ci": [
+    0.46220229009632996,
+    0.8058798502714787
+   ],
+   "p": "<1e-6"
+  }
+ },
+ "total": {
+  "pass": 15,
+  "n": 15
+ },
+ "test": "O201/32 R6: C1 98.5% 退役 + 二項檢定"
+}

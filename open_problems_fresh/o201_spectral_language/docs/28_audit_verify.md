@@ -64,6 +64,8 @@ doc 檢查 script 引用；28 條關鍵數字 presence；3 條數值 parse 對 d
 4. **K(0) 約定**：n ≥ 1（排除零模）。docs/17 與 script 16 一致寫 n=1..21；理由（零模 = 凝聚
    方向、非傳播模）**未成文** — 建議後續在 docs/17 補一句，屬 🟡 文檔完備性，不影響數值。
 5. **L1 只檢 stdout**：stderr 若有 warning 不會被抓（本輪全 0 行 stderr 除 mpmath 無關輸出）。
+6. **R5 已於 S11 解除**：F(γ) 由原始 36³ κ 張量三路重算（docs/33）；本節 §三.1 之「未重跑」只描述
+   S10 當時狀態，現行覆蓋見 §七。
 
 ## 四、全鏈一致性（register）
 
@@ -80,3 +82,32 @@ outgoing handoff: O163 ×3 (docs/24, 25, 27) · O116 · O215 · O214 · O39 · O
 - 8 項缺陷全部屬**記錄層**（計數 stale / 節號撞 / header 未更新 / 紀律聲明缺失），
   **冇一項係推導或數值錯誤**。
 - 本 O 狀態：**閉合、剩餘 🔴 = 0、audit 221/221**。
+## 七、S11 追加審計（2026-11-02，R1–R6 攻堅後）
+
+```
+L1    32/32   每支 script 兩跑 stdout byte-identical，rc = 0/0（新增 27–32）
+L2    76/76   獨立重算（覆蓋不變；R5 令 F(γ) 由「只核註冊值」升為「三路重建」）
+L3    83/83   doc 宣稱 ↔ L1（新增 6 份 doc：29–34）
+A1    49/49   stale 值 / script↔doc 反向鏈 / 全鏈計數（scripts 32、docs 34）
+audit 240/240  FAIL 0 · WARN 0      exit 0
+```
+
+旁證：32 scripts 內部 **594/594** check（S10 之 508 ＋ S11 新增 86）；docs 34；data 32 JSON；
+register `HARD DRIFT 0` · `CROSS-VER-BACKPUSH 0`。
+
+### 本輪記錄層變動
+
+| 項 | 內容 |
+|:--|:--|
+| 新增 scripts | 27–32（R1/R4/R3/R5/R2/R6），全部 exit 0、兩跑位元相同 |
+| 新增 docs | 29–34（每項一 doc）|
+| 更新計數 | scripts 26→32、內部 508→594、docs 28→34、data 26→32 |
+| L3 覆蓋 | PAIRS 由 19 對增至 25 對；docs 編號連續性檢 01..34；SESSION_START §十九 檢 |
+| A1 覆蓋 | stale 掃描窗不變（±260 字）；反向鏈 32/32；README 32 scripts 594/594 |
+| 語義修正 | C1 headline（86.6% → 65.4% [46.2, 80.6]）；`N = 60` 唔升格；`N_gen` 恆等式 |
+
+### 判定
+
+- 方程層：32 支 script 全 deterministic；新增 86 check 全 PASS（0 FAIL）。
+- 文件層：34 份 doc 全對賬；反向鏈無孤兒；stale 掃描 0 命中。
+- 結論層：R1/R4/R5/R6 ✅、R3 🔒（負面）、R2 ✅內部＋🟡外部；剩餘 🔴 = 0。

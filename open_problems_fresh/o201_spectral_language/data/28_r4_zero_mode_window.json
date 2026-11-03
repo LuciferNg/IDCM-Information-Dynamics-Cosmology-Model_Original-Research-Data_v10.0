@@ -1,0 +1,44 @@
+{
+ "T1": {
+  "gamma_0": "0",
+  "ker_dim": 1,
+  "role": "condensate (k=0)"
+ },
+ "T2": {
+  "threshold_set": [
+   1,
+   21
+  ],
+  "count": 21,
+  "count_with_zero": 22
+ },
+ "T3": {
+  "products": {
+   "3": 21,
+   "4": 28
+  }
+ },
+ "T4": {
+  "intersection": [
+   21
+  ],
+  "unique": true
+ },
+ "T5": {
+  "21": "7×3",
+  "28": "7×4",
+  "22": "2×11 (no L₄ factor)"
+ },
+ "T6": {
+  "consistency": "threshold ∩ window_law = DESI = 21"
+ },
+ "T7": {
+  "random_hit_rate": 0.125,
+  "joint_uniqueness": true
+ },
+ "total": {
+  "pass": 17,
+  "n": 17
+ },
+ "test": "O201/28 R4: K(0)=21 零模排除成文化（兩判據交集）"
+}
