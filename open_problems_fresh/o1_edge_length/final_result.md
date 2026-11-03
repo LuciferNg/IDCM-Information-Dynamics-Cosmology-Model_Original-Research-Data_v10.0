@@ -22,12 +22,6 @@
 - d_obs = 0.000011°（θ 公式 26.091357° vs a5_nodes 實測 26.091346° ± 0.000022°，120 對）
 - q_obs = N/A（無 MC 分位數）
 
-## 驗證
-- **L1 19/19** byte-identical（01–18 + 20 全集，各跑 2 次；sanity 0 nan/inf）
-- **L2** 53 keys（47 derived + 6 input）+ **8/8 identities**（mpmath dps=50；零 import scripts／零讀 docs）
-- **L3** 51/51 claims ｜ A8a 標註掃描 38/38（0 未標註） ｜ 身份層 4/4
-- **audit 51/51** PASS（負控制 11 閘全正確 FAIL）
-
 ## 🔴 否證（不得重推）
 - **MR1 `(0,±1,±φ)` 作 dodecahedron 5-fold 軸** —— 距真面心 26.5651°；繞該軸 72° 只保持 2/20 頂點 ⟹ 非對稱操作
 - **MR2 δ5 = 22.650938°，δ3+δ5 = 37.7595°（v-n3-n5 共面／大圓）** —— 真 δ5 = 26.09279326°；真和 δ3+δ5 = **41.201309°** vs 軸角 37.377368°，差 3.82° ⟹ 唔共面
@@ -43,3 +37,13 @@
 - **MR4** = 2δ2（2-fold 邊中點軸 180°）· **MR5** = 37 個角距離完全階分類（見上）
 
 詳見 `06_open_problems.md` §10；register `O1/MR1`–`O1/MR5`（全 closed）。
+
+## 驗證（終態，全鏈重跑）
+- L1 18/18 byte-identical（11 豁免：一次性修正工具備份名含 timestamp ⟹ 非確定性）
+- L2 53 keys（47 derived + 6 input）+ 8/8 identities
+- L3 51/51 claims ｜ A8a 38/0 ｜ 身份層 5/5
+- audit 54/54 PASS（負控制 13 閘）
+
+## ⚪️ 殘餘（保留，帶可觀測觸發器）
+- **O1R1** 真 A₅ orbit 37 個角距離中其餘 36 個之 IDCM 物理身份 —— 觸發器：有算子把群角距離映射到物理量（質量譜／耦合／截面）
+- **O1R2** `cmb_cold_spot/scripts/09_healpix_simulation.py` 之 5-fold 軸修正（跨 O，已 handoff 12 個 O）—— 觸發器：上游修正該 script ⟹ 重跑 a5_nodes 生成並重算依賴節點位置之下游

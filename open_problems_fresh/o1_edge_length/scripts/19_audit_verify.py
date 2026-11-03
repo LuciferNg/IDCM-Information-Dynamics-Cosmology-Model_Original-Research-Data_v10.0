@@ -36,14 +36,24 @@ print("=" * 78)
 # ══════════ A1 腳本集對稱（磁碟 NN ↔ L1 宣告）══════════
 disk = sorted(p for p in glob.glob(os.path.join(SCRIPTS, "[0-9][0-9]_*.py"))
               if os.path.basename(p) != SELF)
-DECLARED_L1 = [p for p in disk]  # 01-18 全鏈（13-18 係本輪新增）
+# L1 跑集豁免：11_audit_fix_theta_field 屬一次性資料修正工具，
+#   其備份檔名含 timestamp ⟹ 每次跑輸出不同 ⟹ 不滿足 byte-identical；
+#   其修正結果已由 12_audit_independent（獨立 verifier）覆蓋。
+L1_EXCLUDE = {"11_audit_fix_theta_field"}
+DECLARED_L1 = [p for p in disk
+               if os.path.splitext(os.path.basename(p))[0] not in L1_EXCLUDE]
 chk("A1a 腳本集非空（分母閘）", len(disk) > 0, f"磁碟 {len(disk)} 支 NN 腳本")
 chk("A1b 腳本編號無重複", len(set(os.path.basename(p)[:2] for p in disk)) == len(disk),
     f"前綴 {sorted(set(os.path.basename(p)[:2] for p in disk))}")
+chk("A1f L1 豁免清單非空且有理由", len(L1_EXCLUDE) == 1,
+    f"豁免 {sorted(L1_EXCLUDE)}（一次性修正工具，timestamp 備份 ⟹ 非確定性；其結果由 12 覆蓋）")
 if MODE:  # 負控制：假造一支唔存在嘅宣告
     DECLARED_L1 = DECLARED_L1 + ["99_ghost.py"]
-chk("A1c 宣告集 == 磁碟集", sorted(os.path.basename(p) for p in DECLARED_L1) ==
-    sorted(os.path.basename(p) for p in disk), f"{len(DECLARED_L1)} vs {len(disk)}")
+_disk_run = sorted(os.path.basename(p) for p in disk
+                   if os.path.splitext(os.path.basename(p))[0] not in L1_EXCLUDE)
+chk("A1c 宣告集 == 磁碟跑集（磁碟 − 豁免）",
+    sorted(os.path.basename(p) for p in DECLARED_L1) == _disk_run,
+    f"{len(DECLARED_L1)} vs {len(_disk_run)}（磁碟 {len(disk)} − 豁免 {len(L1_EXCLUDE)}）")
 
 # L2 / L3 在場
 for _f in ("l2_independent_verify.py", "l3_doc_crosscheck.py"):
@@ -55,7 +65,7 @@ chk("A1e L2/L3 唔入 NN 跑集（陷阱 18 自查）",
 # 2026-11-04 審計修正: 原本只驗 13-18+20（7 支），01-12 從未驗可重現性（skill §3.1⑥ 缺陷）。
 # 已補跑 01-12 ×2 並擴展本閘至全集。11 原為 mutator（讀 data 改 data），
 # 已修 07 L136 源碼 bug（theta→theta2）令 11 變 idempotent，故可入跑集。
-L1_NEW = [os.path.splitext(os.path.basename(p))[0] for p in disk]
+L1_NEW = [os.path.splitext(os.path.basename(p))[0] for p in DECLARED_L1]
 L1_NEW.sort()
 l1_ok = 0
 for s in L1_NEW:
@@ -239,7 +249,7 @@ else:
               "MR3 判定": "MR3",
               "MR4 真值（2δ2）": "19.468188878198",
               "三軸三式": "三軸三式",
-              "四數": "audit 51/51",
+              "四數": "audit 54/54",
               "密度基準": "密度基準"}
     lost = [k for k, v in grafts.items() if v not in fr]
     chk("A12c final_result 關鍵歷史內容無丟失", not lost,

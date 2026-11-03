@@ -114,7 +114,7 @@ CLAIMS = [
     ("06_open_problems.md", "input_edge_axis_count", "30", "0", "abs", "邊中點軸數（2-fold）"),
     # ── final_result.md 重寫後（最終態）
     ("final_result.md", "coldspot_delta2_deg", "9.7340944390991", "1e-6", "rel", "δ2 = 9.7340944390991°"),
-    ("final_result.md", "d3_plus_d5_oldaxis_deg", "37.7595", "1e-4", "rel", "δ3+δ5 = 37.7595° 錯"),
+    ("final_result.md", "d3_plus_d5_oldaxis_deg", "37.7595", "1e-4", "rel", "MR2 δ5 = 22.650938°，δ3+δ5 = 37.7595°"),
 ]
 
 # ══════════ (B) 舊值掃描（A8a：每出現點須帶標註詞）══════════

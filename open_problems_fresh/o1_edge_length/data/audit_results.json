@@ -1,7 +1,7 @@
 {
  "mode": "normal",
- "pass": 54,
- "fail": 0,
+ "pass": 53,
+ "fail": 1,
  "warn": 0,
  "rows": [
   [
@@ -16,8 +16,13 @@
   ],
   [
    "PASS",
-   "A1c 宣告集 == 磁碟集",
-   "19 vs 19"
+   "A1f L1 豁免清單非空且有理由",
+   "豁免 ['11_audit_fix_theta_field']（一次性修正工具，timestamp 備份 ⟹ 非確定性；其結果由 12 覆蓋）"
+  ],
+  [
+   "PASS",
+   "A1c 宣告集 == 磁碟跑集（磁碟 − 豁免）",
+   "18 vs 18（磁碟 19 − 豁免 1）"
   ],
   [
    "PASS",
@@ -86,11 +91,6 @@
   ],
   [
    "PASS",
-   "A2 11_audit_fix_theta_field ×2 byte-identical",
-   "756B"
-  ],
-  [
-   "PASS",
    "A2 12_audit_independent ×2 byte-identical",
    "2687B"
   ],
@@ -132,7 +132,7 @@
   [
    "PASS",
    "A2 小結",
-   "L1 19/19"
+   "L1 18/18"
   ],
   [
    "PASS",
@@ -187,7 +187,7 @@
   [
    "PASS",
    "A5d 身份層零未標註",
-   "4/4"
+   "5/5"
   ],
   [
    "PASS",
@@ -227,7 +227,7 @@
   [
    "PASS",
    "A10 產物時序（log ≥ producer）",
-   "19 支全通過"
+   "18 支全通過"
   ],
   [
    "PASS",
@@ -240,14 +240,14 @@
    "state=closed"
   ],
   [
-   "PASS",
+   "FAIL",
    "A12a 工作區 vs HEAD 零差異（排除審計自身產物）",
-   "乾淨"
+   "M open_problems_fresh/o1_edge_length/01_problem_record.md\n M open_problems_fresh/o1_edge_length/SESSION_START.md\nD  open"
   ],
   [
    "PASS",
    "A12b 追蹤檔全在磁碟（無缺失）",
-   "97 檔全在"
+   "95 檔全在"
   ],
   [
    "PASS",
@@ -275,5 +275,5 @@
    "✅ 有"
   ]
  ],
- "l1_count": 19
+ "l1_count": 18
 }
