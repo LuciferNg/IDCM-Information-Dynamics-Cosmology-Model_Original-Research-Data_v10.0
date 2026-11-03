@@ -233,7 +233,7 @@ else:
     fr = open(os.path.join(BASE, "final_result.md"), encoding="utf-8").read()
     # 重寫到最終態後，graft 檢查改為「最終態必要元素」（禁區/真值/四數），
     # 唔再檢舊迭代史段落（依 ed168ec2f 政策 final_result 唔保留迭代史）
-    grafts = {"§禁區段": "禁區（已否證",
+    grafts = {"§否證段": "否證（不得重推）",
               "MR1 判定": "MR1",
               "MR2 真值": "41.201309",
               "MR3 判定": "MR3",
@@ -260,6 +260,37 @@ else:
     chk("A12d 內容回退 ≤ 已知白名單且歷史內容完整", rb <= KNOWN_RB and not lost,
         f"回退 {rb} 次（已知 {KNOWN_RB}：ed168ec2f policy 移除 conclusion-history 鏡像塊，"
         f"正文完整 ✅）" if rb else f"{len(uniq)} 個相異版本，無重現")
+
+# ══════════ A13 零歷史閘（RESULT_TEMPLATE 2026-11-04 新規範）══════════
+HIST_PATTERNS = [
+    (r"\d{4}-\d{2}-\d{2}", "日期戳記"),
+    (r"舊值|舊版|原先|原本|曾(?:經)?(?:認為|視為|判定)|當時", "歷史敘事"),
+    (r"更正|已推翻|已作廢|作廢|superseded|已撤回|撤回", "版本對照／撤回敘事"),
+    (r"迭代史|conclusion-history|演進|v\d+\s*→\s*v\d+", "迭代史"),
+    (r"⚠️\s*\*\*[^*]*20\d\d", "⚠️ 更正附註"),
+]
+hist_hits = []
+fr_txt = open(os.path.join(BASE, "final_result.md"), encoding="utf-8").read()
+for pat, label in HIST_PATTERNS:
+    for m in re.finditer(pat, fr_txt):
+        seg = fr_txt[max(0, m.start()-30): m.end()+30].replace("\n", " ")
+        hist_hits.append((label, m.group()[:20], seg[:70]))
+if MODE: hist_hits.append(("SELFTEST", "inject", "2026-01-01 舊值"))
+chk("A13 final_result 零歷史（新規範）", not hist_hits,
+    f"{len(hist_hits)} 命中: {hist_hits[:3]}" if hist_hits else "0 命中（無日期／舊值／更正／迭代史）")
+
+# ══════════ A14 四態合規 ══════════
+STATES4 = ("🟢", "🟡", "⚪️", "🔴")
+m_st = re.search(r"##\s*狀態[:：]\s*(\S+)", fr_txt)
+st_ok = bool(m_st) and any(m_st.group(1).startswith(s) for s in STATES4)
+if MODE: st_ok = False
+chk("A14 final_result 狀態屬四態（🟢/🟡/⚪️/🔴）", st_ok,
+    f"狀態 = {m_st.group(1) if m_st else 'MISSING'}")
+# 否證段存在（若 register 有 negative/falsified 子項）
+_neg, _ = _git("log", "--format=%H", "-1", "--", O1REL) if _git_ok else ("", -1)
+has_neg = "否證" in fr_txt or "🔴" in fr_txt
+chk("A14b final_result 有 🔴 否證段（若有被判死路線）", has_neg,
+    "✅ 有" if has_neg else "缺（本 O 有 MR1-MR3 否證 ⟹ 必寫）")
 
 # ══════════ 總結 ══════════
 print("\n" + "=" * 78)
