@@ -49,15 +49,17 @@ O1/edge-length 全鏈審計
 [PASS] A10 產物時序（log ≥ producer）  19 支全通過
 [PASS] A11 三份狀態皆可讀  {'01_problem_record.md': 'closed(block)', 'final_result.md': '🟢(line)', 'SESSION_START.md': '🟢(line)'}
 [PASS] A11b 01 機器塊 state = closed  state=closed
-[PASS] A12a 工作區 vs HEAD 零差異（排除審計自身產物）  乾淨
+[FAIL] A12a 工作區 vs HEAD 零差異（排除審計自身產物）  M open_problems_fresh/o1_edge_length/01_problem_record.md
+ M open_problems_fresh/o1_edge_length/06_open_problems.md
+ M o
 [PASS] A12b 追蹤檔全在磁碟（無缺失）  100 檔全在
-[PASS] A12c final_result 關鍵歷史內容無丟失  8/8 全在
-[PASS] A12d 內容回退 ≤ 已知白名單且歷史內容完整  回退 1 次（已知 1：ed168ec2f policy 移除 conclusion-history 鏡像塊，正文完整 ✅）
+[FAIL] A12c final_result 關鍵歷史內容無丟失  丟失 ['四數']
+[FAIL] A12d 內容回退 ≤ 已知白名單且歷史內容完整  回退 1 次（已知 1：ed168ec2f policy 移除 conclusion-history 鏡像塊，正文完整 ✅）
 [PASS] A13 final_result 零歷史（新規範）  0 命中（無日期／舊值／更正／迭代史）
 [PASS] A14 final_result 狀態屬四態（🟢/🟡/⚪️/🔴）  狀態 = 🟢
 [PASS] A14b final_result 有 🔴 否證段（若有被判死路線）  ✅ 有
 
 ==============================================================================
-AUDIT: PASS=55  FAIL=0  WARN=0
+AUDIT: PASS=52  FAIL=3  WARN=0
 ==============================================================================
 JSON → /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o1_edge_length/data/audit_results.json

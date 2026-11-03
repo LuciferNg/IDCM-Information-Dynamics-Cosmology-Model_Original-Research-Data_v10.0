@@ -1,4 +1,4 @@
-# 07 — O1R2 上游修正規格：`p4_cmb_cold_spot/scripts/09` 5-fold 軸
+# 07 — MR7 上游修正規格：`p4_cmb_cold_spot/scripts/09` 5-fold 軸
 
 ## 狀態: 🟡 規格已備（跨 O，本 O 不修）
 
@@ -104,4 +104,4 @@ g1 = 繞真面心 72° ⟹ 保持 20/20 頂點
 
 - **本 O 不修上游**（硬規則 2）；本檔只作規格與驗收判準
 - 上游檔路徑以 `main_problems/p4_cmb_cold_spot/` 為正本（`open_problems_fresh/cmb_cold_spot` 係 symlink）
-- register：`O1R2`（⚪️ 跨 O，已發還）
+- register：`O1/MR7` = **partial**（本 O 規格已完成；上游 P4 待修）

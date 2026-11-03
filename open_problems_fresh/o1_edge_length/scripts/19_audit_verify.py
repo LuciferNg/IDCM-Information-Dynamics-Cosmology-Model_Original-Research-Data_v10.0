@@ -249,7 +249,7 @@ else:
               "MR3 判定": "MR3",
               "MR4 真值（2δ2）": "19.468188878198",
               "三軸三式": "三軸三式",
-              "四數": "audit 54/54",
+              "四數": "audit 55/55",
               "密度基準": "密度基準"}
     lost = [k for k, v in grafts.items() if v not in fr]
     chk("A12c final_result 關鍵歷史內容無丟失", not lost,
