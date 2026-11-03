@@ -1,7 +1,7 @@
 {
  "mode": "normal",
- "pass": 49,
- "fail": 2,
+ "pass": 51,
+ "fail": 0,
  "warn": 0,
  "rows": [
   [
@@ -240,14 +240,14 @@
    "state=closed"
   ],
   [
-   "FAIL",
+   "PASS",
    "A12a 工作區 vs HEAD 零差異（排除審計自身產物）",
-   " D open_problems_fresh/o1_edge_length/data/run_19_audit_verify_r1.log\n D open_problems_fresh/o1_edge_length/data/run_19_"
+   "乾淨"
   ],
   [
-   "FAIL",
+   "PASS",
    "A12b 追蹤檔全在磁碟（無缺失）",
-   "缺失 ['open_problems_fresh/o1_edge_length/data/run_19_audit_verify_r1.log', 'open_problems_fresh/o1_edge_length/data/run_19_audit_verify_r2.log']"
+   "97 檔全在"
   ],
   [
    "PASS",

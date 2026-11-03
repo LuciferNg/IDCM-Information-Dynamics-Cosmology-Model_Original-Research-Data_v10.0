@@ -20,8 +20,8 @@
 - d_obs = 0.000011°（θ 公式 26.091357° vs a5_nodes 實測 26.091346° ± 0.000022°，120 對）
 - q_obs = N/A（無 MC 分位數）
 
-## 驗證（2026-11-04 audit-verify 終值）
-L1 7/7 byte-identical · L2 53 keys + 8/8 identities（mpmath dps=50）· L3 49/49 claims + A8a 39/0 · audit 39/39（負控制 11 閘）
+## 驗證（2026-11-04 audit-verify r3 終值）
+L1 19/19 byte-identical（01-18+20 全集，原只 7 支）· L2 47 derived keys + 8/8 identities（mpmath dps=50）· L3 51/51 claims + A8a 38/0 + 身份層 4/4 · audit 51/51（負控制 11 閘）
 
 ## 禁區（已否證，不得重推）
 - 🔴 **MR1** `(0,±1,±φ)` **唔係** dodecahedron 面中心（距真面心 26.5651°；g1 只保持 2/20 頂點）
