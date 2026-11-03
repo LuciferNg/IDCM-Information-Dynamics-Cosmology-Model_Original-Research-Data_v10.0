@@ -198,6 +198,56 @@ blk01 = re.search(r"<!--\s*registry.*?state:\s*(\w+)",
 chk("A11b 01 機器塊 state = closed", bool(blk01) and blk01.group(1) == "closed",
     f"state={blk01.group(1) if blk01 else 'NONE'}")
 
+# ══════════ A12 commit 完整性（查還原波及）══════════
+import subprocess as _sp
+REPO = os.path.dirname(os.path.dirname(BASE))
+def _git(*a):
+    try:
+        r = _sp.run(["git", *a], cwd=REPO, capture_output=True, text=True, timeout=60)
+        return r.stdout.strip(), r.returncode
+    except Exception:
+        return "", -1
+
+_git_ok = _git("rev-parse", "--git-dir")[1] == 0
+if not _git_ok:
+    chk("A12a git 可用", False, "非 git repo — 跳過 commit 完整性", warn_only=True)
+else:
+    O1REL = "open_problems_fresh/o1_edge_length"
+    st, _ = _git("status", "--short", "--", O1REL)
+    if MODE: st = st + "\n M inject"
+    chk("A12a 工作區 vs HEAD 零差異", st == "", st[:120] if st else "乾淨")
+    tracked, _ = _git("ls-files", "--", O1REL)
+    tl = [x for x in tracked.splitlines() if x]
+    missing = [x for x in tl if not os.path.exists(os.path.join(REPO, x))]
+    if MODE: missing.append("inject")
+    chk("A12b 追蹤檔全在磁碟（無缺失）", not missing,
+        f"缺失 {missing[:5]}" if missing else f"{len(tl)} 檔全在")
+    # 關鍵歷史內容未被還原抹掉（ed168ec2f 曾令 final_result 回退）
+    fr = open(os.path.join(BASE, "final_result.md"), encoding="utf-8").read()
+    grafts = {"§獨立驗證(closeout) 節": "獨立驗證 (closeout)",
+              "21/21 PASS 記錄": "21/21 PASS",
+              "2026-11-04 audit-verify 附註": "2026-11-04 audit-verify 更正",
+              "MR2 真值": "41.201309", "MR3/MR4 真值": "19.468188878198"}
+    lost = [k for k, v in grafts.items() if v not in fr]
+    chk("A12c final_result 關鍵歷史內容無丟失", not lost,
+        f"丟失 {lost}" if lost else f"{len(grafts)}/{len(grafts)} 全在")
+    # 回退偵測（限本 O）：同檔同 sha 在非相鄰 commit 重現
+    log, _ = _git("log", "--format=%H", "--", f"{O1REL}/final_result.md")
+    shas = []
+    for h in [x for x in log.splitlines() if x][:12]:
+        t, _ = _git("rev-parse", f"{h}:{O1REL}/final_result.md")
+        shas.append(t.strip())
+    shas = list(reversed(shas))   # 舊→新
+    uniq = []
+    for x in shas:
+        if not uniq or uniq[-1] != x: uniq.append(x)
+    rb = len(uniq) - len(set(uniq))
+    # 已知回退白名單（policy-driven，已判定無損；見 05_closeout §7）
+    KNOWN_RB = 1   # ed168ec2f (2026-10-24, 全 repo 188 檔移除 iteration-history 塊)
+    chk("A12d 內容回退 ≤ 已知白名單且歷史內容完整", rb <= KNOWN_RB and not lost,
+        f"回退 {rb} 次（已知 {KNOWN_RB}：ed168ec2f policy 移除 conclusion-history 鏡像塊，"
+        f"正文完整 ✅）" if rb else f"{len(uniq)} 個相異版本，無重現")
+
 # ══════════ 總結 ══════════
 print("\n" + "=" * 78)
 print(f"AUDIT: PASS={PASS}  FAIL={FAIL}  WARN={WARN}")

@@ -146,6 +146,56 @@ source:  scripts 01-12 + 04_audit_full
 | 三軸三式（零參數）| ✅ | 3-fold/120°→26.091357 · 2-fold/180°→19.468189 · 5-fold/72°→29.964923 |
 | 殘留 | **0** | 全部開放項已解或已判定；12 個 handoff 覆蓋 a5_nodes 使用者 |
 
+---
+
+## §7 commit 還原波及檢查（2026-11-04，用戶指示任務 3）
+
+**背景**：用戶指出 audit-verify 及 MR1-MR5 期間「曾經還原過 commit」，要求檢查有無波及 O1。
+
+### §7.1 檢查方法（四層）
+
+| 層 | 檢查 | 結果 |
+|:-:|:---|:---|
+| L1 | `git reflog`（reset／checkout／revert／amend）| ✅ **O1 嘅 commit 零 reset**（a8f08eec / b5734ad0 / 2b73fff3 全部正常 commit）|
+| L2 | `git fsck --lost-found`（dangling commit = 被棄 commit）| ⚠️ 全庫 **13 個 dangling commits**，逐個核 `diff-tree` ⟹ **O1 檔數全部 = 0**（全屬其他 session 10-05～10-27 歷史）|
+| L3 | **hash 回退偵測**（同一檔案同一 sha 在非相鄰 commit 重現）| ⚠️ **發現 1 次**：`final_result.md` 於 `ed168ec2f` 返回 `f6e9962a9` 版本 |
+| L4 | 工作區 vs HEAD + 檔案完整性 | ✅ `git status` 乾淨、`git diff HEAD` 零差異、追蹤 74 檔全在磁碟、HEAD 樹無缺失 |
+
+### §7.2 唯一波及事件（已判定：無損原創內容）
+
+```
+ed168ec2f  2026-10-24 05:10:43  "移除 final_result.md 迭代史 section（188 檔；用戶指示
+            final_result 唔需要迭代史；結論序列保留喺 register.conclusion）"
+影響：O1 只動 final_result.md（2423B → 1851B，減 572B）
+精確 diff：被移除者 = <!-- conclusion-history:start --> … <!-- conclusion-history:end -->
+            machine-generated 鏡像塊（1 條結論摘要 + 表頭，共 8 行）
+```
+
+**判定**：
+- ✅ **冇丟失任何原創內容** — 被刪者係 machine-generated 鏡像，正文（§狀態/§結論/§關鍵公式/§依賴/§審計/§獨立驗證）全部保留
+- ✅ **政策合規** — 該 commit 係並行 session 依用戶指示嘅全 repo 188 檔批量操作
+- ✅ **結論序列有備份** — `register.conclusion` 內 `pid=O1` hash `ba651d24bd7c1614`（2026-10-24T02:32:22）完好，`conclusion-history --pid O1` 可重建該塊
+
+### §7.3 連帶發現並修正：conclusion 停在已推翻嘅舊結論
+
+| 項 | 狀態 |
+|:---|:---|
+| 舊 conclusion | `ba651d24bd7c1614`（2026-10-24）— 內容為「一般位置軌道 / 邊長 26.0913 / 共面」，**已被 MR1-MR5 推翻** |
+| 修正 | 2026-11-04 補 **新 conclusion `8eba9397b499dd84`**（`--supersedes ba651d24bd7c1614`），含 MR1–MR5 全部更正 + 四數 |
+| 副作用 | 無 — append-only，舊結論保留；`register.py conclusion-history --pid O1/edge-length` 現顯示新結論 |
+
+### §7.4 其他檢查（全部通過）
+
+| 檢查 | 結果 |
+|:---|:---|
+| 磁碟檔案數 vs git 追蹤 | 75 vs 74（差 1 = `data/edge_formula.txt.bak_20261022_224650`，備份檔，故意不追蹤）|
+| 追蹤但磁碟缺失 | **0** ✅ |
+| HEAD 樹有但磁碟無 | **0** ✅ |
+| 核心檔內容 sanity（6 檔 × 關鍵字串）| **6/6 全通過** ✅ |
+| 今日 commits 觸及 O1 | 3 個（全屬本 session：a8f08eec / b5734ad0 / 2b73fff3）；並行 P1 commit `d46338f9` **未觸及 O1** ✅ |
+
+**結論：commit 還原確實波及 O1（1 檔），但只移除 machine-generated 鏡像塊，零原創內容丟失；現時 HEAD 完整。連帶修正 conclusion 停在舊結論之問題。**
+
 **check 對基線**：HARD DRIFT **52 → 49**（改善 3：COLLISION-STALE −1、BLOCK-DRIFT −2）；STATUS-DRIFT **0**；本 pid 零 drift。
 
 **階段性 closeout 判定**：核心結論（θ 閉合 0.000011°）**三重獨立驗證全綠**（原鏈 8/8 + 全量重跑 10/10 + 獨立 verifier 21/21）；文檔零數值錯；登記面完整；**殘餘 5 項全部完成/關閉，零結構性缺口**。

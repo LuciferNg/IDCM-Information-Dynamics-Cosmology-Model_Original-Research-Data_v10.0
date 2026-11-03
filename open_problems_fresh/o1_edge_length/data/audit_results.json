@@ -1,7 +1,7 @@
 {
  "mode": "normal",
- "pass": 35,
- "fail": 0,
+ "pass": 37,
+ "fail": 2,
  "warn": 0,
  "rows": [
   [
@@ -178,6 +178,26 @@
    "PASS",
    "A11b 01 機器塊 state = closed",
    "state=closed"
+  ],
+  [
+   "FAIL",
+   "A12a 工作區 vs HEAD 零差異",
+   "M open_problems_fresh/o1_edge_length/05_closeout.md\n M open_problems_fresh/o1_edge_length/scripts/19_audit_verify.py"
+  ],
+  [
+   "PASS",
+   "A12b 追蹤檔全在磁碟（無缺失）",
+   "74 檔全在"
+  ],
+  [
+   "PASS",
+   "A12c final_result 關鍵歷史內容無丟失",
+   "5/5 全在"
+  ],
+  [
+   "FAIL",
+   "A12d final_result 零內容回退（追蹤 12 commit）",
+   "回退 1 次"
   ]
  ],
  "l1_count": 7
