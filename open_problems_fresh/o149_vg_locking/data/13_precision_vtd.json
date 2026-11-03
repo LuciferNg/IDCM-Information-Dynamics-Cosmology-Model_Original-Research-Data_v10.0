@@ -1,0 +1,58 @@
+{
+  "precision": {
+    "CKM \u03bb (=sin\u03b8\u2081\u2082)": {
+      "pdg": 0.22501,
+      "sigma_rel": 0.0030220879072041244,
+      "docs_delta": 3.97e-06,
+      "delta_over_sigma": 0.0013136613235294116
+    },
+    "CKM A": {
+      "pdg": 0.826,
+      "sigma_rel": 0.018159806295399514,
+      "docs_delta": 1.56e-07,
+      "delta_over_sigma": 8.5904e-06
+    },
+    "CKM |V_ub|": {
+      "pdg": 0.00369,
+      "sigma_rel": 0.02981029810298103,
+      "docs_delta": 0.000276,
+      "delta_over_sigma": 0.009258545454545455
+    },
+    "CKM |V_cb|": {
+      "pdg": 0.0418,
+      "sigma_rel": 0.01196172248803828,
+      "docs_delta": 9.46e-06,
+      "delta_over_sigma": 0.0007908559999999998
+    },
+    "PMNS sin\u00b2\u03b8\u2081\u2082": {
+      "pdg": 0.307,
+      "sigma_rel": 0.04234527687296417,
+      "docs_delta": 5.2e-06,
+      "delta_over_sigma": 0.0001228
+    },
+    "PMNS sin\u00b2\u03b8\u2082\u2083": {
+      "pdg": 0.546,
+      "sigma_rel": 0.038461538461538464,
+      "docs_delta": 5.5e-07,
+      "delta_over_sigma": 1.43e-05
+    },
+    "PMNS sin\u00b2\u03b8\u2081\u2083": {
+      "pdg": 0.022,
+      "sigma_rel": 0.03181818181818182,
+      "docs_delta": 2.35e-06,
+      "delta_over_sigma": 7.385714285714284e-05
+    }
+  },
+  "vtd": {
+    "candidate": 0.008568427162902558,
+    "num_identity": "beat(40,42)=beat(2,4) Z2 dual",
+    "den_structure": {
+      "sum": 45,
+      "d": 39,
+      "mean": 22.5
+    },
+    "rule_tests": 108,
+    "rule_hits": [],
+    "status": "unlocked"
+  }
+}

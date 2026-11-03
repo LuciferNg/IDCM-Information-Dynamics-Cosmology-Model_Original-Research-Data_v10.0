@@ -14,6 +14,9 @@ from fractions import Fraction as Fr
 import sympy as sp
 BASE=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO=os.path.dirname(os.path.dirname(BASE))
+REG=os.path.join(REPO,"problem_register","register.jsonl")
+if not os.path.exists(REG):  # 2026-10-29: problem_register 已遷至 IDCM-Original/（共用, 版本參數化）
+    REG=os.path.join(os.path.dirname(REPO),"problem_register","register.jsonl")
 OUT=[]; NP=NF=0
 def p(s=""): print(s); OUT.append(s)
 def chk(n,c,d=""):
@@ -26,7 +29,7 @@ p("="*78); p("O229/25 (R5) — 獨立核對器（換算法；唔 import 22–24�
 # ---------------- [A] ----------------
 cs=hashlib.sha256(open(os.path.join(BASE,"docs","26_r5_contract.md"),'rb').read()).hexdigest()
 sha=None
-for ln in open(os.path.join(REPO,"problem_register","register.jsonl"),encoding="utf-8"):
+for ln in open(REG,encoding="utf-8"):
     try: e=json.loads(ln)
     except Exception: continue
     s=json.dumps(e,ensure_ascii=False)

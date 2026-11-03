@@ -78,6 +78,15 @@ O146 §10 審計發現：
 | `scripts/06_final_structure.py` | 最終結構驗證 |
 | `scripts/07_blind_test.py` | 盲測（P1–P4） |
 | `scripts/99_independent_verifier.py` | 獨立驗證（mpmath 高精度，25/25 ✅） |
+| `scripts/08_stat_audit.py` | 統計漏洞審計（規則族 multiplicity + 家族零模型）✅ |
+| `scripts/09_posterior_audit.py` | docs 公式後驗性量化（最近鄰排名）🔴 |
+| `scripts/10_ladder_geometry.py` | k-ladder 幾何結構 + 精確閉式 ✅ |
+| `scripts/11_independence_audit.py` | 目標獨立性審計（p 值重估）🔴 |
+| `scripts/12_m_origin.py` | m=6 起源（幾何約束推導）✅ |
+| `scripts/13_precision_vtd.py` | 精度 vs PDG 誤差審計 + V_td 結構（負結果）|
+| `scripts/14_ladder_bounds.py` | k 範圍邊界結構 + m 階梯長度（含 Pisano 修正）|
+| `scripts/15_ladder_length.py` | 階梯長度先驗化（失敗）+ CKM 受抑制元素普查 |
+| `scripts/16_mid_sector_audit.py` | 中等扇區公式結構審計（負結果）|
 | `data/*.json` | 結果 |
 
 ## 7. 依賴
@@ -102,5 +111,14 @@ O146 (§10 審計) → O149 (本項目) ; 交叉: O65 (γ-ratio), docs/ckm_deriv
 | T7 | 8 | 撰寫 `docs/01_derivation_record.md`（§一–十二） | 完整推導記錄；狀態 🔴→🟡 |
 | T8 | 9 | `scripts/99_independent_verifier.py`（獨立 code path + mpmath） | **25/25 PASS**；發現 tight floor = sin(π/176)/cos(3π/176) = 0.017875（§五 補充）；docs 全部數值重算一致 |
 | T9 | 10 | 本 session：docs §十三 + 本索引 + `final_result.md` | 文檔層面收尾 |
+| T10 | 11 | `scripts/08_stat_audit.py`（2026-10-29） | **k-ladder multiplicity 修補**: R=25/49/121 只有 (σ,δ)=(0,0) 命中 → p_eff ≤ 1.17e-7 仍顯著 ✅；**家族聚類證偽**: ±2 覆蓋 82.3% → 11/11 精確 p=0.117 🔴 唔顯著（±1 才 p=2.77e-3）；分子 Fib 5/11 p=0.198 🔴 |
+| T11 | 12 | `scripts/09_posterior_audit.py`（2026-10-29） | **docs 公式後驗性量化**: 9/11 係全空間最近鄰，但隨機期望 9.25/11 → 密度必然；2 個非最近鄰（PMNS θ₂₃ rank2, θ₁₃ rank2）證明選擇任意性 → O146 判定維持 🔴 |
+| T12 | 13 | `scripts/10_ladder_geometry.py`（2026-10-29） | **k-ladder 幾何結構化**: 精確閉式 `g_k = sin(π/176)sin((2k−1)π/176)/[sin(F_{k+6}π/176)cos((43−k)π/176)]`（60 digits 恆等 Δ<3e-62）；3 個選擇收斂為 **單一自由參數 m=6**；終止 = Fib 超越線性（數論必然）；合法 m∈{3,6} 只有 6 命中 |
+| T13 | 14 | `scripts/11_independence_audit.py`（2026-10-29） | **目標獨立性審計**: `V_ub = sinθ₁₃ e^{−iδ}` ⟹ 兩目標係同一參數 → p_joint=9.64e-10 失效；雙重修正後 **p_eff ≈ 4.22e-3（邊緣顯著）**；證據重心轉向結構（閉式/終止/單參數） |
+| T14 | 15 | `scripts/12_m_origin.py`（2026-10-29） | **m=6 起源**（修正 T12：T12 由 m=1 起掃，漏 m=0）：C1 整數性（Fib 奇偶週期 3）⟹ m≡0 mod 3；C2 邊界 ⟹ m≤6；候選 **m∈{0,3,6}**；m=0/3 預言 0.072/0.0144（差 4–20×，可證偽）；只有 **m=6 命中**；剩「雙鏈因子=2」動機 🟡 |
+| T15 | 16 | `scripts/13_precision_vtd.py`（2026-10-29） | **精度方法論審計**: 全部 7 量 δ/σ_PDG ≲ 1e-3 ⟹ 「1e-7 精度」= 中心值巧合，非物理精度（k-ladder 判據不變）；**V_td 負結果**: 108 規則組合 0 命中，維持第三機制 🔴 |
+| T16 | 17 | `scripts/14_ladder_bounds.py`（2026-10-29） | **k-ladder 邊界結構**: k 下限 k≥2 由 Z₂ 對偶出譜強制（k=1→(0,1)）；k 上限 k≤3 由 a≥1；**k∈{2,3} 雙邊界夾出**；★修正：m≡0 mod 3 嘅「3」= Pisano π(2)，非 N_gen（撤回 §18.1）；合法 m {0,3,6} 中 m=6 最短（2 級）；m=3 第三級預言 0.0126 被 V_td 否證 |
+| T17 | 18 | `scripts/15_ladder_length.py`（2026-10-29） | **階梯長度先驗化失敗 + 錯配發現**: CKM 獨立受抑制元素 = **2 個（V_ub、V_td）**；k-ladder 2 級卻只覆蓋 **V_ub 一個元素嘅 2 種表示** → 「2 級↔2 元素」係數字巧合；V_td 未覆蓋；★釐清第三機制本質 = Fib 邊界禁止 k=4 vs V_td 存在之張力 |
+| T18 | 19 | `scripts/16_mid_sector_audit.py`（2026-10-29） | **中等扇區結構審計（負結果）**: 11 條公式分子 d=1 佔 4/11（p=9.7e-4）但係「細角需細分子」機制必然；分母 d≥14（10/11）同 mean≈22（8/11）**兩個假信號已排除**（大 d 嘅數學後果）；統一規則族 A/B/C 全部唔覆蓋 → 確認搜索產物，譜幾何唔約束分母 |
 
 **時序誠實聲明**: T1–T8 係同一 session（2026-09-05）內順序發生；每步產出只依賴先前步驟，無以最終結果回溯反推（k-ladder 規則本身係「動機化選擇」— 🟡，見 docs §六 同 §十#1）。

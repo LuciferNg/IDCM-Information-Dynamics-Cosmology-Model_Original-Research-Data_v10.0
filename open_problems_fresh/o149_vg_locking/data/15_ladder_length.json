@@ -1,0 +1,28 @@
+{
+  "floor_loose": 0.01784901037884606,
+  "floor_tight": 0.017874632806084447,
+  "ckm_under_floor": [
+    "V_ub",
+    "V_td"
+  ],
+  "counting": {
+    "element": 2,
+    "angle": 1,
+    "numeric": 3
+  },
+  "m_levels": {
+    "0": {
+      "n": 4,
+      "n_under_floor": 1
+    },
+    "3": {
+      "n": 3,
+      "n_under_floor": 3
+    },
+    "6": {
+      "n": 2,
+      "n_under_floor": 2
+    }
+  },
+  "verdict": "ladder length 2 not prior-derived; V_td is the missing 3rd level"
+}

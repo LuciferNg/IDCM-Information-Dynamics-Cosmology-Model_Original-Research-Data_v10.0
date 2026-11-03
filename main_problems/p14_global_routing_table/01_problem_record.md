@@ -3,12 +3,12 @@
 <!-- registry
 pid:     P14
 title:   P14 — 全域路由表（A5 晶網天球路由 + W-field 接入機制）
-state:   open
-verdict: -
+state:   partial
+verdict: partial
 flags:   -
 owner:   P14
 created: 2026-10-05
-updated: 2026-10-20
+updated: 2026-10-23
 prereq:  O1, O3, O7
 source:  遷移自 global_routing_table（register 2026-10-05；alias main problem 14 2026-10-09）
 -->

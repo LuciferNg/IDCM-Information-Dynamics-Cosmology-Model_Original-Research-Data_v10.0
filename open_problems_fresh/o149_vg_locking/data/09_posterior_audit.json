@@ -1,0 +1,121 @@
+{
+  "N_all": 831713,
+  "rows": [
+    {
+      "name": "CKM tan\u03b8\u2081\u2082",
+      "sector": "mid",
+      "doc_delta": 1.984863594848469e-06,
+      "best_delta": 1.984863594848469e-06,
+      "rank": 1,
+      "n_1e7": 0,
+      "n_1e6": 0,
+      "is_best": true
+    },
+    {
+      "name": "CKM tan\u03b8\u2082\u2083",
+      "sector": "mid",
+      "doc_delta": 8.533541107758501e-06,
+      "best_delta": 8.533541107758501e-06,
+      "rank": 1,
+      "n_1e7": 0,
+      "n_1e6": 0,
+      "is_best": true
+    },
+    {
+      "name": "CKM sin\u03b8\u2081\u2083",
+      "sector": "supp",
+      "doc_delta": 0.00016266579433412508,
+      "best_delta": 0.00016266579433412508,
+      "rank": 1,
+      "n_1e7": 0,
+      "n_1e6": 0,
+      "is_best": true
+    },
+    {
+      "name": "CKM \u03bb",
+      "sector": "mid",
+      "doc_delta": 3.9723906231081685e-06,
+      "best_delta": 3.9723906231081685e-06,
+      "rank": 1,
+      "n_1e7": 0,
+      "n_1e6": 0,
+      "is_best": true
+    },
+    {
+      "name": "CKM V_cb",
+      "sector": "mid",
+      "doc_delta": 9.455958756491882e-06,
+      "best_delta": 9.455958756491882e-06,
+      "rank": 1,
+      "n_1e7": 0,
+      "n_1e6": 0,
+      "is_best": true
+    },
+    {
+      "name": "CKM V_ub",
+      "sector": "supp",
+      "doc_delta": 0.00027576582979637693,
+      "best_delta": 0.00027576582979637693,
+      "rank": 1,
+      "n_1e7": 0,
+      "n_1e6": 0,
+      "is_best": true
+    },
+    {
+      "name": "CKM A",
+      "sector": "mid",
+      "doc_delta": 1.563038353365605e-07,
+      "best_delta": 1.563038353365605e-07,
+      "rank": 1,
+      "n_1e7": 0,
+      "n_1e6": 1,
+      "is_best": true
+    },
+    {
+      "name": "PMNS tan\u03b8\u2081\u2082",
+      "sector": "mid",
+      "doc_delta": 5.244392557281524e-06,
+      "best_delta": 5.244392557281524e-06,
+      "rank": 1,
+      "n_1e7": 0,
+      "n_1e6": 0,
+      "is_best": true
+    },
+    {
+      "name": "PMNS tan\u03b8\u2082\u2083",
+      "sector": "mid",
+      "doc_delta": 5.490112668950957e-07,
+      "best_delta": 1.6309391408661367e-07,
+      "rank": 2,
+      "n_1e7": 0,
+      "n_1e6": 3,
+      "is_best": false
+    },
+    {
+      "name": "PMNS tan\u03b8\u2082\u2083b",
+      "sector": "mid",
+      "doc_delta": 2.4868097883940816e-06,
+      "best_delta": 2.4868097883940816e-06,
+      "rank": 1,
+      "n_1e7": 0,
+      "n_1e6": 0,
+      "is_best": true
+    },
+    {
+      "name": "PMNS sin\u03b8\u2081\u2083",
+      "sector": "mid",
+      "doc_delta": 2.3506662005976897e-06,
+      "best_delta": 9.27850154546075e-07,
+      "rank": 2,
+      "n_1e7": 0,
+      "n_1e6": 1,
+      "is_best": false
+    }
+  ],
+  "summary": {
+    "n_best": 9,
+    "n_mid_best": 7,
+    "median_n_1e7": 0.0,
+    "median_n_1e6": 0.0
+  }
+}

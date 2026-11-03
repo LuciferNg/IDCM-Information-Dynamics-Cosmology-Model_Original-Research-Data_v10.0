@@ -146,3 +146,14 @@ R5-N 記載之「已還原」狀態喺 2026-10-04 例行核實中發現**並未�
 - **data 修正**：2026-10-04 重跑 scripts 曾把全部 6 個 `data/NN_*.json` 覆寫（`_era_restored` 標記消失；data/05 變 29/29 ≠ logs 25/25）→ 本次全部修正：`data/05` 返 era 25/25（`_era_restored` 標記），`08/12/17/21/25` 加返 `_era_restored` 標記；log↔data 一致 ✅。
 - **MANIFEST／閘門（重算後）**：MANIFEST 141 件、自審 0 不符；正典 era 閘 **391/407**（R1 233/234｜R2 42/44｜R3 59/65｜R4 33/35｜R5 24/29——比 R5-N 記載之 391/407 一致）；closeout 尾檔閘 **154/154**（6 auditor，`logs/closeout_*`，build_manifest 定義）；chain_05 全鏈 closeout 閘 **475/491** 原檔 `logs/chain_05_full_rerun.out` 不變。合約 sha256 不變（R5 `ab53e38f…`）。
 - **教訓**：「還原」必須有**獨立即時驗證機制**（非重跑）；scripts 自寫 logs/data 嘅專案，驗證同恢復係兩個互相獨立嘅步，唔可以由「重跑→順便覆蓋」代替。內容完整性 = verbatim 源（state.db）＋明確重建標記＋log↔data 一致性＋MANIFEST 自審，四者同檢。
+
+---
+
+## R5-N3｜handoff 裁決收錄＋全鏈重算（2026-10-29，append-only）
+
+- 用戶指令：檢查並處理 register Handoff；所有 O229 handoff 裁決後若影響下游推導必須全鏈重算。
+- 12 條 outbound handoff 全數核實裁決：**✅ 11 條閉合／改道，⏳ 1 條（O208 方法論，未逐項回覆）**；**0 條被否證／撤回**。
+- 影響：數值層 **0 改變**；狀態層 3 項殘餘更新（破缺機制→O85 計數導出；`μ²` 索引身份→O218 鏈身份；R5-A→O218 二值裁定，端點鎖維持半結構）。
+- 全鏈重算：先備份 40 logs＋33 data → 跑 scripts 01–25 → **25/25 支、475/491、0 差異** → 由備份恢復 era 正典。
+- 環境修正：`problem_register/` 遷至 `IDCM-Original/problem_register/`，12/17/21/25 四支核對器加 `REG` 路徑解析（判據一字未改；修正後 21/21、18/18、18/18、23/23）。
+- 詳細裁決表、影響矩陣、重算證據：**`docs/32_handoff_adjudication_intake.md`**。

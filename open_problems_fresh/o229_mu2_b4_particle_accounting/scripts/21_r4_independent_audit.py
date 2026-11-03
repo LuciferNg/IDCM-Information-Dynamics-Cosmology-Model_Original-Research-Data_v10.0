@@ -13,6 +13,9 @@ import mpmath as mp
 mp.mp.dps=60
 BASE=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO=os.path.dirname(os.path.dirname(BASE))
+REG=os.path.join(REPO,"problem_register","register.jsonl")
+if not os.path.exists(REG):  # 2026-10-29: problem_register 已遷至 IDCM-Original/（共用, 版本參數化）
+    REG=os.path.join(os.path.dirname(REPO),"problem_register","register.jsonl")
 OUT=[]; NP=NF=0
 def p(s=""): print(s); OUT.append(s)
 def chk(n,c,d=""):
@@ -25,7 +28,7 @@ p("="*78); p("O229/21 (R4) — 獨立核對器（換算法；唔 import 18–20�
 # ---- A 合約指紋 ----
 cs=hashlib.sha256(open(os.path.join(BASE,"docs","20_r4_contract.md"),'rb').read()).hexdigest()
 sha=None
-for ln in open(os.path.join(REPO,"problem_register","register.jsonl"),encoding="utf-8"):
+for ln in open(REG,encoding="utf-8"):
     try: e=json.loads(ln)
     except Exception: continue
     b=json.dumps(e,ensure_ascii=False)

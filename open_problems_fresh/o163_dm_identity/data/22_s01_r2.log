@@ -1,0 +1,17 @@
+=== O163 P0: Planck TT full-spectrum re-fit (zero-Omega_c test) ===
+data: 215 bins, ell range 32-2492
+
+Model A: LambdaCDM fiducial (reference)
+  ombh2=0.02237 omch2=0.1200 h=0.6736: chi2=180.2/213 chi2/dof=0.85 ns=0.96 As_phys=2.105e-09
+Model B: IDCM hidden sector as CDM (h=0.7259)
+  ombh2=0.02224 omch2=0.1446 h=0.7259: chi2=6970.8/213 chi2/dof=32.73 ns=0.98 As_phys=2.263e-09
+Model C: baryons-only, IDCM h
+  ombh2=0.02224 omch2=0.0000 h=0.7259: chi2=nan/213 chi2/dof=nan ns=0.88 As_phys=nan
+Model D: baryons-only, Planck h
+  ombh2=0.02237 omch2=0.0000 h=0.6736: chi2=58217.5/213 chi2/dof=273.32 ns=1.04 As_phys=7.666e-10
+
+=== z_eq (matter-radiation equality) ===
+  A LambdaCDM: z_eq = 5763
+  B IDCM hidden-as-CDM: z_eq = 6754
+  C baryons-only IDCM h: z_eq = 899
+  D baryons-only Planck h: z_eq = 905

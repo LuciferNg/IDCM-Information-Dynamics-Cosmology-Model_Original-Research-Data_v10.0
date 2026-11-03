@@ -1,0 +1,157 @@
+================================================================================
+L1  Determinism — 31 scripts × 2
+================================================================================
+  [PASS] L1 01_full_spectrum_refit.py  0P/0F rc=0 md5=3aab50a6fe52
+  [PASS] L1 02_idcm_envelope_test.py  0P/0F rc=0 md5=e4097ac67c90
+  [PASS] L1 03_split_derivation_verify.py  17P/0F rc=0 md5=a85a9289a125
+  [PASS] L1 04_triangle_verify.py  22P/7F rc=0 md5=e38f6d3f47a8
+  [PASS] L1 05_gemini_corrected_derivation.py  42P/0F rc=0 md5=fb1fefceb3c7
+  [PASS] L1 06_budget_closure.py  22P/0F rc=0 md5=32c7e7be1e6c
+  [PASS] L1 07_geometry_of_ratios.py  24P/0F rc=0 md5=1a171d075887
+  [PASS] L1 08_spherical_forcing.py  22P/0F rc=0 md5=c0b574b4cdbe
+  [PASS] L1 09_face_type_derivation.py  21P/0F rc=0 md5=7d6a4add562b
+  [PASS] L1 10_deep_closure.py  25P/0F rc=0 md5=98329cd51923
+  [PASS] L1 11_observer_harmony.py  21P/0F rc=0 md5=c475c7aa79e1
+  [PASS] L1 12_kappa_first_principles.py  16P/0F rc=0 md5=3ac00ec64613
+  [PASS] L1 13_normalization_audit.py  46P/0F rc=0 md5=05c85d166d47
+  [PASS] L1 14_symbol_isolation.py  46P/0F rc=0 md5=2850a10d435a
+  [PASS] L1 15_q1q4_chain_lock.py  36P/0F rc=0 md5=04c7292a087c
+  [PASS] L1 16_omegab_tension_root.py  17P/0F rc=0 md5=9d39bda95918
+  [PASS] L1 17_sector_attribution.py  16P/0F rc=0 md5=ca65e265fc7f
+  [PASS] L1 18_gap_attack.py  32P/0F rc=0 md5=fd0a0175ef65
+  [PASS] L1 19_remaining_open.py  15P/0F rc=0 md5=5b00bfb674cb
+  [PASS] L1 20_r1r2r3.py  17P/0F rc=0 md5=64041892403f
+  [PASS] L1 22_residual_t00.py  9P/0F rc=0 md5=ac64338468ce
+  [PASS] L1 23_a1_omega_b_ontology.py  7P/3F rc=0 md5=5c3d13981d10
+  [PASS] L1 24_a1_rerun.py  6P/0F rc=0 md5=e23916b3bfea
+  [PASS] L1 25_triangle_relations.py  12P/0F rc=0 md5=1014b3f2234a
+  [PASS] L1 26_three_identity.py  10P/0F rc=0 md5=123e298fa4e2
+  [PASS] L1 27_three_energy_ontology.py  8P/1F rc=0 md5=3cf0d048c088
+  [PASS] L1 28_kchain_coupling.py  8P/0F rc=0 md5=4d0784955ae3
+  [PASS] L1 29_quark_three.py  6P/0F rc=0 md5=e6744accb9b7
+  [PASS] L1 30_geometric_defect.py  6P/0F rc=0 md5=62e40a5953a4
+  [PASS] L1 31_defect_final.py  5P/0F rc=0 md5=9f5a097b8ffd
+  [PASS] L1 32_matrix9_exhaustion.py  6P/0F rc=0 md5=780be5bf1ee6
+
+================================================================================
+L2  獨立重算
+================================================================================
+  [PASS] Σγ⟨88⟩ = 90  90.000000000000
+  [PASS] Σ√γ = 57+δ  57.016589855871
+  [PASS] γ_max = 4
+  [PASS] κ = γ_max⁻² = 1/16
+  [PASS] 60 = N_d+B² = 3·4·5
+  [PASS] 3+16+41 = 60
+  [PASS] 19 = N_gen+B²
+  [PASS] 41 = N_d−B+1
+  [PASS] 32 = 2B²
+  [PASS] 32/120 = 16/60
+  [PASS] 6+32+82 = 120
+  [PASS] 3969 = 63²
+  [PASS] 60k²−57k−3=0 之 k=1
+  [PASS] e⁻³ = 0.049787
+  [PASS] 3e³ = 60.2566
+  [PASS] Ω_b = 3/60 = 1/20
+  [PASS] Ω_DM = 16/60 = 4/15
+  [PASS] Ω_Λ = 41/60
+  [PASS] Σγ_odd⟨88⟩ = 44
+  [PASS] Σγ⟨176⟩ = 178
+  [PASS] Σγ⟨44⟩ = 46
+  [PASS] Σγ⟨88:full⟩ = 176
+  [PASS] rank(P_κ) = 3  n=0..2
+
+================================================================================
+L3  Doc-claim 對賬 (docs 01–32)
+================================================================================
+  [PASS] L3 06_triangle_closure.md → 04_triangle_verify.py  doc 22P/7F vs 實際 22P/7F
+  [PASS] L3 07_corrected_derivation.md → 05_gemini_corrected_derivation.py  doc 42P/0F vs 實際 42P/0F
+  [PASS] L3 08_gap_closure.md → 06_budget_closure.py  doc 22P/0F vs 實際 22P/0F
+  [PASS] L3 09_spherical_forcing.md → 08_spherical_forcing.py  doc 22P/0F vs 實際 22P/0F
+  [PASS] L3 10_face_type_selection.md → 09_face_type_derivation.py  doc 21P/0F vs 實際 21P/0F
+  [PASS] L3 11_deep_closure.md → 10_deep_closure.py  doc 25P/0F vs 實際 25P/0F
+  [PASS] L3 12_observer_harmony.md → 11_observer_harmony.py  doc 21P/0F vs 實際 21P/0F
+  [PASS] L3 13_kappa_first_principles.md → 12_kappa_first_principles.py  doc 16P/0F vs 實際 16P/0F
+  [PASS] L3 14_normalization_and_existence.md → 13_normalization_audit.py  doc 46P/0F vs 實際 46P/0F
+  [PASS] L3 15_symbol_notation.md → 14_symbol_isolation.py  doc 37P/0F vs 實際 46P/0F (附註更正豁免)
+  [PASS] L3 16_q1q4_chain_lock.md → 15_q1q4_chain_lock.py  doc 36P/0F vs 實際 36P/0F
+  [PASS] L3 17_omegab_tension_root.md → 16_omegab_tension_root.py  doc 17P/0F vs 實際 17P/0F
+  [PASS] L3 18_gap_inventory.md → 17_sector_attribution.py  doc 16P/0F vs 實際 16P/0F
+  [PASS] L3 19_gap_attack.md → 18_gap_attack.py  doc 32P/0F vs 實際 32P/0F
+  [PASS] L3 20_remaining_open.md → 19_remaining_open.py  doc 15P/0F vs 實際 15P/0F
+  [PASS] L3 21_r1r2r3.md → 20_r1r2r3.py  doc 17P/0F vs 實際 17P/0F
+  [PASS] L3 22_audit_verify.md → scripts/21 (審計器自身)  v1 audit 67/67, 排除於 L1
+  [PASS] L3 23_residual_t00.md → 22_residual_t00.py  doc 9P/0F vs 實際 9P/0F
+  [PASS] L3 24_a1_eta_b_closure.md → 23_a1_omega_b_ontology.py  doc 7P/3F vs 實際 7P/3F
+  [PASS] L3 25_a1_rerun_verdict.md → 24_a1_rerun.py  doc 6P/0F vs 實際 6P/0F
+  [PASS] L3 26_triangle_structure.md → 25_triangle_relations.py  doc 10P/0F vs 實際 12P/0F (附註更正豁免)
+  [PASS] L3 27_three_identity.md → 26_three_identity.py  doc 10P/0F vs 實際 10P/0F
+  [PASS] L3 28_three_energy_ontology.md → 27_three_energy_ontology.py  doc 8P/1F vs 實際 8P/1F
+  [PASS] L3 29_kchain_coupling.md → 28_kchain_coupling.py  doc 8P/0F vs 實際 8P/0F
+  [PASS] L3 30_quark_three.md → 29_quark_three.py  doc 6P/0F vs 實際 6P/0F
+  [PASS] L3 32_matrix9_exhaustion.md → 32_matrix9_exhaustion.py  doc 6P/0F vs 實際 6P/0F
+  [PASS] L3 docs/31 合計 = 30+31  6+5
+
+================================================================================
+A1  跨文檔核心數值
+================================================================================
+  [PASS] A1 3:16:41 ≥8 docs  22
+  [PASS] A1 60 = 3·4·5 / N_d+B² ≥6 docs  19
+  [PASS] A1 κ = 1/16 ≥5 docs  18
+  [PASS] A1 32/120 ≥2 docs  2
+  [PASS] A1 rank(P_κ) ≥3 docs  8
+
+================================================================================
+A2  修正傳播 (docs/22–32 新一輪)
+================================================================================
+  [PASS] A2a docs/18 有 K_tree→K_chain 附註
+  [PASS] A2b docs/24 有 A1d 撤回 banner  頂部 banner
+  [PASS] A2c docs/24 有附註更正段
+  [PASS] A2d docs/25 有指向 docs/27 之修正  docs/25 判「3 係輸入」→ docs/27 改「有結構」
+  [PASS] A2e docs/27 有明示修正 docs/25
+  [PASS] A2f docs/29 有 16=γ_max² 澄清
+  [PASS] A2g docs/31 有 32/120
+  [PASS] A2h final_result 有 A1d 撤回
+
+================================================================================
+A3  時序索引
+================================================================================
+  [PASS] A3 索引存在  40 行
+  [PASS] A3 序號連續 1..N  max=40
+  [PASS] A3 索引覆蓋至 #40  max=40
+
+================================================================================
+A4  Append-only 標記
+================================================================================
+  [PASS] A4 14_normalization_and_existence.md 有『附註』
+  [PASS] A4 15_symbol_notation.md 有『附註』
+  [PASS] A4 16_q1q4_chain_lock.md 有『附註』
+  [PASS] A4 17_omegab_tension_root.md 有『附註』
+  [PASS] A4 18_gap_inventory.md 有『附註更正』
+  [PASS] A4 19_gap_attack.md 有『附註更正』
+  [PASS] A4 24_a1_eta_b_closure.md 有『附註更正』
+
+================================================================================
+A5  NaN 掃描 (只捉數值 NaN, 排除文字提及)
+================================================================================
+  [WARN] A5 有數值 NaN (已知 scripts/01 Model C)  ['22_s01_r1.log', '22_s01_r2.log', '01_full_spectrum_refit.py']
+
+================================================================================
+A6  撤回 / 矛盾標記
+================================================================================
+  [PASS] A6a docs/24 頂部 banner 示撤回
+  [PASS] A6b docs/25 保留負結果 (3/60 1.42%)
+  [PASS] A6c docs/27 聲明 3 有結構
+  [PASS] A6d docs/28 有 60≈3e³
+  [PASS] A6e docs/32 有十路徑窮盡
+  [PASS] A6f docs/30 有夸克數否證
+
+================================================================================
+覆蓋統計
+================================================================================
+  scripts: 31 支 (31 已驗)
+  docs: 32 份
+  L3 claim 條數: 26
+
+================================================================================
+AUDIT RESULT: 110 PASS / 0 FAIL / 1 WARN
+================================================================================

@@ -1,12 +1,12 @@
 # MANIFEST — O229（R1 ＋ R2 ＋ R3 ＋ R4 ＋ R5）
 
-> **日期**: 2026-10-04 ｜ **檔案數**: 141 件（唔含本 MANIFEST 自身）
+> **日期**: 2026-10-29 ｜ **檔案數**: 142 件（唔含本 MANIFEST 自身）
 > **凍結合約 R1** `docs/00_contract.md` sha256 `e3f18caac665984bbdb7ffd0a71a5e00131396ee771b75f7094633928743b449`
 > **凍結合約 R2** `docs/08_r2_contract.md` sha256 `cd2e8af286d3bceae947cb8355cbc1828d8e29e790617c37c3f3ed0cd1ccbd96`
 > **凍結合約 R3** `docs/14_r3_contract.md` sha256 `a1ee4af87565432627539912983bb21982c475806835aec252823f589d04e3d3`
 > **凍結合約 R4** `docs/20_r4_contract.md` sha256 `58aa031d84ef81742a0b58fc9e580c8662eb090e6b1ce03c7eb5962cea045953`
 > **凍結合約 R5** `docs/26_r5_contract.md` sha256 `ab53e38fc7fce72050a8fade3e90372096375c7fa929efd2460f54e6506a4a10`
-> **規則版本**: o229-r1+r2+r3+r4+r5 contract v1 + closeout-2026-10-04
+> **規則版本**: o229-r1+r2+r3+r4+r5 contract v1 + closeout-2026-10-29
 
 ## 一、閘門
 **R1** = 233/234（8 引擎）
@@ -47,13 +47,13 @@
 
 ★ 各輪 closeout 時**整體重跑**，逐項 RESULT 與本表一致。
 ★ 預註冊 FAIL 原樣保留 ＋ `-c` 校正（承 §F「無效才是正確」）：R1 1 條、R2 2 條、R3 6 條、R4 2 條、R5 5 條。
-★ 規模: (root) 3｜data 33｜docs 32｜logs 41｜scripts 25｜verify 7
+★ 規模: (root) 3｜data 33｜docs 33｜logs 41｜scripts 25｜verify 7
 
 ## 二、檔案清單（sha256 / bytes）
 
 | 檔 | bytes | sha256 |
 |:--|--:|:--|
-| `01_problem_record.md` | 29063 | `d8d02946b5a73882…` |
+| `01_problem_record.md` | 30196 | `c2974caed6807893…` |
 | `SESSION_START.md` | 14967 | `73bfb8898af106c8…` |
 | `data/01_atom_identity.json` | 377 | `b15f3951e4671071…` |
 | `data/02_roles_graph.json` | 4524 | `07342eb50098f749…` |
@@ -119,8 +119,9 @@
 | `docs/28_r5_form_class.md` | 3574 | `2bc992cb3414a359…` |
 | `docs/29_r5_discrimination.md` | 3026 | `41f2f167620540e2…` |
 | `docs/30_r5_verdicts.md` | 4224 | `bca378d3c691cbdb…` |
-| `docs/31_r5_residuals.md` | 15779 | `f66b307c936075d2…` |
-| `final_result.md` | 15239 | `b84ad5ede833fedf…` |
+| `docs/31_r5_residuals.md` | 16783 | `1f4747769021c4b3…` |
+| `docs/32_handoff_adjudication_intake.md` | 8895 | `f98efd2228d59406…` |
+| `final_result.md` | 16976 | `8fbfc440be1e305d…` |
 | `logs/01_atom_identity.out` | 3975 | `2c2fc03d1cdedb62…` |
 | `logs/02_roles_graph.out` | 4868 | `e7f1b0ce9a985210…` |
 | `logs/03_gap1_degeneracy.out` | 2613 | `6fb8ca447b6219d9…` |
@@ -173,20 +174,20 @@
 | `scripts/09_r2_index_identity_and_routes.py` | 8849 | `5b47d107d2de9a18…` |
 | `scripts/10_r2_vmin_and_qed_sum.py` | 6229 | `53ef6648d7c3f4c4…` |
 | `scripts/11_r2_two_param_rigidity.py` | 9928 | `31c13bc80048db86…` |
-| `scripts/12_r2_independent_audit.py` | 10988 | `584718a6c5ba8d0e…` |
+| `scripts/12_r2_independent_audit.py` | 11190 | `39b5aeed0d175535…` |
 | `scripts/13_r3_y_uniqueness.py` | 9672 | `fef3aac715758a0e…` |
 | `scripts/14_r3_spectrum_family.py` | 8527 | `ad1ccc1e0b879dc2…` |
 | `scripts/15_r3_polysemy_classification.py` | 9045 | `4bee5ab57de585a6…` |
 | `scripts/16_r3_density_atom_pool.py` | 4529 | `7a9fe63fadf5ede7…` |
-| `scripts/17_r3_independent_audit.py` | 9901 | `2d64185a5605a03a…` |
+| `scripts/17_r3_independent_audit.py` | 10103 | `8bf9fcf35f61e4d5…` |
 | `scripts/18_r4_chain_family.py` | 4893 | `1d58a29a148e7206…` |
 | `scripts/19_r4_mu2_support.py` | 6383 | `e665ef88fea7509d…` |
 | `scripts/20_r4_hardtest_reaudit.py` | 7621 | `1ab0e0317121038f…` |
-| `scripts/21_r4_independent_audit.py` | 9601 | `eb45b1c71f7149a5…` |
+| `scripts/21_r4_independent_audit.py` | 9803 | `7a6d74fb41d2cfd1…` |
 | `scripts/22_r5_endpoint_anatomy.py` | 5230 | `0dea6f5f8f101f02…` |
 | `scripts/23_r5_form_class.py` | 7146 | `e814c3643c4aa2e3…` |
 | `scripts/24_r5_discrimination.py` | 9283 | `dff305b252ec4ed2…` |
-| `scripts/25_r5_independent_audit.py` | 16187 | `83b3327ddb4009f4…` |
+| `scripts/25_r5_independent_audit.py` | 16389 | `c7e10a02ce6d6dbf…` |
 | `verify/build_manifest.py` | 7461 | `a4ee909b17e6b474…` |
 | `verify/chain_session_provenance.py` | 3635 | `96010167c8353418…` |
 | `verify/diag24_c6_signature.py` | 2461 | `84dfbc35b14e8b2d…` |

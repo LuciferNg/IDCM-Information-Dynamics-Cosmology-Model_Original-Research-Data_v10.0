@@ -1,0 +1,25 @@
+=== Test 1: GR full-spectrum re-fit (215 bins, As+ns fit) ===
+  A LambdaCDM: chi2/dof = 0.85  (ns=0.96, As=2.105e-09)
+  B IDCM hidden-as-CDM h=0.7259: chi2/dof = 32.73  (ns=0.98, As=2.263e-09)
+  C baryons-only IDCM h: chi2/dof = 264.11  (ns=1.04, As=7.906e-10)
+  D baryons-only Planck h: chi2/dof = 273.32  (ns=1.04, As=7.666e-10)
+
+=== Test 2: IDCM Silk envelope vs Planck damping tail ===
+  IDCM prime-peak predictions vs observed:
+  ell= 221: IDCM  2606.6  obs  5816.5  dev -55.19%
+  ell= 527: IDCM  1290.0  obs  2579.2  dev -49.98%
+  ell= 815: IDCM   849.0  obs  2552.7  dev -66.74%
+  ell=1121: IDCM   501.0  obs  1246.3  dev -59.80%
+  ell=1409: IDCM   307.6  obs   822.2  dev -62.59%
+
+  Silk envelope exp[-(ell/9055)^1.5] vs observed tail (normalized at ell=1409):
+  ell= 1499: Silk(9055) pred  99.4%  observed  85.3%  ratio  1.16
+  ell= 1801: Silk(9055) pred  97.3%  observed  43.6%  ratio  2.23
+  ell= 2005: Silk(9055) pred  95.8%  observed  29.2%  ratio  3.28
+  ell= 2195: Silk(9055) pred  94.4%  observed  17.0%  ratio  5.54
+  ell= 2492: Silk(9055) pred  92.0%  observed   9.6%  ratio  9.61
+
+  Effective Silk scale from observed tail (solve exp[-(ell/ellD)^1.5] = obs_ratio):
+  ell= 1801: required ell_D = 2039
+  ell= 2195: required ell_D = 1504
+  ell= 2492: required ell_D = 1411

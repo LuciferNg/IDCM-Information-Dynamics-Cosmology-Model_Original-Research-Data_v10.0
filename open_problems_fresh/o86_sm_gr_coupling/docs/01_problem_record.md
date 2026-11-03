@@ -566,3 +566,114 @@ register incoming 係 append-only 歷史；「回答」= REPLY note（register �
 
 **incoming 檢查必須全掃子 pid**（`O86` 以外仲有 `O86/R1`, `O86/N3` …）——
 `status --pid O86` 只顯示 target 恰好 = O86 嘅事件；子 pid 嘅 inbound 會隱形。
+
+---
+
+## 廿四、時序索引 #35 — 推送 intake（2026-10-24）
+
+> **觸發**: 調律者「檢查並處理推送至O86的handoff」｜**文檔**: `docs/16`｜**腳本**: `scripts/18`（**8/8**）
+> **環境變更**: register 已上移至 `IDCM-Original/problem_register/`（舊 `IDCM-v10.0--It-From-Beat/problem_register/` 不再存在）
+
+### 24.1 新 incoming（3 條 / 5 項）
+
+```
+H1  M4 → O86 (10-24T13:50)  A 譜身份 (A=1.64337 eV/γ², A/M₀=5.890022e-8)
+H2  O85 → O86 (14:21)       交換圖振幅 (需 M_XY 精確值 + g_X 混合角)
+H3  O85 → O86 (14:21)       54 通道相對分支比 (需完整 Yukawa 對角化)
+H4  O85 → O86 (14:21)       跨尺度投影算子 (143 adjoint → QCD)
+H5  O85 → O86 (14:21)       flavour 自由度缺口 5 (12 vs 7)
+```
+
+### 24.2 核實與判定（scripts/18 8/8 PASS, dps=50）
+
+```
+H1 ✅ 接受 → O86/N8 (open): A/M₀ ✅, m3=Aγ₆²=0.0536815 ✅, 87γ₁⁴M₀ dev 0.404% (>0.1% 唔夠)
+   ★ 87 = N_gen×L₇ = Σγ(44)−N_gen 新雙身份
+   ★ m1/m2 反解 n=4.728/4.824 非整數 ⟹ P6 公式需澄清 (m3 精確)
+H2 🔴 發還 O85: M_XY 屬 O85 breaking 標度 (只有下界), O86 無輸入
+H3 🟡 部分: Yukawa 方法在 O86, 需 O85 提供 54 通道↔(k,f) 對應表
+H4 🔴 轉介 O144: O86 無 QCD 強子化
+H5 ✅ 接受 → O86/N9 (open): 143=12²−1, 12=4×N_gen, 缺口 5 全核實
+```
+
+### 24.3 狀態
+
+O86 子問題：closed 8 / partial 1 (R1) / **open 3 (N3→O213, N8, N9)** / handoff 4；
+incoming 5/5 全答；outgoing 6 條。全系 scripts 累計 **264/265 PASS**（+scripts/18 8/8）。
+
+---
+
+## 廿五、時序索引 #36 — 全量審計＋交付 handoff（2026-10-24）
+
+> **觸發**: 調律者「驗證及審計O86所有未審計過的文檔及腳本，然後交付 handoff」
+> **文檔**: `docs/17_full_audit_20261024.md`｜**新腳本**: `scripts/19_o213_verification.py`（13/13）
+
+### 25.1 審計結果
+
+```
+19/19 scripts 可重跑, rc 全 0; 01–10+12 與 09-25 baseline byte-identical (11/11)
+PASS 合計 277/278 (1 誠實 FAIL = scripts/14 Ω_b 3/60 版本敏感)
+16/16 docs 有對應驗證; 零字面 True; register 零漂移
+```
+
+**發現 4 項**：①docs/13 之 O213 核實無持久腳本 ⟹ 補 scripts/19（13/13）；
+②scripts/19 初版 4 FAIL = 審計側 mpf==int bug（已修，O213 數據無誤）；
+③docs/11/12 累計快照（244/245、251/252）與 264/265 時序並存；
+④scripts/11 output verbosity 變更（claim 一致）。
+
+### 25.2 交付（3 條 handoff）
+
+```
+O86/R1 → O38/m0-scale  (m_Pl 譜化/重力階層; O86 側窮盡)   [維持 partial]
+O86/N8 → P6            (A 譜身份核實+線索)                [close partial]
+O86/N9 → O85           (flavour 缺口 5; 需 143 通道)      [close partial]
+```
+
+### 25.3 最終狀態
+
+O86 子問題：closed 8 / **partial 3 (R1, N8, N9)** / open 1 (N3→O213) / handoff 7；
+incoming 5/5 全答；outgoing 9 條；scripts 19 個全可重跑。
+
+---
+
+## 廿六、時序索引 #37 — 未閉合項現況清單（2026-10-27 檢查）
+
+> **觸發**: 調律者「檢查 O86 的 session_start / problem_record 未解決仍未閉合的項目」
+> **方法**: SESSION_START（19 節）＋ docs/01（#1–#36）全掃 → 對照 register 14 個 pid 實況
+
+### 26.1 ★ 當前未閉合項（權威表）
+
+| # | 項 | 內容 | register state | 去向 | handoff |
+|:-:|:--|:--|:--:|:--|:--:|
+| 1 | **R1** | R_world 標度載體與絕對值（R9） | partial | O213 零錨 ＋ O62 rem ＋ O38 m_Pl 階層 | ✅ ×3 |
+| 2 | **N8** | A 譜身份（A=1.64337 eV/γ²） | partial | P6 | ✅ |
+| 3 | **N9** | flavour 自由度缺口 5（12 vs 7） | partial | O85 | ✅ |
+| 4 | **N2** | Nyquist 飽和 0.9632πR | registered | O76 ＋ O169 | ✅ ×2 |
+| 5 | **N3** | ξ 非最小耦合（二元岔路，零錨） | registered | O213 | ✅（10-27 補發，見 §26.2） |
+| 6 | **rem** | 0.08212923258024…（V_Λ 0.03% 外生權重） | R1 內 | O62 | ✅ |
+
+**已閉合 8 項**：N1（Λ_eff 量綱身份）、N4（夸克譜→O120/O136）、N5（二階自能 κ²=M₀）、
+N6（λ_WH 獨立性）、N7（scripts/02 假 PASS）、P1a（O207 路線③標度）、P1b（y_n 場身份＋Q_f≡F_f）、
+P2（O208 越權重建）。
+
+### 26.2 檢查發現
+
+```
+① ★ N3 缺 register handoff — 文件（SESSION_START §7.2 / docs/04 §4）講「選擇=零錨→O213」,
+   但 register 只有 note 無 handed_off 事件 ⟹ 典型「文件級 handover ≠ register handover」
+   已補 handoff O86/N3 → O213（10-27）
+② N2 state 仍 registered 屬正常 — handoff 唔改 state；兩條 handoff（O76, O169）皆存在
+③ B/C/D 三路線（W-field modulus 40 階 / Casimir 17 階 / Sakharov ln~1e40）=
+   **已排除 no-go（✅ 仍成立）**, 非未閉合項 (docs/01 行 340)
+④ 文件內多處 🔴 屬【時序快照】（registration-time / 09-20 重驗輪）——
+   依鐵律原文不動; 權威以本表 + register 為準:
+   SESSION_START 行 4/16（🔴 已註冊）、§四（09-20 未閉合清單）、行 291-293（B/C/D）、
+   行 356-357（R9 歸屬待裁決 / README 待授權 —— 兩者已於 10-08 處理）、
+   行 390（README 同步未執行 —— 已執行）、行 497（closed 8/partial 1/open 1 —— 舊快照）
+   docs/01 §八（09-20 N1-N7 表）、行 40（舊 stub 狀態）
+```
+
+### 26.3 O86 側結論
+
+**O86 側無可推未閉合項**：6 項全部已 handoff（R1/N8/N9/N2/N3/rem），去向明確；
+主 O86 = partial（等上游 O213/O62/O38/P6/O85/O76/O169 回覆）；closed 8 項穩固。

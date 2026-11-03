@@ -11,6 +11,9 @@ import mpmath as mp
 mp.mp.dps=60
 BASE=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO=os.path.dirname(os.path.dirname(BASE))
+REG=os.path.join(REPO,"problem_register","register.jsonl")
+if not os.path.exists(REG):  # 2026-10-29: problem_register 已遷至 IDCM-Original/（共用, 版本參數化）
+    REG=os.path.join(os.path.dirname(REPO),"problem_register","register.jsonl")
 OUT=[];NP=NF=0
 def p(s=""): print(s); OUT.append(s)
 def chk(n,c,d=""):
@@ -24,7 +27,7 @@ p("="*78); p("O229/12 (R2) — 獨立核對器（換算法、唔 import 受核�
 # ---------------- A 合約指紋 ----------------
 p("\n[A] 凍結合約指紋 vs register 預註冊")
 cs=hashlib.sha256(open(os.path.join(BASE,"docs","08_r2_contract.md"),'rb').read()).hexdigest()
-reg=os.path.join(REPO,"problem_register","register.jsonl")
+reg=REG
 sha_in_reg=None
 if os.path.exists(reg):
     for ln in open(reg,encoding="utf-8"):

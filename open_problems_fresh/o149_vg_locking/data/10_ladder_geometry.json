@@ -1,0 +1,28 @@
+{
+  "closed_form": "g_k = sin((2k-1)\u03c0/176) / [ sin(F_{k+6}\u03c0/176) cos((43-k)\u03c0/176) ]",
+  "values": {
+    "k2": 0.0035074293683935256,
+    "k3": 0.0036910175759120125
+  },
+  "structure": {
+    "k2": {
+      "sum": 41,
+      "d": 21,
+      "a": 10,
+      "center": 20.5,
+      "radius": 10.5
+    },
+    "k3": {
+      "sum": 40,
+      "d": 34,
+      "a": 3,
+      "center": 20.0,
+      "radius": 17.0
+    }
+  },
+  "valid_m": [
+    3,
+    6
+  ],
+  "free_parameter": "m=6 (single integer)"
+}

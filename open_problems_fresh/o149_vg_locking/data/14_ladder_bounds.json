@@ -1,0 +1,64 @@
+{
+  "k_lower_bound": {
+    "rule": "dual (k-1,k) needs index>=1",
+    "k_min": 2,
+    "k1_reason": "dual (0,1) -> index 0 out of spectrum"
+  },
+  "kmax_table": {
+    "m0": {
+      "k_max": 9,
+      "levels": 8
+    },
+    "m1": {
+      "k_max": 6,
+      "levels": 5
+    },
+    "m2": {
+      "k_max": 7,
+      "levels": 6
+    },
+    "m3": {
+      "k_max": 4,
+      "levels": 3
+    },
+    "m4": {
+      "k_max": 5,
+      "levels": 4
+    },
+    "m5": {
+      "k_max": 2,
+      "levels": 1
+    },
+    "m6": {
+      "k_max": 3,
+      "levels": 2
+    },
+    "m7": {
+      "k_max": 0,
+      "levels": 0
+    },
+    "m8": {
+      "k_max": 1,
+      "levels": 0
+    },
+    "m9": {
+      "k_max": 0,
+      "levels": 0
+    },
+    "m10": {
+      "k_max": 0,
+      "levels": 0
+    },
+    "m11": {
+      "k_max": 0,
+      "levels": 0
+    },
+    "m12": {
+      "k_max": 0,
+      "levels": 0
+    }
+  },
+  "pisano_period_mod2": 3,
+  "correction": "'3' in m\u22610 mod 3 is Pisano pi(2)=3, NOT N_gen",
+  "m_selection": "m=6 = shortest non-trivial ladder (2 levels)"
+}

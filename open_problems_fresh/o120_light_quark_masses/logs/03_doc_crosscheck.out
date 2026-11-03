@@ -1,0 +1,47 @@
+==============================================================================
+O120 scripts/03 — L3 文檔交叉核對（唯讀）  2026-10-27
+==============================================================================
+
+A. docs/04 §5 C_f 表（tol = 6e-5 = 4dp 半格）
+  ✅ C_f[e] (n=1)                                   doc=3.5941       calc=3.594113       Δ=1.26e-05
+  ✅ C_f[u] (n=2)                                   doc=3.8029       calc=3.802936       Δ=3.63e-05
+  ✅ C_f[d] (n=3)                                   doc=3.662        calc=3.662037       Δ=3.65e-05
+  ✅ C_f[s] (n=4)                                   doc=41.3207      calc=41.320738      Δ=3.82e-05
+  ✅ C_f[mu] (n=5)                                  doc=30.0309      calc=30.030911      Δ=1.07e-05
+  ✅ C_f[c] (n=7)                                   doc=186.06       calc=186.060515     Δ=1.53e-05
+  ✅ C_f[tau] (n=9)                                 doc=159.644      calc=159.643653     Δ=4.72e-05
+  ✅ C_f[b] (n=11)                                  doc=255.752      calc=255.751697     Δ=3.49e-06
+  ✅ C_f[t] (n=13)                                  doc=7722.81      calc=7722.807330    Δ=3.03e-05
+
+B. 跨度（3 dp / 整數）
+  ✅ 跨度 gen1                                        doc=1.058        calc=1.058102       Δ=1.02e-04
+  ✅ 跨度 gen2                                        doc=6.196        calc=6.195633       Δ=3.67e-04
+  ✅ 跨度 gen3                                        doc=48.375       calc=48.375286      Δ=2.86e-04
+  ✅ 全譜跨度                                           doc=2149         calc=2148.738288   × Δ=2.62e-01
+
+C. null 統計量（tol = 5e-5）
+  ❌ gen1 S 文檔值 vs 實算跨度                             doc=1.0583       calc=1.058102       Δ=1.98e-04
+  ✅ rank 文檔=1/84 實算=1/84
+  ✅ gen1 p 文檔值 vs rank/84                          doc=0.0119       calc=0.011905       Δ=4.76e-06
+
+D. final_result 摘要
+  ✅ final_result『gen1 跨度 1.058』                    doc=1.058        calc=1.058102       Δ=1.02e-04
+  ✅ final_result『p=0.0119』                         doc=0.0119       calc=0.011905       Δ=4.76e-06
+  ✅ final_result『<2.1%』: 框架 A 最差 = 0.5113%
+  ✅ final_result『2149×』                            doc=2149         calc=2148.738288   × Δ=2.62e-01
+
+E. 逆向綁定（script/log 出現處）
+  ✅ u 0.5125%              → 01_verify_all.py, 03_doc_crosscheck.py, 02_audit_independent.py, 02_audit_independent.out
+  ✅ d 0.4043%              → 01_verify_all.py, 03_doc_crosscheck.py, 02_audit_independent.py, 02_audit_independent.out
+  ✅ u 2.0249%              → 01_verify_all.py, 03_doc_crosscheck.py, 02_audit_independent.py, 02_audit_independent.out, 01_verify_all.out
+  ✅ d 0.4675%              → 01_verify_all.py, 03_doc_crosscheck.py, 02_audit_independent.py, 02_audit_independent.out, 01_verify_all.out
+  ✅ up_corr 0.4720%        → 01_verify_all.py, 03_doc_crosscheck.py, 02_audit_independent.py, 02_audit_independent.out, 01_verify_all.out
+  ✅ up_corr 0.2443%        → 01_verify_all.py, 03_doc_crosscheck.py, 02_audit_independent.py, 08_ud_tiebreak.out, 04_u_d_rederivation.out, 02_audit_independent.out, 01_verify_all.out
+  ✅ Δ 1.5502%              → 01_verify_all.py, 03_doc_crosscheck.py, 02_audit_independent.py, 02_audit_independent.out
+  ✅ gen1 p=0.0119          → 03_doc_crosscheck.py, 02_audit_independent.py, 02_audit_independent.out
+  ✅ 全譜 2149×               → 03_doc_crosscheck.py, 02_audit_independent.py, 02_audit_independent.out
+  ✅ 密度 87/176              → 01_verify_all.py, 03_doc_crosscheck.py, 02_audit_independent.py, 06_f8_rebuild_o136.py, 07_f3_density_unify.py, 08_ud_tiebreak.py, 08_ud_tiebreak.out, 04_u_d_rederivation.out, 02_audit_independent.out, 07_f3_density_unify.out, 01_verify_all.out, 06_f8_rebuild_o136.out
+
+==============================================================================
+RESULT: 29/30 PASS · FAIL=1
+==============================================================================

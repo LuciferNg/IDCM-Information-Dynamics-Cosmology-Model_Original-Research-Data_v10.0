@@ -1,6 +1,6 @@
 {
- "rules_version": "o229-r1+r2+r3+r4+r5-contract-v1+closeout-2026-10-04",
- "date": "2026-10-04",
+ "rules_version": "o229-r1+r2+r3+r4+r5-contract-v1+closeout-2026-10-29",
+ "date": "2026-10-29",
  "contract_sha256": {
   "00_contract.md": "e3f18caac665984bbdb7ffd0a71a5e00131396ee771b75f7094633928743b449",
   "08_r2_contract.md": "cd2e8af286d3bceae947cb8355cbc1828d8e29e790617c37c3f3ed0cd1ccbd96",
@@ -158,19 +158,19 @@
    }
   }
  },
- "file_count": 141,
+ "file_count": 142,
  "counts": {
   "(root)": 3,
   "data": 33,
-  "docs": 32,
+  "docs": 33,
   "logs": 41,
   "scripts": 25,
   "verify": 7
  },
  "files": {
   "01_problem_record.md": {
-   "bytes": 29063,
-   "sha256": "d8d02946b5a738820b117f282d4faf8f1247ec1637bc72952f1b17973ab84c89"
+   "bytes": 30196,
+   "sha256": "c2974caed68078932816602fb62615baa64296c470515a839d8931e412f80457"
   },
   "SESSION_START.md": {
    "bytes": 14967,
@@ -433,12 +433,16 @@
    "sha256": "bca378d3c691cbdbae4bb3ca644529cabdd33fbb5acadb981ea9c18e7ddf1251"
   },
   "docs/31_r5_residuals.md": {
-   "bytes": 15779,
-   "sha256": "f66b307c936075d27ee8a4da28d70f8f19e313748b6f2a6fad10c0801abb5f55"
+   "bytes": 16783,
+   "sha256": "1f4747769021c4b35937a0c7e984289d895954bb68e184df466d2ca8c763a60d"
+  },
+  "docs/32_handoff_adjudication_intake.md": {
+   "bytes": 8895,
+   "sha256": "f98efd2228d59406d6e19d6fa1e915689daf114e0fbde2c6b8035f121a4bd903"
   },
   "final_result.md": {
-   "bytes": 15239,
-   "sha256": "b84ad5ede833fedf4ea438c04f911ae0d4acf6019987213006ce319a052ec4f7"
+   "bytes": 16976,
+   "sha256": "8fbfc440be1e305dfaf6091e15617f27f36962d7e935f713828c9761d5ed7ba0"
   },
   "logs/01_atom_identity.out": {
    "bytes": 3975,
@@ -649,8 +653,8 @@
    "sha256": "31c13bc80048db86d725cfb2daa6241a00473162ae7332329ff31bd745c1ef54"
   },
   "scripts/12_r2_independent_audit.py": {
-   "bytes": 10988,
-   "sha256": "584718a6c5ba8d0e8611fd8fdc85c54a4b71ad9f71df782d446de0a2af3a5e8e"
+   "bytes": 11190,
+   "sha256": "39b5aeed0d1755356edd73331995e432e1d6e28b8ef5e89623ec0f973901ac26"
   },
   "scripts/13_r3_y_uniqueness.py": {
    "bytes": 9672,
@@ -669,8 +673,8 @@
    "sha256": "7a9fe63fadf5ede78258643b26ceb4c09e5bc50520ef46cf8bc20d940d04b146"
   },
   "scripts/17_r3_independent_audit.py": {
-   "bytes": 9901,
-   "sha256": "2d64185a5605a03ad48396250ed5fd6f2ecea9f00debc6c48288aa9175e8393d"
+   "bytes": 10103,
+   "sha256": "8bf9fcf35f61e4d5dfd6a3eef7630bbd05bc978c8e24b6b0f328008b66d0c851"
   },
   "scripts/18_r4_chain_family.py": {
    "bytes": 4893,
@@ -685,8 +689,8 @@
    "sha256": "1ab0e0317121038f63eb0417e6a8776ae5fbe30b85301fac76161719a4779f85"
   },
   "scripts/21_r4_independent_audit.py": {
-   "bytes": 9601,
-   "sha256": "eb45b1c71f7149a52cfa92ba4b6f01e38e020ebddf9920af4dd5787a5d4b5208"
+   "bytes": 9803,
+   "sha256": "7a6d74fb41d2cfd1e11f289b5685f7f6e6685156f013870c64eb969dd3c5eb79"
   },
   "scripts/22_r5_endpoint_anatomy.py": {
    "bytes": 5230,
@@ -701,8 +705,8 @@
    "sha256": "dff305b252ec4ed20acf5fc1e3c712d731a9b6691448f2cb3c112612e4cb4a9e"
   },
   "scripts/25_r5_independent_audit.py": {
-   "bytes": 16187,
-   "sha256": "83b3327ddb4009f42bdf90d6e68432e5986be696fafb5897bdb3c55cd4862df8"
+   "bytes": 16389,
+   "sha256": "c7e10a02ce6d6dbf67ad9f849936888e33053f69109a48954c714384e71d53e0"
   },
   "verify/build_manifest.py": {
    "bytes": 7461,
