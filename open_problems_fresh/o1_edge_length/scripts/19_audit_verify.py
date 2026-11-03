@@ -51,10 +51,12 @@ for _f in ("l2_independent_verify.py", "l3_doc_crosscheck.py"):
 chk("A1e L2/L3 唔入 NN 跑集（陷阱 18 自查）",
     not any("l2_" in os.path.basename(p) or "l3_" in os.path.basename(p) for p in disk))
 
-# ══════════ A2 L1 byte-identical（13-18）══════════
-L1_NEW = ["13_open_problem_graph_identity", "14_graph_structure_v2", "15_verify_cycle_axis",
-          "16_verify_orbit_provenance", "17_audit_true_axes", "18_true_orbit_closure",
-          "20_residual_mr4_mr5"]
+# ══════════ A2 L1 byte-identical（全部 19 支：01-18 + 20）══════════
+# 2026-11-04 審計修正: 原本只驗 13-18+20（7 支），01-12 從未驗可重現性（skill §3.1⑥ 缺陷）。
+# 已補跑 01-12 ×2 並擴展本閘至全集。11 原為 mutator（讀 data 改 data），
+# 已修 07 L136 源碼 bug（theta→theta2）令 11 變 idempotent，故可入跑集。
+L1_NEW = [os.path.splitext(os.path.basename(p))[0] for p in disk]
+L1_NEW.sort()
 l1_ok = 0
 for s in L1_NEW:
     r1 = os.path.join(DATA, "l1", f"{s}_r1.out")

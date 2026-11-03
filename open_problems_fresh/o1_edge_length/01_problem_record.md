@@ -168,3 +168,10 @@ audit 35/35  PASS / 0 FAIL / 0 WARN（19 支 NN 全覆蓋；負控制 9 閘全�
 **已作廢**：δ5 = 22.6509°、「v-n3-n5 共面」、a5_nodes = 冷斑一般位置軌道、「邊長 = 最近鄰 26.09」。
 **register 登記**：`O1/MR1`–`O1/MR5`（`v10.0` 版本，2026-11-04）。
 **完整分析**：`06_open_problems.md`。
+| 11-04 | scripts/07_edge_formula_verify.py | **源碼修復**: L136 `theta`(loop 殘留) → `theta2`(公式值) — 07 兩跑 identical; 11 自動 idempotent | 修正 |
+| 11-04 | scripts/19_audit_verify.py | **A2 擴展**: L1 跑集由 13-18+20(7支) → 全集 19 支 (補跑 01-12 ×2) | 審計 |
+| 11-04 | data/l1/01-12_*.out | L1 canonical 補齊 (12 支 ×2, 全 byte-identical) | 驗證 |
+
+> ⚠️ **2026-11-04 附註（審計 r3）**：`04_audit_full.md §3` 記載「11 修正 data」屬**症狀層**；
+> 源碼層 bug（07 L136）已於本日修復，見 `04_audit_full.md §v2`。11 保留作歷史審計記錄，
+> 但**唔再需要**跑（07 直接寫正確值）。§3 原文保留（append-only）。

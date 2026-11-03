@@ -1,7 +1,7 @@
 {
  "mode": "normal",
- "pass": 39,
- "fail": 0,
+ "pass": 50,
+ "fail": 1,
  "warn": 0,
  "rows": [
   [
@@ -33,6 +33,66 @@
    "PASS",
    "A1e L2/L3 唔入 NN 跑集（陷阱 18 自查）",
    ""
+  ],
+  [
+   "PASS",
+   "A2 01_edge_measure ×2 byte-identical",
+   "895B"
+  ],
+  [
+   "PASS",
+   "A2 02_formula_search ×2 byte-identical",
+   "1030B"
+  ],
+  [
+   "PASS",
+   "A2 03_seed_dependence ×2 byte-identical",
+   "909B"
+  ],
+  [
+   "PASS",
+   "A2 04_rotation_test ×2 byte-identical",
+   "696B"
+  ],
+  [
+   "PASS",
+   "A2 05_exact_formula ×2 byte-identical",
+   "1104B"
+  ],
+  [
+   "PASS",
+   "A2 06_group_theory ×2 byte-identical",
+   "1030B"
+  ],
+  [
+   "PASS",
+   "A2 07_edge_formula_verify ×2 byte-identical",
+   "1209B"
+  ],
+  [
+   "PASS",
+   "A2 08_verify_closure ×2 byte-identical",
+   "1169B"
+  ],
+  [
+   "PASS",
+   "A2 09_delta_formula ×2 byte-identical",
+   "2855B"
+  ],
+  [
+   "PASS",
+   "A2 10_delta_group_word ×2 byte-identical",
+   "1168B"
+  ],
+  [
+   "PASS",
+   "A2 11_audit_fix_theta_field ×2 byte-identical",
+   "756B"
+  ],
+  [
+   "PASS",
+   "A2 12_audit_independent ×2 byte-identical",
+   "2687B"
   ],
   [
    "PASS",
@@ -72,7 +132,7 @@
   [
    "PASS",
    "A2 小結",
-   "L1 7/7"
+   "L1 19/19"
   ],
   [
    "PASS",
@@ -167,7 +227,7 @@
   [
    "PASS",
    "A10 產物時序（log ≥ producer）",
-   "7 支全通過"
+   "19 支全通過"
   ],
   [
    "PASS",
@@ -180,9 +240,9 @@
    "state=closed"
   ],
   [
-   "PASS",
+   "FAIL",
    "A12a 工作區 vs HEAD 零差異（排除審計自身產物）",
-   "乾淨"
+   " M open_problems_fresh/o1_edge_length/data/edge_formula.txt\n M open_problems_fresh/o1_edge_length/scripts/07_edge_formul"
   ],
   [
    "PASS",
@@ -200,5 +260,5 @@
    "回退 1 次（已知 1：ed168ec2f policy 移除 conclusion-history 鏡像塊，正文完整 ✅）"
   ]
  ],
- "l1_count": 7
+ "l1_count": 19
 }

@@ -127,3 +127,27 @@ source:  scripts 01-11 重跑
 🟢 **新O1 通過全量審計**：10/10 腳本可重現（exit=0）、9 個文檔數值聲稱全部對得上實測、公式兩式嚴格等價、時序無回溯污染。發現並修正 1 個 data 寫入 bug（不影響任何文檔結論）。
 
 **register**：`O1/edge-length` — `closed` / `closed`（2026-10-22）
+
+---
+
+## §v2 源碼層修復 (2026-11-04, audit-verify r3)
+
+> **本節取代 §3 對 `07` 嘅處置方式，原文保留（記錄當時認知）。**
+
+**問題**：§3 只修 `data/edge_formula.txt`（症狀），**`07_edge_formula_verify.py` L136 源碼 bug 未修**。11 每次修正後，07 再跑即重新覆寫成 113.54 ⟹ 資料檔永遠處於「跑完 07 就錯、跑完 11 才對」的狀態，且 11 因此非 idempotent（首次跑改檔、第二次讀已改值）⟹ 兩跑輸出不同 ⟹ 不可入 L1 跑集。
+
+**修復**：`scripts/07_edge_formula_verify.py:136`
+```diff
+- f.write(f"theta_formula={theta:.8f} theta_obs={26.091346:.8f}\n")
++ f.write(f"theta_formula={theta2:.8f} theta_obs={26.091346:.8f}\n")
+```
+`theta` 係 L121 群元素 loop 的殘留變量（=113.54247385，最後一個群元素角度）；`theta2` 係 L66 球面公式值（=26.09135714，正解）。
+
+**驗證**：
+- 07 兩跑 byte-identical（1209B）
+- 11 兩跑 byte-identical（756B）— 修復後自動 idempotent，唔再需要「修 data」
+- `data/edge_formula.txt` 現值 `theta_formula=26.09135714`（07 直接寫對，無需 11 介入）
+
+**下游影響**：零。`edge_formula.txt` 只被 `11` 讀取（已修）；`08_verify_closure.py` 自行重算 θ（L140），不讀該檔；4 份文檔全部引用正確值 26.091357°，從未引用 113.54 作結論。
+
+**L1 覆蓋擴展**：原 `19_audit_verify.py` A2 只驗 13-18+20（7 支），01-12 從未驗可重現性。已補跑 01-12 ×2 並將 A2 擴展至全集 ⟹ **L1 19/19 byte-identical**。

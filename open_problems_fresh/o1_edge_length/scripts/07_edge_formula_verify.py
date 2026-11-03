@@ -133,7 +133,7 @@ print(f"42.97° 元素數: {ang_counter[round(42.971157, 4)]}")
 # 儲存
 with open("data/edge_formula.txt", "w") as f:
     f.write(f"delta={d3:.8f}\n")
-    f.write(f"theta_formula={theta:.8f} theta_obs={26.091346:.8f}\n")
+    f.write(f"theta_formula={theta2:.8f} theta_obs={26.091346:.8f}\n")
     f.write(f"delta_rev={delta_rev:.8f}\n")
     f.write(f"theta2={theta2:.8f}\n")
 print("\n✅ 已存: data/edge_formula.txt")
