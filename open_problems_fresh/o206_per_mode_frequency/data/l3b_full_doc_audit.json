@@ -1,7 +1,7 @@
 {
   "A1 本地引用零斷鏈": {
     "pass": true,
-    "detail": "210 refs（cross-O 20, cross-proj 4）"
+    "detail": "224 refs（cross-O 20, cross-proj 4）"
   },
   "B0 EXPLAINED 每項有理由": {
     "pass": true,
@@ -9,7 +9,7 @@
   },
   "B1 ORPHAN ≤ 3%": {
     "pass": true,
-    "detail": "orphan=0/1069"
+    "detail": "orphan=0/1072"
   },
   "C1 零孤兒產物": {
     "pass": true,
@@ -18,15 +18,15 @@
   "_summary": {
     "checks": 4,
     "fail": 0,
-    "docs": 42,
-    "refs": 210,
+    "docs": 43,
+    "refs": 224,
     "cross_o_refs": 20,
     "cross_proj_refs": 4,
     "broken": [],
-    "numbers": 1069,
-    "match": 1037,
-    "cross_o": 19,
-    "src": 13,
+    "numbers": 1072,
+    "match": 1042,
+    "cross_o": 16,
+    "src": 14,
     "explained": 0,
     "explained_list": [],
     "orphan": 0,
@@ -51,11 +51,6 @@
         "SESSION_START.md",
         534,
         "1.144"
-      ],
-      [
-        "SESSION_START.md",
-        645,
-        "173.432"
       ],
       [
         "06_f3_f7_rank_diagnosis.md",
@@ -96,6 +91,16 @@
         "47_external_handoff_receipts.md",
         22,
         "1088"
+      ],
+      [
+        "48_open_problems_inventory.md",
+        35,
+        "0.09439"
+      ],
+      [
+        "48_open_problems_inventory.md",
+        35,
+        "0.10020"
       ]
     ],
     "orphan_data": []

@@ -59,6 +59,17 @@ alpha = float(d10["alpha_fit"])
 sd = float(d10["sigma_alpha"])
 
 out = {"alpha_fit": alpha, "sigma_alpha": sd, "variants": {}}
+_NP, _NF = 0, 0
+
+
+def chk(tag, cond, detail=""):
+    global _NP, _NF
+    ok = bool(cond)
+    if ok:
+        _NP += 1
+    else:
+        _NF += 1
+    print(f"[{'PASS' if ok else 'FAIL'}] {tag}" + (f"  |  {detail}" if detail else ""))
 print("=" * 78)
 print("O206/47 — α 池子 null 重算（移除 SumG=90）")
 print("=" * 78)
@@ -88,6 +99,12 @@ for label, pool in [("orig36", POOL), ("fixed35", POOL_FIXED)]:
     }
 
 o, f = out["variants"]["orig36"], out["variants"]["fixed35"]
+chk("C1 原版復現：607 表達式 / 1σ 33 / P 0.4175",
+    o["candidates"] == 607 and o["hits1"] == 33 and abs(o["p_value"] - 0.4175) < 5e-4,
+    f'{o["candidates"]}/{o["hits1"]}/{o["p_value"]:.4f}')
+chk("C2 移除 SumG 後池縮小（577 < 607）", f["candidates"] < o["candidates"],
+    f'{o["candidates"]} → {f["candidates"]}')
+chk("C3 更正版 P 仍 > 0.05 ⟹『α 不可辨識』不變", f["p_value"] > 0.05, f'P = {f["p_value"]:.4f}')
 print("\n" + "=" * 78)
 print(f"  驗證原版可復現：池 {o['candidates']} vs 記錄 607 ｜ 1σ {o['hits1']} vs 33 ｜ P {o['p_value']:.4f} vs 0.4175")
 print(f"  更正版：池 {f['candidates']} ｜ 1σ {f['hits1']} ｜ P {f['p_value']:.4f}")
@@ -97,6 +114,12 @@ print(f"  ⟹ {verdict}")
 
 out["verdict"] = verdict
 out["note"] = "SumG=90 已由 O171 證為恆等（2N_d+2），非獨立常數；移除後重跑同一 null。scripts/10 原文不變。"
+(DATA / "47_alpha_pool_reaudit.json").write_text(
+    json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+print(f"\n檢查項 = {_NP + _NF}，FAIL = {_NF}")
+print(f"RESULT: {_NP}/{_NP + _NF} PASS")
+out["checks_pass"] = _NP
+out["checks_total"] = _NP + _NF
 (DATA / "47_alpha_pool_reaudit.json").write_text(
     json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 print(f"\n寫出: {DATA/'47_alpha_pool_reaudit.json'}")

@@ -1,6 +1,6 @@
 # O206 — 逐模式頻率 (Per-Mode Frequency)
 
-> **狀態**: 🟡 partial — Reopened + audit-verify r2 完成（2026-11-04）
+> **狀態**: 🟡 partial — Reopened + audit-verify r3 完成（2026-11-04）
 > **verdict**: `partial` — f(n) 假說證偽；正確框架 `m = M₀·γ_n·C_f`（CSSG-v3 承接）
 > **前置**: O51 → O159 → O169 → O180 → O203 → O136
 > **下游**: CSSG-v3（質量閉合）｜O207（玻色塔盲測）｜O215（宇宙預算）｜O233（C_f 生成器）
@@ -12,8 +12,9 @@
 
 ## 驗證狀態
 
-- L1：30 scripts / 172 checks（PASS 165 + 誠實 FAIL 7）
+- L1：32 scripts / 189 checks（PASS 182 + 誠實 FAIL 7）
 - L2：29/29（獨立重推導，mpmath dps=40；含 Σγ=2N+2 恆等 N=2..200）
+- L3：30/30；測量機制 O206↔O212 🟢 診斷性閉合（docs/49）
 - L3：28/28（6 份核心文檔 100%）｜ L3b：41 份文檔全覆蓋 / 1,066 數字 / ORPHAN 0 / 斷鏈 0
 - data 決定性：28/28 sha256 一致
 - 開放問題：`docs/48_open_problems_inventory.md`

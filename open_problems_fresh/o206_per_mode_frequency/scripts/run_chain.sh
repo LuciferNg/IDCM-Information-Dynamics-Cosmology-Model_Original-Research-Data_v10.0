@@ -64,6 +64,7 @@ L1=(
   45_kchain_antiparticle
   46_experience_layer
   47_alpha_pool_reaudit
+  48_measurement_bridge
 )
 
 echo "=============================================================="

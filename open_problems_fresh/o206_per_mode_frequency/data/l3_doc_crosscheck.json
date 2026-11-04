@@ -55,6 +55,10 @@
     "pass": true,
     "detail": "L2 13.8002 ↔ doc 13.8002（rel 3.2e-06）"
   },
+  "C.49_measurement_bri.m₇=13.800155": {
+    "pass": true,
+    "detail": "L2 13.8002 ↔ doc 13.8002（rel 2.2e-08）"
+  },
   "F.46_experience_laye.41/60": {
     "pass": true,
     "detail": "doc 含 '41/60'"
@@ -107,12 +111,16 @@
     "pass": true,
     "detail": ""
   },
+  "H.docs/49_measurement_bridge.md 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
   "H.final_result.md 全命中（5/5）": {
     "pass": true,
     "detail": ""
   },
   "_summary": {
-    "checks": 28,
+    "checks": 30,
     "fail": 0,
     "by_doc": {
       "01_problem_record.md": [
@@ -130,6 +138,10 @@
       "final_result.md": [
         5,
         5
+      ],
+      "docs/49_measurement_bridge.md": [
+        1,
+        1
       ],
       "docs/46_experience_layer.md": [
         1,

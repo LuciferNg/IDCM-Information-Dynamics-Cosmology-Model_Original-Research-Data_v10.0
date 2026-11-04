@@ -1,7 +1,7 @@
 # O206 — 逐模式頻率 (Per-Mode Frequency: Breaking the Common-Frequency Degeneracy)
 
 > **日期**: 2026-09-20
-> **狀態**: 🟡 **Reopened + audit-verify r2 完成**（2026-11-04；L1 30 scripts/172 checks PASS 165 + 誠實 FAIL 7 ｜ L2 **29/29** ｜ L3 28/28 ｜ L3b 41 docs/1,066 數字/ORPHAN 0 ｜ 主體 verdict=partial 不變）
+> **狀態**: 🟡 **Reopened + audit-verify r3 完成**（2026-11-04；L1 **32 scripts/189 checks** PASS 182 + 誠實 FAIL 7 ｜ L2 29/29 ｜ L3 **30/30** ｜ L3b 4/4（41 docs / 1,066 數字 / ORPHAN 0）｜ 測量機制 O206↔O212 診斷性閉合 ｜ 主體 verdict=partial 不變）
 > **來源**: 移交自 O136 §F（本 session 結構診斷）；用戶指示「下一session 繼續推導逐模式的頻率」
 > **前置**: O51 → O159 → O169 → O180 → O203 → O136
 > **編號註記**: 205 係墓碑（原 O205「176-Laplacian 直接投影」已併入 O159，見 README L101）⟹ 本 O 用 **206**
@@ -559,3 +559,58 @@ data 決定性：28/28 sha256 一致
 | `data/l3b_full_doc_audit.json`、`data/47_alpha_pool_reaudit.json` | 產物 |
 | `docs/48_open_problems_inventory.md` | 開放問題清單 |
 | docs/12、docs/31、docs/46 | ⚠️ 附註（append-only，原文不改） |
+---
+
+## 十六、可推續推 + 非本 O 發還（2026-11-04，append-only，以上原文一字不刪）
+
+> 指令：「可推的繼續推，非本 O 的 handoff」（承接 docs/48 四條殘餘）
+
+### 16.1 ✅ A1 測量機制 O206↔O212 — 本 O 內推完（診斷性閉合）
+
+**`scripts/48_measurement_bridge.py`（14/14 PASS）→ `docs/49_measurement_bridge.md`**
+
+```
+R(n) = S · u(n)
+  S   = M₀ = 27.900915 MeV（1 連續 dof）
+  u   = √γ_n（玻色，C_b=1）｜ γ_n·C_f（費米）
+```
+
+**核心新結果：費米扇區 S ↔ C_f 完全簡併**
+- `∀λ>0：m_f = (λS)·γ_n·(C_f/λ)` 不變 ⟹ 只有乘積可測
+- 設計矩陣（9 模式）每行 [1,1] → **rank 1** ⟹ C_f 唔加連續 dof
+- 玻色扇區 `m = S√γ` 無簡併（比值固定、絕對值定 S）
+
+**dof 帳**：0（A₅ 離散投影）+ 1（標度）+ 0（C_f 簡併）= **1** ≡ O212
+
+**雙路徑支撑**：O212 由維度齊次性（4−3=1）推出；本檔由簡併結構推出——**唔共用假設**。
+
+**裁決**：🟢 診斷性閉合（非新物理預言）。剩「意識形式」屬本體論邊界（docs/46 §六）。
+**`docs/44 §5`「🟡 仍 open」** 已加附註改判。
+
+### 16.2 ✅ A3 玻色塔 — 記錄更正（O207 已完成）
+
+O207 conclusion（2026-10-24）：五層分解 + 盲測協定 + 塔觀察執行。
+本 O §九「🟡 玻色塔盲測協定（O207 B1）」→ 更正為 **✅ 已由 O207 完成**；
+塔觀察**零訊號未排除**屬 O207 待決。
+
+### 16.3 ➡️ A2 / A4 — 非本 O，已 handoff
+
+| 項 | target | 內容 |
+|:--|:--|:--|
+| A2 Σm_ν 生死測試 | **O57** | 預言 0.0973116 ±3%；DESI DR2 ΛCDM 0.0642（超 1.5×）／w₀wₐ 0.163（存活）⟹ 需 IDCM 框架判決 |
+| A4 α=φ²（O239 R14） | **O239** | 要求交代 γ=−19/4 來源（獨立 stair 深度 vs 由 α 反解）＋ docs/17 盲測證據 |
+
+### 16.4 本輪產物
+
+`scripts/48_measurement_bridge.py`、`data/48_measurement_bridge.json`、
+`docs/49_measurement_bridge.md`、`docs/44` 附註、`docs/48` A 節更新。
+
+### 16.5 本輪四數（2026-11-04 收尾）
+
+```
+L1     32 scripts ｜ 189 checks（PASS 182 + 誠實 FAIL 7）｜ 新增 47/48
+L2     29/29（+I12/C16 Σγ=2N+2 恆等 N=2..200）
+L3     30/30（+docs/49 兩 claims）
+L3b    4/4（41 份文檔 / 1,066 數字 / ORPHAN 0 / 本地斷鏈 0）
+audit  register HARD DRIFT 0 ｜ REF-MISSING 0 ｜ STATUS-DRIFT 0
+```

@@ -39,6 +39,7 @@ CLAIMS = [
     {"doc": "final_result.md", "key": "alpha", "label": "α=2.633254", "tol": 1e-5},
     {"doc": "final_result.md", "key": "rms_absdm", "label": "RMS=0.5872", "tol": 1e-4},
     {"doc": "final_result.md", "key": "m7_MeV", "label": "m₇=13.8002", "tol": 1e-4},
+    {"doc": "docs/49_measurement_bridge.md", "key": "m7_MeV", "label": "m₇=13.800155", "tol": 1e-5},
 ]
 
 # 分數形式 claim：(doc, L2 分子 key, L2 分母 key, label)

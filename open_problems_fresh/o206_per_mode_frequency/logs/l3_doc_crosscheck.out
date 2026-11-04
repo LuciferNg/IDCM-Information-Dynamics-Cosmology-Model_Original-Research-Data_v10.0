@@ -20,6 +20,7 @@
 [PASS] C.final_result.md.α=2.633254  |  L2 2.63325 ↔ doc 2.63325（rel 2.8e-08）
 [PASS] C.final_result.md.RMS=0.5872  |  L2 0.587228 ↔ doc 0.5872（rel 4.8e-05）
 [PASS] C.final_result.md.m₇=13.8002  |  L2 13.8002 ↔ doc 13.8002（rel 3.2e-06）
+[PASS] C.49_measurement_bri.m₇=13.800155  |  L2 13.8002 ↔ doc 13.8002（rel 2.2e-08）
 
 ==============================================================================
 §2 分數形式 claim
@@ -50,13 +51,15 @@
 [PASS] H.docs/45_kchain_antiparticle.md 全命中（4/4）
     docs/46_experience_layer.md                    1/1
 [PASS] H.docs/46_experience_layer.md 全命中（1/1）
+    docs/49_measurement_bridge.md                  1/1
+[PASS] H.docs/49_measurement_bridge.md 全命中（1/1）
     final_result.md                                5/5
 [PASS] H.final_result.md 全命中（5/5）
 
 ==============================================================================
 §5 匯總
 ==============================================================================
-檢查項 = 28，FAIL = 0
+檢查項 = 30，FAIL = 0
 
 寫出: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o206_per_mode_frequency/data/l3_doc_crosscheck.json
 寫出: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o206_per_mode_frequency/data/run_l3.log

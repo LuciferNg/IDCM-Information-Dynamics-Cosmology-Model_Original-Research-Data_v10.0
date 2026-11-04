@@ -48,5 +48,7 @@
     }
   },
   "verdict": "P 仍 ≫0.05 ⟹ 結論「α 數值身份不可辨識」不變",
-  "note": "SumG=90 已由 O171 證為恆等（2N_d+2），非獨立常數；移除後重跑同一 null。scripts/10 原文不變。"
+  "note": "SumG=90 已由 O171 證為恆等（2N_d+2），非獨立常數；移除後重跑同一 null。scripts/10 原文不變。",
+  "checks_pass": 3,
+  "checks_total": 3
 }

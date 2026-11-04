@@ -14,6 +14,7 @@ O206 簇結構 = A₅ 模式分配**偽影**（物理 assignment 下水平回 1.
 **✅ O238 交接收據**（docs/47, 2026-10-11）：CSSG-v2 docs/22「好 78 倍」= 混標度結論（freeze v2 下 c=1270→1088.3/b=4180→4990.9 ⟹ RMS 0.0076→0.0833），docs/22 原文保留需 scheme 審計；O206-OPEN-4 裁決輸入——A₅ 唯一共線（R²=0.992 p=0.00015）⟹ **A₅ 模式分配維持、CSG 網格挑戰被拒**。
 **✅ audit-verify 完成**（2026-10-27，`01_problem_record.md` §十三）：L1 30 scripts/172 checks（PASS 165 + 誠實 FAIL 7，data 28/28 sha256 決定性）；L2 27/27（獨立重推導，解析閉式 vs 矩陣）；L3 28/28（6 檔 100%）；路徑衛生 CLEAN；四件套補齊（root `01_problem_record.md` 搬遷 + `README.md` 新建）；新增 `scripts/run_chain.sh`、`l2_independent_verify.py`、`l3_doc_crosscheck.py`、`data/MANIFEST.json`（135 files）。**無新物理結論。**
 **✅ audit-verify r2**（2026-11-04，`01_problem_record.md` §十五）：L1 30 scripts/172 checks（PASS 165 + 誠實 FAIL 7）｜ L2 **29/29**（新增 Σγ=2N+2 恆等，N=2..200 違例 0）｜ L3 28/28 ｜ **L3b 41 份文檔全覆蓋**（1,066 數字、ORPHAN 0、本地引用斷鏈 0）；register handoff 14 條 incoming 全數處置（3 條正式交付 O38/O215/O171）；**本 O 重算**：α 池子移除 Σγ=90 → P 0.4175→**0.5090**（「α 不可辨識」不變且更強）；開放問題清單 `docs/48`。
+**✅ 測量機制閉合**（docs/49, 2026-11-04）：讀數 = S·u(n)；費米 S↔C_f 完全簡併（設計矩陣 rank 1）、玻色 m=S√γ 無簡併 ⟹ 連續 dof = 0+1+0 = **1** ≡ O212（雙路徑獨立支撑）；ker P=41/60 無讀數。🟢 診斷性閉合。A2 Σm_ν → handoff O57；A4 α=φ² → handoff O239。
 
 ## 關鍵公式
 - |Δm| 零參數閉式：`V_nm = (1/178)[csc²(π(n+m)/178) − csc²(π(n−m)/178)]`（n+m 奇）
