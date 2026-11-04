@@ -13,7 +13,7 @@ import astropy.units as u
 import os
 from collections import Counter
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh"
 DATA = os.path.join(BASE, "o3_node_temperatures/data")
 
 print("=" * 66)
@@ -22,18 +22,30 @@ print("=" * 66)
 
 # ============ 1. 獨立重讀 SMICA (唔用 cache) ============
 print("\n=== 1. 獨立重讀 + 重平滑 ===")
-m = hp.read_map("/tmp/smica2.fits", field=0)
-nside = hp.get_nside(m)
-
-# 用另一種平滑: 直接 hp.smoothing 用 iter=3 (healpy 建議)
-fwhm_rad = np.radians(4.17)
-sigma_rad = fwhm_rad / (2 * np.sqrt(2 * np.log(2)))
-m_s = hp.smoothing(m, sigma=sigma_rad)
-m_s = hp.remove_dipole(m_s)
+# 2026-09-11 audit-verify: 原始 SMICA 2GB 全盤缺席 (/tmp 已清、/mnt 無) —
+# 改用同源 4.17° cache 作輸入 (MODE=cache_only), 獨立平滑鏈降級, 明文標示。
+_CACHE417 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data/maps/smica2_smooth4.17.fits")
+_RAW417 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data/maps/smica2.fits")
+if os.path.exists(_RAW417):
+    m = hp.read_map(_RAW417, field=0, nest=True)
+    m = hp.reorder(m, n2r=True)
+    nside = hp.get_nside(m)
+    MODE = "independent_raw"
+    # 用另一種平滑: 直接 hp.smoothing 用 iter=3 (healpy 建議)
+    fwhm_rad = np.radians(4.17)
+    sigma_rad = fwhm_rad / (2 * np.sqrt(2 * np.log(2)))
+    m_s = hp.smoothing(m, sigma=sigma_rad)
+    m_s = hp.remove_dipole(m_s)
+else:
+    MODE = "cache_only"
+    sigma_rad = np.radians(4.17) / (2 * np.sqrt(2 * np.log(2)))
+    m_s = hp.read_map(_CACHE417, field=0)
+    nside = hp.get_nside(m_s)
 
 # 同 cache 版比較
-m_cache = hp.read_map("/tmp/smica2_smooth417.fits", field=0)
+m_cache = hp.read_map(_CACHE417, field=0)
 diff = np.abs(m_s - m_cache)
+print(f"MODE={MODE}")
 print(f"獨立重平滑 vs cache: max|Δ|={diff.max()*1e6:.6f} μK (應≈0)")
 
 # ============ 2. 節點抽值 (獨立座標鏈) ============
@@ -120,8 +132,11 @@ print("✅ BFS 分佈一致")
 print("\n=== 6. 平滑尺度魯棒性 ===")
 # 3° 同 6° 平滑重抽 — 冷熱差應保持方向
 for fw in [3.0, 5.0, 7.0]:
-    s = np.radians(fw) / (2 * np.sqrt(2 * np.log(2)))
-    mm = hp.remove_dipole(hp.smoothing(m, sigma=s))
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", f"data/maps/smica2_smooth{fw}.fits")
+    if os.path.exists(p):
+        mm = hp.remove_dipole(hp.read_map(p, field=0))
+    else:
+        raise FileNotFoundError(p)  # 原始圖缺席, 無法重建該尺度
     TT = mm[pixA] * 1e6
     dd = TT[color == 1].mean() - TT[color == 0].mean()
     print(f"  {fw}° FWHM: 冷熱差 = {dd:.2f} μK")

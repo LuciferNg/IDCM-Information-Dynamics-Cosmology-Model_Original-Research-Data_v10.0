@@ -8,7 +8,7 @@ hallucination_check_o3.py — O3 結果報告數字驗證
 import numpy as np
 import os
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o3_node_temperatures"
+BASE = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o3_node_temperatures"
 DATA = os.path.join(BASE, "data")
 fails = []
 passes = []

@@ -115,3 +115,17 @@ NILC/Commander 用 `read_map(nest=True)` + `reorder(n2r=True)` (NESTED→RING �
 >
 > **修正後結論**: 所有**統計結論**零幻覺 ✅（audit 157/157 PASS 覆核）；
 > 表格**數值**以 `data/node_temps.txt` 為準 ✅。此註記保留做時序歷史，不改動原 88/88 記錄。
+
+---
+
+## ✅ 2026-11-04 raw 鏈重驗 (原始 2GB 地圖已 symlink 至 p14)
+
+原始 SMICA/NILC/Commander 2GB（`main_problems/p14_global_routing_table/data/planck_pr3/`, NESTED）
+已 symlink 入 `data/maps/`。`19_full_hallucination_check.py` 以 **raw 重平滑** 重跑：
+
+- `輸入來源: {'SMICA': 'raw', 'NILC': 'raw', 'Commander': 'raw'}`
+- **88/88 PASS**（與 2026-08-17 原記錄一致）
+- node45：SMICA +1.57 / NILC +2.76 / Commander +1.19，spread 1.57 ✅
+- `11_cross_map_zeroE.py` raw 重跑：12.45/13.79/12.29、其他 33.21/33.19/32.99 — 與 03 報告逐位相同 ✅
+
+→ **原 88/88 非 cache 自我確認**：raw 獨立重平滑鏈完全重現，cache 零污染。

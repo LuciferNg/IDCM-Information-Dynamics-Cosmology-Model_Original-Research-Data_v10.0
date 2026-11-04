@@ -11,7 +11,7 @@ from scipy import stats
 import healpy as hp
 import os
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh"
 DATA = os.path.join(BASE, "o3_node_temperatures/data")
 
 # ============ 載入節點溫度 ============
@@ -40,7 +40,7 @@ print(f"max  = {T.max():.2f} μK (節點 {np.argmax(T)})")
 print(f"median = {np.median(T):.2f} μK")
 
 # K-S test vs 高斯 (用全圖 std 做對照 — 平滑後全圖 std=44.3)
-m_smooth = hp.read_map("/tmp/smica2_smooth417.fits", field=0)
+m_smooth = hp.read_map(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data/maps/smica2_smooth4.17.fits"), field=0)
 map_std = m_smooth.std() * 1e6
 print(f"\n平滑地圖全圖 std = {map_std:.1f} μK")
 cdf_self = stats.norm(loc=T.mean(), scale=T.std(ddof=1)).cdf

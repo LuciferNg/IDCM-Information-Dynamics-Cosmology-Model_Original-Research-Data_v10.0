@@ -16,7 +16,7 @@ import numpy as np
 from scipy import stats
 import os
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh"
 DATA = os.path.join(BASE, "o3_node_temperatures/data")
 
 # ============ 載入 ============
@@ -88,7 +88,14 @@ print(f"|T| 冷色正 vs 負: t={tt.statistic:.3f}, p={tt.pvalue:.4f}")
 print("\n=== 5. 節點 57 附近大尺度 CMB ===")
 # 檢查節點 57 喺 10° 內嘅區域平均 (用 7° 平滑地圖)
 import healpy as hp
-m7 = hp.remove_dipole(hp.smoothing(hp.read_map("/tmp/smica2.fits"), sigma=np.radians(7.0)/(2*np.sqrt(2*np.log(2)))))
+_M7 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data/maps")
+_R7 = os.path.join(_M7, "smica2.fits")
+if os.path.exists(_R7):
+    _mm = hp.read_map(_R7, field=0, nest=True); _mm = hp.reorder(_mm, n2r=True)
+    m7 = hp.remove_dipole(hp.smoothing(_mm, sigma=np.radians(7.0)/(2*np.sqrt(2*np.log(2)))))
+else:
+    m7 = hp.read_map(os.path.join(_M7, "smica2_smooth7.0.fits"), field=0)
+    m7 = hp.remove_dipole(m7)  # 線性投影, 重複 remove 無害 (cache 可能未 remove)
 nside = 2048
 sc_all = SkyCoord(ra=nodes[:,0]*u.deg, dec=nodes[:,1]*u.deg)
 gal_all = sc_all.galactic

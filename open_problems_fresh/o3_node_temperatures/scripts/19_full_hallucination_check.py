@@ -18,9 +18,9 @@ from astropy.coordinates import SkyCoord
 import astropy.units as u
 from scipy import stats
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o3_node_temperatures"
+BASE = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o3_node_temperatures"
 DATA = os.path.join(BASE, "data")
-CACHE = "/tmp/cache_o3"
+CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "cache_o3")
 
 fails = []
 passes = []
@@ -93,18 +93,23 @@ pix_all = hp.ang2pix(nside, gal.l.deg, gal.b.deg, lonlat=True)
 
 sigma = np.radians(4.17) / (2 * np.sqrt(2 * np.log(2)))
 
-# 獨立重平滑 (唔用 cache, 真正重算) — 用原始地圖
+_MAPS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data/maps")
 maps_raw = {}
-maps_raw['SMICA'] = hp.read_map('/tmp/smica2.fits')
-mn = hp.read_map('/tmp/nilc.fits', field=0, nest=True)
-maps_raw['NILC'] = hp.reorder(mn, n2r=True)
-mc = hp.read_map('/tmp/commander.fits', field=0, nest=True)
-maps_raw['Commander'] = hp.reorder(mc, n2r=True)
+_src = {}
+for _n, _raw, _cache in [('SMICA', 'smica2.fits', 'smica2_smooth4.17.fits'),
+                          ('NILC', 'nilc.fits', 'nilc2_smooth4.17.fits'),
+                          ('Commander', 'commander.fits', 'commander_smooth4.17.fits')]:
+    _rp = os.path.join(_MAPS, _raw)
+    if os.path.exists(_rp):
+        _m = hp.read_map(_rp, field=0, nest=True); _m = hp.reorder(_m, n2r=True)
+        maps_raw[_n] = hp.remove_dipole(hp.smoothing(_m, sigma=sigma)); _src[_n] = 'raw'
+    else:
+        maps_raw[_n] = hp.remove_dipole(hp.read_map(os.path.join(_MAPS, _cache), field=0)); _src[_n] = 'cache'
+print(f"輸入來源: {_src}")
 
 T3 = {}
 for name, m in maps_raw.items():
-    ms = hp.remove_dipole(hp.smoothing(m, sigma=sigma))
-    T3[name] = ms[pix_all] * 1e6
+    T3[name] = m[pix_all] * 1e6
 
 # 同存檔對比 (SMICA)
 diff_smica = np.abs(T3['SMICA'] - T_saved)

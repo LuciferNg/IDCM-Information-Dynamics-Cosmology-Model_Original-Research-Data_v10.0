@@ -1,6 +1,6 @@
 # O3 — 60 節點實際溫度統計
 
-## 狀態: 部分閉合
+## 狀態: 🟡 部分閉合（階段性收尾 2026-11-04 — 開放項 AL1/GP1/CS1/ND1/SK1 全保留，帶可觀測觸發器）
 
 > **狀態**: ✅ 完成 (2026-08-17)
 > **方法**: Planck SMICA 4.17° FWHM 平滑 → remove_dipole → 60 節點抽值
@@ -41,10 +41,11 @@ o3_node_temperatures/
 ├── 05_hallucination_check_report.md  # ✅ 88/88 幻覺檢查報告
 ├── 06_antipodal_temp_check.md  # 🆕 2026-09-11 對徑對三地圖溫度差+方向性
 ├── SESSION_START.md       # 啟動文件
-├── scripts/ (22 個)       # 01-19 原裝 (08-17) + 20_audit/21_fix (09-09) + 22_antipodal (09-11)
+├── scripts/ (25 個)       # 01-19 原裝 + 20_audit/21_fix (09-09) + 22_antipodal (09-11) + 23_paths/24_drift/25_stage (11-04)
 ├── data/
-│   ├── node_temps.txt     # 60 節點完整溫度
-│   └── bfs_distances.txt  # BFS 分佈
+│   ├── node_temps.txt     # 60 節點完整溫度 (ground truth)
+│   ├── bfs_distances.txt  # BFS 分佈
+│   └── maps/              # symlink → o5 smooth_cache (持久平滑版, 原始 2GB 缺席)
 └── figs/
     ├── 01_temp_hist.png
     ├── 02_coldhot_box.png

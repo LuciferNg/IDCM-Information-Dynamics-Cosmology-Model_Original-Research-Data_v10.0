@@ -11,7 +11,7 @@ from astropy.coordinates import SkyCoord
 import astropy.units as u
 import os
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh"
 ZERO_E_HIGH = [10, 22, 25, 32]
 
 nodes = []
@@ -26,22 +26,23 @@ gal = sc.galactic
 fwhm = 4.17
 sigma = np.radians(fwhm) / (2 * np.sqrt(2 * np.log(2)))
 
-# SMICA (RING)
-ms = hp.read_map('/tmp/smica2.fits')
-ms = hp.remove_dipole(hp.smoothing(ms, sigma=sigma))
-ps = hp.ang2pix(hp.get_nside(ms), gal.l.deg, gal.b.deg, lonlat=True)
+# 2026-11-04: 原始三地圖 symlink 至 p14 (NESTED) — raw 優先, cache fallback
+_MAPS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data/maps")
+_RAW = {'SMICA': 'smica2.fits', 'NILC': 'nilc.fits', 'Commander': 'commander.fits'}
+_CACHE = {'SMICA': 'smica2_smooth4.17.fits', 'NILC': 'nilc2_smooth4.17.fits', 'Commander': 'commander_smooth4.17.fits'}
 
-# NILC (NESTED → RING)
-mn = hp.read_map('/tmp/nilc.fits', field=0, nest=True)
-mn = hp.reorder(mn, n2r=True)
-mn = hp.remove_dipole(hp.smoothing(mn, sigma=sigma))
-pn = hp.ang2pix(hp.get_nside(mn), gal.l.deg, gal.b.deg, lonlat=True)
+def _load(name):
+    rp = os.path.join(_MAPS, _RAW[name])
+    if os.path.exists(rp):
+        m = hp.read_map(rp, field=0, nest=True)
+        m = hp.reorder(m, n2r=True)
+        return hp.remove_dipole(hp.smoothing(m, sigma=sigma)), "raw"
+    return hp.remove_dipole(hp.read_map(os.path.join(_MAPS, _CACHE[name]), field=0)), "cache"
 
-# Commander (NESTED → RING)
-mc = hp.read_map('/tmp/commander.fits', field=0, nest=True)
-mc = hp.reorder(mc, n2r=True)
-mc = hp.remove_dipole(hp.smoothing(mc, sigma=sigma))
-pc = hp.ang2pix(hp.get_nside(mc), gal.l.deg, gal.b.deg, lonlat=True)
+ms, _s1 = _load('SMICA');  ps = hp.ang2pix(hp.get_nside(ms), gal.l.deg, gal.b.deg, lonlat=True)
+mn, _s2 = _load('NILC');   pn = hp.ang2pix(hp.get_nside(mn), gal.l.deg, gal.b.deg, lonlat=True)
+mc, _s3 = _load('Commander'); pc = hp.ang2pix(hp.get_nside(mc), gal.l.deg, gal.b.deg, lonlat=True)
+print(f"輸入來源: SMICA={_s1} NILC={_s2} Commander={_s3}")
 
 print("=== 高緯度 ΔE=0 節點 (4個) 三地圖對比 ===")
 print(f"{'node':<6}{'SMICA':<12}{'NILC':<12}{'Commander':<12}")

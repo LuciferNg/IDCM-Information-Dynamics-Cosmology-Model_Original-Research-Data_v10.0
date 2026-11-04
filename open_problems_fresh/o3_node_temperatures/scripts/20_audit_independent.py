@@ -45,7 +45,7 @@ scripts_dir = os.path.join(O3, "scripts")
 script_names = sorted(os.listdir(scripts_dir))
 for i in range(1, 20):
     check(f"script {i:02d}", any(s.startswith(f"{i:02d}_") and s.endswith(".py") for s in script_names))
-py_scripts = [s for s in script_names if s.endswith(".py") and not s.startswith(("20_", "21_", "22_"))]
+py_scripts = [s for s in script_names if s.endswith(".py") and not s.startswith(("20_", "21_", "22_", "23_", "24_", "25_"))]
 check("scripts 19 個 .py (excl audit)", len(py_scripts) == 19, f"got {len(py_scripts)}")
 check("13b DEPRECATED 存在", os.path.exists(os.path.join(scripts_dir, "13b_node45_multiscale_fast.py.DEPRECATED")))
 
@@ -522,8 +522,46 @@ doc01 = open(os.path.join(O3, "01_problem_record.md")).read()
 check("01 索引 #19", "| 19 |" in doc01)
 check("01 索引 #20", "| 20 |" in doc01)
 check("01 索引 #21", "| 21 |" in doc01)
-check("README scripts 22", "scripts/ (22 個)" in open(os.path.join(O3, "README.md")).read())
+check("README scripts 25", "scripts/ (25 個)" in open(os.path.join(O3, "README.md")).read())
 check("final_result 存在", os.path.exists(os.path.join(O3, "final_result.md")))
+
+# ============ Q. 路徑衛生 (skill §3.1③) + 可重現性 ============
+print("\n=== Q. 路徑衛生 + 可重現性 ===")
+tmp_write_bad = []
+tmp_read_bad = []
+for fn in sorted(os.listdir(scripts_dir)):
+    if not fn.endswith(".py") or fn.startswith(("20_", "23_", "24_")):
+        continue  # 20=audit 自身; 23=修復工具(文檔提及); 24=掃描器(文檔提及)
+    src = open(os.path.join(scripts_dir, fn), encoding="utf-8").read()
+    for ln in src.splitlines():
+        if "/tmp/" not in ln and "/var/tmp/" not in ln:
+            continue
+        stripped = ln.strip()
+        if stripped.startswith("#") or stripped.startswith('"""') or stripped.startswith("'"):
+            continue  # 註釋/docstring 提及
+        # write 模式
+        if re.search(r"(write_map|write_text|open\([^)]*['\"]w|savez|savetxt)\s*\([^)]*/tmp/", ln):
+            tmp_write_bad.append((fn, stripped[:80]))
+        elif re.search(r"read_map\([^)]*['\"]/tmp/|open\(['\"]/tmp/|os\.path\.exists\(['\"]/tmp/", ln):
+            tmp_read_bad.append((fn, stripped[:80]))
+check("scripts 零 /tmp 寫入", len(tmp_write_bad) == 0, f"{tmp_write_bad[:3]}")
+print(f"  [INFO] /tmp 讀取/fallback 殘留 {len(tmp_read_bad)} 處: {[x[0] for x in tmp_read_bad]}")
+maps_ok = all(os.path.exists(os.path.join(O3, "data/maps", f)) for f in
+              ["smica2_smooth4.17.fits", "nilc2_smooth4.17.fits", "commander_smooth4.17.fits"])
+check("data/maps 三地圖 cache 齊", maps_ok)
+_raw_ok = all(os.path.exists(os.path.join(O3, "data/maps", f)) for f in
+              ["smica2.fits", "nilc.fits", "commander.fits"])
+check("data/maps 原始三地圖 symlink 齊", _raw_ok, "(p14 symlink)")
+# 可重現性: L1 兩跑 summary (若存在)
+_sum = "/tmp/l1_runs/summary.txt"
+if os.path.exists(_sum):
+    _txt = open(_sum, encoding="utf-8").read()
+    _r1 = re.findall(r"run1 rc=(\d+)", _txt)
+    _r2 = re.findall(r"run2 rc=(\d+)", _txt)
+    check("L1 run1 全 rc=0", len(_r1) > 0 and all(int(x) == 0 for x in _r1), f"{sum(int(x)==0 for x in _r1)}/{len(_r1)}")
+    check("L1 run2 全 rc=0", len(_r2) > 0 and all(int(x) == 0 for x in _r2), f"{sum(int(x)==0 for x in _r2)}/{len(_r2)}")
+else:
+    print("  [WARN] /tmp/l1_runs/summary.txt 未存在 — L1 可重現性外部驗證未接入")
 
 # ============ 結果 ============
 print(f"\n{'='*66}")

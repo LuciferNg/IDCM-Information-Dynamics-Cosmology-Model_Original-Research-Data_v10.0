@@ -14,7 +14,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import os
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh"
 DATA = os.path.join(BASE, "o3_node_temperatures/data")
 FIGS = os.path.join(BASE, "o3_node_temperatures/figs")
 os.makedirs(FIGS, exist_ok=True)

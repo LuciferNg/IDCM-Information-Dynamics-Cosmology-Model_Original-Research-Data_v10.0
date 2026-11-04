@@ -15,7 +15,7 @@ import numpy as np
 import math
 from collections import defaultdict, deque
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh"
 
 nodes = []
 with open(f"{BASE}/cmb_cold_spot/data/a5_nodes.txt") as f:

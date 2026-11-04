@@ -1,0 +1,209 @@
+{
+  "total": 20,
+  "rc0_both": 20,
+  "identical": 20,
+  "tracebacks": [],
+  "elapsed_s": 1023.2,
+  "results": [
+    {
+      "script": "01_node_temps.py",
+      "rc1": 0,
+      "sec1": 1.68,
+      "rc2": 0,
+      "sec2": 1.27,
+      "identical": true,
+      "bytes": 939,
+      "traceback": false
+    },
+    {
+      "script": "02_stats_tests.py",
+      "rc1": 0,
+      "sec1": 6.32,
+      "rc2": 0,
+      "sec2": 6.7,
+      "identical": true,
+      "bytes": 1295,
+      "traceback": false
+    },
+    {
+      "script": "03_extreme_test.py",
+      "rc1": 0,
+      "sec1": 4.39,
+      "rc2": 0,
+      "sec2": 4.58,
+      "identical": true,
+      "bytes": 1873,
+      "traceback": false
+    },
+    {
+      "script": "04_ladder_corr.py",
+      "rc1": 0,
+      "sec1": 0.83,
+      "rc2": 0,
+      "sec2": 0.76,
+      "identical": true,
+      "bytes": 2540,
+      "traceback": false
+    },
+    {
+      "script": "05_verify.py",
+      "rc1": 0,
+      "sec1": 75.11,
+      "rc2": 0,
+      "sec2": 76.84,
+      "identical": true,
+      "bytes": 1085,
+      "traceback": false
+    },
+    {
+      "script": "06_node57_puzzle.py",
+      "rc1": 0,
+      "sec1": 55.63,
+      "rc2": 0,
+      "sec2": 50.36,
+      "identical": true,
+      "bytes": 2138,
+      "traceback": false
+    },
+    {
+      "script": "07_plots.py",
+      "rc1": 0,
+      "sec1": 1.66,
+      "rc2": 0,
+      "sec2": 1.56,
+      "identical": true,
+      "bytes": 85,
+      "traceback": false
+    },
+    {
+      "script": "08_zero_energy_nodes.py",
+      "rc1": 0,
+      "sec1": 1.08,
+      "rc2": 0,
+      "sec2": 1.07,
+      "identical": true,
+      "bytes": 1259,
+      "traceback": false
+    },
+    {
+      "script": "09_hallucination_check.py",
+      "rc1": 0,
+      "sec1": 0.15,
+      "rc2": 0,
+      "sec2": 0.17,
+      "identical": true,
+      "bytes": 1713,
+      "traceback": false
+    },
+    {
+      "script": "10_red_flag_check.py",
+      "rc1": 0,
+      "sec1": 1.84,
+      "rc2": 0,
+      "sec2": 1.78,
+      "identical": true,
+      "bytes": 914,
+      "traceback": false
+    },
+    {
+      "script": "11_cross_map_zeroE.py",
+      "rc1": 0,
+      "sec1": 145.68,
+      "rc2": 0,
+      "sec2": 147.47,
+      "identical": true,
+      "bytes": 500,
+      "traceback": false
+    },
+    {
+      "script": "12_midlayer_rotation_test.py",
+      "rc1": 0,
+      "sec1": 6.68,
+      "rc2": 0,
+      "sec2": 6.76,
+      "identical": true,
+      "bytes": 541,
+      "traceback": false
+    },
+    {
+      "script": "13_node45_multiscale.py",
+      "rc1": 0,
+      "sec1": 28.15,
+      "rc2": 0,
+      "sec2": 27.9,
+      "identical": true,
+      "bytes": 2679,
+      "traceback": false
+    },
+    {
+      "script": "14_high4_positions.py",
+      "rc1": 0,
+      "sec1": 0.74,
+      "rc2": 0,
+      "sec2": 0.76,
+      "identical": true,
+      "bytes": 631,
+      "traceback": false
+    },
+    {
+      "script": "15_high4_multiscale.py",
+      "rc1": 0,
+      "sec1": 11.05,
+      "rc2": 0,
+      "sec2": 10.48,
+      "identical": true,
+      "bytes": 2078,
+      "traceback": false
+    },
+    {
+      "script": "16_high4_vs_node45.py",
+      "rc1": 0,
+      "sec1": 1.34,
+      "rc2": 0,
+      "sec2": 1.4,
+      "identical": true,
+      "bytes": 1613,
+      "traceback": false
+    },
+    {
+      "script": "17_antipodal_pairs.py",
+      "rc1": 0,
+      "sec1": 0.15,
+      "rc2": 0,
+      "sec2": 0.17,
+      "identical": true,
+      "bytes": 1860,
+      "traceback": false
+    },
+    {
+      "script": "18_node45_region.py",
+      "rc1": 0,
+      "sec1": 1.68,
+      "rc2": 0,
+      "sec2": 1.34,
+      "identical": true,
+      "bytes": 1424,
+      "traceback": false
+    },
+    {
+      "script": "19_full_hallucination_check.py",
+      "rc1": 0,
+      "sec1": 149.89,
+      "rc2": 0,
+      "sec2": 148.08,
+      "identical": true,
+      "bytes": 3820,
+      "traceback": false
+    },
+    {
+      "script": "22_antipodal_temp_check.py",
+      "rc1": 0,
+      "sec1": 20.34,
+      "rc2": 0,
+      "sec2": 19.38,
+      "identical": true,
+      "bytes": 1738,
+      "traceback": false
+    }
+  ]
+}

@@ -12,7 +12,7 @@ from scipy import stats
 import healpy as hp
 import os
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh"
 DATA = os.path.join(BASE, "o3_node_temperatures/data")
 
 # ============ 載入 ============
@@ -59,7 +59,7 @@ print(f"Binomial p = {p_binom:.4f}")
 
 # ============ 3. 隨機對照 (1000 組) ============
 print("\n=== 3. 隨機 60 點對照 (1000 組) ===")
-m_smooth = hp.read_map("/tmp/smica2_smooth417.fits", field=0)
+m_smooth = hp.read_map(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data/maps/smica2_smooth4.17.fits"), field=0)
 nside = 2048
 theta, phi = hp.pix2ang(nside, np.arange(len(m_smooth)), lonlat=True)
 gal_mask = np.abs(phi) < 20  # |b|<20 masked (phi = latitude in lonlat)

@@ -6,7 +6,7 @@ from astropy.coordinates import SkyCoord
 import astropy.units as uu
 
 nodes = []
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt') as f:
+with open('/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/cmb_cold_spot/data/a5_nodes.txt') as f:
     for line in f:
         ra, dec = map(float, line.split())
         nodes.append((ra, dec))
@@ -33,7 +33,7 @@ for a in range(4):
         print(f"  #{i} <-> #{j}: {ang:.2f} deg")
 
 rows = []
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o3_node_temperatures/data/node_temps.txt') as f:
+with open('/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o3_node_temperatures/data/node_temps.txt') as f:
     for line in f:
         if line.startswith('#') or not line.strip():
             continue

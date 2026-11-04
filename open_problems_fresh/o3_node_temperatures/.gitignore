@@ -1,0 +1,7 @@
+# 大數據 / 衍生 cache — 留碟不入库
+data/maps/*.fits
+data/cache_o3/
+data/stage_closeout/*.log
+*.fits.gz
+__pycache__/
+*.pyc

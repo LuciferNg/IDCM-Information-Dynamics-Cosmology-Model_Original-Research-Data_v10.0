@@ -13,32 +13,35 @@ from astropy.coordinates import SkyCoord
 import astropy.units as u
 import os
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh"
 OUT = os.path.join(BASE, "o3_node_temperatures")
 DATA = os.path.join(OUT, "data")
 os.makedirs(DATA, exist_ok=True)
 
 FWHM_DEG = 4.17
-SMOOTH_CACHE = "/tmp/smica2_smooth417.fits"
+SMOOTH_CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data/maps/smica2_smooth4.17.fits")
 
 print("=" * 66)
 print("O3: 60 節點 SMICA 溫度提取")
 print("=" * 66)
 
 # ============ 1. 載入 + 平滑 ============
-m = hp.read_map("/tmp/smica2.fits", field=0)
-nside = hp.get_nside(m)
-print(f"SMICA: NSIDE={nside}, npix={len(m)}, std={m.std()*1e6:.1f} μK")
-
+# 原始 SMICA 2GB 地圖全盤缺席 (2026-09-11 audit-verify: /tmp 已清、/mnt 無) —
+# cache 存在時直接由同源平滑版抽值 (cache 由本 script 原流程產生)。
 fwhm_rad = np.radians(FWHM_DEG)
 sigma_rad = fwhm_rad / (2 * np.sqrt(2 * np.log(2)))
-print(f"平滑: {FWHM_DEG}° FWHM (sigma={math.degrees(sigma_rad):.4f}°)")
 
-# 平滑係耗時操作 — 檢查 cache 避免重複
 if os.path.exists(SMOOTH_CACHE):
     print(f"用 cache: {SMOOTH_CACHE}")
     m_smooth = hp.read_map(SMOOTH_CACHE, field=0)
+    nside = hp.get_nside(m_smooth)
+    print(f"SMICA(cache): NSIDE={nside}, npix={len(m_smooth)}, std={m_smooth.std()*1e6:.1f} μK")
+    print(f"平滑: {FWHM_DEG}° FWHM (sigma={math.degrees(sigma_rad):.4f}°, cache 已完成)")
 else:
+    m = hp.read_map("/tmp/smica2.fits", field=0)
+    nside = hp.get_nside(m)
+    print(f"SMICA: NSIDE={nside}, npix={len(m)}, std={m.std()*1e6:.1f} μK")
+    print(f"平滑: {FWHM_DEG}° FWHM (sigma={math.degrees(sigma_rad):.4f}°)")
     m_smooth = hp.smoothing(m, sigma=sigma_rad, verbose=False)
     m_smooth = hp.remove_dipole(m_smooth)
     hp.write_map(SMOOTH_CACHE, m_smooth.astype(np.float32), overwrite=True)

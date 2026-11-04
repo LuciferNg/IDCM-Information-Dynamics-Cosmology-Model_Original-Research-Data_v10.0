@@ -141,6 +141,24 @@
 > 同源重抽驗證 (max|Δ|=0.000049 μK, 05 幻覺檢查同源)。原記錄保留做時序歷史。
 
 
+> ⚠️ **2026-09-09 修正註記 (O3 審計輪)**: 本表 15 個 T 值 + 27 個 hop 值
+> 原與 `data/node_temps.txt` 不一致 (抄錄錯誤), 已按 node_temps.txt 修正。
+> ground truth 由 `o5_catalog_compare/data/smooth_cache/smica2_smooth4.17.fits`
+> 同源重抽驗證 (max|Δ|=0.000049 μK, 05 幻覺檢查同源)。原記錄保留做時序歷史。
+
+
+> ⚠️ **2026-09-09 修正註記 (O3 審計輪)**: 本表 15 個 T 值 + 27 個 hop 值
+> 原與 `data/node_temps.txt` 不一致 (抄錄錯誤), 已按 node_temps.txt 修正。
+> ground truth 由 `o5_catalog_compare/data/smooth_cache/smica2_smooth4.17.fits`
+> 同源重抽驗證 (max|Δ|=0.000049 μK, 05 幻覺檢查同源)。原記錄保留做時序歷史。
+
+
+> ⚠️ **2026-09-09 修正註記 (O3 審計輪)**: 本表 15 個 T 值 + 27 個 hop 值
+> 原與 `data/node_temps.txt` 不一致 (抄錄錯誤), 已按 node_temps.txt 修正。
+> ground truth 由 `o5_catalog_compare/data/smooth_cache/smica2_smooth4.17.fits`
+> 同源重抽驗證 (max|Δ|=0.000049 μK, 05 幻覺檢查同源)。原記錄保留做時序歷史。
+
+
 ---
 
 ## 結論總結

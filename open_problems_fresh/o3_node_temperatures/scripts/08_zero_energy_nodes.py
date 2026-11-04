@@ -13,7 +13,7 @@ import numpy as np
 from scipy import stats
 import os
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh"
 DATA = os.path.join(BASE, "o3_node_temperatures/data")
 
 # ΔE=0 節點 (k=2, 2 frustration + 2 normal edges) — 來自 topological-comm-chain

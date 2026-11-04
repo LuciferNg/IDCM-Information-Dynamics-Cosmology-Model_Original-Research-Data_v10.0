@@ -8,13 +8,14 @@
 3. 對比其他 ΔE=0 節點附近
 """
 import healpy as hp
+import os
 import numpy as np
 import math
 from astropy.coordinates import SkyCoord
 import astropy.units as u
 
 nodes = []
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt') as f:
+with open('/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/cmb_cold_spot/data/a5_nodes.txt') as f:
     for line in f:
         ra, dec = map(float, line.split())
         nodes.append((ra, dec))
@@ -23,7 +24,7 @@ sc = SkyCoord(ra=nodes[:, 0]*u.deg, dec=nodes[:, 1]*u.deg, frame='icrs')
 gal = sc.galactic
 
 # 用 5° cache (已 remove_dipole)
-m5 = hp.read_map('/tmp/smica2_smooth5.0.fits')
+m5 = hp.read_map(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data/maps/smica2_smooth5.0.fits"))
 nside = hp.get_nside(m5)
 
 # node 45 向量
@@ -60,7 +61,7 @@ for i in ZERO_GAL:
 
 print("\n=== 大尺度梯度: node 45 喺咩大結構入面? ===")
 # 用 10° cache 睇
-m10 = hp.read_map('/tmp/smica2_smooth10.0.fits')
+m10 = hp.read_map(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data/maps/smica2_smooth10.0.fits"))
 for i in [45] + [10, 22, 25, 32]:
     pixi = hp.ang2pix(nside, gal.l.deg[i], gal.b.deg[i], lonlat=True)
     print(f"  #{i}: 10°平滑 T={m10[pixi]*1e6:+7.2f} μK")

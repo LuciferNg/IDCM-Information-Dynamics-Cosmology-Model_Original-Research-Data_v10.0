@@ -72,6 +72,15 @@ o3_node_temperatures/
 4. 節點 57 謎題可能係「著色同溫度符號唔直接對應」— 思考但唔好強推
 5. 隨機對照要 1000+ 次先穩
 
+---
+
+## ⚠️ 2026-11-04 audit-verify 修正點 (append-only, 原文不動)
+
+- **可重現性**: scripts/01-19 原樣跑曾全部 rc=1（stale BASE `IDCM/IDCM-v10.0/...` + `/tmp` 地圖缺席）→ 已修路徑至現址 + `data/maps/` symlink（持久）；現 19/19 rc=0，`node_temps.txt` md5 不變（零數字漂移）。
+- **原始地圖缺席**: 2GB SMICA/NILC/Commander 全盤缺席（`/tmp` 清空、`/mnt/c`、`/mnt/d`、`/home/wsl` 均無）→ 05/06/11/13/15/19 改 cache-first，輸出明文標示 `MODE=cache_only` / `[skip: cache 缺席]`。
+- **上游身份**: O1 handoff (2026-11-04) 指 `a5_nodes.txt` 非真 A₅ orbit；O3 數值結論零影響，僅「A₅ 幾何強制」標籤降標 — 見 `01_problem_record.md` §上游輸入身份審計。
+- **時鐘漂移**: 本輪系統 `date` 顯示 2026-09-11，真實日期 2026-11-04（register ts 證實）。
+
 
 ---
 
@@ -127,3 +136,20 @@ o3_node_temperatures/
 > ⚠️ 依據 `idcm-closeout` §8.1：跨 O 問題**只登記移交，唔准就地修**。本節由**外部審計**寫入，
 > 本 O 之 session **有權刪去或改寫本節**（上方內容不受影響）——但如果決定保留，
 > 請在 GATE / 下輪 round doc 裏明文記下「已接納 / 已處理」。
+
+
+---
+
+## 📌 O3 階段性收尾 (2026-11-04) — audit-verify 全鏈終態
+
+- **verdict**: `partial`（保留開放；唔升唔降）
+- **四數**: L1 20/20 兩跑 byte-identical（0 traceback, 1023.2s）｜L2 188｜L3 168 token（UNTRACEABLE 0 · 豁免 0）｜audit 188/188（兩跑 IDENTICAL）
+- **原始 2GB 鏈**: p14 symlink → `data/maps/`（NESTED）→ raw 重平滑全通；15/13 九尺度三地圖數字逐位重現 04 表；cache 零污染
+- **保留開放**（可觀測觸發器）:
+  - **AL1** a5_nodes 非真 A₅ orbit — 標籤降標、數值零影響；觸發＝O1 真 orbit 落地
+  - **GP1** 8/12 ΔE=0 節點銀河盤前景 — 觸發＝更佳 component-separated 圖
+  - **CS1** 冷熱分離 p=0.06 邊緣 — 觸發＝獨立頻率分量分離
+  - **ND1** node45 多尺度前景特徵（🟢 已降級）— 觸發＝第四張分量圖
+  - **SK1** skill 銀河盤警告（越界，待授權）
+- **邊界**: O1/edge-length handoff 已吸收 + 回執；O21–O26/O30/O6/O52 零需重算；O21 屬獨立條目
+- **詳**: `01_problem_record.md` §階段性收尾｜`final_result.md`
