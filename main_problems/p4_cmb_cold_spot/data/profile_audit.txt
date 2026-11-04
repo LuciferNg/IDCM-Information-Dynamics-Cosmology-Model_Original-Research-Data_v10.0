@@ -1,0 +1,11 @@
+# 75 — 剖面反對稱審計
+
+## G1 節點編號 vs 位置
+- idx vs dec: Pearson -0.224 (p=0.0856)
+- idx vs ra: Pearson +0.068 (p=0.6074)
+- idx vs gal_b: Pearson +0.018 (p=0.8939)
+- idx vs gal_l: Pearson +0.158 (p=0.2266)
+
+## G2 翻轉測試
+- 原始 S8 +6.91±1.85
+- 翻轉後 +8.21±1.71
