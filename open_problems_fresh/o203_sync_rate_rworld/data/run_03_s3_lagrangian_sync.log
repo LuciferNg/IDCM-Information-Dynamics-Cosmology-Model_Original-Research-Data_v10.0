@@ -1,0 +1,52 @@
+======================================================================
+O203 S3 - Lagrangian-level sync mechanism (mpmath 60 dps)
+======================================================================
+
+--- B0: baseline O169 docs/13 closure (must stay 44/44) ---
+  [PASS] omega^2 = k^2 + m^2 EXACT for n=1..44
+         max dev = 6.223e-61
+  [PASS] v_g = d(omega)/dk = k/omega = cos(theta_n) for ALL 44 modes (central difference)
+         max |d(omega)/dk - k/omega| = 4.81e-22
+
+--- B1: sync term (v/2) phi d_x phi (v = beta*c) ---
+  C_energy*c (c/45)      w^2 = 4.0 + i*0.031427  -> Im(w^2) = 0.03143 != 0 : standing-wave closure BROKEN
+  O7 writing (c/44)      w^2 = 4.0 + i*0.0321412  -> Im(w^2) = 0.03214 != 0 : standing-wave closure BROKEN
+  Gamma dual (c/2)       w^2 = 4.0 + i*0.707107  -> Im(w^2) = 0.7071 != 0 : standing-wave closure BROKEN
+  [PASS] first-order spatial sync term makes Im(w^2) != 0 -> NOT allowed
+  [PASS] w^2 real iff v=0 (or k=0 Nyquist) -> sync term must vanish at action level
+
+--- B2: sync term (v/2) phi d_t phi ---
+  (v/2) phi d_t phi = (v/4) d_t(phi^2) = total time derivative -> surface term,
+  no EOM contribution. A pure-frame/gauge term: redefines time origin, no physics.
+  [PASS] temporal first-order term is a total derivative (no EOM effect)
+
+--- B3: (beta^2/2)(d_x phi)^2 ---
+  c/45     max |w^2 - 4| across n=1..44 = 0.001973  (>0: common frequency BROKEN)
+  c/88     max |w^2 - 4| across n=1..44 = 0.0005159  (>0: common frequency BROKEN)
+  c*sin    max |w^2 - 4| across n=1..44 = 0.005089  (>0: common frequency BROKEN)
+  [PASS] Lorentz-breaking term breaks common frequency w = mu^2 = 2 for beta != 0 -> NOT allowed
+
+--- B4: the ONLY surviving velocity is v_g = k/omega ---
+  With no sync term, the transport velocity is v_g = k/omega = cos(theta_n)
+  (O140 FSR ladder, O169 docs/13). This is a RATIO of existing parameters,
+  not a new independent velocity. 'Sync' = group transport at v_g(n).
+  [PASS] v_g = k/omega is the only action-level transport velocity (no new parameter needed)
+
+--- B5: sector-drift operator identity (kinematic aggregate) ---
+  [PASS] drift = Tr((P_even-P_odd)gamma)/Tr(gamma) = gamma_22/Tr = 1/45 EXACT
+         drift/c = 0.0222222222222222222222222222222
+  [PASS] gamma_22 = <22|gamma|22> = self-dual diagonal = mu^2 = 2
+  => C_energy*c has an OPERATOR identity (Z2-charge-weighted spectral trace)
+     but is a kinematic aggregate, NOT a Lagrangian coupling (B1-B3 fail).
+
+--- B6: dimensional theorem (rate dimension inert) ---
+  L is scale-free: omega = mu^2 = 2, k, m all dimensionless (O169 docs/13).
+  Scaling phi,x,t leaves EOM invariant; dispersion w^2 = k^2 + m^2 = 4
+  contains NO length or time scale -> determines nothing about omega_ring.
+  Physical scales enter ONLY externally: c (velocity unit), omega_ring (time unit).
+  v_sync = beta*c has DIMENSIONLESS beta -> cannot generate omega_ring.
+  R_world = c/omega_ring requires omega_ring as INPUT (O73 H1 re-label).
+  => no action-level sync term can produce R_world structure; rate dim is inert.
+  [PASS] dimensional theorem: scale-free Lagrangian + dimensionless beta -> omega_ring not derivable
+
+RESULT: 10/10 PASS

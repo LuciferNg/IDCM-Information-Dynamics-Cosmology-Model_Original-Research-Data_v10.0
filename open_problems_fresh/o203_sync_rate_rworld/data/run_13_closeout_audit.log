@@ -1,0 +1,78 @@
+============================================================================
+O203 S13 - full closeout audit (docs/08-12 independent re-derivation)
+============================================================================
+
+=== docs/08 (round-1 audit report numbers) ===
+  [PASS] 08a scripts/01-08 total = 134/134
+         134
+  [PASS] 08b doc claims re-verified = 79 = 35+44
+  [PASS] 08c grand total = 220/220 (12 scripts)
+         220
+
+=== docs/09 (S7 mechanisms) second pass ===
+  [PASS] 09a min |cos - 1/45| = 0.0134701 (n=43)
+         0.0134701116
+  [PASS] 09b 176-chain closest mode 19.68% off
+         19.6795%
+  [PASS] 09c Tr(LJ) = 2 = gamma_22 = mu^2; C_energy = 1/45
+         Tr(LJ) = 2.0, C_energy = 0.0222222222222222
+  [PASS] 09d <v_g>_gamma = 0.414849535965; sqrt(2)-1 trap dev 0.154%
+         0.414849535965
+  [PASS] 09e sector mean diff B08 = -0.0231329966884
+         -0.02313299668844
+  [PASS] 09f B24 (site-count) = 1/44 = 0.0227272727; B25 = 1/(N_d+0.5) = 0.0224719101
+  [PASS] 09g B23/B27 equivalence: Sigma_g = 2*centroid_world = 90 <=> mu^2 = 2
+         Sigma_g = 90.0 = 2x45.0
+  [PASS] 09h single-field Im(omega^2) = g*k(22) = 0.031426968
+         0.03142696805
+  [PASS] 09i two-field: dispersion REAL for 44/44; mean group velocity EXACTLY invariant
+  [PASS] 09j branch split = 2g/mu^2 = g = 1/45
+  [PASS] 09k null (seed 413): 0/1500 near 1/45 -> discriminative, reproduced
+         0/1500
+
+=== docs/10 (S8 promotion verdict) second pass ===
+  [PASS] 10a b_struct = 1.11835681; b0 = 1.118850105
+         b_struct = 1.11835681, b0 = 1.118850105
+  [PASS] 10b chi2 window = 2.6309184/6 (O169 2.63/6); const = 2.4562836/6; Delta = 0.1746
+         win = 2.63091844, const = 2.45628361, Delta = 0.17463483
+  [PASS] 10c partition: 46/90+44/90 = 1; 46/88+44/88 = 45/44 > 1
+  [PASS] 10d (1/44)/(1/45) = 45/44 = Sigma_g/(2N_d)  -> 2.27% explained
+  [PASS] 10e T3 world-faster: Delta<sec>_21 = +0.000952894
+         0.000952893511
+  [PASS] 10f T3 chi2 = 2.6640011 / 2.6544492 (both signs, Delta ~ 0.03)
+         2.66400105 / 2.65444919
+  [PASS] 10g T4 branch-doubled: Delta<sec>_21 = +0.000177938 (O(g^2)); Delta chi^2 = 0.0187
+         Delta<sec> = 0.000177937636, Delta chi^2 = 0.018681598
+
+=== docs/11 (S9 mode-splitting channel) ===
+  [PASS] 11a Sum cos^2 = 43/2; Sum cos^4 = 16 = 2^4
+         21.5 / 16.0
+  [PASS] 11b <cos^4> = 4/11 = B/L_5 EXACT (= O179 C)
+         0.363636363636363636
+  [PASS] 11c sigma_w/mu^2 = 0.7766948% (drift = unique spread source)
+         0.776694773%
+  [PASS] 11d profile kurtosis = 2816/1849 = 1.5229854
+         1.52298539751
+  [PASS] 11e <cos^2>_gamma = 22/90 = 11/45 EXACT (coincidence with O176 D1 value, NOT evidence)
+         0.244444444444444444
+  [PASS] 11f per-mode split: n=1 1.1104% / n=22 0.7857% (cos-profile)
+         1.1104% / 0.785674%
+  [PASS] 11g moment theorem: first = 0 EXACT; second = g^2*43/88
+         first = 0.0, second = 0.000241301907969
+  [PASS] 11h staggered spectral first moment = (g/mu^2)(mu^2/90) = 1/4050 = 2.469e-4
+         0.0002469135802
+  [PASS] 11i sector slip: 360/45 = 8.0000 deg; 88/45 = 1.95556 sites per T_ring
+  [PASS] 11j branch velocity split = c/45 = 6662.0546 km/s (mode-independent)
+         6662.0546 km/s
+  [PASS] 11k mass/rest ladder EXACTLY invariant (k=0 kills the coupling)
+         max |w(k=0)-m| = 0.0
+  [PASS] 11l O93 ladder vector 2 sin(pi m/44) untouched by the drift (mass-type)
+
+=== docs/12 (S10 naming incorporation) structural claims ===
+  [PASS] 12a N1 sync velocity spectrum = {v_g(n) = c cos(pi n/88)}: v_0 = c, v_44 = 0
+         v_g(0) = c, v_g(44) = 0 (Nyquist)
+  [PASS] 12b N2 family m/88: {c/88,c/44,c/2,c} = {f_ring,2f_ring,Gamma,f_44} x lambda_sync
+         Gamma*lam = 0.5 = 44/88 = 1/2; f44*lam = 1
+  [PASS] 12c N3 g = C_energy*c = c/45; N4 slip 2pi/45; N6 split c/45 (all re-verified above)
+
+RESULT: 36/36 PASS

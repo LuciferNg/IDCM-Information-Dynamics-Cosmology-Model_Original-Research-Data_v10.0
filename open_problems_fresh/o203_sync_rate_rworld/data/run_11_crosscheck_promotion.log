@@ -1,0 +1,74 @@
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o203_sync_rate_rworld/scripts/11_crosscheck_promotion.py:187: RuntimeWarning: overflow encountered in multiply
+  w = (bases[a] ** p1) * (bases[b] ** p2)
+==========================================================================
+O203 S11 - independent re-derivation of docs/09 + docs/10
+==========================================================================
+
+[docs/09 A1] Niven + divergence
+  [PASS] A1a 44-mode min |v_g - 1/45| = 0.0134701
+         0.013470112
+  [PASS] A1b 176-chain min RELATIVE dev = 19.68%
+         19.6795%
+  [PASS] A1c v_g(44) = 0 and 1/v_g(44) = 1.75e61 (divergence)
+         1/v_g(44) = 1.7513e+61
+  [PASS] A1d sec(n) >= 1 for n <= 43
+
+[docs/09 A3] [L,J] = 0 and C_energy
+  [PASS] A3a Tr(LJ) = 2 = mu^2 EXACT
+         2.0
+  [PASS] A3b Sigma_g = 90 EXACT
+         90.0
+  [PASS] A3c C_energy = 1/45 EXACT
+
+[docs/09 B] mechanism family key values
+  [PASS] B03 <v_g>_gamma = 0.414849535965
+         0.41484953596503
+  [PASS] B03 is a sqrt(2)-1 TRAP (dev 0.154%, not an identity)
+         0.15354%
+  [PASS] B08 sector mean diff = -0.0231329966884 (|.| is 4.1% from 1/45 -> still fails)
+         -0.023132996688438
+  [PASS] B24 (Sigma_e-Sigma_o)/(2N_d) = 1/44 = 0.0227272727273
+  [PASS] B25 1/(N_d+0.5) = 0.0224719101124 (half-integer near-miss, 1.12%)
+
+[docs/09 B23/B27] equivalence Sigma_g = 2*centroid <=> mu^2 = 2
+  [PASS] centroid_world = 45, 2*centroid = Sigma_g = 90 (equivalence holds)
+         (45-44)/45 = 0.0222222222222 = 1/45
+
+[docs/09 C2] two-field Z2-odd coupling
+  [PASS] C2a two-field dispersion REAL for all 44 modes
+  [PASS] C2c mean transport EXACTLY invariant
+  [PASS] C2d velocity branch split = 2g/mu^2 = g = 1/45
+  [PASS] C1 single-field term Im(omega^2) = g*k(22) = 0.031427 != 0
+         0.031426968
+
+[docs/10 T2] normalization uniqueness + 2.27% resolution
+  [PASS] T2a normalization A shares sum to 1 (partition of c)
+         v_w = 23c/45, v_o = 22c/45, drift = 1/45
+  [PASS] T2b normalization B shares sum to 45/44 = 1.0227 > 1 (violates partition)
+  [PASS] T2e (1/44)/(1/45) = 45/44 = Sigma_g/(2N_d) -> the 2.27% IS the measure ratio
+
+[docs/10 T1/T3/T4] O169 DESI consequences
+  [PASS] T1a b_struct = <sec>_{1..21} = 1.11835681
+         1.11835681
+  [PASS] T1a' b0 = 1.118850105, chi2_ref = 2.4514475/6
+         b0 = 1.118850105, chi2_ref = 2.45144745
+  [PASS] T1b O169 window-law chi^2 = 2.6309184/6 (= O169's reported 2.63/6)
+         2.63091844
+  [PASS] T1c constant-b chi^2 = 2.4562836/6; window costs Delta = 0.1746
+         2.45628361, Delta = 0.17463483
+  [PASS] T3 world-faster: chi2 = 2.6640011/6 (Delta chi2 = +0.033, NOT excluded)
+         2.66400105
+  [PASS] T3 reversed: chi2 = 2.6544492/6 (Delta chi2 = +0.024, sign unresolved)
+         2.65444919
+  [PASS] T3a Delta<sec>_21 = +0.000952894 (world-faster)
+         0.00095289351
+  [PASS] T4a branch doubling shifts <sec> only at O(g^2): 1e-6 < Delta<sec>_21 < 1e-3
+         Delta<sec>_21 = 0.000177938
+  [PASS] T4b closure intact: Delta chi^2 = 0.019 << 1 (negligible on 6 dof)
+         Delta chi^2 = 0.0186816
+
+[docs/09 D] null control (independent seed 311)
+  [PASS] D1 null (seed 311): p < 0.01 -> enumeration discriminative (reproduced independently)
+         0/3000 within 1% of 1/45
+
+RESULT: 30/30 PASS

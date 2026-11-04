@@ -1,0 +1,41 @@
+======================================================================
+O203 S4 - manifest/writing rate family (mpmath 60 dps)
+======================================================================
+
+--- process-rate family: v(m) = m*lambda_sync/T_ring = (m/88)*c ---
+  m=1   1 site/period (seed refresh)                         v/c = 0.01136363636
+  m=2   O7 phase-slip writing (2*pi per 2pi)                 v/c = 0.02272727273
+  m=44  O138 Gamma = N_d/T_ring = f_44/2 (Z2 pairing/full manifest) v/c = 0.5
+  m=88  f_44 Nyquist (88 site-visits/period)                 v/c = 1.0
+  [PASS] m=2 -> c/44 EXACT (O7)
+  [PASS] m=44 -> c/2 EXACT (O138 Gamma)
+  [PASS] m=88 -> c EXACT (f_44)
+
+--- numerical rates (1/Gyr) ---
+  f_ring   = 1/T_ring        = 0.01181530318 /Gyr
+  2*f_ring (O7 writing)      = 0.02363060636 /Gyr
+  Gamma    = N_d/T_ring (O138)= 0.5198733399 /Gyr
+  f_44     = c/lambda_sync    = 1.039749708 /Gyr
+  [PASS] Gamma = N_d/T_ring = 44*f_ring
+  [PASS] f_44 = 88*f_ring (stored-value 0.0016% class)
+         dev = 2.912e-6
+  [PASS] Gamma = f_44/2 (stored-value class)
+
+--- C_energy*c rate dual vs family ---
+  C_energy*c rate dual = f_44/45 = 0.02310554906 /Gyr
+  vs family rates: f_ring=0.011815303, 2f_ring=0.023630606, Gamma=0.51987334, f_44=1.0397497
+  [PASS] f_44/45 is NOT any family rate (no corpus match)
+
+--- m=45 interpretation check ---
+  [PASS] 45/88 ~ v_world = 23/45 near-miss 0.05% = trap window (NOT closure)
+         45/88 = 0.5113636364, 23/45 = 0.5111111111, rel dev = 0.049407%
+  (45/88 - 23/45 = (2025-2024)/(88*45) = 1/3960: pure rational near-miss)
+
+--- synthesis ---
+  Writing/manifest rates ALL belong to m/88 family (integer events per period):
+    c/88 (1), c/44 (2), c/2 (44), c (88)
+  C_energy*c = c/45 is a SPECTRAL DRIFT (world-observer weight imbalance),
+  NOT a per-period process rate: 45 is not an event count tied to T_ring.
+  => c/45 rejected as v_sync (no process), retained as spectral identity.
+
+RESULT: 8/8 PASS

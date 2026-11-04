@@ -1,0 +1,25 @@
+======================================================================
+O203 S5 - T_ring role (mpmath 60 dps)
+======================================================================
+
+--- T_ring = (length)/v_sync consistency table ---
+  T_ring = L_ring          -> v_sync = c*     1.0 = c                (light-like rotation)
+  T_ring = lambda_sync     -> v_sync = c*    88.0 = c/88             (definition tautology (cand #2))
+  T_ring = 2*lambda_sync   -> v_sync = c*    44.0 = c/44             (O7 writing)
+  T_ring = N_d*lambda_sync -> v_sync = c*     2.0 = c/2              (O138 Gamma / manifest)
+  T_ring = 45*lambda_sync  -> v_sync = c* 1.95556 = 88c/45 ~ 1.956c  (NOT c/45 (superluminal))
+  [PASS] T_ring = L_ring/v_sync forces v_sync = c (ring is light-like)
+  [PASS] T_ring = 45*lambda_sync/v_sync gives v = 88c/45 != c/45 -> c/45 has NO T_ring identity
+
+--- verification of ring identities ---
+  [PASS] c*T_ring = 2*pi*R_world (stored-value 0.0016% class)
+         rel dev = 1.3e-5
+  [PASS] T_ring x omega_ring = 2*pi (stored-value 0.0016% class)
+         T*omega = 6.283189848 vs 2pi = 6.283185307
+
+--- conclusion ---
+  T_ring is the period of the light-like ring rotation; it encodes v = c only.
+  Every sub-luminal sync rate needs an explicit event-count factor (m/88).
+  => T_ring has no independent rate content; S5 closes as 'light-like only'.
+
+RESULT: 4/4 PASS

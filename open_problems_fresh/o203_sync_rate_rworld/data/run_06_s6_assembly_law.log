@@ -1,0 +1,39 @@
+======================================================================
+O203 S6 - O169 assembly law sync-rate reading (mpmath 60 dps)
+======================================================================
+
+--- T1: baseline <sec> window averages (O169) ---
+  [PASS] <sec>_{1..21} = 1.1183568 (O169 B2/B3)
+         <sec>_21 = 1.11835681025
+  [PASS] <sec>_{1..28} = 1.2414181 (O169 T3: piR intercept 1.2414297 is 0.000935% away, trap window)
+         <sec>_28 = 1.24141811034; dev vs piR intercept = 0.00093357% (O169 T3 documented)
+  [PASS] K endpoints: K(z=0) = L4*N_gen = 21, K(z_max) = L4*B = 28
+
+--- T2: '+1 per layer' operator identity (O169) ---
+  [PASS] a = <gamma>_odd / gamma_22 = mu^2/mu^2 = 1 EXACT
+         a = 1.0
+
+--- T3: is <sec>_K ~ 1/beta for a candidate? ---
+  K=21: 1/<sec> = 0.8941690084
+    closest: 1-pi/44      dev = 3.7079%
+  K=28: 1/<sec> = 0.8055303783
+  [PASS] no candidate beta matches 1/<sec>_K at closure level (all devs > 1e-3)
+
+--- T4: <v_g> dual degeneracy (known O169 trap window) ---
+  [PASS] <v_g>_21 ~ 2/sqrt(5) near-miss = trap window (same degeneracy as sqrt(5)/2)
+         1/<sec>_21 = 0.8941690084, 2/sqrt5 = 0.894427191, dev = 0.028866%
+  (O169 adjudication: sec family won via piR/Nyquist anchor; 2/sqrt5 = phi-reading dual)
+
+--- T5: window-average definitions (O169 open item documented) ---
+  K=21: arithmetic = 1.11835681 | gamma-weighted = 1.209066774 | harmonic = 1.108103292
+  [PASS] arithmetic != gamma-weighted != harmonic (window-average choice is an open O169 item)
+
+--- synthesis ---
+  Assembly law E(ell) = ell + <sec>_{1..K} INTACT (baseline verified).
+  '+1' = a = <gamma>_odd/gamma_22 = 1: operator identity (O169 closed),
+        NOT a sync-rate integral (no candidate beta enters the law).
+  <sec> window average has no candidate sync-rate match; the 2/sqrt(5)
+        near-miss is the known phi-reading degeneracy (trap window).
+  => S6 closes: assembly law carries no sync-rate content; O169 intact.
+
+RESULT: 7/7 PASS

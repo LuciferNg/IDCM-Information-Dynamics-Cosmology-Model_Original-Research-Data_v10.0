@@ -1,0 +1,69 @@
+======================================================================
+O203 S8 - extended audit (docs claims not covered by script 07)
+======================================================================
+
+[docs/01 R7] rate-dual family correspondence (m/88)*f_44
+  [PASS] m=1: (m/88)*f_44 = f_ring: 0.0113636363636
+  [PASS] m=2: (m/88)*f_44 = 2f_ring: 0.0227272727273
+  [PASS] m=44: (m/88)*f_44 = Gamma=44f_ring: 0.5
+  [PASS] m=88: (m/88)*f_44 = f_44: 1.0
+  [PASS] f_44/45 not any family rate
+
+[docs/02 A1] 1/beta values (T1 table)
+  [PASS] 1/(1/45) = 45: 45.0
+  [PASS] 1/(1/88) = 88: 88.0
+  [PASS] csc(pi/88) = 28.0172208551: 28.0172208551
+  [PASS] sec(pi/88) = 1.00063758059: 1.00063758059
+  [PASS] 1/(1-pi/44) = 1.07688974822: 1.07688974822
+  [PASS] 1/(1/44) = 44: 44.0
+  [PASS] 1/(1/2) = 2: 2.0
+  [PASS] 1/(1/11) = 11: 11.0
+
+[docs/02 A2] T2 best |(1+/-b)^p phi^q - 1| (p,q nonzero, |p|<=30, |q|<=20)
+  [PASS] C_energy (1/45): best dev = 0.002321: 0.00232142407126
+  [PASS] lambda/T (1/88): best dev = 0.1292: 0.129206967007
+  [PASS] sin(pi/88): best dev = 0.00869: 0.00869040945011
+  [PASS] cos(pi/88): best dev = 0.02009: 0.0200922477605
+  [PASS] 1-pi/44: best dev = 0.00654: 0.00653995920655
+  [PASS] O7 (1/44): best dev = 0.001567: 0.001566828899
+  [PASS] Gamma (1/2): best dev = 0.004438: 0.00443797605218
+  [PASS] c/L5 (1/11): best dev = 0.00465: 0.00465008077841
+  [PASS] v_obs (22/45): best dev = 0.0116: 0.0116004944714
+  [PASS] v_world (23/45): best dev = 0.002642: 0.00264206107968
+
+[docs/02 A3] null medians reproducibility (seed=203, deterministic)
+  [PASS] null uniform median = 0.005938: 0.00593790998646
+  [PASS] null 1/n median = 0.167: 0.166983558625
+  [PASS] null trig median = 0.007255: 0.00725490486392
+  [INFO] c/45 p-value uniform: 1081/5000
+  [INFO] c/45 p-value 1/n: 515/5000
+  [INFO] c/45 p-value trig: 898/5000
+
+[docs/02 A4] T5 length ratios (all proportional to R_world)
+  [PASS] lambda_sync/R_world = 2pi/88: 0.0713998330361
+  [PASS] r_s/R_world = pi/88: 0.0356999165181
+  [PASS] r_d/R_world = pi/88*420/421: 0.0356151186166
+  [PASS] lambda_44/R_world = 2pi/44: 0.142799666072
+  [PASS] R_world/88 ratio: 0.0113636363636
+  [PASS] R_world/45 ratio: 0.0222222222222
+
+[docs/03] Lagrangian checks
+  [PASS] B0: omega^2 = k^2 + m^2 max dev < 1e-50: 6.22301527786e-61
+  [PASS] B1: Im(w^2) = 0.0321412 for beta=1/44: 0.0321412173267
+  [PASS] B1: Im(w^2) = 0.707107 for beta=1/2: 0.707106781187
+  [PASS] B3: max|w^2-4| = 0.001973 for beta=1/45: 0.00197279221196
+  [PASS] B3: max|w^2-4| = 0.0005159 for beta=1/88: 0.000515870897368
+  [PASS] B3: max|w^2-4| = 0.005089 for beta=sin: 0.00508927905953
+
+[docs/05] T_ring role
+  [PASS] C1: 88c/45 > c (superluminal): True
+  [PASS] C1: T_ring = L_ring/v_sync forces v_sync = c: True
+
+[docs/06] assembly law
+  [PASS] no candidate beta matches 1/<sec>_K at closure level (dev > 1e-3)
+  [INFO] K=21: arith=1.11835681 gamma-w=1.209066774 harmonic=1.108103292
+  [PASS] D2: arith != gamma-weighted: True
+  [PASS] D2: arith != harmonic: True
+  [PASS] D2: gamma-weighted != harmonic: True
+
+AUDIT RESULT: 44/44 extended doc claims re-verified

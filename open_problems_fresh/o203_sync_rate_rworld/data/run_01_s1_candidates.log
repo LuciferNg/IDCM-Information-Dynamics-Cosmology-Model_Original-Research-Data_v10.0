@@ -1,0 +1,78 @@
+======================================================================
+O203 S1 - v_sync candidate identities (mpmath 60 dps)
+======================================================================
+
+--- C1: spectral weight sums (44-site chain, n=1..44) ---
+  [PASS] Sum_gamma_even = N_d + mu^2 = 46
+         S_even = 46.0
+  [PASS] Sum_gamma_odd  = N_d = 44
+         S_odd = 44.0
+  [PASS] Sum_gamma = 2*N_d + mu^2 = 90
+         S_tot = 90.0
+  [PASS] gamma_22 = mu^2 = 2 (self-dual)
+  [PASS] Z2 sum rule: S_even - S_odd = gamma_22
+
+--- C2: C_energy = (S_even - S_odd)/S_tot ---
+  [PASS] C_energy = 1/45 EXACT
+         C_energy = 0.0222222222222222222222222222222
+  [PASS] C_energy = mu^2/(2*N_d+mu^2)
+  [PASS] C_energy = 1/(N_d+1)
+  [PASS] 1/(N_d+1) = 1/45 = 1/(C(10,2))
+
+--- C3: world/observer sector spectral-weight velocities ---
+  [PASS] v_obs = c*22/45 EXACT
+         v_obs/c = 0.488888888888888888888888888889
+  [PASS] v_world = c*23/45 EXACT
+         v_world/c = 0.511111111111111111111111111111
+  [PASS] sector mean = c/2 (O138 Gamma velocity dual)
+         mean/c = 0.5
+  [PASS] sector drift = c/45 = C_energy*c EXACT
+         drift/c = 0.0222222222222222222222222222222
+  [PASS] c*T_ring = 2*pi*R_world (stored-value consistency ~0.0016%)
+         L_ring = 25949.5155686 Mpc vs 2piR = 25949.1783275 (rel dev 1.3e-5)
+  [PASS] Gamma velocity dual = c/2 EXACT (44*lambda_sync/T_ring = c*44/88)
+  (stored-value check: v_Gamma/c = 0.499998543931, rel dev 2.912e-6 = storage rounding 0.0016% class)
+
+--- C4: ladder membership (is candidate a v_g(n) = cos(pi*n/88) mode?) ---
+  C_energy*c (c/45)            beta=0.0222222222222  nearest v_g(43) dev=0.0134701  not a mode
+  lambda_sync/T_ring (c/88)    beta=0.0113636363636  nearest v_g(44) dev=0.0113636  not a mode
+  c*sin(pi/88)                 beta=0.035692333839  nearest v_g(43) dev=4.37556e-62  EXACT LADDER MEMBER
+  c*cos(pi/88)                 beta=0.999362825657  nearest v_g(1) dev=0.0  EXACT LADDER MEMBER
+  c*(1-pi/44)                  beta=0.928600166964  nearest v_g(11) dev=0.00472063  not a mode
+  O7 writing (c/44)            beta=0.0227272727273  nearest v_g(43) dev=0.0129651  not a mode
+  Gamma dual (c/2)             beta=0.5  nearest v_g(29) dev=0.01027  not a mode
+  c/L5 (c/11)                  beta=0.0909090909091  nearest v_g(41) dev=0.015986  not a mode
+  [PASS] c*sin(pi/88) = v_g(43) EXACT
+  [PASS] c*cos(pi/88) = v_g(1) EXACT
+
+--- C5: O7 writing rate (phase slip pi per event, 2 events per ring period) ---
+  [PASS] O7 writing velocity = c/44 (stored-value 0.0016% class)
+         beta_w = 0.0227272065423
+  [PASS] O7 writing velocity = c/44 EXACT (2*(c*T/88)/T = c/44, analytic)
+  [PASS] c/44 == c/45 ? NO (dev 2.27% - not closure)
+         dev = 2.2724294%  -> writing rate is NOT C_energy*c
+
+--- C6: rate duals Gamma_v = beta*f_44 (f_44 = c/lambda_sync) vs corpus rates ---
+  f_44 = c/lambda_sync = 1.039749708 /Gyr
+  C_energy*c (c/45)            Gamma_v = 0.02310554906 /Gyr  (no corpus rate)
+  lambda_sync/T_ring (c/88)    Gamma_v = 0.01181533759 /Gyr  == ['f_ring = 1/T_ring', 'omega_ring/2pi']
+  c*sin(pi/88)                 Gamma_v = 0.03711109368 /Gyr  (no corpus rate)
+  c*cos(pi/88)                 Gamma_v = 1.039087206 /Gyr  (no corpus rate)
+  c*(1-pi/44)                  Gamma_v = 0.9655117523 /Gyr  (no corpus rate)
+  O7 writing (c/44)            Gamma_v = 0.02363067518 /Gyr  == ['2*f_ring (O7 slips)']
+  Gamma dual (c/2)             Gamma_v = 0.5198748539 /Gyr  == ['Gamma (O138)=f_44/2', '44*f_ring (O51 manifest)']
+  c/L5 (c/11)                  Gamma_v = 0.09452270071 /Gyr  (no corpus rate)
+
+--- classification (re-label vs independent spectral identity) ---
+  Re-label of omega_ring/R_world?  A candidate is a re-label iff deriving it
+  requires omega_ring or R_world as INPUT (not c and chain spectrum).
+  C_energy*c (c/45)            needs omega_ring/R_world? NO (pure c x spectral)
+  lambda_sync/T_ring (c/88)    needs omega_ring/R_world? NO (pure c x spectral)
+  c*sin(pi/88)                 needs omega_ring/R_world? NO (pure c x spectral)
+  c*cos(pi/88)                 needs omega_ring/R_world? NO (pure c x spectral)
+  c*(1-pi/44)                  needs omega_ring/R_world? NO (pure c x spectral)
+  O7 writing (c/44)            needs omega_ring/R_world? NO (pure c x spectral)
+  Gamma dual (c/2)             needs omega_ring/R_world? NO (pure c x spectral)
+  c/L5 (c/11)                  needs omega_ring/R_world? NO (pure c x spectral)
+
+RESULT: 20/20 PASS

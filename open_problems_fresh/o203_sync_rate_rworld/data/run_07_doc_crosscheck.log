@@ -1,0 +1,62 @@
+======================================================================
+O203 S7 - independent doc cross-check (from scratch, mpmath 60 dps)
+======================================================================
+
+[A] spectral sums (docs/01)
+  [PASS] S_even = N_d+mu2 = 46: 46.0
+  [PASS] S_odd = N_d = 44: 44.0
+  [PASS] S_tot = 2N_d+mu2 = 90: 90.0
+  [PASS] gamma_22 = mu2 = 2: 2.0
+
+[B] C_energy identities (docs/01/03)
+  [PASS] C_energy = 1/45: 0.0222222222222
+  [PASS] C_energy = 1/(N_d+1): 0.0222222222222
+  [PASS] C_energy = mu2/(2N_d+mu2): 0.0222222222222
+  [PASS] operator form Tr((Pe-Po)g)/Tr(g): 0.0222222222222
+
+[C] sector velocities (docs/01/07)
+  [PASS] v_obs = 22/45: 0.488888888889
+  [PASS] v_world = 23/45: 0.511111111111
+  [PASS] mean = 1/2: 0.5
+  [PASS] drift = C_energy: 0.0222222222222
+
+[D] ladder membership (docs/01)
+  [PASS] sin(pi/88) = v_g(43): 0.035692333839
+  [PASS] cos(pi/88) = v_g(1): 0.999362825657
+  [PASS] c/45 NOT a ladder mode (min dev > 1e-2): 0.0134701116168
+  [PASS] c/88 NOT a ladder mode (min dev > 1e-2): 0.0113636363636
+
+[E] O7 writing (docs/01/04)
+  [PASS] writing = c/44 analytic: 0.0227272727273
+  [PASS] dev vs c/45 = 2.2724%: 0.0227272727273
+
+[F] rate family (docs/04)
+  [PASS] m=1 -> 0.0113636: 0.0113636363636
+  [PASS] m=2 -> 0.0227273: 0.0227272727273
+  [PASS] m=44 -> 0.5: 0.5
+  [PASS] m=88 -> 1.0: 1.0
+  [PASS] f_44/45 not any family rate
+
+[G] T2 PSLQ (docs/02)
+  [PASS] best dev for c/45 >= 1e-3 (no structure): 0.00232142407126
+
+[H] Lagrangian sync term (docs/03)
+  [PASS] Im(w^2) = b*k = 0.03143 for b=1/45, n=22: 0.0314269680527
+  [PASS] Im(w^2) != 0 -> standing-wave closure broken: True
+
+[I] T_ring identities (docs/05)
+  [PASS] c*T_ring = 2pi*R_world (0.0016% class): 1.29962123877e-5
+  [PASS] T*omega = 2pi (0.0016% class): 7.22749400425e-7
+
+[J] O169 assembly law (docs/06)
+  [PASS] <sec>_21 = 1.1183568: 1.11835681025
+  [PASS] <sec>_28 = 1.2414181: 1.24141811034
+  [PASS] a = <g>_odd/g_22 = 1: 1.0
+
+[K] trap near-misses (docs/02/04/06)
+  [PASS] csc(pi/88) vs 28: 0.0615% off (NOT exact): 0.000615030538611
+  [PASS] 1-pi/44 vs 13/14: 0.0031% off (NOT exact): 3.09490380121e-5
+  [PASS] 45/88 vs 23/45: 0.0494% off (NOT exact): 0.000494071146245
+  [PASS] 1/<sec>_21 vs 2/sqrt5: 0.0289% off (trap): 0.000288656977268
+
+AUDIT RESULT: 35/35 doc claims independently re-verified

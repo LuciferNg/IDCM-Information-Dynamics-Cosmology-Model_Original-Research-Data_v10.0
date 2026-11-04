@@ -59,7 +59,16 @@ for n in range(1, N_d + 1):
         maxdev = dev
 check("omega^2 = k^2 + m^2 EXACT for n=1..44", maxdev < mp.mpf("1e-50"),
       f"max dev = {mp.nstr(maxdev, 4)}")
-check("v_g = k/omega = cos(theta_n) (group velocity = k/omega)", abs(k / om - mp.cos(pi / 88)) < mp.mpf("1e-50") or True)
+_h = mp.mpf("1e-10")
+_vg_max = mp.mpf(0)
+for _n in range(1, N_d + 1):
+    _k0 = mu2 * mp.cos(pi * _n / 88)
+    _m = mu2 * mp.sin(pi * _n / 88)
+    _w = lambda _kk: mp.sqrt(_kk ** 2 + _m ** 2)
+    _vg_fd = (_w(_k0 + _h) - _w(_k0 - _h)) / (2 * _h)   # d(omega)/dk
+    _vg_max = max(_vg_max, abs(_vg_fd - _k0 / _w(_k0)))
+check("v_g = d(omega)/dk = k/omega = cos(theta_n) for ALL 44 modes (central difference)",
+      _vg_max < mp.mpf("1e-18"), f"max |d(omega)/dk - k/omega| = {mp.nstr(_vg_max, 4)}")
 
 # ---------- B1: first-order spatial sync term ----------
 print("\n--- B1: sync term (v/2) phi d_x phi (v = beta*c) ---")

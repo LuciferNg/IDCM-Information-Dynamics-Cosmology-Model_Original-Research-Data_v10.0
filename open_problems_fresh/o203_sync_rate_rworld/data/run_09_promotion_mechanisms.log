@@ -1,0 +1,103 @@
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o203_sync_rate_rworld/scripts/09_promotion_mechanisms.py:272: RuntimeWarning: overflow encountered in multiply
+  w = (bases[a] ** p1) * (bases[b] ** p2)
+==========================================================================
+O203 S9 - c/45 dynamical promotion: mechanisms + exclusions
+==========================================================================
+
+=== PART A: rigorous exclusions (theorems) ===
+
+[A1] Niven theorem: no single mode has v_g = c/45
+  [PASS] A1a no 44-mode v_g equals 1/45 (min dev > 1e-2)
+         min |cos(pi n/88) - 1/45| = 0.0134701 (at n=43)
+  [PASS] A1b no 176-chain v_g equals 1/45 either (closest k=87 is 16% off)
+         min RELATIVE dev over k=1..88 = 19.68%
+  [PASS] A1c cos(pi n/88) rational only at n=44 (value 0) -> Niven confirmed
+         rational (n,p) pairs: [(44, 0)]
+  [PASS] A1d sec(pi n/88) >= 1 > 1/45 for all n -> phase velocity cannot be the drift
+  [PASS] A1e Nyquist mode n=44: v_g = 0 exactly (standing wave) -> sec diverges
+         cos(pi/2) = 5.71e-62 -> 1/v_g = 1.751e+61; all harmonic / sec-weighted velocity families are divergent => excluded
+
+[A2] k-parity / time-reversal: dispersion is even in k
+  [PASS] A2a omega^2(k) = omega^2(-k) for all modes (T-reversal / reflection symmetric)
+  [PASS] A2b v_g(k) = -v_g(-k) -> any drift must be sourced by an external asymmetry
+         => the free IDCM Lagrangian admits NO autonomous directed drift;
+            a drift requires a Z2-odd (reflection-breaking) source.
+
+[A3] [L,J] = 0: Z2 charge is a conserved spectral invariant
+  [PASS] A3a [L,J] = 0 exactly in the mode basis
+         max |[L,J]| = 0.0
+  [PASS] A3b Tr(LJ) = Sum(-1)^n gamma_n = gamma_22 = mu^2 = 2 EXACT
+         Tr(LJ) = 2.0
+  [PASS] A3c C_energy = Tr(LJ)/Tr(L) = mu^2/(2N_d+mu^2) = 1/45 EXACT
+         C_energy = 0.022222222222222222222
+         => the Z2 charge is exactly conserved => there is no Z2 current,
+            hence no drift velocity can be built from it (it is a static weight).
+
+=== PART B: dynamical velocity mechanism family (30 constructions) ===
+  B01 <v_g> plain (44)               =   0.625188521089  dev       27.1  
+  B02 <v_g> plain (88)               =   0.630921050726  dev       27.4  
+  B03 <v_g> gamma-weighted (44)      =   0.414849535965  dev       17.7  
+  B04 <v_g> sec-wtd (43, 44 excl)    =   0.334800920852  dev       14.1  
+  B05 <v_g> harmonic (43, 44 excl)   =   0.334800920852  dev       14.1  
+  B06 <v_g> even sector              =   0.613622022745  dev       26.6  
+  B07 <v_g> odd sector               =   0.636755019434  dev       27.7  
+  B08 sector mean difference         = -0.0231329966884  dev       2.04  
+  B09 sector diff / sum              = -0.0185008168801  dev       1.83  
+  B10 sector gamma-mean diff         = -0.0192411809072  dev       1.87  
+  B11 <(cos+sin)/2> pairs            =   0.638123527304  dev       27.7  
+  B12 <|cos-sin|> pairs              =   0.528638838957  dev       22.8  
+  B13 <cos*sin> pairs                =   0.321421059533  dev       13.5  
+  B14 1/<sec>_{1..21}                =   0.894169008351  dev       39.2  
+  B15 1/<sec>_{1..28}                =   0.805530378261  dev       35.2  
+  B16 1/<sec>_{1..43}                =   0.334800920852  dev       14.1  
+  B17 1/<sec^2>_{1..21}              =   0.791760714551  dev       34.6  
+  B18 cascade O180 l=1               =  0.0601428116864  dev       1.71  
+  B19 cascade O180 l=2               = 0.00906687000912  dev      0.592  
+  B20 hop B/L5 in 88                 = 0.00103305785124  dev      0.954  
+  B21 v_g(22) = 1/sqrt2              =   0.707106781187  dev       30.8  
+  B22 gamma_22*v_g(22)/Sigma_g       =  0.0157134840264  dev      0.293  
+  B23 centroid gap / world centroid  =  0.0222222222222  dev        0.0  *** EXACT
+  B24 (Sigma_even-Sigma_odd)/(2N_d)  =  0.0227272727273  dev     0.0227  
+  B25 1/(N_d+0.5)                    =  0.0224719101124  dev     0.0112  
+  B26 1/(2N_d+0.5)                   =  0.0112994350282  dev      0.492  
+  B27 1/(Sigma_g/2)                  =  0.0222222222222  dev   1.09e-61  *** EXACT
+  B28 rms v_g (44)                   =    0.69902529542  dev       30.5  
+  B29 <v_g^2>/<v_g>                  =   0.781582430184  dev       34.2  
+  B30 Z2 current / Z2 charge         = -0.0178632435487  dev        1.8  
+  [PASS] B31 the only exact hits are the two EQUIVALENT readings of C_energy
+         exact hits: ['B23 centroid gap / world centroid', 'B27 1/(Sigma_g/2)']
+  [PASS] B32 Sigma_g = 2*(world index centroid) <=> mu^2 = 2 : equivalence, not coincidence
+         Sigma_g = 90.0 = 2*centroid_world = 90.0
+  TRAP: <v_g>_gamma = 0.414849535965 vs sqrt(2)-1 = 0.414213562373  dev 0.154% (near-miss)
+  [PASS] B33 closest natural velocity mean is a sqrt(2)-1 trap, not an identity
+  best non-trivial: B23 centroid gap / world centroid = 0.0222222222222, dev = 0.0
+
+=== PART C: the only admissible route - two-field Z2-odd drift coupling ===
+
+[C1] single-field first-order term (re-verify docs/03 B1)
+  [PASS] C1 single-field (g/2) phi d_x phi -> Im(omega^2) = g*k = 0.0314 != 0 -> NOT admissible
+         Im(omega^2) = 0.031427 at n=22, g = 1/45
+
+[C2] two-field Z2-odd term g*(phi_w d_x phi_o - phi_o d_x phi_w)
+     EOM: (X+m_w^2)(X+m_o^2) = 4 g^2 k^2  with X = -omega^2 + k^2
+     degenerate masses m_w = m_o = m:  omega^2 = k^2 + m^2 -/+ 2 g |k|   (REAL)
+  [PASS] C2a two-field dispersion is REAL for all modes (unlike the single-field term)
+         modes with negative lower branch: 0
+  [PASS] C2b branch split 2g|k| ranges over the spectrum (max at n=1)
+         split range: 0.0 .. 0.1777
+
+     group velocities: v_g^+/- = (k -/+ g)/omega
+  [PASS] C2c MEAN transport (v+ + v-)/2 = k/omega = v_g EXACTLY unchanged
+  [PASS] C2d branch split in velocity = 2g/omega = g (omega = mu^2 = 2) -> g IS the drift
+         split = 0.0222222222222 = g
+     => the drift is realizable ONLY as a Z2-odd relative velocity;
+        it cancels identically in every mean observable (O169 assembly law intact).
+
+=== PART D: null control (discriminative power of the family test) ===
+  random structural weights: 0/3000 land within 1% of 1/45  (p = 0.0000)
+  [PASS] D1 null: random structural weights never hit 1/45 -> the enumeration IS discriminative
+         p = 0.0000 (0/3000): weighted means of v_g cluster at 0.4-0.7, so landing on 0.0222 by chance is excluded at >99%
+  => the mechanism family is discriminative; with Part A theorems + Part C
+     admissibility, no autonomous dynamical construction yields 1/45.
+
+RESULT: 19/19 PASS

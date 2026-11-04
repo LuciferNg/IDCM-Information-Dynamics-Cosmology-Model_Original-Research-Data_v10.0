@@ -1,0 +1,83 @@
+==============================================================================
+O203 S14 - for-all-N identity test on C_energy (O171 handoff adjudication)
+==============================================================================
+
+=== PART A: for-all-N identity sweep (N = 2..400) ===
+  [PASS] A1 Sum_gamma = 2N+2 for ALL N (2..400), zero violations
+         violations = 0
+  [PASS] A2 (Sg_even, Sg_odd) = (N+2,N) if N even, (N,N+2) if N odd: zero violations
+         violations = 0
+  [PASS] A3 |Sg_even - Sg_odd| = 2 identically for ALL N: zero violations
+         violations = 0, worst dev = 4.276e-50
+  [PASS] A4 hence C_energy = 2/Sg = 1/(N+1) for ALL N -> ZERO discriminating power for N_d
+         O171 claim (2) CONFIRMED: the numerator 2 and denominator 2N+2 are both N-generic
+  N     Sg_total   Sg_even  Sg_odd   C_energy
+    2        6.0       4.0      2.0   0.333333333333  (= 1/3 = 0.333333333333)
+    3        8.0       3.0      5.0   0.25  (= 1/4 = 0.25)
+    4       10.0       6.0      4.0   0.2  (= 1/5 = 0.2)
+   22       46.0      24.0     22.0   0.0434782608696  (= 1/23 = 0.0434782608696)
+   44       90.0      46.0     44.0   0.0222222222222  (= 1/45 = 0.0222222222222)
+   88      178.0      90.0     88.0   0.0112359550562  (= 1/89 = 0.0112359550562)
+  176      354.0     178.0    176.0   0.00564971751412  (= 1/177 = 0.00564971751412)
+
+=== PART B: frame audit (44-chain vs 176 half-set) ===
+  44-chain : Sg = 90, even-n = 46, odd-n = 44  ->  (E-O)/Sg = 0.0222222222222
+  176-half : Sg = 178, even-k = 90, odd-k = 88  ->  (E-O)/Sg = 0.0112359550562
+  [PASS] B1 44-chain: (E,O,Sg) = (46,44,90); (E-O)/Sg = 1/45 EXACT
+         0.0222222222222222
+  [PASS] B2 176-half: (E,O,Sg) = (90,88,178); (E-O)/Sg = 2/178 = 1/89 EXACT
+         0.0112359550561798
+  [PASS] B3 the two frames give DIFFERENT numbers (1/45 vs 1/89) -> formula MUST name its frame
+         1/45 = 0.0222222...  vs  1/89 = 0.0112360...  (ratio 89/45 = 1.978)
+  [PASS] B4 set equality: 44-chain spectrum == even-k half of the 176 spectrum
+         so 44-chain Sg = 90 IS the 176 even-k sum; the 176 TOTAL 178 is a different object
+  [PASS] B5 O203's working frame is the 44-chain (world=even-n 46, observer=odd-n 44)
+         => C_energy = 1/45 is correct IN THAT FRAME; 1/89 belongs to a different quantity
+
+=== PART C: N-generic closed forms of the O203 quantities ===
+  N-generic closed forms (verified N = 2..200, violations = 0):
+    Sum cos^2       = (N-1)/2
+    <cos^2>         = (N-1)/(2N)
+    Sum cos^4       = (3N-4)/8
+    <cos^4>         = (3N-4)/(8N)
+    kurtosis        = N(3N-4) / (2 (N-1)^2)
+    <cos^2>_gamma   = N / (4(N+1))
+  [PASS] C1 all N-generic closed forms hold for N = 2..200
+         violations: []
+  [PASS] C2 at N=44: Sum cos^2 = 43/2, Sum cos^4 = 16, <cos^4> = 4/11
+  [PASS] C3 at N=44: kurtosis = N(3N-4)/(2(N-1)^2) = 2816/1849 = 1.5229854
+         1.5229853975122
+  [PASS] C4 at N=44: <cos^2>_gamma = N/(4(N+1)) = 44/180 = 11/45
+         0.24444444444444
+  [PASS] C5 at N=44: sigma_w/mu^2 = (g/mu^2) sqrt((N-1)/(2N)) = 0.7766948%
+         0.776694773%
+
+=== PART D: N-generic vs N-specific-at-44 ===
+  C_energy = (E-O)/Sg      1/(N+1)                      N=44: 1/45           N-GENERIC (zero discriminating power)
+  Sg_total                 2N+2                         N=44: 90             N-GENERIC
+  |E-O|                    2                            N=44: 2              N-GENERIC
+  v_obs/c                  N/(2(N+1))                   N=44: 22/45          N-GENERIC
+  v_world/c                (N+2)/(2(N+1))               N=44: 23/45          N-GENERIC
+  drift/c                  1/(N+1)                      N=44: 1/45           N-GENERIC
+  <cos^2>                  (N-1)/(2N)                   N=44: 43/88          N-GENERIC
+  <cos^4>                  (3N-4)/(8N)                  N=44: 4/11           N-GENERIC  (4/11 = B/L5 at N=44 only)
+  kurtosis                 N(3N-4)/(2(N-1)^2)           N=44: 2816/1849      N-GENERIC
+  <cos^2>_gamma            N/(4(N+1))                   N=44: 11/45          N-GENERIC
+  branch split dv/c        2g/mu^2 = 1/(N+1)            N=44: 1/45           N-GENERIC
+  sigma_w/mu^2             (g/mu^2)sqrt((N-1)/(2N))     N=44: 0.7766948%     N-GENERIC
+  6662.05 km/s             c/(N+1)                      N=44: 6662.05        N-SPECIFIC value (N=44)
+  [PASS] D1 every O203 headline number is an N-generic expression specialised to N=44
+         => none of them can select N_d; the IDCM-specific content is N_d = 44 itself (O95)
+  [PASS] D2 the only N-SPECIFIC content is the value at N=44 (e.g. c/45 = 6662.05 km/s)
+
+=== PART E: downstream impact ===
+  [PASS] E1 the VALUES do not move: C_energy = 1/45, v_obs = 22c/45, v_world = 23c/45, g = c/45
+         N=44 specialisation unchanged -> all downstream arithmetic stands
+  [PASS] E2 what changes is the STATUS: 'structural identity specific to 44' -> 'forall-N identity'
+         O171 claim (2) ACCEPTED: reason for 2/90 must be restated as the identity 1/(N+1)
+  [PASS] E3 the sector partition argument (shares sum to 1) is unaffected
+         it normalises to the conserved trace; the trace VALUE 90 is N-generic, but the normalisation logic stands
+  [PASS] E4 mu^2 = 2 remains an INPUT from the spectrum (gamma_22 = 2), not derived here
+         O171's point (2b): the deeper source of mu^2=2 is O204's W-field potential, outside O203 scope -> upstream handback
+
+RESULT: 20/20 PASS

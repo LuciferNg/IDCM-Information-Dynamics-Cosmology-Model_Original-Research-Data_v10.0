@@ -1,0 +1,63 @@
+==============================================================================
+O203 S15 - audit-verify harness
+==============================================================================
+
+=== A1/A2: script set symmetry vs run_chain.sh ===
+  [PASS] A1 disk == declared (driver covers every script incl. audit-self)
+         disk 15 vs declared 15; missing=[], extra=[]
+  [PASS] A2 every declared script exists
+         missing: []
+
+=== A3/A4: path hygiene + vacuous conditions ===
+  [PASS] A3 path hygiene: 0 hits (outside audit-self)
+         {}
+  [PASS] A4 no vacuous conditions (outside audit-self)
+         {}
+
+=== A5/A6/A7: artifact binding, freshness, log sanity ===
+  [PASS] A5 every script has a canonical log; no orphan logs
+         no_log=[], orphan=[]
+  [PASS] A6 canonical logs are not older than their producers
+         stale=[]
+  [PASS] A7 every log has a summary line and zero [FAIL]
+         []
+
+=== A8: final_result compliance (four-state + zero-history) ===
+  [PASS] A8a status line carries one of the four legal states
+         ## 狀態: 🟢 已閉合
+  [PASS] A8b final_result is zero-history (no dates / old-value / supersede narrative)
+         violations: []
+  [PASS] A8c required template sections present
+         missing: []
+
+=== A9: docs inventory ===
+  [PASS] A9 docs numbering is contiguous 01..N, all non-empty (no hardcoded count)
+         count=16, numbers=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], empty=[]
+
+=== A10: register handoff ledger (incoming vs outgoing) ===
+  [PASS] A10 every incoming O203 handoff has an outgoing reply
+         incoming=['O171', 'O201', 'P9'] outgoing=['O171', 'O199', 'O201', 'O204', 'O218', 'O73', 'P9'] UNANSWERED=[]
+
+=== A11: commit containment ===
+  [PASS] A11 commits touching this record stay inside the allowed paths (batch commits disclosed)
+         violations: []; batch/policy commits disclosed: [('ed168ec2', 221), ('a15aa9f6', 191), ('ab479510', 6876)]
+
+=== A12: doc-claim coverage map ===
+  [PASS] A12 every doc is covered (explicit COVER map or documented self-coverage)
+         covered=['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16'], uncovered=[]; self-covered=['13', '14', '15', '16']
+
+=== A13: recompute docs/13 headline numbers ===
+  [PASS] A13a scripts/01-12 total = 220
+         recomputed = 220
+  [PASS] A13b independent claims = 145 = 35+44+30+36
+         recomputed = 145
+  [PASS] A13c all non-self logs aggregate to n/n PASS
+         276/276 (audit-self excluded; verified by driver rc + second-run identity)
+
+=== NEGATIVE CONTROLS (each detector must fire) ===
+  [PASS] N1 vacuous detector fires on 'or True'
+  [PASS] N2 zero-history detector fires on old-value narrative
+  [PASS] N3 path-hygiene detector fires on /tmp write
+  [PASS] N4 a deliberately false numeric claim must FAIL
+
+RESULT: 21/21 PASS

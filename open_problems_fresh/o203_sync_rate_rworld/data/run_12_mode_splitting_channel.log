@@ -1,0 +1,92 @@
+============================================================================
+O203 S12 - mode-splitting channel: where can the drift be seen?
+============================================================================
+
+=== PART A: degeneracy theorem + the drift as the UNIQUE spread source ===
+  O169 docs/13: omega = mu^2 = 2 is a COMMON constant, not a per-mode parameter
+  => without the drift the transport-frequency distribution is a DELTA FUNCTION
+  [PASS] A1 Sum cos^2(pi n/88) = 43/2 EXACT
+         Sum = 21.5
+  [PASS] A2 Sum cos^4(pi n/88) = 16 EXACT (= 2^4)
+         Sum = 16.0   [= (1/8)(3*44 + 4*(-1) + 0)]
+  [PASS] A3 <cos^2> = 43/88
+  [PASS] A4 <cos^4> = 4/11 = B/L_5 EXACT (same constant as O179 C = 4/11)
+         <cos^4> = 0.36363636363636363636 = 0.36363636363636363636 = 4/11
+  drift profile: dw_n = -/+ g*cos(pi n/88), g = 1/45
+    sigma_w        = g*sqrt(<cos^2>) = 0.0155338954538
+    sigma_w/mu^2   = 0.77669477%   (the mode-resolved width)
+    kurtosis       = <cos^4>/<cos^2>^2 = 1.52298539751  (= 2816/1849)
+  [PASS] A5 drift-imprinted width sigma/mu^2 = 0.7766948% (ZERO without the drift)
+         0.776694773%
+  [PASS] A6 profile kurtosis = 2816/1849 = 1.5229854 (a cos-profile, NOT Gaussian 3)
+         1.52298539751
+  per-mode relative frequency split dw/w = (g/mu^2)*cos(theta_n) = (1/90)cos(pi n/88):
+    n =  1  v_g/c =   0.99936283  dw/w =    1.1104031%
+    n = 11  v_g/c =   0.92387953  dw/w =    1.0265328%
+    n = 22  v_g/c =   0.70710678  dw/w =    0.7856742%
+    n = 33  v_g/c =   0.38268343  dw/w =   0.42520381%
+    n = 43  v_g/c =  0.035692334  dw/w =  0.039658149%
+    n = 44  v_g/c = 5.7099685e-62  dw/w = 6.3444094e-62%
+  [PASS] A7 split largest at n=1 (1.1104%), vanishes at Nyquist n=44 (0)
+
+=== PART B: functional classification - which functionals see the drift? ===
+  branch doubling: dw_n^+ = -g*cos, dw_n^- = +g*cos
+  [PASS] B1 FIRST moment (any weights): EXACTLY invariant -> all mean observables blind
+         Sum w_n (dw+ + dw-)/2 = 0.0
+  [PASS] B2 SECOND moment: shifted by exactly g^2<cos^2> = g^2*43/88
+         <dw^2> = 0.000241301907969 (relative to mu^2^2: 0.0060325477%)
+  [PASS] B3 same holds for the gamma (spectral) measure: first moment 0, second = g^2<cos^2>_gamma
+         <dw^2>_gamma = 0.000120713305898  (= 0.24444444 g^2)
+  [PASS] B3b <cos^2>_gamma = Sum(gamma cos^2)/Sum(gamma) = 22/90 = 11/45 EXACT
+         = 0.24444444444444444444; exact via Sum sin^2(pi n/44) = 22, Sum gamma = 90. NOTE: same VALUE as O176 D1 candidate <|cos theta|> = 11/45 (A5 60 nodes) but a DIFFERENT functional and set -> recorded as a coincidence, NOT as evidence
+  staggered variant (T3-style, dw_n = (-1)^n g/mu^2):
+    uniform measure  : first moment = 0.0  (Sum(-1)^n = 0, even N_d)
+    spectral measure : first moment = 0.000246914
+  [PASS] B4 staggered variant IS mean-visible under the SPECTRAL measure
+         spectral first moment = (g/mu^2)*(Tr(LJ)/Sigma_g) = (1/90)(1/45) = 1/4050 = 0.000246914 (relative 1/8100 = 1.23e-4 -> the T3 Delta chi^2 = 0.033 class)
+  => RULE: drift-sensitive <=> the channel reads moment >= 2 of the
+     TRANSPORT-frequency distribution. Mean (first-moment) channels are
+     structurally blind, not merely imprecise.
+
+=== PART C: corpus channel inventory ===
+  [PASS] C1 mass/rest-frequency ladder (m_n = mu^2 sin(theta_n)) EXACTLY invariant
+         max |w(k=0) - m| = 0.0 -> particle masses, O93's ladder, O164 f_n ladder all STRUCTURALLY blind
+  [PASS] C2 O93 (CC H(z), kurtosis route, chi2/dof 0.5997) reads the LADDER vector -> unchanged
+         O93 world_omega = 2 sin(pi m/44), m=1..44 (masses); drift leaves it bit-identical
+    CMB C_l / peak positions (O9)                first moment -> BLIND
+    assembly law <sec> + DESI window (O169)      first moment -> BLIND
+    BTFR / j_spec / rotation curve (O180)        first moment -> BLIND
+    A5 60-node <|cos theta|> (O175/O176)         first moment -> BLIND
+    UHECR event energies (O173)                  event-level BUT 1% effect vs ~10-20% resolution
+  [PASS] C3 the UHECR channel is mode-resolved but under-resolved: 1.1% << 10% systematics
+         predicted split 0.04-1.11%; Auger/TA energy scale uncertainty ~10-20%
+    CC H(z) decoherence / 4th moment (O93 route B)  RIGHT TYPE, wrong distribution
+  [PASS] C4 NO existing corpus channel reads the TRANSPORT-frequency spread at ~0.1%
+         the discriminating channel is identified but not yet measured
+
+=== PART D: cumulative sector phase slip (strongest concrete number) ===
+  [PASS] D1 relative sector speed = c/45 EXACT (from docs/01/10)
+  [PASS] D2 per T_ring the sectors slip 2pi/45 = 8.0000 deg of ring phase
+         8.0 deg
+  [PASS] D3 in site units: 88/45 = 1.95556 sites per T_ring
+         1.955555556 sites  (= 88/45)
+  [PASS] D4 branch velocity separation dv = 2g/mu^2 = 1/45 = 0.022222c (MODE-INDEPENDENT)
+         dv = 0.02222222222 c = 6662.054622 km/s
+  [PASS] D5 = 6662.05 km/s, identical for every mode (a sharp, mode-blind prediction)
+         6662.054622 km/s
+
+=== PART E: falsifiable predictions ===
+  P1  a MODE-RESOLVED transport-frequency measurement finds a doublet with
+      velocity separation c/45 = 6662.05 km/s for EVERY mode (no drift: zero)
+  P2  the relative frequency split is (1/90)cos(pi n/88):
+      1.1104% (n=1) down to 0 (n=44, Nyquist) - a cos-profile, not flat
+  P3  the mode-resolved width is sigma_w/mu^2 = 0.7766948% with kurtosis 1.5229854
+      (cos-profile: <cos^4> = 4/11 = B/L_5; Gaussian would give 3) - zero without the drift
+  P4  per ring period the world/observer sectors slip 8.0000 deg (= 88/45 sites)
+      -> any channel reading the sector phase offset accumulates this linearly
+  P5  all first-moment channels stay exactly unchanged (null prediction): if any
+      mean observable shows a c/45-scale shift, the coupling form is WRONG
+  [PASS] E1 predictions are quantitative and mode-resolved (all five falsifiable)
+  [PASS] E2 no existing closure is broken: mass ladder exact, O93 vector identical
+
+RESULT: 23/23 PASS

@@ -1,0 +1,70 @@
+======================================================================
+O203 S2 - two-dimensional PSLQ + null control (mpmath 50 dps)
+======================================================================
+
+--- T1: 1/beta vs structural constant library ---
+  C_energy*c (1/45)          1/beta =           45.0  nearest: int 45 dev=0.0  TAUTOLOGY (own definition)
+  lambda_sync/T_ring (1/88)  1/beta =           88.0  nearest: int 88 dev=0.0  TAUTOLOGY (own definition)
+  c*sin(pi/88)               1/beta =  28.0172208551  nearest: int 28 dev=0.0006147  
+  c*cos(pi/88)               1/beta =  1.00063758059  nearest: int 1 dev=0.0006372  
+  c*(1-pi/44)                1/beta =  1.07688974822  nearest: int 1 dev=0.0714  
+  O7 writing (1/44)          1/beta =           44.0  nearest: int 44 dev=0.0  TAUTOLOGY (own definition)
+  Gamma dual (1/2)           1/beta =            2.0  nearest: int 2 dev=0.0  TAUTOLOGY (own definition)
+  c/L5 (1/11)                1/beta =           11.0  nearest: int 11 dev=0.0  TAUTOLOGY (own definition)
+  sector mean (1/2)          1/beta =            2.0  nearest: int 2 dev=0.0  TAUTOLOGY (own definition)
+  v_obs (22/45)              1/beta =  2.04545454545  nearest: int 2 dev=0.02222  
+  v_world (23/45)            1/beta =  1.95652173913  nearest: int 2 dev=0.02222  
+  [PASS] 1/(1/45) = 45 = N_d+1 EXACT (own definition = tautology)
+  [PASS] 1/(1/88) = 88 = 2N_d EXACT (own definition = tautology)
+  [PASS] 1/(1/2) = 2 EXACT, 1/(1/44) = 44 = N_d, 1/(1/11) = 11 = L5 (all tautologies)
+  [PASS] csc(pi/88) NOT exact 28 (0.06% near-miss = trap window, pi-rational approx)
+         csc(pi/88) = 28.0172208551, dev vs 28 = 0.061503% (trap 1e-5~1e-3)
+  [PASS] 1-pi/44 NOT exact 13/14 (0.003% near-miss = trap window, pi~22/7 approx)
+         dev = 0.0030949% (trap 1e-5~1e-3; 13/14 = 1-1/14, 1/14 ~ pi/44)
+
+--- T2: (1+/-beta)^p * phi^q ~= 1  (p,q in [-30,30]) ---
+  C_energy*c (1/45)          best |(1+0.0222222)^p phi^q - 1| = 0.002321  (p=-22, q=1)
+  lambda_sync/T_ring (1/88)  best |(1-0.0113636)^p phi^q - 1| = 0.1292  (p=-30, q=-1)
+  c*sin(pi/88)               best |(1-0.0356923)^p phi^q - 1| = 0.00869  (p=-13, q=-1)
+  c*cos(pi/88)               best |(1+0.999363)^p phi^q - 1| = 0.02009  (p=9, q=-13)
+  c*(1-pi/44)                best |(1+0.9286)^p phi^q - 1| = 0.00654  (p=-11, q=15)
+  O7 writing (1/44)          best |(1-0.0227273)^p phi^q - 1| = 0.001567  (p=21, q=1)
+  Gamma dual (1/2)           best |(1+0.5)^p phi^q - 1| = 0.004438  (p=-19, q=16)
+  c/L5 (1/11)                best |(1-0.0909091)^p phi^q - 1| = 0.00465  (p=-5, q=-1)
+  sector mean (1/2)          best |(1+0.5)^p phi^q - 1| = 0.004438  (p=-19, q=16)
+  v_obs (22/45)              best |(1+0.488889)^p phi^q - 1| = 0.0116  (p=-23, q=19)
+  v_world (23/45)            best |(1+0.511111)^p phi^q - 1| = 0.002642  (p=-7, q=6)
+  (float cross-check of mpmath T2: all candidates agree)
+
+--- T4: NULL CONTROL (5000 random beta x 3 distributions) ---
+  uniform    median best dev = 0.005938, min = 1.474e-06, 95%ile = 0.02116
+  1/n        median best dev = 0.167, min = 0.0001735, 95%ile = 0.2766
+  trig       median best dev = 0.007255, min = 2.379e-06, 95%ile = 0.02468
+
+  candidate p-values (fraction of null with best_dev <= candidate's):
+  C_energy*c (1/45)          best_dev=0.002321  p: uniform=1081/5000, 1/n=470/5000, trig=898/5000
+  lambda_sync/T_ring (1/88)  best_dev=0.1292  p: uniform=4944/5000, 1/n=2136/5000, trig=4948/5000
+  c*sin(pi/88)               best_dev=0.00869  p: uniform=3334/5000, 1/n=1484/5000, trig=2854/5000
+  c*cos(pi/88)               best_dev=0.02009  p: uniform=4701/5000, 1/n=1572/5000, trig=4452/5000
+  c*(1-pi/44)                best_dev=0.00654  p: uniform=2708/5000, 1/n=1245/5000, trig=2311/5000
+  O7 writing (1/44)          best_dev=0.001567  p: uniform=743/5000, 1/n=338/5000, trig=601/5000
+  Gamma dual (1/2)           best_dev=0.004438  p: uniform=1941/5000, 1/n=1022/5000, trig=1661/5000
+  c/L5 (1/11)                best_dev=0.00465  p: uniform=2033/5000, 1/n=1022/5000, trig=1724/5000
+  sector mean (1/2)          best_dev=0.004438  p: uniform=1941/5000, 1/n=1022/5000, trig=1661/5000
+  v_obs (22/45)              best_dev=0.0116  p: uniform=3958/5000, 1/n=1548/5000, trig=3427/5000
+  v_world (23/45)            best_dev=0.002642  p: uniform=1210/5000, 1/n=614/5000, trig=1016/5000
+
+--- T5: independent-length theorem (rate dimension inert for R_world) ---
+  Every corpus length L satisfies L = R_world * (dimensionless constant):
+  lambda_sync = L_ring/88            L/R_world = 0.071399833 (pure number)
+  r_s = lambda_sync/2                L/R_world = 0.035699917 (pure number)
+  r_d = pi*R/88*420/421              L/R_world = 0.035615119 (pure number)
+  lambda_44 = L_ring/44              L/R_world = 0.14279967 (pure number)
+  R_world/88                         L/R_world = 0.011363636 (pure number)
+  R_world/45                         L/R_world = 0.022222222 (pure number)
+  hop len = lambda_sync/44           L/R_world = 0.0016227235 (pure number)
+  [PASS] ALL corpus lengths proportional to R_world -> no independent length exists
+  => omega_ring = beta*c/lambda_struct requires R_world as input (via lambda_struct)
+  => v_sync = beta*c is INERT for R_world: R_world = c/omega_ring survives in 2D
+
+RESULT: 6/6 PASS

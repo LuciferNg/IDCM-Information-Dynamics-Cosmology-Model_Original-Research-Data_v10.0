@@ -1,0 +1,69 @@
+==========================================================================
+O203 S10 - c/45 promotion: coefficient uniqueness + observables
+==========================================================================
+
+=== T1: reproduce O169 baseline (window fit on DESI D_M/r_d) ===
+  b0 (DESI best-fit intercept)  = 1.118850105   chi^2 = 2.4514475/6
+  b_struct = <sec>_{1..21}       = 1.11835681
+  chi^2 constant intercept b    = 2.4562836/6
+  chi^2 O169 window law K(l)    = 2.6309184/6   (= O169 2.63/6)
+  [PASS] T1a baseline reproduced: b_struct = <sec>_{1..21} = 1.1183568 (O169 value)
+         b_struct = 1.11835681
+  [PASS] T1b O169 window-law chi^2 = 2.6309184/6 reproduces O169's reported 2.63/6
+         chi^2_window = 2.63091844
+  [PASS] T1c window variation costs Delta chi^2 = 0.1746 (O169 docs/11: 0.17 unresolved)
+         chi2_window - chi2_const = 0.17463483
+  [PASS] T1d structural intercept lies BELOW the DESI best fit (slack exists)
+         b0 - b_struct = 0.000493295
+
+=== T2: which normalization fixes the drift coefficient? ===
+  conserved spectral weight (O51): Sigma_g = 90.0  (even 46.0, odd 44.0)
+  ring motion is exactly c (O73: L_ring = c*T_ring) -> the two sectors PARTITION c
+  [PASS] T2a normalization A (conserved charge Sigma_g): shares sum to 1 exactly
+         world 0.51111111 + obs 0.48888889 = 1 -> v_w + v_o = c EXACT
+  [PASS] T2b normalization B (site count 2N_d): shares sum to 90/88 = 1.0227 > 1 -> VIOLATES partition
+         sum = 1.0227273 = Sigma_g/(2N_d) = 45/44
+  [PASS] T2c A gives drift = (Sigma_e - Sigma_o)/Sigma_g = mu^2/90 = 1/45 EXACT
+         v_world = 23c/45 = 0.51111111c, v_obs = 22c/45 = 0.48888889c
+  [PASS] T2d B gives drift = mu^2/(2N_d) = 1/44 (the O7 writing rate)
+  [PASS] T2e the 2.27% gap c/45 vs c/44 IS the ratio of the two measures Sigma_g/(2N_d) = 45/44
+         (1/44)/(1/45) = 1.022727273 = 45/44 -> 2.27% EXPLAINED, not an inconsistency
+  => c/45 is the DRIFT (conserved-charge normalization, partitions the ring motion);
+     c/44 is the WRITING/site-visit rate (site-count normalization). Two different
+     objects; docs/01 C5's unexplained 2.27% is exactly 45/44.
+
+=== T3: Z2-odd per-mode velocity shift -> DESI consequence ===
+  two-field coupling: v_g(n) -> v_g(n) + s_n*(g/mu^2), s_n = (-1)^n, g = 1/45
+  per-branch shift g/mu^2 = 0.01111111111 (= 1/90)
+  [world faster (physical)] Delta<sec>_21 = 0.000952894  Delta<sec>_28 = -0.00025265  chi^2 = 2.6640011/6  (best-fit b0' = 1.118850105)
+  [observer faster (reversed)] Delta<sec>_21 = -0.000597018  Delta<sec>_28 = 0.000783867  chi^2 = 2.6544492/6  (best-fit b0' = 1.118850105)
+  [PASS] T3a the Z2-odd shift is NON-zero in the mean (sec is nonlinear) - quantified above
+         Delta<sec>_21 = 0.000952894
+  [PASS] T3b world-faster sign does NOT spoil DESI (chi^2 stays within O169's 2.63/6 class)
+         chi^2 = 2.664/6 vs baseline structural 2.63092/6
+  [PASS] T3c reversed sign is NOT excluded either -> DESI cannot resolve the drift sign
+         chi^2 = 2.65445/6
+
+=== T4: branch-doubled (mean-invariant) variant ===
+  each mode n -> branch pair v+/- = v_g(n) +/- g/mu^2  (g = 1/45)
+  mean GROUP velocity exactly invariant (S9 C2c); <sec> is nonlinear ->
+  Delta<sec>_21 = 0.000177938  (= O((g/mu^2)^2) = 0.0001235)
+  chi^2 = 2.649600036/6   vs window baseline 2.630918438/6
+  [PASS] T4a <sec> shift from branch doubling is O(g^2) and < 1e-3 (not exactly zero)
+         Delta<sec>_21 = 0.000177938
+  [PASS] T4b closure intact: Delta chi^2 = 0.019 << 1 (negligible on 6 dof)
+         Delta chi^2 = 0.0186816
+
+=== T5: verdict ===
+  (1) coefficient FORCED: g = c/45 (T2c/T2e). The competing c/44 is the writing
+      rate under the site-count measure, not the drift.
+  (2) realization: ONLY as the two-field Z2-odd coupling (S9 C2), i.e. a RELATIVE
+      velocity; it requires an external Z2-odd source (the observer's writing, O7).
+  (3) invisibility: mean GROUP velocity exactly invariant (S9 C2c); <sec> shifts
+      only at O(g^2) -> Delta chi^2 = +0.019 (branch-doubled), +0.033/+0.024
+      (per-mode, both signs). All << 1 on 6 dof -> no existing closure broken,
+      and DESI cannot resolve the drift.
+  (4) status: c/45 is a RESPONSE coefficient (drift per unit Z2-odd drive), not an
+      autonomous Lagrangian parameter. 'Dynamical promotion' is CONDITIONALLY closed.
+
+RESULT: 14/14 PASS
