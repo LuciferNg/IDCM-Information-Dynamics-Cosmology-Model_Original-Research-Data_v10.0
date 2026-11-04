@@ -1,0 +1,103 @@
+{
+  "A1 本地引用零斷鏈": {
+    "pass": true,
+    "detail": "210 refs（cross-O 20, cross-proj 4）"
+  },
+  "B0 EXPLAINED 每項有理由": {
+    "pass": true,
+    "detail": "0 項"
+  },
+  "B1 ORPHAN ≤ 3%": {
+    "pass": true,
+    "detail": "orphan=0/1069"
+  },
+  "C1 零孤兒產物": {
+    "pass": true,
+    "detail": "0"
+  },
+  "_summary": {
+    "checks": 4,
+    "fail": 0,
+    "docs": 42,
+    "refs": 210,
+    "cross_o_refs": 20,
+    "cross_proj_refs": 4,
+    "broken": [],
+    "numbers": 1069,
+    "match": 1037,
+    "cross_o": 19,
+    "src": 13,
+    "explained": 0,
+    "explained_list": [],
+    "orphan": 0,
+    "orphan_samples": [],
+    "src_samples": [
+      [
+        "01_problem_record.md",
+        490,
+        "0.09439"
+      ],
+      [
+        "01_problem_record.md",
+        490,
+        "0.10020"
+      ],
+      [
+        "SESSION_START.md",
+        338,
+        "4.060265"
+      ],
+      [
+        "SESSION_START.md",
+        534,
+        "1.144"
+      ],
+      [
+        "SESSION_START.md",
+        645,
+        "173.432"
+      ],
+      [
+        "06_f3_f7_rank_diagnosis.md",
+        63,
+        "2.9624"
+      ],
+      [
+        "10_vertex_closed_form.md",
+        45,
+        "3916"
+      ],
+      [
+        "13_m0_relation_f6.md",
+        46,
+        "4.060265"
+      ],
+      [
+        "13_m0_relation_f6.md",
+        47,
+        "4.060265"
+      ],
+      [
+        "16_residual_structure_audit.md",
+        212,
+        "7.9414"
+      ],
+      [
+        "24_shape_factors.md",
+        34,
+        "1273"
+      ],
+      [
+        "32_sqrt_sum_identity.md",
+        63,
+        "0.016667"
+      ],
+      [
+        "47_external_handoff_receipts.md",
+        22,
+        "1088"
+      ]
+    ],
+    "orphan_data": []
+  }
+}

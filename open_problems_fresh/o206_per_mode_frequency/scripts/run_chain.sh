@@ -63,6 +63,7 @@ L1=(
   28_sqrt_sum_identity
   45_kchain_antiparticle
   46_experience_layer
+  47_alpha_pool_reaudit
 )
 
 echo "=============================================================="
@@ -111,6 +112,7 @@ if [ "$L1_ONLY" -eq 0 ]; then
   echo
   echo "── L3 文檔交叉核（唯讀）─────────────────────────────────────"
   run_one "l3_doc_crosscheck" "$HERE/l3_doc_crosscheck.py" "l3_doc_crosscheck.out" || FAILED=1
+  run_one "l3b_full_doc_audit" "$HERE/l3b_full_doc_audit.py" "l3b_full_doc_audit.out" || FAILED=1
 fi
 
 echo

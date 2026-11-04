@@ -235,6 +235,11 @@ IDENTITIES = [
     ("I11 L₆ = 18（Lucas 遞推）",
      lambda I: (lambda L: L[6])([2, 1] + [0] * 10) if False else _lucas(6),
      lambda I: mp.mpf(18)),
+    # O171 恆等式：Σ_{k=1}^{N} 4sin²(kπ/(2N)) = 2N+2（N=44 ⟹ 90）
+    ("I12 Σγ(1..N) = 2N+2（O171 恆等，N=44⟹90）",
+     lambda I: mp.fsum(4 * mp.sin(mp.mpf(k) * mp.pi / (2 * I["N_d"])) ** 2
+                       for k in range(1, I["N_d"] + 1)),
+     lambda I: mp.mpf(2 * I["N_d"] + 2)),
 ]
 
 
@@ -316,6 +321,14 @@ def main():
     chk("C13 87 = 2N_d − 1", D["closure_count"] == 87)
     chk("C14 C_f(gen1) = 18/5 = 3.6", abs(D["Cf_gen1"] - mp.mpf("3.6")) < mp.mpf("1e-30"))
     chk("C15 ker P = 41/60 ≈ 0.68333", abs(D["kerP"] - mp.mpf("0.68333")) < mp.mpf("1e-4"))
+    # O171 主張：Σγ = 2N+2 係 2N-環半譜恆等（N=2..200 無例外）⟹ 鑑別力 0
+    _viol = []
+    for _N in range(2, 201, 2):
+        _s = mp.fsum(4 * mp.sin(mp.mpf(k) * mp.pi / (2 * _N)) ** 2 for k in range(1, _N + 1))
+        if abs(_s - (2 * _N + 2)) > mp.mpf("1e-30"):
+            _viol.append(_N)
+    chk("C16 Σγ=2N+2 恆等：N=2..200 偶數違例 0（O171 主張獨立重現）",
+        len(_viol) == 0, f"違例 N = {_viol[:5]}")
 
     hdr("§4 匯總")
     nchk = len([k for k in RES if not k.startswith("_")])

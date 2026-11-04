@@ -51,6 +51,7 @@
 [PASS] I9 Σγ_odd(1..43) = N_d = 44  |  差 = 0.0
 [PASS] I10 ker P = 41/60 = 1 − 19/60  |  差 = 0.0
 [PASS] I11 L₆ = 18（Lucas 遞推）  |  差 = 0.0
+[PASS] I12 Σγ(1..N) = 2N+2（O171 恆等，N=44⟹90）  |  差 = 0.0
 
 ==============================================================================
 §3 交叉核：DERIVE 內在關係
@@ -70,11 +71,12 @@
 [PASS] C13 87 = 2N_d − 1
 [PASS] C14 C_f(gen1) = 18/5 = 3.6
 [PASS] C15 ker P = 41/60 ≈ 0.68333
+[PASS] C16 Σγ=2N+2 恆等：N=2..200 偶數違例 0（O171 主張獨立重現）  |  違例 N = []
 
 ==============================================================================
 §4 匯總
 ==============================================================================
-檢查項 = 27，FAIL = 0
+檢查項 = 29，FAIL = 0
 
 寫出: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o206_per_mode_frequency/data/l2_independent_verify.json
 寫出: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o206_per_mode_frequency/data/run_l2.log

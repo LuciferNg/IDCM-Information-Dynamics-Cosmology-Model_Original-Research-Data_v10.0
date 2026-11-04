@@ -47,6 +47,10 @@
     "pass": true,
     "detail": "差 = 0.0"
   },
+  "I12 Σγ(1..N) = 2N+2（O171 恆等，N=44⟹90）": {
+    "pass": true,
+    "detail": "差 = 0.0"
+  },
   "C1 Σγ(1..44) = B(N_d+1)/2 = 90": {
     "pass": true,
     "detail": "Σγ = 90.0"
@@ -106,6 +110,10 @@
   "C15 ker P = 41/60 ≈ 0.68333": {
     "pass": true,
     "detail": ""
+  },
+  "C16 Σγ=2N+2 恆等：N=2..200 偶數違例 0（O171 主張獨立重現）": {
+    "pass": true,
+    "detail": "違例 N = []"
   },
   "_inputs": {
     "N_d": 44,
@@ -254,7 +262,7 @@
     }
   },
   "_summary": {
-    "checks": 27,
+    "checks": 29,
     "fail": 0,
     "n_derived": 26
   }

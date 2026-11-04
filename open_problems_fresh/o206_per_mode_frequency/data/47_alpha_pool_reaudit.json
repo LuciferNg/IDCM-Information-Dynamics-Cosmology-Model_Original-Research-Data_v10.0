@@ -1,0 +1,52 @@
+{
+  "alpha_fit": 2.6332540743666626,
+  "sigma_alpha": 0.14568771394253976,
+  "variants": {
+    "orig36": {
+      "pool_constants": 37,
+      "candidates": 607,
+      "hits1": 33,
+      "hits2": 57,
+      "null_median": 31.0,
+      "p_value": 0.4175,
+      "hits1_sample": [
+        "B-sqrt2",
+        "SumG/F9",
+        "SumG/K_tree",
+        "SumG/h11",
+        "mu2^(sqrt2)",
+        "L4/phi2",
+        "L4/e",
+        "L5/B",
+        "L6/L4",
+        "L7/L5",
+        "F5/mu2",
+        "F5-sqrt5"
+      ]
+    },
+    "fixed35": {
+      "pool_constants": 36,
+      "candidates": 577,
+      "hits1": 30,
+      "hits2": 54,
+      "null_median": 30.0,
+      "p_value": 0.509,
+      "hits1_sample": [
+        "B-sqrt2",
+        "mu2^(sqrt2)",
+        "L4/phi2",
+        "L4/e",
+        "L5/B",
+        "L6/L4",
+        "L7/L5",
+        "F5/mu2",
+        "F5-sqrt5",
+        "F6/N_gen",
+        "F6/dimC",
+        "F6/pi"
+      ]
+    }
+  },
+  "verdict": "P 仍 ≫0.05 ⟹ 結論「α 數值身份不可辨識」不變",
+  "note": "SumG=90 已由 O171 證為恆等（2N_d+2），非獨立常數；移除後重跑同一 null。scripts/10 原文不變。"
+}
