@@ -19,6 +19,7 @@
 - ΛCDM: 冇
 """
 import healpy as hp
+import os
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -32,7 +33,7 @@ print("排列檢驗 + Bootstrap (無模型)")
 print("=" * 66)
 
 # ============ 載入 ============
-m = hp.read_map('/tmp/smica2.fits', field=0)
+m = hp.read_map(os.environ.get('SMICA_MAP', '/tmp/smica2.fits'), field=0)
 nside = hp.get_nside(m)
 fwhm_rad = np.radians(4.17)
 sigma_rad = fwhm_rad / (2 * np.sqrt(2 * np.log(2)))

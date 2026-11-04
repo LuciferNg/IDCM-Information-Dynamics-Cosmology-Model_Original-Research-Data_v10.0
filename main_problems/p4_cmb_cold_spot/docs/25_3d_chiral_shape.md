@@ -44,3 +44,13 @@ model 帶左右手 enantiomer 標定（以 5.3402° 為標定尺）。**禁在�
 ## 依賴
 
 cmb_cold_spot → O213（R5 手性閉合）→ O223（|GeoAut|=60 chiral I）→ o185/IF4 → O7
+
+## ⚠️ 降級（2026-11-04, docs/27）
+
+上游 orbit 審計證實 `data/a5_nodes.txt` **非真 A₅ orbit**（4 個 δ3 群 vs 真 orbit 單值）
+⟹ 本檔 rhombicosidodecahedron 幾何體（60v/120e/62f）**作廢**。
+正確幾何 = **truncated dodecahedron（60v/90e/32f：20Δ + 12 十邊形）**，
+已由 `scripts/35_true_orbit_3d.py` 重建：
+`data/truncated_dodeca_3d.obj`、`_enantiomer_{L,R}.obj`、`data/truncated_dodeca_chirality.txt`
+（δ_m = 9.734088°，mirror 殘餘 = 13.036056°）。
+本檔原文保留作歷史（append-only）。

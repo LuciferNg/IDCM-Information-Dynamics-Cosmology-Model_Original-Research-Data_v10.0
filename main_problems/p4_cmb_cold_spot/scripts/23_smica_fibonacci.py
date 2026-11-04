@@ -15,6 +15,7 @@ IDCM 修正: 節點振幅由拓撲地位 (到冷斑 BFS 距離) 決定
 同時對比 3 級分配 vs 連續分配
 """
 import healpy as hp
+import os
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -31,7 +32,7 @@ print("Fibonacci 等級模型 vs SMICA")
 print("=" * 66)
 
 # ============ 1. 載入 + 平滑 ============
-m = hp.read_map('/tmp/smica2.fits', field=0)
+m = hp.read_map(os.environ.get('SMICA_MAP', '/tmp/smica2.fits'), field=0)
 nside = hp.get_nside(m)
 fwhm_rad = np.radians(4.17)
 sigma_rad = fwhm_rad / (2 * np.sqrt(2 * np.log(2)))

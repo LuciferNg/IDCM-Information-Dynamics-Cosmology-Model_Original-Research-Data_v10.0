@@ -10,6 +10,7 @@ IDCM 預測: 120 條邊 (88 正常 + 32 阻挫)
 驗證: 讀取 SMICA 地圖喺 60 節點嘅溫度, 計算邊 |ΔT|
 """
 import healpy as hp
+import os
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -18,7 +19,7 @@ from collections import defaultdict, deque
 print("=" * 66)
 print("Planck SMICA 雙峰驗證")
 print("=" * 66)
-m = hp.read_map('/tmp/smica2.fits', field=0)
+m = hp.read_map(os.environ.get('SMICA_MAP', '/tmp/smica2.fits'), field=0)
 nside = hp.get_nside(m)
 print(f"SMICA: NSIDE={nside}, npix={len(m)}, std={m.std()*1e6:.1f} μK")
 

@@ -11,6 +11,7 @@
 IDCM 預測: 喺 ℓ≈44 尺度, 節點溫度 = ±5ε⁵/8 × T, 阻挫邊 |ΔT|≈0, 正常邊≈300μK
 """
 import healpy as hp
+import os
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -21,7 +22,7 @@ import astropy.units as u
 print("=" * 66)
 print("SMICA 帶通濾波雙峰驗證")
 print("=" * 66)
-m = hp.read_map('/tmp/smica2.fits', field=0)
+m = hp.read_map(os.environ.get('SMICA_MAP', '/tmp/smica2.fits'), field=0)
 nside = hp.get_nside(m)
 print(f"SMICA: NSIDE={nside}, std={m.std()*1e6:.1f} μK (全部尺度)")
 

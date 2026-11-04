@@ -21,7 +21,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(os.path.dirname(HERE), "data")
-SMICA = "/home/wsl/.hermes/cache/scratch/planck_smica/smica.fits"
+SMICA = os.environ.get("SMICA_MAP", "/home/wsl/.hermes/cache/scratch/planck_smica/smica.fits")
 
 # ---------- load ----------
 nodes = np.loadtxt(os.path.join(DATA, "a5_nodes.txt"))

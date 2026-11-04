@@ -12,6 +12,7 @@
 同時加 6 級離散模型: A = F5, F4, F3, F2, F1, F0 × φ^(-d)
 """
 import healpy as hp
+import os
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -28,7 +29,7 @@ print("連續等級模型 vs SMICA (修正版)")
 print("=" * 66)
 
 # ============ 載入 ============
-m = hp.read_map('/tmp/smica2.fits', field=0)
+m = hp.read_map(os.environ.get('SMICA_MAP', '/tmp/smica2.fits'), field=0)
 nside = hp.get_nside(m)
 fwhm_rad = np.radians(4.17)
 sigma_rad = fwhm_rad / (2 * np.sqrt(2 * np.log(2)))

@@ -5,6 +5,7 @@
 冷斑係 5° 結構 (R8 = 4.17°) — 應該用 5° FWHM 平滑先抽節點值
 """
 import healpy as hp
+import os
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -24,7 +25,7 @@ print(f"RMS = ε⁵/8 = {RMS:.6e}")
 print(f"節點振幅 A = 5ε⁵/8 = {A_node:.6e} = {A_node*T_cmb*1e6:.1f} μK")
 
 # ============ 1. 載入 + 平滑 ============
-m = hp.read_map('/tmp/smica2.fits', field=0)
+m = hp.read_map(os.environ.get('SMICA_MAP', '/tmp/smica2.fits'), field=0)
 nside = hp.get_nside(m)
 
 # 平滑到冷斑尺度: 4.17° FWHM (Vielva R8)

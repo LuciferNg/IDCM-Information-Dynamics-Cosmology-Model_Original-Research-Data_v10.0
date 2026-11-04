@@ -12,6 +12,7 @@
 輸出: data/smica_sky_map.png (全天) + data/smica_coldspot_zoom.png (特寫)
 """
 import healpy as hp
+import os
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -26,7 +27,7 @@ print("A₅ 拓撲網格天圖視覺化")
 print("=" * 66)
 
 # ============ 1. 載入 SMICA + 5° 平滑 ============
-m = hp.read_map('/tmp/smica2.fits', field=0)
+m = hp.read_map(os.environ.get('SMICA_MAP', '/tmp/smica2.fits'), field=0)
 nside = hp.get_nside(m)
 fwhm_rad = np.radians(4.17)
 sigma_rad = fwhm_rad / (2 * np.sqrt(2 * np.log(2)))

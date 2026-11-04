@@ -11,6 +11,7 @@
 預期: 只有節點 0 (真冷斑) 有極端低阻挫邊 mean
 """
 import healpy as hp
+import os
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -24,7 +25,7 @@ print("錨點對照測試 (60 錨點全循環)")
 print("=" * 66)
 
 # ============ 載入 ============
-m = hp.read_map('/tmp/smica2.fits', field=0)
+m = hp.read_map(os.environ.get('SMICA_MAP', '/tmp/smica2.fits'), field=0)
 nside = hp.get_nside(m)
 fwhm_rad = np.radians(4.17)
 sigma_rad = fwhm_rad / (2 * np.sqrt(2 * np.log(2)))

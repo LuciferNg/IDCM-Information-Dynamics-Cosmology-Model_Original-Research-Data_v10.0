@@ -1,22 +1,29 @@
 # P4 — cmb_cold_spot（CMB 大冷斑：拓撲干涉節點）
 
-## 狀態: 已閉合（8 階段, 0 自由參數）— 殘餘 O2/O3 級開放項另註冊
+## 狀態: 🔴 部分撤回（2026-11-04 上游 orbit 審計）— 2 階段 🟢 / 1 階段 🟡 / 4 階段 🔴
 
 **IDCM v10.0 對 CMB 大冷斑 (209°, −57°) 嘅解釋**：冷斑唔係 5σ 高斯統計 tail，而係
-A₅ 60 節點網格（Rhombicosidodecahedron）嘅拓撲干涉節點 — 位置、振幅、尺度全部由
-K_Chain/Lucas/Fibonacci 結構碼鎖定。**「5σ」= 5 = F₅ Fibonacci 結構因子**，
-唔係機率巧合。
+A₅ 60 節點網格嘅拓撲干涉節點 — 位置、尺度由 K_Chain/Lucas/Fibonacci 結構碼鎖定。
+**「5σ」= 5 = F₅ Fibonacci 結構因子**，唔係機率巧合。
 
-**閉合鏈（8 階段）**：
-振幅 5ε⁵/8 (0.11%) → 位置 (180+L₇, −(44+F₇)) → 尺度 44=2N_d → 群論 A₅ 一般軌道 →
-圖身份 Rhombicosidodecahedron (20Δ+30□+12⬠, χ=2) → 阻挫飽和 32=20Δ+12⬠ →
-SMICA 真數據 (p=0.019, z=−3.25σ 隨機著色對照) → 錨點唯一性 (node 0 + 57 對徑 only)。
-詳細: `docs/22_complete_summary.md`。
+**閉合鏈（2026-11-04 審計後實際狀態）**：
+位置 (180+L₇, −(44+F₇)) 🟢 → 尺度 44=2N_d 🟢 → A₅ 一般軌道身份 🟡（60 點已換真 orbit）→
+圖身份 🔴（真 orbit = **Truncated dodecahedron** 20Δ+12十邊形，非 Rhombicosidodecahedron）→
+阻挫 🔴（2-著色不可能）→ SMICA 統計 🔴（真 orbit 下 z=+1.14σ, p=0.7525）→
+錨點唯一性 🔴（節點 0 非最優）。振幅 🔴（平滑約定）。
+詳細: `docs/27_true_orbit_audit.md`（核心）、`docs/22_complete_summary.md`（歷史）。
 
-完整雙重驗證: `scripts/28_double_verification.py` — **26/26 PASS** (2026-10-20 全量重跑)。
+完整雙重驗證: `scripts/28_double_verification.py` — **26/26 PASS**（驗證對象為舊 orbit，已失效）。
+
+⚠️ **2026-11-04 重大更正**: register handoff `O1/edge-length → P4` 證實
+`scripts/08,09` 用 `(0,±1,±φ)` 作 5-fold 軸（實為 icosahedron 頂點方向）⟹
+`data/a5_nodes.txt` **非真 A₅ orbit**（δ3 有 4 群 vs 真 orbit 單值 15.1085°）。
+真 orbit 已重建：`data/a5_nodes_true.txt`、`data/a5_true_graph_analysis.txt`、
+`data/smica_true_orbit_stats.txt`、`data/truncated_dodeca_3d.obj`。
+舊檔全部保留作歷史（append-only）。詳見 `docs/27_true_orbit_audit.md`。
 
 ⚠️ **2026-10-24 更正**: §1.1「RMS = ε⁵/8, Planck 0.06%」🔴 降級 —— 真 Planck 全天空
-RMS = 4.0645×10⁻⁵（差 3.69×），ε⁵/8 只喺 14.5669° 平滑成立（無結構來源）。詳見 `docs/26_rms_smoothing_audit.md`（O83 handoff）。冷斑比率/位置/圖/阻挫/SMICA 統計不受影響。
+RMS = 4.0645×10⁻⁵（差 3.69×），ε⁵/8 只喺 14.5669° 平滑成立（無結構來源）。詳見 `docs/26_rms_smoothing_audit.md`（O83 handoff）。
 
 ## 殘餘開放項（已轉 O-series）
 
