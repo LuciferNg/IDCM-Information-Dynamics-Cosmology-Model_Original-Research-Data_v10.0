@@ -1,10 +1,10 @@
 ==============================================================================
 O1/edge-length 全鏈審計
 ==============================================================================
-[PASS] A1a 腳本集非空（分母閘）  磁碟 20 支 NN 腳本
-[PASS] A1b 腳本編號無重複  前綴 ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '20', '21']
-[PASS] A1f L1 豁免清單非空且有理由  豁免 ['11_audit_fix_theta_field']（一次性修正工具，timestamp 備份 ⟹ 非確定性；其結果由 12 覆蓋）
-[PASS] A1c 宣告集 == 磁碟跑集（磁碟 − 豁免）  19 vs 19（磁碟 20 − 豁免 1）
+[PASS] A1a 腳本集非空（分母閘）  磁碟 19 支 NN 腳本
+[PASS] A1b 腳本編號無重複  前綴 ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '12', '13', '14', '15', '16', '17', '18', '20', '21']
+[PASS] A1f L1 零豁免（全部 NN 腳本皆確定性）  scripts/ 19 支全入跑集；一次性資料修正工具已歸檔 scripts/deprecated/（非執行碼）
+[PASS] A1c 宣告集 == 磁碟跑集（磁碟 − 豁免）  19 vs 19（磁碟 19 − 豁免 0）
 [PASS] A1d l2_independent_verify.py 在場  
 [PASS] A1d l3_doc_crosscheck.py 在場  
 [PASS] A1e L2/L3 唔入 NN 跑集（陷阱 18 自查）  
@@ -43,13 +43,14 @@ O1/edge-length 全鏈審計
 [PASS] A6a 逐檔命中率 100%  9 docs
 [PASS] A6b doc 分母 == 磁碟 doc 數  9 vs 9
 [PASS] A7 路徑衛生（無 /tmp 寫入模式）  0 命中（排除自身）
-[PASS] A8a driver 覆蓋全部 NN 腳本  20 支全覆蓋
+[PASS] A8a driver 覆蓋全部 NN 腳本  19 支全覆蓋
 [PASS] A8b driver 無幻影腳本  0 幻影
 [PASS] A9 每個 headline 數字有 producer script  6 個全綁定
 [PASS] A10 產物時序（log ≥ producer）  19 支全通過
 [PASS] A11 三份狀態皆可讀  {'01_problem_record.md': 'closed(block)', 'final_result.md': '🟢(line)', 'SESSION_START.md': '🟢(line)'}
 [PASS] A11b 01 機器塊 state = closed  state=closed
-[PASS] A12a 工作區 vs HEAD 零差異（排除審計自身產物）  乾淨
+[FAIL] A12a 工作區 vs HEAD 零差異（排除審計自身產物）  M open_problems_fresh/o1_edge_length/data/edge_formula.txt
+ M open_problems_fresh/o1_edge_length/scripts/19_audit_verify
 [PASS] A12b 追蹤檔全在磁碟（無缺失）  100 檔全在
 [PASS] A12c final_result 關鍵歷史內容無丟失  8/8 全在
 [PASS] A12d 內容回退 ≤ 已知白名單且歷史內容完整  回退 1 次（已知 1：ed168ec2f policy 移除 conclusion-history 鏡像塊，正文完整 ✅）
@@ -58,6 +59,6 @@ O1/edge-length 全鏈審計
 [PASS] A14b final_result 有 🔴 否證段（若有被判死路線）  ✅ 有
 
 ==============================================================================
-AUDIT: PASS=55  FAIL=0  WARN=0
+AUDIT: PASS=54  FAIL=1  WARN=0
 ==============================================================================
 JSON → /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o1_edge_length/data/audit_results.json

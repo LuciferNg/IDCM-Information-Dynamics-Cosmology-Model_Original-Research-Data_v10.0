@@ -63,6 +63,7 @@ source:  o1_edge_length scripts 01-10 (2026-08-16)
 | 15:01 | scripts/10_delta_group_word.py | δ 大圓性發現 (v-n3-n5 共面) | 發現 |
 | 15:02 | 03_delta_closure.md | δ 自洽閉合 (位置碼→幾何) | 最終 |
 | 10-22 | scripts/11_audit_fix_theta_field.py | **審計修正**: 07 L121 loop 變量覆蓋 bug → data/edge_formula.txt theta_formula 113.54→26.091357 | 修正 |
+| 11-04 | scripts/11 → `scripts/deprecated/*.DEPRECATED` | **工具退役**: `data/` 屬純 output（07 寫），不應由「修正工具」改寫。07 L136 已修 ⟹ 重跑即直出正確值；`edge_formula.txt` 由 324B（含 11 插入之 2 行 `# audit` 註解）回歸 **108B 純 4 行數值**。audit `A1f` 改為「零豁免」閘，L1 分母 = scripts/ 全集 **19 支** |
 | 10-22 | 04_audit_full.md | 全量審計報告 (10/10 script exit=0 重現 + 文檔核對 + bug 記錄) | 審計 |
 | 10-22 | scripts/12_audit_independent.py | **獨立重驗 21/21 PASS** (quaternion + mpmath dps40, 零 import 原 script; θ 三路徑差 1.1e-39°) | 驗證 |
 | 10-22 | 05_closeout.md | 階段性 closeout (T0-T6 + §4.9 落碟 + §4.10 登記面) | closeout |

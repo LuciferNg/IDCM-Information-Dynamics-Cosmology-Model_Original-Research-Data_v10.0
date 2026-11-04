@@ -57,7 +57,7 @@ run 09_delta_formula      09_delta_formula.py
 run 10_delta_group_word   10_delta_group_word.py
 
 # ── 審計層 (2026-10-22) ──
-run 11_audit_fix_theta_field 11_audit_fix_theta_field.py   # ⚠️ 必須在 07 之後
+# 11_audit_fix_theta_field  已歸檔 scripts/deprecated/*.DEPRECATED（07 已直接輸出正確值，無需 data 修正工具）
 run 12_audit_independent     12_audit_independent.py
 
 # ── 開放問題審計層 (2026-11-04) ──
@@ -78,7 +78,7 @@ echo "==========================================================================
 if [ "$EXECUTE" -eq 1 ]; then
   echo "全部腳本執行完畢。核對要點:"
   echo "  · 08_verify_closure   → 全部驗證通過 (8/8)"
-  echo "  · 11_audit_fix        → theta_formula=26.09135714 (修正 07 bug)"
+  echo "  · 07_edge_formula     → theta_formula=26.09135714 (theta2 球面公式直出)"
   echo "  · 12_audit_independent → RESULT: 21/21 PASS"
 else
   echo "DRY-RUN 完畢 — 以上 20 支腳本。加 --execute 真跑。"

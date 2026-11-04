@@ -8,7 +8,7 @@ OUT=data/l1
 mkdir -p "$OUT"
 PY=/usr/bin/python3
 FAIL=0
-for n in 01_edge_measure 02_formula_search 03_seed_dependence 04_rotation_test 05_exact_formula 06_group_theory 07_edge_formula_verify 08_verify_closure 09_delta_formula 10_delta_group_word 11_audit_fix_theta_field 12_audit_independent; do
+for n in 01_edge_measure 02_formula_search 03_seed_dependence 04_rotation_test 05_exact_formula 06_group_theory 07_edge_formula_verify 08_verify_closure 09_delta_formula 10_delta_group_word 12_audit_independent; do
   for run in 1 2; do
     timeout 600 $PY "scripts/${n}.py" > "$OUT/${n}_r${run}.out" 2>&1
     rc=$?

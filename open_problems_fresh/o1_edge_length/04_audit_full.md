@@ -151,3 +151,19 @@ source:  scripts 01-11 重跑
 **下游影響**：零。`edge_formula.txt` 只被 `11` 讀取（已修）；`08_verify_closure.py` 自行重算 θ（L140），不讀該檔；4 份文檔全部引用正確值 26.091357°，從未引用 113.54 作結論。
 
 **L1 覆蓋擴展**：原 `19_audit_verify.py` A2 只驗 13-18+20（7 支），01-12 從未驗可重現性。已補跑 01-12 ×2 並將 A2 擴展至全集 ⟹ **L1 19/19 byte-identical**。
+
+### §v2b `11` 工具退役（2026-11-04，data 政策修正）
+
+**原則**：`data/` 屬**純 output**（由 scripts 產生），不得由「修正工具」改寫 —— 否則 output 檔會混入工具產生嘅敘述性內容（本檔前例：`11` L85-87 用 f-string 把 `# audit 2026-10-22` 註解寫入 data，且讀「現值」作「原值」⟹ 註解語義自相矛盾）。
+
+**處置**：
+```
+scripts/11_audit_fix_theta_field.py
+  → scripts/deprecated/11_audit_fix_theta_field.py.DEPRECATED   （保留歷史，不刪）
+data/edge_formula.txt
+  → 重跑 07 重新生成：324B（含 11 插入之 2 行註解）→ 108B（純 4 行數值）
+```
+
+**配套**：`19_audit_verify.py` `L1_EXCLUDE` 由 `{"11_..."}` 改為**空集**；`A1f` 閘語義由「豁免清單非空且有理由」改為「**零豁免**（全部 NN 腳本皆確定性）」。L1 分母 = `scripts/` 全集 **19 支**（01-10, 12-18, 20, 21；`19` 為審計器自身不入跑集）。
+
+**驗證**：`A1a` 磁碟 19 支 · `A1f` 零豁免 PASS · `A2` L1 19/19 · `A8a` driver 19 支全覆蓋。**data 零人手改動**（全部由重跑產生）。

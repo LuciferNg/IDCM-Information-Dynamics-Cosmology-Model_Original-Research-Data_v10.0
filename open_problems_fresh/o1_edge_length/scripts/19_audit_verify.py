@@ -36,17 +36,16 @@ print("=" * 78)
 # ══════════ A1 腳本集對稱（磁碟 NN ↔ L1 宣告）══════════
 disk = sorted(p for p in glob.glob(os.path.join(SCRIPTS, "[0-9][0-9]_*.py"))
               if os.path.basename(p) != SELF)
-# L1 跑集豁免：11_audit_fix_theta_field 屬一次性資料修正工具，
-#   其備份檔名含 timestamp ⟹ 每次跑輸出不同 ⟹ 不滿足 byte-identical；
-#   其修正結果已由 12_audit_independent（獨立 verifier）覆蓋。
-L1_EXCLUDE = {"11_audit_fix_theta_field"}
+# L1 跑集：scripts/ 內全部 NN 腳本（零豁免）。
+#   scripts/deprecated/ 內 *.DEPRECATED 非執行碼，不在 disk 掃描範圍。
+L1_EXCLUDE = set()
 DECLARED_L1 = [p for p in disk
                if os.path.splitext(os.path.basename(p))[0] not in L1_EXCLUDE]
 chk("A1a 腳本集非空（分母閘）", len(disk) > 0, f"磁碟 {len(disk)} 支 NN 腳本")
 chk("A1b 腳本編號無重複", len(set(os.path.basename(p)[:2] for p in disk)) == len(disk),
     f"前綴 {sorted(set(os.path.basename(p)[:2] for p in disk))}")
-chk("A1f L1 豁免清單非空且有理由", len(L1_EXCLUDE) == 1,
-    f"豁免 {sorted(L1_EXCLUDE)}（一次性修正工具，timestamp 備份 ⟹ 非確定性；其結果由 12 覆蓋）")
+chk("A1f L1 零豁免（全部 NN 腳本皆確定性）", len(L1_EXCLUDE) == 0,
+    f"scripts/ {len(disk)} 支全入跑集；一次性資料修正工具已歸檔 scripts/deprecated/（非執行碼）")
 if MODE:  # 負控制：假造一支唔存在嘅宣告
     DECLARED_L1 = DECLARED_L1 + ["99_ghost.py"]
 _disk_run = sorted(os.path.basename(p) for p in disk

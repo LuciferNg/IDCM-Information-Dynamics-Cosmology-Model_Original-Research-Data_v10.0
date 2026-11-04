@@ -10,7 +10,7 @@ echo "═══ L1: 01-18, 20 各跑 2 次 ═══"
 L1OK=0; L1N=0
 for f in scripts/[0-9][0-9]_*.py; do
     b=$(basename "$f" .py)
-    { [ "$b" = "19_audit_verify" ] || [ "$b" = "11_audit_fix_theta_field" ]; } && continue
+  [ "$b" = "19_audit_verify" ] && continue
     L1N=$((L1N+1))
     $PY "$f" > "data/l1/${b}_r1.out" 2>&1; rc1=$?
     $PY "$f" > "data/l1/${b}_r2.out" 2>&1; rc2=$?
