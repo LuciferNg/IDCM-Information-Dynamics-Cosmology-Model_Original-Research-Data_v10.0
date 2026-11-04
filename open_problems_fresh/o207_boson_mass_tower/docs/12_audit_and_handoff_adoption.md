@@ -44,8 +44,17 @@ register kind=handoff 涉及 O207 : 0 條 (incoming / outgoing 皆無正式 hand
 | O85 | 文件級 | 🔴 待處理 | **檔案完整**（69 行 / 6,654 B，無行數缺漏、無截斷）；09-22 移交塊**從未送達**（當年 append 從未入 commit）⟹ 非檔案損害。移交內容見本 doc §四 / 下方附錄 |
 | O204 | 文件級 | 🔴 待處理 | 僅加 P6 handoff 註記，未答 φ_n-electron 耦合 |
 
-**Register 寫入受硬閘限制**（本輪指令：嚴禁寫入 O207 以外任何檔案）⟹
-handoff 回執／note **只記錄於本 O**，未寫 register；需下一輪授權後補。
+**Register 交付（2026-11-04 新規則：跨 O 一律用 Register，唔改對方 SESSION_START）**：
+
+| 方向 | 條目 | 內容 |
+|:--|:--|:--|
+| O207 → **O85** | handed_off 21:47:31 | B2 標度差；要求推導 v_EW 或證偽（補正式送達） |
+| O207 → **O82** | handed_off 21:47:31 | κ 量綱 / 無量綱化路徑 |
+| O207 → **O204** | handed_off 21:48:01 | φ_n-electron 無量綱耦合（場身份類比） |
+| O207 → **O137** | handed_off 21:48:01 | docs/16 §T4 數字更正：88-site Σγ_even = 88（非 90） |
+| O207 note | 21:49:33 | 採納 O86/P1a + O137 T4；下游 docs/07/08/11 |
+
+`register.py check`：HARD DRIFT 0、CROSS-VER-BACKPUSH 0。
 
 ---
 

@@ -161,3 +161,19 @@ B 待回覆 3、C 已採納 2、D 已關閉 4。本 O 可自行推進項目 = 0�
 `scripts/13` 首跑遞歸執行 `scripts/12`（append 工具）⟹ 5 外部 O 的 SESSION_START
 各重複 append ~162 次；已修復（`scripts/14–16`；備份 `data/backup/`；各檔回復 1 塊）。
 詳 `docs/12` §五。
+
+---
+
+# 補正（append-only；2026-11-04 晚，以上原文一字不刪）
+
+> **新規則**: 跨 O 一律用 **Register**（唔再改對方 SESSION_START）。
+> 上述「register 回執未寫」一句作廢 — 已正式交付：
+
+```
+O207 → O85  handed_off 21:47:31  B2 標度差（補正式送達）
+O207 → O82  handed_off 21:47:31  κ 量綱 / 無量綱化
+O207 → O204 handed_off 21:48:01  φ_n-electron 耦合
+O207 → O137 handed_off 21:48:01  88-site Σγ_even = 88（非 90）
+O207 note   21:49:33             採納 O86/P1a + O137 T4
+register.py check: HARD DRIFT 0, CROSS-VER-BACKPUSH 0
+```

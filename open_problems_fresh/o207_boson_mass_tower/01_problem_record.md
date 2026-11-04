@@ -149,7 +149,7 @@ m_n = M₀ · ω_n · C_b = M₀ · √γ_n · 1 = M₀ · 2sin(πn/88), n = 1..
    採納驗證 scripts/17 19/19: O86/P1a ✅ (y₇=7.9264e-5 結構數) + O137 T4 ✅
    (C_b=1 結構必然; ⚠️ 其「88-site Σγ_even=90」實算 88, 數字更正)
    下游: docs/07/08/11 附註; 無結論反轉
-   交接: O86 ✅closed / O137 ✅已答 / O82 🔴 / O85 🔴 / O204 🔴 (register 回執受硬閘, 未寫)
+   交接: O86 ✅closed / O137 ✅已答 / O82 🔴 / O85 🔴 / O204 🔴；2026-11-04 新規則跨 O 用 Register：已正式 handoff 至 O85/O82/O204/O137 + O207 note
    開放問題全清單 → docs/13 (A 3 項 / B 3 項 / C 2 項 / D 4 項)
    ⚠️ 事故: scripts/13 首跑遞歸執行 scripts/12 ⟹ 5 外部 SESSION_START 重複 append;
    已修復 (scripts/14-16, 備份 data/backup/), 詳 docs/12 §五
