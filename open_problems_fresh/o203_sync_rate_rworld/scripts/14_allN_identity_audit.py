@@ -107,9 +107,22 @@ set176even = sorted(4 * mp.sin(pi * 2 * m / 176) ** 2 for m in range(1, 45))
 chk("B4 set equality: 44-chain spectrum == even-k half of the 176 spectrum",
     all(abs(a - b) < mp.mpf("1e-45") for a, b in zip(set44, set176even)),
     "so 44-chain Sg = 90 IS the 176 even-k sum; the 176 TOTAL 178 is a different object")
-chk("B5 O203's working frame is the 44-chain (world=even-n 46, observer=odd-n 44)",
+chk("B5 O203's working frame is the 44-chain (J44-even 46, J44-odd 44)",
     abs(S44 - 90) < mp.mpf("1e-40") and abs(E44 - 46) < mp.mpf("1e-40"),
     "=> C_energy = 1/45 is correct IN THAT FRAME; 1/89 belongs to a different quantity")
+# O81 handoff (SESSION_START 2026-09-20): label conflict 46 vs 90
+chk("B6 mapping: 44-chain mode n <-> 176-set mode k = 2n (all k even)",
+    all(abs(4 * mp.sin(pi * n / 88) ** 2 - 4 * mp.sin(pi * (2 * n) / 176) ** 2) < mp.mpf("1e-45")
+        for n in range(1, 45)),
+    "=> every 44-chain mode lies inside O34's 'world' sector; the n-parity split is an "
+    "INTERNAL re-split of that sector, not the k-parity split")
+chk("B7 the two parity splits are different objects: J44-even 46 vs k-even 90",
+    abs(E44 - 46) < mp.mpf("1e-40") and abs(E176 - 90) < mp.mpf("1e-40") and E44 != E176,
+    "46 = sum over n-even of the 44-chain; 90 = sum over k-even of the 176 half-set (= 44-chain total)")
+chk("B8 O81's numeric cross-check reproduces: (46-44)/90 = 1/45, 46/90 = 23/45, 44/90 = 22/45",
+    abs((E44 - O44) / S44 - mp.mpf(1) / 45) < mp.mpf("1e-45")
+    and abs(E44 / S44 - mp.mpf(23) / 45) < mp.mpf("1e-45")
+    and abs(O44 / S44 - mp.mpf(22) / 45) < mp.mpf("1e-45"))
 
 # ---------------- PART C ----------------
 print("\n=== PART C: N-generic closed forms of the O203 quantities ===")

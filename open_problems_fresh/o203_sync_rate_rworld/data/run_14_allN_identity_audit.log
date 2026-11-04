@@ -31,8 +31,13 @@ O203 S14 - for-all-N identity test on C_energy (O171 handoff adjudication)
          1/45 = 0.0222222...  vs  1/89 = 0.0112360...  (ratio 89/45 = 1.978)
   [PASS] B4 set equality: 44-chain spectrum == even-k half of the 176 spectrum
          so 44-chain Sg = 90 IS the 176 even-k sum; the 176 TOTAL 178 is a different object
-  [PASS] B5 O203's working frame is the 44-chain (world=even-n 46, observer=odd-n 44)
+  [PASS] B5 O203's working frame is the 44-chain (J44-even 46, J44-odd 44)
          => C_energy = 1/45 is correct IN THAT FRAME; 1/89 belongs to a different quantity
+  [PASS] B6 mapping: 44-chain mode n <-> 176-set mode k = 2n (all k even)
+         => every 44-chain mode lies inside O34's 'world' sector; the n-parity split is an INTERNAL re-split of that sector, not the k-parity split
+  [PASS] B7 the two parity splits are different objects: J44-even 46 vs k-even 90
+         46 = sum over n-even of the 44-chain; 90 = sum over k-even of the 176 half-set (= 44-chain total)
+  [PASS] B8 O81's numeric cross-check reproduces: (46-44)/90 = 1/45, 46/90 = 23/45, 44/90 = 22/45
 
 === PART C: N-generic closed forms of the O203 quantities ===
   N-generic closed forms (verified N = 2..200, violations = 0):
@@ -80,4 +85,4 @@ O203 S14 - for-all-N identity test on C_energy (O171 handoff adjudication)
   [PASS] E4 mu^2 = 2 remains an INPUT from the spectrum (gamma_22 = 2), not derived here
          O171's point (2b): the deeper source of mu^2=2 is O204's W-field potential, outside O203 scope -> upstream handback
 
-RESULT: 20/20 PASS
+RESULT: 23/23 PASS

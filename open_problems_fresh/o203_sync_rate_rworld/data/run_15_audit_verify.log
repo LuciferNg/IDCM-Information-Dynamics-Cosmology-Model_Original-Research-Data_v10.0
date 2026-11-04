@@ -36,11 +36,11 @@ O203 S15 - audit-verify harness
 
 === A10: register handoff ledger (incoming vs outgoing) ===
   [PASS] A10 every incoming O203 handoff has an outgoing reply
-         incoming=['O171', 'O201', 'P9'] outgoing=['O171', 'O199', 'O201', 'O204', 'O218', 'O73', 'P9'] UNANSWERED=[]
+         incoming=['O171', 'O201', 'P9'] outgoing=['O171', 'O199', 'O201', 'O204', 'O218', 'O73', 'O81', 'P9'] UNANSWERED=[]
 
 === A11: commit containment ===
   [PASS] A11 commits touching this record stay inside the allowed paths (batch commits disclosed)
-         violations: []; batch/policy commits disclosed: [('ed168ec2', 221), ('a15aa9f6', 191), ('ab479510', 6876)]
+         violations: []; batch/policy commits disclosed: [('221b2151', 30), ('ed168ec2', 221), ('a15aa9f6', 191), ('ab479510', 6876)]
 
 === A12: doc-claim coverage map ===
   [PASS] A12 every doc is covered (explicit COVER map or documented self-coverage)
@@ -52,7 +52,7 @@ O203 S15 - audit-verify harness
   [PASS] A13b independent claims = 145 = 35+44+30+36
          recomputed = 145
   [PASS] A13c all non-self logs aggregate to n/n PASS
-         276/276 (audit-self excluded; verified by driver rc + second-run identity)
+         279/279 (audit-self excluded; verified by driver rc + second-run identity)
 
 === NEGATIVE CONTROLS (each detector must fire) ===
   [PASS] N1 vacuous detector fires on 'or True'

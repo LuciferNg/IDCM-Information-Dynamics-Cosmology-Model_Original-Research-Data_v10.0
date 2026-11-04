@@ -148,7 +148,8 @@ O51 (種子/譜/manifest) → O73 (R_world re-label) → O140 (FSR 速度階梯)
 | 09-18 | ★O171 handoff 裁定 (script 14, N=2..400 違例 0): `C_energy = 1/(N+1)` 係 **∀N 恆等 ⟹ 對 N_d 零鑑別力**; 公式釘死 **44-鏈框架** (46,44,90 → 1/45), 176-半集 (90,88,178 → **1/89**) 標為另一量; 並導出 6 條 N-generic 閉式 | 14 | 20/20 | docs/14, docs/15 |
 | 09-18 | 三條入向 handoff 全部裁定回覆 (P9 / O201 / O171) + 四條下游通知 (O73 / O199 / O218 / O204); register `UNANSWERED = []` | — | — | docs/15 |
 | 09-18 | 開放問題權威清單: **OA 4 / OB 6 / OC 6** (每項附攻擊路線 + 否證出口) | — | — | docs/16 |
-| 09-18 | audit-verify 輪總計: **297/297 PASS** (15 scripts) | — | — | final_result.md |
+| 09-20 | **幽靈交接揭發**: SESSION_START 被 O81 session append 移交 (Σγ_even 標籤 46 vs 90; 未入 register); 本輪落實 **Σγ_even^(44)=46 (J⁴⁴) vs Σγ_even^(88)=90 (O34 世界)** 分野 + 映射 n↔k=2n; 數值零改動 | 14 B5–B8 | 23/23 | docs/01 尾註, docs/14 §九, docs/15 H4 |
+| 09-18 | audit-verify 輪總計: **300/300 PASS** (15 scripts) | — | — | final_result.md |
 
 **譜定義注意**: γ_n = 4sin²(πn/88), n=1..44; Σγ_even = 46 = N_d+μ², Σγ_odd = 44 = N_d, Σγ = 90 = 2N_d+μ²; C_energy = (Σ_even−Σ_odd)/Σγ; 45 = 世界質心 (O158 docs/09 已註冊)。stored-value 一致性 (4129.94/294.88/84.636/72.59) 只到 0.0016% — 精確身份用解析式 (λ_sync = L_ring/88, L_ring = c·T_ring), 唔用儲存值。
 

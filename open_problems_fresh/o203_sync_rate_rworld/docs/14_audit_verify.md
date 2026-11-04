@@ -8,10 +8,10 @@
 
 ```
 L1  9/9 scripts   (111 checks: 01,02,03,04,05,06,09,10,12)
-L2  3/3 scripts   ( 86 checks: 11,13,14)
+L2  3/3 scripts   ( 89 checks: 11,13,14)
 L3  2/2 scripts   ( 79 checks: 07,08)
 audit 1/1         ( 21 gates incl. 4 negative controls: 15)
-合計 15/15 scripts, 297/297 checks
+合計 15/15 scripts, 300/300 checks
 ```
 
 ## 二、發現與處置
@@ -25,6 +25,7 @@ audit 1/1         ( 21 gates incl. 4 negative controls: 15)
 | F5 | **分母框架歧義**: 44-鏈 `(46,44,90)` → 1/45；176-半集 `(90,88,178)` → **1/89** | 🔴 符號歧義 | 公式釘死為 44-鏈；1/89 標為另一量 | script 14 B1–B5 |
 | F6 | register 3 條入向 handoff 未回覆 (P9 / O201 / O171) | 🟡 賬目 | 逐條裁定 + 回執 | docs/15; A10 |
 | F7 | `ed168ec2` (sibling 221-file 批量 policy commit) 動過本 O `final_result` (刪 8 行鏡像塊) | 🟡 disclosure | 不還原 (policy)；確認正文完整；A11 對批量 commit 改為披露而非 FAIL | A11 |
+| F8 | **幽靈交接**: `SESSION_START.md` 被 O81 session 於 2026-09-20 append 移交 (Σγ_even 標籤衝突 46 vs 90)，從未進入 register、從未處理；同時令 STREAM hash 由 `2369cf63…` 變 `dba37af0…` | 🔴 真缺陷 | 逐項落實 (a)–(d) 標籤更正 + script 14 B6–B8 驗證 + 回執 O81 | docs/01 尾註; script 14 B6–B8 |
 
 ## 三、∀N 恆等掃描 (F4/F5 之依據)
 
@@ -86,7 +87,7 @@ N=44 特化: `Σcos² = 43/2`, `Σcos⁴ = 16`, `⟨cos⁴⟩ = 4/11 = B/L₅`, 
 
 ## 七、時序與 containment
 
-- `SESSION_START.md` sha256 = `2369cf63…` **不變** (快照零改動)
+- `SESSION_START.md`: **本輪未改動**。現值 sha256 `dba37af0…` — 由 sibling O81 session 於 2026-09-20 **append** 移交段後改變 (`2369cf63…` → `dba37af0…`, append-only, 非改寫); 該移交屬**幽靈交接** (未入 register), 本輪已處理 (F8, §九)
 - 本輪只 append 附註到 docs/01,07,09,10,11；新檔 docs/14–16；零改寫舊推導
 - commits: 本輪 commit 只含 o203 目錄；`ed168ec2` 屬 sibling 批量 policy commit (披露)
 - `data/` 現有 15 個 canonical log；`data/_rerun/` 只作雙跑比對，交付前刪除
@@ -94,3 +95,22 @@ N=44 特化: `Σcos² = 43/2`, `Σcos⁴ = 16`, `⟨cos⁴⟩ = 4/11 = B/L₅`, 
 ## 八、未處理 (待授權 / 外部)
 
 見 `docs/16_open_problems_inventory.md` (OA/OB/OC 三類)。
+## 九、幽靈交接 (F8): O81 → O203
+
+**發現**: `SESSION_START.md` 自 2026-09-20 起含一段 O81 session 移交 (`ab479510` 引入)，但:
+- register **零** O81→O203 記錄 (唔在入向賬目內)
+- 本 O 從未處理 (docs/01 標籤衝突仍然存在)
+- 令 STREAM hash `2369cf63…` → `dba37af0…` (append-only, 非改寫)
+
+**移交內容**: (a) `Σγ_even = 46` 被標為「世界扇區」與 O34 (`Σγ_even^(88) = 90 = 世界`) 衝突;
+(b) 同檔 `45 = Σγ_even/2` 隱含用 90，與 L9 的 46 不一致。
+
+**處置**:
+| # | 項 | 裁決 | 證據 |
+|:-:|:--|:--|:--|
+| 1 | 標籤 | `Σγ_even^(44) = 46` = **44-鏈反射宇稱 J⁴⁴-even**; 唔再叫「世界」 | script 14 B5 |
+| 2 | `45` | `45 = Σγ_even^(88)/2 = 90/2` (O34 定義) | script 14 B7 |
+| 3 | 映射 | 44-鏈模 `n` ↔ 176-半集 `k = 2n` (全 k-偶) ⟹ 44-鏈全在 O34 世界扇區內; n-奇偶係**內部再分割** | script 14 B6 |
+| 4 | 數值 | `(46−44)/90 = 1/45`, `46/90 = 23/45`, `44/90 = 22/45` 全 EXACT | script 14 B8 |
+
+**教訓**: handoff 寫入 SESSION_START **唔等於** 入 register。審計必須同時掃 SESSION_START/problem_record 嘅 append 段 (`grep -n "移交\|handoff\|handed"`)，否則整條鏈會靜默斷開。
