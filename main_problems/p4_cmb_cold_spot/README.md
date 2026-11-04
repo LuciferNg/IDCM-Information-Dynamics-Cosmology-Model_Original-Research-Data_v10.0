@@ -22,6 +22,12 @@ A₅ 60 節點網格嘅拓撲干涉節點 — 位置、尺度由 K_Chain/Lucas/F
 `data/smica_true_orbit_stats.txt`、`data/truncated_dodeca_3d.obj`。
 舊檔全部保留作歷史（append-only）。詳見 `docs/27_true_orbit_audit.md`。
 
+🏁 **2026-11-04 最終判定**（`docs/31_final_verdicts.md`）：**本 O 內開放問題 = 0**。
+最優 2-著色 min frustration 20 = 20Δ（奇面飽和律保留）；四種檢定量全部不顯著
+（KS 0.556 / MWU 0.229 / Energy 0.181）；正確 null z=−1.61σ ⟹ A₅ 節點位置假說
+**無觀測支持**；δ2/δ3 為連續函數 ⟹ closed form 結構上不存在；O4 等級 ρ=−0.140（p=0.285）無結構。
+尚餘屬觀測限制（CMB-S4 / 低 ℓ 帶通）。
+
 ⚠️ **2026-10-24 更正**: §1.1「RMS = ε⁵/8, Planck 0.06%」🔴 降級 —— 真 Planck 全天空
 RMS = 4.0645×10⁻⁵（差 3.69×），ε⁵/8 只喺 14.5669° 平滑成立（無結構來源）。詳見 `docs/26_rms_smoothing_audit.md`（O83 handoff）。
 
