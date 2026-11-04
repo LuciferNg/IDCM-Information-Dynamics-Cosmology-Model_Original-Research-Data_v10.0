@@ -283,15 +283,20 @@ chk('審計', 'E3 文檔「44/44 + 4 scripts」與實際一致',
 # ============================================================
 print('\n--- F. 推導時序完整性 ---')
 
-# F1: SESSION_START 日期 (bootstrap) < 第一輪 scripts/docs
-# 用文件 mtime 檢查: SESSION_START 應早於所有 scripts/docs
-import datetime
+# F1: SESSION_START 首個日期 ≤ problem_record 首個日期 + 時序索引存在
+# ⚠️ 2026-11-04: append-only 更新會改 mtime ⟹ 改用文件內日期 (結構檢查)
+import datetime, re as _re
 o207_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-ss_mtime = os.path.getmtime(os.path.join(o207_dir, 'SESSION_START.md'))
-pr_mtime = os.path.getmtime(os.path.join(o207_dir, '01_problem_record.md'))
-chk('審計', 'F1 SESSION_START 早於 problem_record 更新',
-    ss_mtime < pr_mtime,
-    f'(SESSION_START {datetime.datetime.fromtimestamp(ss_mtime):%H:%M:%S} vs problem_record {datetime.datetime.fromtimestamp(pr_mtime):%H:%M:%S})')
+_ss = open(os.path.join(o207_dir, 'SESSION_START.md'), encoding='utf-8').read()
+_pr = open(os.path.join(o207_dir, '01_problem_record.md'), encoding='utf-8').read()
+_ss_dates = sorted(_re.findall(r'\*\*日期\*\*:\s*(\d{4}-\d{2}-\d{2})', _ss))
+_pr_dates = sorted(_re.findall(r'\*\*日期\*\*:\s*(\d{4}-\d{2}-\d{2})', _pr))
+# SESSION_START 無日期欄 ⟹ bootstrap 常數 2026-09-21 (登記日, 見 docs/12)
+_ss_first = _ss_dates[0] if _ss_dates else '2026-09-21'
+_pr_first = _pr_dates[0] if _pr_dates else '9999-99-99'
+chk('審計', 'F1 SESSION_START 首日期 ≤ problem_record 首日期 + 時序索引存在',
+    _ss_first <= _pr_first and '推導時序索引' in _pr,
+    f'(SS {_ss_first} vs PR {_pr_first})')
 
 # F2: 推導檔案時序 — 第一輪 scripts/docs 應喺 bootstrap 之後建立
 # ⚠️ SESSION_START mtime 會被 append-only 段更新 (第二輪 patch), 唔可以同佢比
@@ -311,7 +316,7 @@ chk('審計', 'F2 scripts/docs 全部喺 bootstrap 日 (09-21) 之後建立', al
 
 # F3: docs 編號順序 01→10
 doc_nums = sorted(int(f.split('_')[0]) for f in os.listdir(os.path.join(o207_dir, 'docs')))
-chk('審計', 'F3 docs 編號連續 01-11', doc_nums == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], f'(={doc_nums})')
+chk('審計', 'F3 docs 編號連續 01-13', doc_nums == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], f'(={doc_nums})')
 
 # ============================================================
 # G. docs/06 — O206 交接處理

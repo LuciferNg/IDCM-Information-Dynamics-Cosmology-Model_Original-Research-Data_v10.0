@@ -109,6 +109,11 @@ handovers = {
 
 for o, content in handovers.items():
     path = os.path.join(BASE, o, 'SESSION_START.md')
+    existing = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
+    # 冪等閘: 已存在同一移交塊 ⟹ 跳過 (防重複 append)
+    if '移交跟進（append-only；2026-09-22 記錄' in existing and '來源 O**: O207' in existing:
+        print(f'⏭️  {o}: 已有 09-22 移交塊, skip (idempotent)')
+        continue
     with open(path, 'a', encoding='utf-8') as f:
         f.write(content)
     print(f'✅ {o}: appended ({len(content)} chars)')

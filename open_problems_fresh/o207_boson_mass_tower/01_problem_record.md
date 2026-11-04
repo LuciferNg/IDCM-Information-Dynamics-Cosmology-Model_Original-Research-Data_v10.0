@@ -2,6 +2,7 @@
 
 > **日期**: 2026-09-21
 > **狀態**: 🔴 **已註冊 — 未開始推導**（bootstrap 層；新 session 處理）
+> ⚠️ 2026-11-04 註: 以上為 bootstrap 原文（保留）。**現狀見 §六**: 🟢 主體閉合 + 全鏈審計 23/23。
 > **來源**: 移交自 O206 第五輪（2026-09-21 玻色子扇區審計，`o206/docs/14_boson_sector.md`）；
 >   用戶指示「玻色塔應開新O新session處理」
 > **前置**: O37 → O38 → O39 → O82 → O83 → O164 → O204 → O206
@@ -142,6 +143,16 @@ m_n = M₀ · ω_n · C_b = M₀ · √γ_n · 1 = M₀ · 2sin(πn/88), n = 1..
 ⚠️ 2026-09-22 第三輪: scripts/07 質量譜分解 15/15; docs/07
 ⚠️ 2026-09-22 第四輪: scripts/08 塔觀察 10/10 + 09 巧合 8/8 + 10 Gemini 11/11
    + 11 映射 5/5 + 12 移交; docs/08-11
+⚠️ 2026-11-04 第五輪 (六項指令審計):
+   全鏈審計 scripts/13 23/23 (L1 11 scripts 決定性; L2 12 獨立重算; L3 8 文檔;
+   L3b 67 token 分類, 1 真漂移 docs/04 期望 4.5→0.45 已修)
+   採納驗證 scripts/17 19/19: O86/P1a ✅ (y₇=7.9264e-5 結構數) + O137 T4 ✅
+   (C_b=1 結構必然; ⚠️ 其「88-site Σγ_even=90」實算 88, 數字更正)
+   下游: docs/07/08/11 附註; 無結論反轉
+   交接: O86 ✅closed / O137 ✅已答 / O82 🔴 / O85 🔴 / O204 🔴 (register 回執受硬閘, 未寫)
+   開放問題全清單 → docs/13 (A 3 項 / B 3 項 / C 2 項 / D 4 項)
+   ⚠️ 事故: scripts/13 首跑遞歸執行 scripts/12 ⟹ 5 外部 SESSION_START 重複 append;
+   已修復 (scripts/14-16, 備份 data/backup/), 詳 docs/12 §五
 ```
 
 ### 推導時序索引
@@ -161,6 +172,9 @@ m_n = M₀ · ω_n · C_b = M₀ · √γ_n · 1 = M₀ · 2sin(πn/88), n = 1..
 | 09-22 | `scripts/10_gemini_check.py`（Gemini 修正核實 G1/G2/G3） | 11/11 PASS | docs/10 m₇ 生存狀態更新 |
 | 09-22 | `scripts/11_mapping_mechanism.py`（映射機制: m₇→NA64 scalar） | 5/5 PASS | docs/11 映射方案 |
 | 09-22 | `scripts/12_cross_o_handover.py`（跨 O 移交: B4 延伸 5 目標） | — | 移交 O82/O85/O86/O137/O204 |
+| 11-04 | `scripts/13_full_chain_audit.py`（全鏈審計 L1/L2/L3/L3b） | 23/23 PASS | docs/12 §一 |
+| 11-04 | `scripts/14–16`（重複 append 事故修復，見 docs/12 §五） | 5 檔各 1 塊 | docs/12 §五 |
+| 11-04 | `scripts/17_adoption_verification.py`（採納 O86/P1a + O137 T4） | 19/19 PASS | docs/12 §三 + docs/07/08/11 附註 |
 
 依賴鏈: O37→O38→O39→O82→O83→O164→O204→O206→**O207**（B4 引用 O86 N5）
 
