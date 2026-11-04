@@ -1,5 +1,9 @@
 # 29 — P4 未推完之開放問題（整理，2026-11-04）
 
+> **2026-11-04 夜間更新**：AA1/AA3/AA4/AA6/AA7 已於本 O 內推完（見 `docs/30_rebuild_results.md`）；
+> AA2 得**誠實負結果**（最優著色下 SMICA 仍無信號 p=0.3419, z=−0.77σ）；
+> AA5 已 handoff → O38。以下原清單保留，狀態見 §D。
+
 > 來源：`01_problem_record.md` §狀態追蹤、`SESSION_START.md`、`docs/27_true_orbit_audit.md`、
 > `docs/26_rms_smoothing_audit.md`、register（只讀）。
 > 內部殘留碼用雙字母＋數字（SOUL §7.9）。
@@ -36,3 +40,20 @@
 3. AA4 可由群論直接判定（A₅ ⊂ SO(3) 不含 −I）。
 4. AA5 屬跨 O（O38/振幅），P4 只 register 殘項。
 5. 其餘 AB* 全部要等 AA1/AA2 定案後才有意義。
+
+## D. 2026-11-04 夜間推完狀態
+
+| 項 | 最終狀態 | 依據 |
+|:-:|:--|:--|
+| AA1 | 🟢 **推完** — min frustration = 20 = 20Δ（奇面飽和律保留）；冷 30/熱 30 最優；錨定零代價；60 錨點 max-cut 全 = 70（vertex-transitive） | `scripts/36`, docs/30 §AA1 |
+| AA2 | 🔴 **推完（誠實負）** — 最優著色下 p = 0.3419（0.41σ）、z = −0.77σ；方向已修正但遠未達顯著 ⟹ A₅ 節點位置假說無 SMICA 支持 | `scripts/36`, docs/30 §AA2 |
+| AA3 | 🟢 **推完** — 19.468175° = 2δ2（4.3e−7）；26.091352° = arccos((3cos²δ3−1)/2)（2.2e−7）；等邊球面三角形內角 61.760665° | `scripts/37`, docs/30 §AA3 |
+| AA4 | 🟢 **推完** — 群論 ∎（det(−I₃) = −1 ∉ SO(3)）；最大角距 166.963944°（30 對）；新恆等式 180°−max = 13.036056° = mirror residual | `scripts/37`, docs/30 §AA4 |
+| AA5 | 📥 **handoff → O38**（平滑角結構來源屬振幅層） | register P4→O38 |
+| AA6 | 🟢 **推完** — `data/smica_sky_map_true.png` | `scripts/38` |
+| AA7 | 🟢 **推完** — `truncated_dodeca_color.*`、`truncated_dodeca_cmbtex.*` | `scripts/38` |
+
+**尚餘真開放**（新 register `P4/true-orbit-downstream`）：
+- δ2 / δ3 之 closed form（φ 表達）— **禁凑數**，需結構推導
+- AA2 負結果之解讀：係①節點位置假說被否證，定②檢定量（mean |ΔT| 對比）非最優
+- AB1–AB8 舊項全部待 AA2 定案後重評

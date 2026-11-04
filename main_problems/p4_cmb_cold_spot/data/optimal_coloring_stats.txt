@@ -1,0 +1,10 @@
+# 36 — 真圖最優 2-著色 (ILP max-cut) + SMICA 重檢
+圖: V=60 E=90 degree 3 (truncated dodecahedron)
+無約束 max-cut = 70, min frustration = 20  (結構下界: 20 個三角形各 ≥1 = 20)
+錨定節點0 max-cut = 70, min frustration = 20, 冷/熱 = 30/30
+60 錨點 max-cut 值域 [70, 70] 相異值 1 個
+錨定最優著色 |ΔT|: 阻挫(20) 48.37 vs 正常 52.81 差 +4.45 μK
+排列檢驗 p=0.3419 (0.41σ)
+隨機著色 z=-0.77σ
+節點0 T=-134.19 μK; 節點 std=52.46
+對照 scripts/34 (BFS 貪心): 阻挫 24, z=+1.14σ, p=0.7525
