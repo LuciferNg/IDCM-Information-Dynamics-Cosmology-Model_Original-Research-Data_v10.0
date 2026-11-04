@@ -57,11 +57,18 @@ L3 文檔 claim 對賬（期望值只來自 L2）
 [PASS] 07_r2_upstream_fix_spec.md: coldspot_delta3_deg = 15.108515743685 (L2=15.1085157437, mode=rel, tol=1e-6)
 [PASS] 06_open_problems.md: r1_pool_size = 143 (L2=143.0, mode=abs, tol=0)
 [PASS] 06_open_problems.md: r1_total_checks = 858 (L2=858.0, mode=abs, tol=0)
+[PASS] 06_open_problems.md: delta_required_for_26166_at_72_deg = 22.650937785 (L2=22.650937785, mode=rel, tol=1e-8)
+[PASS] 01_problem_record.md: delta_required_for_26166_at_72_deg = 22.650937785 (L2=22.650937785, mode=rel, tol=1e-8)
+[PASS] 01_problem_record.md: theta_72_from_d5_deg = 29.964923 (L2=29.9649232268, mode=rel, tol=1e-7)
+[PASS] 01_problem_record.md: theta_144_from_d5_deg = 49.454559 (L2=49.4545592036, mode=rel, tol=1e-7)
+[PASS] 01_problem_record.md: theta_72_from_d3_deg = 17.625419878 (L2=17.625419878, mode=rel, tol=1e-9)
+[PASS] 06_open_problems.md: theta_72_from_d5_deg = 29.964923 (L2=29.9649232268, mode=rel, tol=1e-7)
+[PASS] 04_audit_full.md: theta_120_minus_obs_deg = 0.00001114 (L2=1.11444846302e-5, mode=rel, tol=5e-4)
 
 ==============================================================================
 A8a 舊值標註掃描（每出現點須帶標註詞）
 ==============================================================================
-舊值出現 38 處：已標註 38、未標註 0
+舊值出現 42 處：已標註 42、未標註 0
 
 ==============================================================================
 (C) 身份層掃描（值不變、斷言已假 ⟹ 短語出現處 ±3 行須有標註）
@@ -71,12 +78,12 @@ A8a 舊值標註掃描（每出現點須帶標註詞）
 ==============================================================================
 逐檔命中率
 ==============================================================================
-  01_problem_record.md       5/5  100.0%  ✅
+  01_problem_record.md       9/9  100.0%  ✅
   02_results.md              3/3  100.0%  ✅
   03_delta_closure.md        4/4  100.0%  ✅
-  04_audit_full.md           3/3  100.0%  ✅
+  04_audit_full.md           4/4  100.0%  ✅
   05_closeout.md             4/4  100.0%  ✅
-  06_open_problems.md        23/23  100.0%  ✅
+  06_open_problems.md        25/25  100.0%  ✅
   07_r2_upstream_fix_spec.md 3/3  100.0%  ✅
   SESSION_START.md           4/4  100.0%  ✅
   final_result.md            7/7  100.0%  ✅
@@ -85,7 +92,7 @@ A8a 舊值標註掃描（每出現點須帶標註詞）
 無 claim 的 doc：無
 
 ==============================================================================
-L3 CLAIMS: 56/56 PASS   FAIL=0
-A8a: 已標註 38 / 未標註 0
+L3 CLAIMS: 63/63 PASS   FAIL=0
+A8a: 已標註 42 / 未標註 0
 (C) 身份層: 已標註 5 / 未標註 0
 ==============================================================================

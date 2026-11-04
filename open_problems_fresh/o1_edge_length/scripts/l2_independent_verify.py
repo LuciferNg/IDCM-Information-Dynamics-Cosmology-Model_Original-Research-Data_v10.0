@@ -165,6 +165,33 @@ put("mr4_2delta2_deg", 2 * d2_cs)
 th_2fold = degrees(acos(cos(radians(d2_cs)) ** 2 - sin(radians(d2_cs)) ** 2))
 put("theta_180_from_d2_deg", th_2fold)
 
+# 5-fold 旋轉 72° / 144° 之角距離（α=72°/144°，δ=δ5_true）
+#   填補原池缺口：三軸三式之 5-fold 式此前無 L2 覆蓋（22_chain_drift_audit 審計發現）
+D5_TRUE = min(ang(v_cs, f) for f in Fc)
+D5_OLD = min(ang(v_cs, o) for o in old_axes)
+th_5f_72 = degrees(acos(cos(radians(D5_TRUE)) ** 2
+                        + sin(radians(D5_TRUE)) ** 2 * cos(radians(mpf(72)))))
+th_5f_144 = degrees(acos(cos(radians(D5_TRUE)) ** 2
+                         + sin(radians(D5_TRUE)) ** 2 * cos(radians(mpf(144)))))
+put("theta_72_from_d5_deg", th_5f_72)
+put("theta_144_from_d5_deg", th_5f_144)
+
+# 3-fold 公式用 α=72° 之值（≠ 群角譜 26.1664°；用於反證 Q2 原答案之依賴）
+th_3f_72 = degrees(acos(cos(radians(d3)) ** 2
+                        + sin(radians(d3)) ** 2 * cos(radians(mpf(72)))))
+put("theta_72_from_d3_deg", th_3f_72)
+
+# 反解：要令 α=72° 得 26.166371°，必要 δ = ?
+#   cos²δ = (cosθ − cosα)/(1 − cosα)
+_ca = cos(radians(mpf(72)))
+_c2 = (cos(radians(mpf("26.166371"))) - _ca) / (1 - _ca)
+d_req = degrees(acos(sqrt(_c2)))
+put("delta_required_for_26166_at_72_deg", d_req)
+# 26.166371 只有 6 位小數 ⟹ δ 反解精度約 1e-6；用 1e-5 容差判「是否同一 δ」
+put("delta_req_minus_old_delta5_deg", d_req - D5_OLD)
+put("required_delta_close_to_old_delta5",
+    abs(d_req - D5_OLD) < mpf("1e-5"))
+
 # 9. 真 A₅ 群（繞真面中心 72° + 繞頂點 120°）
 def rot(axis, a):
     nn = sqrt(sum(x * x for x in axis))
@@ -272,6 +299,11 @@ for M in group:
     if a > mpf("0.01"):
         angs.add(mp.nint(a * 10**4))
 put("group_angle_distinct_count", len(angs))
+# 首階殼層（θ < 55°，4 位精度）—— 06 §7 群角譜表之源（原池只存 count，無值 list ⟹ 審計發現缺口）
+_first = sorted(x / mpf(10) ** 4 for x in angs if x / mpf(10) ** 4 < 55)
+put("group_angle_first_shell_deg", [str(x) for x in _first])
+# 偏差精算（文檔有 0.000011 與 0.00001114 兩種精度，統一由 L2 提供真值）
+put("theta_120_minus_obs_deg", abs(th_b - mpf("26.091346")))
 
 # 12b. O1R1：物理讀法池規模（獨立重建，供 claim 對賬）
 _pool = {}

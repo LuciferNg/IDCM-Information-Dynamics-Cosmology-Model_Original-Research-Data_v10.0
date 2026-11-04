@@ -122,6 +122,21 @@ CLAIMS = [
     # ── 06 §7b（O1R1 判定）
     ("06_open_problems.md", "r1_pool_size", "143", "0", "abs", "143 個**事前指定**無量綱結構池"),
     ("06_open_problems.md", "r1_total_checks", "858", "0", "abs", "**858 次檢驗**"),
+    # ── 2026-11-04 audit r4 新增（Q2 更正 + 首階殼層 + 偏差精算）──
+    ("06_open_problems.md", "delta_required_for_26166_at_72_deg", "22.650937785", "1e-8", "rel",
+     "反解所需 δ=22.650937785°"),
+    ("01_problem_record.md", "delta_required_for_26166_at_72_deg", "22.650937785", "1e-8", "rel",
+     "反解得 26.166371 所需 δ = **22.650937785°**"),
+    ("01_problem_record.md", "theta_72_from_d5_deg", "29.964923", "1e-7", "rel",
+     "α=72°（真 δ5=26.092793263299）→ **29.964923**"),
+    ("01_problem_record.md", "theta_144_from_d5_deg", "49.454559", "1e-7", "rel",
+     "α=144° → **49.454559**"),
+    ("01_problem_record.md", "theta_72_from_d3_deg", "17.625419878", "1e-9", "rel",
+     "→ **17.625419878°**"),
+    ("06_open_problems.md", "theta_72_from_d5_deg", "29.964923", "1e-7", "rel",
+     "α=72°(真 δ5) → 29.964923"),
+    ("04_audit_full.md", "theta_120_minus_obs_deg", "0.00001114", "5e-4", "rel",
+     "偏差 0.00001114°"),
 ]
 
 # ══════════ (B) 舊值掃描（A8a：每出現點須帶標註詞）══════════
