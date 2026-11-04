@@ -68,3 +68,35 @@ register.py register --pid P4/true-orbit-downstream --owner P4 --state open \
 register.py handoff --pid P4 --target-pid O26 --ref main_problems/p4_cmb_cold_spot/docs/27_true_orbit_audit.md \
   --note "..."
 ```
+---
+
+## 六、2026-11-05 更正批次（撤回 11-04 錯前提 handoff）
+
+**觸發**：調律者指出 IDCM 選圖 = **Rhombicosidodecahedron + 手性偏轉**，非「A₅ 任意 orbit」。
+實測 `a5_nodes.txt` = RID（60v/120e/62f, degree 4, χ=2），即 IDCM 原選圖本身。
+
+### 6.1 逐條判定
+
+| # | 原 handoff | 原內容 | 判定 | 處置 |
+|:-:|:--|:--|:--:|:--|
+| 1–12 | P4 → O2, O3, O4, O5, O7, O26, O136, O137, O143, O150, O182, O223 | 「a5_nodes 非真 A₅ orbit；真圖 = truncated dodecahedron」 | 🔴 前提錯 | 已發更正（14/14 成功） |
+| 13 | P4 → O6 | 「節點57 對徑前提消失（166.96°）」 | 🔴 錯 | 已更正：RID 節點0↔57 = **174.659897°**，對徑關係**仍成立** |
+| 14 | P4 → O38 | AA5：ε⁵/8 需 14.5669° 平滑 | ✅ 仍成立 | 不動（RMS 審計與 orbit 無關） |
+
+### 6.2 更正要點（已發送）
+
+① 「非真 A₅ orbit」→ **判斷錯誤**：δ3 四群只表示**點位微擾**，圖拓撲正確。
+② 「真圖 = truncated dodecahedron」→ **撤回**：該圖係冷斑方向作種子之 orbit，非 IDCM 選圖。
+③ 統計：RID + BFS 錨定 → 阻挫 |ΔT| 34.48 vs 53.12，打亂溫度重跑同流程 null（−0.61±7.39）
+   → **p = 0.0050（2.6σ）**；前報 z=+1.14σ / p=0.7525 作廢。
+④ RID 最大角距 174.6599°（節點0↔57），180−max = 5.34°。
+
+### 6.3 二階污染（需對方自行處理）
+
+`O4` 曾據 P4 11-04 handoff 向 **O1/edge-length、O3、O5、O7、O137、O223** 發出 6 條
+「a5_nodes 非真 orbit，真檔 a5_nodes_true.txt」通知 —— 前提同樣錯誤。
+P4 已發 handoff 要求 O4 自行更正（P4 不寫入 O4 目錄，版本/範圍閘）。
+
+### 6.4 register 狀態
+
+14 條更正 handoff 全部寫入（P4 → O2…O223、O6、O1/edge-length）；原文不動（append-only）。
