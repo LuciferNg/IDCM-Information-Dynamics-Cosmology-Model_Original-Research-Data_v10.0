@@ -129,6 +129,20 @@ audit 35/35  PASS / 0 FAIL / 0 WARN（19 支 NN 全覆蓋；負控制 9 閘全�
 | audit | `19_audit_verify.py` | 2026-11-04 | 2026-11-04 | 54/54 PASS（負控制 13 閘）| ✅ 已驗 |
 | 文檔 | 8 份（01-06 + SESSION_START + final_result）| 2026-11-04 | 2026-11-04 | 逐檔 100% 命中 | ✅ 已驗 |
 
+### §r4 第二輪 audit-verify（2026-11-04，audit-verify r4）
+
+**新增審計器**：`scripts/22_chain_drift_audit.py` — 數字漂移 + 引用斷鏈全掃（三層：data 產銷鏈／腳本硬編碼常數／文檔數字），內建偵測器自檢 5/5。
+
+**發現並更正 1 項結論級錯誤（Q2 原答錯）**：
+
+| 項 | 原答 | 證據 | 更正 |
+|:---|:---|:---|:---|
+| Q2「兩邊長同一公式」 | α=72° → **26.166371** | 實算 3-fold 式 α=72°（δ=真 δ3）→ **17.625419878°**；反解得 26.166371 所需 δ = **22.650937785°** ≈ `coldspot_delta5_oldaxis_deg` **22.650938146°**（差 **−3.6e−7**，6 位輸入精度內） | 原答依賴 **MR2 已否證之舊 5-fold 軸 δ5**。正解：α=72°（真 δ5=26.092793263299）→ **29.964923**；α=144° → **49.454559**。26.1664° 真身份 = `a5_nodes`（MR3 非真 orbit）之**圖論長邊** |
+
+**L2 池補 8 keys（原池缺口）**：`theta_72_from_d5_deg` 29.9649232268 · `theta_144_from_d5_deg` 49.4545592036 · `theta_72_from_d3_deg` 17.6254198780 · `delta_required_for_26166_at_72_deg` 22.6509377850 · `delta_req_minus_old_delta5_deg` −3.6e−7 · `required_delta_close_to_old_delta5` True · `group_angle_first_shell_deg`（8 值，與 §7 表逐位一致）· `theta_120_minus_obs_deg` 0.00001114448463（印證 `04:53` 之 0.00001114）。
+
+**審計器自身 4 bug（已修，含負控制）**：①L2 值係 mpmath **字串**，type 過濾致池空 ②`open(…,"w")` mode 捕獲取開引號 ⟹ writer 誤判 reader ③白名單用**字串前綴**⟹ 四捨五入截斷必然漏（`31.678679`→`31.6787` 第 7 字符已分岔）④L2 list 存為**字串形態**（`ast.literal_eval` 修）。
+
 **階段性收尾判定（2026-11-04）**：verdict 維持 `closed`（**唔降級**）；殘餘 2 項（MR6 🔴 **已判死**、MR7 🟡 **規格已備**）**全部落案並帶可觀測觸發器**。
 
 ## 驗證路徑
@@ -200,15 +214,16 @@ audit 35/35  PASS / 0 FAIL / 0 WARN（19 支 NN 全覆蓋；負控制 9 閘全�
 ### 1. 四數（本輪全鏈重跑，非引用舊輪）
 
 ```
-L1    19/19   byte-identical（scripts 01-10, 12-18, 20, 21 各跑兩次；11 豁免見下）
-L2    56 keys（50 derived + 6 input）+ 8/8 identities（mpmath dps=50）
-L3    56/56 claims ｜ A8a 38 已標註 / 0 未標註 ｜ 身份層 5/5（9 份 doc 全覆蓋）
-audit 55/55   PASS / 0 FAIL / 0 WARN（負控制 13 閘；20 支 NN 全覆蓋）
+L1    20/20   byte-identical（scripts 01-10, 12-18, 20, 21, 22 各跑兩次；零豁免）
+L2    64 keys（58 derived + 6 input）+ 8/8 identities（mpmath dps=50）
+L3    63/63 claims ｜ A8a 42 已標註 / 0 未標註 ｜ 身份層 5/5（9 份 doc 全覆蓋）
+audit 56/56   PASS / 0 FAIL / 0 WARN（負控制 13 閘；20 支 NN 全覆蓋）
+漂移  文檔未匹配 0 ｜ 腳本未匹配 1（L3 claim 期望字串本身）｜ 斷鏈 0 ｜ 缺檔 0
 ```
 
 **L1 豁免 1 支（A1f 閘記錄）**：`11_audit_fix_theta_field.py` 係一次性資料修正工具，其備份檔名含
 timestamp ⟹ 每次跑輸出不同 ⟹ 不滿足 byte-identical；其修正結果已由 `12_audit_independent.py` 覆蓋。
-**L1 分母 = 磁碟 20 − 豁免 1 = 19**（A1c 閘斷言兩側相等）。
+**L1 分母 = `scripts/` 全集 20（零豁免；`19` 審計器自身不入跑集）**（A1c 閘斷言兩側相等）。
 
 ### 2. 結論（只列最終式）
 

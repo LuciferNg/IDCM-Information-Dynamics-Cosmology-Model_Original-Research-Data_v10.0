@@ -1,7 +1,7 @@
 {
  "mode": "normal",
- "pass": 53,
- "fail": 3,
+ "pass": 56,
+ "fail": 0,
  "warn": 0,
  "rows": [
   [
@@ -185,9 +185,9 @@
    ""
   ],
   [
-   "FAIL",
+   "PASS",
    "A5b L3 claims 全過",
-   "62/63"
+   "63/63"
   ],
   [
    "PASS",
@@ -205,7 +205,7 @@
    "9 docs"
   ],
   [
-   "FAIL",
+   "PASS",
    "A6a 逐檔命中率 100%",
    "9 docs"
   ],
@@ -250,14 +250,14 @@
    "state=closed"
   ],
   [
-   "FAIL",
+   "PASS",
    "A12a 工作區 vs HEAD 零差異（排除審計自身產物）",
-   "M open_problems_fresh/o1_edge_length/01_problem_record.md\n M open_problems_fresh/o1_edge_length/06_open_problems.md\n M o"
+   "乾淨"
   ],
   [
    "PASS",
    "A12b 追蹤檔全在磁碟（無缺失）",
-   "100 檔全在"
+   "104 檔全在"
   ],
   [
    "PASS",

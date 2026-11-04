@@ -39,10 +39,11 @@
 詳見 `06_open_problems.md` §10；register `O1/MR1`–`O1/MR5`（全 closed）。
 
 ## 驗證（終態，全鏈重跑）
-- L1 19/19 byte-identical（11 豁免：一次性修正工具備份名含 timestamp ⟹ 非確定性）
-- L2 56 keys（50 derived + 6 input）+ 8/8 identities
-- L3 56/56 claims ｜ A8a 38/0 ｜ 身份層 5/5（9 份 doc）
-- audit 55/55 PASS（負控制 13 閘；20 支 NN 全覆蓋）
+- L1 20/20 byte-identical（零豁免）
+- L2 64 keys（58 derived + 6 input）+ 8/8 identities
+- L3 63/63 claims ｜ A8a 42/0 ｜ 身份層 5/5（9 份 doc）
+- audit 56/56 PASS（負控制 13 閘；20 支 NN 全覆蓋）
+- 漂移／斷鏈：文檔未匹配 0 ｜ 斷鏈 0 ｜ 缺檔 0（`22_chain_drift_audit.py`，偵測器自檢 5/5）
 
 ## 殘餘
 - **MR6** 🔴 **判死：37 個角距離無 IDCM 物理身份** —— 143 個事前指定無量綱池 × 6 種物理讀法 = 858 次檢驗，**真命中 0**；Null test 2000 次 p=1.0（median 0、max 2）⟹ 全部由 δ2/δ3/δ5 × 群元素階決定，純幾何量
