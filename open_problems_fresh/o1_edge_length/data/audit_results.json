@@ -1,7 +1,7 @@
 {
  "mode": "normal",
- "pass": 54,
- "fail": 1,
+ "pass": 55,
+ "fail": 0,
  "warn": 0,
  "rows": [
   [
@@ -245,9 +245,9 @@
    "state=closed"
   ],
   [
-   "FAIL",
+   "PASS",
    "A12a 工作區 vs HEAD 零差異（排除審計自身產物）",
-   "M open_problems_fresh/o1_edge_length/data/edge_formula.txt\n M open_problems_fresh/o1_edge_length/scripts/19_audit_verify"
+   "乾淨"
   ],
   [
    "PASS",
