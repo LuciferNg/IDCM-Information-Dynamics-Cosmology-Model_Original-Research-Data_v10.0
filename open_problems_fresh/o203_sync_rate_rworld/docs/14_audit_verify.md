@@ -114,3 +114,14 @@ N=44 特化: `Σcos² = 43/2`, `Σcos⁴ = 16`, `⟨cos⁴⟩ = 4/11 = B/L₅`, 
 | 4 | 數值 | `(46−44)/90 = 1/45`, `46/90 = 23/45`, `44/90 = 22/45` 全 EXACT | script 14 B8 |
 
 **教訓**: handoff 寫入 SESSION_START **唔等於** 入 register。審計必須同時掃 SESSION_START/problem_record 嘅 append 段 (`grep -n "移交\|handoff\|handed"`)，否則整條鏈會靜默斷開。
+
+---
+
+## 十、後續: OA 輪 (docs/17–20)
+
+本報告之四數 (300/300, 15 scripts) 係 audit-verify 輪嘅快照。之後 OA 攻堅輪新增
+`scripts/16–19` (54 checks: 16+16+12+10) ⟹ **現行全鏈 = 19 scripts, 354/354 PASS**,
+雙跑 byte-identical 19/19, driver clean, audit harness 21/21。
+
+OA1–OA4 全部裁定 (docs/17–20): 測度選擇定理 / CMB 峰形結構性排除 / g 符號規範 / g 算子身份。
+docs/16 更新為 **OA 0 / OB 7 / OC 10**。

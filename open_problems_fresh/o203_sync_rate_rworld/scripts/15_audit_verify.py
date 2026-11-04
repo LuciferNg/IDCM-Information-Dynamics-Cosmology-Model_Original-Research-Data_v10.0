@@ -187,6 +187,10 @@ COVER = {
     "11_crosscheck_promotion.py": ["09", "10"],
     "13_closeout_audit.py": ["08", "09", "10", "11", "12"],
     "14_allN_identity_audit.py": ["09", "10", "11"],
+    "16_oa1_measure_selection.py": ["17"],
+    "17_oa3_sign_gauge.py": ["18"],
+    "18_oa4_operator_g.py": ["19"],
+    "19_oa2_planck_doublet.py": ["20"],
 }
 covered = {d for v in COVER.values() for d in v}
 # docs/13..16 are audit/report artefacts: each states its own coverage basis explicitly

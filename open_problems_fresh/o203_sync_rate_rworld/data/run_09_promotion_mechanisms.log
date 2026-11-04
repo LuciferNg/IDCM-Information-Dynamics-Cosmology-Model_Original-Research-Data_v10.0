@@ -1,5 +1,3 @@
-/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o203_sync_rate_rworld/scripts/09_promotion_mechanisms.py:272: RuntimeWarning: overflow encountered in multiply
-  w = (bases[a] ** p1) * (bases[b] ** p2)
 ==========================================================================
 O203 S9 - c/45 dynamical promotion: mechanisms + exclusions
 ==========================================================================
@@ -94,6 +92,8 @@ O203 S9 - c/45 dynamical promotion: mechanisms + exclusions
         it cancels identically in every mean observable (O169 assembly law intact).
 
 === PART D: null control (discriminative power of the family test) ===
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o203_sync_rate_rworld/scripts/09_promotion_mechanisms.py:272: RuntimeWarning: overflow encountered in multiply
+  w = (bases[a] ** p1) * (bases[b] ** p2)
   random structural weights: 0/3000 land within 1% of 1/45  (p = 0.0000)
   [PASS] D1 null: random structural weights never hit 1/45 -> the enumeration IS discriminative
          p = 0.0000 (0/3000): weighted means of v_g cluster at 0.4-0.7, so landing on 0.0222 by chance is excluded at >99%

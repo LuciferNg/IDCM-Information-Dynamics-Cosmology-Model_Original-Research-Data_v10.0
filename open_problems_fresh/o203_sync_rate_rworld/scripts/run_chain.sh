@@ -35,6 +35,12 @@ run 09_promotion_mechanisms               09_promotion_mechanisms.py
 run 10_promotion_verdict                  10_promotion_verdict.py
 run 12_mode_splitting_channel             12_mode_splitting_channel.py
 
+echo "=== OA attacks (docs/16 OA1-OA4) ==="
+run 16_oa1_measure_selection              16_oa1_measure_selection.py
+run 17_oa3_sign_gauge                     17_oa3_sign_gauge.py
+run 18_oa4_operator_g                     18_oa4_operator_g.py
+run 19_oa2_planck_doublet                 19_oa2_planck_doublet.py
+
 echo "=== L2 independent re-derivation ==="
 run 11_crosscheck_promotion               11_crosscheck_promotion.py
 run 13_closeout_audit                     13_closeout_audit.py

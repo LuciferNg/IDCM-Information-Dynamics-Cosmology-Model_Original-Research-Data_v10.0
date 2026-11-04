@@ -1,0 +1,53 @@
+==============================================================================
+O203 S16 - OA1: measure-selection theorem for c/45 vs c/44
+==============================================================================
+
+=== T1: counting measure gives ZERO asymmetry ===
+  [PASS] T1 counting measure: n_even = n_odd = 22 -> asymmetry = 0 EXACT
+         n_even=22, n_odd=22, asym=0.0
+  [PASS] T1b hence NO counting-measure drift exists at any order-1 statistic
+         the drift c/45 cannot be a per-mode counting quantity at all
+
+=== T2: spectral measure gives the asymmetry 2 ===
+  [PASS] T2 E - O = 2 = gamma_22 = mu^2 EXACT
+         E=46.0, O=44.0, E-O=2.0, gamma_22=2.0
+  [PASS] T2b C_energy = (E-O)/Sg = 2/90 = 1/45 EXACT
+         0.0222222222222222
+
+=== T3: boundary term ===
+  [PASS] T3 sum_{k=1..N} cos(pi k/N) = -1 (exact, half-period sum)
+         sum = -1.0
+  [PASS] T3b therefore Sigma_gamma = 2N - 2*sum cos = 2(N+1) = 90
+         Sg = 90.0
+  [PASS] T3c ratio Sigma_gamma/(2N) = (2N+2)/(2N) = 1 + 1/N = 45/44
+         1.02272727272727  = 1 + 0.0227272727273
+  [PASS] T3d the 2.27% gap is exactly the half-spectrum boundary term mu^2/(2N)
+         = gamma_22/(2N_d) = 1/44
+
+=== T4: numerator mismatch (the decisive point) ===
+  drift   = (E-O)/Sg       numerator = 2  (Z2 charge asymmetry)
+  writing = 1/N            numerator = 1  (one write per mode per cycle)
+  [PASS] T4 the two rates share NO numerator: 2 vs 1
+         so c/45 and c/44 are not two measurements of one quantity
+  [PASS] T4b their ratio 45/44 is a ratio of NORMALISATIONS, not a discrepancy
+  [PASS] T4c if one insists on the same numerator over the mode count, one gets 2/44 = 1/22, NOT 1/44
+         2/N = 0.04545454545; c/44 is 1/N, a different object (numerator 1)
+
+=== T5: measure scan -- which weights reproduce 1/45? ===
+  f=1 (counting)       asymmetry = 0.0
+  f=gamma (charge)     asymmetry = 0.0222222222222
+  f=gamma^2            asymmetry = 0.0294117647059
+  f=sqrt(gamma)        asymmetry = 0.0172256556941
+  f=1/gamma            asymmetry = -0.499612703331
+  [PASS] T5 only f = gamma (the conserved charge) gives 1/45; all others differ
+         hits = ['f=gamma (charge)']
+  [PASS] T5b counting measure (f=1) gives exactly 0 -- confirms T1
+
+=== T6: verdict ===
+  [PASS] T6 OA1 answered: no dynamical connection is needed -- the two rates are different functors
+         drift = charge-weighted spectral average (denominator FORCED to Tr(gamma) by conservation); writing = per-mode count (denominator 2N); the 2.27% is the half-spectrum boundary term
+  [PASS] T6b the counting-measure drift is exactly zero, so c/44 can never be a drift
+  [PASS] T6c residual: why O7's writing normalises per mode is an O7 input, not an O203 gap
+         => hand back to O7 if O7 wants it derived
+
+RESULT: 16/16 PASS

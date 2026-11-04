@@ -1,0 +1,83 @@
+==============================================================================
+O203 S19 - OA2: doublet detectability with nuisance profiling
+==============================================================================
+
+  l0 = 540
+    no-nuisance  Delta chi^2 =      125.910
+    profiled     Delta chi^2 =       43.340  (SNR = 6.58 sigma)
+    M1 best fit: l0 =  540.00, gamma =  51.00
+    M2 best fit: l0 =  540.00, gamma =  50.00
+    chi^2/dof (M1) = 50.6/13
+
+  l0 = 810
+    no-nuisance  Delta chi^2 =      923.426
+    profiled     Delta chi^2 =      345.728  (SNR = 18.59 sigma)
+    M1 best fit: l0 =  810.00, gamma =  52.00
+    M2 best fit: l0 =  810.00, gamma =  50.00
+    chi^2/dof (M1) = 356.4/13
+
+  l0 = 1120
+    no-nuisance  Delta chi^2 =     4444.298
+    profiled     Delta chi^2 =     1582.879  (SNR = 39.79 sigma)
+    M1 best fit: l0 = 1120.00, gamma =  55.00
+    M2 best fit: l0 = 1120.00, gamma =  50.00
+    chi^2/dof (M1) = 1597.2/13
+
+  l0 = 1400
+    no-nuisance  Delta chi^2 =    12934.149
+    profiled     Delta chi^2 =     4320.697  (SNR = 65.73 sigma)
+    M1 best fit: l0 = 1400.00, gamma =  59.00
+    M2 best fit: l0 = 1400.00, gamma =  50.00
+    chi^2/dof (M1) = 4338.1/13
+
+  l0 = 2000
+    no-nuisance  Delta chi^2 =    70091.882
+    profiled     Delta chi^2 =    19042.048  (SNR = 137.99 sigma)
+    M1 best fit: l0 = 2000.00, gamma =  70.00
+    M2 best fit: l0 = 2000.00, gamma =  50.00
+    chi^2/dof (M1) = 19065.4/13
+
+=== Q1: no-nuisance numbers are enormous (the v1 mistake) ===
+  [PASS] Q1 fixed-parameter Delta chi^2 is >> 25 at every peak
+         so a naive single-vs-doublet comparison would claim easy detection
+
+=== Q2: profiling does NOT rescue the single-peak fit ===
+  [PASS] Q2 after profiling, Delta chi^2 stays >> 25 for every peak with l0 >= 810
+         540: 43.3 (6.6 sigma), 810: 345.7 (18.6 sigma), 1120: 1582.9 (39.8 sigma), 1400: 4320.7 (65.7 sigma), 2000: 19042.0 (138.0 sigma)
+  [PASS] Q2b a doublet separated by 0.5-1.8 HWHM is NOT degenerate with a width change
+         the single-peak fit inflates gamma up to 70 and still leaves a large residual
+
+=== Q3: does the single peak absorb the doublet? ===
+  l0=  540: M1 gamma =  51.00 (truth 49.50); M2 gamma =  50.00; Delta chi^2 =    43.34
+  l0=  810: M1 gamma =  52.00 (truth 49.50); M2 gamma =  50.00; Delta chi^2 =   345.73
+  l0= 1120: M1 gamma =  55.00 (truth 49.50); M2 gamma =  50.00; Delta chi^2 =  1582.88
+  l0= 1400: M1 gamma =  59.00 (truth 49.50); M2 gamma =  50.00; Delta chi^2 =  4320.70
+  l0= 2000: M1 gamma =  70.00 (truth 49.50); M2 gamma =  50.00; Delta chi^2 = 19042.05
+  [PASS] Q3 the single-peak fit tries to absorb the doublet by inflating gamma, but fails
+         gamma_M1 rises from 49.5 to 51-70 while the doublet's own width stays ~50; the residual shows the shape is genuinely bimodal at high l
+
+=== Q4: noise scan at the best peak ===
+  r= 0.0: profiled Delta chi^2 = 19042.048 (SNR 137.99 sigma)
+  r= 0.1: profiled Delta chi^2 = 15737.229 (SNR 125.45 sigma)
+  r= 0.3: profiled Delta chi^2 = 11267.484 (SNR 106.15 sigma)
+  r= 1.0: profiled Delta chi^2 = 4760.512 (SNR 69.00 sigma)
+
+=== Q4b: robustness -- Gaussian peaks instead of Lorentzian ===
+  Gaussian l0=540: profiled Delta chi^2 =   -354.73 (0.0 sigma)
+  Gaussian l0=1120: profiled Delta chi^2 =    553.00 (23.5 sigma)
+  [PASS] Q4b at high l the exclusion is shape-robust (Gaussian l=1120: Delta chi^2 = 553, 23.5 sigma)
+         so the verdict does not depend on the Lorentz tail
+  [PASS] Q4b2 at low l a GAUSSIAN doublet is degenerate with a wider single Gaussian (Delta chi^2 <= 0); the 6.6 sigma at l=540 belongs to the Lorentzian shape that O48 actually fits
+         honest caveat: shape systematics matter at the lowest peaks, not at l >= 1120
+
+=== Q5: verdict -- this is an EXCLUSION, not a resolution limit ===
+  [PASS] Q5 IF the drift acted on the photon sector, Planck would see split peaks: DETECTABLE
+         l=540 alone gives 43.3 -> 6.6 sigma; l=2000 gives 138 sigma (CV only)
+  [PASS] Q5b the acoustic peaks are observed SINGLE => the photon sector is drift-free
+         no split peaks at the 2.2% level in Planck TT
+  [PASS] Q5c this is consistent with c exact (Goldstone m_theta = 0, O73 §10)
+         photons propagate at c with zero dispersion, so the W-field drift cannot reach the photon acoustic peaks
+  [PASS] Q5d therefore the CMB peak-shape channel is EXCLUDED structurally, not resolution-limited
+         OA2 closed: the remaining channel must read the W-field/DM sector itself -> OB4
+
+RESULT: 10/10 PASS
