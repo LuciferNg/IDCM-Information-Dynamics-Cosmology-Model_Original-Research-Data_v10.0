@@ -22,17 +22,23 @@
 
 ```
 專案: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/
-scripts/  # 02-28 (28_double_verification.py = 全量雙重驗證, 26/26 PASS)
-data/     # a5_nodes.txt (60 節點), anchored_coloring.txt, frustration_edges.txt (32),
-          # smica_smoothed.txt (節點 -134.2μK), smica_permutation.txt (p=0.0186, z=-3.25)
-docs/     # 03_first_results, 15_complete_record, 16-21 各階段, 22_complete_summary, 23_edge_closure_integration
+scripts/  # 02-38 (28 = 舊 orbit 雙重驗證; 32-38 = 2026-11-04 真 orbit 審計/重推)
+data/     # a5_nodes.txt (舊, 錯 orbit — 只作歷史), a5_nodes_true.txt (真 A₅ orbit),
+          # a5_true_graph_analysis.txt, smica_true_orbit_stats.txt, optimal_coloring_stats.txt,
+          # aa3_aa4_structure.txt, truncated_dodeca_*.obj
+docs/     # 03,15-23 (歷史, 已加降級標記), 24 (2026-10-20 audit), 25, 26, 27 (真 orbit 審計),
+          # 28 (handoff outbox), 29 (開放問題), 30 (重推結果)
 
-SMICA map (Planck 2018 R3.00 full, 2.01GB): /home/wsl/.hermes/cache/scratch/planck_smica/smica.fits
-  scripts hardcode /tmp/smica2.fits — 跑前 symlink/copy, WSL 重啟會清 /tmp
-冷斑: (209°, -57°) ICRS (48.30°, -20.44°), R8=4.17°, FWHM 平滑
-振幅: RMS=ε⁵/8=1.1007e-5, 冷斑=5ε⁵/8=5.5035e-5 (-150μK, SMICA -134.2μK)
-常數: ε=φ⁻¹/4, φ=(1+√5)/2, FWHM→σ: σ=FWHM/(2√(2ln2)), 閾值 28°
-統計: 排列 p=0.0186 (1.98σ), 隨機著色 z=-3.25σ, 邊長 z=-0.52σ, 錨點唯一 node0/57
+SMICA map: open_problems_fresh/o26_node57_region/data/smica_iqu_2048.fits (2,013,312,960 B)
+  scripts 用 os.environ['SMICA_MAP'], fallback /tmp/smica2.fits
+  export SMICA_MAP=<上述路徑>  (WSL 重啟唔會斷)
+冷斑: (209°, -57°) ICRS (48.30°, -20.44°), R8=4.17° FWHM 平滑
+真 orbit: 60 點, δ3 單值 15.108512871°; 圖 = truncated dodecahedron (60v/90e/32f, degree 3)
+邊: 19.468175°=2δ2 ×30 + 26.091352°=arccos((3cos²δ3−1)/2) ×60
+阻挫: 最優 max-cut 20 (=20Δ), 冷30/熱30; BFS 貪心 24
+統計: 冷斑節點 0 = -134.19 μK; 最優著色 p=0.3419, z=-0.77σ (無顯著)
+常數: ε=φ⁻¹/4, φ=(1+√5)/2, FWHM→σ: σ=FWHM/(2√(2ln2))
+⚠️ RMS=ε⁵/8 只喺 14.5669° 平滑成立 (Planck 全天空差 3.69×) — docs/26
 ```
 
 ## 啟動 Prompt（複製做第一條訊息）

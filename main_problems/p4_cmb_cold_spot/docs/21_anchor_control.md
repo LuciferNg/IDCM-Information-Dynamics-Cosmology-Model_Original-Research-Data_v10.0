@@ -1,5 +1,15 @@
 # 錨點對照測試 — 冷斑錨定唯一性驗證
 
+> ## ⚠️ 降級標記（2026-11-04，append-only）
+>
+> 本檔所用 `data/a5_nodes.txt` 已證**非真 A₅ orbit**（錯 5-fold 軸；δ3 有 4 群）。
+> 真 orbit = `data/a5_nodes_true.txt`；真圖 = **truncated dodecahedron**（60v/90e/32f = 20Δ+12十邊形，degree 3），
+> **唔係** Rhombicosidodecahedron（60v/120e/62f）。
+> 因此本檔任何建基於「120 邊 / degree 4 / 20Δ+30□+12⬠ / 阻挫 32 / z=−3.25σ / 錨點 0 唯一」
+> 之結論，均須以 `docs/27_true_orbit_audit.md` + `docs/30_rebuild_results.md` 為準。
+> 原文保留作歷史（append-only 紀律）。
+
+
 ## 文檔資訊
 
 | 項目 | 內容 |
