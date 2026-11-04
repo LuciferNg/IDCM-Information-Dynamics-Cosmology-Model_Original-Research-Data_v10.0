@@ -1,5 +1,18 @@
 # 32 — KILLER TEST：真圖參數係「對應 CMB」定「純數學」？
 
+> ## 🔴 本文件已作廢（2026-11-05，append-only）
+>
+> 調律者指出：**IDCM 選圖 = Rhombicosidodecahedron + 手性偏轉，並非「A₅ 任意 orbit」**。
+> 本文件用「A₅ 群 + 隨機種子」作 null，測錯命題；且把 `a5_nodes`（實為 RID）
+> 誤判為「非真 A₅ orbit」並換成 truncated dodecahedron。
+>
+> 正確分析見 **`docs/34_rid_correction.md`**：
+> `a5_nodes` 實測 = RID（60v/120e/62f, degree 4, χ=2）；
+> BFS 錨定著色 阻挫 |ΔT| 34.48 vs 正常 53.12（Δ=+18.64），
+> 打亂溫度重跑同流程 null（−0.61±7.39）→ **p = 0.0050（2.6σ）**。
+>
+> 本文所有「無信號 / 純數學 / 12% 同構」結論**不得引用**。原文保留作方法學檢討。
+
 ## 狀態: 🔴 答案 = 冇任何一個參數真實對應 CMB；全部係「A₅ 群 × 任意種子方向」連續族之輸出
 
 日期 2026-11-04 · scripts/41_killer_test.py · 全域 A₅ null（100 隨機種子）
