@@ -1,6 +1,18 @@
 # P4 — cmb_cold_spot（CMB 大冷斑：拓撲干涉節點）
 
-## 狀態: 🔴 部分撤回（2026-11-04 上游 orbit 審計）— 2 階段 🟢 / 1 階段 🟡 / 4 階段 🔴
+## 狀態: ⚫ **已結案 — 負結果**（2026-11-04；register `P4` verdict = negative）
+
+**假說判詞**：A₅ 60 節點圖像（冷斑 = A₅ 拓撲干涉節點）**否證**。
+Planck 11 項大尺度異常命中 **0/11**；A₅ 31 條對稱軸 vs 6 個異常方向全不顯著（最小 44.7%）；
+A₅ 群自生成 null 下圖拓撲可變（30/60/90/120 邊，與冷斑同構僅 12/100）；
+節點溫度統計 p = 0.475。詳見 `docs/33_cmb_observational_position.md`。
+
+**保留資產**（觀測事實／方法，與假說成敗無關）：冷斑 (209°,−57°)、−134.19 μK、R8=4.17°、
+SMICA 處理鏈（8 支 script 可重現）、Planck 全天空 RMS 4.064463×10⁻⁵。
+
+**移交**：後續 CMB 大尺度異常研究已於 **v11 開 M17**
+（`../IDCM-v11.0--Reality-Architecture/main_problems/m17_cmb_large_scale_anomalies/`）
+—— 由觀測異常清單出發，唔再由 A₅ 群往觀測套。跨版本只作文字引用，唔經 register handoff。
 
 **IDCM v10.0 對 CMB 大冷斑 (209°, −57°) 嘅解釋**：冷斑唔係 5σ 高斯統計 tail，而係
 A₅ 60 節點網格嘅拓撲干涉節點 — 位置、尺度由 K_Chain/Lucas/Fibonacci 結構碼鎖定。
