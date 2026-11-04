@@ -14,7 +14,7 @@ import os, math
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATADIR = os.path.join(os.path.dirname(HERE), "data")
-SMICA = "/home/wsl/.hermes/cache/scratch/planck_smica/smica.fits"
+SMICA = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/data/maps/smica2.fits"
 CROSSMAP = os.path.join(DATADIR, "cross_map_validation.txt")
 F7 = (0.2, -37.9)
 F6 = (157.8, -70.3)

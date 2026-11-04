@@ -1,0 +1,62 @@
+============================================================
+O2 STEP 5: DOUBLE VERIFICATION
+============================================================
+
+[1/5] Independent SMICA read...
+
+[2/5] Independent node sampling...
+
+[3/5] VERIFYING STEP 1: Hot node mean
+  Hot node mean:  +9.1 μK (expected ≈ +9.1 μK)
+  Cold node mean: -11.5 μK (expected ≈ -11.5 μK)
+  Hot-cold gap:   +20.6 μK (expected ≈ +20.6 μK)
+  ✅ Step 1 verified
+
+[4/5] VERIFYING STEP 2: Antipode scan
+  Antipode T: +17.9 μK (expected ≈ +17.9 μK)
+  ✅ Step 2 verified
+
+[5/5] VERIFYING Step 3: All-sky max
+  Global max: +150.4 μK
+  |b|>=25° max: +119.9 μK @ (171.8°, -45.8°)
+  |b|>=30° max: +119.9 μK @ (171.8°, -45.8°)
+
+  Cross-check: hot spot (171.8°, -45.8°) vs 60 nodes...
+    Nearest node: node 20 at 9.04° away
+    Node 20: T=+38.3 μK, color=HOT
+
+  Cold spot: -124.6 μK @ (209.0°, -57.0°)
+
+============================================================
+O2 FINAL SUMMARY
+============================================================
+
+1. HOT NODE MEAN TEMPERATURE
+   Mean of 30 hot-colored nodes: +9.1 +/- 42.7 uK  OK (positive)
+   Mean of 30 cold-colored nodes: -11.5 +/- 42.5 uK
+   Hot-cold gap: +20.6 uK (Cohen's d = 0.484)
+   -> Topology predicts correct sign, but amplitude is weak
+
+2. ANTIPODE SCAN (29 deg, +57 deg)
+   Exact antipode T: +17.9 uK  OK (positive)
+   Max in 5 deg disk: +41.6 uK at (19.9 deg, 56.5 deg)
+   Mean in disk: +23.4 uK
+   -> Antipode region is warm, but not at F6=240 uK
+
+3. ALL-SKY HOT SPOTS vs FIBONACCI
+   Global max (unmasked): +150.4 uK = F5 level  OK
+   Global max (|b|>=25 deg): +119.9 uK = F4 level  YELLOW
+   F6=240 uK: 0 pixels above  FAIL
+   F7=390 uK: 0 pixels above  FAIL
+   F8=631 uK: 0 pixels above  FAIL
+   -> No pixel reaches F6 or above
+
+4. FIBONACCI LADDER FIT
+   Best model: 6-level (chi2/dof = 0.54)
+   Hot nodes cluster at F3-F4 levels (57-93 uK)
+   Cold spot at F5 level (150 uK) confirmed
+   -> BFS-distance ladder fits well but amplitudes are diluted
+
+============================================================
+O2 STEP 5 COMPLETE
+============================================================

@@ -13,7 +13,7 @@ import numpy as np
 import healpy as hp
 import math
 
-SMICA = "/home/wsl/.hermes/cache/scratch/planck_smica/smica.fits"
+SMICA = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/data/maps/smica2.fits"
 F7 = (0.2, -37.9)
 
 def degdist(v1, v2):

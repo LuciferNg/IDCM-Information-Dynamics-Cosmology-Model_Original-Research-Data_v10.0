@@ -1,0 +1,72 @@
+============================================================
+O2 STEP 3: ALL-SKY HOT SPOT SEARCH
+============================================================
+
+[1/5] Reading SMICA...
+  NSIDE = 2048
+  Smoothed map: min=-172.7 μK, max=+150.4 μK, std=42.2 μK
+
+[2/5] All-sky maximum temperature
+  Global maximum: +150.4 μK at (l, b) = (263.98°, -19.93°)
+
+  Top 20 hottest pixels:
+    # 1:  +150.4 μK  at (l= 263.98°, b= -19.93°)
+    # 2:  +150.4 μK  at (l= 264.00°, b= -19.95°)
+    # 3:  +150.4 μK  at (l= 264.00°, b= -19.91°)
+    # 4:  +150.4 μK  at (l= 264.02°, b= -19.93°)
+    # 5:  +150.4 μK  at (l= 263.96°, b= -19.95°)
+    # 6:  +150.4 μK  at (l= 263.98°, b= -19.97°)
+    # 7:  +150.4 μK  at (l= 263.96°, b= -19.91°)
+    # 8:  +150.4 μK  at (l= 263.98°, b= -19.89°)
+    # 9:  +150.4 μK  at (l= 264.02°, b= -19.97°)
+    #10:  +150.4 μK  at (l= 263.94°, b= -19.93°)
+    #11:  +150.4 μK  at (l= 264.02°, b= -19.89°)
+    #12:  +150.4 μK  at (l= 264.05°, b= -19.91°)
+    #13:  +150.4 μK  at (l= 264.05°, b= -19.95°)
+    #14:  +150.4 μK  at (l= 264.00°, b= -19.99°)
+    #15:  +150.4 μK  at (l= 263.94°, b= -19.97°)
+    #16:  +150.4 μK  at (l= 263.96°, b= -19.99°)
+    #17:  +150.4 μK  at (l= 264.00°, b= -19.87°)
+    #18:  +150.4 μK  at (l= 263.94°, b= -19.89°)
+    #19:  +150.4 μK  at (l= 263.91°, b= -19.95°)
+    #20:  +150.4 μK  at (l= 264.07°, b= -19.93°)
+
+[3/5] Connected-component hot spot analysis
+  Threshold >  20 μK: 16,304,095 pixels, 48242 hot spots
+  Threshold >  30 μK: 12,221,307 pixels, 42090 hot spots
+  Threshold >  40 μK: 8,638,982 pixels, 35567 hot spots
+  Threshold >  50 μK: 5,789,649 pixels, 26951 hot spots
+  Threshold >  60 μK: 3,504,043 pixels, 20129 hot spots
+  Threshold >  80 μK: 1,068,189 pixels, 7669 hot spots
+  Threshold > 100 μK:  305,692 pixels, 2796 hot spots
+  Threshold > 120 μK:   37,302 pixels,  373 hot spots
+  Threshold > 150 μK:      350 pixels,   30 hot spots
+
+[4/5] Fibonacci comparison
+  Global maximum: +150.4 μK
+  F₅     = 150 μK  →  ✅  max/ratio = 1.003
+  F₆     = 240 μK  →  ❌  max/ratio = 0.627
+  F₇     = 390 μK  →  ❌  max/ratio = 0.386
+  F₈     = 631 μK  →  ❌  max/ratio = 0.238
+
+[5/5] Does ANY pixel reach Fibonacci levels?
+  F₅ = 150 μK:      350 pixels above, brightest = +150.4 μK @ (264.0°, -19.9°)
+  F₆ = 240 μK: ❌ 0 pixels above. Closest approach = +150.4 μK (deficit = 90 μK)
+  F₇ = 390 μK: ❌ 0 pixels above. Closest approach = +150.4 μK (deficit = 240 μK)
+  F₈ = 631 μK: ❌ 0 pixels above. Closest approach = +150.4 μK (deficit = 481 μK)
+
+  Sky mean = -0.0 μK, sky std = 42.2 μK
+  Max is 3.56 σ above mean
+  Cold spot is -2.95 σ below mean
+
+[5b/5] Galactic plane mask robustness
+  |b|>=20°:  max= +150.4 μK @ ( 263.98°, -20.01°)  deficit to F₆ = 90 μK
+  |b|>=25°:  max= +119.9 μK @ ( 171.77°, -45.83°)  deficit to F₆ = 120 μK
+  |b|>=30°:  max= +119.9 μK @ ( 171.77°, -45.83°)  deficit to F₆ = 120 μK
+  |b|>=40°:  max= +119.9 μK @ ( 171.77°, -45.83°)  deficit to F₆ = 120 μK
+  |b|>=50°:  max= +115.2 μK @ ( 181.26°, -54.34°)  deficit to F₆ = 125 μK
+
+✅ Saved: data/allsky_hotspots.txt
+============================================================
+O2 STEP 3 COMPLETE
+============================================================

@@ -1,0 +1,20 @@
+======================================================================
+O2 STEP 9: CROSS-MAP VALIDATION (SMICA × NILC × Commander)
+======================================================================
+
+[1/4] Loading maps...
+  SMICA loaded: NSIDE=2048
+  NILC loaded: NSIDE=2048
+  Commander loaded: NSIDE=2048, RING
+
+[2/4] Cross-validation at multiple scales...
+  NOTE: Commander raw values are consistent with SMICA (F6 hot: 428 vs 408 uK)
+  But smoothing+remove_dipole interacts differently with Commander's large-scale structure.
+  Showing BOTH raw and smoothed values for Commander.
+
+  Scale                        Position       SMICA        NILC   Commander  
+  ---------------------------------------------------------------------------
+   0.0°       F₆ hot spot (157.8,-70.3)     +407.5     +415.4     +428.0  
+   0.0°         F₇ hot spot (0.2,-37.9)     +406.7     +410.7     +404.9  
+   0.0°             Cold spot (209,-57)     -283.3     -288.7     -293.7  
+   0.5°       F₆ hot spot (157.8,-70.3)     +337.0  

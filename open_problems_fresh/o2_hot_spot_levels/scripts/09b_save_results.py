@@ -10,10 +10,10 @@ import numpy as np
 import healpy as hp
 import os
 
-SMICA = '/tmp/smica2.fits'
-NILC = '/tmp/nilc.fits'
-COMMANDER = '/tmp/commander.fits'
-OUTDIR = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o2_hot_spot_levels/data'
+SMICA = '/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/data/maps/smica2.fits'
+NILC = '/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/data/maps/nilc.fits'
+COMMANDER = '/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/data/maps/commander.fits'
+OUTDIR = '/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/data'
 os.makedirs(OUTDIR, exist_ok=True)
 
 print("O2 STEP 9b: SAVING CROSS-MAP RESULTS")
@@ -70,7 +70,7 @@ with open(os.path.join(OUTDIR, 'cross_map_validation.txt'), 'w') as f:
     print("Computing 60-node correlation...")
     from astropy.coordinates import SkyCoord
     import astropy.units as u
-    NODES = '/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt'
+    NODES = '/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt'
     nodes_radec = np.loadtxt(NODES)
     sc = SkyCoord(ra=nodes_radec[:,0]*u.deg, dec=nodes_radec[:,1]*u.deg, frame='icrs')
     gal = sc.galactic

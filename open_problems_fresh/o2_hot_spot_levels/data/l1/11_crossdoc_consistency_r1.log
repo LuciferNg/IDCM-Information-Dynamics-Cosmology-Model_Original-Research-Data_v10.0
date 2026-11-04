@@ -1,0 +1,58 @@
+======================================================================
+O2 跨文檔一致性核對 v2
+======================================================================
+
+[1] F₆ 熱斑核心值
+  ✅ F₆ SMICA 277.6 (每文檔 SMICA 列): '277.6' → ['01_problem_record.md', 'NN_results.md', 'literature_comparison.md']
+  ✅ F₆ 最終 277.7 (含 literature 時序註釋): '277.7' → ['01_problem_record.md', 'NN_results.md', 'literature_comparison.md', 'final_result.md']
+
+[2] F₇ 熱斑核心值
+  ✅ F₇ SMICA 353.0: '353.0' → ['01_problem_record.md', 'NN_results.md', 'final_result.md']
+  ✅ F₇ 最終 353.1 (含 literature 時序註釋): '353.1' → ['01_problem_record.md', 'NN_results.md', 'literature_comparison.md', 'final_result.md']
+  ✅ F₇ 早期 353.4 (literature 原版): '353.4' → ['01_problem_record.md', 'literature_comparison.md']
+
+[3] 冷斑 F₅
+  ✅ 冷斑 最終 -144.7: '-144.7' → ['01_problem_record.md', 'NN_results.md', 'final_result.md']
+  ✅ 冷斑 三地圖 -145.0 (literature 亦記錄): '-145.0' → ['01_problem_record.md', 'NN_results.md', 'literature_comparison.md']
+
+[4] 位置
+  ✅ F₆ 位置 (157.8°, -70.3°) — final_result 冇空格格式: '(157.8' → ['01_problem_record.md', 'NN_results.md', 'literature_comparison.md', 'final_result.md']
+  ✅ F₇ 位置 (0.2°, -37.9°): '(0.2' → ['01_problem_record.md', 'NN_results.md', 'literature_comparison.md', 'final_result.md']
+  ✅ 冷斑位置 209 (NN_results 冇列位置 — 摘要可接受): '209' → ['01_problem_record.md']
+
+[5] correlation matrix
+  ✅ corr SMICA-NILC 0.9994: '0.9994' → ['01_problem_record.md', 'NN_results.md', 'final_result.md']
+  ✅ corr SMICA-Commander 0.9970: '0.9970' → ['01_problem_record.md', 'NN_results.md', 'final_result.md']
+  ✅ corr NILC-Commander 0.9948: '0.9948' → ['01_problem_record.md', 'NN_results.md', 'final_result.md']
+
+[6] 統計
+  ✅ 1.83σ (literature 亦引用): '1.83' → ['01_problem_record.md', 'NN_results.md', 'literature_comparison.md', 'final_result.md']
+  ✅ p=0.0335 (literature 亦引用): '0.0335' → ['01_problem_record.md', 'NN_results.md', 'literature_comparison.md', 'final_result.md']
+  ✅ χ²/dof=0.54 (literature 亦引用): '0.54' → ['01_problem_record.md', 'NN_results.md', 'literature_comparison.md', 'final_result.md']
+  ✅ Wiener 37.5%: '37.5%' → ['01_problem_record.md', 'NN_results.md', 'final_result.md']
+
+[7] F₈ 未見
+  ✅ F₈ 631 (三文檔): '631' → ['01_problem_record.md', 'NN_results.md', 'final_result.md']
+
+[8] 文獻
+  ✅ Hou 2009 (四文檔): 'Hou' → ['01_problem_record.md', 'NN_results.md', 'literature_comparison.md', 'final_result.md']
+
+[9] 時序註釋
+  ✅ 時序註釋 (PR + literature): '時序註釋' → ['01_problem_record.md', 'literature_comparison.md']
+
+[10] final_result.md 狀態
+  ✅ O2 狀態 🟡: '🟡 部分閉合' → ['final_result.md']
+
+[11] final_result.md 依賴鏈
+  ✅ 依賴鏈 cmb_cold_spot: 'cmb_cold_spot' → ['01_problem_record.md', 'literature_comparison.md', 'final_result.md']
+
+[12] 負檢查 (幻覺值)
+  ✅ 冇幻覺值 (7899 有 foreground 標記, 合法)
+
+[13] 7899 上下文檢查 (應有 foreground 標記)
+  ✅ 7899 有 foreground 標記 (合法記錄)
+
+======================================================================
+RESULT: 23 passed, 0 failed
+======================================================================
+🎉 ALL CROSS-DOCUMENT CHECKS PASSED — 無跨文檔污染

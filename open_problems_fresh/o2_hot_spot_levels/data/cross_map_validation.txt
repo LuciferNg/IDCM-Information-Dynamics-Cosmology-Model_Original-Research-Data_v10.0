@@ -4,9 +4,9 @@
 
 # Key positions (T in uK)
 # 0.0deg raw
-0.0 F6_hotspot SMICA=407.5 NILC=415.4 Commander=428.0 
-0.0 F7_hotspot SMICA=406.7 NILC=410.7 Commander=404.9 
-0.0 Cold_spot SMICA=-283.3 NILC=-288.7 Commander=-293.7 
+0.0 F6_hotspot SMICA=407.5 NILC=412.0 Commander=427.0 
+0.0 F7_hotspot SMICA=406.7 NILC=410.8 Commander=404.3 
+0.0 Cold_spot SMICA=-283.3 NILC=-290.4 Commander=-293.9 
 # 0.5deg smoothed
 0.5 F6_hotspot SMICA=337.0 NILC=337.8 Commander=337.8 
 0.5 F7_hotspot SMICA=353.0 NILC=353.1 Commander=353.2 
@@ -29,18 +29,6 @@
 5.0 Cold_spot SMICA=-124.6 NILC=-124.5 Commander=-123.8 
 
 # 60-node correlation matrix (3 deg smoothing)
-corr_SMICA_SMICA 1.0000
-corr_SMICA_NILC 0.9994
-corr_SMICA_Commander 0.9970
-corr_NILC_SMICA 0.9994
-corr_NILC_NILC 1.0000
-corr_NILC_Commander 0.9948
-corr_Commander_SMICA 0.9970
-corr_Commander_NILC 0.9948
-corr_Commander_Commander 1.0000
-rr_NILC_SMICA 0.9994
-corr_NILC_NILC 1.0000
-corr_NILC_Commander 0.5838
-corr_Commander_SMICA 0.5864
-corr_Commander_NILC 0.5838
-corr_Commander_Commander 1.0000
+corr_SMICA_NILC 0.999400
+corr_SMICA_Commander 0.996987
+corr_NILC_Commander 0.994775

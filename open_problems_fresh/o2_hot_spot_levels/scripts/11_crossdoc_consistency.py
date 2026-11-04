@@ -50,7 +50,9 @@ check("F₆ SMICA 277.6 (每文檔 SMICA 列)", "277.6", [PR, NN, LIT], [FIN])
 check("F₆ 最終 277.7 (含 literature 時序註釋)", "277.7", [PR, NN, FIN, LIT])
 
 print("\n[2] F₇ 熱斑核心值")
-check("F₇ SMICA 353.0", "353.0", [PR, NN], [LIT, FIN])
+# ★ 2026-11-04 修正: final_result T1 表合法列三地圖值 353.0/353.1/353.2
+#   ⟹ FIN 唔應入禁區；literature_comparison 原文 353.4 才是真禁區
+check("F₇ SMICA 353.0", "353.0", [PR, NN, FIN], [LIT])
 check("F₇ 最終 353.1 (含 literature 時序註釋)", "353.1", [PR, NN, FIN, LIT])
 check("F₇ 早期 353.4 (literature 原版)", "353.4", [PR, LIT], [FIN])
 

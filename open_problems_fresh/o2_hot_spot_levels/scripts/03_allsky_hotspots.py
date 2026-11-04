@@ -13,8 +13,8 @@ import healpy as hp
 from scipy import ndimage
 import sys, os
 
-SMICA = '/tmp/smica2.fits'
-OUTDIR = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o2_hot_spot_levels/data'
+SMICA = '/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/data/maps/smica2.fits'
+OUTDIR = '/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/data'
 os.makedirs(OUTDIR, exist_ok=True)
 
 FWHM_DEG = 5.0

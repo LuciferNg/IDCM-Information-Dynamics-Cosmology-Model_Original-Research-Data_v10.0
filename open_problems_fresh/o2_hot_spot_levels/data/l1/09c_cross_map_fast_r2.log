@@ -1,0 +1,47 @@
+======================================================================
+O2 09c: CROSS-MAP VALIDATION (fast, alm-based)
+======================================================================
+
+[1/4] Reading 3 maps...
+  SMICA: nside=2048 npix=50331648
+  NILC: nside=2048 npix=50331648
+  Commander: nside=2048 npix=50331648
+
+[2/4] map2alm (one SHT per map)...
+  SMICA: alm done
+  NILC: alm done
+  Commander: alm done
+
+[3/4] Per-scale temperatures...
+  Scale 0.0 (0.0deg raw)
+    F6_hotspot: SMICA=407.5  NILC=412.0  Commander=427.0
+    F7_hotspot: SMICA=406.7  NILC=410.8  Commander=404.3
+    Cold_spot: SMICA=-283.3  NILC=-290.4  Commander=-293.9
+  Scale 0.5 (0.5deg smoothed)
+    F6_hotspot: SMICA=337.0  NILC=337.8  Commander=337.8
+    F7_hotspot: SMICA=353.0  NILC=353.1  Commander=353.2
+    Cold_spot: SMICA=-203.1  NILC=-205.7  Commander=-201.6
+  Scale 1.0 (1.0deg smoothed)
+    F6_hotspot: SMICA=277.6  NILC=276.8  Commander=278.6
+    F7_hotspot: SMICA=235.4  NILC=234.1  Commander=235.2
+    Cold_spot: SMICA=-174.4  NILC=-175.3  Commander=-173.1
+  Scale 1.5 (1.5deg smoothed)
+    F6_hotspot: SMICA=223.7  NILC=222.5  Commander=224.8
+    F7_hotspot: SMICA=165.2  NILC=163.7  Commander=165.1
+    Cold_spot: SMICA=-161.8  NILC=-162.2  Commander=-160.6
+  Scale 3.0 (3.0deg smoothed)
+    F6_hotspot: SMICA=141.0  NILC=139.9  Commander=142.5
+    F7_hotspot: SMICA=78.5  NILC=77.1  Commander=78.6
+    Cold_spot: SMICA=-145.0  NILC=-145.0  Commander=-144.0
+  Scale 5.0 (5.0deg smoothed)
+    F6_hotspot: SMICA=95.7  NILC=94.7  Commander=97.4
+    F7_hotspot: SMICA=37.5  NILC=36.3  Commander=37.7
+    Cold_spot: SMICA=-124.6  NILC=-124.5  Commander=-123.8
+
+[4/4] 60-node correlation matrix (3 deg)...
+  corr_SMICA_NILC = 0.999400
+  corr_SMICA_Commander = 0.996987
+  corr_NILC_Commander = 0.994775
+
+✅ Saved: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/data/cross_map_validation.txt (1371 B, 34 lines)
+O2 STEP 9C COMPLETE

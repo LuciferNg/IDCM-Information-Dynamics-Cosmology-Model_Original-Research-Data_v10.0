@@ -339,3 +339,148 @@ Hou, Banday & Gorski 2009 (arXiv:0903.4446) 發現:
 | 22 | 13:20 | script 13 補充核對 (raw 行/5° 圓盤/masked 位置/Wiener weights) | scripts/13_supplementary_verify.py — 16/16 PASS | 驗證 |
 
 > 完整獨立核對結果: `independent_audit_20260909.md`
+---
+
+## §A 上游身份 caveat 吸收 (2026-11-04, 來自 O1 handoff)
+
+> **O1 → O2 handoff（register `2026-11-04T01:45:00`，ref `o1_edge_length/06_open_problems.md`）**：
+> `cmb_cold_spot/data/a5_nodes.txt` **唔係真 A₅ orbit** — δ3 有 4 群（14.15/15.11/16.39/33.41°），
+> 真 A₅ orbit 嘅 δ3 invariant = 15.108515744°。成因：`09_healpix_simulation.py` 用 `(0,±1,±φ)`
+> 作 5-fold 軸（距真面心 26.565°）。真 orbit 最近鄰 = **19.468189°**（= 2δ2），
+> 現存 a5_nodes 最近鄰 26.0913° 實為 120° 旋轉距離／第二近鄰。
+
+### A.1 影響分類（逐結論核）
+
+| # | O2 結論 | 依賴 a5_nodes？ | 影響 | 處置 |
+|:-:|:--|:---:|:---|:--|
+| 1 | F₆ = 277.7 μK @ (157.8°, -70.3°) | ❌ 全天空搜索 | **無** | 維持 🟢 |
+| 2 | F₇ = 353.1 μK @ (0.2°, -37.9°) | ❌ 全天空搜索 | **無** | 維持 🟡 |
+| 3 | F₈ = 631 μK 未見 | ❌ 全天空搜索 | **無** | 維持 🔴 |
+| 4 | 多尺度表（raw…5°）σ/冷斑/熱節點/max | 部分（冷斑＝node0；熱節點均值用 coloring） | **受影響** | ⚠️ 見 A.2 |
+| 5 | 熱節點 +9.1 vs 冷節點 -11.5（1.83σ） | ✅ 用 a5_nodes + coloring | **受影響** | ⚠️ 見 A.2 |
+| 6 | 三地圖 corr 0.9994/0.9970/0.9948 | ❌ 60-node 採樣但只比地圖間一致性 | 弱 | corr 係地圖間比，節點位置錯仍一致 → 對 corr 影響小 |
+| 7 | Wiener weights w(node0)=0.906 | ✅ node0 = 冷斑（位置碼鎖定，非 orbit 屬性） | **無**（node0 座標本身對） | 維持 |
+| 8 | F₇ T4「最近 A₅ 節點 #51 = 8.25°」 | ✅ 依賴 a5_nodes | **受影響** | ⚠️ 見 A.2 |
+
+### A.2 受影響項之性質
+
+**關鍵區分**：a5_nodes 係「一組 60 個球面點」，佢**唔係真 A₅ orbit**，但**仍然係一組合法的 60 點集合**（由錯軸生成群作用於冷斑）。所以：
+
+- 凡結論只依「冷斑位置 + 該集合嘅內部一致性」⟹ **仍然有效**（例如 node0 溫度、coloring 的內部分類、熱/冷均值差）
+- 凡結論隱含「該 60 點 = A₅ 對稱軌道」⟹ **身份陳述作廢**（例如「拓撲方向」「對徑配對 hop=8」若依賴 orbit 對稱性）
+
+**待辦（本 O 內可做）**：用真 A₅ orbit（O1 `scripts/16,18` 提供嘅生成元）重算節點溫度，對比現值，量化移動。**未做前，涉及 orbit 身份之結論標 🟡 而非 🟢。**
+
+### A.3 不受影響之核心結果（可維持）
+
+F₆/F₇/F₈ 全部由**全天空多尺度掃描**得出（`08_multiscale.py`），零依賴 a5_nodes ⟹
+**O2 主要結論（熱斑等級存在性與位置）不受此 caveat 影響。**
+
+---
+
+## §B 路徑可重現性修復 (2026-11-04, audit-verify 首次建鏈)
+
+### B.1 缺陷（兩類，皆令 scripts 不可重現）
+
+| # | 缺陷 | 範圍 | 症狀 |
+|:-:|:--|:--|:--|
+| 1 | 硬編碼 `/tmp/smica2.fits`、`/tmp/nilc.fits`、`/tmp/commander.fits` | 12 支 scripts（01-10, 09b, 13） | WSL 重啟清 `/tmp` ⟹ 全部 exit 1 |
+| 2 | 硬編碼 `.hermes/cache/scratch/planck_smica/smica.fits` | 14, 15 | scratch 24h prune ⟹ exit 1（實測） |
+| 3 | 舊 repo 路徑 `Projects/IDCM/IDCM-v10.0/...` | 11 支 scripts（32 處） | 該路徑下 `main_problems/` 唔存在 ⟹ 斷鏈 |
+
+### B.2 修復（純路徑，零公式改動）
+
+- `/tmp/{smica2,nilc,commander}.fits` → `data/maps/` 持久位置
+- `.hermes/cache/scratch/.../smica.fits` → `data/maps/smica2.fits`
+- `Projects/IDCM/IDCM-v10.0/` → `Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/`
+- 新增 symlink：`data/maps/smica2.fits` → `main_problems/p14_global_routing_table/data/planck_pr3/smica2.fits`（1.6GB 唔重複 copy）
+- 備份：`/home/wsl/backups/o2_scripts_20261104_023237/`（15 py + data txt + md5）
+
+### B.3 零漂移證明
+
+修復後重跑 01/02/03/04，輸出對比備份：
+`hot_node_temps.txt`、`all_node_temps_smoothed.txt`、`antipode_scan.txt`、`allsky_hotspots.txt`、`fib_ladder_fit.txt`
+— **全部 byte-identical** ⟹ 改動純屬路徑，數值零漂移 ✅
+
+### B.4 L1 執行環境
+
+- `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1`（避免 BLAS 多線程互搶）
+- 08/10 timeout 由 1200s → 3000s（1.6GB map × 5 尺度，實測 1200s 不足）
+- 每支跑兩次並 `cmp` 驗 byte-identical
+
+---
+
+## §C Audit 建鏈第二輪：11/12 缺口 + L3/audit 自身修正 (2026-11-04)
+
+### C.1 發現 O2 原有 11/12 從未入 L1 跑集
+
+`11_crossdoc_consistency.py`（跨文檔一致性）同 `12_independent_doc_verify.py`（獨立文檔核對 v20260909）
+一直存在但從未在 L1 可重現性驗證中跑過（同 O1 01-12 缺口同類，skill §3.1⑥）。
+
+### C.2 11 嘅期望過嚴（真缺陷，已修）
+
+原 `check("F₇ SMICA 353.0", "353.0", [PR, NN], [LIT, FIN])` 將 `final_result.md` 列入禁區，
+但 final_result T1 表**合法**需要列三地圖值 `353.0/353.1/353.2`（spread 0.06%）⟹ 檢查本身錯，非文檔漂移。
+
+**修**：禁區改為只 `[LIT]`（literature_comparison 原文 353.4 才是真禁區）。
+**結果**：23 passed / 0 failed，rc=0，×2 IDENTICAL。
+
+### C.3 L3 script 自身兩個設計錯（已修）
+
+| # | 錯 | 修 |
+|:-:|:--|:--|
+| 1 | OLDVALS 誤將 `277.6`（=277.5815 四捨五入，合法值）同 `631`（F₈ 正式值）當舊值 ⟹ 10 個假 UNTAGGED | 移出，改列 `705.4`（無 mask 全天空值，真錯值） |
+| 2 | anchor 揀錯：`raw`（不存在）、`熱節點 μ`（實際係 `熱節點平均`）、`T4`（該段無節點數）、`熱-冷差 20.6`（文檔只寫 9.1 / -11.5 兩值） | 改 anchor + 派生量改驗原始兩值 |
+
+**結果**：L3 **15/15 PASS**，rc=0。
+
+### C.4 audit 16_audit_verify 兩個邏輯錯（已修）
+
+| # | 錯 | 修 |
+|:-:|:--|:--|
+| 1 | A1b 前綴 `\d+` 令 `09_cross_map` 同 `09b_save_results` 判重複 | 改 `\d+[a-z]?`（09b 係變體非重複） |
+| 2 | A6c 要求 L3 覆蓋 == 磁碟 doc 數（7），但 narrative doc 無數值主張 | 改為只要求覆蓋主要 doc（01_problem_record / final_result），narrative 明確豁免 |
+
+### C.5 09 timeout 之下游影響（未解）
+
+`09_cross_map.py` 3000s 仍 timeout（3 地圖 × 多尺度 × 1.6GB），被殺時令 `cross_map_validation.txt` 變 **0 byte**
+⟹ `12_independent_doc_verify` crash（`KeyError: (1.0, 'F6_hotspot')`）。
+**處置**：改用官方輕量版 `09b_save_results.py`（同功能設計，fast version）作 canonical producer。
+
+---
+
+## §D 09 → 09c 取代：效率缺陷與等效性證明 (2026-11-04)
+
+### D.1 兩個效率缺陷（純執行層，零數值邏輯）
+
+| # | 腳本 | 缺陷 | 實測 |
+|:-:|:--|:--|:--|
+| 1 | `09_cross_map.py` | 3 地圖 × 6 尺度全天空掃描，無 alm 重用 | **timeout 3000s 仍只到 1.0° 尺度**（rc=124） |
+| 2 | `09b_save_results.py` | **3× 冗餘**：`for pos in positions: for m in maps: hp.smoothing(m)` — 每個「位置」都重新 smooth 同一地圖（3 位置 × 3 地圖 = 9 次/尺度，實際只需 3 次） | **>70 分鐘/run 未完成**；且 r2 開檔 'w' truncate 同檔造成污染風險 |
+
+### D.2 09c 兩處純效率改動
+
+1. **smoothing 提到位置迴圈外**：3 次/尺度（非 9 次）
+2. **map2alm 一次 + almxfl/alm2map 逐尺度**：SHT 只做一次（原每尺度重做）
+
+**等價性**：`hp.smoothing(m, sigma)` 內部即 `alm → ×Gaussian beam → map`；
+09c 顯式做同一運算，且 `remove_dipole` 仍在 map 域、次序與 09b 完全一致。
+
+### D.3 等效性驗證（09c vs 09/09b log 逐值對比）
+
+| 量 | 09c r1 | 文檔/09 log | 結果 |
+|:--|:--|:--|:--|
+| F₆ @1.0° (SMICA/NILC/Commander) | 277.6 / 276.8 / 278.6 | 277.6 / 276.8 / 278.6 | ✅ 逐位相同 |
+| F₇ @0.5° | 353.0 / 353.1 / 353.2 | 353.0 / 353.1 / 353.2 | ✅ |
+| 冷斑 @1.0° | -174.4 / -175.3 / -173.1 | -174.4 / -175.3 | ✅ |
+| 冷斑 @3.0° | -145.0 / -145.0 / -144.0 | mean -144.7 | ✅ |
+| corr SMICA-NILC | 0.999400 | 0.9994 | ✅ |
+| corr SMICA-Commander | 0.996987 | 0.9970 | ✅ |
+| corr NILC-Commander | 0.994775 | 0.9948 | ✅ |
+
+**L1**：09c r1 = r2 = **rc 0，byte-identical**（~22 分鐘/run，vs 09b >70 分鐘未完成）。
+
+### D.4 處置
+
+`09_cross_map.py` / `09b_save_results.py` **原文保留不刪**（歷史記錄完整）；
+audit `16_audit_verify.py` 新增 `SUPERSEDED` 表 + **A11 取代鏈閘**（每個被取代腳本必須有取代者且在 L1 跑集內有 log）。

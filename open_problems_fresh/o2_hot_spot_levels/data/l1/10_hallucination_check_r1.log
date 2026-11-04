@@ -1,0 +1,89 @@
+======================================================================
+O2 HALLUCINATION CHECK — 獨立重算
+======================================================================
+
+[1] SMICA 檔案完整性
+  SMICA size: 2013312960 bytes
+  ✅ SMICA size (2.01GB): 2.0133GB ≈ 2.01GB (Δ=0.0033)
+
+[2] Fibonacci 等級 (RMS=30μK)
+  ✅ F₃ = 2×unit: 60.0800 μK ≈ 60.1 μK (Δ=0.0200)
+  ✅ F₄ = 3×unit: 90.1200 μK ≈ 90.1 μK (Δ=0.0200)
+  ✅ F₅ = 5×unit: 150.2000 μK ≈ 150.2 μK (Δ=0.0000)
+  ✅ F₆ = 8×unit: 240.3200 μK ≈ 240.3 μK (Δ=0.0200)
+  ✅ F₇ = 13×unit: 390.5200 μK ≈ 390.4 μK (Δ=0.1200)
+  ✅ F₈ = 21×unit: 630.8400 μK ≈ 630.7 μK (Δ=0.1400)
+
+[3] SMICA 讀取 + 平滑
+  ✅ NSIDE: 2048.0000 ≈ 2048 (Δ=0.0000)
+  ✅ NPIX: 50331648.0000 ≈ 50331648 (Δ=0.0000)
+
+[4] Step 1: 熱節點平均 (5° 平滑)
+  ✅ 5° map std: 42.2104 μK ≈ 42.2 μK (Δ=0.0104)
+  ✅ Hot node mean (5°): 9.1277 μK ≈ 9.1 μK (Δ=0.0277)
+  ✅ Cold node mean (5°): -11.4648 μK ≈ -11.5 μK (Δ=0.0352)
+  ✅ Hot-cold gap (5°): 20.5926 μK ≈ 20.6 μK (Δ=0.0074)
+  ✅ Node 53 T (5°): 102.8105 μK ≈ 102.8 μK (Δ=0.0105)
+  ✅ Node 0 cold spot (5°): -124.5885 μK ≈ -124.6 μK (Δ=0.0115)
+
+[5] Step 2: 對徑點 (5° 平滑)
+  ✅ Antipode T (exact): 17.9144 μK ≈ 17.9 μK (Δ=0.0144)
+  ✅ Antipode disk max: 41.5571 μK ≈ 41.6 μK (Δ=0.0429)
+  ✅ Antipode disk mean: 23.3924 μK ≈ 23.4 μK (Δ=0.0076)
+  ✅ Antipode disk frac>0: 98.7114 % ≈ 98.7 % (Δ=0.0114)
+
+[6] Step 3: 全天最熱 (5° 平滑)
+  ✅ Masked max |b|≥25 (5°): 119.9172 μK ≈ 119.9 μK (Δ=0.0172)
+  ✅ Masked max |b|≥50 (5°): 115.2059 μK ≈ 115.2 μK (Δ=0.0059)
+
+[7] Step 8: 多尺度掃描
+  ✅ Cold spot 3.0°: -145.0191 μK ≈ -145.0 μK (Δ=0.0191)
+  ✅ Masked max 3.0°: 150.2320 μK ≈ 150.2 μK (Δ=0.0320)
+  ✅ Cold spot 1.0°: -174.4362 μK ≈ -174.4 μK (Δ=0.0362)
+  ✅ Masked max 1.0°: 277.5815 μK ≈ 277.6 μK (Δ=0.0185)
+  ✅ Cold spot 0.5°: -203.1269 μK ≈ -203.1 μK (Δ=0.0269)
+  ✅ Masked max 0.5°: 353.4188 μK ≈ 353.4 μK (Δ=0.0188)
+  ✅ Cold spot 1.5°: -161.7943 μK ≈ -161.8 μK (Δ=0.0057)
+  ✅ Masked max 1.5°: 224.3097 μK ≈ 224.3 μK (Δ=0.0097)
+  ✅ Cold spot 7.0°: -99.6728 μK ≈ -99.7 μK (Δ=0.0272)
+  ✅ Masked max 7.0°: 99.5542 μK ≈ 99.6 μK (Δ=0.0458)
+
+[8] F₆ 熱斑位置 + 三地圖
+  ✅ F₆ SMICA @1.0°: 277.5606 μK ≈ 277.6 μK (Δ=0.0394)
+  ✅ F₆ NILC @1.0°: 276.8124 μK ≈ 276.8 μK (Δ=0.0124)
+  ✅ F₆ Commander @1.0°: 278.6278 μK ≈ 278.6 μK (Δ=0.0278)
+  ✅ F₇ SMICA @0.5°: 353.0466 μK ≈ 353.0 μK (Δ=0.0466)
+  ✅ F₇ NILC @0.5°: 353.1022 μK ≈ 353.1 μK (Δ=0.0022)
+  ✅ F₇ Commander @0.5°: 353.1900 μK ≈ 353.2 μK (Δ=0.0100)
+
+[9] 排列檢驗 (熱節點平均 > 0)
+  ✅ Permutation p-value: 0.0335 vs 0.0335 (0.000% off ≤ 30%)
+
+[10] 檔案存在性
+  ✅ 01_problem_record.md
+  ✅ NN_results.md
+  ✅ literature_comparison.md
+  ✅ 01_hot_node_mean.py
+  ✅ 02_antipode_scan.py
+  ✅ 03_allsky_hotspots.py
+  ✅ 04_fib_ladder_fit.py
+  ✅ 05_verify.py
+  ✅ 06_gain_restoration.py
+  ✅ 07_wiener_filter.py
+  ✅ 08_multiscale.py
+  ✅ 09_cross_map.py
+  ✅ 09b_save_results.py
+  ✅ hot_node_temps.txt
+  ✅ all_node_temps_smoothed.txt
+  ✅ antipode_scan.txt
+  ✅ allsky_hotspots.txt
+  ✅ fib_ladder_fit.txt
+  ✅ gain_restoration.txt
+  ✅ wiener_filter.txt
+  ✅ multiscale_scan.txt
+  ✅ cross_map_validation.txt
+
+======================================================================
+RESULT: 60 passed, 0 failed
+======================================================================
+🎉 ALL CHECKS PASSED — NO HALLUCINATION DETECTED

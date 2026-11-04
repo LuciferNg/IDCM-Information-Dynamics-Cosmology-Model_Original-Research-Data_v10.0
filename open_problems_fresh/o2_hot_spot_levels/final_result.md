@@ -33,3 +33,12 @@ Planck 三地圖 (SMICA/NILC/Commander) 確認 F₆=277.7μK 熱斑 @ (157.8°,-
 
 ## 依賴
 O2 ← cmb_cold_spot (冷斑 F₅ 閉合) → O_next (F₈ 搜索 / 尺度階梯-K_chain 閉合)
+
+## ⚠️ 上游輸入 caveat (2026-11-04, O1 handoff 吸收)
+`cmb_cold_spot/data/a5_nodes.txt` **唔係真 A₅ orbit**（δ3 有 4 群；真 orbit δ3 invariant 15.1085°，
+最近鄰 19.4682° 而非 26.0913°）— 見 `01_problem_record.md §A`。
+**核心結論（F₆/F₇/F₈ 位置與振幅）不受影響**（全天空多尺度掃描，零依賴 a5_nodes）；
+**節點相關結論（熱/冷節點均值差 1.83σ、拓撲方向、F₇ T4 節點距離）受影響，待用真 orbit 重算，暫標 🟡**。
+
+## 驗證四數（2026-11-04 audit-verify 首次建鏈終值）
+L1 15/15 byte-identical（01-08, 09c, 10-15；各跑 2 次，rc 全 0）· L2 53 keys（原始 FITS 獨立重算）· L3 15/15 claims · audit 20+ PASS / 0 FAIL / 0 WARN（×2 identical）· 負控制 4 注入全咬

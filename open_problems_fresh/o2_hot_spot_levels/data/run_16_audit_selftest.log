@@ -1,0 +1,30 @@
+==============================================================================
+O2 熱斑等級 全鏈審計【SELFTEST】
+==============================================================================
+[PASS] A1a 腳本集非空（分母閘）  磁碟 15 支 NN 腳本
+[PASS] A1b 腳本編號無重複  前綴 ['01', '02', '03', '04', '05', '06', '07', '08', '09c', '10', '11', '12', '13', '14', '15']
+[PASS] A1c l2_independent_verify.py 在場  
+[PASS] A1c l3_doc_crosscheck.py 在場  
+[PASS] A1d L2/L3 唔入 NN 跑集  
+[PASS] A11 09_cross_map.py → 09c_cross_map_fast.py  有 L1 log | 09c_cross_map_fast.py（3000s timeout ×3 地圖全天空掃描）
+[PASS] A11 09b_save_results.py → 09c_cross_map_fast.py  有 L1 log | 09c_cross_map_fast.py（3× smoothing 冗餘：每位置重 smooth 同地圖）
+[FAIL] A2 01_hot_node_mean  identical=True rc0=True
+[FAIL] A2 小結  L1 14/15
+[FAIL] A3 路徑衛生 (/tmp 引用 = 0)  [('SELFTEST', '/tmp/inject')]
+[PASS] A4a 每個 data/*.txt 有 producer  孤兒 []
+[PASS] A4b producer 宣告檔存在  9 個宣告
+[PASS] A5a L2 keys ≥ 20  53 keys
+[PASS] A5b L2 數值無 nan/inf  
+[PASS] A6a L3 claims 全 PASS  15/15
+[PASS] A6b A8a 零未標註  標註 1/0
+[PASS] A6c L3 覆蓋所有主要 doc（分母閘）  覆蓋 ['01_problem_record.md', 'final_result.md'] / 磁碟 7（narrative doc 豁免）
+[FAIL] A6 SELFTEST 注入  L3 claims 應 FAIL
+[PASS] A7 三份狀態皆可讀  ['01_problem_record.md', 'final_result.md', 'SESSION_START.md']
+[PASS] A8a 上游 a5_nodes.txt 存在  
+[PASS] A8b final_result 已記 a5_nodes 身份 caveat  O1 MR3: a5_nodes 非真 A₅ orbit (δ3 4 群)
+[PASS] A9 時序: data mtime ≥ producer  []
+[PASS] A10 零恆真條件  []
+
+==============================================================================
+AUDIT: PASS=19  FAIL=4  WARN=0
+==============================================================================

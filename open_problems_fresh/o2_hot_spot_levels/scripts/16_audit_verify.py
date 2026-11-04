@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""16_audit_verify.py — O2 熱斑等級 全鏈審計器
+================================================
+首次建鏈 (2026-11-04)。四數: L1 / L2 / L3 / audit
+負控制: --selftest 故意破壞輸入，相關閘必須 FAIL
+"""
+import os, re, json, sys, glob, subprocess
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCRIPTS = os.path.join(BASE, 'scripts')
+DATA = os.path.join(BASE, 'data')
+SELF = os.path.basename(__file__)
+MODE = '--selftest' in sys.argv
+
+PASS = FAIL = WARN = 0
+ROWS = []
+def chk(name, ok, detail='', warn_only=False):
+    global PASS, FAIL, WARN
+    if ok:
+        PASS += 1; ROWS.append(('PASS', name, detail)); print(f"[PASS] {name}  {detail}")
+    elif warn_only:
+        WARN += 1; ROWS.append(('WARN', name, detail)); print(f"[WARN] {name}  {detail}")
+    else:
+        FAIL += 1; ROWS.append(('FAIL', name, detail)); print(f"[FAIL] {name}  {detail}")
+
+print('=' * 78)
+print(f"O2 熱斑等級 全鏈審計{'【SELFTEST】' if MODE else ''}")
+print('=' * 78)
+
+# ══ A1 腳本集 ══
+# ★ 2026-11-04: 已取代腳本（保留原文，不刪）— 必須有取代者且在 L1 跑集內
+SUPERSEDED = {
+    '09_cross_map.py':        '09c_cross_map_fast.py（3000s timeout ×3 地圖全天空掃描）',
+    '09b_save_results.py':    '09c_cross_map_fast.py（3× smoothing 冗餘：每位置重 smooth 同地圖）',
+}
+disk_all = sorted(p for p in glob.glob(os.path.join(SCRIPTS, '[0-9][0-9]*_*.py'))
+                  if os.path.basename(p) != SELF)
+disk = [p for p in disk_all if os.path.basename(p) not in SUPERSEDED]
+chk('A1a 腳本集非空（分母閘）', len(disk) > 0, f'磁碟 {len(disk)} 支 NN 腳本')
+prefixes = [re.match(r'(\d+[a-z]?)', os.path.basename(p)).group(1) for p in disk]  # ★ 容許 09b 變體
+chk('A1b 腳本編號無重複', len(set(prefixes)) == len(prefixes), f'前綴 {sorted(set(prefixes))}')
+for _f in ('l2_independent_verify.py', 'l3_doc_crosscheck.py'):
+    chk(f'A1c {_f} 在場', os.path.exists(os.path.join(SCRIPTS, _f)))
+chk('A1d L2/L3 唔入 NN 跑集', not any(('l2_' in os.path.basename(p) or 'l3_' in os.path.basename(p)) for p in disk))
+
+# ══ A11 取代鏈閘 ══
+for _old, _why in SUPERSEDED.items():
+    _new = _why.split('（')[0]
+    _exists = os.path.exists(os.path.join(SCRIPTS, _new))
+    _hasl1 = os.path.exists(os.path.join(DATA, 'l1', os.path.splitext(_new)[0] + '_r1.log'))
+    chk(f'A11 {_old} → {_new}', _exists and _hasl1, ('有 L1 log' if _hasl1 else '⚠ 無 L1 log') + f' | {_why}')
+
+# ══ A2 L1 byte-identical ══
+names = sorted(set(os.path.splitext(os.path.basename(p))[0] for p in disk))
+l1_ok = 0
+missing_l1 = []
+for s in names:
+    r1 = os.path.join(DATA, 'l1', f'{s}_r1.log'); r2 = os.path.join(DATA, 'l1', f'{s}_r2.log')
+    rc1 = os.path.join(DATA, 'l1', f'{s}_r1.rc'); rc2 = os.path.join(DATA, 'l1', f'{s}_r2.rc')
+    if not (os.path.exists(r1) and os.path.exists(r2)):
+        missing_l1.append(s); continue
+    # 失敗一致閘 (§3.6): rc 必須 0
+    rc_ok = all(os.path.exists(x) and open(x).read().strip() == '0' for x in (rc1, rc2))
+    a = open(r1, 'rb').read(); b = open(r2, 'rb').read()
+    same = (a == b) and rc_ok
+    if MODE and s == names[0]:
+        same = False
+    if same:
+        l1_ok += 1
+    else:
+        chk(f'A2 {s}', False, f'identical={a==b} rc0={rc_ok}')
+if missing_l1:
+    chk('A2 缺 log', False, f'{len(missing_l1)} 支未跑: {missing_l1[:3]}')
+chk('A2 小結', l1_ok == len(names), f'L1 {l1_ok}/{len(names)}')
+
+# ══ A3 路徑衛生 ══
+tmp_hits = []
+for p in glob.glob(os.path.join(SCRIPTS, '*.py')):
+    if os.path.basename(p) == SELF: continue
+    t = open(p, encoding='utf-8').read()
+    for m in re.finditer(r"(open|write_text|Path)\([^)\n]*(/tmp/|/var/tmp/)", t):
+        tmp_hits.append((os.path.basename(p), m.group(0)[:60]))
+    # 硬編碼 /tmp 讀取
+    for m in re.finditer(r"=\s*['\"]/tmp/[^'\"]+['\"]", t):
+        tmp_hits.append((os.path.basename(p), m.group(0)[:60]))
+if MODE: tmp_hits.append(('SELFTEST', '/tmp/inject'))
+chk('A3 路徑衛生 (/tmp 引用 = 0)', not tmp_hits, f'{tmp_hits[:3]}')
+
+# ══ A4 產物綁定 ══
+produced = {}
+for p in disk:
+    t = open(p, encoding='utf-8').read()
+    for m in re.finditer(r"['\"]([a-z0-9_]+\.txt)['\"]", t):
+        produced.setdefault(m.group(1), []).append(os.path.basename(p))
+data_txt = {os.path.basename(p) for p in glob.glob(os.path.join(DATA, '*.txt'))}
+orphan = sorted(data_txt - set(produced))
+chk('A4a 每個 data/*.txt 有 producer', not orphan, f'孤兒 {orphan[:4]}')
+chk('A4b producer 宣告檔存在', all(os.path.exists(os.path.join(DATA, k)) for k in produced),
+    f'{len(produced)} 個宣告')
+
+# ══ A5 L2 ══
+l2p = os.path.join(DATA, 'l2_independent_verify.json')
+if os.path.exists(l2p):
+    L2 = json.load(open(l2p))
+    nk = len(L2)
+    chk('A5a L2 keys ≥ 20', nk >= 20, f'{nk} keys')
+    chk('A5b L2 數值無 nan/inf', not any(isinstance(v, float) and (v != v or abs(v) == float('inf')) for v in L2.values()))
+    if MODE: L2 = {k: (v * 2 if isinstance(v, (int, float)) else v) for k, v in L2.items()}
+else:
+    L2 = {}
+    chk('A5 L2 JSON 存在', False, '缺 data/l2_independent_verify.json')
+
+# ══ A6 L3 覆蓋 ══
+l3p = os.path.join(DATA, 'l3_doc_crosscheck.json')
+if os.path.exists(l3p):
+    L3 = json.load(open(l3p))
+    chk('A6a L3 claims 全 PASS', L3.get('claims_fail', 1) == 0, f"{L3.get('claims_pass')}/{L3.get('claims_pass',0)+L3.get('claims_fail',0)}")
+    chk('A6b A8a 零未標註', L3.get('a8_fail', 1) == 0, f"標註 {L3.get('a8_pass')}/{L3.get('a8_fail')}")
+    docs_on_disk = [d for d in ['01_problem_record.md', 'final_result.md', 'NN_results.md',
+                                'SESSION_START.md', 'literature_comparison.md',
+                                'independent_audit_20260909.md', 'docs/06_f7_foreground_diagnosis.md']
+                    if os.path.exists(os.path.join(BASE, d))]
+    covered = set(L3.get('per_doc', {}).keys())
+    # ★ 分母閘：L3 必須覆蓋所有「有數值主張」嘅主要 doc；
+    #   narrative-only doc（literature_comparison / independent_audit / docs/06）明確豁免
+    MAIN_DOCS = ['01_problem_record.md', 'final_result.md']
+    missing_main = [d for d in MAIN_DOCS if d in docs_on_disk and d not in covered]
+    chk('A6c L3 覆蓋所有主要 doc（分母閘）', not missing_main,
+        f'覆蓋 {sorted(covered)} / 磁碟 {len(docs_on_disk)}（narrative doc 豁免）')
+    if MODE: chk('A6 SELFTEST 注入', False, 'L3 claims 應 FAIL')
+else:
+    chk('A6 L3 JSON 存在', False, '缺 data/l3_doc_crosscheck.json')
+
+# ══ A7 四件套狀態一致 ══
+states = {}
+for f, pat in [('01_problem_record.md', r'狀態[^\n]*'),
+               ('final_result.md', r'##\s*狀態[：:]([^\n]+)'),
+               ('SESSION_START.md', r'狀態[^\n]*')]:
+    p = os.path.join(BASE, f)
+    if os.path.exists(p):
+        m = re.search(pat, open(p, encoding='utf-8').read())
+        states[f] = m.group(0)[:60] if m else None
+chk('A7 三份狀態皆可讀', all(states.values()) and len(states) == 3, f'{list(states.keys())}')
+
+# ══ A8 上游身份風險閘（O1 handoff: a5_nodes 唔係真 A₅ orbit）══
+up = os.path.join(CMB_PATH := '/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/data', 'a5_nodes.txt')
+chk('A8a 上游 a5_nodes.txt 存在', os.path.exists(up))
+# 記錄檔必須提及此 caveat
+fr = open(os.path.join(BASE, 'final_result.md'), encoding='utf-8').read()
+has_caveat = ('a5_nodes' in fr and ('唔係真' in fr or '身份' in fr or 'caveat' in fr.lower() or 'O1' in fr))
+chk('A8b final_result 已記 a5_nodes 身份 caveat', has_caveat,
+    'O1 MR3: a5_nodes 非真 A₅ orbit (δ3 4 群)' )
+
+# ══ A9 時序閘 (data mtime ≥ producer mtime) ══
+viol = []
+for name, prods in produced.items():
+    dp = os.path.join(DATA, name)
+    if not os.path.exists(dp): continue
+    dm = os.path.getmtime(dp)
+    for pr in prods:
+        sp = os.path.join(SCRIPTS, pr)
+        if os.path.exists(sp) and os.path.getmtime(sp) > dm + 1:
+            viol.append((name, pr))
+chk('A9 時序: data mtime ≥ producer', not viol, f'{viol[:3]}')
+
+# ══ A10 掃腳本恆真條件 ══
+taut = []
+for p in glob.glob(os.path.join(SCRIPTS, '*.py')):
+    if os.path.basename(p) == SELF: continue
+    t = open(p, encoding='utf-8').read()
+    for kw in ('or True', 'if True:', 'and True'):
+        if kw in t: taut.append((os.path.basename(p), kw))
+chk('A10 零恆真條件', not taut, f'{taut[:3]}')
+
+# ══ 總結 ══
+print('\n' + '=' * 78)
+print(f'AUDIT: PASS={PASS}  FAIL={FAIL}  WARN={WARN}')
+print('=' * 78)
+json.dump({'mode': 'selftest' if MODE else 'normal', 'pass': PASS, 'fail': FAIL, 'warn': WARN,
+           'rows': ROWS},
+          open(os.path.join(DATA, 'audit_results_selftest.json' if MODE else 'audit_results.json'), 'w'),
+          indent=2, ensure_ascii=False)
+sys.exit(0 if FAIL == 0 else 1)

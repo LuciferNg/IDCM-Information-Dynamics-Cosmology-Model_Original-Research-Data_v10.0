@@ -18,7 +18,7 @@ import os, sys, re
 BASE = '/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels'
 CACHE = '/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o5_catalog_compare/data/smooth_cache'
 CMB = '/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/data'
-SMICA_RAW = '/tmp/smica2.fits'  # -> o26 本地 SMICA 原圖 (持久)
+SMICA_RAW = '/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/data/maps/smica2.fits'  # -> o26 本地 SMICA 原圖 (持久)
 
 passed = failed = 0
 def check(name, obs, exp, tol, unit=''):

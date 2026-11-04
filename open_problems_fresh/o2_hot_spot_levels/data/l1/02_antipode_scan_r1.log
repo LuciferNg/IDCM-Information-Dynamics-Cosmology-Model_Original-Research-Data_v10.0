@@ -1,0 +1,55 @@
+============================================================
+O2 STEP 2: ANTIPODE SCAN
+============================================================
+
+[1/4] Reading SMICA...
+  NSIDE = 2048
+  Smoothing to 5.0° FWHM...
+  Done.
+
+[2/4] Antipode analysis
+  Cold spot:  (l, b) = (209.0°, -57.0°)
+  Antipode:   (l, b) = (29.0°, 57.0°)
+  T at exact antipode: +17.9 μK
+  T at cold spot:      -124.6 μK
+
+[3/4] Scanning 5.0° radius around antipode...
+  Pixels in search disk: 95,760
+
+  Maximum T in disk:
+    T = +41.6 μK
+    at (l, b) = (19.93°, 56.47°)
+    distance from antipode = 5.00°
+  Mean T in disk: +23.4 ± 8.4 μK
+  # positive pixels: 94,526 / 95,760
+
+[4/4] Nearest 60-node position to antipode
+  Nearest node to antipode: node 57
+    distance = 5.34°
+    at (l,b) = (34.55°, 52.71°)
+    color = COLD
+    T = +6.2 μK
+
+  Nodes within 5.0° of antipode (0):
+
+============================================================
+ANTIPODE SCAN SUMMARY
+============================================================
+  Cold spot T:          -124.6 μK
+  Exact antipode T:     +17.9 μK
+  Max in 5° disk:       +41.6 μK at (19.9°, 56.5°)
+  Mean in 5° disk:      +23.4 μK
+  Nearest node T:       +6.2 μK
+  Antipode vs cold:     -0.144 × cold spot
+  Max disk vs cold:     -0.334 × cold spot
+
+  Fibonacci predictions:
+    F₅     = 150 μK  →  max_disk / ratio = 0.277
+    F₆     = 240 μK  →  max_disk / ratio = 0.173
+    F₇     = 390 μK  →  max_disk / ratio = 0.107
+    F₈     = 631 μK  →  max_disk / ratio = 0.066
+
+✅ Saved: data/antipode_scan.txt
+============================================================
+O2 STEP 2 COMPLETE
+============================================================

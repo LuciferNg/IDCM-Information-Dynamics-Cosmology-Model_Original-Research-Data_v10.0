@@ -1,0 +1,68 @@
+======================================================================
+O2 STEP 7: WIENER FILTER — S/N-adaptive Matched Filter
+======================================================================
+
+[1/7] Reading SMICA (3.0° smoothing)...
+  Sky noise (σ): 48.3 μK
+
+[2/7] Sampling 60 nodes...
+
+[3/7] Building BFS distance graph...
+
+[4/7] Computing Wiener weights...
+  Layer     A(d)        A²      A²/(A²+σ²)  Nodes
+  ---------------------------------------------
+  d=0      150     22500          0.9061      1
+  d=1       93      8649          0.7877      4
+  d=2       57      3249          0.5823      8
+  d=3       35      1225          0.3445     11
+  d=4       35      1225          0.3445     12
+  d=5       22       484          0.1720     11
+  d=6       22       484          0.1720      8
+  d=7       22       484          0.1720      4
+  d=8       22       484          0.1720      1
+
+[5/7] Test 1: Wiener-weighted sign-aligned stacking
+  Uniform-weighted S:  +12.7 μK
+  Wiener-weighted S:   +15.4 μK
+  Wiener weights mean: 0.3461
+
+  Random coloring (n=5000):
+    Null mean: 0.01 μK
+    Null std:  9.66 μK
+    Observed:  +15.39 μK
+    z-score:   1.59 σ
+    p-value:   0.0580
+  🟡 Wiener-weighted stacking: marginal (>1.5σ)
+
+[6/7] Test 2: Per-layer Wiener restoration
+  Layer  Nodes   Expected  Observed μ  Restored μ  Residual μ   Res std
+  -----------------------------------------------------------------
+  d=0      1       +150      -145.0       0.0       +4.51      0.0
+  d=1      4        +93        -9.7      59.4      -80.93     46.8
+  d=2      8        +57        -7.9      47.2      +28.61     27.5
+  d=3     11        +35       +25.1      39.0       -3.41     13.4
+  d=4     12        +35       -15.7      46.8       +6.66     16.1
+  d=5     11        +22        +0.4      42.4       -3.72      7.3
+  d=6      8        +22        -4.5      34.9       +3.00      6.0
+  d=7      4        +22       +23.7      38.6       +0.29      6.6
+  d=8      1        +22        +4.8       0.0       +4.60      0.0
+
+[7/7] Test 3: Wiener residual analysis
+  Residual total: mean = -0.98, std = 30.2 μK
+  Original noise: σ = 48.3 μK
+  Noise reduction: 37.5%
+
+  Top 5 residual nodes (largest |residual|):
+    #1: node  9 (HOT, d=1)  obs= -110.6  exp=  +93.0  res= -160.3
+    #2: node 41 (HOT, d=1)  obs=   +4.9  exp=  +93.0  res=  -69.4
+    #3: node 58 (COLD, d=2)  obs=  +48.6  exp=  -57.0  res=  +61.5
+    #4: node 16 (COLD, d=2)  obs=  +37.3  exp=  -57.0  res=  +54.9
+    #5: node 20 (HOT, d=1)  obs=  +32.7  exp=  +93.0  res=  -47.5
+
+  Saving results...
+✅ Saved: data/wiener_filter.txt
+
+======================================================================
+O2 STEP 7 COMPLETE
+======================================================================
