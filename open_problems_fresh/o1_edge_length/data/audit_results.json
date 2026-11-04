@@ -1,7 +1,7 @@
 {
  "mode": "normal",
- "pass": 56,
- "fail": 0,
+ "pass": 55,
+ "fail": 1,
  "warn": 0,
  "rows": [
   [
@@ -250,9 +250,9 @@
    "state=closed"
   ],
   [
-   "PASS",
+   "FAIL",
    "A12a 工作區 vs HEAD 零差異（排除審計自身產物）",
-   "乾淨"
+   " M open_problems_fresh/o1_edge_length/scripts/19_audit_verify.py"
   ],
   [
    "PASS",
