@@ -63,9 +63,17 @@ for f in md_files + py_files:
         if not os.path.exists(pth):
             broken.append((rel, "data", m.group(2)))
 
+# 豁免：文檔已明確記錄「未產出」或「已刪除」者，不計為斷鏈
+EXEMPT = {
+    ("data", "profiles.txt"): "scripts/74 已標 SUPERSEDED（超時未寫出）；替代 profiles_74b.txt",
+    ("data", "prereg_run_smica2.txt"): "重複測試產物，已於 2026-11-05 審計刪除",
+}
+
 # 去重（同一目標只報一次，附首個引用處）
 seen = {}
 for src, kind, tgt in broken:
+    if (kind, tgt) in EXEMPT:
+        continue
     seen.setdefault((kind, tgt), []).append(src)
 
 n_scr_disk = len(py_files)

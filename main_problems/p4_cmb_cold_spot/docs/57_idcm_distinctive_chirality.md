@@ -116,3 +116,16 @@ D = +12.49 ± 6.99 μK（範圍 −2.7 … +31.5）
 /usr/bin/python3 scripts/88_chirality_mirror.py    # 單平面 + GRF null
 # → data/chirality_mirror.txt
 ```
+
+---
+
+## 附註（2026-11-06 審核 O182 交付後補）
+
+O182 `open_problems_fresh/o182_88grid_geometry/docs/10_residual_register.md` 指出：**手性的「存在」是結構必然（|Sym| = 2 全 proper），
+但「定向本身」（χ = ±2.6722°、偏向哪一手）由冷斑方向錨定 ⟹ 屬觀測輸入，非結構預言**
+（O137 `docs/28 §4` 亦已明言 2.6722° 不是結構數）。
+
+對本檔之影響：**無需改動結論**。
+- D = S7(原) − S7(鏡像) 對整體符號反號不變 ⟹ |D| 之 GRF null 檢定不受「選哪一手叫原」影響。
+- 本檔已因平面掃描 look-elsewhere（p ≈ 0.083）判為不顯著，與「定向非結構」一致。
+- 但引用本檔時**不可**表述為「IDCM 預言了某一特定手性並獲數據支持」——結構只給「有手性」。
