@@ -1,0 +1,25 @@
+[σ=2.0°] 著色無關統計量：S2 pent / S3 pdiag / S7 edge-band / S4 quad(對照)
+        數據 |       S2 |       S3 |       S7 |       S4  |  z
+ Commander |   -51.32 |   -51.18 |   +13.37 |   -60.60  |  [ 2.08  2.18  2.25 -0.17]
+     SMICA |   -51.65 |   -51.23 |   +12.52 |   -60.04  |  [ 2.06  2.1   2.3  -0.19]
+     SEVEM |   -52.67 |   -52.47 |   +11.79 |   -60.13  |  [ 1.78  1.81  2.1  -0.08]
+      NILC |   -51.61 |   -51.50 |   +12.34 |   -60.01  |  [ 1.87  1.91  2.16 -0.13]
+      WMAP |   -48.77 |   -49.57 |   +12.20 |   -58.03  |  [2.32 2.14 2.16 0.01]
+
+五數據集 z: mean [ 2.02  2.03  2.2  -0.11] ± [0.19 0.14 0.07 0.07]
+
+相關矩陣（SMICA）
+             S2 pent  S3 pdiag   S7 band   S4 quad
+  S2 pent     1.000    -0.022     0.702    -0.082
+ S3 pdiag    -0.022     1.000     0.042    -0.034
+  S7 band     0.702     0.042     1.000    -0.079
+  S4 quad    -0.082    -0.034    -0.079     1.000
+
+聯合（著色無關，含/不含對照 S4）
+  ['S2 pent', 'S3 pdiag']                        d_M= 2.974 p=0.012024 z= 2.51σ  Bonf(56)=0.6733
+  ['S2 pent', 'S3 pdiag', 'S7 band']             d_M= 3.145 p=0.019492 z= 2.34σ  Bonf(56)=1.0000
+  ['S2 pent', 'S3 pdiag', 'S7 band', 'S4 quad']  d_M= 3.147 p=0.042131 z= 2.03σ  Bonf(56)=1.0000
+
+wrote data/three_coloring_free.txt
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/scripts/72_three_coloring_free.py:62: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  m = hp.read_map(path, field=0, verbose=False)

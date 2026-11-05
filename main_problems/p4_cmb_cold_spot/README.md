@@ -1,12 +1,12 @@
 # P4 — cmb_cold_spot（CMB 大冷斑：拓撲干涉節點）
 
-## 狀態: 🟡 **partial — 結構確定，但 CMB 統計信號 ~1σ（GRF null）** · 2026-11-05
+## 狀態: 🟡 **partial — 結構確定，CMB 統計信號 ~1σ（GRF null）；階段收尾 2026-11-06，開放 4 項**
 
 > ⚠️ **2026-11-05 修正**：原 2.51σ 為 **permutation null artifact**（該 null 固定節點值 ⟹ 抹掉宇宙方差）。
 > 以 GRF null 重算（三條獨立路徑）得 **2D(S2+S3) = 0.88 ~ 1.03σ** ⟹ **與隨機不可區分**。
 > 見 `docs/55_grf_null_correction.md`。儀器/方法雜訊已排除（差圖僅佔 1.7%）。
 
-2026-11-05 全鏈審計定稿 · register `P4` verdict = `partial` · 審計報告 `docs/51_audit_20261105.md`
+2026-11-06 階段收尾（第二輪）定稿 · register `P4` verdict = `partial` · 審計 `docs/68`（第三輪）· 收尾 `docs/70` · **先讀 `docs/69`**（為何 N=60 不能出 5σ）
 
 ---
 

@@ -1,6 +1,6 @@
 # P4 — cmb_cold_spot（CMB 大冷斑：拓撲干涉節點）
 
-## 狀態: 🟡 **partial — 穩健信號 2.51σ，未達 5σ**（2026-11-05 全鏈審計後定稿）
+## 狀態: 🟡 **partial — 保留開放（4 項），CMB 上無超額信號（GRF null 下 ~1σ）**（2026-11-06 階段收尾）
 
 > **⚠️ 2026-11-05 後續修正**：GRF null 揭示 2.51σ 為 permutation artifact；正確值 **~1σ**（`docs/55`）。
 > 觀測事實（冷斑位置/溫度/尺度）、圖身份（RID）、φ 幾何等**不受影響**。
@@ -74,10 +74,10 @@ register: `P4` verdict = **partial** · 全鏈審計 `docs/51_audit_20261105.md`
 
 | 項 | 障礙 |
 |:--|:--|
-| 5σ | 宇宙方差硬牆：單條邊信號/噪聲 = 0.26，60 條平均後 z ≈ 2.2；達 5σ 需信號 ×3.6 或樣本 ×6.4（圖只有 120 邊）⟹ 現有數據已榨乾 |
+| 5σ | 宇宙方差硬牆：單邊 SNR 0.26；達 5σ 需**信號 ×2.72 或 N≈443**（×7.4，群論鎖死 60）⟹ 只剩新儀器。六條路之算術上限見 `docs/69` |
 | 下一代數據 | Simons Observatory DR1（2026–27）、LiteBIRD（2030s）|
 | Planck 透鏡勢通道 | PLA/IRSA/LAMBDA 三渠道皆 404；ACT DR6 lensing 僅 40% 天空不適用 |
-| O182 88-格其他統計量 | 需與 O182 協調（88 = 2N_d 同源性已確認同一點集）|
+| ~~O182 88-格~~ | ✅ 已於 2026-11-06 關閉：規格交付並獨立重現；「透明邊」無根判準 = 結構 no-go（`docs/67`）|
 
 ---
 
@@ -88,6 +88,16 @@ register: `P4` verdict = **partial** · 全鏈審計 `docs/51_audit_20261105.md`
 - **歷史/已廢**：`data/a5_nodes_true.txt`（truncated dodecahedron，60v/90e/deg3）＝ 換錯圖之產物
 - CMB 快取：`data/cache_{Commander,SMICA,SEVEM,NILC,WMAP}_n64.npy`（僅供剖面形狀，**不可用於顯著度**）
 - 外部數據：`data/external/wmap_ilc_9yr_v5.fits`
+
+## 階段性收尾（2026-11-06，第二輪）—— verdict `partial`
+
+**四數**：`L1 24/24`（正典鏈兩跑 byte-identical）· `L2 29/29`（dps=50）·
+`L3 49 條`（18+31）· `audit 10/10`（負控制 4/4）。詳見 `docs/70`。
+
+**開放項 4**：`SG1` 🔴 · `LD1` 🔴 · `CI1` 🔒 · `ND1` ⚪ —— 全部等外部條件，無本 O 內可推項。
+
+**已關閉**：`OR1`（結構不可能）· `EG1`（O182 交付＋no-go）· `ER1`（屬 O137）· `ER2`（完成）。
+**作廢**：register 之 `P4/true-orbit-downstream`（前提已被 `docs/54` 否證）。
 
 ## 階段性收尾（2026-11-05 11:22）
 

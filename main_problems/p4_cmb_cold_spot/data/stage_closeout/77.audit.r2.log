@@ -1,0 +1,42 @@
+
+=== A 腳本 → 數據 ===
+[PASS] A1 腳本宣稱輸出之檔案存在且非空 — 全部存在 [exempt=5]
+
+=== B 文檔 → 腳本/數據 ===
+[PASS] B1 文檔引用之腳本全部存在 — 全部存在
+
+=== C 數字漂移（已撤回 σ）===
+[PASS] C1 已撤回 σ 值只出現在有撤回 banner 之文檔 — 全部已標記
+
+=== D 節點檔身份 ===
+  a5_nodes.txt: {'n': 60, 'E': 120, 'deg': [4], 'NN': 26.09131943022442}
+  a5_nodes_true.txt: {'n': 60, 'E': 90, 'deg': [3], 'NN': 19.46817542999999}
+  a5_nodes_rid.txt: {'n': 60, 'E': 120, 'deg': [4], 'NN': 25.878636873588437}
+[PASS] D1 正典 a5_nodes.txt = RID (60v/120e/deg4/NN 26.0913) — {'n': 60, 'E': 120, 'deg': [4], 'NN': 26.09131943022442}
+[PASS] D2 a5_nodes_rid.txt 名副其實（= RID 身份） — 實測 {'n': 60, 'E': 120, 'deg': [4], 'NN': 25.878636873588437}
+
+=== E 孤立資產 ===
+[PASS] E1 data/ 無孤立 txt — 無孤立 [legacy=2: ['o7_multiscale_gradient.txt', 'o7_seam_topological_bits.txt']]
+
+=== G 換錯圖殘留 ===
+[PASS] G1 宣稱 truncated dodecahedron 為真圖之文檔已標記 — 全部已標記
+
+=== H 跨 O 正典身份（只讀）===
+[PASS] H1 正典節點 ≡ O137 節點（跨 O 只讀核對） — a5_nodes.txt vs O137 a5_nodes_unit.npy: max 角差 8.54e-07° (n=60)
+
+=== F 四件套 verdict 一致性 ===
+  四件套首 20 行內 σ: {"README.md": ["2.51", "1.03"], "final_result.md": ["2.51"], "01_problem_record.md": ["3.8", "3.4"], "SESSION_START.md": []}
+[PASS] F1 四件套不含已撤回之 2.6σ（源自 S1） — 一致
+
+=== N 負控制 ===
+  N1 撤回 σ 偵測器: got=True want=True ✓
+  N2 撤回 σ 已標記則不誤報: got=False want=False ✓
+  N3 換錯圖偵測器: got=True want=True ✓
+  N4 換錯圖已標記則不誤報: got=False want=False ✓
+[PASS] N1-N4 負控制（偵測器能轉紅且不誤報） — 4/4 符合預期
+
+============================================================
+總計 10 項: PASS 10 / FAIL 0
+============================================================
+
+wrote data/audit_77.txt

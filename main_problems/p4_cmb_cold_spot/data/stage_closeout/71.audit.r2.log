@@ -1,0 +1,22 @@
+邊 120: 低筒 60 條 (mean 26.091358°), 高筒 60 條 (mean 26.166369°)
+五邊形邊 60 條; 與高筒重合: True
+  （高筒 = 五邊形邊: True）
+
+[A] S7 = mean|ΔT|(低筒) − mean|ΔT|(高筒)   [σ=2.0°]
+        數據 |    低筒|ΔT| |    高筒|ΔT| |       S7 |       p |      z
+ Commander |     64.69 |     51.32 |   +13.37 |  0.0253 |  +2.36
+     SMICA |     64.16 |     51.65 |   +12.52 |  0.0273 |  +2.18
+     SEVEM |     64.46 |     52.67 |   +11.79 |  0.0306 |  +2.13
+      NILC |     63.95 |     51.61 |   +12.34 |  0.0326 |  +2.14
+      WMAP |     60.97 |     48.77 |   +12.20 |  0.0286 |  +2.17
+
+五數據集 S7 z: +2.20 ± 0.08
+
+[B] 面心溫度（62 個：20Δ+30□+12⬠）
+  3-面 (n=20): T mean    -5.18 ±  37.03
+  4-面 (n=30): T mean    -1.47 ±  53.91
+  5-面 (n=12): T mean    -5.91 ±  52.74
+
+wrote data/edge_band_test.txt
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/scripts/71_edge_bands.py:72: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  m = hp.read_map(path, field=0, verbose=False)

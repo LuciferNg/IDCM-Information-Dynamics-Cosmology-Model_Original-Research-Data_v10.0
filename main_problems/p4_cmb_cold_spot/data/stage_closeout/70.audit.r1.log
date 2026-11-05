@@ -1,0 +1,30 @@
+五邊形 12 面, 對角線 60; 四邊形 30 面, 對角線 60
+（以下統計量全部不涉及著色 ⟹ 根無關）
+
+[A] 著色無關統計量（σ=2.0°，五數據集）
+        數據 |   S2 pent |  S3 pdiag |  S4 qdiag  |  z
+ Commander |    -51.32 |    -51.18 |    -60.60  |  [ 2.03  2.06 -0.23]
+     SMICA |    -51.65 |    -51.23 |    -60.04  |  [ 1.98  2.12 -0.18]
+     SEVEM |    -52.67 |    -52.47 |    -60.13  |  [ 1.81  1.86 -0.1 ]
+      NILC |    -51.61 |    -51.50 |    -60.01  |  [ 2.14  2.03 -0.16]
+      WMAP |    -48.77 |    -49.57 |    -58.03  |  [ 2.34  2.2  -0.03]
+
+五數據集 z: mean [ 2.06  2.05 -0.14] ± [0.17 0.11 0.07]
+
+[B] 相關矩陣（SMICA）
+             S2 pent  S3 pdiag  S4 qdiag
+  S2 pent     1.000    -0.029    -0.031
+ S3 pdiag    -0.029     1.000    -0.122
+ S4 qdiag    -0.031    -0.122     1.000
+
+[C] 聯合（著色無關）
+  ['S2 pent', 'S3 pdiag']                  d_M= 2.941 p=0.013247 z= 2.48σ
+  ['S2 pent', 'S3 pdiag', 'S4 qdiag']      d_M= 2.945 p=0.033988 z= 2.12σ
+     S2 pent: z=+1.98σ
+    S3 pdiag: z=+2.11σ
+
+[D] S2+S3 聯合: p=0.013247; Bonferroni(42)=0.5564
+
+wrote data/coloring_free_stats.txt
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/scripts/70_coloring_free.py:67: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  m = hp.read_map(path, field=0, verbose=False)

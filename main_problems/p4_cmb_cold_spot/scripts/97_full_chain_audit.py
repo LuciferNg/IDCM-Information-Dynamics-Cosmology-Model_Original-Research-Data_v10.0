@@ -27,6 +27,7 @@ os.makedirs(OUT, exist_ok=True)
 PY = "/usr/bin/python3"
 L3_ONLY = "--l3-only" in sys.argv
 R3 = "--round3" in sys.argv        # 第三輪：只審 scripts/98、99
+FULL = "--full" in sys.argv        # 全鏈：正典鏈 24 支
 
 L1 = ["84_why_rid_vs_trunc.py", "85_grf_vs_perm.py", "86_grf_second_path.py",
       "87_raw_frequency_sed.py", "88_chirality_mirror.py", "89_prereg_pipeline.py",
@@ -34,9 +35,20 @@ L1 = ["84_why_rid_vs_trunc.py", "85_grf_vs_perm.py", "86_grf_second_path.py",
       "94_mask_tradeoff.py", "95_nodes_vs_edges.py", "96_midpoint_stats.py"]
 # 第三輪新增（2026-11-06）：98 斷鏈掃描、99 O182 交付覆核
 L1_R3 = ["98_link_integrity.py", "99_o182_eg1_verify.py"]
+# 全鏈正典（階段 closeout 用）：每支都產生 headline 數字
+L1_FULL = ["67_face_adjacency.py", "69_root_dependence.py", "70_coloring_free.py",
+           "71_edge_bands.py", "72_three_coloring_free.py", "76_snr_accounting.py",
+           "77_audit_full.py", "78_rid_canonical.py", "79_eb_modes.py",
+           "84_why_rid_vs_trunc.py", "85_grf_vs_perm.py", "86_grf_second_path.py",
+           "87_raw_frequency_sed.py", "88_chirality_mirror.py", "89_prereg_pipeline.py",
+           "91_high_ell_decomposition.py", "92_er2_highlat_sed.py", "93_or1_orthogonal.py",
+           "94_mask_tradeoff.py", "95_nodes_vs_edges.py", "96_midpoint_stats.py",
+           "98_link_integrity.py", "99_o182_eg1_verify.py", "100_why_no_5sigma.py"]
 if R3:
     L1 = L1_R3
-L1_OUT = "audit_97_l1_r3.txt" if R3 else "audit_97_l1.txt"
+if FULL:
+    L1 = L1_FULL
+L1_OUT = "audit_97_l1_r3.txt" if R3 else ("audit_97_l1_full.txt" if FULL else "audit_97_l1.txt")
 
 # 89 需要 map 參數 → 特別處理
 HEADLESS = {"89_prereg_pipeline.py": [
