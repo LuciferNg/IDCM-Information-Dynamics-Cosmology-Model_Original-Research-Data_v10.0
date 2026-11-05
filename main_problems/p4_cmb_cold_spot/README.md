@@ -14,6 +14,10 @@
 6 個開放碼（SG1/OR1/EG1/ER1/LD1/ND1）全部保留並帶可觀測重開觸發器。
 報告 `docs/53_stage_closeout.md`。verdict 維持 `partial`，未封死。
 
+**預註冊已凍結（2026-11-05）**：SO 四鏡全部上線（2026-10-22），但 **DR1 未公開**；
+管線 `scripts/89_prereg_pipeline.py`（SHA256 `55d820e4…`）已凍結，判決規則寫死於 `docs/58`。
+數據落地後只換輸入圖，其餘不得更動。
+
 ## 一句話
 
 冷斑 (209°, −57°) 嘅**觀測事實**與 IDCM 選圖（**Rhombicosidodecahedron**，60v/120e/62f）已閉合；

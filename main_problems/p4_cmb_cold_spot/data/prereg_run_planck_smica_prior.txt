@@ -1,0 +1,8 @@
+# 89 預註冊管線執行: planck_smica_prior
+map=/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p14_global_routing_table/data/planck_pr3/smica2.fits nside=512 sigma=2.0 NMC=100000 mirror=ICRS z -> -z
+obs S2 -51.339 S3 -51.032 S7 +12.474
+grf S2 -60.029±6.962 S3 -62.498±7.656 S7 -0.010±6.766
+z +1.248 +1.498 +1.845 | 2D 1.033
+chirality D +11.102 +7.567 +23.222
+z(D) +1.243 +0.806 +2.720
+VERDICT TBD
