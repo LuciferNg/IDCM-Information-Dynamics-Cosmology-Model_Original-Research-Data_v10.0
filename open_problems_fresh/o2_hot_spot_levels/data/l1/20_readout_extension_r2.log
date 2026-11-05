@@ -1,0 +1,26 @@
+==========================================================================
+20 — 讀數擴展（vertex + edge-midpoint + face-center），RID 正典
+==========================================================================
+頂點 60 | 邊 120 | 面 62（{3: 20, 4: 30, 5: 12}）| degree [4] | χ = 2
+標籤：頂點 cold/hot = 30/30 | 邊 wall(阻挫)/non-wall = 32/88 | 面 cold多數/hot多數 = 16/16（2-2 平手剔除 30）
+
+觀測（SMICA 5.0° FWHM + remove_dipole + ICRS→Galactic + ang2pix，與 01 同管線）
+  S_V 頂點 hot−cold          值= +20.593 μK   null SD= 9.186   z= +2.24σ   ✅同向
+  ✅ 自我校驗：S_V 重現正典 GAP +20.590 μK（Δ=+2.57e-03）
+  S_W 非牆−牆（中點）             值=  -7.824 μK   null SD= 7.150   z= -1.09σ   ❌反向
+  S_F 面心 hot−cold          值= -16.925 μK   null SD=14.045   z= -1.21σ   ❌反向
+
+三族 z = [+2.24, -1.09, -1.21]σ
+  null 下相關 r(V,W)=-0.028  r(V,F)=+0.142  r(W,F)=-0.088
+  naive 聯合 z/√3 = -0.03σ
+  GLS 聯合（最優權重 [0.894 1.111 0.972]）= -0.22σ
+
+讀數總數 = 60 + 120 + 32 = **212**
+  若全部同向同振幅：樂觀 z ≈ Δ√N/(2σ_node) = +3.55σ
+
+誠實標註：
+  · 標籤在取溫度前由 RID 結構 + 錨定著色決定；wall 沿用 P4 docs/34 之「阻挫」= 同色慣例。
+  · S_W 之符號（牆較冷）為先驗假設（O7 相滑），非由數據推得；反向則該族作廢。
+  · 三族 look-elsewhere 由 GLS 用 null 相關矩陣處理；2-2 平手面剔除屬結構性，非數據選擇。
+
+✅ Saved: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/data/readout_extension.txt
