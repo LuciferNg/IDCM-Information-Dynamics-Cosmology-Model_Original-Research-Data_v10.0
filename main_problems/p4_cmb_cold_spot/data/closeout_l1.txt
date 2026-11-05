@@ -1,0 +1,22 @@
+# L1 階段性收尾（兩跑 byte-identical）
+
+| 腳本 | 判定 | md5(r1) | md5(r2) | rc1 | rc2 |
+|:--|:--|:--|:--|:--|:--|
+| 67_face_adjacency.py | SAME | 2d876c917d0edb69 | 2d876c917d0edb69 | 0 | 0 |
+| 69_root_dependence.py | SAME | bcc2d354f01420dd | bcc2d354f01420dd | 0 | 0 |
+| 70_coloring_free.py | SAME | fac29b426ce640d5 | fac29b426ce640d5 | 0 | 0 |
+| 71_edge_bands.py | SAME | 71a6e14c2fa355dd | 71a6e14c2fa355dd | 0 | 0 |
+| 72_three_coloring_free.py | SAME | 832e532a512b0eaf | 832e532a512b0eaf | 0 | 0 |
+| 76_snr_accounting.py | SAME | ad1216b9a7d982cf | ad1216b9a7d982cf | 0 | 0 |
+| 77_audit_full.py | SAME | 0f4c7e22ff0f26b9 | 0f4c7e22ff0f26b9 | 0 | 0 |
+| 78_rid_canonical.py | SAME | f2e4b0c4ebbb96fe | f2e4b0c4ebbb96fe | 0 | 0 |
+| 79_eb_modes.py | SAME | 4593324a54422a8a | 4593324a54422a8a | 0 | 0 |
+
+RESULT: L1 9/9
+
+## Amendment（2026-11-05 階段收尾內）
+首跑時 77 報 A1 FAIL：「81_closeout_l1.py→closeout_l1.txt 未存在」——
+因 driver 81 於 77 執行時尚未寫出該檔（**自指陷阱**，非生產者缺失）。
+處置：77 之 EXEMPT 加入 closeout 工具（81/82），理由逐條列明；
+然後 77 重跑兩次，stdout md5 = 0f4c7e22ff0f26b9（兩跑相同）、10/10 PASS。
+原 md5（2840e487…）保留於 data/closeout_l1_pre_amendment.txt。

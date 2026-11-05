@@ -1,0 +1,26 @@
+=== 全解析度 (nside 2048) 單條邊 ===
+|dT| 120 條: mean 57.9 +- 49.5 uK
+  五邊形邊 60: mean 51.6 +- 51.4
+  其他邊   60: mean 64.2 +- 46.6
+
+信號 = 12.52 uK
+單條邊噪聲 (pooled) = 49.1 uK
+-> 單條邊 SNR = 0.255   (信號 = 噪聲的 25%)
+
+60+60 平均: 噪聲 49.1 -> 8.96 uK  (x5.5 降噪)
+-> z = 1.40 sigma
+
+=== 5 sigma 需要 ===
+(a) 信號: 12.52 -> 44.81 uK  (x3.58)  [物理固定]
+(b) 樣本: 每組 60 -> 385 條  (x6.4)  [圖只有 120 條, 不可能]
+
+=== 對照: nside 64 快取 ===
+  |dT| std 51.6 vs 全解析度 49.1  (像素化增噪 x1.05)
+  z = 1.52 vs 全解析度 1.40
+  -> nside 64 快取低估 SNR, 只能用於剖面形狀, 不可用於顯著度
+
+=== 多重比較代價 ===
+z=2.51: 單次雙尾 p = 0.0121
+Bonferroni x56    = 0.676
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/scripts/76_snr_accounting.py:25: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  m = hp.read_map(p, field=0, verbose=False)

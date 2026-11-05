@@ -1,10 +1,14 @@
 # P4 — cmb_cold_spot（CMB 大冷斑：拓撲干涉節點）
 
-## 狀態: 🟡 **partial — 穩健信號 2.51σ（Bonferroni 0.673，未達 5σ）**
+## 狀態: 🟡 **partial — 穩健信號 2.51σ（Bonferroni 0.673，未達 5σ）** · 階段性收尾 2026-11-05
 
 2026-11-05 全鏈審計定稿 · register `P4` verdict = `partial` · 審計報告 `docs/51_audit_20261105.md`
 
 ---
+
+**階段性收尾（2026-11-05 11:22）**：四數 `L1 9/9 · L2 29/29 · L3 31/31 · audit 10/10`；
+6 個開放碼（SG1/OR1/EG1/ER1/LD1/ND1）全部保留並帶可觀測重開觸發器。
+報告 `docs/53_stage_closeout.md`。verdict 維持 `partial`，未封死。
 
 ## 一句話
 

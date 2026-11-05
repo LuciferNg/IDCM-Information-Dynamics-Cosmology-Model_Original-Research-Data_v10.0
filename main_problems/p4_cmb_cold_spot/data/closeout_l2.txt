@@ -1,0 +1,33 @@
+# L2 獨立重算（dps=50，零 import 生產腳本）
+
+[PASS] φ 滿足 x²−x−1=0 | got 0.0 | want 0 | tol 1.0e-45 φ = 1.618 之定義方程
+[PASS] φ⁻¹ 滿足 x²+x−1=0（IDCM 方程） | got 0.0 | want 0 | tol 1.0e-45 IDCM 正典方程之正根 = φ⁻¹
+[PASS] findroot(x²+x−1) = φ⁻¹ | got 0.6180339887498948482045 | want 0.6180339887498948482045 | tol 1.0e-40 
+[PASS] φ² = φ+1 | got 2.6180339887498948482045 | want 2.6180339887498948482045 | tol 1.0e-45 
+[PASS] ε = φ⁻¹/4 | got 0.1545084971874737120511 | want 0.1545084971874737120511 | tol 1.0e-45 
+[PASS] 5ε⁵/8 × T_cmb(2.7255 K) = μK | got 149.99889019115725336182 | want 150.0 | tol 0.6 docs/01 冷斑振幅 ≈150 μK = F₅
+[PASS] RID 標準座標最近鄰角 | got 25.878636874223679520780 | want 25.878637 | tol 0.00001 2·asin(1/R), R=√(2+φ⁶)
+[PASS] 正典 V | got 60 | want 60 | tol 0 
+[PASS] 正典 E | got 120 | want 120 | tol 0 
+[PASS] 正典 NN 單值 | got 1565.4791658134652 | want 1565.4791658134652 | tol 0 26.091319430°
+[PASS] 最大角距 | got 174.65994853367067 | want 174.659949 | tol 0.00001 
+[PASS] 180 − 最大角距 | got 5.340051466329328 | want 5.34 | tol 0.01 
+[PASS] 五邊形邊數 | got 60 | want 60 | tol 0 
+[PASS] 五邊形邊長 | got 26.16636916305208 | want 26.166369 | tol 0.00001 
+[PASS] 面數 | got 62 | want 62 | tol 0 
+[PASS] 面型 | got [(3, 20), (4, 30), (5, 1 | want [(3, 20), (4, 30), (5, 1 | tol 0 
+[PASS] Euler | got 2 | want 2 | tol 0 
+[PASS] 五邊形 對角/邊 弦長比 | got 1.6180337286688713 | want 1.6180339887498948482045 | tol 0.00001 球面精確 = φ
+[PASS] 五邊形邊長(面定義) | got 26.16636852054069 | want 26.166369 | tol 0.00001 
+[PASS] 五邊形對角長 | got 42.97114458651357 | want 42.9712 | tol 0.001 
+[PASS] R8 = 4.17° FWHM → σ_rad | got 0.030906917903022604 | want 0.030906917903022604 | tol 1e-15 
+[PASS] σ=2° 對應 ℓ ≈ √(8ln2)/σ_rad | got 67.46062504653993 | want 67.5 | tol 0.6 docs/41 記 ℓ≈67
+[PASS] N_d=44 ⟹ 2N_d | got 88 | want 88 | tol 0 
+[PASS] S7 五數據集 z | got 2.2 | want 2.2 | tol 0.03 data/edge_band_test.txt
+[PASS] S2+S3 聯合 z（data 記錄） | got 2.48 | want 2.51 | tol 0.05 
+[PASS] 30 個代表元（根依賴） | got 30 | want 30 | tol 2 docs/48 報 30 個相異域壁集
+[PASS] p=0.0120 雙尾 → z | got 2.5121443279304616 | want 2.51 | tol 0.02 
+[PASS] Bonferroni(56) = 0.0120×56 | got 0.672 | want 0.672 | tol 0.005 
+[PASS] E/T 振幅比 | got 0.009014911884319929 | want 0.009014 | tol 0.00001 ≈111×
+
+RESULT: L2 29/29

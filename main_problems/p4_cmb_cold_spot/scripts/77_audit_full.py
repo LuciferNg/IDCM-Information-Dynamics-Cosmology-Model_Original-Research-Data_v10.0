@@ -50,6 +50,9 @@ for s in scripts:
 EXEMPT = {
     ("74_profiles.py", "profiles.txt"): "SUPERSEDED — 74 全解析度版超時被殺；由 74b_profiles_fast.py 取代（profiles_74b.txt）",
     ("77_audit_full.py", "audit_77.txt"): "自指 — 本檔於檢查後才寫出",
+    ("81_closeout_l1.py", "closeout_l1.txt"): "closeout driver 自指 — 由 81 驅動 77 時該檔尚未寫出",
+    ("82_closeout_l2l3.py", "closeout_l2.txt"): "closeout 工具（非生產者）",
+    ("82_closeout_l2l3.py", "closeout_l3.txt"): "closeout 工具（非生產者）",
 }
 n_allow = 0
 missing_out = []

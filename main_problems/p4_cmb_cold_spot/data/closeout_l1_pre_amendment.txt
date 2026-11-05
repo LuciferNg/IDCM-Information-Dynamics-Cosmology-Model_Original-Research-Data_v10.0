@@ -1,0 +1,15 @@
+# L1 階段性收尾（兩跑 byte-identical）
+
+| 腳本 | 判定 | md5(r1) | md5(r2) | rc1 | rc2 |
+|:--|:--|:--|:--|:--|:--|
+| 67_face_adjacency.py | SAME | 2d876c917d0edb69 | 2d876c917d0edb69 | 0 | 0 |
+| 69_root_dependence.py | SAME | bcc2d354f01420dd | bcc2d354f01420dd | 0 | 0 |
+| 70_coloring_free.py | SAME | fac29b426ce640d5 | fac29b426ce640d5 | 0 | 0 |
+| 71_edge_bands.py | SAME | 71a6e14c2fa355dd | 71a6e14c2fa355dd | 0 | 0 |
+| 72_three_coloring_free.py | SAME | 832e532a512b0eaf | 832e532a512b0eaf | 0 | 0 |
+| 76_snr_accounting.py | SAME | ad1216b9a7d982cf | ad1216b9a7d982cf | 0 | 0 |
+| 77_audit_full.py | SAME | 2840e487f9e88085 | 2840e487f9e88085 | 0 | 0 |
+| 78_rid_canonical.py | SAME | f2e4b0c4ebbb96fe | f2e4b0c4ebbb96fe | 0 | 0 |
+| 79_eb_modes.py | SAME | 4593324a54422a8a | 4593324a54422a8a | 0 | 0 |
+
+RESULT: L1 9/9

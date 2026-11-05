@@ -2,6 +2,9 @@
 
 ## 狀態: 🟡 **partial — 穩健信號 2.51σ，未達 5σ**（2026-11-05 全鏈審計後定稿）
 
+> **階段性收尾 2026-11-05 11:22 — 保留開放**：四數 L1 9/9 · L2 29/29 · L3 31/31 · audit 10/10。
+> 開放項 6 碼全部保留並帶重開觸發器，見 §階段性收尾。
+
 register: `P4` verdict = **partial** · 全鏈審計 `docs/51_audit_20261105.md`
 
 ---
@@ -81,6 +84,26 @@ register: `P4` verdict = **partial** · 全鏈審計 `docs/51_audit_20261105.md`
 - **歷史/已廢**：`data/a5_nodes_true.txt`（truncated dodecahedron，60v/90e/deg3）＝ 換錯圖之產物
 - CMB 快取：`data/cache_{Commander,SMICA,SEVEM,NILC,WMAP}_n64.npy`（僅供剖面形狀，**不可用於顯著度**）
 - 外部數據：`data/external/wmap_ilc_9yr_v5.fits`
+
+## 階段性收尾（2026-11-05 11:22）
+
+**四數**：`L1 9/9`（現行正典鏈兩跑 byte-identical）· `L2 29/29`（dps=50 獨立重算）·
+`L3 31/31`（27 doc claim + 4 四件套）· `audit 10/10`（負控制 4/4）
+詳見 `docs/53_stage_closeout.md`、`data/closeout_l1.txt|l2|l3`。
+
+**保留開放項（一件未消失）**
+
+| 碼 | 項 | 狀態 | 重開觸發器 |
+|:--|:--|:--|:--|
+| SG1 | 5σ | 🔴 機制證死（單邊 SNR 0.26；需信號 ×3.6 或樣本 ×6.4）| SO DR1 / LiteBIRD / CMB-HD 全天空圖 |
+| OR1 | 與 S2/S3 正交的 φ 統計量 | 🟡 r(S2,S7)=0.702，非新維度 | 出現 \|r\|<0.3 之新 φ 結構 |
+| EG1 | O182 88-格其他統計量 | 🟡 待協調 | O182 提供著色無關規格 |
+| ER1 | 邊長兩筒比 1.00288 之意義 | ⚪️ 未推 | 譜推出其來源 |
+| LD1 | CMB 透鏡勢 | 🔴 三渠道 404 | lensing map 可取得 |
+| ND1 | 下一世代數據 | ⚪️ 2026–27 / 2030s | 數據發布 |
+
+**邊界**：本 O 只寫 `p4_cmb_cold_spot/`；跨 O 只經 register handoff（4 條已回執）；
+v11 M17 未動；真圖身份／唯一性屬 O137 / O217。
 
 ## 文檔索引
 
