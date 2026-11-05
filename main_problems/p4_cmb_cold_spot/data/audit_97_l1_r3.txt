@@ -1,0 +1,8 @@
+# P4 全鏈審計 L1（2026-11-05 新增腳本）
+
+| 腳本 | 判定 | md5(r1) | md5(r2) | rc1 | rc2 |
+|:--|:--|:--|:--|:--|:--|
+| 98_link_integrity.py | SAME | 64a04e6faa2556c7 | 64a04e6faa2556c7 | 0 | 0 |
+| 99_o182_eg1_verify.py | SAME | d86d2c32c0f17aba | d86d2c32c0f17aba | 0 | 0 |
+
+RESULT: L1 2/2

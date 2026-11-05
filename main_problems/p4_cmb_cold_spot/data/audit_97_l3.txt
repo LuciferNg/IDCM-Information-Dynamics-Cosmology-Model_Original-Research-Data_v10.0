@@ -10,5 +10,11 @@
 [PASS] 64_mask_tradeoff.md | '2.39' | present|src=2.39
 [PASS] 65_nodes_vs_edges.md | '0.087' | present|src=0.087
 [PASS] 65_nodes_vs_edges.md | '0.005' | present|src=-0.005
+[PASS] 67_o182_delivery_review.md | '0.26946' | present|src=0.26946
+[PASS] 67_o182_delivery_review.md | '0.27888' | present|src=0.27888
+[PASS] 67_o182_delivery_review.md | '0.27630' | present|src=0.2763
+[PASS] 67_o182_delivery_review.md | '+1.08σ' | present|src=1.08
+[PASS] 66_audit_20261105_round2.md | '12/12' | present|src=12.0
+[EXEMPT] 66_audit_20261105_round2.md | '10/10' | EXEMPT: 來源 audit_97_l3.txt 由本檢查器每次覆寫；該輪數值以 commit 2fdaacf0 之檔案為證
 
-RESULT: L3 10/10
+RESULT: L3 16/16

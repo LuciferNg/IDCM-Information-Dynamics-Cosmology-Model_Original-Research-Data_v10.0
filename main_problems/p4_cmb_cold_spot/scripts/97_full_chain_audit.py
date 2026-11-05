@@ -26,11 +26,18 @@ DOCS = os.path.join(O, "docs")
 os.makedirs(OUT, exist_ok=True)
 PY = "/usr/bin/python3"
 L3_ONLY = "--l3-only" in sys.argv
+R3 = "--round3" in sys.argv        # 第三輪：只審 scripts/98、99
 
 L1 = ["84_why_rid_vs_trunc.py", "85_grf_vs_perm.py", "86_grf_second_path.py",
       "87_raw_frequency_sed.py", "88_chirality_mirror.py", "89_prereg_pipeline.py",
       "91_high_ell_decomposition.py", "92_er2_highlat_sed.py", "93_or1_orthogonal.py",
       "94_mask_tradeoff.py", "95_nodes_vs_edges.py", "96_midpoint_stats.py"]
+# 第三輪新增（2026-11-06）：98 斷鏈掃描、99 O182 交付覆核
+L1_R3 = ["98_link_integrity.py", "99_o182_eg1_verify.py"]
+if R3:
+    L1 = L1_R3
+L1_OUT = "audit_97_l1_r3.txt" if R3 else "audit_97_l1.txt"
+
 # 89 需要 map 參數 → 特別處理
 HEADLESS = {"89_prereg_pipeline.py": [
     os.path.join(O, "..", "p14_global_routing_table/data/planck_pr3/smica2.fits")]}
@@ -60,7 +67,7 @@ for s in ([] if L3_ONLY else L1):
 
 npass = sum(1 for r in rows if r[1] == "SAME" and r[4] == "0" and r[5] == "0")
 if not L3_ONLY:
-  with open(os.path.join(DATA, "audit_97_l1.txt"), "w") as f:
+  with open(os.path.join(DATA, L1_OUT), "w") as f:
     f.write("# P4 全鏈審計 L1（2026-11-05 新增腳本）\n\n")
     f.write("| 腳本 | 判定 | md5(r1) | md5(r2) | rc1 | rc2 |\n|:--|:--|:--|:--|:--|:--|\n")
     for r in rows:
@@ -82,6 +89,19 @@ CLAIMS = [
     ("64_mask_tradeoff.md", "2.39", "mask_tradeoff.txt", "| 10° |", 1, 2.39, 0.02),
     ("65_nodes_vs_edges.md", "0.087", "nodes_vs_edges.txt", "邊兩端平均", 1, 0.087, 0.05),
     ("65_nodes_vs_edges.md", "0.005", "nodes_vs_edges.txt", "相關 r =", 1, -0.005, 0.5),
+    # 第三輪（2026-11-06）
+    ("67_o182_delivery_review.md", "0.26946", "o182_eg1_verify.txt",
+     r"PAT:4\.17° \| EG1-T \| ([\d.]+)", 1, 0.26946, 0.001),
+    ("67_o182_delivery_review.md", "0.27888", "o182_eg1_verify.txt",
+     r"PAT:4\.17° \| EG1-P \| ([\d.]+)", 1, 0.27888, 0.001),
+    ("67_o182_delivery_review.md", "0.27630", "o182_eg1_verify.txt",
+     r"PAT:4\.17° \| EG1-U \| ([\d.]+)", 1, 0.27630, 0.001),
+    ("67_o182_delivery_review.md", "+1.08σ", "o182_eg1_verify.txt",
+     r"PAT:2\.00° \| EG1-P \|[^\n]*?([+\-]?[\d.]+)σ", 1, 1.08, 0.02),
+    ("66_audit_20261105_round2.md", "12/12", "audit_97_l1.txt",
+     r"PAT:RESULT: L1 (\d+)/", 1, 12.0, 0.001),
+    ("66_audit_20261105_round2.md", "10/10", "audit_97_l3.txt",
+     r"PAT:RESULT: L3 (\d+)/", 1, 10.0, 0.001),
 ]
 
 
@@ -126,8 +146,18 @@ def row_float(text, anchor, k_from_end):
     return None
 
 
+# 自指豁免：來源檔正是本檢查器所覆寫之輸出 ⟹ 無法自證，改以 git 歷史為證
+EXEMPT_L3 = {
+    "66_audit_20261105_round2.md|10/10":
+        "來源 audit_97_l3.txt 由本檢查器每次覆寫；該輪數值以 commit 2fdaacf0 之檔案為證",
+}
+
 l3 = []
 for doc, needle, srcf, anchor, kend, want, tol in CLAIMS:
+    if f"{doc}|{needle}" in EXEMPT_L3:
+        l3.append((doc, needle, "EXEMPT: " + EXEMPT_L3[f"{doc}|{needle}"], True))
+        print(f"[EXEMPT] {doc} '{needle}' — {EXEMPT_L3[f'{doc}|{needle}'][:40]}…", flush=True)
+        continue
     dp = os.path.join(DOCS, doc); sp = os.path.join(DATA, srcf)
     if not os.path.exists(dp):
         l3.append((doc, needle, "DOC-MISSING", False)); continue
@@ -135,7 +165,10 @@ for doc, needle, srcf, anchor, kend, want, tol in CLAIMS:
         l3.append((doc, needle, "SRC-MISSING", False)); continue
     dt = open(dp, encoding="utf-8").read(); st = open(sp, encoding="utf-8").read()
     present = needle in dt
-    if anchor.startswith("LIST3:"):
+    if anchor.startswith("PAT:"):
+        mm2 = re.search(anchor[4:], st)
+        got = float(mm2.group(1).replace("−", "-").replace("+", "")) if mm2 else None
+    elif anchor.startswith("LIST3:"):
         got = list3_float(st, anchor[6:])
     elif anchor.startswith("SCDROW:"):
         got = scd_row_float(st, anchor[7:])
@@ -151,6 +184,7 @@ nl3 = sum(1 for r in l3 if r[3])
 with open(os.path.join(DATA, "audit_97_l3.txt"), "w") as f:
     f.write("# P4 全鏈審計 L3（文檔數字 ↔ data）\n\n")
     for r in l3:
-        f.write(("[PASS] " if r[3] else "[FAIL] ") + f"{r[0]} | '{r[1]}' | {r[2]}\n")
+        tag = "[EXEMPT] " if str(r[2]).startswith("EXEMPT") else ("[PASS] " if r[3] else "[FAIL] ")
+        f.write(tag + f"{r[0]} | '{r[1]}' | {r[2]}\n")
     f.write(f"\nRESULT: L3 {nl3}/{len(l3)}\n")
 print(f"\nRESULT: L3 {nl3}/{len(l3)}", flush=True)

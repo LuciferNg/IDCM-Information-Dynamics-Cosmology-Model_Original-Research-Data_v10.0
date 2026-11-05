@@ -26,6 +26,8 @@ DATA = os.path.join(os.path.dirname(HERE), "data")
 P14 = os.path.join(BASE, "main_problems/p14_global_routing_table/data/planck_pr3")
 NS, NMC = 512, 2000
 rng = np.random.default_rng(990)
+# ⚠️ hp.synfast(new=True) 用 **numpy 全局 RNG**，唔受 default_rng 影響 ⟹ 必須另播
+np.random.seed(990)
 A_NORM = 134.2      # O182 之正規化常數（μK）
 
 
