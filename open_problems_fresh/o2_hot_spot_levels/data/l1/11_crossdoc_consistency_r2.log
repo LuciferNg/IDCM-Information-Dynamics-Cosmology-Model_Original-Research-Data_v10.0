@@ -26,8 +26,11 @@ O2 跨文檔一致性核對 v2
   ✅ corr NILC-Commander 0.9948: '0.9948' → ['01_problem_record.md', 'NN_results.md', 'final_result.md']
 
 [6] 統計
-  ✅ 1.83σ (literature 亦引用): '1.83' → ['01_problem_record.md', 'NN_results.md', 'literature_comparison.md', 'final_result.md']
-  ✅ p=0.0335 (literature 亦引用): '0.0335' → ['01_problem_record.md', 'NN_results.md', 'literature_comparison.md', 'final_result.md']
+  ✅ GRF z 2.24σ（final_result 現行值）: '2.24' → ['01_problem_record.md', 'final_result.md']
+  ✅ permutation z 1.80σ（final_result 現行值）: '1.80' → ['01_problem_record.md', 'final_result.md']
+  ✅ permutation p=0.0337（final_result 現行值）: '0.0337' → ['01_problem_record.md', 'final_result.md']
+  ✅ 歷史值 1.83σ 保留於 PR/NN/LIT（append-only）: '1.83' → ['01_problem_record.md', 'NN_results.md', 'literature_comparison.md']
+  ✅ 歷史值 p=0.0335 保留於 PR/NN/LIT（append-only）: '0.0335' → ['01_problem_record.md', 'NN_results.md', 'literature_comparison.md']
   ✅ χ²/dof=0.54 (literature 亦引用): '0.54' → ['01_problem_record.md', 'NN_results.md', 'literature_comparison.md', 'final_result.md']
   ✅ Wiener 37.5%: '37.5%' → ['01_problem_record.md', 'NN_results.md', 'final_result.md']
 
@@ -53,6 +56,6 @@ O2 跨文檔一致性核對 v2
   ✅ 7899 有 foreground 標記 (合法記錄)
 
 ======================================================================
-RESULT: 23 passed, 0 failed
+RESULT: 26 passed, 0 failed
 ======================================================================
 🎉 ALL CROSS-DOCUMENT CHECKS PASSED — 無跨文檔污染

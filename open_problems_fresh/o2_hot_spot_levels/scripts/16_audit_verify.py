@@ -33,9 +33,15 @@ SUPERSEDED = {
     '09_cross_map.py':        '09c_cross_map_fast.py（3000s timeout ×3 地圖全天空掃描）',
     '09b_save_results.py':    '09c_cross_map_fast.py（3× smoothing 冗餘：每位置重 smooth 同地圖）',
 }
+# ★ 2026-11-06: 作廢工件（P4 11-05 02:06 撤回 11-04 true-orbit handoff）— 保留原文，不入正典跑集
+VOIDED = {
+    '17_true_orbit_coloring.py':       '建基於 a5_nodes_true.txt（非 IDCM 選圖）；P4 已撤回',
+    '18_crosscheck_coloring_vs_p4.py': '核對 17 之產物；隨 17 一併作廢',
+}
 disk_all = sorted(p for p in glob.glob(os.path.join(SCRIPTS, '[0-9][0-9]*_*.py'))
                   if os.path.basename(p) != SELF)
-disk = [p for p in disk_all if os.path.basename(p) not in SUPERSEDED]
+disk = [p for p in disk_all
+        if os.path.basename(p) not in SUPERSEDED and os.path.basename(p) not in VOIDED]
 chk('A1a 腳本集非空（分母閘）', len(disk) > 0, f'磁碟 {len(disk)} 支 NN 腳本')
 prefixes = [re.match(r'(\d+[a-z]?)', os.path.basename(p)).group(1) for p in disk]  # ★ 容許 09b 變體
 chk('A1b 腳本編號無重複', len(set(prefixes)) == len(prefixes), f'前綴 {sorted(set(prefixes))}')
@@ -49,6 +55,46 @@ for _old, _why in SUPERSEDED.items():
     _exists = os.path.exists(os.path.join(SCRIPTS, _new))
     _hasl1 = os.path.exists(os.path.join(DATA, 'l1', os.path.splitext(_new)[0] + '_r1.log'))
     chk(f'A11 {_old} → {_new}', _exists and _hasl1, ('有 L1 log' if _hasl1 else '⚠ 無 L1 log') + f' | {_why}')
+
+# ══ A12 RID 正典閘（2026-11-06 回歸）══
+import ast as _ast
+_BAD_SRC = ('a5_nodes_true.txt', 'o2_true_coloring.txt')
+_bad_ref = []
+for _p in disk:
+    _t = open(_p, encoding='utf-8').read()
+    try:
+        _tree = _ast.parse(_t)
+        _consts = [n.value for n in _ast.walk(_tree)
+                   if isinstance(n, _ast.Constant) and isinstance(n.value, str)]
+    except SyntaxError:
+        _consts = [_t]
+    for _s in _BAD_SRC:
+        if any(_s in c for c in _consts):
+            _bad_ref.append((os.path.basename(_p), _s))
+chk('A12a 正典腳本零引用作廢來源', not _bad_ref, f'{_bad_ref[:3]}')
+chk('A12b 作廢工件保留在碟', all(os.path.exists(os.path.join(SCRIPTS, k)) for k in VOIDED),
+    f'{list(VOIDED)}')
+_CMB = '/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/data'
+_up = os.path.join(_CMB, 'a5_nodes.txt')
+_anch = os.path.join(_CMB, 'anchored_coloring.txt')
+chk('A12c 上游 RID 節點 + 錨定著色在場',
+    os.path.exists(_up) and os.path.exists(_anch),
+    f'a5_nodes.txt={os.path.exists(_up)} anchored_coloring.txt={os.path.exists(_anch)}')
+# A12d RID 判據實測：a5_nodes.txt 最近兩殼合併 = 120 邊 / degree 4
+try:
+    import numpy as _np
+    _A = _np.loadtxt(_up, comments='#')
+    _lon = _np.radians(_A[:, 0]); _lat = _np.radians(_A[:, 1])
+    _V = _np.stack([_np.cos(_lat) * _np.cos(_lon), _np.cos(_lat) * _np.sin(_lon), _np.sin(_lat)], 1)
+    _V /= _np.linalg.norm(_V, axis=1, keepdims=True)
+    _D = _np.degrees(_np.arccos(_np.clip(_V @ _V.T, -1, 1)))
+    _iu = _np.triu_indices(60, 1); _d = _D[_iu]
+    _nng = int((_d < 26.5).sum()); _deg = 2 * _nng / 60
+    chk('A12d a5_nodes.txt = RID 判據（120 邊 / degree 4）',
+        _nng == 120 and abs(_deg - 4) < 1e-9,
+        f'edges={_nng} degree={_deg:.1f} maxang={_d.max():.6f}°')
+except Exception as _e:
+    chk('A12d a5_nodes.txt = RID 判據（120 邊 / degree 4）', False, f'EXC {_e}')
 
 # ══ A2 L1 byte-identical ══
 names = sorted(set(os.path.splitext(os.path.basename(p))[0] for p in disk))
@@ -87,14 +133,27 @@ if MODE: tmp_hits.append(('SELFTEST', '/tmp/inject'))
 chk('A3 路徑衛生 (/tmp 引用 = 0)', not tmp_hits, f'{tmp_hits[:3]}')
 
 # ══ A4 產物綁定 ══
+# ★ 2026-11-06: 讀取 ≠ 生產。regex 啟發式會把「輸入檔」誤判為產物 ⟹ 顯式列唯讀檔
+READONLY_INPUTS = {
+    '19_grf_sigma_ceiling.py': {'a5_nodes.txt', 'anchored_coloring.txt', 'all_node_temps_smoothed.txt'},
+}
 produced = {}
 for p in disk:
+    _b = os.path.basename(p)
     t = open(p, encoding='utf-8').read()
     for m in re.finditer(r"['\"]([a-z0-9_]+\.txt)['\"]", t):
-        produced.setdefault(m.group(1), []).append(os.path.basename(p))
+        if m.group(1) in READONLY_INPUTS.get(_b, ()):
+            continue
+        produced.setdefault(m.group(1), []).append(_b)
 data_txt = {os.path.basename(p) for p in glob.glob(os.path.join(DATA, '*.txt'))}
-orphan = sorted(data_txt - set(produced))
-chk('A4a 每個 data/*.txt 有 producer', not orphan, f'孤兒 {orphan[:4]}')
+# ★ 2026-11-06: 作廢輪之歷史工件（producer 為 VOIDED 腳本，保留不刪）— 豁免孤兒判定
+VOIDED_ARTIFACTS = {
+    'o2_true_coloring.txt', 'o2_true_coloring_stats.txt',
+    'o2_true_graph.txt', 'o2_crosscheck_vs_p4.txt',
+}
+orphan = sorted(data_txt - set(produced) - VOIDED_ARTIFACTS)
+chk('A4a 每個 data/*.txt 有 producer', not orphan,
+    f'孤兒 {orphan[:4]} | 作廢工件豁免 {len(VOIDED_ARTIFACTS & data_txt)} 個')
 chk('A4b producer 宣告檔存在', all(os.path.exists(os.path.join(DATA, k)) for k in produced),
     f'{len(produced)} 個宣告')
 

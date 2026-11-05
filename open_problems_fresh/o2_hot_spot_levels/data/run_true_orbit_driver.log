@@ -1,0 +1,32 @@
+=== 等待 04 完成 ===
+04 rc=0
+=== 批 C: 05/06/07/10 (P=4) ===
+scripts/run_true_orbit_all.sh: line 26: 35283 Killed                  ( timeout 3000 $PY "scripts/${f}.py" > "$OUT/${f}_r1.log" 2>&1; echo $? > "$OUT/${f}_r1.rc" )
+  05_verify rc=0
+  06_gain_restoration rc=1
+  07_wiener_filter rc=1
+  10_hallucination_check rc=MISSING
+=== 批 D: 09c (r1, r2 串行 ~22min each) ===
+  09c r1 rc=0
+  09c r2 rc=0
+09c IDENTICAL
+=== 批 E: 08 (~50min) ===
+  08 rc=0
+=== 批 F: 12/14 (依賴 09c) ===
+  12_independent_doc_verify rc=1
+  14_f7_foreground_diagnosis rc=0
+=== 全部 r1 完成 ===
+01_hot_node_mean             0
+02_antipode_scan             0
+04_fib_ladder_fit            0
+05_verify                    0
+06_gain_restoration          0
+07_wiener_filter             0
+08_multiscale                0
+09c_cross_map_fast           0
+10_hallucination_check       1
+12_independent_doc_verify    1
+13_supplementary_verify      0
+14_f7_foreground_diagnosis   0
+17_true_orbit_coloring       0
+DRIVER_DONE

@@ -1,0 +1,12 @@
+==============================================================
+O2/18 — TRUE-ORBIT COLORING CROSS-CHECK vs P4 STATS
+==============================================================
+
+[1/4] SMICA smoothed 4.17° FWHM, nside=2048
+      nodes=60, node0 T = -134.19 μK, node std = 52.46 μK
+[2/4] O2 coloring: edges=90 frustrated=20 cold/hot=30/30
+      |ΔT| frustrated = 47.05 μK, normal = 53.19 μK, diff = -6.14 μK
+[3/4] permutation p = 0.7330  (n=10000)
+[4/4] random-coloring null: mean=+0.09 sd=8.82 ⟹ z = -0.71σ
+
+✅ Saved: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/data/o2_crosscheck_vs_p4.txt

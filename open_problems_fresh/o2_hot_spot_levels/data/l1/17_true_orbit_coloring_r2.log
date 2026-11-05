@@ -1,0 +1,18 @@
+==============================================================
+O2/17 — TRUE A5 ORBIT GRAPH + OPTIMAL 2-COLORING
+==============================================================
+
+[1/5] nodes = 60  (true A5 orbit)
+[2/5] edges = 90   degree: min=3 max=3   nn_angle = 19.468175..19.468175°
+      triangles = 20  (期望 20)   Euler: 60 - 90 + 32 = 2
+
+[3/5] anchored (node0=cold) min frustration = 20   cold/hot = 30/30
+      結構下界 = 20 (每個三角形 ≥1 frustrated) ⟹ 達最優 ✅
+
+[4/5] frustrated edges = 20  (每節點平均 0.667)
+      三角形數 20 ⟹ 每三角至少 1 條 ⟹ 下界 20
+      max-cut = 70 / 90 edges
+
+[5/5] ✅ Saved: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/data/o2_true_coloring.txt
+      ✅ Saved: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/data/o2_true_graph.txt
+      ✅ Saved: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/data/o2_true_coloring_stats.txt

@@ -1,0 +1,32 @@
+=== 等 driver#1 (批 F 12/14) 完成 ===
+=== 快支 r1/r2 (11, 13) ===
+  [03:10:14] 11_crossdoc_consistency r1 rc=1
+  [03:10:15] 11_crossdoc_consistency r2 rc=1
+  [03:10:26] 13_supplementary_verify r1 rc=0
+  [03:10:37] 13_supplementary_verify r2 rc=0
+=== 08 r2 (~50min) ===
+  [03:50:23] 08_multiscale r2 rc=0
+=== 12/14 r2 ===
+  [03:50:37] 12_independent_doc_verify r2 rc=0
+  [03:59:54] 14_f7_foreground_diagnosis r2 rc=0
+=== 10 r1/r2 (~50min each) ===
+  [04:32:40] 10_hallucination_check r1 rc=1
+scripts/run_true_orbit_r2.sh: line 12: 64854 Killed                  timeout "$t" $PY "scripts/${n}.py" > "$OUT/${n}_r${r}.log" 2>&1
+  [04:35:27] 10_hallucination_check r2 rc=137
+=== 全部 cmp ===
+01_hot_node_mean                 r1=0    r2=0    IDENTICAL
+02_antipode_scan                 r1=0    r2=0    IDENTICAL
+04_fib_ladder_fit                r1=0    r2=0    IDENTICAL
+05_verify                        r1=0    r2=0    IDENTICAL
+06_gain_restoration              r1=0    r2=0    IDENTICAL
+07_wiener_filter                 r1=0    r2=0    IDENTICAL
+08_multiscale                    r1=0    r2=0    IDENTICAL
+09c_cross_map_fast               r1=0    r2=0    IDENTICAL
+10_hallucination_check           r1=1    r2=137  DIFF
+11_crossdoc_consistency          r1=0    r2=0    IDENTICAL
+12_independent_doc_verify        r1=0    r2=0    IDENTICAL
+13_supplementary_verify          r1=0    r2=0    IDENTICAL
+14_f7_foreground_diagnosis       r1=0    r2=0    IDENTICAL
+17_true_orbit_coloring           r1=0    r2=0    IDENTICAL
+18_crosscheck_coloring_vs_p4     r1=0    r2=0    IDENTICAL
+DRIVER2_DONE

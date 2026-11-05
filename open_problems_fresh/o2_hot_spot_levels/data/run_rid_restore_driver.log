@@ -1,0 +1,58 @@
+[02:50:10] === PHASE 1: 快支 r1+r2 序列（01 02 04 05 06 07 11 12 13 14 03）===
+[02:54:19] 01_hot_node_mean r1 rc=0 lines=126
+[02:57:42] 01_hot_node_mean r2 rc=0 lines=126
+[03:01:52] 02_antipode_scan r1 rc=0 lines=55
+[03:04:31] 02_antipode_scan r2 rc=0 lines=55
+[03:08:26] 04_fib_ladder_fit r1 rc=0 lines=119
+[03:12:18] 04_fib_ladder_fit r2 rc=0 lines=119
+[03:14:55] 05_verify r1 rc=0 lines=62
+[03:17:32] 05_verify r2 rc=0 lines=62
+[03:20:06] 06_gain_restoration r1 rc=0 lines=125
+[03:22:41] 06_gain_restoration r2 rc=0 lines=125
+[03:25:16] 07_wiener_filter r1 rc=0 lines=68
+[03:27:51] 07_wiener_filter r2 rc=0 lines=68
+[03:27:51] 11_crossdoc_consistency r1 rc=0 lines=58
+[03:27:51] 11_crossdoc_consistency r2 rc=0 lines=58
+[03:27:59] 12_independent_doc_verify r1 rc=0 lines=182
+[03:28:08] 12_independent_doc_verify r2 rc=0 lines=182
+[03:28:23] 13_supplementary_verify r1 rc=0 lines=34
+[03:28:34] 13_supplementary_verify r2 rc=0 lines=34
+[03:38:01] 14_f7_foreground_diagnosis r1 rc=0 lines=44
+[03:49:11] 14_f7_foreground_diagnosis r2 rc=0 lines=44
+[03:53:20] 15_f7_radial_profile r1 rc=0 lines=20
+[03:57:29] 15_f7_radial_profile r2 rc=0 lines=20
+[04:01:18] 03_allsky_hotspots r1 rc=0 lines=72
+[04:05:17] 03_allsky_hotspots r2 rc=0 lines=72
+[04:05:17] PHASE 1 done
+[04:05:17] === PHASE 2: 重支並行（09c / 10 / 08 各兩跑，3 路並行）===
+[04:28:37] 09c_cross_map_fast r1 rc=0 lines=47
+[04:50:44] 08_multiscale r1 rc=0 lines=48
+[04:51:30] 09c_cross_map_fast r2 rc=0 lines=47
+[04:59:38] 10_hallucination_check r1 rc=0 lines=89
+[05:46:32] 08_multiscale r2 rc=0 lines=48
+[05:53:35] 10_hallucination_check r2 rc=0 lines=89
+[05:53:35] PHASE 2 done
+[05:53:35] === PHASE 3: cmp byte-identical ===
+[05:53:35] 01_hot_node_mean rc=0/0 IDENTICAL ✅
+[05:53:35] 02_antipode_scan rc=0/0 IDENTICAL ✅
+[05:53:35] 03_allsky_hotspots rc=0/0 IDENTICAL ✅
+[05:53:35] 04_fib_ladder_fit rc=0/0 IDENTICAL ✅
+[05:53:35] 05_verify rc=0/0 IDENTICAL ✅
+[05:53:35] 06_gain_restoration rc=0/0 IDENTICAL ✅
+[05:53:35] 07_wiener_filter rc=0/0 IDENTICAL ✅
+[05:53:35] 08_multiscale rc=0/0 IDENTICAL ✅
+[05:53:35] 09c_cross_map_fast rc=0/0 IDENTICAL ✅
+[05:53:35] 10_hallucination_check rc=0/0 IDENTICAL ✅
+[05:53:35] 11_crossdoc_consistency rc=0/0 IDENTICAL ✅
+[05:53:35] 12_independent_doc_verify rc=0/0 IDENTICAL ✅
+[05:53:35] 13_supplementary_verify rc=0/0 IDENTICAL ✅
+[05:53:35] 14_f7_foreground_diagnosis rc=0/0 IDENTICAL ✅
+[05:53:35] 15_f7_radial_profile rc=0/0 IDENTICAL ✅
+[05:53:35] === PHASE 4: L2 + L3 + audit ===
+[06:06:28] l2_independent_verify r1 rc=0 lines=70
+[06:06:28] L3 rc=0 ==============================================================================
+[06:06:28] audit r1 rc=1 
+[06:06:28] audit r2 rc=1 
+[06:06:28] audit IDENTICAL ✅
+[06:06:28] selftest rc=0 (必須 ≠0) 0 FAIL 注入
+[06:06:28] === ALL DONE ===

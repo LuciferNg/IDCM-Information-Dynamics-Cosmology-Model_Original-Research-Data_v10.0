@@ -1,0 +1,12 @@
+# O2/17 — true A5 orbit graph + optimal 2-coloring stats
+nodes = 60 (a5_nodes_true.txt)
+edges = 90 (threshold 26.5 deg)
+degree = 3 (all)
+triangles = 20; other faces = 12 (decagons); Euler = 2
+nn_angle_min = 19.468175 deg; nn_angle_max = 19.468175 deg
+anchored node0 = cold (color 1)
+min frustration = 20  (structural LB = 20 = #triangles)
+max-cut = 70 / 90
+cold = 30; hot = 30
+optimal_reached = True
+restarts = 1

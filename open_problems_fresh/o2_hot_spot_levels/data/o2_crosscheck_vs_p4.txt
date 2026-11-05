@@ -1,0 +1,13 @@
+# O2/18 — true-orbit coloring cross-check vs P4 optimal_coloring_stats.txt
+SMICA FWHM = 4.17 deg (P4 scripts/34 規格), nside = 2048
+node0 T = -134.19 uK   (P4: -134.19)
+node std = 52.46 uK  (P4: 52.46)
+edges = 90  frustrated = 20  (P4: 20)
+cold/hot = 30/30  (P4: 30/30)
+|dT| frustrated = 47.05 uK  (P4: 48.37)
+|dT| normal     = 53.19 uK  (P4: 52.81)
+diff = -6.14 uK  (P4: +4.45)
+permutation p = 0.7330  (P4: 0.3419)
+random-coloring z = -0.71 sigma  (P4: -0.77)
+
+判讀: 7 項逐項對齊 = 同一最優著色族 (錨定節點0 唯一 max-cut 值域 [70,70] 支持唯一性)

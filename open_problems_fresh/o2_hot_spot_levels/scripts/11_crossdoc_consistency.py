@@ -71,8 +71,12 @@ check("corr SMICA-Commander 0.9970", "0.9970", [PR, NN, FIN], [LIT])
 check("corr NILC-Commander 0.9948", "0.9948", [PR, NN, FIN], [LIT])
 
 print("\n[6] 統計")
-check("1.83σ (literature 亦引用)", "1.83", [PR, NN, FIN, LIT])
-check("p=0.0335 (literature 亦引用)", "0.0335", [PR, NN, FIN, LIT])
+# ★ 2026-11-06: 現行值（GRF + permutation）只在 final_result；1.83/0.0335 屬歷史值（PR/NN/LIT append-only 保留）
+check("GRF z 2.24σ（final_result 現行值）", "2.24", [FIN])
+check("permutation z 1.80σ（final_result 現行值）", "1.80", [FIN])
+check("permutation p=0.0337（final_result 現行值）", "0.0337", [FIN])
+check("歷史值 1.83σ 保留於 PR/NN/LIT（append-only）", "1.83", [PR, NN, LIT], [FIN])
+check("歷史值 p=0.0335 保留於 PR/NN/LIT（append-only）", "0.0335", [PR, NN, LIT], [FIN])
 check("χ²/dof=0.54 (literature 亦引用)", "0.54", [PR, NN, FIN, LIT])
 check("Wiener 37.5%", "37.5%", [PR, NN, FIN], [LIT])
 

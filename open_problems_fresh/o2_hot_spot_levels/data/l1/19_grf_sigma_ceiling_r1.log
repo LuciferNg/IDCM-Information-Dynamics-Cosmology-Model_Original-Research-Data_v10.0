@@ -1,0 +1,43 @@
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/scripts/19_grf_sigma_ceiling.py:50: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  m = hp.read_map(MAP, verbose=False) * 1e6                # K → μK
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/scripts/19_grf_sigma_ceiling.py:52: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  ms = hp.smoothing(m, fwhm=np.radians(FWHM_DEG), verbose=False)
+==========================================================================
+19 — 宇宙方差 null 與 σ 天花板
+==========================================================================
+節點 60（hot 30 / cold 30）| 地圖 SMICA nside 512 | 平滑 5.0° FWHM
+地圖 rms(平滑後) = 42.21 μK | ℓ_eff = 10.1 | 節點樣本 std(T) = 44.17 μK
+σ_node(GRF) = 42.21 μK（diag 全同 42.21–42.21）
+節點平均非對角相關 = -0.0104 ⟹ N_eff ≈ 155.8 / 60
+
+觀測 GAP = +20.590 μK
+GRF null          SD = 9.19 μK  ⟹ z = +2.24σ
+permutation null  SD = 11.43 μK  ⟹ z = +1.80σ  (p=0.0337, 20000 次)
+兩者差異 = -19.7%  （方向隨統計量而變：permutation 繼承觀測樣本肥尾，GRF 用先驗）
+
+── Neyman–Pearson 上界：z = Δ·√N_total / (2 σ_node)（兩類等量、讀數獨立）
+   N_total    z（Δ=20.59, σ_node=42.21）
+      60      1.89σ
+     120      2.67σ
+     180      3.27σ
+     242      3.79σ
+     300      4.22σ
+     480      5.34σ
+     960      7.56σ
+   達 3σ 需 N_total ≈ 151 個獨立讀數（現況 60）
+   達 5σ 需 N_total ≈ 420 個獨立讀數（現況 60）
+
+相關立體角 Ω_c = 0.0922 sr ⟹ 全天獨立 patch ≈ 136（f_sky 0.75 → 102）
+   ⟹ 容量唔係瓶頸；瓶頸係「結構釘死幾多個讀數」
+
+── 單一 anomaly（1 dof）永久上限
+   最極端節點 |T| = 124.60 μK（node 0）⟹ z = 2.95σ < 5σ（僅 1 個自由度，宇宙方差封死）
+   冷斑深度 |−134.19| μK / σ_node = 3.18σ（@4.17° 口徑）
+
+── 結論
+   1. 宇宙方差唔係懲罰，佢就係分母；固定 pattern + 單一地圖下任何統計量受 NP 上界約束。
+   2. 本 O 現行 GAP 統計量：z_GRF = +2.24σ（permutation +1.80σ）。
+   3. 5σ 需 ~420 個由結構釘死嘅獨立讀數（或 Δ 升 2.23×）。
+   4. 單一 anomaly 振幅永遠 5σ 不到；高σ 只能來自「多讀數構型」。
+
+✅ Saved: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/data/grf_sigma_ceiling.txt
