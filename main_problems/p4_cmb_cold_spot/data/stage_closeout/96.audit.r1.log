@@ -1,0 +1,21 @@
+觀測（中點 120 個）:
+        M1 環統計:   +4.191
+        M2 帶號差:   -3.958
+       M3 面心離散:   -2.292
+
+null（20000 樣本）:
+        M1 環統計:   -1.271 ± 6.584 ⟹ z = +0.83σ
+        M2 帶號差:   +0.062 ± 9.213 ⟹ z = -0.44σ
+       M3 面心離散:   -5.206 ± 6.427 ⟹ z = +0.45σ
+
+相關矩陣（null）:
+        M1 環統計: +1.000 -0.010 +0.395
+        M2 帶號差: -0.010 +1.000 -0.007
+       M3 面心離散: +0.395 -0.007 +1.000
+
+最大 |z| = +0.83σ (M1 環統計)
+look-elsewhere：試了 3 個統計量 ⟹ 粗略校正 p ≈ 0.6102
+
+wrote data/midpoint_stats.txt
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/scripts/96_midpoint_stats.py:80: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  m = hp.read_map(os.path.join(P14, "smica2.fits"), field=0, verbose=False)

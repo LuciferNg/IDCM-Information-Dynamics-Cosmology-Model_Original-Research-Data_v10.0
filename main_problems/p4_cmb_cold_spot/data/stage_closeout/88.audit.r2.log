@@ -1,0 +1,15 @@
+原網絡 vs 鏡像：逐點最近角距 min=5.3401° （>0 ⟹ 兩者不同天空位置）
+原: E=120 五邊形邊=60 | 鏡像: E=120 五邊形邊=60 same_idx=True
+
+觀測: 原 S2 -51.34 S3 -51.03 S7 +12.48
+      鏡像 S2 -62.44 S3 -58.60 S7 -10.75
+      差 D = S2 +11.10 | S3 +7.56 | S7 +23.23 μK
+協方差 sanity: sqrt(C_ii) = 54.00 (map rms 54.00)
+
+GRF null（20000）D: S2 -0.12±8.90 | S3 -0.13±9.35 | S4 +0.01±8.43
+⟹ z(D): S2 +1.26 | S3 +0.82 | S7 +2.75
+   2D 聯合（S2,S3 之差）: d_M=1.263 p=0.4502 z=0.76σ
+
+wrote data/chirality_mirror.txt
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/scripts/88_chirality_mirror.py:89: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  m = hp.read_map(os.path.join(P14, "smica2.fits"), field=0, verbose=False)

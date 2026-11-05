@@ -8,7 +8,7 @@
 
 | # | 責任 | 覆蓋 | 權威來源 | P4 要做 |
 |:-:|:--|:--:|:--|:--|
-| ① | **RID 是否真圖** | ✅ **已解決** | O137 `docs/28_rh_vs_chiral_orbit.md`（2026-08-30） | 只引用，不重推 |
+| ① | **RID 是否真圖** | ✅ **已解決** | O137 `open_problems_fresh/o137_cy3_topological_resonance/docs/28_rh_vs_chiral_orbit.md`（2026-08-30） | 只引用，不重推 |
 | ② | **唯一性** | ✅ **已閉合** | O217 `four_regular_necessity`（2026-10-08, 8/8 + 25/25 + 18/18 PASS） | 只引用，不重推 |
 | ③ | **對應真實 CMB** | 🔴 **只有 P4** | 本 O | **唯一職責，須完成** |
 

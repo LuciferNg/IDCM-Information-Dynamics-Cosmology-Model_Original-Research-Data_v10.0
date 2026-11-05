@@ -1,0 +1,24 @@
+觀測: S2 -51.34 S3 -51.03 S7 +12.48 μK
+
+=== 路徑 2: map-level synalm（2000 實現）===
+  pixel window 修正: W_ℓ(ℓ=67)=0.9984；cl_raw[67]=0.9 → cl[67]=0.9
+  400/2000
+  800/2000
+  1200/2000
+  1600/2000
+  2000/2000
+  null: S2 -56.83±3.80 | S3 -59.69±7.35 | S7 +4.26±7.64
+  z(synalm): S2 +1.45 | S3 +1.18 | S7 +1.08
+  2D 聯合: d_M=1.394 p=0.3782 z=0.88σ
+
+=== 路徑 3: 解析（節點獨立近似）===
+  map rms σ_T = 54.002 μK
+  平滑對應 ℓ_eff ≈ 67.5 ⟹ 相關角 ~2.67°，節點間距 26.09° ⟹ 近獨立
+  E|ΔT| = 95.72 μK, SD|ΔT| = 50.03 μK
+  S7 解析: 觀測 +12.48, 期望 0, SE 9.13 ⟹ z = +1.37σ
+
+wrote data/grf_second_path.txt
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/scripts/86_grf_second_path.py:78: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  m = hp.read_map(os.path.join(P14, "smica2.fits"), field=0, verbose=False)
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/scripts/86_grf_second_path.py:100: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  mm = hp.alm2map(alms, NS, lmax=lmax, verbose=False)

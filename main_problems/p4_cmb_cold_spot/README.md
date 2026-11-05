@@ -65,7 +65,7 @@
 
 | 命題 | 負責 |
 |:--|:--|
-| ① 真圖身份（RID + chiral 2.6722°） | **O137** `docs/28_rh_vs_chiral_orbit.md` |
+| ① 真圖身份（RID + chiral 2.6722°） | **O137** `open_problems_fresh/o137_cy3_topological_resonance/docs/28_rh_vs_chiral_orbit.md` |
 | ② 圖唯一性（4-正則 ⟹ RID） | **O217** `four_regular_necessity` |
 | ③ CMB 對應 | **P4**（本 O）|
 

@@ -1,0 +1,23 @@
+=== 讀圖 ===
+  SMICA: rms 54.00 μK
+  SEVEM: rms 58.97 μK
+  NILC: rms 53.93 μK
+
+觀測（SMICA, nside 512）: S2 -51.34 S3 -51.03 S7 +12.48 μK
+
+=== A. 儀器＋方法雜訊（差圖）===
+      SEVEM−NILC: rms  17.64 μK | S2   -2.33 S3   -3.11 S7   -0.29
+      SMICA−NILC: rms   3.38 μK | S2   -1.19 S3   -1.52 S7   +0.11
+     SMICA−SEVEM: rms  17.54 μK | S2   -2.63 S3   -3.54 S7   -0.24
+  ⟹ S7 之差圖/觀測 = 1.7%
+
+=== B. GRF null（map 自身 C_ℓ，10^5 實現）===
+  協方差 sanity: sqrt(C_ii) 範圍 54.00 – 54.00 μK (map rms 54.00)
+  GRF null: S2 -60.00±6.96 | S3 -62.49±7.65 | S7 -0.02±6.75
+  ⟹ z(GRF): S2 +1.24 | S3 +1.50 | S7 +1.85
+  2D 聯合 (S2,S3): d_M=1.546, p=0.3026, z=1.03σ
+  permutation null（3000）: z(S2,S3,S7) = [1.99 2.04 2.23], 2D z=2.41σ
+
+wrote data/grf_vs_perm.txt
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/scripts/85_grf_vs_perm.py:72: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  m = hp.read_map(os.path.join(P14, fn), field=0, verbose=False)

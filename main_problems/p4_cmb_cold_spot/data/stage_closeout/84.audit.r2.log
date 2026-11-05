@@ -1,0 +1,16 @@
+icosahedron V=12 edge=63.434949deg faces=20; A5=60 elems closed=True |R.VI-VI|=0.00e+00deg
+
+=== A. 群身份（是否精確 A5 orbit）===
+  a5_nodes.txt: A5 dev = 9.69e-05 deg
+  a5_nodes_true.txt: A5 dev = 2.14e+01 deg
+
+=== B. 度量身份（均勻多面體必等邊）===
+  a5_nodes.txt: shells 26.1289deg x120 | 31.6787deg x30 | 42.1087deg x30 | 42.9712deg x60
+    first-2-shell graph: E=150 degree=[5]; gap 21.24%
+  a5_nodes_true.txt: shells 19.4682deg x30 | 26.0914deg x60 | 29.9649deg x60 | 43.2778deg x60
+    first-2-shell graph: E=90 degree=[3]; gap 34.02%
+
+=== C. 種子依賴（N=2000 隨機種子）===
+  (n_shells, first-shell edges): {(31, 60): 236, (32, 60): 229, (30, 60): 172, (29, 60): 156, (33, 60): 151, (32, 30): 119}
+
+wrote data/why_rid_vs_trunc.txt

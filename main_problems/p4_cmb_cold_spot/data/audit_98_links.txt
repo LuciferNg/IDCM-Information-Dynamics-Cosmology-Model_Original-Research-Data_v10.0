@@ -1,0 +1,16 @@
+# 98 — 斷鏈／引用完整性掃描
+
+掃描 56 md + 98 py；磁碟 docs 52 / scripts 98
+
+## 斷鏈 1
+
+- [data] profiles.txt ← scripts/74_profiles.py（1 處）
+
+## scripts 缺號
+
+[1, 83]
+
+## data 孤兒 0
+
+
+RESULT: 斷鏈 1 | 缺號 2 | 孤兒 0

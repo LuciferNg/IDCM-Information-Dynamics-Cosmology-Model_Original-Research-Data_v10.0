@@ -1,0 +1,18 @@
+[89 FROZEN] map=/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/../p14_global_routing_table/data/planck_pr3/smica2.fits field=0 nside=512 σ=2.0° NMC=100000 mirror=ICRS z -> -z
+  map rms = 54.00 μK
+
+觀測: S2 -51.34 | S3 -51.03 | S7 +12.47 μK
+  GRF null: S2 -60.03±6.96 | S3 -62.50±7.66 | S4 -0.01±6.77
+  z: S2 +1.25 | S3 +1.50 | S7 +1.84
+  2D 聯合 (S2,S3): z = 1.03σ
+
+手性 D (原−鏡像): S2 +11.10 | S3 +7.57 | S7 +23.22 μK
+  GRF null D: -0.03±8.95 | -0.00±9.39 | -0.02±8.55
+  z(D): S2 +1.24 | S3 +0.81 | S7 +2.72
+  2D 聯合: z = 0.74σ
+
+P4 PREREG VERDICT: TBD
+
+wrote /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/data/prereg_run_smica2.txt
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/scripts/89_prereg_pipeline.py:120: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  m = hp.read_map(a.mapfile, field=a.field, verbose=False)

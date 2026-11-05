@@ -1,0 +1,14 @@
+# P4 全鏈審計 L3（文檔數字 ↔ data）
+
+[PASS] 55_grf_null_correction.md | '1.03' | present|src=1.03
+[PASS] 55_grf_null_correction.md | '0.88' | present|src=0.88
+[PASS] 56_raw_frequency_sed.md | '+8.73' | present|src=8.73
+[PASS] 56_raw_frequency_sed.md | '−88.61' | present|src=-88.61
+[PASS] 57_idcm_distinctive_chirality.md | '+23.23' | present|src=23.23
+[PASS] 61_er2_highlat.md | '+20.55' | present|src=20.55
+[PASS] 63_or1_orthogonal.md | '0.907' | present|src=0.907
+[PASS] 64_mask_tradeoff.md | '2.39' | present|src=2.39
+[PASS] 65_nodes_vs_edges.md | '0.087' | present|src=0.087
+[PASS] 65_nodes_vs_edges.md | '0.005' | present|src=-0.005
+
+RESULT: L3 10/10

@@ -1,0 +1,36 @@
+讀圖…
+
+  |b|>     天空%    節點      邊(五/他)     |b|均值  353GHz rms       S7  null SD      z
+     0  100.0%    60    60/60        32.6°     3266.7   +12.47     6.77  +1.84
+    10   82.6%    46    38/36        40.5°     1934.4   +21.31     8.90  +2.39
+    20   65.8%    38    28/34        45.7°     1246.8   +20.55     9.61  +2.15
+    30   50.0%    31    21/28        50.0°     1034.7   +13.86    11.14  +1.24
+    40   35.7%    21    15/15        57.4°      757.6   +25.33    15.06  +1.69
+    50   23.4%    16    12/8         61.2°      832.1   +22.34    20.89  +1.07
+    60   13.4%     8     6/0     — 節點不足，跳過
+
+wrote data/mask_tradeoff.txt
+
+=== 方向性遮罩（銀河南 / 北 / 單側清潔區）===
+                    遮罩    節點      邊(五/他)    353rms       S7      SD      z
+      |b|>20, b>+20（北）    19    14/17        1026   +17.22   13.32  +1.29
+      |b|>20, b<-20（南）    19    14/17        1434   +23.88   13.34  +1.79
+             b<-30（南深）    16    11/15        1101   +18.76   15.03  +1.24
+            b<-40（南極區）    11     8/8          794   +34.94   19.60  +1.79
+            b>+40（北極區）    10     7/7          712   +14.35   22.44  +0.64
+  |b|>20 且 353 乾淨<10mK     0     0/0     — 不足，跳過
+
+=== 全天 353 GHz vs 銀緯（用 median 與 p75，避開亮尾巴）===
+     |b| 帶     天空%     median        p75        rms
+   0–10°   17.4%    -2393.6    -1694.1     5668.5
+  10–20°   16.8%    -2556.0    -1194.8     6708.8
+  20–30°   15.8%    -2692.1     -578.3     7438.9
+  30–45°   20.7%    -2215.0      521.7     8491.6
+  45–60°   15.9%    -1664.3     3339.6    13670.3
+  60–90°   13.4%    -1568.5     -725.5    12201.6
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/scripts/94_mask_tradeoff.py:62: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  m = hp.read_map(p, field=0, verbose=False)
+/home/wsl/.local/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:840: UserWarning: Warning: 'partition' will ignore the 'mask' of the MaskedArray.
+  a.partition(kth, axis=axis, kind=kind, order=order)
+/home/wsl/.local/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:4786: UserWarning: Warning: 'partition' will ignore the 'mask' of the MaskedArray.
+  arr.partition(

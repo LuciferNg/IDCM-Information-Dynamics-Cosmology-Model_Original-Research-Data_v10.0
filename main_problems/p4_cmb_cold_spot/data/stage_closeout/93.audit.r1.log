@@ -1,0 +1,31 @@
+面: 五邊形 12 | 四邊形 30 | 三角形 20
+
+觀測:
+         S7(|ΔT| edge):    +12.476
+    SFD(pentagon mean):    +31.169
+     SFD(quad control):    +26.370
+      SCD(signed corr):   +471.369
+
+協方差 sanity: sqrt(C_ii) = 54.00 (map rms 54.00)
+null（20000 樣本，由 100000 抽取中取前 20000）:
+         S7(|ΔT| edge):    +0.027 ± 6.767
+    SFD(pentagon mean):   +23.485 ± 5.157
+     SFD(quad control):   +27.042 ± 3.926
+      SCD(signed corr):    +3.504 ± 577.513
+
+z:
+         S7(|ΔT| edge): +1.84σ
+    SFD(pentagon mean): +1.49σ
+     SFD(quad control): -0.17σ
+      SCD(signed corr): +0.81σ
+
+=== 正交性（GRF null 下之相關矩陣）===
+                           S7(|ΔT| edge)  SFD(pentagon mean)   SFD(quad control)    SCD(signed corr)
+       S7(|ΔT| edge)               1.000               0.451              -0.036               0.907
+  SFD(pentagon mean)               0.451               1.000               0.417               0.492
+   SFD(quad control)              -0.036               0.417               1.000              -0.042
+    SCD(signed corr)               0.907               0.492              -0.042               1.000
+
+wrote data/or1_orthogonal_stats.txt
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/scripts/93_or1_orthogonal.py:82: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  m = hp.read_map(os.path.join(P14, "smica2.fits"), field=0, verbose=False)

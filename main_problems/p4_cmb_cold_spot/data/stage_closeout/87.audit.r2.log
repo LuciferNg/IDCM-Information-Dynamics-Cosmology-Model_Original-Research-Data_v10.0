@@ -1,0 +1,22 @@
+節點銀緯範圍 |b|: 3.7 – 76.8°；|b|<20° 之節點數 22/60
+  100 GHz: map rms    104.0 μK | S2   -92.35 S3  -113.18 S7   +8.73
+  143 GHz: map rms    139.0 μK | S2  -122.80 S3  -158.50 S7   +6.82
+  217 GHz: map rms    449.5 μK | S2  -361.51 S3  -498.12 S7  -12.45
+  353 GHz: map rms   3260.5 μK | S2 -2562.52 S3 -3638.89 S7  -88.61
+
+=== 對照：隨機 60 點（同一頻率）之 S7 ===
+  100 GHz: 節點值 permutation S7 SD = 10.74 μK（僅參考）
+  143 GHz: 節點值 permutation S7 SD = 14.90 μK（僅參考）
+  217 GHz: 節點值 permutation S7 SD = 47.79 μK（僅參考）
+  353 GHz: 節點值 permutation S7 SD = 329.29 μK（僅參考）
+
+=== SED 判別 ===
+  100 GHz: S7   +8.73 μK | 相對 143 GHz = +1.281
+  143 GHz: S7   +6.82 μK | 相對 143 GHz = +1.000
+  217 GHz: S7  -12.45 μK | 相對 143 GHz = -1.827
+  353 GHz: S7  -88.61 μK | 相對 143 GHz = -12.998
+  CMB 預期：100/143/217 同號同量級（≤±20%）；353 GHz 若 dust 主導應大幅上升
+
+wrote data/raw_frequency_sed.txt
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/scripts/87_raw_frequency_sed.py:82: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  m = hp.read_map(p, field=0, verbose=False)

@@ -1,0 +1,18 @@
+# P4 全鏈審計 L1（2026-11-05 新增腳本）
+
+| 腳本 | 判定 | md5(r1) | md5(r2) | rc1 | rc2 |
+|:--|:--|:--|:--|:--|:--|
+| 84_why_rid_vs_trunc.py | SAME | 10501a53b5d6c6d2 | 10501a53b5d6c6d2 | 0 | 0 |
+| 85_grf_vs_perm.py | SAME | 41105504a6fee66a | 41105504a6fee66a | 0 | 0 |
+| 86_grf_second_path.py | SAME | c0177043ed647cf7 | c0177043ed647cf7 | 0 | 0 |
+| 87_raw_frequency_sed.py | SAME | 7f493b0364002524 | 7f493b0364002524 | 0 | 0 |
+| 88_chirality_mirror.py | SAME | 4db1557fcb97def5 | 4db1557fcb97def5 | 0 | 0 |
+| 89_prereg_pipeline.py | SAME | d28c114ba6b7d87d | d28c114ba6b7d87d | 0 | 0 |
+| 91_high_ell_decomposition.py | SAME | a78a36fb44d25baf | a78a36fb44d25baf | 0 | 0 |
+| 92_er2_highlat_sed.py | SAME | c63e6f8d7ef6c934 | c63e6f8d7ef6c934 | 0 | 0 |
+| 93_or1_orthogonal.py | SAME | 2f1c06be64f9e507 | 2f1c06be64f9e507 | 0 | 0 |
+| 94_mask_tradeoff.py | SAME | ba80ce94cb56868b | ba80ce94cb56868b | 0 | 0 |
+| 95_nodes_vs_edges.py | SAME | f57439fc3cac9dc8 | f57439fc3cac9dc8 | 0 | 0 |
+| 96_midpoint_stats.py | SAME | 3c780561a9ca29f5 | 3c780561a9ca29f5 | 0 | 0 |
+
+RESULT: L1 12/12

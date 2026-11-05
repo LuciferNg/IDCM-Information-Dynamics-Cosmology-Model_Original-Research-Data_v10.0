@@ -1,0 +1,22 @@
+節點 60 | 邊 120 | 中點 120 | 面 62
+節點↔中點 最近角距 = 13.0457°（≫ 平滑相關長度 ~2.67° ⟹ 近獨立）
+
+讀數: 節點 60 (rms 53.57 μK) | 中點 120 (rms 57.17 μK)
+① 邊兩端平均 vs 中點值: r = +0.087
+   （若 ≈0 ⟹ 中點是獨立讀數；若 ≈1 ⟹ 中點只是插值）
+
+② 節點 S7 = +12.48 μK（已知 +12.47）
+   中點環統計 = +4.19 μK（五邊形環 vs 四邊形環）
+
+協方差 sanity: sqrt(C_ii) = 54.00 (map rms 54.00)
+
+節點 S7: null -0.03±6.73 ⟹ z = +1.86σ
+中點環  : null -1.38±6.55 ⟹ z = +0.85σ
+
+③ 兩統計量在 null 下之相關: r = -0.005
+   （|r| 小 ⟹ 中點提供**獨立**信息）
+   2D 聯合: d_M²=4.193 p=0.1229 z=1.54σ
+
+wrote data/nodes_vs_edges.txt
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/scripts/95_nodes_vs_edges.py:80: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  m = hp.read_map(os.path.join(P14, "smica2.fits"), field=0, verbose=False)

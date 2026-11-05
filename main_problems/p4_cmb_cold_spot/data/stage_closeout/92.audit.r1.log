@@ -1,0 +1,19 @@
+節點: 全部 60 | |b|>20.0° 保留 38 | 剔除 22
+邊: 全部 120 (五邊形 60) | 子樣本 62 (五邊形 28 / 其他 34)
+對角線: 全部 60 | 子樣本 20
+
+=== ① RAW 頻率 SED（高緯子樣本）===
+    SMICA: rms(高緯)    52.8 μK | S2   -29.68 S3   -42.16 S7  +20.55 | 完整五邊形 2
+   100GHz: rms(高緯)    62.9 μK | S2   -36.58 S3   -63.37 S7  +13.32 | 完整五邊形 2
+   143GHz: rms(高緯)    65.0 μK | S2   -37.15 S3   -64.95 S7  +10.56 | 完整五邊形 2
+   217GHz: rms(高緯)   171.7 μK | S2   -85.48 S3  -167.58 S7  -20.63 | 完整五邊形 2
+   353GHz: rms(高緯)  1246.8 μK | S2  -609.24 S3 -1145.37 S7  -83.22 | 完整五邊形 2
+
+=== ② 高緯子樣本之 GRF null（僅 SMICA）===
+  協方差 sanity: sqrt(C_ii) 54.00–54.00 (map rms 52.83)
+  null: S2 -59.95±16.90 | S3 -62.52±12.52 | S7 +0.04±9.63
+  z: S2 +1.79 | S3 +1.63 | S7 +2.13
+
+wrote data/er2_highlat_sed.txt
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/scripts/92_er2_highlat_sed.py:86: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  m = hp.read_map(p, field=0, verbose=False)
