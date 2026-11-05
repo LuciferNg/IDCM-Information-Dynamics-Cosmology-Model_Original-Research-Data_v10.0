@@ -1,77 +1,94 @@
 # P4 — cmb_cold_spot（CMB 大冷斑：拓撲干涉節點）
 
-## 狀態: 🟡 **重開（2.6σ 真信號，未達 5σ）**（2026-11-05 修正；register `P4` verdict = partial）
+## 狀態: 🟡 **partial — 穩健信號 2.51σ（Bonferroni 0.673，未達 5σ）**
 
-⚠️ **2026-11-05 重大修正**：前一日「負結果」判定**撤回**。原因：審計時把 IDCM 選圖
-（**Rhombicosidodecahedron**）換成 truncated dodecahedron，屬換錯圖；null 亦用錯
-（「A₅ 任意 orbit」非 IDCM 主張）。
+2026-11-05 全鏈審計定稿 · register `P4` verdict = `partial` · 審計報告 `docs/51_audit_20261105.md`
 
-**實測 `a5_nodes.txt` = RID**：60v/120e/62f（20Δ+30□+12⬠）、degree 4、最近鄰 26.091319°、χ=2。
+---
 
-**正確結果**（`docs/34_rid_correction.md`）：
+## 一句話
 
-| 著色 | 阻挫 /ΔT/ | 正常 /ΔT/ | Δ | 打亂溫度 null | p |
-|:--|:--|:--|:--|:--|:--|
-| **BFS 錨定**（固定拓撲規則） | 34.48 μK（32 邊） | 53.12 | **+18.64** | −0.61±7.39 | **0.0050（2.6σ）** |
-| ILP max-cut（數據優化） | 17.18（34 邊） | 60.39 | +43.21 | +38.79±3.27 | 0.0995（優化 artifact） |
+冷斑 (209°, −57°) 嘅**觀測事實**與 IDCM 選圖（**Rhombicosidodecahedron**，60v/120e/62f）已閉合；
+帶 φ 嘅結構（五邊形面／對角線／邊）在 CMB 有五數據集一致的弱信號（2.0–2.2σ，聯合 2.51σ），
+**但經 56 次多重比較校正後不顯著**。5σ 在現有數據下證明不可達（宇宙方差 + 60 節點固定）。
 
-⟹ **阻挫邊 |ΔT| 顯著偏低（2.6σ），方向與原 claim 一致；但未達 5σ 硬標準 ⟹ partial。**
+---
 
-**保留資產**：冷斑 (209°,−57°)、−134.19 μK、R8=4.17°、SMICA 鏈、Planck RMS 4.064463×10⁻⁵。
+## 🟢 已閉合
 
-**移交**：v11 M17（觀測清單導向）仍成立，但 A3 冷斑改為「2.6σ 待 CMB-S4 驗證」而非 0/11。
+| 項 | 內容 |
+|:--|:--|
+| 冷斑觀測 | (209°, −57°)、−134.19 μK、R8 = 4.17°（Planck ×4 + WMAP 一致）|
+| 位置結構 | (180+L₇, −(44+F₇)) |
+| 尺度 | ℓ = 44 = 2N_d（2%）|
+| **真圖 = RID** | V=60/E=120/F=62（20Δ+30□+12⬠）、degree 4、χ=2、NN 26.091319° 單值 |
+| 圖唯一性 | O217：8 腔室類唯一 ⟹ 頂點傳遞 ⟹ degree 4 ⟹ 唯一 RID 型 |
+| **五邊形對角/邊 = φ = 1.618034** | 球面精確（6 位）；等邊 26.1664°、等角 112.316° |
+| 四邊形結構 | 30 個四邊形 = 兩五邊形各佔 2 角之橋；4 邊 = 2 鄰五邊形 + 2 鄰三角形 |
+| 非 artifact / 非前景 | 四 foreground 方法 + WMAP + 官方 mask（乾淨邊更強）|
 
-**IDCM v10.0 對 CMB 大冷斑 (209°, −57°) 嘅解釋**：冷斑唔係 5σ 高斯統計 tail，而係
-A₅ 60 節點網格嘅拓撲干涉節點 — 位置、尺度由 K_Chain/Lucas/Fibonacci 結構碼鎖定。
-**「5σ」= 5 = F₅ Fibonacci 結構因子**，唔係機率巧合。
+## 🟡 弱信號（著色無關，穩健）
 
-**閉合鏈（2026-11-04 審計後實際狀態）**：
-位置 (180+L₇, −(44+F₇)) 🟢 → 尺度 44=2N_d 🟢 → A₅ 一般軌道身份 🟡（60 點已換真 orbit）→
-圖身份 🔴（真 orbit = **Truncated dodecahedron** 20Δ+12十邊形，非 Rhombicosidodecahedron）→
-阻挫 🔴（2-著色不可能）→ SMICA 統計 🔴（真 orbit 下 z=+1.14σ, p=0.7525）→
-錨點唯一性 🔴（節點 0 非最優）。振幅 🔴（平滑約定）。
-詳細: `docs/27_true_orbit_audit.md`（核心）、`docs/22_complete_summary.md`（歷史）。
+| 統計量 | z（五數據集） |
+|:--|:--:|
+| S2 五邊形面 | +2.02 ± 0.19 |
+| S3 五邊形對角線（φ） | +2.03 ± 0.14 |
+| S7 五邊形邊 vs 其他 | +2.20 ± 0.07 |
+| S4 四邊形對角線（√2 對照） | −0.11 ± 0.07 |
+| **S2 + S3 聯合** | **2.51σ**（p = 0.0120，Bonferroni(56) = 0.673）|
 
-完整雙重驗證: `scripts/28_double_verification.py` — **26/26 PASS**（驗證對象為舊 orbit，已失效）。
+φ/√2 分界方向成立；chirality 必要（achiral 弱 2.1×）。
 
-⚠️ **2026-11-04 重大更正**: register handoff `O1/edge-length → P4` 證實
-`scripts/08,09` 用 `(0,±1,±φ)` 作 5-fold 軸（實為 icosahedron 頂點方向）⟹
-`data/a5_nodes.txt` **非真 A₅ orbit**（δ3 有 4 群 vs 真 orbit 單值 15.1085°）。
-真 orbit 已重建：`data/a5_nodes_true.txt`、`data/a5_true_graph_analysis.txt`、
-`data/smica_true_orbit_stats.txt`、`data/truncated_dodeca_3d.obj`。
-舊檔全部保留作歷史（append-only）。詳見 `docs/27_true_orbit_audit.md`。
+## 🔴 已撤回（不得引用）
 
-🏁 **2026-11-04 最終判定**（`docs/31_final_verdicts.md`）：**本 O 內開放問題 = 0**。
-最優 2-著色 min frustration 20 = 20Δ（奇面飽和律保留）；四種檢定量全部不顯著
-（KS 0.556 / MWU 0.229 / Energy 0.181）；正確 null z=−1.61σ ⟹ A₅ 節點位置假說
-**無觀測支持**；δ2/δ3 為連續函數 ⟹ closed form 結構上不存在；O4 等級 ρ=−0.140（p=0.285）無結構。
-尚餘屬觀測限制（CMB-S4 / 低 ℓ 帶通）。
+3.69σ / 3.61σ / 3.49σ / 2.6σ（皆源自依賴 BFS 著色之 S1/S5，30 個等價著色）
+· truncated dodecahedron 為真圖 · 「a5_nodes 非真 A₅ orbit」· ε⁵/8 = Planck RMS
+· δ = 2.6722° 可反推 · 9 模式 · 全圖 Voronoi · 角平分線含 φ · 域壁等溫線 · 沿線剖面 · 信號尺度 = 2N_d
 
-⚠️ **2026-10-24 更正**: §1.1「RMS = ε⁵/8, Planck 0.06%」🔴 降級 —— 真 Planck 全天空
-RMS = 4.0645×10⁻⁵（差 3.69×），ε⁵/8 只喺 14.5669° 平滑成立（無結構來源）。詳見 `docs/26_rms_smoothing_audit.md`（O83 handoff）。
+完整清單見 `final_result.md`。
 
-## 殘餘開放項（已轉 O-series）
+---
 
-| 項 | 內容 | 狀態 |
-|:--|:-----|:----:|
-| O1→o184 | 15.11° 幾何夾角 | 🔴 座標系假象證偽 |
-| O2 | 熱斑 F₆/F₇ 等級 | 🟡 F₆✅ F₇候選 F₈🔴 |
-| O3 | 60 節點溫度統計 | 🟡 主體✅ ΔE=0 邊緣 |
-| O4 | Fibonacci 動機 | 🟡 數學✅ 觀測衰減❌ |
-| O5-O8 | catalogue/對徑/阻挫/尺度 | 🟢 已閉合 |
+## 責任邊界
 
-## 檔案
+| 命題 | 負責 |
+|:--|:--|
+| ① 真圖身份（RID + chiral 2.6722°） | **O137** `docs/28_rh_vs_chiral_orbit.md` |
+| ② 圖唯一性（4-正則 ⟹ RID） | **O217** `four_regular_necessity` |
+| ③ CMB 對應 | **P4**（本 O）|
 
-| 檔案 | 描述 | 狀態 |
-|:----|:-----|:----:|
-| `01_problem_record.md` | 問題陳述 + 狀態表 | 🟢 |
-| `docs/03_first_results.md` | 振幅 + 位置首推 | 🟢 |
-| `docs/15_complete_record.md` | 完整研究記錄 | 🟢 |
-| `docs/16-18` | 符號機制 + 圖身份 + 拓撲閉合 | 🟢 |
-| `docs/19-21` | SMICA 驗證 + 顯著性 + 錨點對照 | 🟢 |
-| `docs/22_complete_summary.md` | 完整總結 | 🟢 |
-| `docs/23_edge_closure_integration.md` | 邊長 26.09° 群論閉合 | 🟢 |
-| `SESSION_START.md` | 起手式 + 交接 | 🟢 |
-| `final_result.md` | 結論摘要（RESULT_TEMPLATE 格式） | 🟢 |
-| `scripts/02-28` | 全鏈驗證腳本 | 🟢 |
-| `data/` | 節點/著色/阻挫/SMICA 數據 | 🟢 |
+## 殘餘（全部需外部）
+
+1. **5σ** — 宇宙方差硬牆；達標需信號 ×3.6 或樣本 ×6.4（圖只有 120 邊）⟹ 現有數據已榨乾
+2. **SO DR1**（2026–27）/ **LiteBIRD**（2030s）
+3. **Planck 透鏡勢** — 三渠道 404；ACT DR6 lensing 僅 40% 天空不適用
+4. **O182 88-格其他統計量** — 需協調（同源性已確認）
+
+---
+
+## 檔案導航
+
+```
+final_result.md          # 現行結果（四態總表）
+docs/34_rid_correction.md              # 換錯圖之權威修正
+docs/46_pentagon_structure.md          # 五邊形/四邊形結構 + φ 精確
+docs/48_root_dependence_retraction.md  # 3σ 撤回（根依賴）
+docs/49_coloring_free_final.md         # 現行定稿（2.51σ）
+docs/50_snr_hard_limit.md              # SNR 硬牆診斷
+docs/51_audit_20261105.md              # 全鏈審計
+docs/35_responsibility_coverage.md     # 責任矩陣
+```
+
+**已廢／歷史**：`docs/31`（最終判定）、`docs/32`（killer test）、`docs/42`/`43`/`45`（3.xσ，已加撤回 banner）、
+`data/a5_nodes_true.txt`（truncated dodecahedron，換錯圖產物）
+
+---
+
+## 執行注意
+
+- Python：`/usr/bin/python3`（`python3` 係 miniforge，缺 numpy）
+- 全圖 2 GB：`main_problems/p14_global_routing_table/data/planck_pr3/{commander,smica2,sevem,nilc}.fits`
+- WMAP：`data/external/wmap_ilc_9yr_v5.fits`（mK，×1e3）
+- nside 64 快取**只可用於剖面形狀**，不可用於顯著度（像素化增噪，z 1.52 vs 1.40）
+- `hp.ud_grade` 回 `MaskedArray` ⟹ 必須 `np.asarray(...)` 再 `np.save`（否則 128-byte 空檔）
+- 統計量必須對**圖的自同構不變**：BFS 著色有 30 個等價解

@@ -1,3 +1,8 @@
+> ## 🔴 本文件結論已作廢（2026-11-05，append-only 註記，原文不動）
+> 本文建基於 **truncated dodecahedron 為真圖** 之錯誤前提（換錯圖）。
+> 正典 = **Rhombicosidodecahedron**（60v/120e/62f, degree 4），見 `docs/34`、`docs/51`。
+> 本文所有「真 orbit / 真圖 / 90 邊 / degree 3」及其衍生統計**不得引用**。
+
 # 27 — 上游輸入身份審計：a5_nodes 非真 A₅ orbit（全鏈重算）
 
 ## 狀態: 🔴 P4 主線 8 階段中 4 個須重寫 · 🟢 4 個不受影響 · 🟡 1 個部分降級

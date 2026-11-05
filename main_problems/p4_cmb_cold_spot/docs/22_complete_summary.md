@@ -1,3 +1,11 @@
+> ## 🔴🔴 二次更正（2026-11-05）— 前一層降級標記本身亦錯
+> 2026-11-04 之降級標記稱「真圖 = truncated dodecahedron、a5_nodes 非真 A₅ orbit」——**此判斷已撤回**。
+> 實測：`data/a5_nodes.txt` = **Rhombicosidodecahedron**（60v/120e/62f, degree 4, χ=2, NN 26.091319° 單值），
+> 且與 O137 `data/a5_nodes_unit.npy` **逐點相同**。`a5_nodes_true.txt`（truncated dodecahedron, 90 邊, degree 3）
+> 係「以冷斑方向作 A₅ 種子」所得之 orbit，**非 IDCM 選圖**，屬換錯圖之產物。
+> ⟹ 本檔中「真圖 = truncated dodecahedron」及其衍生結論全部作廢。
+> 權威修正：`docs/34_rid_correction.md`、`docs/51_audit_20261105.md`。
+
 # IDCM CMB 大冷斑 (Cold Spot) — 完整研究總結
 
 > ## ⚠️ 全局降級（2026-11-04，append-only）

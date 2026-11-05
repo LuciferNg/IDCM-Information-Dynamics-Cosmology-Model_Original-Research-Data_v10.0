@@ -1,3 +1,8 @@
+> ## 🔴 本文件結論已作廢（2026-11-05，append-only 註記，原文不動）
+> 本文建基於 **truncated dodecahedron 為真圖** 之錯誤前提（換錯圖）。
+> 正典 = **Rhombicosidodecahedron**（60v/120e/62f, degree 4），見 `docs/34`、`docs/51`。
+> 本文所有「真 orbit / 真圖 / 90 邊 / degree 3」及其衍生統計**不得引用**。
+
 # 30 — P4 本 O 內重推結果（AA1–AA4, AA6, AA7）
 
 ## 狀態: 🟢 AA1/AA3/AA4/AA6/AA7 推完 · 🔴 AA2 誠實負結果（A₅ 節點於 SMICA 無信號）

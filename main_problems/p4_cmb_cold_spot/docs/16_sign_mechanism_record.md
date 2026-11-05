@@ -1,3 +1,10 @@
+> ## 🔴🔴 二次更正（2026-11-05）— 下方「降級標記」本身亦錯
+> 該降級標記稱「真圖 = truncated dodecahedron、a5_nodes 非真 A₅ orbit」——**已撤回**。
+> `data/a5_nodes.txt` = **Rhombicosidodecahedron**（60v/120e/62f, degree 4, NN 26.091319° 單值），
+> 與 O137 `a5_nodes_unit.npy` 逐點相同（max 角差 8.5e−7°）。
+> `a5_nodes_true.txt`（90 邊, degree 3）＝ 換錯圖產物，非 IDCM 選圖。
+> ⟹ 「真圖 = truncated dodecahedron」及其衍生結論全部作廢。見 `docs/34`、`docs/51`。
+
 # 冷斑冷熱符號機制 — Gemini 對策驗證記錄
 
 > ## ⚠️ 降級標記（2026-11-04，append-only）

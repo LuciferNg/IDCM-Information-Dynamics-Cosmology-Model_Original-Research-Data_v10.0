@@ -83,49 +83,18 @@ for name, (pm, om) in per.items():
     idx = [0, NT//4, NT//2, 3*NT//4, NT-1]
     print(f"  {name:>10}: " + " ".join(f"{pm[i]-om[i]:+6.1f}" for i in idx))
 
-# ---------- 模板旋轉 null ----------
-def template_of(Vrot, width_deg=1.5, nside=NS):
-    npix = hp.nside2npix(nside)
-    vec = np.array(hp.pix2vec(nside, np.arange(npix))).T
-    w = math.radians(width_deg)
-    f = np.zeros(npix)
-    for k, (i, j) in enumerate(E):
-        ts = np.linspace(0, 1, 10)
-        pts = np.array([slerp(Vrot[i], Vrot[j], t) for t in ts])
-        sgn = 1.0 if ispent[k] else -1.0
-        for p in pts:
-            dd = np.arccos(np.clip(vec @ p, -1, 1))
-            f += sgn*np.exp(-0.5*(dd/w)**2)/len(pts)
-    return f
-
-
-print(f"\n[C] 模板旋轉 null（1000 次，nside {NS}）")
-f0 = template_of(V, 1.5, NS)
-print(f"  模板: Σf={f0.sum():.3f}, Σf²={np.sum(f0**2):.1f}")
-for name in ["SMICA", "WMAP"]:
-    if name not in caches: continue
-    m = caches[name]
-    snr0 = float(f0 @ m / np.sqrt(np.sum(f0**2)))
-    # 旋轉地圖（等價於旋轉模板）
-    lmax = 3*NS-1
-    alm_m = hp.map2alm(m, lmax=lmax)
-    nl = []
-    for _ in range(1000):
-        e = rng.uniform(0, 2*np.pi); b = np.arccos(rng.uniform(-1, 1)); g = rng.uniform(0, 2*np.pi)
-        R = hp.Rotator(rot=[np.degrees(g), 90-np.degrees(b), np.degrees(e)])
-        almr = R.rotate_alm(alm_m)
-        mr = hp.alm2map(almr, NS, lmax=lmax, verbose=False)
-        nl.append(float(f0 @ mr / np.sqrt(np.sum(f0**2))))
-    nl = np.array(nl)
-    p = (np.sum(np.abs(nl-nl.mean()) >= abs(snr0-nl.mean()))+1)/1001
-    print(f"  {name}: obs {snr0:+.2f}, null {nl.mean():+.2f}±{nl.std():.2f}, "
-          f"p={p:.4f}, z={(snr0-nl.mean())/nl.std():+.2f}")
-
-lines = ["# 74b — 沿線剖面 + 模板旋轉 null（nside 64）", "",
-         "## 五數據集平均剖面", "| t | 五邊 | 其他 | 差 |", "|:--|:--|:--|:--|"]
-for i, t in enumerate(TS):
-    lines.append(f"| {t:.2f} | {P[i]:.1f} | {O[i]:.1f} | {P[i]-O[i]:+.1f} |")
-lines += ["", f"五邊 Δ(mid−end) {mid_p-e_p:+.2f}, 其他 {mid_o-e_o:+.2f}, S8 {(mid_p-e_p)-(mid_o-e_o):+.2f}"]
+# ---------- 寫檔（必須在慢運算之前，否則超時即丟失） ----------
+lines = ["# 74b — 沿線剖面（nside 64）", "",
+         "| t | 五邊 | 其他 | 差 |", "|:--|:--|:--|:--|"]
+for i2, t in enumerate(TS):
+    lines.append(f"| {t:.3f} | {P[i2]:.2f} | {O[i2]:.2f} | {P[i2]-O[i2]:+.2f} |")
+lines += ["", f"五邊 Δ(mid−end) {mid_p-e_p:+.2f}, 其他 {mid_o-e_o:+.2f}, S8 {(mid_p-e_p)-(mid_o-e_o):+.2f}",
+          "", "## 各數據集剖面差 (t=0,0.25,0.5,0.75,1)"]
+for name, (pm, om) in per.items():
+    idx = [0, NT//4, NT//2, 3*NT//4, NT-1]
+    lines.append(f"- {name}: " + " ".join(f"{pm[k]-om[k]:+.2f}" for k in idx))
+lines += ["", "註: 模板旋轉 null 已移除 — 模板設計（測溫度絕對值而非溫差）於 docs/50 §四 證錯；",
+          "    剖面 S8 之正確幾何 null 見 scripts/75（z=+0.47~+0.88，不顯著）。"]
 with open(os.path.join(DATA, "profiles_74b.txt"), "w") as f:
     f.write("\n".join(lines)+"\n")
-print("\nwrote data/profiles_74b.txt")
+print("\nwrote data/profiles_74b.txt（剖面已存，慢運算已移除）")

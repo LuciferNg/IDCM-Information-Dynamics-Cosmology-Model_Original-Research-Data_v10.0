@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# ⚠️ SUPERSEDED (2026-11-05 audit) — DO NOT USE AS CANONICAL
+# O1/edge-length MR7 已證：L69-75 用 (0,±1,±φ)（icosahedron 頂點方向）當面中心 ⟹ 非對稱操作。
+# 本檔輸出之點集並非 P4 現行正典。正典 data/a5_nodes.txt 來自 O137（逐點相同，max 8.5e-7°）。
+# 見 docs/51_audit_20261105.md、docs/27（已撤回之前提）。
 """
 冷斑開放位 4+5: HEALPix 投影模擬 + 統計顯著性
 ==============================================

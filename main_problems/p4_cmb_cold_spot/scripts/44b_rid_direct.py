@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# ⚠️ SUPERSEDED (2026-11-05 audit) — 本檔寫出之 a5_nodes_rid.txt 為 96 點壞檔（非 RID）
+# 正典重建見 scripts/78_rid_canonical.py（60 點、degree 4、圖同構 True）。
 """
 44b — 修正版：Direct Rhombicosidodecahedron 60 頂點座標 + 手性偏轉 + SMICA
 ==========================================================================

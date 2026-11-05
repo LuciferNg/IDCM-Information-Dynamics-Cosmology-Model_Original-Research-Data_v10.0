@@ -1,3 +1,8 @@
+> ## 🔴 本文件結論已作廢（2026-11-05，append-only 註記，原文不動）
+> 本文建基於 **truncated dodecahedron 為真圖** 之錯誤前提（換錯圖）。
+> 正典 = **Rhombicosidodecahedron**（60v/120e/62f, degree 4），見 `docs/34`、`docs/51`。
+> 本文所有「真 orbit / 真圖 / 90 邊 / degree 3」及其衍生統計**不得引用**。
+
 # 31 — 三條真開放項之最終判定（AA2b / AA3b / AB3）
 
 ## 狀態: 🟢 全部推完並判定 · P4 本 O 內開放問題 = 0

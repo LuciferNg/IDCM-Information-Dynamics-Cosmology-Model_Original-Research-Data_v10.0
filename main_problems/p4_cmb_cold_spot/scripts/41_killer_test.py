@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# ⚠️ SUPERSEDED (2026-11-05 audit) — 基於換錯圖之分支
+# 本檔用 data/a5_nodes_true.txt = truncated dodecahedron（degree 3 / 90 邊），
+# 於 2026-11-05 撤回：IDCM 正典 = Rhombicosidodecahedron（degree 4 / 120 邊）。
+# 結果只作歷史，不得引用。見 docs/34_rid_correction.md。
 """
 41 — KILLER TEST: 真圖參數係「對應 CMB」定「純數學」？
 =======================================================

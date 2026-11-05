@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# ⚠️ SUPERSEDED (2026-11-05 audit) — 全解析度版超時被殺，未寫出 profiles.txt
+# 已由 scripts/74b_profiles_fast.py 取代（data/profiles_74b.txt）。
 """
 74 — 沿線剖面 + 模板旋轉 null
 ================================

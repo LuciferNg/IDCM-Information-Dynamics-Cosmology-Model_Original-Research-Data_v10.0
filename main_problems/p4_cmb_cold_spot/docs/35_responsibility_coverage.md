@@ -27,7 +27,7 @@
 | 60-orbit 兩類 | (a) 在鏡面上（achiral, 24 模式）；(b) 偏離鏡面（chiral, **9 模式**）＝ IDCM |
 
 **數據**：`o137_cy3_topological_resonance/data/a5_nodes_unit.npy`（60×3 單位向量）
-**腳本**：O137 `scripts/40_a5_polytope_identity.py`、`41_rhombicosidodecahedron_construct.py`、`42_rh_vs_chiral_verify.py`（20/20 PASS）
+**腳本**：O137 `open_problems_fresh/o137_cy3_topological_resonance/scripts/40_a5_polytope_identity.py`、`open_problems_fresh/o137_cy3_topological_resonance/scripts/41_rhombicosidodecahedron_construct.py`、`open_problems_fresh/o137_cy3_topological_resonance/scripts/42_rh_vs_chiral_verify.py`（20/20 PASS）
 
 ### 2.1 本輪獨立核實（P4 scripts/45 + 終端比對）
 
