@@ -102,6 +102,11 @@ CLAIMS = [
      r"PAT:RESULT: L1 (\d+)/", 1, 12.0, 0.001),
     ("66_audit_20261105_round2.md", "10/10", "audit_97_l3.txt",
      r"PAT:RESULT: L3 (\d+)/", 1, 10.0, 0.001),
+    # 第三輪補：docs/69
+    ("69_why_no_5sigma.md", "3.28", "why_no_5sigma.txt",
+     r"PAT:\| 1\.84 \| [\d.e+-]+ \| ([\d.]+) \|", 1, 3.28, 0.01),
+    ("69_why_no_5sigma.md", "1.95σ", "why_no_5sigma.txt",
+     r"PAT:SFD_pent（r=0\.451）\| 0\.451 \| [\d.]+σ \| \*\*([\d.]+)σ", 1, 1.95, 0.01),
 ]
 
 

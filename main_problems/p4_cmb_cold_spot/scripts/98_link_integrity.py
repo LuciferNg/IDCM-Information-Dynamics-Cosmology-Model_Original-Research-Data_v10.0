@@ -28,7 +28,7 @@ py_files = sorted(glob.glob(os.path.join(SCRIPTS, "*.py")))
 
 # 匹配時保留前 40 字元上下文；若屬跨 O 路徑（open_problems_fresh/...）則跳過
 pat_doc = re.compile(r"(.{0,90}?)docs/(\d{2}[a-z]?_[A-Za-z0-9_\-]+\.md)", re.S)
-pat_scr = re.compile(r"(.{0,90}?)scripts/(\d{2}[a-z]?_[A-Za-z0-9_\-]+\.py)", re.S)
+pat_scr = re.compile(r"(.{0,90}?)scripts/(\d{2,3}[a-z]?_[A-Za-z0-9_\-]+\.py)", re.S)
 pat_dat = re.compile(r"(.{0,90}?)data/([A-Za-z0-9_\-]+\.(?:txt|json|npz|png))", re.S)
 
 

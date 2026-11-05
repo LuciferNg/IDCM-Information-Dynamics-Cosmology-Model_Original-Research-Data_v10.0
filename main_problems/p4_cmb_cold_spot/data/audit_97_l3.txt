@@ -16,5 +16,7 @@
 [PASS] 67_o182_delivery_review.md | '+1.08σ' | present|src=1.08
 [PASS] 66_audit_20261105_round2.md | '12/12' | present|src=12.0
 [EXEMPT] 66_audit_20261105_round2.md | '10/10' | EXEMPT: 來源 audit_97_l3.txt 由本檢查器每次覆寫；該輪數值以 commit 2fdaacf0 之檔案為證
+[PASS] 69_why_no_5sigma.md | '3.28' | present|src=3.28
+[PASS] 69_why_no_5sigma.md | '1.95σ' | present|src=1.95
 
-RESULT: L3 16/16
+RESULT: L3 18/18

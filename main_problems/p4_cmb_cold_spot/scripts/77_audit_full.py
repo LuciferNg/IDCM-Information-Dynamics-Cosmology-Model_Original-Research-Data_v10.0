@@ -77,7 +77,7 @@ refcnt = defaultdict(int)
 for dfile in docs + root_md:
     p = os.path.join(DOCS, dfile) if dfile in docs else os.path.join(O, dfile)
     t = read(p)
-    for m in re.finditer(r'((?:[\w.\-]+/)+)?(\d{2}[ab]?_\w+\.py)', t):
+    for m in re.finditer(r'((?:[\w.\-]+/)+)?(\d{2,3}[ab]?_\w+\.py)', t):
         pref, fn = m.group(1) or "", m.group(2)
         refcnt[fn] += 1
         if pref:
