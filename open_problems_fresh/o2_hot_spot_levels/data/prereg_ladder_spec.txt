@@ -1,0 +1,14 @@
+O2 預註冊規格凍結 — 振幅族（Fibonacci ladder）全域 null
+=========================================================
+doc         = docs/18_prereg_ladder_null.md
+spec_sha256 = 1ccebd03551462c3a4e890c6366ee5dc5f5bdafcd61094d075a21d42ba7af8f6
+doc_sha256  = 3c143250579295dc21dba6f4d7108c02253ef9eb00e497180db38ab171ebae0d
+凍結範圍     = §二 統計量 / §三 判決規則 / §四 Null 生成（正規化：去空白行、strip 行尾）
+凍結時間     = 2026-11-07T07:52:27
+N           = 100
+seed        = 20261109
+尺度集       = 0.5 1.0 3.0 5.0 10.0（度）
+階梯         = 150.2 240.32 390.52 630.84（μK, L2 登記值）
+PRIMARY     = D4 = Σ_(n=5..8) min_s |M_s − F_n|/F_n（等權）
+判決門檻     = p ≥ 0.05 🔴 ｜ 0.01–0.05 🟡 ｜ < 0.01 🟢
+執行腳本     = scripts/28_ladder_null.py（G1 重算 spec_sha256 核對；G2 重現 O2 正典 M_s）
