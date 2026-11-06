@@ -159,10 +159,10 @@ SKIP_REFS = {"06_round6_gap_identity_final.md",   # O257 跨 O ref（docs/02 §8
              "01_..._prompt.md"}                    # 縮寫標記，非真 ref
 for f in sorted(_glob.glob("docs/*.md")) + ["README.md","SESSION_START.md","01_problem_record.md"]:
     t = Path(f).read_text(encoding="utf-8")
-    for m in set(REF_SCRIPT.findall(t)):
+    for m in sorted(set(REF_SCRIPT.findall(t))):
         if m not in seen_s:
             seen_s.add(m); chk_file(f"ref scripts/{m}", f"scripts/{m}")
-    for m in set(REF_DOC.findall(t)):
+    for m in sorted(set(REF_DOC.findall(t))):
         if m in SKIP_REFS: continue
         if m not in seen_d:
             seen_d.add(m); chk_file(f"ref docs/{m}", f"docs/{m}")
