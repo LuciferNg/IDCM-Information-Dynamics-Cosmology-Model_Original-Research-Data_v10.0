@@ -117,3 +117,11 @@ IDCM 預期: 17.3σ (SNR=5 模擬)
 *文檔: Planck SMICA 真數據驗證*
 *狀態: 🟡 冷斑本體 ✅ 閉合, 雙峰弱信號 (方向正確, 強度不足)*
 *日期: 2026-08-16*
+
+---
+
+## 腳本溯源（2026-11-06 對賬補記）
+
+本文之 SMICA 對照數字現由下列腳本生產（可重算）：
+`scripts/86_grf_second_path.py`（S7/2D + GRF null）、`scripts/76_snr_accounting.py`（SNR 會計）、
+`scripts/67_face_adjacency.py`（圖結構）。本文無直接腳本，屬早期探索紀錄。

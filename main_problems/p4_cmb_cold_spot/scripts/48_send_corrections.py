@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""批量發 P4 更正 handoff（2026-11-05）— 撤回 11-04 錯前提 handoff"""
+"""批量發 P4 更正 handoff（2026-11-05）— 撤回 11-04 錯前提 handoff
+
+⚠️ ONE-OFF（2026-11-06 對賬標記）：本檔為一次性批次工具，已執行完畢
+   （4 條 handoff 於 2026-11-05T23:5x 發出，回執見 docs/51、docs/66）。
+   現行 handoff 程序用 `problem_register/register.py handoff|note`，勿再執行本檔
+   （會重複發送）。保留作歷史記錄。
+"""
 import subprocess, sys, json
 
 REG = "/home/wsl/Projects/IDCM-Original/problem_register"

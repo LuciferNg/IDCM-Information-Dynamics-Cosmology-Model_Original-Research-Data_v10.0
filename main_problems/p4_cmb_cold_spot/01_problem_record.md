@@ -554,3 +554,28 @@ IDCM 事前已指定方向，正確為**有向合併 1.95σ**（略高於 1.84σ
 （scripts/84 實測 A₅ 偏差 21.4036°、90 邊分 30@19.4682°+60@26.0914° 非等邊）。
 
 **邊界**：本階段寫入只本目錄 ＋ 用戶明示之 v10 root README P4 欄目；非 P4 檔案 0。
+
+
+---
+
+## §腳本／文檔／產物 三向對賬（2026-11-06）
+
+工具 `scripts/101_script_doc_registry.py`（輸出 `data/script_doc_registry.txt`）；全文見 `docs/71`。
+
+| 項 | 結果 |
+|:--|:--|
+| 腳本落位 | 101 支全在 `scripts/`；根目錄與 `data/` 之 `.py` = **0**；缺號 83（從未建立）；44/44b、74/74b 為明示雙版本 |
+| 腳本 → 文檔 | **101/101** 有文檔引用；孤兒 **0** |
+| 文檔 → 腳本 | 斷鏈 **0**（跨 O 路徑正確排除）|
+| 文檔溯源 | 57 份 docs 中「完全無腳本引用」由 3 → **0** |
+| 產物 | 93 檔；有生產腳本 91；無者 2（皆已釋義）|
+| 四件套 | 全部 2026-11-06；開放碼 SG1/LD1/CI1/ND1 四檔一致 |
+
+**本輪修正 6 項**：
+1. `README.md` L14「6 個開放碼（含已關 OR1/EG1/ER1）」→ 4 碼 ＋ 已關清單（另補漏列之 CI1）。
+2. `docs/03_first_results.md` 加 🔴 降級 banner —— `RMS=ε⁵/8` 只在 14.5669° 平滑成立（真全天空差 3.69×）；
+   §2 以 **dodecahedron** 為圖，正典為 Rhombicosidodecahedron。
+3. `docs/50` 腳本列漏 `76_snr_accounting.py` → append 附註補列。
+4. `scripts/76` 只印 stdout → 加落檔 `data/snr_accounting.txt`（數字自此可回溯，雙跑 stdout 不變）。
+5. `docs/19`、`docs/22` 加腳本溯源行。
+6. `scripts/48_send_corrections.py` 加 ⚠️ ONE-OFF banner（一次性 handoff 批次工具，誤跑會重複發送）。

@@ -521,3 +521,13 @@ data/smica_coldspot_zoom.png   # 冷斑特寫
 *框架: IDCM v10.0 (共震點宇宙學)*
 *狀態: 🟢 完整閉合 (8 階段, 0 自由參數)*
 *日期: 2026-08-16*
+
+
+---
+
+## 腳本溯源（2026-11-06 對賬補記）
+
+本文為階段性總覽。現行權威數字改由下列腳本生產：
+`scripts/70_coloring_free.py`／`71_edge_bands.py`／`72_three_coloring_free.py`（S2/S3/S7）、
+`scripts/86_grf_second_path.py`（GRF null）、`scripts/99_o182_eg1_verify.py`（EG1）。
+**活摘要請讀 `final_result.md`。**

@@ -205,12 +205,12 @@ ER1 邊長兩筒比（屬 O137）· ER2 RAW 嚴謹版（完成）。
 
 `docs/69_why_no_5sigma.md`（**先讀**：為何不能出 5σ）· `docs/67`（O182 交付審核）·
 `docs/55`（GRF null 修正）· `docs/63`（正交不可能）· `docs/48`（着色依賴撤回）·
-`docs/68`（第三輪全鏈審計）· `final_result.md`（活摘要）
+`docs/68`（第三輪全鏈審計）· `docs/71`（腳本／文檔／產物三向對賬）· `final_result.md`（活摘要）
 
 ### 審計狀態（2026-11-06 第三輪）
 
 ```
-L1 全鏈兩跑 byte-identical · L3 18/18 文檔數字交叉核 · audit 10/10 · 斷鏈 0
+L1 全鏈 24/24 兩跑 byte-identical · L2 29/29 · L3 18/18 · audit 10/10 · 斷鏈 0 · 孤兒 0
 ```
 
 ## 驗證紀律

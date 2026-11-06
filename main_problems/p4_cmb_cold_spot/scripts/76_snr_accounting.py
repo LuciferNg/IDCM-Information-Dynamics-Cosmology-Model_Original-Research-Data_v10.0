@@ -1,6 +1,13 @@
-import numpy as np, os, math, healpy as hp
+import numpy as np, os, math, healpy as hp, sys
 from astropy.coordinates import SkyCoord
 import astropy.units as u
+
+# 2026-11-06 對賬：把 stdout 落檔，令 docs/50 之數字可回溯
+_OUT = []
+_orig_print = print
+def print(*a, **k):
+    _orig_print(*a, **k)
+    _OUT.append(" ".join(str(x) for x in a))
 BASE = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat"
 D = os.path.join(BASE, "main_problems/p4_cmb_cold_spot/data")
 rng = np.random.default_rng(510)
@@ -66,3 +73,5 @@ def p2(z): return 2*(1-0.5*(1+math.erf(z/math.sqrt(2))))
 z5 = 2.51
 print(f"z={z5}: 單次雙尾 p = {p2(z5):.4f}")
 print(f"Bonferroni x56    = {min(1,p2(z5)*56):.3f}")
+
+open(os.path.join(D, "snr_accounting.txt"), "w").write("\n".join(_OUT) + "\n")
