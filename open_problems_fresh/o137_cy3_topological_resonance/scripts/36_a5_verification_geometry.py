@@ -107,11 +107,22 @@ for l in range(1, LMAX+1):
 # ══════════ 4. Legendre 動差 ══════════
 print("\n" + "="*80); print("4. Legendre 動差 Σ_i P_l(v_i·c)"); print("="*80)
 lb = (math.radians(209.0), math.radians(-57.0))
-cold = np.array([math.cos(lb[1])*math.cos(lb[0]), math.cos(lb[1])*math.sin(lb[0]), math.sin(lb[1])])
-print(f"冷斑軸 (209°,−57°) 視為 (l,b): {np.round(cold,6)}")
+# ★ 2026-11-06 幀修正（O2 回執指正）：a5_nodes 係 ICRS，冷斑 (209°,−57°) 係 galactic
+#   —— 原本直接把 galactic 當 ICRS 用，重犯 O136 script 33 軸偏 bug（docs/27 §23）。
+#   正解 = astropy 換幀；正控制：node#0 到冷斑應為 0°（docs/27 §145）。
+try:
+    from astropy.coordinates import SkyCoord
+    import astropy.units as _u
+    _c = SkyCoord(l=209.0*_u.deg, b=-57.0*_u.deg, frame="galactic").icrs
+    _ra, _dec = math.radians(_c.ra.deg), math.radians(_c.dec.deg)
+except Exception:                                   # 無 astropy 時退化為原行為並示警
+    _ra, _dec = lb
+    print("⚠️ astropy 不可用 — 幀未修正（結果僅供參考）")
+cold = np.array([math.cos(_dec)*math.cos(_ra), math.cos(_dec)*math.sin(_ra), math.sin(_dec)])
+print(f"冷斑軸 (209°,−57°) galactic → ICRS 單位向量: {np.round(cold,6)}")
 x_cold = V @ cold
 # 檢查有無節點貼近冷斑
-print(f"節點到冷斑軸角距: min={np.degrees(np.arccos(x_cold)).min():.4f}° (最近節點 #{np.argmax(x_cold)})")
+print(f"節點到冷斑軸角距: min={np.degrees(np.arccos(x_cold)).min():.4f}° (最近節點 #{np.argmax(x_cold)})  ← 正控制應 ≈0°")
 
 rng = np.random.default_rng(20260830)
 RAND = rng.normal(size=(400,3)); RAND /= np.linalg.norm(RAND,axis=1,keepdims=True)

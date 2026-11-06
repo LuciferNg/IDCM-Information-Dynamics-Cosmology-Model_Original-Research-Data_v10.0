@@ -1,0 +1,710 @@
+{
+ "total": 82,
+ "with_pass_line": 22,
+ "green": 17,
+ "nongreen": [
+  {
+   "script": "54_rh_chamber_measure.py",
+   "npass": 7,
+   "ntot": 8,
+   "fail_lines": [
+    "FAIL: ['§1 RH 型為最大類']"
+   ]
+  },
+  {
+   "script": "59_cayley_a5_maxcut.py",
+   "npass": 5,
+   "ntot": 7,
+   "fail_lines": [
+    "FAIL: ['★ 全部 4-正則 Cayley 圖 of A₅ 之 MaxCut 下界 ≥ 88', '★★ 下界 = 88 者恰為 RH 圖 (即唯一 MaxCut = 88)']"
+   ]
+  },
+  {
+   "script": "63_mass_barrier_diagnosis.py",
+   "npass": 5,
+   "ntot": 6,
+   "fail_lines": [
+    "FAIL: ['★ (F₅/2)^{g−1} 在 bootstrap 2σ 內 (全部 3 個)']"
+   ]
+  },
+  {
+   "script": "71_gap_mori_cone.py",
+   "npass": 22,
+   "ntot": 24,
+   "fail_lines": []
+  },
+  {
+   "script": "74_fsr_qft_docking.py",
+   "npass": 6,
+   "ntot": 7,
+   "fail_lines": []
+  }
+ ],
+ "no_line_but_fail_marks": [
+  "18_gfan_discriminant_blind_test.py"
+ ],
+ "rows": [
+  {
+   "script": "01_resonance_equation.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "02_projection_resonance.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "03_true_kappa_resonance.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "04_homology_eigenvalues.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "05_fermion_quantization.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "06_polytope_structure.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "07_cycle_lengths.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "08_v2_subring_rule.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "09_true_yukawa_match.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "10_pf_overlap_operator.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "11_pf_variants_sr.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "12_hypothesis_scan.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "13_pf_correct_full_kappa.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "14_mirror_pairing.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "15_mirror_facet_classification.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "16_gkz_mirror_period.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "17_mirror_period_integrality.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "18_gfan_discriminant_blind_test.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 1,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "19_subglsm_discriminant.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "20_phase7_2adic_resonance.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "21_phase8_yukawa_from_phi.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "22_final_push_4tasks.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "23_verify_all_docs.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "24_verify_round2.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "25_problem1_sufficiency_null.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "26_cross_framework_density.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "27_sdr_distinct_modes.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "28_a5_mass_ordered.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "29_a5_blocks_powerlaw.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "30_two_factor_synthesis.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "31_verify_round3.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "32_scaling_law_value.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "33_scaling_law_value_v2.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "34_a5_pairing_search.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "35_verify_docs26.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "36_a5_verification_geometry.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "37_a5_verification_selection.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "38_a5_frame_correction.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "39_verify_docs27.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "40_a5_polytope_identity.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "40b_diag_rh_coords.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "40c_diag_pentagon.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "41_rhombicosidodecahedron_construct.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "42_rh_vs_chiral_verify.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "43_chirality_structure.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "43b_diag_modecount.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "43c_diag_m15_mechanism.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "44_delta_invariant_identity.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "45_why_icosahedral.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "46_verify_docs29.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "47_mode_set_structure.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "48_verify_docs30.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "48b_diag_achiral.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "49_closed_form_law.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "50_verify_docs31.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "51_frustration_invariance.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "52_exact_maxcut_milp.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "53_maxcut_null_test.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "54_rh_chamber_measure.py",
+   "npass": 7,
+   "ntot": 8,
+   "fail_marks": 1,
+   "fail_lines": [
+    "FAIL: ['§1 RH 型為最大類']"
+   ],
+   "has_result": true
+  },
+  {
+   "script": "55_rh_chamber_window.py",
+   "npass": 17,
+   "ntot": 17,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": true
+  },
+  {
+   "script": "57_mass_map_and_chirality_bridge.py",
+   "npass": 14,
+   "ntot": 14,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": true
+  },
+  {
+   "script": "58_reverse_88_forces_a5.py",
+   "npass": 18,
+   "ntot": 18,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": true
+  },
+  {
+   "script": "59_cayley_a5_maxcut.py",
+   "npass": 5,
+   "ntot": 7,
+   "fail_marks": 2,
+   "fail_lines": [
+    "FAIL: ['★ 全部 4-正則 Cayley 圖 of A₅ 之 MaxCut 下界 ≥ 88', '★★ 下界 = 88 者恰為 RH 圖 (即唯一 MaxCut = 88)']"
+   ],
+   "has_result": true
+  },
+  {
+   "script": "60_characterize_two_88_graphs.py",
+   "npass": 4,
+   "ntot": 4,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": true
+  },
+  {
+   "script": "61_spherical_equilateral_edgelength.py",
+   "npass": 12,
+   "ntot": 12,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": true
+  },
+  {
+   "script": "62_vertex_figure_forcing.py",
+   "npass": 9,
+   "ntot": 9,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": true
+  },
+  {
+   "script": "63_mass_barrier_diagnosis.py",
+   "npass": 5,
+   "ntot": 6,
+   "fail_marks": 1,
+   "fail_lines": [
+    "FAIL: ['★ (F₅/2)^{g−1} 在 bootstrap 2σ 內 (全部 3 個)']"
+   ],
+   "has_result": true
+  },
+  {
+   "script": "64_mode_protection_adjudication.py",
+   "npass": 6,
+   "ntot": 6,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": true
+  },
+  {
+   "script": "65_phi_layer_closure_test.py",
+   "npass": 5,
+   "ntot": 5,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": true
+  },
+  {
+   "script": "66_audit_independent_verification.py",
+   "npass": 114,
+   "ntot": 114,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": true
+  },
+  {
+   "script": "67_gap_color_role_dquark.py",
+   "npass": 30,
+   "ntot": 30,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": true
+  },
+  {
+   "script": "68_gap_why_I_and_RH_chamber.py",
+   "npass": 39,
+   "ntot": 39,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": true
+  },
+  {
+   "script": "69_gap_chirality_bridge.py",
+   "npass": 42,
+   "ntot": 42,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": true
+  },
+  {
+   "script": "70_gap_mass_scale_reframe.py",
+   "npass": 21,
+   "ntot": 21,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": true
+  },
+  {
+   "script": "71_gap_mori_cone.py",
+   "npass": 22,
+   "ntot": 24,
+   "fail_marks": 2,
+   "fail_lines": [],
+   "has_result": true
+  },
+  {
+   "script": "72_gap_gkz_ensemble.py",
+   "npass": 9,
+   "ntot": 9,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": true
+  },
+  {
+   "script": "73_D_quark_truncation.py",
+   "npass": 12,
+   "ntot": 12,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": true
+  },
+  {
+   "script": "74_fsr_qft_docking.py",
+   "npass": 6,
+   "ntot": 7,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": true
+  },
+  {
+   "script": "75_fsr_qft_docking_formal.py",
+   "npass": 40,
+   "ntot": 40,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": true
+  },
+  {
+   "script": "76_fsr_qft_docking_layer2.py",
+   "npass": 16,
+   "ntot": 16,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": true
+  },
+  {
+   "script": "77_handoff_o207_sigma_convention.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  },
+  {
+   "script": "78_handoff_o2_node_position.py",
+   "npass": null,
+   "ntot": null,
+   "fail_marks": 0,
+   "fail_lines": [],
+   "has_result": false
+  }
+ ]
+}

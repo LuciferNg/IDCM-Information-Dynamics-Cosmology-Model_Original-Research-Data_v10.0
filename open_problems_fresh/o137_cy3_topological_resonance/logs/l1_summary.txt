@@ -1,0 +1,8 @@
+L1：82 支跑完；有 PASS 行 22（全綠 17）
+非全綠（皆有文檔記錄之誠實負結果）:
+  54_rh_chamber_measure.py                   7/8  ["FAIL: ['§1 RH 型為最大類']"]
+  59_cayley_a5_maxcut.py                     5/7  ["FAIL: ['★ 全部 4-正則 Cayley 圖 of A₅ 之 MaxCut 下界 ≥ 88', '★★ 下界 = 88 者恰為 RH 圖 (即唯一 MaxCut = 88)']"]
+  63_mass_barrier_diagnosis.py               5/6  ["FAIL: ['★ (F₅/2)^{g−1} 在 bootstrap 2σ 內 (全部 3 個)']"]
+  71_gap_mori_cone.py                        22/24  []
+  74_fsr_qft_docking.py                      6/7  []
+無 PASS 行但有 ❌ 標記: ['18_gfan_discriminant_blind_test.py']

@@ -1,0 +1,42 @@
+====================================================================================
+① 腳本集對稱
+====================================================================================
+  磁碟 83 支；docs 列出 79 支
+  磁碟有但 docs 冇提 (14): ['27_sdr_distinct_modes.py', '30_two_factor_synthesis.py', '32_scaling_law_value.py', '39_verify_docs27.py', '54_rh_chamber_measure.py', '55_rh_chamber_window.py', '57_mass_map_and_chirality_bridge.py', '58_reverse_88_forces_a5.py', '59_cayley_a5_maxcut.py', '60_characterize_two_88_graphs.py', '61_spherical_equilateral_edgelength.py', '62_vertex_figure_forcing.py']
+  docs 提但磁碟冇 (10): ['02_frame_audit.py', '04_resonance_models.py', '08_2adic_subring.py', '09_healpix_simulation.py', '09_yukawa_match.py', '13_pf_overlap.py', '15_explore_ideal_structure.py', '15_mirror_pairing.py', '16_ideal_chirality.py', '17_exact_graph_coloring.py']
+
+====================================================================================
+④ 產物綁定
+====================================================================================
+  data 檔 29；無產者 3: ['cycle_lengths.json', 'glsm_charges_68x73.npy', 'l1_rerun_parsed.json']
+  script 宣告但檔案缺 20: [('04_homology_eigenvalues.py', 'd_tensor_final.npy'), ('04_homology_eigenvalues.py', 'd_tensor_positive.npy'), ('18_gfan_discriminant_blind_test.py', 'gfan_secondaryfan_output.txt'), ('36_a5_verification_geometry.py', 'a5_nodes.txt'), ('38_a5_frame_correction.py', 'a5_nodes.txt'), ('39_verify_docs27.py', 'a5_nodes.txt'), ('40_a5_polytope_identity.py', 'a5_nodes.txt'), ('41_rhombicosidodecahedron_construct.py', 'a5_nodes.txt'), ('42_rh_vs_chiral_verify.py', 'a5_nodes.txt'), ('50_verify_docs31.py', 'a5_nodes.txt')]
+
+====================================================================================
+⑥ driver
+====================================================================================
+  run_chain.sh 存在 = True；覆蓋 0 支
+
+====================================================================================
+斷鏈（O137 內）
+====================================================================================
+  不解析 token 76 個
+    36_gap_attack_round19.md:50  docs/10_role_chirality_gap
+    36_gap_attack_round19.md:145  cy3_topological_operator.md
+    36_gap_attack_round19.md:265  cmb_cold_spot/data/a5_nodes.txt
+    36_gap_attack_round19.md:747  a5_nodes.txt
+    37_leftover_dispatch_and_handoff.md:22  o*/docs/*.md
+    37_leftover_dispatch_and_handoff.md:94  docs/01_derivation_record.md
+    37_leftover_dispatch_and_handoff.md:143  RESULT.md
+    37_leftover_dispatch_and_handoff.md:258  docs/08_rworld_absolute_derivation.md
+    37_leftover_dispatch_and_handoff.md:260  scripts/15_explore_ideal_structure.py
+    37_leftover_dispatch_and_handoff.md:261  scripts/16_ideal_chirality.py
+    33_rh_chamber_measure_and_chirality_bridge.md:7  scripts/56
+    27_a5_verification.md:48  a5_nodes.txt
+    27_a5_verification.md:48  cmb_cold_spot/scripts/09_healpix_simulation.py
+    27_a5_verification.md:50  o4_renew/scripts/C02_frame_audit.py
+    27_a5_verification.md:189  a5_nodes.txt
+    27_a5_verification.md:248  a5_nodes.txt
+    41_handoff_adjudications_20261106.md:11  docs/12_ell_route.md
+    41_handoff_adjudications_20261106.md:12  docs/62_er1_edge_split.md
+    41_handoff_adjudications_20261106.md:15  docs/27_true_orbit_audit.md
+    41_handoff_adjudications_20261106.md:16  docs/34_rid_correction.md

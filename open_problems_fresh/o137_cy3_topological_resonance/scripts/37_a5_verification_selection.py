@@ -30,7 +30,18 @@ def select(pts, axis, tol=1e-3, nmax=44):
     return [n for n in range(1,nmax+1) if abs(float(Tn(n)(x).sum()) - len(pts)*a0(n)) < tol]
 
 lb=(math.radians(209.0), math.radians(-57.0))
-COLD = np.array([math.cos(lb[1])*math.cos(lb[0]), math.cos(lb[1])*math.sin(lb[0]), math.sin(lb[1])])
+# ★ 2026-11-06 幀修正（O2 回執指正）：a5_nodes = ICRS，冷斑 (209°,−57°) = galactic。
+#   原碼把 galactic 直接當 ICRS 用（重犯 O136 script 33 軸偏 bug，見 docs/27 §23）。
+#   正控制：node#0 到冷斑應 0°（docs/27 §145）。
+try:
+    from astropy.coordinates import SkyCoord
+    import astropy.units as _u
+    _c = SkyCoord(l=209.0*_u.deg, b=-57.0*_u.deg, frame="galactic").icrs
+    _ra, _dec = math.radians(_c.ra.deg), math.radians(_c.dec.deg)
+except Exception:
+    _ra, _dec = lb
+    print("⚠️ astropy 不可用 — 幀未修正")
+COLD = np.array([math.cos(_dec)*math.cos(_ra), math.cos(_dec)*math.sin(_ra), math.sin(_dec)])
 
 print("="*80); print("(A) 模式選擇 (正確容差)"); print("="*80)
 for tol in [1e-3, 1e-4, 1e-5]:

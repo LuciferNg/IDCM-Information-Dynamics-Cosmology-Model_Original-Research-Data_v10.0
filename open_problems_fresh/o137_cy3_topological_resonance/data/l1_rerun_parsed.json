@@ -1,0 +1,494 @@
+[
+ {
+  "script": "01_resonance_equation.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "02_projection_resonance.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "03_true_kappa_resonance.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "04_homology_eigenvalues.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "05_fermion_quantization.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "06_polytope_structure.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "07_cycle_lengths.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "08_v2_subring_rule.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "09_true_yukawa_match.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "10_pf_overlap_operator.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "11_pf_variants_sr.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "12_hypothesis_scan.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "13_pf_correct_full_kappa.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "14_mirror_pairing.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "15_mirror_facet_classification.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "16_gkz_mirror_period.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "17_mirror_period_integrality.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "18_gfan_discriminant_blind_test.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 1
+ },
+ {
+  "script": "19_subglsm_discriminant.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "20_phase7_2adic_resonance.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "21_phase8_yukawa_from_phi.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "22_final_push_4tasks.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "23_verify_all_docs.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "24_verify_round2.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "25_problem1_sufficiency_null.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "26_cross_framework_density.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "27_sdr_distinct_modes.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "28_a5_mass_ordered.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "29_a5_blocks_powerlaw.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "30_two_factor_synthesis.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "31_verify_round3.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "32_scaling_law_value.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "33_scaling_law_value_v2.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "34_a5_pairing_search.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "35_verify_docs26.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "36_a5_verification_geometry.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "37_a5_verification_selection.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "38_a5_frame_correction.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "39_verify_docs27.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "40_a5_polytope_identity.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "40b_diag_rh_coords.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "40c_diag_pentagon.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "41_rhombicosidodecahedron_construct.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "42_rh_vs_chiral_verify.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "43_chirality_structure.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "43b_diag_modecount.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "43c_diag_m15_mechanism.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "44_delta_invariant_identity.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "45_why_icosahedral.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "46_verify_docs29.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "47_mode_set_structure.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "48_verify_docs30.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "48b_diag_achiral.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "49_closed_form_law.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "50_verify_docs31.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "51_frustration_invariance.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "52_exact_maxcut_milp.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "53_maxcut_null_test.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "54_rh_chamber_measure.py",
+  "npass": 7,
+  "ntot": 8,
+  "fails": 1
+ },
+ {
+  "script": "55_rh_chamber_window.py",
+  "npass": 17,
+  "ntot": 17,
+  "fails": 0
+ },
+ {
+  "script": "57_mass_map_and_chirality_bridge.py",
+  "npass": 14,
+  "ntot": 14,
+  "fails": 0
+ },
+ {
+  "script": "58_reverse_88_forces_a5.py",
+  "npass": 18,
+  "ntot": 18,
+  "fails": 0
+ },
+ {
+  "script": "59_cayley_a5_maxcut.py",
+  "npass": 5,
+  "ntot": 7,
+  "fails": 2
+ },
+ {
+  "script": "60_characterize_two_88_graphs.py",
+  "npass": 4,
+  "ntot": 4,
+  "fails": 0
+ },
+ {
+  "script": "61_spherical_equilateral_edgelength.py",
+  "npass": 12,
+  "ntot": 12,
+  "fails": 0
+ },
+ {
+  "script": "62_vertex_figure_forcing.py",
+  "npass": 9,
+  "ntot": 9,
+  "fails": 0
+ },
+ {
+  "script": "63_mass_barrier_diagnosis.py",
+  "npass": 5,
+  "ntot": 6,
+  "fails": 1
+ },
+ {
+  "script": "64_mode_protection_adjudication.py",
+  "npass": 6,
+  "ntot": 6,
+  "fails": 0
+ },
+ {
+  "script": "65_phi_layer_closure_test.py",
+  "npass": 5,
+  "ntot": 5,
+  "fails": 0
+ },
+ {
+  "script": "66_audit_independent_verification.py",
+  "npass": 114,
+  "ntot": 114,
+  "fails": 0
+ },
+ {
+  "script": "67_gap_color_role_dquark.py",
+  "npass": 30,
+  "ntot": 30,
+  "fails": 0
+ },
+ {
+  "script": "68_gap_why_I_and_RH_chamber.py",
+  "npass": 39,
+  "ntot": 39,
+  "fails": 0
+ },
+ {
+  "script": "69_gap_chirality_bridge.py",
+  "npass": 42,
+  "ntot": 42,
+  "fails": 0
+ },
+ {
+  "script": "70_gap_mass_scale_reframe.py",
+  "npass": 21,
+  "ntot": 21,
+  "fails": 0
+ },
+ {
+  "script": "71_gap_mori_cone.py",
+  "npass": 22,
+  "ntot": 24,
+  "fails": 2
+ },
+ {
+  "script": "72_gap_gkz_ensemble.py",
+  "npass": 9,
+  "ntot": 9,
+  "fails": 0
+ },
+ {
+  "script": "73_D_quark_truncation.py",
+  "npass": 12,
+  "ntot": 12,
+  "fails": 0
+ },
+ {
+  "script": "74_fsr_qft_docking.py",
+  "npass": 6,
+  "ntot": 7,
+  "fails": 0
+ },
+ {
+  "script": "75_fsr_qft_docking_formal.py",
+  "npass": 40,
+  "ntot": 40,
+  "fails": 0
+ },
+ {
+  "script": "76_fsr_qft_docking_layer2.py",
+  "npass": 16,
+  "ntot": 16,
+  "fails": 0
+ },
+ {
+  "script": "77_handoff_o207_sigma_convention.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ },
+ {
+  "script": "78_handoff_o2_node_position.py",
+  "npass": null,
+  "ntot": null,
+  "fails": 0
+ }
+]
