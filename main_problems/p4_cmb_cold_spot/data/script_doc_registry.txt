@@ -15,7 +15,7 @@ scripts: 104 · docs: 60 · 四件套: 4
 
 ## F 文檔 → 腳本溯源（無引用者需人工判斷是否純敘述）
 
-- 57 份 docs 中，**完全無腳本引用**：0
+- 60 份 docs 中，**完全無腳本引用**：0
 
 ## C 文檔 → 腳本（引用存在性）
 
@@ -29,13 +29,13 @@ scripts: 104 · docs: 60 · 四件套: 4
 
 | 檔 | 全文最新日期 | 行數 |
 |:--|:--|--:|
-| `README.md` | 2026-11-06 | 105 |
-| `final_result.md` | 2026-11-06 | 151 |
-| `SESSION_START.md` | 2026-11-06 | 187 |
+| `README.md` | 2026-11-06 | 106 |
+| `final_result.md` | 2026-11-06 | 152 |
+| `SESSION_START.md` | 2026-11-06 | 204 |
 | `01_problem_record.md` | 2026-11-06 | 628 |
 
 ### 開放項一致性（四件套 vs docs/70）
-- `README.md`：['CI1', 'LD1', 'ND1', 'SG1']
-- `final_result.md`：['CI1', 'LD1', 'ND1', 'SG1']
-- `SESSION_START.md`：['CI1', 'LD1', 'ND1', 'SG1']
-- `01_problem_record.md`：['CI1', 'LD1', 'ND1', 'SG1']
+- `README.md`：✅ 全列
+- `final_result.md`：✅ 全列
+- `SESSION_START.md`：✅ 全列
+- `01_problem_record.md`：✅ 全列

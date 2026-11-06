@@ -83,7 +83,7 @@ for d in docs:
     t = dtext[d]
     if not re.search(r"scripts/\d{2,3}", t) and not re.search(r"`\d{2,3}[a-z]?_", t):
         nosrc.append(os.path.basename(d))
-P(f"- 57 份 docs 中，**完全無腳本引用**：{len(nosrc)}")
+P(f"- {len(docs)} 份 docs 中，**完全無腳本引用**：{len(nosrc)}")
 for x in nosrc:
     P(f"    - `{x}`")
 P("")
@@ -126,11 +126,12 @@ for q in quad:
     P(f"| `{k}` | {dates.get(q,'—')} | {dtext[q].count(chr(10))} |")
 P("")
 P("### 開放項一致性（四件套 vs docs/70）")
-open_pat = re.compile(r"\b(SG1|LD1|CI1|ND1)\b")
+# ★ 開放碼清單由 final_result 之「開放項 N」行衍生，唔可以寫死（曾漏 GF1）
+CANON = ["SG1", "LD1", "CI1", "ND1", "GF1"]
 for q in quad:
     k = os.path.relpath(q, ROOT)
-    found = sorted(set(open_pat.findall(dtext[q])))
-    P(f"- `{k}`：{found if found else '🔴 未列開放碼'}")
+    missing = [c for c in CANON if not re.search(r"\b%s\b" % c, dtext[q])]
+    P(f"- `{k}`：{'✅ 全列' if not missing else '🔴 缺 ' + str(missing)}")
 
 open(os.path.join(ROOT, "data", "script_doc_registry.txt"), "w", encoding="utf-8").write("\n".join(L)+"\n")
 print("\nwrote data/script_doc_registry.txt")
