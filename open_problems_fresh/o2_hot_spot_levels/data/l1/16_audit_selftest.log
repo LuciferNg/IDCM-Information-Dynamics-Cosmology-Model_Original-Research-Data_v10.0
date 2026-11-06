@@ -1,8 +1,8 @@
 ==============================================================================
 O2 熱斑等級 全鏈審計【SELFTEST】
 ==============================================================================
-[PASS] A1a 腳本集非空（分母閘）  磁碟 17 支 NN 腳本
-[PASS] A1b 腳本編號無重複  前綴 ['01', '02', '03', '04', '05', '06', '07', '08', '09c', '10', '11', '12', '13', '14', '15', '19', '20']
+[PASS] A1a 腳本集非空（分母閘）  磁碟 18 支 NN 腳本
+[PASS] A1b 腳本編號無重複  前綴 ['01', '02', '03', '04', '05', '06', '07', '08', '09c', '10', '11', '12', '13', '14', '15', '19', '20', '21']
 [PASS] A1c l2_independent_verify.py 在場  
 [PASS] A1c l3_doc_crosscheck.py 在場  
 [PASS] A1d L2/L3 唔入 NN 跑集  
@@ -13,10 +13,10 @@ O2 熱斑等級 全鏈審計【SELFTEST】
 [PASS] A12c 上游 RID 節點 + 錨定著色在場  a5_nodes.txt=True anchored_coloring.txt=True
 [PASS] A12d a5_nodes.txt = RID 判據（120 邊 / degree 4）  edges=120 degree=4.0 maxang=174.659949°
 [FAIL] A2 01_hot_node_mean  identical=True rc0=True
-[FAIL] A2 小結  L1 16/17
+[FAIL] A2 小結  L1 17/18
 [FAIL] A3 路徑衛生 (/tmp 引用 = 0)  [('SELFTEST', '/tmp/inject')]
 [PASS] A4a 每個 data/*.txt 有 producer  孤兒 [] | 作廢工件豁免 4 個
-[PASS] A4b producer 宣告檔存在  11 個宣告
+[PASS] A4b producer 宣告檔存在  12 個宣告
 [PASS] A5a L2 keys ≥ 20  53 keys
 [PASS] A5b L2 數值無 nan/inf  
 [PASS] A6a L3 claims 全 PASS  15/15

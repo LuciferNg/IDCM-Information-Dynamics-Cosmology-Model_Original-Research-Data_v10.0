@@ -137,6 +137,7 @@ chk('A3 路徑衛生 (/tmp 引用 = 0)', not tmp_hits, f'{tmp_hits[:3]}')
 READONLY_INPUTS = {
     '19_grf_sigma_ceiling.py': {'a5_nodes.txt', 'anchored_coloring.txt', 'all_node_temps_smoothed.txt'},
     '20_readout_extension.py': {'a5_nodes.txt', 'anchored_coloring.txt'},
+    '21_phase_derivation.py': {'a5_nodes.txt', 'anchored_coloring.txt'},
 }
 produced = {}
 for p in disk:
