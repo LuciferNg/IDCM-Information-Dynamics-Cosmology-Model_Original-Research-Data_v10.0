@@ -141,8 +141,11 @@ READONLY_INPUTS = {
     '22_prereg_h5_test.py': {'a5_nodes.txt', 'anchored_coloring.txt', 'prereg_h5_spec.txt'},
     '24_doc_drift_guard.py': {'grf_sigma_ceiling.txt', 'readout_extension.txt', 'phase_derivation.txt',
                               'prereg_h5_test.txt', 'prereg_h5_spec.txt', 'ell_route.txt',
-                              'frame_lookelsewhere.txt'},
+                              'frame_lookelsewhere.txt', 'frame_robustness.txt', 'frame_joint_null.txt',
+                              'prereg_frame_joint_spec.txt'},
     '25_frame_lookelsewhere.py': {'a5_nodes.txt', 'anchored_coloring.txt'},
+    '26_frame_robustness.py': {'a5_nodes.txt', 'anchored_coloring.txt'},
+    '27_frame_joint_null.py': {'a5_nodes.txt', 'anchored_coloring.txt', 'prereg_frame_joint_spec.txt'},
 }
 produced = {}
 for p in disk:
@@ -159,7 +162,7 @@ VOIDED_ARTIFACTS = {
     'o2_true_graph.txt', 'o2_crosscheck_vs_p4.txt',
 }
 # ★ 2026-11-06: 凍結工件（由預註冊凍結步驟寫出，非由腳本產生）— 豁免孤兒判定
-FROZEN_ARTIFACTS = {'prereg_h5_spec.txt'}
+FROZEN_ARTIFACTS = {'prereg_h5_spec.txt', 'prereg_frame_joint_spec.txt'}
 orphan = sorted(data_txt - set(produced) - VOIDED_ARTIFACTS - FROZEN_ARTIFACTS)
 chk('A4a 每個 data/*.txt 有 producer', not orphan,
     f'孤兒 {orphan[:4]} | 豁免：作廢 {len(VOIDED_ARTIFACTS & data_txt)} + 凍結 {len(FROZEN_ARTIFACTS & data_txt)}')

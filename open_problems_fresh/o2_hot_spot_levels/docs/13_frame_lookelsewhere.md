@@ -2,6 +2,11 @@
 
 ## 狀態: 🟡 **O2 主統計量 z：+2.24σ（固定 frame）→ p_frame = 0.039 / z_frame = +1.76σ（計 frame 搜索）** · 🔴 位置類結論歸零（承 O171）
 
+
+> ⚠️ **已被 `docs/17` 取代（2026-11-06 同日）**：本檔之 `p_frame = 0.0393` 只計 frame 搜索、**未計宇宙方差**。
+> 預註冊聯合 null（GRF × frame，N=200）給出 **p_joint = 0.360** ⟹ 節點族訊號不可宣稱。
+> 本檔保留作**中間層記錄**（p 階梯第 3 層），判詞以 `docs/17` 為準。
+
 日期 2026-11-06 · `scripts/25_frame_lookelsewhere.py`（×2 byte-identical）
 觸發：O171 handoff（17:54）＋ P4 `docs/72` 裁定 — frame 未定死 ⟹ 位置類/定向類統計必須計 look-elsewhere
 

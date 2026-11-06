@@ -1,12 +1,15 @@
 ====================================================================================
 24 — O2 文檔數字漂移 / 引用斷鏈守衛
 ====================================================================================
-producer 輸出解析：71 個數值 key
+producer 輸出解析：80 個數值 key
 [PASS] 10_prereg_h5_wall_node.md:spec hash 前16 含 18d78f31840cbb66
 [PASS] 10_prereg_h5_wall_node.md:MC seed 含 20261107
 [PASS] 10_prereg_h5_wall_node.md:MC N 含 100000
 [PASS] 10_prereg_h5_wall_node.md:邊閾值 含 26.5
 [PASS] 10_prereg_h5_wall_node.md:FWHM 含 5.0
+[PASS] 15_prereg_frame_joint.md:frame-joint spec hash 前16 含 1f369ec1652c3b58
+[PASS] 15_prereg_frame_joint.md:MC N 含 200
+[PASS] 15_prereg_frame_joint.md:MC seed 含 20261108
 [PASS] 07_grf_sigma_ceiling.md:σ_node = 42.21
 [PASS] 07_grf_sigma_ceiling.md:GRF null SD = 9.19
 [PASS] 07_grf_sigma_ceiling.md:GRF z = 2.24
@@ -45,13 +48,19 @@ producer 輸出解析：71 個數值 key
 [PASS] 13_frame_lookelsewhere.md:max 配置 = 25.025
 [PASS] 14_open_problems.md:p_frame = 0.0393
 [PASS] 14_open_problems.md:z_frame = 1.76
+[PASS] 16_frame_robustness.md:fiducial p_frame = 0.0393
+[PASS] 16_frame_robustness.md:mirror p 上界 = 0.4436
+[PASS] 17_prereg_joint_null_result.md:p_joint = 0.36
+[PASS] 17_prereg_joint_null_result.md:p_joint 摘要 = 0.36
+[PASS] 17_prereg_joint_null_result.md:M_GRF mean = 18.66
+[PASS] 17_prereg_joint_null_result.md:M_GRF 中位 = 18.26
 
 S 類 stale 掃描：未標註 0 處
 
-L 類 引用掃描：53 個引用（其中 13 個解析到上游/跨 O），斷鏈 0
+L 類 引用掃描：59 個引用（其中 13 個解析到上游/跨 O），斷鏈 0
 
-覆蓋率：全部 md 15 份 ｜ L3 7 ｜ drift 8 ｜ **未覆蓋 0**
+覆蓋率：全部 md 18 份 ｜ L3 7 ｜ drift 11 ｜ **未覆蓋 0**
 
 ====================================================================================
-DRIFT GUARD: claims 43/43 ｜ stale 未標註 0 ｜ 斷鏈 0 ｜ 未覆蓋 md 0 ⟹ ✅ PASS
+DRIFT GUARD: claims 52/52 ｜ stale 未標註 0 ｜ 斷鏈 0 ｜ 未覆蓋 md 0 ⟹ ✅ PASS
 ====================================================================================

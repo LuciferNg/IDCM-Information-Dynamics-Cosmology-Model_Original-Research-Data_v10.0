@@ -91,6 +91,19 @@ for nm, key in (('SMICA (primary)', 'smica'), ('NILC', 'nilc'), ('Commander', 'c
     E[f'pr_p_{key}'] = _num(c[5])
 E['pr_nwuK'] = need(r'wall=(\d+) nonwall', q_, 'pr_wall', cast=int)
 
+rb_ = rd('frame_robustness.txt')
+_m = re.search(r'orig\s+5\.0\s+([+-][\d.]+)\s+([\d.]+)', rb_)
+E['rb_sv5'] = float(_m.group(1)); E['rb_p5'] = float(_m.group(2))
+_m2 = re.search(r'鏡像手性 p_frame 範圍（3–7°）：([\d.]+) – ([\d.]+)', rb_)
+E['rb_pmir_lo'] = float(_m2.group(1)); E['rb_pmir_hi'] = float(_m2.group(2))
+_m3 = re.search(r'原手性 p_frame 範圍（3–7°）：([\d.]+) – ([\d.]+)', rb_)
+E['rb_pori_lo'] = float(_m3.group(1)); E['rb_pori_hi'] = float(_m3.group(2))
+
+jn_ = rd('frame_joint_null.txt')
+E['jn_pjoint'] = need(r'\*\*p_joint = \d+/(\d+) = ([\d.]+)\*\*', jn_, 'jn_pjoint', grp=2)
+E['jn_mean'] = need(r'mean \+([\d.]+)｜SD', jn_, 'jn_mean') if re.search(r'mean \+[\d.]+｜SD', jn_) else need(r'mean ([+-][\d.]+)', jn_, 'jn_mean')
+E['jn_med'] = need(r'分位 50/90/99% = \+([\d.]+)', jn_, 'jn_med')
+
 fl_ = rd('frame_lookelsewhere.txt')
 E['fl_pframe'] = need(r'\*\*p_frame = ([\d.]+)\*\*', fl_, 'fl_pframe')
 E['fl_zframe'] = need(r'z_frame = \+([\d.]+)σ', fl_, 'fl_zframe')
@@ -132,6 +145,15 @@ STR_CLAIMS = [
     ('docs/10_prereg_h5_wall_node.md', 'N = 100000', '100000', 'MC N'),
     ('docs/10_prereg_h5_wall_node.md', '26.5', '26.5', '邊閾值'),
     ('docs/10_prereg_h5_wall_node.md', 'FWHM', '5.0', 'FWHM'),
+]
+
+# docs/15 凍結規格：hash / N / seed
+_spec2 = rd('prereg_frame_joint_spec.txt')
+_h15 = re.search(r'spec_sha256\s*=\s*([0-9a-f]{64})', _spec2).group(1)
+STR_CLAIMS += [
+    ('docs/15_prereg_frame_joint.md', 'hash', _h15[:16], 'frame-joint spec hash 前16'),
+    ('docs/15_prereg_frame_joint.md', 'N = 200', '200', 'MC N'),
+    ('docs/15_prereg_frame_joint.md', 'seed', '20261108', 'MC seed'),
 ]
 
 # ── C 類 claims：(doc, anchor, key, tol, label) ──────────────
@@ -181,6 +203,15 @@ CLAIMS = [
     # docs/14
     ('docs/14_open_problems.md', 'p_frame', 'fl_pframe', 1e-2, 'p_frame'),
     ('docs/14_open_problems.md', 'z = +1.76σ', 'fl_zframe', 1e-2, 'z_frame'),
+    # docs/15（凍結規格，字串級）
+    # docs/16（穩健性）
+    ('docs/16_frame_robustness.md', 'fiducial', 'rb_p5', 1e-2, 'fiducial p_frame'),
+    ('docs/16_frame_robustness.md', '鏡像手性', 'rb_pmir_hi', 1e-2, 'mirror p 上界'),
+    # docs/17（聯合 null）
+    ('docs/17_prereg_joint_null_result.md', 'p_joint = 72 / 200', 'jn_pjoint', 1e-2, 'p_joint'),
+    ('docs/17_prereg_joint_null_result.md', 'p_joint = 0.360', 'jn_pjoint', 1e-2, 'p_joint 摘要'),
+    ('docs/17_prereg_joint_null_result.md', 'mean   +18.66', 'jn_mean', 1e-2, 'M_GRF mean'),
+    ('docs/17_prereg_joint_null_result.md', '分位 50% +18.26', 'jn_med', 1e-2, 'M_GRF 中位'),
 ]
 
 # ── S 類 stale 掃描：(值, 必要標註詞) ────────────────────────

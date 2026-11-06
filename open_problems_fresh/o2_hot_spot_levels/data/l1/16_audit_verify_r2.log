@@ -1,8 +1,8 @@
 ==============================================================================
 O2 熱斑等級 全鏈審計
 ==============================================================================
-[PASS] A1a 腳本集非空（分母閘）  磁碟 22 支 NN 腳本
-[PASS] A1b 腳本編號無重複  前綴 ['01', '02', '03', '04', '05', '06', '07', '08', '09c', '10', '11', '12', '13', '14', '15', '19', '20', '21', '22', '23', '24', '25']
+[PASS] A1a 腳本集非空（分母閘）  磁碟 24 支 NN 腳本
+[PASS] A1b 腳本編號無重複  前綴 ['01', '02', '03', '04', '05', '06', '07', '08', '09c', '10', '11', '12', '13', '14', '15', '19', '20', '21', '22', '23', '24', '25', '26', '27']
 [PASS] A1c l2_independent_verify.py 在場  
 [PASS] A1c l3_doc_crosscheck.py 在場  
 [PASS] A1d L2/L3 唔入 NN 跑集  
@@ -12,10 +12,10 @@ O2 熱斑等級 全鏈審計
 [PASS] A12b 作廢工件保留在碟  ['17_true_orbit_coloring.py', '18_crosscheck_coloring_vs_p4.py']
 [PASS] A12c 上游 RID 節點 + 錨定著色在場  a5_nodes.txt=True anchored_coloring.txt=True
 [PASS] A12d a5_nodes.txt = RID 判據（120 邊 / degree 4）  edges=120 degree=4.0 maxang=174.659949°
-[PASS] A2 小結  L1 22/22
+[PASS] A2 小結  L1 24/24
 [PASS] A3 路徑衛生 (/tmp 引用 = 0)  []
-[PASS] A4a 每個 data/*.txt 有 producer  孤兒 [] | 豁免：作廢 4 + 凍結 1
-[PASS] A4b producer 宣告檔存在  15 個宣告
+[PASS] A4a 每個 data/*.txt 有 producer  孤兒 [] | 豁免：作廢 4 + 凍結 2
+[PASS] A4b producer 宣告檔存在  17 個宣告
 [PASS] A5a L2 keys ≥ 20  53 keys
 [PASS] A5b L2 數值無 nan/inf  
 [PASS] A6a L3 claims 全 PASS  15/15
@@ -25,10 +25,10 @@ O2 熱斑等級 全鏈審計
 [PASS] A8a 上游 a5_nodes.txt 存在  
 [PASS] A8b final_result 已記 a5_nodes 身份 caveat  O1 MR3: a5_nodes 非真 A₅ orbit (δ3 4 群)
 [PASS] A16 腳本零 ghost tree 引用（/home/wsl/Projects/IDCM/IDCM-v10.0）  []
-[PASS] A13 每份 md 均被 L3 或 drift 覆蓋（分母閘）  磁碟 15 份｜L3 7｜drift 8｜未覆蓋 []
-[PASS] A14a drift guard 數字 claim 全對  43 pass / 0 fail
+[PASS] A13 每份 md 均被 L3 或 drift 覆蓋（分母閘）  磁碟 18 份｜L3 7｜drift 11｜未覆蓋 []
+[PASS] A14a drift guard 數字 claim 全對  52 pass / 0 fail
 [PASS] A14b drift guard stale 零未標註  0 處
-[PASS] A15 文檔引用零斷鏈  53 個引用｜斷鏈 []
+[PASS] A15 文檔引用零斷鏈  59 個引用｜斷鏈 []
 [PASS] A9 時序: data mtime ≥ producer  []
 [PASS] A10 零恆真條件  []
 

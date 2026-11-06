@@ -22,8 +22,12 @@ Planck 三地圖 (SMICA/NILC/Commander) 確認 F₆=277.7μK 熱斑 @ (157.8°,-
 - 三地圖 60-node correlation: SMICA↔NILC 0.9994, SMICA↔Commander 0.9970, NILC↔Commander 0.9948
 - 拓撲方向: 熱節點 +9.1μK vs 冷節點 -11.5μK, gap +20.59μK;
   **GRF null（固定 frame）z = +2.24σ**（null SD 9.19μK）｜permutation null z = +1.80σ（p=0.0337）
-  ★ **frame look-elsewhere（21,600 配置：60 錨點 × 360 方位角）= p 0.0393 ⟹ z = +1.76σ**（`docs/13`、`scripts/25`）
-  ⟹ 節點族訊號**未歸零但已降級**；位置類結論（F₆/F₇、GLS 6.25σ）**歸零**（O171 裁定，`§O`）
+  ⚠️ **frame look-elsewhere（21,600 配置）= p 0.0393（+1.76σ）**（`docs/13`、`scripts/25`）
+  🔴 **★ 預註冊 frame × GRF 聯合 null：p_joint = 0.360（72/200）⟹ 節點族訊號不可宣稱**（`docs/17`、`scripts/27`）
+  ⟹ **O2 現時無任何通過全域 null 之結構訊號**；位置類（F₆/F₇、GLS 6.25σ）早已歸零（O171 裁定，`§O`）；
+    振幅族（F₆ 277.7 μK @1.0°、F₇ 353.1 μK @0.5°）**未經全域 null 檢驗**，同屬待驗。
+  穩健性（探索性）：原手性 p_frame 3–7° 皆 0.035–0.044（尺度穩健）；鏡像手性 0.35–0.44（無訊號）
+    ⟹ 手性偏轉 2.6722° 係訊號載體，但穩健 ≠ 顯著（`docs/16`）
 - Wiener filter: 37.5% noise reduction
 - 文獻: Hou et al. 2009 (WMAP 5yr) 低 variance + 大尺度結構關聯一致
 - 幻覺檢查: 60/60 獨立重算通過 (08-16) + 2026-09-09 獨立核對 143/143 + 跨文檔 23/23 + 補充 16/16 (見 independent_audit_20260909.md)
