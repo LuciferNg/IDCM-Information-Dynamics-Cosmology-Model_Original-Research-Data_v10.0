@@ -138,6 +138,7 @@ READONLY_INPUTS = {
     '19_grf_sigma_ceiling.py': {'a5_nodes.txt', 'anchored_coloring.txt', 'all_node_temps_smoothed.txt'},
     '20_readout_extension.py': {'a5_nodes.txt', 'anchored_coloring.txt'},
     '21_phase_derivation.py': {'a5_nodes.txt', 'anchored_coloring.txt'},
+    '22_prereg_h5_test.py': {'a5_nodes.txt', 'anchored_coloring.txt', 'prereg_h5_spec.txt'},
 }
 produced = {}
 for p in disk:
@@ -153,9 +154,11 @@ VOIDED_ARTIFACTS = {
     'o2_true_coloring.txt', 'o2_true_coloring_stats.txt',
     'o2_true_graph.txt', 'o2_crosscheck_vs_p4.txt',
 }
-orphan = sorted(data_txt - set(produced) - VOIDED_ARTIFACTS)
+# ★ 2026-11-06: 凍結工件（由預註冊凍結步驟寫出，非由腳本產生）— 豁免孤兒判定
+FROZEN_ARTIFACTS = {'prereg_h5_spec.txt'}
+orphan = sorted(data_txt - set(produced) - VOIDED_ARTIFACTS - FROZEN_ARTIFACTS)
 chk('A4a 每個 data/*.txt 有 producer', not orphan,
-    f'孤兒 {orphan[:4]} | 作廢工件豁免 {len(VOIDED_ARTIFACTS & data_txt)} 個')
+    f'孤兒 {orphan[:4]} | 豁免：作廢 {len(VOIDED_ARTIFACTS & data_txt)} + 凍結 {len(FROZEN_ARTIFACTS & data_txt)}')
 chk('A4b producer 宣告檔存在', all(os.path.exists(os.path.join(DATA, k)) for k in produced),
     f'{len(produced)} 個宣告')
 
