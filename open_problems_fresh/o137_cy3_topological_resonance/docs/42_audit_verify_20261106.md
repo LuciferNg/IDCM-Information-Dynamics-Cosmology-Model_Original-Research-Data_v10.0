@@ -248,3 +248,30 @@ audit 斷鏈 90：新增全屬 docs/41 §7 之跨 O 引用（O2 docs/12、P4 doc
 | `scripts/78` | DEPRECATED 橫幅 + `logs/78_output.txt` 重跑 |
 | `docs/41` | §7（242 點核實 + 扭曲發現 + 傳播核查） |
 | `docs/42` | §10（本節） |
+
+---
+
+## §11 非本 O 問題發還（2026-11-06，register handoff ×6）
+
+依「非本 O 範圍只能 handoff」紀律，逐項定目標 O（先查 `register.py status` 確認可接收狀態），
+**未改任何他 O 檔案**；全部經 CLI 直呼 `register.py handoff`（避免 MCP 漢字轉寫）。
+
+| # | 項目 | 目標 O | 狀態 | 發還內容要點 |
+|:-:|:---|:---|:---|:---|
+| 1 | **W-field 連續解之極值位置預言** | **O86** | partial | 離散骨架 242 點全不覆蓋 F6/F7 ⟹ 位置預言只可能出自 L_W 連續解；要求判 (a) 連續解有無可判定極值、(b) 手性絕對方向能否決定落點、(c) no-go 則給結構理由 |
+| 2 | **γ升序 vs \|Δm\| 最終裁定**（催覆，前條 10-09 未覆） | **O209** | partial | 附本輪新證據：L 類內選擇仍 🔴、n=20 於 \|Δm\| 提案 0/14、node#0 錨點定性；要求明文裁決與對 O233/O137 之影響 |
+| 3 | **p9 A3 反粒子／手性扇區**（催覆，前條 10-09 未覆） | **O67** | open | Galois closure vs O206 譜內鏡像之身份判定；並告知位置問題已結案（不影響定向/落點之層級區分） |
+| 4 | **Mori cone generators / discriminant 盲測** | **O58** | open | 計算阻塞三項實測：secondary cone pointed=False、rays 求取 TIMEOUT、gfan ℝ⁸⁰ 溢出；要求由其 PALP 構造直接產出 rays 與整數不變量 |
+| 5 | **P_f 3.6/15.5/37 完整 CY₃ 推導** | **O57** | open | 第三項仍靠 C_t 外部輸入；附扭曲軌道量化結果（四邊面偏差 2.879e−02）供其投影機制使用 |
+| 6 | **CKM/PMNS 剩餘（δ_CP、ν 映射）** | **O149** | partial | O65 已閉；附 O137 結構輸入（保護集、γ_n、n·L≡44 mod 88）與 O123 之 J_PMNS<0 相容性查核要求 |
+
+**留在本 O（非 handoff，屬 O137 自身）**：n=33 雙重費米子（已由模式保護集幾何排除）、
+模式保護集自身完備性、扭曲軌道量化、幀守則。
+
+### 11.1 發還過程兩項記錄污染（已更正）
+
+1. MCP `tool_call` 把「骨架」轉成「髁架」（2 處）⟹ append 更正附註 + 硬規則入 skill。
+2. `--note` 用雙引號時，內含反引號 `` `sc.rays()` `` 被 shell 命令替換吞掉（方法名消失）
+   ⟹ append 更正附註補回；硬規則（單引號包裹、note 內禁反引號）入 skill `register-handoff-handling`。
+
+register 複核：HARD DRIFT 0 / REF-MISSING 0 / BLOCK-DRIFT 0。
