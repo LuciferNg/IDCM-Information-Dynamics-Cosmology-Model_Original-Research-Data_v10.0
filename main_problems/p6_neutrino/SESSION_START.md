@@ -25,7 +25,7 @@
 2. **05 嘅校準唔算閉合**：Δ31 ratio 1.0 係恆等（由 PDG 反推 M_comp）；Z₃=3² 係後驗凑合（raw ratio 8.99→÷9）。禁引用為「閉合」。
 3. **M_comp −6.14% 缺口**（結構 3.9325e13 vs 校準 3.6909e13）→ **已閉合**：正確結構值 = O66 3.6890e13（M_pl·10^-(1/γ₆−1/76)）；3.9325e13 係錯候選 [B]。
 4. **真攻堅方向**：上游 O49/O66 已閉合零參數質量公式——**唔好再從頭推**，直接沿用生成鏈（m₃=γ₆²A、m₁=(γ₄+Δcosπ/4)²A、m₂=(γ₄+Δcosπ/5)²A），盲測 Δm² 0.44%/0.012%。
-5. **腳本路徑待修正**：scripts 內 `data/d_tensor_positive.npy`（實際喺 `main_problems/p15_early_derivations/data/`）同 output 路徑 `open_problems_fresh/...`（現結構無效）——審計用 symlink 跑，內容未改（待指示）。
+5. ~~**腳本路徑待修正**~~ → ✅ **已修正（2026-10-21，調律者授權「改script」）**：scripts/01-05 路徑直讀 `../p15_early_derivations/data/d_tensor_positive.npy` 同 `data/neutrino_p6_results.txt`，公式零改；10/10 scripts 可跑（見 docs/11）。
 6. **Register**：`neutrino_p6_mode` merge → `P6`（ref 翻譯層已修，check PASS）；後續 register 用 `P6`。
 7. **Σm 目標更新**：DESI/Planck24 上限 <0.072 eV（05 預測 0.0962 已超）——Planck18 <0.12 唔再夠。
 8. **四硬測**：任何新閉合主張要過 ①零參數 ②MC null ③樣本外盲測 ④結構剛性，先盲測後揭曉。
