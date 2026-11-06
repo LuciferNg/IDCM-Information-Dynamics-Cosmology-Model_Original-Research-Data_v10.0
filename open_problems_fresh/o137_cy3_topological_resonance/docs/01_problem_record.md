@@ -882,3 +882,39 @@ outgoing handoff: 5 條 — O140 ✅已回覆 | O124 ⏳ | O209 ⏳ | O67 ⏳ | 
 最終閉合條件: O124 承接請求 + O67 反粒子評估 + O209 最終裁定 完成後 verdict 可 finalize
 docs/40 §七: ζ(1) 🟢 + 質量語義 🟢（原 🟡 已升格）
 ```
+
+---
+
+# 2026-11-06 入向 handoff 全帳審計 + 收口 — append-only
+
+> **本節為新增，以上原文一字不刪。** 裁定全文見 `docs/41_handoff_adjudications_20261106.md`。
+
+## 帳目（parse register.jsonl，含子 pid，非 `status`）
+
+```
+incoming   15 條（來源 10：O1/O134/O140/O2/O207/O209/O233/O244/O4/P4）
+outgoing    9 條（原 5：O140/O124/O209/O67/O244 ＋ 本輪回執 7：O207/O2/P4/O4/O233/O134/O1）
+本輪 REPLY  6 note（O137 總帳 + 5 來源）
+本輪更正    4 note（「撒回」字元轉寫錯 → 「撤回」；判詞不變）
+未回執來源  0
+register check: HARD DRIFT 0 / REF-MISSING 0 / BLOCK-DRIFT 0 / O137 零命中
+```
+
+## 四簇裁定摘要
+
+| 簇 | 來源 | 判定 | 產物 |
+|:---|:-----|:-----|:-----|
+| Σγ convention | O207 11-04 | ❌ 更正不成立（convention 差異）：O137 π/176 ⟹ even 90/odd 88/Σ178；O207 π/88 ⟹ 88/88/176。兩套自洽 | scripts/77 |
+| 位置預言 | O2 11-06 | ❌ 不屬 O137：A5 節點集不含 F5/F6/F7（13.48°/8.34°/16.56° vs 節點間隔 26.09°）；O137 位置自由度 = 觀測輸入 | scripts/78 |
+| ER1 邊長 | P4 11-05 | 🔴 不可零參數推（chiral orbit 2 dof ⟹ 比係 dof 函數） | docs/41 §3 |
+| a5_nodes 身份 | O1/O4/P4 11-04-05 | ✅ P4 撤回正確，與 O137 既有記錄一致，零影響 | docs/41 §4 |
+
+## 狀態
+
+```
+O137 state=open / verdict=closed（不變）
+自身剩餘 🔴: 0
+入向 backlog: 0（15/15 全部有裁定 + 回執）
+出向 pending: O124 ✅已答 / O140 ✅ / O244 ✅ / O209 ⏳ / O67 ⏳
+最終閉合只差: O209 最終裁定 + O67 評估
+```
