@@ -1,0 +1,13 @@
+O2 預註冊規格凍結 — 手性對照之跨宇宙 null（A2-07）
+=====================================================
+doc         = docs/20_prereg_chirality_null.md
+spec_sha256 = 2b6b3d0ed6a4bdfa6c120f542b8b5471dba7e1680e979d2545e601615c3d6fa4
+doc_sha256  = 054f42076b23bbe4ce26da00bce7ad1b56ec1b651add74ad1d7730cfd24a6105
+凍結範圍     = §二 統計量 / §三 判決規則 / §四 Null 生成
+凍結時間     = 2026-11-07T07:59:14
+N           = 200
+seed        = 20261110
+統計量       = T_chi = pct_orig − pct_mirror（觀測配置固定 j*=1：錨點#0, φ=0）
+觀測值       = pct_orig 96.1% / pct_mirror 63.2%（docs/16）⟹ T_chi^obs = 32.9 pp
+判決門檻     = p_chi ≥ 0.05 🔴 ｜ 0.01–0.05 🟡 ｜ < 0.01 🟢
+執行腳本     = scripts/29_chirality_null.py（G1 hash 閘 + G2 重現 docs/16 兩格）
