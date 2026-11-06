@@ -1,0 +1,35 @@
+==============================================================================
+O2 L2 獨立重算（零 import L1、零讀 docs）
+==============================================================================
+
+[1] Fibonacci ladder
+  fib_sequence_F1_F8 = [1, 2, 3, 5, 8, 13, 21, 34]
+  scale_uK_per_unit = 30.04
+  F3_theory_uK = 60.08
+  F4_theory_uK = 90.12
+  F5_theory_uK = 150.2
+  F6_theory_uK = 240.32
+  F7_theory_uK = 390.52
+  F8_theory_uK = 630.84
+
+[2] FWHM → σ
+  sigma_deg_fwhm0.5 = 0.21233045007200477
+  sigma_rad_fwhm0.5 = 0.003705865455997914
+  sigma_deg_fwhm1.0 = 0.42466090014400953
+  sigma_rad_fwhm1.0 = 0.007411730911995828
+  sigma_deg_fwhm1.5 = 0.6369913502160143
+  sigma_rad_fwhm1.5 = 0.011117596367993744
+  sigma_deg_fwhm3.0 = 1.2739827004320285
+  sigma_rad_fwhm3.0 = 0.022235192735987487
+  sigma_deg_fwhm5.0 = 2.1233045007200477
+  sigma_rad_fwhm5.0 = 0.03705865455997914
+
+[3] 節點幾何
+  n_nodes = 60
+  node0_ra_dec = [48.2999, -20.4373]
+
+[4] SMICA 多尺度採樣 (原始 FITS)
+  nside = 2048
+  n_hot_nodes = 30
+  n_cold_nodes = 30
+  smoothing scales...

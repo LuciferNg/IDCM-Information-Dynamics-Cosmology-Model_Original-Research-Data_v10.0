@@ -86,8 +86,11 @@ z(Q) = (Q_obs − mean(Q_null)) / sd(Q_null)
 ## 五、凍結
 
 ```
-spec_sha256 = 見 data/prereg_h5_spec.txt（本檔 §一–§四 正規化後之 hash）
-凍結時間 = 2026-11-06（commit 記錄為準）
+spec_sha256 = 18d78f31840cbb667e79834050fecfb9a4cb2382f3a1e61635e1f460f8abc3db
+              （本檔 §一–§四 正規化後之 hash；同時記錄於 data/prereg_h5_spec.txt）
+doc_sha256  = 22679292335e668895559e12f57fe958137047714f7f01cafabf84ace37a359a（全檔）
+凍結時間 = 2026-11-06（commit bc75dc6f，先於測試）
+驗證方式：scripts/22 執行時重算並比對，不一致即 rc=1
 ```
 
 ---

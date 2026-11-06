@@ -1,0 +1,57 @@
+====================================================================================
+24 — O2 文檔數字漂移 / 引用斷鏈守衛
+====================================================================================
+producer 輸出解析：71 個數值 key
+[PASS] 10_prereg_h5_wall_node.md:spec hash 前16 含 18d78f31840cbb66
+[PASS] 10_prereg_h5_wall_node.md:MC seed 含 20261107
+[PASS] 10_prereg_h5_wall_node.md:MC N 含 100000
+[PASS] 10_prereg_h5_wall_node.md:邊閾值 含 26.5
+[PASS] 10_prereg_h5_wall_node.md:FWHM 含 5.0
+[PASS] 07_grf_sigma_ceiling.md:σ_node = 42.21
+[PASS] 07_grf_sigma_ceiling.md:GRF null SD = 9.19
+[PASS] 07_grf_sigma_ceiling.md:GRF z = 2.24
+[PASS] 07_grf_sigma_ceiling.md:perm SD = 11.43
+[PASS] 07_grf_sigma_ceiling.md:perm p = 0.0337
+[PASS] 07_grf_sigma_ceiling.md:N_eff = 155.8
+[PASS] 07_grf_sigma_ceiling.md:5σ 讀數需求 = 420
+[PASS] 07_grf_sigma_ceiling.md:冷斑上限 = 3.18
+[PASS] 08_readout_extension_negative.md:S_V 值 = 20.593
+[PASS] 08_readout_extension_negative.md:S_W 值 = -7.824
+[PASS] 08_readout_extension_negative.md:S_F 值 = -16.925
+[PASS] 08_readout_extension_negative.md:GLS = -0.22
+[PASS] 08_readout_extension_negative.md:讀數數 = 32
+[PASS] 09_phase_derivation_nogo.md:H1 = -1.21
+[PASS] 09_phase_derivation_nogo.md:H2 = 1.21
+[PASS] 09_phase_derivation_nogo.md:H3 = -0.68
+[PASS] 09_phase_derivation_nogo.md:H4 = -0.45
+[PASS] 09_phase_derivation_nogo.md:H5 = -1.94
+[PASS] 09_phase_derivation_nogo.md:Bonferroni p = 0.5755
+[PASS] 11_prereg_h5_result.md:SMICA Q = 9.732
+[PASS] 11_prereg_h5_result.md:SMICA z = 1.93
+[PASS] 11_prereg_h5_result.md:NILC z = 1.81
+[PASS] 11_prereg_h5_result.md:Commander z = 2.12
+[PASS] 12_ell_route.md:F5 z = -3.03
+[PASS] 12_ell_route.md:F6 z = 3.87
+[PASS] 12_ell_route.md:F7 z = 3.98
+[PASS] 12_ell_route.md:F5 A = -135.0
+[PASS] 12_ell_route.md:F6 A = 235.12
+[PASS] 12_ell_route.md:F7 A = 305.39
+[PASS] 12_ell_route.md:F7 N_patch = 28613.0
+[PASS] 12_ell_route.md:GLS 6.25 = 6.25
+[PASS] 12_ell_route.md:naive 6.32 = 6.32
+[PASS] 13_frame_lookelsewhere.md:p_frame = 0.0393
+[PASS] 13_frame_lookelsewhere.md:z_frame = 1.76
+[PASS] 13_frame_lookelsewhere.md:配置數 = 21600.0
+[PASS] 13_frame_lookelsewhere.md:max 配置 = 25.025
+[PASS] 14_open_problems.md:p_frame = 0.0393
+[PASS] 14_open_problems.md:z_frame = 1.76
+
+S 類 stale 掃描：未標註 0 處
+
+L 類 引用掃描：53 個引用（其中 13 個解析到上游/跨 O），斷鏈 0
+
+覆蓋率：全部 md 15 份 ｜ L3 7 ｜ drift 8 ｜ **未覆蓋 0**
+
+====================================================================================
+DRIFT GUARD: claims 43/43 ｜ stale 未標註 0 ｜ 斷鏈 0 ｜ 未覆蓋 md 0 ⟹ ✅ PASS
+====================================================================================

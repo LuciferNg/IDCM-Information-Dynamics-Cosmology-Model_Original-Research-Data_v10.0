@@ -120,3 +120,41 @@ o2_hot_spot_levels/
 > ⚠️ 依據 `idcm-closeout` §8.1：跨 O 問題**只登記移交，唔准就地修**。本節由**外部審計**寫入，
 > 本 O 之 session **有權刪去或改寫本節**（上方內容不受影響）——但如果決定保留，
 > 請在 GATE / 下輪 round doc 裏明文記下「已接納 / 已處理」。
+
+---
+
+## ★ O2 現況（2026-11-06 全鏈審計後，append-only；上方內容屬 2026-09 啟動版，路徑已過時）
+
+> ⚠️ 上方「前置資料」段之 `/home/wsl/Projects/IDCM/IDCM-v10.0/…` 屬 **ghost tree**（2026-09-08 副本）。
+> 現行路徑一律 `IDCM-Original/IDCM-v10.0--It-From-Beat/…`；實測本 O scripts **0 個 ghost 引用、0 個 /tmp 引用**。
+
+### 一、權威輸入（正典）
+
+```
+節點：main_problems/p4_cmb_cold_spot/data/a5_nodes.txt          （RID，60 點，degree 4）
+著色：main_problems/p4_cmb_cold_spot/data/anchored_coloring.txt  （BFS 錨定，cold 30 / hot 30）
+地圖：open_problems_fresh/o2_hot_spot_levels/data/maps/{smica2(symlink),nilc,commander}.fits
+```
+
+### 二、四數（現況，皆真跑）
+
+```
+L1  21/21 byte-identical ×2（01–15, 19–25）｜ L2 53 keys ｜ L3 15/15 claims
+drift guard 37+/37 claim、stale 0、斷鏈 0、md 覆蓋 13/13
+audit 0 FAIL / 0 WARN ×2 IDENTICAL ｜ selftest 注入全咬
+```
+
+### 三、主結論（一句）
+
+> 節點族 `S_V` = +20.59 μK：固定 frame z = +2.24σ；**計 frame look-elsewhere（21,600 配置）後 p = 0.0393（+1.76σ）**。
+> 位置族（F₅/F₆/F₇）：**掃描發現、非預言**（6.25σ 定點上限不作宣稱）。
+> 振幅族：F₆ = 277.7 μK @1.0°（三圖 0.3%）、F₇ = 353.1 μK @0.5°（0.06%）、F₈ 未見。
+
+### 四、開放問題
+
+見 `docs/14_open_problems.md`（A 類本 O 可推 5 項、B 類已封閉 7 項、C 類屬他 O 6 項、D 類上游依賴 4 項）。
+
+### 五、本節與上方啟動 prompt 之關係
+
+上方 prompt 之 5 個步驟（01–05）早已完成並擴展至 25 支腳本；**啟動 prompt 只作歷史記錄**，
+新 session 請以 `docs/14_open_problems.md` + `final_result.md` 為入口。

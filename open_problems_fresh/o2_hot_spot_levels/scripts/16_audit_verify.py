@@ -139,6 +139,10 @@ READONLY_INPUTS = {
     '20_readout_extension.py': {'a5_nodes.txt', 'anchored_coloring.txt'},
     '21_phase_derivation.py': {'a5_nodes.txt', 'anchored_coloring.txt'},
     '22_prereg_h5_test.py': {'a5_nodes.txt', 'anchored_coloring.txt', 'prereg_h5_spec.txt'},
+    '24_doc_drift_guard.py': {'grf_sigma_ceiling.txt', 'readout_extension.txt', 'phase_derivation.txt',
+                              'prereg_h5_test.txt', 'prereg_h5_spec.txt', 'ell_route.txt',
+                              'frame_lookelsewhere.txt'},
+    '25_frame_lookelsewhere.py': {'a5_nodes.txt', 'anchored_coloring.txt'},
 }
 produced = {}
 for p in disk:
@@ -214,6 +218,37 @@ fr = open(os.path.join(BASE, 'final_result.md'), encoding='utf-8').read()
 has_caveat = ('a5_nodes' in fr and ('唔係真' in fr or '身份' in fr or 'caveat' in fr.lower() or 'O1' in fr))
 chk('A8b final_result 已記 a5_nodes 身份 caveat', has_caveat,
     'O1 MR3: a5_nodes 非真 A₅ orbit (δ3 4 群)' )
+
+# ══ A16 ghost tree 零引用（2026-11-06）══
+_ghost = []
+for _p in glob.glob(os.path.join(SCRIPTS, '*.py')):
+    if os.path.basename(_p) == SELF:          # 排除自身（本閘含該字串作 pattern）
+        continue
+    _t = open(_p, encoding='utf-8').read()
+    if '/home/wsl/Projects/IDCM/IDCM-v10.0' in _t:
+        _ghost.append(os.path.basename(_p))
+chk('A16 腳本零 ghost tree 引用（/home/wsl/Projects/IDCM/IDCM-v10.0）', not _ghost, f'{_ghost[:3]}')
+
+# ══ A13/A14/A15 文檔覆蓋 + 漂移守衛 + 引用完整性（2026-11-06）══
+_dg_path = os.path.join(DATA, 'doc_drift_guard.json')
+if os.path.exists(_dg_path):
+    _dg = json.load(open(_dg_path, encoding='utf-8'))
+    _md_disk = set()
+    for _p in glob.glob(os.path.join(BASE, '*.md')):
+        _md_disk.add(os.path.basename(_p))
+    for _p in glob.glob(os.path.join(BASE, 'docs', '*.md')):
+        _md_disk.add('docs/' + os.path.basename(_p))
+    _covered = set(_dg.get('drift_docs', [])) | set(_dg.get('l3_docs', []))
+    _uncov = sorted(_md_disk - _covered)
+    chk('A13 每份 md 均被 L3 或 drift 覆蓋（分母閘）', not _uncov,
+        f'磁碟 {len(_md_disk)} 份｜L3 {len(_dg.get("l3_docs", []))}｜drift {len(_dg.get("drift_docs", []))}｜未覆蓋 {_uncov[:3]}')
+    chk('A14a drift guard 數字 claim 全對', _dg.get('claims_fail', 1) == 0,
+        f'{_dg.get("claims_pass")} pass / {_dg.get("claims_fail")} fail')
+    chk('A14b drift guard stale 零未標註', not _dg.get('stale_untagged'), f'{len(_dg.get("stale_untagged", []))} 處')
+    chk('A15 文檔引用零斷鏈', not _dg.get('dangling'),
+        f'{_dg.get("n_refs")} 個引用｜斷鏈 {_dg.get("dangling")[:3]}')
+else:
+    chk('A13/A14/A15 需先跑 scripts/24_doc_drift_guard.py', False, '缺 data/doc_drift_guard.json')
 
 # ══ A9 時序閘 (data mtime ≥ producer mtime) ══
 viol = []

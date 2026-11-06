@@ -21,8 +21,9 @@ Planck 三地圖 (SMICA/NILC/Commander) 確認 F₆=277.7μK 熱斑 @ (157.8°,-
 ## 關鍵結果
 - 三地圖 60-node correlation: SMICA↔NILC 0.9994, SMICA↔Commander 0.9970, NILC↔Commander 0.9948
 - 拓撲方向: 熱節點 +9.1μK vs 冷節點 -11.5μK, gap +20.59μK;
-  **GRF null（正確）z = +2.24σ**（null SD 9.19μK）｜permutation null z = +1.80σ（p=0.0337）
-  ⟹ 兩 null 同判「未達 5σ」；宇宙方差此處反而略窄（見 `docs/07`、`scripts/19`）
+  **GRF null（固定 frame）z = +2.24σ**（null SD 9.19μK）｜permutation null z = +1.80σ（p=0.0337）
+  ★ **frame look-elsewhere（21,600 配置：60 錨點 × 360 方位角）= p 0.0393 ⟹ z = +1.76σ**（`docs/13`、`scripts/25`）
+  ⟹ 節點族訊號**未歸零但已降級**；位置類結論（F₆/F₇、GLS 6.25σ）**歸零**（O171 裁定，`§O`）
 - Wiener filter: 37.5% noise reduction
 - 文獻: Hou et al. 2009 (WMAP 5yr) 低 variance + 大尺度結構關聯一致
 - 幻覺檢查: 60/60 獨立重算通過 (08-16) + 2026-09-09 獨立核對 143/143 + 跨文檔 23/23 + 補充 16/16 (見 independent_audit_20260909.md)
@@ -51,7 +52,7 @@ Q ≡ mean\|T\|(non-wall) − mean\|T\|(wall)：
 | NILC | +9.126 | +1.81σ | 0.0329 | 🔴 |
 | Commander | +10.985 | +2.12σ | 0.0154 | 🔴 |
 
-⟹ **H5′ 不成立**；`docs/09` 之 1.94σ 永久標記為探索性。跨圖 S_V spread 0.99%（方法 artifact 可排除），
+⟹ **H5′ 不成立**；`docs/09` 之 1.94σ 永久標記為探索性。跨圖 S_V spread 0.98%（方法 artifact 可排除），
 但三圖同一片天空 ⟹ 對宇宙方差唔獨立，換方法永遠升不到 5σ。
 **O2 統計天花板維持 60 頂點、z = +2.24σ；面／邊族雙重封閉（orbit no-go + 預註冊失敗）。**
 
