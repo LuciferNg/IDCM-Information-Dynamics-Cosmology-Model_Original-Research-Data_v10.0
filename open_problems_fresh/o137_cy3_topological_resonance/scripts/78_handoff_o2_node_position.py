@@ -1,7 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""O2 三點 vs O137 A5 節點（用 a5_nodes_unit.npy 單位向量）"""
+"""O2 三點 vs O137 A5 節點（用 a5_nodes_unit.npy 單位向量）
+
+🔴 **已作廢（2026-11-06）— 本檔含幀 bug，只保留為歷史證據，數值不可引用。**
+   錯處：把目標點 galactic (l,b) 直接當 ICRS (RA,Dec) 用（重犯 O136 script 33 軸偏 bug）。
+   錯值：F5 13.4767° / F6 8.3445° / F7 16.5562°（重現 v1）。
+   正解（見 scripts/79_o2_node_position_frame_fixed.py，astropy 換幀）：
+        F5 = node #0，角距 0.0000°；F6 9.0328°；F7 8.2472°。
+   詳 docs/41 §6（幀更正附註）。
+"""
 import numpy as np, os
+
+print("🔴 [DEPRECATED] scripts/78 幀 bug 版（galactic 當 ICRS）；數值不可引用。正解見 scripts/79。")
 
 D = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o137_cy3_topological_resonance/data"
 xyz = np.load(os.path.join(D, "a5_nodes_unit.npy"))
