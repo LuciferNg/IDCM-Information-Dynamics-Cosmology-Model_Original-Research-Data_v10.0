@@ -144,6 +144,9 @@ chk_str("SESSION_START docs/14 指針", "SESSION_START.md", "docs/14_open_proble
 chk_str("docs/15 A 歸約", D+"15_a_identity_reduction.md", "A 身份 ⟺ M_comp 身份")
 chk_str("docs/15 目標循環", D+"15_a_identity_reduction.md", "目標循環")
 chk_str("record §17", "01_problem_record.md", "## 17.")
+chk_str("docs/16 帶結構", D+"16_hop_band_structure.md", "2n+1")
+chk_str("record §18 9入hop", "01_problem_record.md", "## 18.")
+chk_str("record §18 三角恆等", "01_problem_record.md", "4 sin((2n+1)θ)")
 
 print()
 print("="*78); print("L4 — ref 完整性（斷鏈檢查）"); print("="*78)

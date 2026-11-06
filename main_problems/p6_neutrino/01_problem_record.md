@@ -248,3 +248,13 @@ M4 反解 √(m/A) 得 m₁→γ=0.112895（等效 n=4.7283）、m₂→0.117490
 ### 17.1 順帶發現（非 P6，handoff）
 
 - **O49（`open_problems_fresh/o49_neutrino_mass/scripts/11_neutrino_mass_matrix.py`）仍用已否證 δ_CP = 72.6°**（line 20/72）——應為 **211.717474°**（O123）；P6 record §8 曾稱「已修正」實際未落。⟹ handoff O49。
+
+## 18. 束縛態帶結構：「9 入 hop」已解（2026-10-28 追推，append-only）
+
+> 腳本：`scripts/13_hop_delta_identity.py`（20/20 PASS，mpmath 50-digit）；文檔：**docs/16_hop_band_structure.md**
+
+- **三角恆等式**（n=1..87 全部成立，max err 1.64e-50）：`γ_{n+1}−γₙ = 4 sin((2n+1)θ) sin(θ)`，θ=π/88。
+- **「9」= 2n+1**（n=4）⟹ Δ = γ₅−γ₄ = 4 sin(9θ) sin(θ)；「9 = n₄+n₅」只係數值巧合 ⟹ **docs/14 §2「9 入 hop 機制」已解**（0 個新輸入）。
+- **t = Δ/2 = 2 sin(9θ) sin(θ)** = 唯一令帶頂≡γ₅ 嘅耦合（臨界耦合，gaplessness）。
+- 帶結構：`E(k) = γ₄ + 2t cos k`；m₁（N=8=2B, k=π/4）→ γ_eff=0.112895021；m₂（N=10=2F₅, k=π/5）→ γ_eff=0.117489795 —— 與 √(m_i/A) 逐位一致。
+- **剩餘真開放收窄**：只剩「為何系統形成 hop 帶」（Hamiltonian 充分性／動力學，需 O179 hop Green 函數）。
