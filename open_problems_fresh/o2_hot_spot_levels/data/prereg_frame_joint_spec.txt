@@ -1,0 +1,12 @@
+O2 預註冊規格凍結 — frame × GRF 聯合 null
+=================================================
+doc              = docs/15_prereg_frame_joint.md
+spec_sha256      = 1f369ec1652c3b586666619c0597e3781deb6cf09e62e45ff5a2609c0cc56016
+doc_sha256       = 171d2067885dbbbe7ad5775995c979de3ce4e667fb7f19f620d5305df2db47ae
+凍結範圍          = §二 統計量 / §三 Null 生成 / §四 判決規則（正規化：去空白行、strip 行尾）
+凍結時間          = 2026-11-06T21:34:35
+N                = 200
+seed             = 20261108
+觀測分母          = S_V(k=0, φ=0) on SMICA = +20.593 μK
+判決門檻          = p_joint ≥ 0.05 🔴 ｜ 0.01 ≤ p < 0.05 🟡 ｜ p < 0.01 🟢
+執行腳本          = scripts/27_frame_joint_null.py（執行時重算 spec_sha256 並核對，不一致 rc=1）
