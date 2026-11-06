@@ -153,6 +153,9 @@ chk_str("docs/14 §六 更新", D+"14_open_problems.md", "2026-10-28 追推後�
 chk_str("docs/18 N=2n 律", D+"18_ring_mode_selection.md", "N = 2n")
 chk_str("docs/18 失敗曝光", D+"18_ring_mode_selection.md", "失敗曝光")
 chk_str("record §20", "01_problem_record.md", "## 20.")
+chk_str("docs/19 O179 閉合", D+"19_base_mode_hop_center.md", "⟨hop⟩ = B = 4")
+chk_str("record §21", "01_problem_record.md", "## 21.")
+chk_str("record 21 F₅ 巧合", "01_problem_record.md", "數值巧合")
 
 print()
 print("="*78); print("L4 — ref 完整性（斷鏈檢查）"); print("="*78)
