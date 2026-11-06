@@ -141,6 +141,9 @@ chk_str("record 三通道全滅", "01_problem_record.md", "三通道全滅")
 chk_str("docs/14 開放問題", D+"14_open_problems.md", "A 譜身份")
 chk_str("docs/14 禁區", D+"14_open_problems.md", "禁區（已否證")
 chk_str("SESSION_START docs/14 指針", "SESSION_START.md", "docs/14_open_problems.md")
+chk_str("docs/15 A 歸約", D+"15_a_identity_reduction.md", "A 身份 ⟺ M_comp 身份")
+chk_str("docs/15 目標循環", D+"15_a_identity_reduction.md", "目標循環")
+chk_str("record §17", "01_problem_record.md", "## 17.")
 
 print()
 print("="*78); print("L4 — ref 完整性（斷鏈檢查）"); print("="*78)
@@ -152,8 +155,8 @@ def chk_file(name, path):
     else: FAIL += 1; FAILS.append((name, path, "MISSING"))
     print(f"[{'PASS' if ok else 'FAIL'}] {name}: {path} {'✅' if ok else '❌ MISSING'}")
 
-REF_SCRIPT = re.compile(r'scripts/([0-9]{2}_[A-Za-z0-9_]+\.py)')
-REF_DOC = re.compile(r'docs/([0-9]{2}_[A-Za-z0-9_.]+\.md)')
+REF_SCRIPT = re.compile(r'(?<![/\w])scripts/([0-9]{2}_[A-Za-z0-9_]+\.py)')
+REF_DOC = re.compile(r'(?<![/\w])docs/([0-9]{2}_[A-Za-z0-9_.]+\.md)')
 seen_s, seen_d = set(), set()
 SKIP_REFS = {"06_round6_gap_identity_final.md",   # O257 跨 O ref（docs/02 §8 已寫全路徑）
              "01_..._prompt.md"}                    # 縮寫標記，非真 ref
