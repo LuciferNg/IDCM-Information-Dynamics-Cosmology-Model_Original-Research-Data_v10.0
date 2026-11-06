@@ -33,3 +33,38 @@ O2 L2 獨立重算（零 import L1、零讀 docs）
   n_hot_nodes = 30
   n_cold_nodes = 30
   smoothing scales...
+  map_std_uK_fwhm0.5 = 84.06861448591074
+  coldspot_uK_fwhm0.5 = -203.12692013740067
+  hot_mean_uK_fwhm0.5 = 22.295901198393572
+  cold_mean_uK_fwhm0.5 = -21.98907194300209
+  hotspot_max_masked_uK_fwhm0.5 = 353.41876425358396
+  hotspot_pos_fwhm0.5 = [0.19775390624999997, -37.87437960537899]
+  map_std_uK_fwhm1.0 = 67.56613407232702
+  coldspot_uK_fwhm1.0 = -174.43616507533795
+  hot_mean_uK_fwhm1.0 = 15.900840718746357
+  cold_mean_uK_fwhm1.0 = -20.56082900039077
+  hotspot_max_masked_uK_fwhm1.0 = 277.58145144904427
+  hotspot_pos_fwhm1.0 = [157.8405122235157, -70.2809624348395]
+  map_std_uK_fwhm1.5 = 58.95874360825135
+  coldspot_uK_fwhm1.5 = -161.79426382145056
+  hot_mean_uK_fwhm1.5 = 13.353341933416793
+  cold_mean_uK_fwhm1.5 = -18.910730735419584
+  hotspot_max_masked_uK_fwhm1.5 = 224.30970607682673
+  map_std_uK_fwhm3.0 = 48.27486406582007
+  coldspot_uK_fwhm3.0 = -145.0191407718371
+  hot_mean_uK_fwhm3.0 = 11.198322210015203
+  cold_mean_uK_fwhm3.0 = -14.242122177935176
+  hotspot_max_masked_uK_fwhm3.0 = 150.23195666384848
+  map_std_uK_fwhm5.0 = 42.21042488948373
+  coldspot_uK_fwhm5.0 = -124.58849646608019
+  hot_mean_uK_fwhm5.0 = 9.127741789486635
+  cold_mean_uK_fwhm5.0 = -11.464823279212744
+  hotspot_max_masked_uK_fwhm5.0 = 119.91718781039978
+
+[5] 派生
+  hot_minus_cold_uK = 20.59256506869938
+  F6_obs_over_theory = 1.1555426098535286
+  F7_obs_over_theory = 0.9041790433268464
+
+JSON → /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/data/l2_independent_verify.json
+KEYS = 53
