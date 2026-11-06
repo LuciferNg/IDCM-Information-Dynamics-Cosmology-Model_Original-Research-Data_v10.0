@@ -43,7 +43,8 @@ L1_FULL = ["67_face_adjacency.py", "69_root_dependence.py", "70_coloring_free.py
            "87_raw_frequency_sed.py", "88_chirality_mirror.py", "89_prereg_pipeline.py",
            "91_high_ell_decomposition.py", "92_er2_highlat_sed.py", "93_or1_orthogonal.py",
            "94_mask_tradeoff.py", "95_nodes_vs_edges.py", "96_midpoint_stats.py",
-           "98_link_integrity.py", "99_o182_eg1_verify.py", "100_why_no_5sigma.py"]
+           "98_link_integrity.py", "99_o182_eg1_verify.py", "100_why_no_5sigma.py",
+           "102_o2_orbit_identity.py"]
 if R3:
     L1 = L1_R3
 if FULL:
