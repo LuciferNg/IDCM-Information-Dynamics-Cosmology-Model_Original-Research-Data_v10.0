@@ -198,3 +198,53 @@ audit 六項核對全跑（scripts/audit_chain_checks.py）＋斷鏈分類（823
 | data/ | +`l1_rerun.json`、`l1_rerun_parsed.json`、`l2_independent_verify.json`、`chain_audit.json` |
 | logs/ | +`L1/`（82）、`l1_summary.txt`、`l2_output.txt`、`l3_output.txt`、`chain_audit.txt`、`preframe_baseline/` |
 | docs/ | +`42`（本檔）、`41 §6`（幀更正）、`01`（修正附註 + 2026-11-06 段）、`02`（178 交叉引用附註） |
+---
+
+## §10 追加（同日 21:xx）— 承接 O2 第二條 claim 與收尾
+
+### 10.1 O2 (17:58) 「242 離散骨架點」claim 獨立核實 14/14 PASS
+
+`scripts/80_skeleton_coverage_f6f7.py`（log `logs/80_output.txt`）：由 `data/a5_nodes_unit.npy`
+自立重建（唔採 O2 數字）：V=60、E=120、度數全 4；三角 20 + 四邊 30 + 五邊 12 = F 62（Euler 2）；
+骨架 242 點；節點–邊中點 min 13.0457°、節點–面心 min 15.1085°、節點–節點 26.0913°；
+**F6 = 4.9990° [edge-mid(20,55)]、F7 = 6.8614° [tri-center(18,22,51)]**、F5 = node#0（0.00000895° = 0.03″）。
+⟹ 與 O2 逐位一致；其升级（frame 定死 ≠ 位置預言，離散 orbit 只覆蓋 242 點）**成立**。
+
+### 10.2 ★ 新結構發現：四邊面系統性非平面（扭曲軌道量化）
+
+```
+三角面 共面偏差 1.7e−7（完美）  五邊面 1e−7（完美）
+四邊面 30 個：偏差**全部 2.879e−02**（均勻 ⟹ 系統性，非噪音）
+邊長 26.0913°–26.1664°（σ 0.038°）
+```
+⟹ 數據集係「RID + 2.6722° 偏轉」扭曲軌道，**非完美 Archimedean 立體**；
+A₅ 對稱保護三角／五邊面之平面性，四邊面被扭成非平面四邊形。
+**下游影響 = 0**：全 scripts grep「面心/face_center」只命中 `scripts/80` 自身。
+
+### 10.3 scripts/78 加 DEPRECATED 橫幅
+
+錯幀版（galactic 當 ICRS）保留為歷史證據，但檔頭加 🔴 橫幅 + 執行時打印警示，
+避免日後 L1 重跑者誤引 13.4767/8.3445/16.5562。正解 = `scripts/79`。
+
+### 10.4 register 轉寫更正
+
+MCP 橋把「骨架」寫成「髁架」（2 處）；已 append 更正附註（原文不動），並將硬規則寫入
+skill `register-handoff-handling`：**長中文 note 一律用 terminal 直呼 `register.py note`**，
+MCP `tool_call` 只用於短英文／ID 類。
+
+### 10.5 收尾後重跑（防新漂移）
+
+```
+L3   15/15 PASS，反向覆蓋 100.0%，ORPHAN 0（docs/41 §7 新增數字全部可追至 logs/80_output.txt）
+audit 斷鏈 90：新增全屬 docs/41 §7 之跨 O 引用（O2 docs/12、P4 docs/62/27/34）與 docs/42
+      自身描述性 glob ⟹ **無新真斷鏈**
+```
+
+### 10.6 水位追加
+
+| 檔案 | 內容 |
+|:---|:---|
+| `scripts/80_skeleton_coverage_f6f7.py` + `logs/80_output.txt` | 骨架核實（14/14） |
+| `scripts/78` | DEPRECATED 橫幅 + `logs/78_output.txt` 重跑 |
+| `docs/41` | §7（242 點核實 + 扭曲發現 + 傳播核查） |
+| `docs/42` | §10（本節） |

@@ -1,7 +1,7 @@
 {
  "checkset": {
-  "scripts_on_disk": 83,
-  "scripts_listed_in_docs": 79,
+  "scripts_on_disk": 84,
+  "scripts_listed_in_docs": 80,
   "on_disk_not_listed": [
    "27_sdr_distinct_modes.py",
    "30_two_factor_synthesis.py",
@@ -126,7 +126,7 @@
   "covered": []
  },
  "broken_links": {
-  "count": 76,
+  "count": 90,
   "items": [
    [
     "36_gap_attack_round19.md",
@@ -285,37 +285,107 @@
    ],
    [
     "42_audit_verify_20261106.md",
-    106,
+    104,
+    "39_*.md"
+   ],
+   [
+    "42_audit_verify_20261106.md",
+    109,
     "docs/02_direction1_roadmap.md"
    ],
    [
     "42_audit_verify_20261106.md",
-    158,
+    110,
+    "cy3_topological_operator.md"
+   ],
+   [
+    "42_audit_verify_20261106.md",
+    111,
+    "logs/L1/L1_<script>.txt"
+   ],
+   [
+    "42_audit_verify_20261106.md",
+    111,
+    "data/*.json"
+   ],
+   [
+    "42_audit_verify_20261106.md",
+    111,
+    "scripts/*.py"
+   ],
+   [
+    "42_audit_verify_20261106.md",
+    112,
+    "scripts/56"
+   ],
+   [
+    "42_audit_verify_20261106.md",
+    113,
+    "logs/58–62_output.txt"
+   ],
+   [
+    "42_audit_verify_20261106.md",
+    113,
+    "logs/67–72_output.txt"
+   ],
+   [
+    "42_audit_verify_20261106.md",
+    114,
+    "/home/wsl/.hermes/cache/scratch/*.md"
+   ],
+   [
+    "42_audit_verify_20261106.md",
+    115,
+    "docs/01_derivation_chain.md"
+   ],
+   [
+    "42_audit_verify_20261106.md",
+    115,
+    "docs/02_direction1_roadmap.md"
+   ],
+   [
+    "42_audit_verify_20261106.md",
+    115,
+    "docs/03_derivation_audit.md"
+   ],
+   [
+    "42_audit_verify_20261106.md",
+    115,
+    "open_problems_fresh/README.md"
+   ],
+   [
+    "42_audit_verify_20261106.md",
+    116,
+    "gfan _secondaryfan < gfan_points_input.txt"
+   ],
+   [
+    "42_audit_verify_20261106.md",
+    168,
     "README.md"
    ],
    [
     "42_audit_verify_20261106.md",
-    176,
+    186,
     "docs/44"
    ],
    [
     "42_audit_verify_20261106.md",
-    189,
+    199,
     "l1_summary.txt"
    ],
    [
     "42_audit_verify_20261106.md",
-    189,
+    199,
     "l2_output.txt"
    ],
    [
     "42_audit_verify_20261106.md",
-    189,
+    199,
     "l3_output.txt"
    ],
    [
     "42_audit_verify_20261106.md",
-    189,
+    199,
     "chain_audit.txt"
    ],
    [
