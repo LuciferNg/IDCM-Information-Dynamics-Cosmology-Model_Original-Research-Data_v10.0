@@ -1,0 +1,16 @@
+prereg H5' — 凍結記錄
+=============================
+檔：docs/10_prereg_h5_wall_node.md
+時間：2026-11-06T08:35:24
+
+spec_sha256（§一–§四 正規化）= 18d78f31840cbb667e79834050fecfb9a4cb2382f3a1e61635e1f460f8abc3db
+doc_sha256（全檔）= 22679292335e668895559e12f57fe958137047714f7f01cafabf84ace37a359a
+spec 長度（正規化）= 1358 chars
+
+條款：
+  · Q ≡ mean_nonwall|T| − mean_wall|T|，方向 Q > 0
+  · FWHM 5.0°, remove_dipole, ang2pix(2048), 正典 a5_nodes + anchored_coloring, 邊 < 26.5°
+  · GRF null：C_ℓ 由同圖 nside512/lmax1023 → C_ij；MC N=100000, seed=20261107
+  · 判決：z≥5.0 通過（仍須樣本外）；3–5 候選；<3 不成立
+  · 作廢條件：O7 判 (a) / 自我校驗失敗 / 不得改 Q·門檻·seed
+  · 樣本外：三張 Planck 圖同一片天空 ⟹ 對宇宙方差**不獨立**
