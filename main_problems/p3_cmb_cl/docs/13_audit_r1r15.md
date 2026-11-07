@@ -176,3 +176,23 @@ scripts/AUDIT_C_docs_register.py logs/AUDIT_C_docs_register.out (28 checks)
 
 · `logs/22` 內同一 ℓ 段有兩組 λ（原始 co-add 段內 fit 316.7/568.8/875.4 vs λ_loc 40ℓ 窗模型擬合
   221.6/339.5/310.8）— docs/11 §8 已加引用陷阱表；本審計確認 docs/11 §3.2 引用正確。
+
+
+---
+
+## 附 2：三向對賬（腳本 ↔ 文檔 ↔ 狀態檔，2026-11-07）
+
+審計器 `scripts/24_script_doc_registry.py` → `logs/24_script_doc_registry.out`
+
+```
+① 腳本全部在 scripts/  : 26 支全在；scripts/ 以外散落 .py/.sh/.ipynb = 0
+                          編號連續 02-24（缺 04；10/10b 為明示雙版本）
+② 過程與結果入文檔      : 修正前 8 支孤兒（06/07/16/17/18/19/20/24）
+                          → 補 docs/09 腳本鏈表（16-20）+ docs/06 腳本鏈表（06/07）後 = 0
+                          文檔→腳本斷鏈 = 0；26/26 有正典 log
+③ 四份狀態檔最新        : 01_problem_record / SESSION_START / README / final_result
+                          全部 2026-11-07 更新，含 O83 修正 + AUDIT 標記
+```
+
+**docs 編號**：03,04,05,06,08,09,10,11,12,13,14（缺 01/02/07 — 從未建立，非丟失；
+01/02 內容併入 03/04，07 由 08_open_items 取代）

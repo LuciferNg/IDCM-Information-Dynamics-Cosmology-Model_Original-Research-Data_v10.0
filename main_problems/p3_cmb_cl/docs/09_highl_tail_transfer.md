@@ -241,3 +241,28 @@ C_ℓ 高ℓ尾 (ℓ>1409):
 範圍: 本文最終結論（§5 R10 分段 λ 推翻 λ 身份、λ₁=306-308、§4 已標「被推翻」）**唔依賴 533**，主結論不動。
 定性結論不動: 純指數形式勝出、R5/R9 盲測、R10 分段 λ、R11 λ₁、R12 CAMB 全部經重算 PASS。
 詳見 `docs/13_audit_r1r15.md` §3.1。
+
+
+---
+
+## 附：本檔 R1-R12 腳本鏈（2026-11-07 三向對賬補記）
+
+| 輪 | script | log | RESULT |
+|:--|:--|:--|:--|
+| R1/R2b | `09_highl_tail_transfer.py` | `logs/09_highl_tail_transfer.out` | 純指數形式 α=1.0 |
+| R2b 補充 | `10_highl_tail_transfer_form.py` | `logs/10_highl_tail_transfer_form.out` | 形式辨識（log-log） |
+| R2b 補充 | `10b_highl_tail_form_snr.py` | `logs/10b_highl_tail_form_snr.out` | SNR 閘 + χ² 表（1507.67 / 1863.82） |
+| R3 | `11_highl_tail_lambda.py` | `logs/11_highl_tail_lambda.out` | λ 全 cov（2D 網格，λ=505 — 網格 artifact） |
+| R4 | `12_highl_tail_identity.py` | `logs/12_highl_tail_identity.out` | λ 身份 + mod-44（λ=533 — 見 docs/13 §3.1 方法判別） |
+| R5 | `13_highl_tail_blind.py` | `logs/13_highl_tail_blind.out` | SPT→Planck 盲測 RMS 11.0% |
+| R6 | `14_highl_camb_control.py` | `logs/14_highl_camb_control.out` | CAMB lensed/unlensed 對照 |
+| R7 | `15_highl_local_efold.py` | `logs/15_highl_local_efold.out` | local e-fold λ |
+| R8 | `16_highl_lambda_boundary.py` | `logs/16_highl_lambda_boundary.out` | 527/537 邊界（2/2 PASS） |
+| R9 | `17_act_dr6_blind.py` | `logs/17_act_dr6_blind.out` | ACT DR6 盲測（**0/3 PASS — 誠實負**） |
+| R10 | `18_common_range_check.py` | `logs/18_common_range_check.out` | 共同範圍收斂（1/1 PASS） |
+| R11 | `19_peak_gap_306.py` | `logs/19_peak_gap_306.out` | 峰距 306 + mixed model（1/3） |
+| R12 | `20_306_verdict.py` | `logs/20_306_verdict.out` | 306 判決（1/2） |
+
+⚠️ 上表於 2026-11-07 三向對賬時發現：本檔原只引 R1-R7 腳本，R8-R12（16-20）四支
+及 06/07 從來零文檔引用 → 屬**記錄缺口**（腳本與 log 齊備但過程未入檔）。已於本節補齊。
+審計器：`scripts/24_script_doc_registry.py`。

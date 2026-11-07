@@ -40,7 +40,7 @@
 4. P3 全域殘留掃描
 ==============================================================================
 
-  【2N_d 錯標籤】71 處
+  【2N_d 錯標籤】72 處
     final_result.md:6  CMB 聲學峰位置由 K_Chain/K_Tree 結構公式閉合，零自由參數：ℓ_m = 44·(M−C(9−m,2)) + ((m−1)(L₅−L₀) mod F₅²) → 220/537/810/
     final_result.md:9  - ℓ_sync = π·R_H/λ_sync = 44 = 2N_d ✅（結構）
     final_result.md:28  受影響行：L6/L9 (2N_d)
@@ -49,7 +49,7 @@
     final_result.md:34  ℓ_sync = πR_H/λ_sync = π×4129.94/294.88 = 43.999556 = N_d  (非 2N_d)
     final_result.md:35  2π 全圈投影 = 2πR_H/λ_sync = 87.999113 = 88 = 2N_d   ← 兩者係唔同量，原文混淆
     final_result.md:59  · ℓ_sync 標籤：「= 2N_d」→ **N_d**（ℓ_sync = 43.9996；2N_d = 88 係 2π 全圈）
-    SESSION_START.md:73  | H1/H5 | ℓ_sync = 2N_d 標籤錯 | ✅ 成立（ℓ_sync = 43.9996 = **N_d**；2N_d = 88 係 2π 全圈） |
+    SESSION_START.md:74  | H1/H5 | ℓ_sync = 2N_d 標籤錯 | ✅ 成立（ℓ_sync = 43.9996 = **N_d**；2N_d = 88 係 2π 全圈） |
     01_problem_record.md:159  ### 更正 1：ℓ_sync 結構標籤 — 「= 2N_d」係錯
     01_problem_record.md:162  N_d = 44 ⟹ 2N_d = 88
     01_problem_record.md:163  ℓ_sync = πR_H/λ_sync = π×4129.94/294.88 = 43.999556 = N_d  (非 2N_d)
@@ -112,6 +112,7 @@
     scripts/02_acoustic_peaks_structural.py:91  # ℓ_sync = π/θ = 2πR_H/λ_sync = 88 ← 88 = 2N_d!
     scripts/02_acoustic_peaks_structural.py:173  # 即係: SYNC 模式 (λ_sync) 投影到天球 → ℓ = 44 (= N_d; 2N_d=88 係 2π 全圈投影)
     scripts/02_acoustic_peaks_structural.py:277  print(f"ℓ_sync = πR_H/λ_sync = 44 = N_d ✅ (結構; 2π 全圈 = 88 = 2N_d)")
+    scripts/24_script_doc_registry.py:150  'O83': bool(re.search(r'O83|2N_d|2\.72832', txt)),
 
   【T_CMB 值 2.7284】21 處
     final_result.md:60  · T_CMB：2.7284 → **2.728320901 K**；dev 0.01% → **0.104235%**（屬量級一致，非精確閉合）
@@ -138,7 +139,7 @@
 
   【dev 0.01%】17 處
     final_result.md:60  · T_CMB：2.7284 → **2.728320901 K**；dev 0.01% → **0.104235%**（屬量級一致，非精確閉合）
-    SESSION_START.md:74  | H2/H6 | T_CMB 值/百分比 | ✅ 成立（2.728320901 K；dev **0.104235%** 非 0.01%；屬量級一致非精確閉合） |
+    SESSION_START.md:75  | H2/H6 | T_CMB 值/百分比 | ✅ 成立（2.728320901 K；dev **0.104235%** 非 0.01%；屬量級一致非精確閉合） |
     01_problem_record.md:12  - **CMB 存在已經解決** — T_CMB = 2×T_Pl×exp(-74)×(CY₃/10²)×(1-φ⁻⁹) = 2.7284 K (0.01% ✅)
     01_problem_record.md:178  dev vs 觀測 2.72548 K = 0.104235 %      （原文 0.01%，錯 10.4×）
     docs/14_o83_handoff_adjudication.md:52  dev = (2.728320901 − 2.72548)/2.72548 = 0.1042349 %   （原文 0.01% → 錯 10.4×）
@@ -159,7 +160,7 @@
     合法/待核: ('docs/04_peak_sequence.md', 24, '? 需人工核')
     合法/待核: ('scripts/02_acoustic_peaks_structural.py', 86, 'ℓ=88 全圈 = 2N_d 正確 / 探索註釋')
     合法/待核: ('scripts/02_acoustic_peaks_structural.py', 91, 'ℓ=88 全圈 = 2N_d 正確 / 探索註釋')
-  [PASS] 殘留掃描完成（命中數已列） 2N_d 71 / 2.7284 21 / 0.01% 17
+  [PASS] 殘留掃描完成（命中數已列） 2N_d 72 / 2.7284 21 / 0.01% 17
 
 ==============================================================================
 AUDIT-D SUMMARY: 8 PASS / 0 FAIL / 8 total

@@ -266,3 +266,20 @@ dev vs 觀測 2.72548 K = 0.104235 %      （原文 0.01%，錯 10.4×）
 · 證據：`scripts/AUDIT_D_o83_handoff.py` → `logs/AUDIT_D_o83_handoff.out`
 · 來源：register 入站 O83 2026-10-23T13:19:56 / 18:42:43
 
+
+
+---
+
+## 附：本檔推導腳本鏈（02-08，2026-11-07 三向對賬補記）
+
+| 節 | script | log | 產出 |
+|:--|:--|:--|:--|
+| §2.1 ℓ_sync | `02_acoustic_peaks_structural.py` | `logs/02_acoustic_peaks_structural.out` | ℓ_sync = 44 = N_d；ℓ_A = 301 |
+| §2 峰序列 | `03_peak_sequence_search.py` | `logs/03_peak_sequence_search.out` | ℓ_m 公式搜索 → 220/537/810/1014 |
+| §3 外部驗證 | `05_camb_peak_verification.py` | `logs/05_camb_peak_verification.out` | CAMB raw + Planck 論文對照 |
+| §高ℓ峰 m=5-7 | `06_high_ell_peaks.py` | `logs/06_high_ell_peaks.out` | m=5,6,7 CAMB raw 驗證（ℓ=1199…） |
+| §峰幅度 | `07_peak_amplitudes.py` | `logs/07_peak_amplitudes.out` | A_m 文獻值結構分解（5700/2600/1400/800 μK²） |
+| §審計 | `08_audit_independent.py` | `logs/08_audit_independent.out` | **13/14 PASS**（唯一 FAIL = CAMB raw m=4 1014 vs 1129） |
+
+⚠️ 2026-11-07 對賬發現：`06_high_ell_peaks.py` 與 `07_peak_amplitudes.py` 從來零文檔引用
+（腳本 + log 齊備，但過程未入檔）→ 已於本節補齊。
