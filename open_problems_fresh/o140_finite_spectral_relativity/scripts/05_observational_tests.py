@@ -34,6 +34,10 @@ def check(name, cond, detail=""):
     if detail:
         print(f"    {detail}")
 
+def note(name, detail=""):
+    """📝 註記 — 概念陳述／定義恆真／無結論項：印出但**唔入 PASS/FAIL 分母**。"""
+    print(f"  [NOTE] {name} {detail}")
+
 # ==================== 常數 (FSR 第一性原理) ====================
 C_LIGHT = 299792.458  # km/s
 R_WORLD = 4129.94     # Mpc, c/H_eff(0)
@@ -211,11 +215,12 @@ FSR 預測: T(z) = T₀(1+z)   (與 ΛCDM 相同)
 目前 Planck 測量: T(z) = T₀(1+z)  在 z=0..3 範圍內以 0.1% 精度證實。
 FSR 與 ΛCDM 在此不可區分。
 """)
-check("T(z) = T₀(1+z) identical to LambdaCDM", True, "時間膨脹相同")
+note("T(z) = T₀(1+z) identical to LambdaCDM",
+          "時間膨脹相同")
 
 # 可證偽預測: 如果未來在 z>3 發現 T(z) ≠ T₀(1+z), 則 FSR 與 ΛCDM 同時被否決
 print("可證偽預測: 任何 T(z) ≠ T₀(1+z) 的觀測將同時否決 FSR 與 ΛCDM")
-check("T(z) = T₀(1+z) is falsifiable by future CMB measurements", True)
+note("T(z) = T₀(1+z) is falsifiable by future CMB measurements")
 
 # ==================== 5. z 離散階結構 ====================
 print("\n" + "=" * 72)
@@ -276,10 +281,12 @@ print(f"RMS 比: {rms_dev/random_rms:.4f}")
 # 如果 RMS < 隨機 RMS 的 0.8, 則有離散化證據
 has_discrete_evidence = rms_dev < random_rms * 0.8
 if has_discrete_evidence:
-    check("紅移離散化證據", True, f"RMS={rms_dev:.4f} < 隨機{random_rms:.4f}")
+    note("紅移離散化證據",
+          f"RMS={rms_dev:.4f} < 隨機{random_rms:.4f}")
 else:
     print(f"  ⚠️ 無明顯離散化證據: RMS={rms_dev:.4f}, 隨機={random_rms:.4f}")
-    check("紅移離散化: 未檢測到 (需更精確數據)", True, "無結論")
+    note("紅移離散化: 未檢測到 (需更精確數據)",
+          "無結論")
 
 # 可證偽預測: 高紅移 z 應出現峰
 print("\n可證偽預測: 足夠精確的 z 測量應在 z=1, 3, 7, 15, 31 附近出現聚集")

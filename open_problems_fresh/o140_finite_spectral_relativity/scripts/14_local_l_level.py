@@ -35,6 +35,10 @@ def check(name, cond, detail=""):
     else:
         FAIL += 1; print(f"  [FAIL] {name} {detail}")
 
+def note(name, detail=""):
+    """📝 註記 — 概念陳述／定義恆真／無結論項：印出但**唔入 PASS/FAIL 分母**。"""
+    print(f"  [NOTE] {name} {detail}")
+
 def n_of_E(E): return E/E_min
 def ell_of_n(n, F=2*math.pi): return math.log(F*n/44, 4)
 def v_of_n(n): return math.cos(math.pi*n/88) if n <= 88 else None
@@ -70,8 +74,8 @@ for z in [0.1, 1.0, 3.0, 10.0]:
     ell_z = math.log(1+z, 4)
     # 對應嘅 Δℓ: E_p/E_o = 1+z
     print(f"    z={z:5.1f}: ℓ(z)=log₄(1+z)={ell_z:8.4f}  == Δℓ(E_p/E_o=1+z)? {abs(ell_z - math.log(1+z,4))<1e-12}")
-check("Δℓ = log₄(1+z) = O76 ℓ(z) 完全一致 (由定義)", True,
-      "ℓ(z)=log₄(1+z), Δℓ=log₄(n_p/n_o)=log₄(E_p/E_o)=log₄(1+z)")
+note("Δℓ = log₄(1+z) = O76 ℓ(z) 完全一致 (由定義)",
+          "ℓ(z)=log₄(1+z), Δℓ=log₄(n_p/n_o)=log₄(E_p/E_o)=log₄(1+z)")
 
 print("="*72)
 print("3. 觀察者不變性 — 物理唔依賴 ℓ_obs (相對論原理)")
@@ -127,8 +131,8 @@ print("""
     (iv) 「唔同觀察者」= 唔同 ℓ_obs, 但物理 (v,γ,Doppler) 用 n 表達 ⟹ 不變
   ⟹ 呢個就係「相對論原理」嘅 FSR 內容: 物理唔依賴 floor(ℓ_obs)。
 """)
-check("FSR 相對論原理 = n-表達不變性 (非絕對 ℓ)", True,
-      "物理由 n_p/n_o 定, ℓ_obs 只係後勤")
+note("FSR 相對論原理 = n-表達不變性 (非絕對 ℓ)",
+          "物理由 n_p/n_o 定, ℓ_obs 只係後勤")
 
 with open('data/local_l_level.json', 'w') as f:
     json.dump({

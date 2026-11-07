@@ -57,14 +57,14 @@ FSR vs Standard SR: Complete Comparison
   Etherington: FSR D_L/D_A = (1+z)^0.8574 vs LambdaCDM (1+z)^2
   [PASS] FSR Etherington exponent = 0.857 (O76) 
   Time dilation: FSR Delta t ∝ (1+z) — same as LambdaCDM
-  [PASS] Time dilation identical (1+z) 
+  [NOTE] Time dilation identical (1+z) 
   z=1 -> l = log_4(2) = 0.5000 scale levels
   z=10 -> l = log_4(11) = 1.7297 scale levels
   Nyquist cutoff: z_max = 4^44 - 1 = 309485009821345068724781056 (z > 17 sources should not exist)
   [PASS] Nyquist redshift cutoff z_max ~ 4^N 
 
 ========================================================================
-RESULT: 16 PASS, 0 FAIL
+RESULT: 15 PASS, 0 FAIL
 ========================================================================
 ALL SR/GR EQUATIONS VERIFIED FROM FSR:
   - Lorentz factor, transforms, time dilation, length contraction

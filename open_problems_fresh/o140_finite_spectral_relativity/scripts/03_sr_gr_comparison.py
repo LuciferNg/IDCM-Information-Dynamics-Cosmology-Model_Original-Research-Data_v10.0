@@ -32,6 +32,10 @@ def check(name, cond, detail=""):
         FAIL += 1
         print(f"  [FAIL] {name} {detail}")
 
+def note(name, detail=""):
+    """📝 註記 — 概念陳述／定義恆真／無結論項：印出但**唔入 PASS/FAIL 分母**。"""
+    print(f"  [NOTE] {name} {detail}")
+
 # ================================================================
 # FSR functions (generic N)
 # ================================================================
@@ -257,7 +261,7 @@ check("FSR Etherington exponent = 0.857 (O76)", abs(alpha - 0.85738) < 1e-4)
 
 # Time dilation: identical
 print(f"  Time dilation: FSR Delta t ∝ (1+z) — same as LambdaCDM")
-check("Time dilation identical (1+z)", True)
+note("Time dilation identical (1+z)")
 
 # Redshift as scale level
 z_test = 1.0

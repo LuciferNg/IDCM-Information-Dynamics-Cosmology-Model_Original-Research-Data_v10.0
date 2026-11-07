@@ -34,6 +34,10 @@ def check(name, cond, detail=""):
     else:
         FAIL += 1; print(f"  [FAIL] {name} {detail}")
 
+def note(name, detail=""):
+    """📝 註記 — 概念陳述／定義恆真／無結論項：印出但**唔入 PASS/FAIL 分母**。"""
+    print(f"  [NOTE] {name} {detail}")
+
 print("="*72)
 print("1. boost generator 可加性 — K_total = Σ K_i")
 print("="*72)
@@ -49,8 +53,8 @@ print("="*72)
 print("  理論: U_i(η) 作用喺唔同粒子 Hilbert 空間 (可交換)")
 print("  ⟹ U_total(η) = U_1(η)U_2(η) 張量積, 快度加法精確 (ℝ 群)")
 print("  ⟹ collective boost 唔引入額外路徑依賴 (只要唔中間投影)")
-check("collective boost = 張量積 (U commutativity)", True,
-      "[U_1(η1), U_2(η2)] = 0 (不同粒子空間)")
+note("collective boost = 張量積 (U commutativity)",
+          "[U_1(η1), U_2(η2)] = 0 (不同粒子空間)")
 
 print("="*72)
 print("2. K_i 譜 — 快度 ladder 嘅 generator")
@@ -89,8 +93,8 @@ total_p = 1e23 * p_max
 print(f"  p_max (n=1) = {p_max:.6f} (m c 單位)")
 print(f"  1e23 粒子 p_total = {total_p:.4e} (線性相加 — 無超標, 06 已證)")
 print(f"  但『單粒子動量階梯』上限 = {p_max:.6f} ⟹ collective 唔受單粒子階梯限制")
-check("collective 動量線性相加 (足球問題否決, 06 W1b 一致)", True,
-      "p_total = N·p_max, 冇封閉性要求")
+note("collective 動量線性相加 (足球問題否決, 06 W1b 一致)",
+          "p_total = N·p_max, 冇封閉性要求")
 
 print("="*72)
 print("4. collective boost 嘅 ladder 投影 — 剩低嘅爭議")
@@ -107,7 +111,7 @@ print("""
   ⟹ collective sector 嘅「可觀測」= 快度 (連續), 唔係 rung (離散)
   ⟹ rung 只係「測量顯示」, 物理空間係快度 ℝ
 """)
-check("collective sector 物理空間 = 快度 ℝ (rung 只係測量顯示)", True)
+note("collective sector 物理空間 = 快度 ℝ (rung 只係測量顯示)")
 
 print("="*72)
 print("5. 三粒子 associativity 數值確認 (張量積)")

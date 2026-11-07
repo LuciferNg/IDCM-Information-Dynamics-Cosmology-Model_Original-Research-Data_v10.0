@@ -91,3 +91,13 @@ Gemini 公式：m = M₀·∏_{m=1}^{B-1}√ε_{k_m}
    - 候選線索：B 喺 IDCM 係 K_tree 分支=4，但 FSR 自足體系要用自身結構定 B 同因子選取
 
 **fsr-to-sr / local-l-level 連接**: 若 A3 被接受，local-l-level 嘅「LHC ℓ=84.9」由 E₀ 直接導出，不再係 back-derive。係 O140/FSR-to-SR 要接住落嘅位置。
+---
+
+## ⚠️ 更正（2026-10-25, append-only — 原文不動）
+
+**空洞 check 誠實化**（權威檔 `docs/21_vacuous_check_correction.md`）：14 處 `check("…", True)` 概念陳述／定義恆真／無結論項已改 `note()`（唔入 PASS/FAIL 分母）。
+本文所引舊計數與新值對照如下；**FAIL 數不變，物理／數學結論零影響**（改動全屬概念陳述，無一涉及計算式）。
+
+| 舊值（本文） | 新值 | 差異來源 |
+|:--|:--|:--|
+| 12/12 | **11/11** | scripts/10 減 1 個空洞（L129 概念一致）|

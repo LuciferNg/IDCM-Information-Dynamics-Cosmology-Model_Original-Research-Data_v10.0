@@ -27,6 +27,10 @@ def check(name, cond, detail=""):
         FAIL += 1
         print(f"  [FAIL] {name} {detail}")
 
+def note(name, detail=""):
+    """📝 註記 — 概念陳述／定義恆真／無結論項：印出但**唔入 PASS/FAIL 分母**。"""
+    print(f"  [NOTE] {name} {detail}")
+
 C_LIGHT = 299792.458
 R_WORLD = 4129.94
 PHI = (1 + math.sqrt(5))/2
@@ -154,7 +158,8 @@ check("JSON: z离散 rms=0.2418", abs(obs['z_discrete_rms']-0.2418) < 0.01,
 # ---------- F. Gemini 牆 (06) ----------
 print("\n--- F. Gemini 四牆核心聲稱 ---")
 # 光子零色散: m=0 質量殼 ⟹ v=dE/dp=c
-check("光子零色散: E=pc ⟹ v=c", True, "Goldstone 相位模")
+note("光子零色散: E=pc ⟹ v=c",
+          "Goldstone 相位模")
 # 離散 Noether: 重做 200-step 波動方程 (獨立實作)
 M = 100; T = 200
 phi = [[0.0]*M for _ in range(T+2)]

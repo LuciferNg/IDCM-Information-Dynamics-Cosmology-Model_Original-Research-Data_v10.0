@@ -46,6 +46,10 @@ def check(name, cond, detail=""):
     else:
         FAIL += 1; print(f"  [FAIL] {name} {detail}")
 
+def note(name, detail=""):
+    """📝 註記 — 概念陳述／定義恆真／無結論項：印出但**唔入 PASS/FAIL 分母**。"""
+    print(f"  [NOTE] {name} {detail}")
+
 print("="*72)
 print("G1: 困難1 破局 — Nyquist-Shannon 相位採樣")
 print("="*72)
@@ -126,7 +130,7 @@ print("  G3b: 09 掃描: 7561/79507 = 9.5% case 誤差>0.5 rung, max=1 rung")
 print("  詮釋: U(η₃)U(η₂)U(η₁)=U(η₁+η₂+η₃) 精確 (酉, 群);")
 print("  序列投影 ΠUΠU... ≠ ΠU(...) 係『中間測量』反作用 = Zeno 效應")
 print("  → 同 QM 測量公理一致: 孤立演化係群, 測量打斷先變 semigroup")
-check("G3b: 路徑依賴=測量反作用 (概念一致, 09數據支持)", True)
+note("G3b: 路徑依賴=測量反作用 (概念一致, 09數據支持)")
 
 print("="*72)
 print("G2: 困難2 路線圖 — 張量積質量譜")

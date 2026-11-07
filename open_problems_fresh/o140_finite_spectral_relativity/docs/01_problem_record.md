@@ -180,6 +180,10 @@ FSR 是零參數宇宙學模型（Ωb, Ωm, Ω_Λ, h, ns, τ 全部不存在）�
 | 27 | 10-11 | ζ_N(1) 母結構頭緒（Σtan²=4ζ_N(1)−N） | docs/18 | N=2..64 EXACT | 第 2 輪 |
 | 28 | 10-24 | M4 → O140 兩條 handoff 處理 | docs/19 | ℤ[γ₁] 核實 + 4/γ₁=784.96 | 第 3 輪 |
 | 29 | 10-24/25 | **全檔案 audit & verify**（62 檔） | docs/20 + logs/09-17 | 19/19 重跑、水位 18→38 項 | 第 3 輪 |
+| 30 | 11-07 | **空洞 check 誠實化**（14 處 → note） | docs/21 + scripts/* | PASS 260/261→255/256 | 第 4 輪 |
+| 31 | 11-07 | L1 兩跑 byte-identical 全 19 支 | logs/* | DIFF=0 | 第 4 輪 |
+| 32 | 11-07 | M5 → O140 handoff 處理（10-28 收到） | docs/22 | P=(−1)^{k+1} 可給；J/C 不可 | 第 4 輪 |
+| 33 | 11-07 | 缺口四分類 + 四件套補齊 | docs/23 + README + root 01 | A3/B4/C4/D7 | 第 4 輪 |
 
 ### 時序完整性確認
 
@@ -193,14 +197,14 @@ FSR 是零參數宇宙學模型（Ωb, Ωm, Ω_Λ, h, ns, τ 全部不存在）�
 
 | # | 檔案 | 上次檔案更新 (mtime) | 上次 closed-out | 已驗範圍 | 狀態 |
 |:-:|:-----|:---------------------|:----------------|:---------|:-----|
-| 1 | scripts/01_verify_fsr_identities.py | 2026-08-30 21:32 | 2026-10-09 | 全文 (重跑 38/38) | ✅ 已驗 |
-| 2 | scripts/02_generic_n_verification.py | 2026-08-30 22:21 | 2026-10-09 | 全文 (重跑 64/64) | ✅ 已驗 |
-| 3 | scripts/03_sr_gr_comparison.py | 2026-08-30 22:54 | 2026-10-09 | 全文 (重跑 16/16) | ✅ 已驗 |
-| 4 | scripts/04_finiteness_check.py | 2026-08-30 23:01 | 2026-10-09 | 全文 (重跑 20/20) | ✅ 已驗 |
-| 5 | scripts/05_observational_tests.py | 2026-08-30 23:17 | 2026-10-09 | 全文 (重跑 10/11) | ✅ 已驗 (1 FAIL 高紅移) |
-| 6 | scripts/06_gemini_walls.py | 2026-10-09 13:41 | 2026-10-09 | 全文 (重跑 9/9) | ✅ 已驗 |
-| 7 | scripts/07_subproblems_push.py | 2026-10-09 14:01 | 2026-10-09 | 全文 (重跑 39/39) | ✅ 已驗 |
-| 8 | scripts/08_audit_independent.py | 2026-10-09 14:09 | 2026-10-09 | 全文 (64/64) | ✅ 已驗 |
+| 1 | scripts/01_verify_fsr_identities.py | 2026-08-30 21:32 | 2026-10-09 | 全文 (兩跑 IDENTICAL, 38/38) | ✅ 已驗 |
+| 2 | scripts/02_generic_n_verification.py | 2026-08-30 22:21 | 2026-10-09 | 全文 (兩跑 IDENTICAL, 64/64) | ✅ 已驗 |
+| 3 | scripts/03_sr_gr_comparison.py | 2026-08-30 22:54 | 2026-10-09 | 全文 (兩跑 IDENTICAL, 15/15 [誠實化]) | ✅ 已驗 |
+| 4 | scripts/04_finiteness_check.py | 2026-08-30 23:01 | 2026-10-09 | 全文 (兩跑 IDENTICAL, 20/20) | ✅ 已驗 |
+| 5 | scripts/05_observational_tests.py | 2026-08-30 23:17 | 2026-10-09 | 全文 (兩跑 IDENTICAL, 7/8 [誠實化]) | ✅ 已驗 (1 FAIL 高紅移) |
+| 6 | scripts/06_gemini_walls.py | 2026-10-09 13:41 | 2026-10-09 | 全文 (兩跑 IDENTICAL, 9/9) | ✅ 已驗 |
+| 7 | scripts/07_subproblems_push.py | 2026-10-09 14:01 | 2026-10-09 | 全文 (兩跑 IDENTICAL, 39/39) | ✅ 已驗 |
+| 8 | scripts/08_audit_independent.py | 2026-10-09 14:09 | 2026-10-09 | 全文 (兩跑 IDENTICAL, 63/63 [誠實化]) | ✅ 已驗 |
 | 9 | docs/02_fsr_derivation.md | 2026-08-30 21:34 | 2026-10-09 | 全文 (歷史參考) | ✅ 已驗 |
 | 10 | docs/03_first_principles_derivation.md | 2026-08-30 22:08 | 2026-10-09 | 全文 | ✅ 已驗 |
 | 11 | docs/04_sr_gr_derivation.md | 2026-08-30 22:36 | 2026-10-09 | 全文 (由 03 審計覆蓋) | ✅ 已驗 |
@@ -214,16 +218,16 @@ FSR 是零參數宇宙學模型（Ωb, Ωm, Ω_Λ, h, ns, τ 全部不存在）�
 | 19 | docs/18_o246_insight_zeta_primacy.md | 2026-10-11 | 2026-10-11 | 全文（Σtan²=4ζ_N(1)−N 通用 N=2..64；ζ_N=csc 家族母結構；tan⁴ 反例收窄） | ✅ 已驗 |
 | 20 | docs/19_m4_handoff_processing.md | 2026-10-24 | 2026-10-24 | 全文（M4 R2 ℤ[γ₁] 核實 ✅；可交付三約束；flavour→mode 不可交付） | ✅ 已驗 |
 | 21 | scripts/09_difficulty_diagnosis.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 exit 0, 4 診斷項複現) | ✅ 已驗 (log 本輪補) |
-| 22 | scripts/10_gemini_breakthroughs_verify.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 12/12) | ✅ 已驗 (log 本輪補) |
-| 23 | scripts/11_ell_decomposition.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 4/4) | ✅ 已驗 (log 本輪補) |
-| 24 | scripts/12_mass_selection_rules.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 3 PASS/1 FAIL null) | ✅ 已驗 (log 本輪補) |
-| 25 | scripts/12b_mass_product_law.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 5 PASS/1 FAIL null) | ✅ 已驗 (log 本輪補) |
-| 26 | scripts/12c_mass_product_null.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 1 PASS/1 FAIL null) | ✅ 已驗 (log 本輪補) |
-| 27 | scripts/13_mass_product_chain.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 4 PASS/3 FAIL 三期 null) | ✅ 已驗 (log 本輪補) |
-| 28 | scripts/14_local_l_level.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 6/6) | ✅ 已驗 (log 本輪補) |
+| 22 | scripts/10_gemini_breakthroughs_verify.py | 2026-10-09 | 2026-10-24 | 全文 (兩跑 IDENTICAL, 11/11 [誠實化]) | ✅ 已驗 (log 本輪補) |
+| 23 | scripts/11_ell_decomposition.py | 2026-10-09 | 2026-10-24 | 全文 (兩跑 IDENTICAL, 4/4) | ✅ 已驗 (log 本輪補) |
+| 24 | scripts/12_mass_selection_rules.py | 2026-10-09 | 2026-10-24 | 全文 (兩跑 IDENTICAL, 3P/1F null) | ✅ 已驗 (log 本輪補) |
+| 25 | scripts/12b_mass_product_law.py | 2026-10-09 | 2026-10-24 | 全文 (兩跑 IDENTICAL, 5P/1F null) | ✅ 已驗 (log 本輪補) |
+| 26 | scripts/12c_mass_product_null.py | 2026-10-09 | 2026-10-24 | 全文 (兩跑 IDENTICAL, 1P/1F null) | ✅ 已驗 (log 本輪補) |
+| 27 | scripts/13_mass_product_chain.py | 2026-10-09 | 2026-10-24 | 全文 (兩跑 IDENTICAL, 4P/3F 三期 null) | ✅ 已驗 (log 本輪補) |
+| 28 | scripts/14_local_l_level.py | 2026-10-09 | 2026-10-24 | 全文 (兩跑 IDENTICAL, 4/4 [誠實化]) | ✅ 已驗 (log 本輪補) |
 | 29 | scripts/15_spectral_zeta_odd_s.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 s=1..7 全閉式, 樣本外 rel≤1.9e-12) | ✅ 已驗 (log 本輪補) |
-| 30 | scripts/16_collective_boost.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 7/7) | ✅ 已驗 (log 本輪補) |
-| 31 | scripts/17_fsr_to_sr.py | 2026-10-09 | 2026-10-24 | 全文 (重跑 17/17) | ✅ 已驗 (log 本輪補) |
+| 30 | scripts/16_collective_boost.py | 2026-10-09 | 2026-10-24 | 全文 (兩跑 IDENTICAL, 4/4 [誠實化]) | ✅ 已驗 (log 本輪補) |
+| 31 | scripts/17_fsr_to_sr.py | 2026-10-09 | 2026-10-24 | 全文 (兩跑 IDENTICAL, 15/15 [誠實化]) | ✅ 已驗 (log 本輪補) |
 | 32 | docs/14_collective_boost.md | 2026-10-15 | 2026-10-24 | 全文（7/7；M²=4m² 同速可加，(1,7)≈9.18 重算 ✅） | ✅ 已驗 |
 | 33 | docs/15_fsr_to_sr.md | 2026-10-15 | 2026-10-24 | 全文（17/17；Δv=3π²/2N_ℓ²，ℓ=0→1.912e-3、ℓ=5→1.82e-9 重算 ✅） | ✅ 已驗 |
 | 34 | docs/16_mass_semantics_ruling.md | 2026-10-15 | 2026-10-24 | 全文（ε₇/ε₂₀=0.142618、√=0.3776 重算 ✅） | ✅ 已驗 |
@@ -231,6 +235,10 @@ FSR 是零參數宇宙學模型（Ωb, Ωm, Ω_Λ, h, ns, τ 全部不存在）�
 | 36 | docs/20_full_audit_verify.md | 2026-10-25 | 2026-10-25 | 全文（本輪 audit 報告：19/19 重跑、data 14/14、引用 0 斷） | ✅ 已驗 |
 | 37 | data/*.json (14 檔) | 2026-10-25 | 2026-10-25 | 全 parse ✅；0 時間戳；重跑後 byte-identical | ✅ 已驗 |
 | 38 | logs/09..17*.out (11 檔) | 2026-10-25 | 2026-10-25 | 本輪新建（此前從無 log） | ✅ 已補 |
+| 39 | docs/21_vacuous_check_correction.md | 2026-11-07 | 2026-11-07 | 全文（14 處空洞 check→note；PASS 誠實化對照） | ✅ 已驗 |
+| 40 | docs/22_m5_handoff_processing.md | 2026-11-07 | 2026-11-07 | 全文（M5 三項接口判定；P=(−1)^{k+1} 可給；J/C 不可） | ✅ 已驗 |
+| 41 | docs/23_current_gaps.md | 2026-11-07 | 2026-11-07 | 全文（缺口四分類 A/B/C/D + 收工判據） | ✅ 已驗 |
+| 42 | README.md / 01_problem_record.md (root) | 2026-11-07 | 2026-11-07 | 全文（四件套補齊） | ✅ 已驗 |
 
 水位初始化: 2026-10-09。下次 closeout 只驗水位後改動。
 **水位更新 2026-10-24/25（docs/20 audit）**: 由 18 檔擴至 **38 項**（含 scripts 09–17 ×11 + docs 14–20 ×7 + data ×14 + logs ×11）。O140 全部 62 檔現已全數覆蓋，**未驗殘留 = 0**。
@@ -300,3 +308,21 @@ FSR 是零參數宇宙學模型（Ωb, Ωm, Ω_Λ, h, ns, τ 全部不存在）�
 - O221 L-Lor 連接形式化：細化∘共動重標定 = N_ℓ 增大 + 物理量喺新鏈重標
 - ⚠️ 過程錯誤：v1 投影誤差測試問錯問題（物理合成永遠精確，rung 只係顯示——docs/14）；Lorentz det float 喺 η≳9 崩潰 → mpmath 80 位
 - 引用: docs/15_fsr_to_sr.md, scripts/17 (17/17 PASS)
+---
+
+## ⚠️ 更正（2026-10-25, append-only — 原文不動）
+
+**空洞 check 誠實化**（權威檔 `docs/21_vacuous_check_correction.md`）：14 處 `check("…", True)` 概念陳述／定義恆真／無結論項已改 `note()`（唔入 PASS/FAIL 分母）。
+本文所引舊計數與新值對照如下；**FAIL 數不變，物理／數學結論零影響**（改動全屬概念陳述，無一涉及計算式）。
+
+| 舊值（本文） | 新值 | 差異來源 |
+|:--|:--|:--|
+| 260/261（01–08 總計） | **255/256** | scripts 03−1、05−3、08−1 |
+| 16/16 (scripts/03) | **15/15** | 減 1 空洞 |
+| 10/11 (scripts/05) | **7/8** | 減 3 空洞 |
+| 64/64 (scripts/08) | **63/63** | 減 1 空洞 |
+| 12/12 (scripts/10) | **11/11** | 減 1 空洞 |
+| 6/6 (scripts/14) | **4/4** | 減 2 空洞 |
+| 7/7 (scripts/16) | **4/4** | 減 3 空洞 |
+| 17/17 (scripts/17) | **15/15** | 減 2 空洞 |
+| 全 19 支 326 PASS / 7 FAIL | **313 PASS / 7 FAIL** | 減 13 個生效空洞 |

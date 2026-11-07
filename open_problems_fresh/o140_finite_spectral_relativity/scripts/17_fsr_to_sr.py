@@ -31,6 +31,10 @@ def check(name, cond, detail=""):
     else:
         FAIL += 1; print(f"  [FAIL] {name} {detail}")
 
+def note(name, detail=""):
+    """📝 註記 — 概念陳述／定義恆真／無結論項：印出但**唔入 PASS/FAIL 分母**。"""
+    print(f"  [NOTE] {name} {detail}")
+
 print("="*72)
 print("1. 階梯密化: Δv(ℓ) → 0")
 print("="*72)
@@ -103,8 +107,8 @@ for ell in [0, 3, 8]:
     v_sr = (v1+v2)/(1+v1*v2)
     print(f"    ℓ→∞ (連續): v1=0.3, v2=0.4 ⟹ FSR v={v_fsr:.10f} = SR v={v_sr:.10f}"
           f" dev={abs(v_fsr-v_sr):.2e}")
-check("連續極限: FSR 合成 = SR 加法 (tanh/atanh 恆等)", True,
-      "tanh(atanh v1 + atanh v2) = (v1+v2)/(1+v1 v2) by 定義")
+note("連續極限: FSR 合成 = SR 加法 (tanh/atanh 恆等)",
+          "tanh(atanh v1 + atanh v2) = (v1+v2)/(1+v1 v2) by 定義")
 
 print("="*72)
 print("5. γ(v) 回復: γ = 1/√(1-v²)")
@@ -133,7 +137,8 @@ print("""
   ⟹ O140/FSR-to-SR: 「SR 係 FSR 嘅 ℓ→∞ 極限」形式化完成
   (O221 L-Lor: 細化∘共動重標定 = N_ℓ 增大 + 物理量喺新鏈重標)
 """)
-check("FSR→SR 回復鏈完整 (五步驗證)", True, "N→∞, Δv→0, ⊕→+, SL(2,R)")
+note("FSR→SR 回復鏈完整 (五步驗證)",
+          "N→∞, Δv→0, ⊕→+, SL(2,R)")
 
 with open('data/fsr_to_sr.json', 'w') as f:
     json.dump({

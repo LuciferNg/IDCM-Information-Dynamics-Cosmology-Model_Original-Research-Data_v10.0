@@ -188,3 +188,64 @@ SESSION_START.md                  — 本交接文件
 > 只加註, 未改本 O 結論檔 (01_problem_record.md / docs/ / final_result.md); 核對後由本 O 自行寫入。
 
 
+
+---
+
+## ⚠️ 更正（2026-10-25, append-only — 原文不動）
+
+**空洞 check 誠實化**（權威檔 `docs/21_vacuous_check_correction.md`）：14 處 `check("…", True)` 概念陳述／定義恆真／無結論項已改 `note()`（唔入 PASS/FAIL 分母）。
+本文所引舊計數與新值對照如下；**FAIL 數不變，物理／數學結論零影響**（改動全屬概念陳述，無一涉及計算式）。
+
+| 舊值（本文） | 新值 | 差異來源 |
+|:--|:--|:--|
+| 260/261 | **255/256** | 誠實化後（01–08）|
+| 16/16、10/11、64/64、12/12、6/6、7/7、17/17 | **15/15、7/8、63/63、11/11、4/4、4/4、15/15** | 同上 |
+
+
+---
+
+## 第 4 輪狀態（2026-11-07, audit-verify + handoff）
+
+### 本輪做咗乜
+
+1. **全 19 支 script 兩跑 byte-identical**（L1，DIFF=0）
+2. **空洞 check 誠實化**：14 處 `check(...,True)` → `note()`（docs/21）
+   - 影響：03 16→15、05 10→7、08 64→63、10 12→11、14 6→4、16 7→4、17 17→15
+   - 01–08 總計 260/261 → **255/256**；全 19 支 **313 PASS / 7 FAIL**
+3. **M5 incoming handoff 處理**（10-28 收到，10 日未回）→ docs/22 ＋ register 正式回覆
+4. **四件套補齊**：README.md、root 01_problem_record.md（原本缺）
+5. **缺口四分類**：docs/23（A3 本 O／B4 已發還／C4 跨 O／D7 已降級）
+
+### 接手時必讀次序
+
+```
+README.md → docs/23_current_gaps.md → docs/01 §十一 時序索引 → 本檔 §禁區
+```
+
+### 禁區（勿重推）
+
+- flavor→mode 映射（docs/19 §三：不存在）
+- mode → J^PC 完整規則（docs/22 §2.4：自由度不足）
+- 質量譜選取規則喺 ε-譜乘積方向（docs/11 三期 null）
+- √ε 作質量階梯（docs/16 裁定 m_k = M₀ε_k）
+- Σtan²=1247 當新閉式（docs/18：ζ_N 切片）
+
+### 收工條件
+
+- A1 高紅移通過（z>1 精確 D_L 落喺預言帶）⟹ 主條目可評 `closed`
+- A2 若無新方向（非 ε-譜）⟹ 維持 partial 並在 README 明示
+- C1–C4 全部只經 register；本 O 內禁推
+
+### 全鏈重跑指令
+
+```bash
+export PYTHONDONTWRITEBYTECODE=1
+for s in 01_verify_fsr_identities 02_generic_n_verification 03_sr_gr_comparison \
+         04_finiteness_check 05_observational_tests 06_gemini_walls 07_subproblems_push \
+         08_audit_independent 09_difficulty_diagnosis 10_gemini_breakthroughs_verify \
+         11_ell_decomposition 12_mass_selection_rules 12b_mass_product_law \
+         12c_mass_product_null 13_mass_product_chain 14_local_l_level \
+         15_spectral_zeta_odd_s 16_collective_boost 17_fsr_to_sr; do
+  /usr/bin/python3 scripts/$s.py > logs/$s.out 2>&1 || echo "FAIL $s"
+done
+```

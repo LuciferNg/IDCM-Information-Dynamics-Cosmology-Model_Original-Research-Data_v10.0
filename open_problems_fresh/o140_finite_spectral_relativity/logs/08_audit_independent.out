@@ -62,7 +62,7 @@ O140 closeout T1 獨立審計器 — 由原始定義重算
   [PASS] JSON: z离散 rms=0.2418 rms=0.2418
 
 --- F. Gemini 四牆核心聲稱 ---
-  [PASS] 光子零色散: E=pc ⟹ v=c Goldstone 相位模
+  [NOTE] 光子零色散: E=pc ⟹ v=c Goldstone 相位模
   [PASS] 離散 Noether: 能量守恆 200 步 max|ΔE/E|=1.39e-15
   [PASS] 譜 zeta 冪律 (176/44 ≈ 16) ratio=16.00
 
@@ -83,5 +83,5 @@ O140 closeout T1 獨立審計器 — 由原始定義重算
   [PASS] data 檔案存在: data/subproblems_push.json 
 
 ========================================================================
-RESULT: 64 PASS, 0 FAIL
+RESULT: 63 PASS, 0 FAIL
 ========================================================================

@@ -92,3 +92,13 @@ FSR predicts T(z) = T₀(1+z) — identical to ΛCDM. Time dilation is the same.
 ## Data
 
 Results saved to: `data/observational_tests.json`
+---
+
+## ⚠️ 更正（2026-10-25, append-only — 原文不動）
+
+**空洞 check 誠實化**（權威檔 `docs/21_vacuous_check_correction.md`）：14 處 `check("…", True)` 概念陳述／定義恆真／無結論項已改 `note()`（唔入 PASS/FAIL 分母）。
+本文所引舊計數與新值對照如下；**FAIL 數不變，物理／數學結論零影響**（改動全屬概念陳述，無一涉及計算式）。
+
+| 舊值（本文） | 新值 | 差異來源 |
+|:--|:--|:--|
+| 10/11（10 PASS, 1 FAIL） | **7/8（7 PASS, 1 FAIL）** | scripts/05 減 3 個空洞 |
