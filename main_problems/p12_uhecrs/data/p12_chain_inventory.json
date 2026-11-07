@@ -1,0 +1,513 @@
+{
+  "generated": "2026-10-20",
+  "n_scripts": 28,
+  "n_data": 26,
+  "scripts": [
+    {
+      "script": "01_stress_energy_scale.py",
+      "num": "01",
+      "files_mentioned": [],
+      "writes": [],
+      "dead_abs_paths": [],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "02_gzk_nyquist.py",
+      "num": "02",
+      "files_mentioned": [
+        "data/gzk_nyquist_results.json"
+      ],
+      "writes": [
+        "data/gzk_nyquist_results.json"
+      ],
+      "dead_abs_paths": [],
+      "outputs_present": {
+        "gzk_nyquist_results.json": true
+      },
+      "cited_in_docs": false
+    },
+    {
+      "script": "03_anisotropy_check.py",
+      "num": "03",
+      "files_mentioned": [
+        "a5_nodes.txt",
+        "frustration_edges.txt",
+        "data/anisotropy_results.json"
+      ],
+      "writes": [
+        "data/anisotropy_results.json"
+      ],
+      "dead_abs_paths": [
+        "/home/wsl/Projects/IDCM"
+      ],
+      "outputs_present": {
+        "anisotropy_results.json": true
+      },
+      "cited_in_docs": false
+    },
+    {
+      "script": "04_anisotropy_formal.py",
+      "num": "04",
+      "files_mentioned": [
+        "a5_nodes.txt",
+        "frustration_edges.txt",
+        "data/anisotropy_known_events.json"
+      ],
+      "writes": [
+        "data/anisotropy_known_events.json"
+      ],
+      "dead_abs_paths": [
+        "/home/wsl/Projects/IDCM"
+      ],
+      "outputs_present": {
+        "anisotropy_known_events.json": true
+      },
+      "cited_in_docs": false
+    },
+    {
+      "script": "05_gzk_structure_check.py",
+      "num": "05",
+      "files_mentioned": [],
+      "writes": [],
+      "dead_abs_paths": [],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "06_energy_cap_prediction.py",
+      "num": "06",
+      "files_mentioned": [
+        "data/energy_cap_prediction.json"
+      ],
+      "writes": [
+        "data/energy_cap_prediction.json"
+      ],
+      "dead_abs_paths": [],
+      "outputs_present": {
+        "energy_cap_prediction.json": true
+      },
+      "cited_in_docs": false
+    },
+    {
+      "script": "07_anisotropy_auger_formal.py",
+      "num": "07",
+      "files_mentioned": [
+        "a5_nodes.txt",
+        "frustration_edges.txt",
+        "auger_catalogSD.csv",
+        "anisotropy_auger_formal.json"
+      ],
+      "writes": [],
+      "dead_abs_paths": [
+        "/home/wsl/Projects/IDCM"
+      ],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "08_polarization_parity.py",
+      "num": "08",
+      "files_mentioned": [
+        "data/polarization_parity.json"
+      ],
+      "writes": [
+        "data/polarization_parity.json"
+      ],
+      "dead_abs_paths": [],
+      "outputs_present": {
+        "polarization_parity.json": true
+      },
+      "cited_in_docs": false
+    },
+    {
+      "script": "09_lss_alignment.py",
+      "num": "09",
+      "files_mentioned": [
+        "a5_nodes.txt",
+        "frustration_edges.txt",
+        "data/lss_alignment_framework.json"
+      ],
+      "writes": [
+        "data/lss_alignment_framework.json"
+      ],
+      "dead_abs_paths": [
+        "/home/wsl/Projects/IDCM"
+      ],
+      "outputs_present": {
+        "lss_alignment_framework.json": true
+      },
+      "cited_in_docs": false
+    },
+    {
+      "script": "10_psz1_alignment.py",
+      "num": "10",
+      "files_mentioned": [
+        "a5_nodes.txt",
+        "../data/psz1_alignment.json"
+      ],
+      "writes": [],
+      "dead_abs_paths": [
+        "/home/wsl/Projects/IDCM"
+      ],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "11_psz1_corrected.py",
+      "num": "11",
+      "files_mentioned": [
+        "a5_nodes.txt",
+        "../data/psz1_alignment_corrected.json"
+      ],
+      "writes": [],
+      "dead_abs_paths": [
+        "/home/wsl/Projects/IDCM"
+      ],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "12_psz1_astropy.py",
+      "num": "12",
+      "files_mentioned": [
+        "a5_nodes.txt",
+        "frustration_edges.txt",
+        "../data/psz1_alignment_astropy.json"
+      ],
+      "writes": [],
+      "dead_abs_paths": [
+        "/home/wsl/Projects/IDCM"
+      ],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "13_psz1_vacuum_scan.py",
+      "num": "13",
+      "files_mentioned": [
+        "a5_nodes.txt",
+        "../data/psz1_vacuum_scan.json"
+      ],
+      "writes": [],
+      "dead_abs_paths": [
+        "/home/wsl/Projects/IDCM"
+      ],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "14_psz2_verify.py",
+      "num": "14",
+      "files_mentioned": [
+        "a5_nodes.txt",
+        "../data/psz2_vacuum_scan.json"
+      ],
+      "writes": [],
+      "dead_abs_paths": [
+        "/home/wsl/Projects/IDCM"
+      ],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "15_fisher_combine.py",
+      "num": "15",
+      "files_mentioned": [],
+      "writes": [],
+      "dead_abs_paths": [],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "16_mcxc_verify.py",
+      "num": "16",
+      "files_mentioned": [
+        "a5_nodes.txt",
+        "../data/mcxc_vacuum_scan.json"
+      ],
+      "writes": [],
+      "dead_abs_paths": [
+        "/home/wsl/Projects/IDCM"
+      ],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "17_abell_verify.py",
+      "num": "17",
+      "files_mentioned": [
+        "a5_nodes.txt",
+        "../data/abell_vacuum_scan.json"
+      ],
+      "writes": [],
+      "dead_abs_paths": [
+        "/home/wsl/Projects/IDCM"
+      ],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "18_polarization_lit_check.py",
+      "num": "18",
+      "files_mentioned": [
+        "../data/polarization_parity_v2.json"
+      ],
+      "writes": [],
+      "dead_abs_paths": [],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "19_grb_dispersion.py",
+      "num": "19",
+      "files_mentioned": [
+        "../data/grb_dispersion.json"
+      ],
+      "writes": [],
+      "dead_abs_paths": [],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "20_augerprime_blind_prediction.py",
+      "num": "20",
+      "files_mentioned": [
+        "../data/augerprime_blind_prediction.json"
+      ],
+      "writes": [],
+      "dead_abs_paths": [],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "21_anisotropy_joint_test.py",
+      "num": "21",
+      "files_mentioned": [
+        "../data/auger_catalogSD.csv",
+        "a5_nodes.txt",
+        "../data/anisotropy_joint_test.json"
+      ],
+      "writes": [],
+      "dead_abs_paths": [
+        "/home/wsl/Projects/IDCM"
+      ],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "22_desi_inner_grid_gaussian.py",
+      "num": "22",
+      "files_mentioned": [
+        "_desi_clusters_2024_simple.fits",
+        "a5_nodes.txt",
+        "reverify_cluster_vacuum.json",
+        "reverify_desi_inner_grid.json"
+      ],
+      "writes": [],
+      "dead_abs_paths": [],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "23_desi_exact_binomial_validation.py",
+      "num": "23",
+      "files_mentioned": [
+        "reverify_cluster_vacuum.json",
+        "reverify_desi_inner_grid.json",
+        "reverify_desi_exact_p.json"
+      ],
+      "writes": [],
+      "dead_abs_paths": [],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "24_edge_auger_formal_test.py",
+      "num": "24",
+      "files_mentioned": [
+        "a5_nodes.txt",
+        "frustration_edges.txt",
+        "auger_catalogSD.csv",
+        "edge_auger_and_lowenergy.json"
+      ],
+      "writes": [],
+      "dead_abs_paths": [],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "25_frustration_edge_verdict.py",
+      "num": "25",
+      "files_mentioned": [
+        "a5_nodes.txt",
+        "frustration_edges.txt",
+        "auger_catalogSD.csv",
+        "edge_auger_and_lowenergy.json",
+        "frustration_edge_verdict.json"
+      ],
+      "writes": [],
+      "dead_abs_paths": [],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "26_lee_correction.py",
+      "num": "26",
+      "files_mentioned": [
+        "a5_nodes.txt",
+        "auger_catalogSD.csv",
+        "lee_correction.json"
+      ],
+      "writes": [],
+      "dead_abs_paths": [],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "27_ra_exposure_null.py",
+      "num": "27",
+      "files_mentioned": [
+        "a5_nodes.txt",
+        "frustration_edges.txt",
+        "auger_catalogSD.csv",
+        "ra_exposure_null.json"
+      ],
+      "writes": [],
+      "dead_abs_paths": [],
+      "outputs_present": {},
+      "cited_in_docs": false
+    },
+    {
+      "script": "28_closeout_consistency.py",
+      "num": "28",
+      "files_mentioned": [
+        "reverify_desi_exact_p.json",
+        "reverify_desi_inner_grid.json",
+        "edge_auger_and_lowenergy.json",
+        "frustration_edge_verdict.json",
+        "lee_correction.json",
+        "ra_exposure_null.json"
+      ],
+      "writes": [],
+      "dead_abs_paths": [],
+      "outputs_present": {},
+      "cited_in_docs": false
+    }
+  ],
+  "dead_path_scripts": [
+    "03_anisotropy_check.py",
+    "04_anisotropy_formal.py",
+    "07_anisotropy_auger_formal.py",
+    "09_lss_alignment.py",
+    "10_psz1_alignment.py",
+    "11_psz1_corrected.py",
+    "12_psz1_astropy.py",
+    "13_psz1_vacuum_scan.py",
+    "14_psz2_verify.py",
+    "16_mcxc_verify.py",
+    "17_abell_verify.py",
+    "21_anisotropy_joint_test.py"
+  ],
+  "orphan_data": [
+    "abell_vacuum_scan.json",
+    "anisotropy_auger_formal.json",
+    "anisotropy_joint_test.json",
+    "auger_catalogHybrid.csv",
+    "auger_catalogSD.csv",
+    "augerprime_blind_prediction.json",
+    "edge_auger_and_lowenergy.json",
+    "frustration_edge_verdict.json",
+    "grb_dispersion.json",
+    "lee_correction.json",
+    "mcxc_vacuum_scan.json",
+    "polarization_parity_v2.json",
+    "psz1_alignment.json",
+    "psz1_alignment_astropy.json",
+    "psz1_alignment_corrected.json",
+    "psz1_vacuum_scan.json",
+    "psz2_vacuum_scan.json",
+    "ra_exposure_null.json",
+    "reverify_desi_exact_p.json",
+    "reverify_desi_inner_grid.json"
+  ],
+  "orphan_scripts": [
+    "01_stress_energy_scale.py",
+    "02_gzk_nyquist.py",
+    "03_anisotropy_check.py",
+    "04_anisotropy_formal.py",
+    "05_gzk_structure_check.py",
+    "06_energy_cap_prediction.py",
+    "07_anisotropy_auger_formal.py",
+    "08_polarization_parity.py",
+    "09_lss_alignment.py",
+    "10_psz1_alignment.py",
+    "11_psz1_corrected.py",
+    "12_psz1_astropy.py",
+    "13_psz1_vacuum_scan.py",
+    "14_psz2_verify.py",
+    "15_fisher_combine.py",
+    "16_mcxc_verify.py",
+    "17_abell_verify.py",
+    "18_polarization_lit_check.py",
+    "19_grb_dispersion.py",
+    "20_augerprime_blind_prediction.py",
+    "21_anisotropy_joint_test.py",
+    "22_desi_inner_grid_gaussian.py",
+    "23_desi_exact_binomial_validation.py",
+    "24_edge_auger_formal_test.py",
+    "25_frustration_edge_verdict.py",
+    "26_lee_correction.py",
+    "27_ra_exposure_null.py",
+    "28_closeout_consistency.py"
+  ],
+  "docs": {
+    "docs/03_uhecrs_record.md": {
+      "cited_scripts": []
+    },
+    "docs/05_psz1_vacuum_result.md": {
+      "cited_scripts": [
+        "17"
+      ]
+    },
+    "docs/06_desi_inner_grid_gaussian.md": {
+      "cited_scripts": [
+        "22",
+        "23"
+      ]
+    },
+    "docs/07_frustration_edge_and_lowenergy.md": {
+      "cited_scripts": [
+        "24",
+        "25",
+        "26",
+        "27"
+      ]
+    },
+    "01_problem_record.md": {
+      "cited_scripts": [
+        "21"
+      ]
+    },
+    "SESSION_START.md": {
+      "cited_scripts": [
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27"
+      ]
+    },
+    "README.md": {
+      "cited_scripts": [
+        "00"
+      ]
+    },
+    "final_result.md": {
+      "cited_scripts": [
+        "00"
+      ]
+    }
+  }
+}

@@ -14,7 +14,7 @@ source:  遷移自 open_problems_fresh/crystal_stress/uhecrs（2026-09-27 分拆
 -->
 
 > **Session**: 2026-10-18（結構重整 session——非研究攻堅）
-> **狀態**: 🔴 開放（register 權威；主體閉合屬 P5）｜**階段閉合 2026-10-20**（內部推項清零，剩等數據）
+> **狀態**: 🔴 開放（register 權威；主體閉合屬 P5）｜**階段閉合 2026-10-20**（內部推項清零，剩等數據）｜**審計 2026-11-07**（2 項統計構造撤回）
 > **來源**: P5 crystal_stress SESSION_START（2026-10-17）交接建議 → 本 session
 > **前置**: O7, O110, O121, O173
 > **位置**: `main_problems/p12_uhecrs/`
@@ -133,3 +133,22 @@ Euclid DR1（2026-11-12）；O110 全譜缺口。
 O110 全譜缺口；look-elsewhere 校正 / RA 曝光非均勻 null（方法論，非數據）。
 > ⚠️ 更正附註（2026-10-20, append-only）：**look-elsewhere 校正已收口**（script 26 → docs/07 §4.5）；
 > 剩餘方法論項只剩 RA 曝光非均勻 null。
+---
+
+## 2026-11-07 — 全鏈 audit-verify（本 session）
+
+**範圍**：P12 全部 28 支 script、26 份 data、4 份 docs＋四檔。
+
+- **鏈盤點（script 29）**：28 支全部在 `scripts/`；可運行 9 支 **9/9 EXIT 0**、6 個輸出 json
+  **sha256 = HEAD**；12 支死路徑（`~/Projects/IDCM/IDCM-v10.0/` 殘殼）不可直接重跑 → 替代路線
+  （30 = P5 npz 離線重算；31 = 同數據重推；24/25 = 新 MC null）全部跑通，obs counts 與 P5 完全一致
+- **統計構造更正（script 31）**：`Fisher 2.66σ`（每 bin post-hoc 揀上/下尾 = 混向，無單一假設）**撤回**，
+  正確 null p=0.0308（z≈1.87）；`能量加權 Fisher 3.99σ`（加權和用 χ²₁₂ df=12 錯配）**撤回** ——
+  原式可復現（2.51e-5 ≈ 3.27e-5）但正確 null **p=0.0152（z≈2.17）**，單向 excess 0.017、Stouffer 0.730、
+  sign 0.344；10° 窗 0.086/0.135 → 同 script 26 LEE（0.085）一致：**節點超額唔過 LEE**
+- **星系團真空 LEE（script 30）**：P5 npz 離線重算（N_MC=5000, seed 42）Fisher4 = 3.451σ naive
+  → **family-wise（4 目錄 × 12 半徑 max-statistic）p=0.0198 = 2.33σ**；Fisher5（+DESI）= 5.160σ naive
+  → 同族 LEE 2.33σ；**DESI 3.0° 事前指定 p=1.242e-5 ≈ 4.22σ**（無懲罰）仍係最強獨立腿
+- **孤兒**：`auger_catalogHybrid.csv` 無 script 使用（早期下載未用），已記錄不參與任何結論
+- **handoff**：O7/O110/O121/O173 incoming 全部回覆交付；**新增 P12 → P5**（同源統計更正）
+- 記錄：`docs/08_script_chain_audit.md`；輸出：`data/{p12_chain_inventory,cluster_vacuum_reverify,joint_test_reverify}.json`

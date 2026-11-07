@@ -1,0 +1,385 @@
+{
+  "p12_cluster_vacuum_reverify_20261020": {
+    "method": "P5 npz 快取離線重算;uniform sphere MC;N_MC=5000;seed=42;radii 3.0-8.5 step 0.5",
+    "catalogs": {
+      "PSZ1": {
+        "n": 1227,
+        "scan": {
+          "3.0deg": {
+            "obs": 35,
+            "obs_pct": 2.85,
+            "mc_mean": 50.3,
+            "p_deficit": 0.0154
+          },
+          "3.5deg": {
+            "obs": 51,
+            "obs_pct": 4.16,
+            "mc_mean": 68.5,
+            "p_deficit": 0.0138
+          },
+          "4.0deg": {
+            "obs": 68,
+            "obs_pct": 5.54,
+            "mc_mean": 89.5,
+            "p_deficit": 0.0086
+          },
+          "4.5deg": {
+            "obs": 88,
+            "obs_pct": 7.17,
+            "mc_mean": 113.3,
+            "p_deficit": 0.0076
+          },
+          "5.0deg": {
+            "obs": 113,
+            "obs_pct": 9.21,
+            "mc_mean": 139.8,
+            "p_deficit": 0.0082
+          },
+          "5.5deg": {
+            "obs": 150,
+            "obs_pct": 12.22,
+            "mc_mean": 169.2,
+            "p_deficit": 0.0596
+          },
+          "6.0deg": {
+            "obs": 180,
+            "obs_pct": 14.67,
+            "mc_mean": 201.5,
+            "p_deficit": 0.0526
+          },
+          "6.5deg": {
+            "obs": 222,
+            "obs_pct": 18.09,
+            "mc_mean": 236.4,
+            "p_deficit": 0.161
+          },
+          "7.0deg": {
+            "obs": 269,
+            "obs_pct": 21.92,
+            "mc_mean": 274.1,
+            "p_deficit": 0.3822
+          },
+          "7.5deg": {
+            "obs": 307,
+            "obs_pct": 25.02,
+            "mc_mean": 314.6,
+            "p_deficit": 0.3292
+          },
+          "8.0deg": {
+            "obs": 348,
+            "obs_pct": 28.36,
+            "mc_mean": 358.0,
+            "p_deficit": 0.2832
+          },
+          "8.5deg": {
+            "obs": 390,
+            "obs_pct": 31.78,
+            "mc_mean": 404.0,
+            "p_deficit": 0.2134
+          }
+        },
+        "p_best": 0.0076,
+        "r_best": 4.5,
+        "doc_p_recorded": 0.0048,
+        "abs_diff_from_doc": 0.0028
+      },
+      "PSZ2": {
+        "n": 1653,
+        "scan": {
+          "3.0deg": {
+            "obs": 56,
+            "obs_pct": 3.39,
+            "mc_mean": 67.9,
+            "p_deficit": 0.075
+          },
+          "3.5deg": {
+            "obs": 83,
+            "obs_pct": 5.02,
+            "mc_mean": 92.4,
+            "p_deficit": 0.1706
+          },
+          "4.0deg": {
+            "obs": 107,
+            "obs_pct": 6.47,
+            "mc_mean": 120.6,
+            "p_deficit": 0.1046
+          },
+          "4.5deg": {
+            "obs": 134,
+            "obs_pct": 8.11,
+            "mc_mean": 152.6,
+            "p_deficit": 0.059
+          },
+          "5.0deg": {
+            "obs": 168,
+            "obs_pct": 10.16,
+            "mc_mean": 188.4,
+            "p_deficit": 0.0612
+          },
+          "5.5deg": {
+            "obs": 221,
+            "obs_pct": 13.37,
+            "mc_mean": 228.0,
+            "p_deficit": 0.3242
+          },
+          "6.0deg": {
+            "obs": 267,
+            "obs_pct": 16.15,
+            "mc_mean": 271.3,
+            "p_deficit": 0.4016
+          },
+          "6.5deg": {
+            "obs": 313,
+            "obs_pct": 18.94,
+            "mc_mean": 318.5,
+            "p_deficit": 0.3802
+          },
+          "7.0deg": {
+            "obs": 375,
+            "obs_pct": 22.69,
+            "mc_mean": 369.5,
+            "p_deficit": 0.6408
+          },
+          "7.5deg": {
+            "obs": 418,
+            "obs_pct": 25.29,
+            "mc_mean": 424.3,
+            "p_deficit": 0.37
+          },
+          "8.0deg": {
+            "obs": 480,
+            "obs_pct": 29.04,
+            "mc_mean": 482.6,
+            "p_deficit": 0.4512
+          },
+          "8.5deg": {
+            "obs": 536,
+            "obs_pct": 32.43,
+            "mc_mean": 544.8,
+            "p_deficit": 0.3302
+          }
+        },
+        "p_best": 0.059,
+        "r_best": 4.5,
+        "doc_p_recorded": 0.056,
+        "abs_diff_from_doc": 0.003
+      },
+      "MCXC": {
+        "n": 1743,
+        "scan": {
+          "3.0deg": {
+            "obs": 60,
+            "obs_pct": 3.44,
+            "mc_mean": 71.5,
+            "p_deficit": 0.0926
+          },
+          "3.5deg": {
+            "obs": 85,
+            "obs_pct": 4.88,
+            "mc_mean": 97.4,
+            "p_deficit": 0.1076
+          },
+          "4.0deg": {
+            "obs": 110,
+            "obs_pct": 6.31,
+            "mc_mean": 127.3,
+            "p_deficit": 0.0632
+          },
+          "4.5deg": {
+            "obs": 140,
+            "obs_pct": 8.03,
+            "mc_mean": 161.1,
+            "p_deficit": 0.0444
+          },
+          "5.0deg": {
+            "obs": 174,
+            "obs_pct": 9.98,
+            "mc_mean": 198.9,
+            "p_deficit": 0.0346
+          },
+          "5.5deg": {
+            "obs": 221,
+            "obs_pct": 12.68,
+            "mc_mean": 240.6,
+            "p_deficit": 0.094
+          },
+          "6.0deg": {
+            "obs": 260,
+            "obs_pct": 14.92,
+            "mc_mean": 286.4,
+            "p_deficit": 0.0462
+          },
+          "6.5deg": {
+            "obs": 315,
+            "obs_pct": 18.07,
+            "mc_mean": 336.2,
+            "p_deficit": 0.1066
+          },
+          "7.0deg": {
+            "obs": 373,
+            "obs_pct": 21.4,
+            "mc_mean": 389.8,
+            "p_deficit": 0.1808
+          },
+          "7.5deg": {
+            "obs": 420,
+            "obs_pct": 24.1,
+            "mc_mean": 447.2,
+            "p_deficit": 0.0716
+          },
+          "8.0deg": {
+            "obs": 491,
+            "obs_pct": 28.17,
+            "mc_mean": 508.8,
+            "p_deficit": 0.1822
+          },
+          "8.5deg": {
+            "obs": 567,
+            "obs_pct": 32.53,
+            "mc_mean": 574.4,
+            "p_deficit": 0.358
+          }
+        },
+        "p_best": 0.0346,
+        "r_best": 5.0,
+        "doc_p_recorded": 0.028,
+        "abs_diff_from_doc": 0.0066
+      },
+      "Abell": {
+        "n": 5250,
+        "scan": {
+          "3.0deg": {
+            "obs": 206,
+            "obs_pct": 3.92,
+            "mc_mean": 215.9,
+            "p_deficit": 0.2584
+          },
+          "3.5deg": {
+            "obs": 274,
+            "obs_pct": 5.22,
+            "mc_mean": 293.8,
+            "p_deficit": 0.1194
+          },
+          "4.0deg": {
+            "obs": 364,
+            "obs_pct": 6.93,
+            "mc_mean": 383.6,
+            "p_deficit": 0.1522
+          },
+          "4.5deg": {
+            "obs": 466,
+            "obs_pct": 8.88,
+            "mc_mean": 485.4,
+            "p_deficit": 0.1872
+          },
+          "5.0deg": {
+            "obs": 570,
+            "obs_pct": 10.86,
+            "mc_mean": 599.1,
+            "p_deficit": 0.1078
+          },
+          "5.5deg": {
+            "obs": 701,
+            "obs_pct": 13.35,
+            "mc_mean": 724.9,
+            "p_deficit": 0.1772
+          },
+          "6.0deg": {
+            "obs": 841,
+            "obs_pct": 16.02,
+            "mc_mean": 862.9,
+            "p_deficit": 0.2184
+          },
+          "6.5deg": {
+            "obs": 970,
+            "obs_pct": 18.48,
+            "mc_mean": 1012.8,
+            "p_deficit": 0.0708
+          },
+          "7.0deg": {
+            "obs": 1138,
+            "obs_pct": 21.68,
+            "mc_mean": 1174.5,
+            "p_deficit": 0.1162
+          },
+          "7.5deg": {
+            "obs": 1305,
+            "obs_pct": 24.86,
+            "mc_mean": 1348.2,
+            "p_deficit": 0.0868
+          },
+          "8.0deg": {
+            "obs": 1484,
+            "obs_pct": 28.27,
+            "mc_mean": 1533.8,
+            "p_deficit": 0.0658
+          },
+          "8.5deg": {
+            "obs": 1709,
+            "obs_pct": 32.55,
+            "mc_mean": 1731.2,
+            "p_deficit": 0.261
+          }
+        },
+        "p_best": 0.0658,
+        "r_best": 8.0,
+        "doc_p_recorded": 0.0627,
+        "abs_diff_from_doc": 0.0031
+      }
+    },
+    "fisher4_best_radius": {
+      "pvals": [
+        0.0076,
+        0.059,
+        0.0346,
+        0.0658
+      ],
+      "chi2": 27.589723808671188,
+      "df": 8,
+      "p": 0.0005588888748397913,
+      "z_naive": 3.450818698011746
+    },
+    "lee": {
+      "family": "4 目錄 × 12 半徑 max-statistic",
+      "p_lee": 0.0198,
+      "z_lee": 2.3301163974772807,
+      "F_obs": 27.589723808671188,
+      "F_null_mean": 15.2,
+      "F_null_sd": 5.28,
+      "per_catalog": {
+        "PSZ1": {
+          "p_min_obs": 0.0076,
+          "p_lee_single": 0.0372
+        },
+        "PSZ2": {
+          "p_min_obs": 0.059,
+          "p_lee_single": 0.2036
+        },
+        "MCXC": {
+          "p_min_obs": 0.0346,
+          "p_lee_single": 0.1338
+        },
+        "Abell": {
+          "p_min_obs": 0.0658,
+          "p_lee_single": 0.2318
+        }
+      }
+    },
+    "fisher5_with_desi": {
+      "pvals": [
+        0.0076,
+        0.059,
+        0.0346,
+        0.0658,
+        1.2415890243339808e-05
+      ],
+      "chi2": 50.18279067767054,
+      "df": 10,
+      "p": 2.4702255439950176e-07,
+      "z": 5.1599448837818285,
+      "p_lee_cluster_family": 0.0198,
+      "z_lee_cluster_family": 2.3301163974772807
+    },
+    "runtime_s": 28.0
+  }
+}

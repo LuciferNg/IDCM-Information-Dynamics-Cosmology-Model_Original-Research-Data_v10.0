@@ -1,0 +1,130 @@
+{
+  "p12_joint_test_reverify_20261107": {
+    "N_MC": 5000,
+    "seed": 42,
+    "bins": [
+      46,
+      60,
+      80,
+      100,
+      130,
+      150,
+      200
+    ],
+    "window8": {
+      "obs": [
+        0,
+        0,
+        27,
+        9,
+        2,
+        3
+      ],
+      "n": [
+        6,
+        8,
+        59,
+        27,
+        5,
+        4
+      ],
+      "p_hi": [
+        1.0,
+        1.0,
+        0.0034,
+        0.3951,
+        0.4517,
+        0.0802
+      ],
+      "p_lo": [
+        0.1246,
+        0.0636,
+        0.998,
+        0.7493,
+        0.85,
+        0.9922
+      ],
+      "above": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "n_above": 4,
+      "p_sign": 0.34375,
+      "fisher_mixed_chi2": 29.54,
+      "p_fisher_mixed": 0.0032755877679178764,
+      "fisher_excess_chi2": 19.86,
+      "p_excess_chi2": 0.06974619259774227,
+      "p_excess_empirical": 0.017,
+      "z_excess_empirical": 2.12,
+      "weighted_S": 42.72,
+      "p_weighted_original_wrong_df": 2.5143559016412648e-05,
+      "p_weighted_correct_null": 0.0152,
+      "z_weighted": 2.165,
+      "p_fisher_mixed_correct_null": 0.0308,
+      "stouffer_Z": -0.614,
+      "p_stouffer": 0.7302345857953172
+    },
+    "window10": {
+      "obs": [
+        1,
+        4,
+        35,
+        14,
+        2,
+        3
+      ],
+      "n": [
+        6,
+        8,
+        59,
+        27,
+        5,
+        4
+      ],
+      "p_hi": [
+        0.9732,
+        0.5345,
+        0.0226,
+        0.3165,
+        0.7514,
+        0.2446
+      ],
+      "p_lo": [
+        0.156,
+        0.7307,
+        0.9884,
+        0.8028,
+        0.5813,
+        0.9588
+      ],
+      "above": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "n_above": 4,
+      "p_sign": 0.34375,
+      "fisher_mixed_chi2": 18.75,
+      "p_fisher_mixed": 0.09470689166242474,
+      "fisher_excess_chi2": 14.58,
+      "p_excess_chi2": 0.2654462799227759,
+      "p_excess_empirical": 0.0862,
+      "z_excess_empirical": 1.365,
+      "weighted_S": 27.16,
+      "p_weighted_original_wrong_df": 0.007324089760891069,
+      "p_weighted_correct_null": 0.1354,
+      "z_weighted": 1.101,
+      "p_fisher_mixed_correct_null": 0.1294,
+      "stouffer_Z": 1.222,
+      "p_stouffer": 0.11086631681868214
+    },
+    "verdict": "原統計可復現 (mixed Fisher p=0.0033 ≈ 0.00395; 加權錯誤版 p=2.51e-05 ≈ 3.27e-5) ⟹ 數值無漂移; 但修正構造後: 單向 excess p=0.017 (z=2.12), 加權正確 null p=0.015 (z=2.165), Stouffer p=0.730; sign test p=0.344 ⟹ 2.66σ/3.99σ 皆為構造 artefact, 判 🔴 撤回"
+  }
+}

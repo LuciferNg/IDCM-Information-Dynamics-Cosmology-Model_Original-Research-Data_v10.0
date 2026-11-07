@@ -13,7 +13,7 @@ prereq:  O7, O110, O121, O173
 source:  遷移自 open_problems_fresh/crystal_stress/uhecrs（2026-09-27 分拆；register 2026-10-05）
 -->
 
-> **狀態**: 🔴 開放（詳情目錄；主體閉合屬 P5）｜**階段閉合 2026-10-20**（內部推項清零，剩等數據）
+> **狀態**: 🔴 開放（詳情目錄；主體閉合屬 P5）｜**階段閉合 2026-10-20**（內部推項清零，剩等數據）｜**審計 2026-11-07**（2 項統計構造撤回）
 > **建立**: 2026-08-16（開題）｜分拆入 P12: 2026-09-27
 > **前置**: O7, O110, O121, O173
 > **位置**: `main_problems/p12_uhecrs/`
@@ -42,6 +42,13 @@ source:  遷移自 open_problems_fresh/crystal_stress/uhecrs（2026-09-27 分拆
 🟡 （2026-10-18 同上）低能段 46-80 EeV **避開**節點正式化：0/14 vs MC 4.0±1.7 → 單尾 **p=0.0090**；80+ EeV 段 43.2%（能量依賴模式支持；N=14 待 AugerPrime）—— docs/07 §4.4
 🟡→🔴 （2026-10-18 LEE 校正，script 26）節點側最強點（80-100 EeV, <8°, z=+2.37）naive p=0.0160 → **LEE 校正 p=0.0848（唔顯著）**；低能避開（−z=2.38）0.0070 → **LEE 校正 p=0.0080（仍顯著）** ⟹ 唯一過校正嘅訊號 = 低能避開 —— docs/07 §4.5
 🔴 全譜 10⁹–10²⁰ eV 未閉合（IDCM 只閉合 10¹⁹–10²⁰ 段；O110 系統整合缺口）
+━━ 2026-11-07 全鏈審計更正（原文保留；詳 docs/08）━━
+🔴 上面「Fisher 2.66σ」撤回：每 bin post-hoc 揀上/下尾（混向）→ 無單一假設；正確 null p=0.0308（z≈1.87）
+🔴 上面「能量加權 Fisher 3.99σ」撤回：加權和 χ²_w 用 df=12 錯配；正確 null p=0.0152（z≈2.17），
+   單向 excess 0.017、Stouffer 0.730、sign 0.344；10° 窗更弱 → 節點超額唔過 LEE
+🟡 上面「Fisher4 3.43σ」：naive 3.451σ ✓ 但未做半徑 LEE → family-wise p=0.0198（**2.33σ**）；
+   Fisher5 naive 5.160σ → 同族 LEE 2.33σ；**DESI 3.0° 事前指定 p=1.242e-5 ≈ 4.22σ** 為最強獨立腿
+🟢 數據鏈無漂移：obs counts 與 P5 reverify 一致（88/134/140 @4.5°）；9 支可運行 script hash = HEAD
 ```
 
 ## 三、未確立（🔴 開放問題）
@@ -100,6 +107,9 @@ source:  遷移自 open_problems_fresh/crystal_stress/uhecrs（2026-09-27 分拆
 | 11 | 2026-10-18 | look-elsewhere 校正（family-max null）：節點側最強 z=2.37 → p=0.0848；低能避開 → p=0.0080 | docs/07 §4.5；scripts/26；data/lee_correction.json |
 | 12 | 2026-10-20 | RA 曝光 null 硬化：RA 邊緣平坦度三檢驗 p>0.95；uniform vs empirical-RA 兩 null 結論一致 | docs/07 §4.6；scripts/27；data/ra_exposure_null.json |
 | 13 | 2026-10-20 | **階段性閉合**：未審計檔驗證（docs/03-07+README 全 marker 已判定；時序 stamp 修正 10-18→10-20）＋ repro 決策驗證 23/25/26/27 hash 一致（22/24 另跑） | 本輪記錄；docs/03 §4 cross-ref |
+| 14 | 2026-11-07 | 全鏈 audit-verify：28 支 script 盤點（9 可運行全 hash PASS；12 死路徑替代重算）＋ data↔docs 數字核對 | docs/08；scripts/29；data/p12_chain_inventory.json |
+| 15 | 2026-11-07 | 統計構造更正：2.66σ（混向 Fisher）與 3.99σ（加權 df 錯）**撤回**；正確值 0.0308 / 0.0152 | docs/08 §三；scripts/31；data/joint_test_reverify.json |
+| 16 | 2026-11-07 | 星系團真空 LEE：Fisher4 3.43σ → p=0.0198（2.33σ）；Fisher5 同族 2.33σ；DESI 4.22σ 獨立腿 | docs/05 附註；scripts/30；data/cluster_vacuum_reverify.json |
 
 ## 七、相關文件
 
@@ -112,3 +122,32 @@ source:  遷移自 open_problems_fresh/crystal_stress/uhecrs（2026-09-27 分拆
 - O173 strain_energy_cycle — 應變能循環：池 → 凝聚（0.19%）→ UHECR φ⁴⁴ 釋放
 - P14 global_routing_table — UHECR = 相位滑移事件（天然寫入端）
 ```
+## 八、2026-11-07 全鏈審計（audit-verify）摘要
+
+```
+範圍: 28 支 script + 29 份 data + docs 03/05/06/07 + 四檔; 工具 scripts 29-31
+鏈完整性: 9 支可運行 (01,02,05,06,08,15,18,19,20) 全 EXIT 0; 6 個輸出 sha256 = HEAD
+          22-27 重跑 hash 全一致; 12 支死路徑 → 30/31/24-25 替代路線重算成功
+數據一致性: obs counts 與 P5 reverify 完全相同 (PSZ1 88/PSZ2 134/MCXC 140 @4.5°);
+          docs/03 六個數字 (2.66σ/3.99σ/41/109/45.8%/75%) 全部可由 json 復現
+統計更正: F1 2.66σ 混向 Fisher → 撤回 (正確 null p=0.0308, z≈1.87)
+          F2 3.99σ 加權 df 錯 → 撤回 (正確 null p=0.0152, z≈2.17; excess 0.017; Stouffer 0.730)
+          F3 Fisher4 3.43σ → family-wise LEE p=0.0198 (2.33σ); DESI 3.0° 4.22σ 獨立腿
+孤兒: auger_catalogHybrid.csv 無 script 使用 (早期下載未用, 不參與任何結論)
+handoff: O7/O110/O121/O173 回覆; P12 → P5 (同源統計更正)
+```
+
+## 九、審計後仍未推完嘅開放問題（step 8 分類）
+
+| # | 項 | 類別 | 觸發器 | register |
+|:-:|:--|:--|:--|:--|
+| 1 | AugerPrime 盲測（N_for_5σ=53，現 N=4） | 等數據 | AugerPrime 累積 ~5.3yr | P12 open |
+| 2 | CMB-S4/SO 偏振宇稱（4 預言 P1–P4；mask 凍結） | 等數據 | CMB-S4/SO 數據 | P12 open |
+| 3 | Euclid DR1 60 節點檢驗 | 等數據 | **2026-11-12（5 日後）** | P12 open ＋ P5 預註冊 |
+| 4 | E>166 EeV 真實 UHECR 段 | 等數據 | Auger 內部目錄 / AugerPrime | P12 open |
+| 5 | 全譜 10⁹–10¹⁹ eV 缺口 | 等數據／跨 O | O110 系統整合 | O110 |
+| 6 | 星系團真空 LEE 後 2.33σ 之獨立確認 | 等數據 | DESI DR2 / Euclid 星系團 | P12 → P5 handoff |
+| 7 | P5 同源統計數字（2.66/3.99/3.43）落地修正 | 跨 O | P5 session | **P5 handoff（本輪已發）** |
+| 8 | 低能段避開（N=14，p=0.008）確認 | 等數據 | AugerPrime 低能擴充 | P12 open |
+
+> 無「內部可推而未推」項：全部屬等數據或已 handoff。UNREGISTERED = 0。

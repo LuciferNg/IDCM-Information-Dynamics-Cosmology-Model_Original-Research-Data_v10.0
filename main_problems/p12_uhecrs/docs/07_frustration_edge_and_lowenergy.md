@@ -155,3 +155,8 @@ scramble-RA keep-dec 已含 dec 曝光 ⟹ 唯一未測成份 = 觀測目錄 RA 
 - `data/edge_auger_and_lowenergy.json`、`data/frustration_edge_verdict.json`
 
 *P12 路線 3 補完 · 2026-10-18*
+---
+
+> ⚠️ **附註（2026-11-07, append-only）** — §四判決 🔴 行提及「能量加權 Fisher 3.99σ 屬另一統計量」：
+> 該 3.99σ 已由全鏈審計（scripts/31）**撤回**（加權統計量用錯 df；正確 null p=0.0152，單向 excess 0.017）。
+> 本文件其餘判決（邊預言否證、節點 LEE 0.085、低能 0.008）不受影響。詳 docs/08 §三 F1–F2。

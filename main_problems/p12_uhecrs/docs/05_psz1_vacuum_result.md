@@ -6,6 +6,8 @@
 
 **Fisher 四樣本合併: p = 0.0003 ≈ 3.43σ** 🟢🟢🟢🟢
 
+> ⚠️ **2026-11-07**：naive 3.451σ 可復現，但未做半徑掃描 LEE → family-wise **p=0.0198（2.33σ）**；DESI 3.0° 事前指定 p=1.242e-5≈4.22σ。見文末附註／`docs/08`。
+
 ## 結果總表
 
 | 目錄 | 方法 | 樣本 | 最顯著半徑 | p-value | 狀態 |
@@ -74,3 +76,18 @@ A₅ 節點 = 拓撲渦旋奇點 (相位無法定義)
 - (之前: 10-16 scripts, PSZ1/PSZ2/MCXC)
 
 *路線 2 結果記錄 v3 · IDCM v10.0 · 2026-08-16*
+
+---
+
+> ⚠️ **附註（2026-11-07, append-only；原文不動）— 半徑掃描 LEE 校正（script 30）**
+> 本文 Fisher4 = 3.43σ 由「每目錄 12 個半徑（3.0–8.5° step 0.5）取最顯著」組合，從未做 look-elsewhere 校正。
+> P5 `_cat_*.npz` 離線重算（N_MC=5000, seed 42）：
+> - obs counts 與 P5 reverify **完全一致**（PSZ1 88 / PSZ2 134 / MCXC 140 @4.5°）→ 無數據漂移；
+>   p 重算 = 0.0076 / 0.0590 / 0.0346 / 0.0658（Abell best 8.0°）—— 同記錄值差 = MC 噪聲。
+> - Fisher4 naive = 3.451σ（本記錄 3.43σ ✓）；**family-wise LEE（4 目錄 × 12 半徑 max-statistic）
+>   p_LEE = 0.0198 → z ≈ 2.33**。單目錄 LEE：PSZ1 0.037（唯一 <0.05）；其餘 0.13–0.23。
+> - Fisher5（+DESI exact@3.0°）= 5.160σ naive（docs/06 5.153 ✓）；同一 cluster-radius family
+>   LEE → p = 0.0198（2.33σ）。**DESI 3.0° 係事前指定點 → 其 p=1.242e-5 ≈ 4.22σ 不受此懲罰**，
+>   仍係真空主張最強獨立腿。
+> ⟹ 3.43σ 之「無 LEE」讀法唔可再引用；誠實值 = naive 3.45σ / LEE 2.33σ（DESI 4.22σ 獨立支持）。
+> 產物：`scripts/30_cluster_vacuum_reverify.py`、`data/cluster_vacuum_reverify.json`、`docs/08`。

@@ -1,10 +1,10 @@
 # P12 — uhecrs（UHECR 超高能宇宙射線）
 
-## 狀態: 主體已閉合（P5 45/45）/ 詳情等數據（AugerPrime / CMB-S4/SO / Euclid DR1）｜階段閉合 2026-10-20
+## 狀態: 主體已閉合（P5 45/45）/ 詳情等數據（AugerPrime / CMB-S4/SO / Euclid DR1）｜階段閉合 2026-10-20｜**審計 2026-11-07（2 項統計構造撤回）**
 
 **UHECR = 空間晶格應力釋放**（Topological Stress Release）：宇宙 = 88-site 對偶鏈晶格（K_chain ⊗ K_tree），
 60 個 A₅ 節點 + 32 條阻挫邊係應力集中點；相位滑動／阻挫邊重聯一次性釋放 10²⁰ eV 級，唔使逐次加速。
-GZK = Nyquist 天花板（2.18%）、Oh-My-God 上限（1.08%）、Auger 各向異性（3.99σ）、星系團節點真空（3.43σ）——全部零自由參數。
+GZK = Nyquist 天花板（2.18%）、Oh-My-God 上限（1.08%）、Auger 各向異性（~~3.99σ~~ → 2026-11-07 撤回，見 docs/08）、星系團節點真空（3.43σ naive / LEE 2.33σ；DESI 4.22σ 獨立腿）——全部零自由參數。
 主體閉合屬 **P5**；本目錄 = 分拆後嘅詳情（能量尺度敏感度、各向異性掃描、LSS 真空、偏振／GRB／盲測路線）。
 ⚠️ 修訂（2026-10-18, docs/07）：**32 條阻挫邊嘅方向預言已用 Auger 109 事件檢驗 → 否證**（修正球面弧段判定後無訊號）；
 方向證據只支持**節點側**（+1.40σ 邊際）；機制敘述保留（邊 = 重聯位置）但「邊方向集中」呢個推論唔成立。
@@ -18,6 +18,7 @@ GZK = Nyquist 天花板（2.18%）、Oh-My-God 上限（1.08%）、Auger 各向�
 | `docs/05_psz1_vacuum_result.md` | 路線 2：四目錄節點核心真空 3.43σ | 🟢 |
 | `docs/06_desi_inner_grid_gaussian.md` | 路線 2 精化：inner grid + Gaussian/exact p，Fisher5 5.153σ | 🟢 |
 | `docs/07_frustration_edge_and_lowenergy.md` | 路線 3 補完：32 阻挫邊預言檢驗（🔴 否證）+ 低能段避開 p=0.009 | 🔴/🟡 |
+| `docs/08_script_chain_audit.md` | 全鏈審計（2026-11-07）：28 支 script 盤點 / 2 項統計構造撤回 / Fisher4 LEE | 🔴 |
 | `SESSION_START.md` | 起手式 + 交接（下一 session 起點） | 🟢 |
 | `final_result.md` | 結論摘要（RESULT_TEMPLATE 格式） | 🟢 |
 | `scripts/01-21` | 能量尺度 / GZK / 各向異性 / LSS / 偏振 / 盲測 21 支 | 🟢（歷史，重驗見 P5 scripts/10-16） |
@@ -25,7 +26,9 @@ GZK = Nyquist 天花板（2.18%）、Oh-My-God 上限（1.08%）、Auger 各向�
 | `scripts/24-25` | 路線 3 補完（阻挫邊 MC null + 條件化三分區判決）| 🟢 |
 | `scripts/26` | look-elsewhere family-max 校正（LEE）| 🟢 |
 | `scripts/27` | RA 曝光 null 硬化（平坦度 + 實證-RA 對照）| 🟢 |
-| `data/` | Auger 目錄 + 掃描輸出（25 份 json/csv） | 🟢 |
+| `scripts/28` | closeout 一致性核對（21/21 PASS）| 🟢 |
+| `scripts/29-31` | 審計：鏈盤點 / 星系團真空離線重算+LEE / 聯合檢驗重推 | 🟢 |
+| `data/` | Auger 目錄 + 掃描輸出（**29 份** json/csv/txt） | 🟢 |
 
 ## 依賴
 
