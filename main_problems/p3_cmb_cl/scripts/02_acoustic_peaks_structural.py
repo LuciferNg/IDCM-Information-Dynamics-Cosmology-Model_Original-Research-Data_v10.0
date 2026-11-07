@@ -5,7 +5,7 @@ IDCM CMB 全光譜 C_ℓ — 首個結構推導
 從 K_Chain 44-mode 離散譜推導聲學峰位置
 
 方法（第一原理）：
-1. CMB = SYNC 底噪 (T=2.7284K 已閉合)
+1. CMB = SYNC 底噪 (T=2.7283K, dev 0.104% vs 2.72548K — 2026-11-07 修正)
 2. C_ℓ 係角度譜: ℓ ↔ 角尺度 ↔ K_Chain 駐波模式投影
 3. 聲學峰位置 = K_Chain 模式密度嘅結構位置
 4. 低 ℓ 異常 = Fibonacci dodecahedron 投影 (60°)
@@ -170,7 +170,7 @@ print("-" * 72)
 # 用 λ_sync: ℓ_sync = 2π(R_H/2)/λ_sync = πR_H/λ_sync = π×4129.94/294.88 = 44.0!
 # ℓ_sync = π × R_H/λ_sync = π × 14.004 = 44.0 ✅
 # 
-# 即係: SYNC 模式 (λ_sync) 投影到天球 → ℓ = 44 (2N_d)
+# 即係: SYNC 模式 (λ_sync) 投影到天球 → ℓ = 44 (= N_d; 2N_d=88 係 2π 全圈投影)
 # 咁 ℓ₁ = 220 = 5 × 44 = 5 × ℓ_sync? 
 # 即係第一峰 = 5 階 SYNC 諧波!
 # 
@@ -179,7 +179,7 @@ print("-" * 72)
 # 
 # 或者: ℓ₁ = 5N_d = 220 巧合?
 
-print(f"ℓ_sync = π×R_H/λ_sync = {math.pi*R_H/lambda_sync:.2f} ≈ 44 = 2N_d ✅")
+print(f"ℓ_sync = π×R_H/λ_sync = {math.pi*R_H/lambda_sync:.2f} ≈ 44 = N_d ✅")
 print(f"ℓ₁ = 220 = 5 × 44 = 5 × ℓ_sync?")
 print(f"  → 5 係? Fibonacci F₅ = 5 ✅")
 print(f"  220.1/44 = {220.1/44:.3f} → 誤差 {(220.1-220)/220*100:.2f}%")
@@ -274,7 +274,7 @@ print("狀態: 🟡 概念 — 需要模擬")
 print("\n" + "=" * 72)
 print("總結")
 print("=" * 72)
-print(f"ℓ_sync = πR_H/λ_sync = 44 = 2N_d ✅ (結構)")
+print(f"ℓ_sync = πR_H/λ_sync = 44 = N_d ✅ (結構; 2π 全圈 = 88 = 2N_d)")
 print(f"ℓ₁ = 220 ≈ 5×44 (F₅=5, 誤差 {(220.1-220)/220*100:.2f}%)")
 print(f"ℓ_A(fit) = {l_A_fit:.1f} ≈ 2CY₃+M = 301 (候選)")
 print(f"低 ℓ: 60° dodecahedron 投影 → quadrupole 抑制 (概念)")

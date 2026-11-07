@@ -148,7 +148,10 @@ check("差異定讞表完整 (5 項已分類)", len(DIFFS) == 5, "")
 print("\n" + "=" * 78)
 print("L3 登記面覆蓋 (register)")
 print("=" * 78)
-reg_path = f'{ROOT}/problem_register/register.jsonl'
+# register 係跨版本共用 ledger，位於 IDCM-Original/problem_register/（唔在 version repo 內）
+_cands = ['/home/wsl/Projects/IDCM-Original/problem_register/register.jsonl',
+          f'{ROOT}/problem_register/register.jsonl']
+reg_path = next((c for c in _cands if os.path.isfile(c)), _cands[0])
 notes = []
 if os.path.isfile(reg_path):
     for line in open(reg_path, encoding='utf-8'):

@@ -5,7 +5,7 @@ IDCM P3 CMB C_ℓ — 獨立審計（audit）
 T1 独立重验：零 import 原推導 script，由第一原理（結構常數 + 文獻值）重算所有 headline 數字。
 
 覆蓋：
-  A. ℓ_sync = π·R_H/λ_sync = 44 = 2N_d
+  A. ℓ_sync = π·R_H/λ_sync = 44 = N_d
   B. ℓ_A = 2·CY₃ + M = 301 vs Planck 100θ* → ℓ_A = π/θ* = 301.76 (0.25%)
   C. 峰序列公式 ℓ_m = 44·(M−C(9−m,2)) + ((m−1)·(L₅−L₀) mod F₅²)  → 220/537/810/1014
   D. CAMB raw 峰獨立生成同對比 (m=1..4)
@@ -66,7 +66,7 @@ print("P3 CMB C_ℓ 獨立審計 — 第一原理重算 (2026-10-20)")
 print("=" * 74)
 
 # ---------- A. ℓ_sync ----------
-print("\n[A] ℓ_sync = 2N_d")
+print("\n[A] ℓ_sync = N_d")
 l_sync = math.pi * RH / LAMBDA_SYNC
 chk("ℓ_sync = πR_H/λ_sync ≈ 44", l_sync, 44.0, tol_abs=0.05)
 

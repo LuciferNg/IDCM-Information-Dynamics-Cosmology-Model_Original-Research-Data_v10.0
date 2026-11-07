@@ -1,0 +1,166 @@
+==============================================================================
+1. 結構常數（第一原理）
+==============================================================================
+  φ = 1.6180339887498948482
+  N_d = 44, M = 33, CY₃ = h11+h21 = 134, T_Pl = 141678400000000000000000000000000.0
+
+==============================================================================
+2. 缺陷 1 — ℓ_sync = πR_H/λ_sync 嘅結構標籤
+==============================================================================
+  ℓ_sync = π × 4129.94 / 294.88 = 43.99955631
+  ℓ_sync / N_d   = 0.9999899161
+  ℓ_sync / (2N_d) = 0.499994958
+  2π 投影 (全圈): 2π·R_H/λ_sync = 87.999113 = 2N_d = 88
+  [PASS] ℓ_sync 數值 = 44.0 (0.1%) 43.999556
+  [PASS] ℓ_sync / N_d = 1 ⟹ 結構標籤係 N_d（非 2N_d） 0.99998992
+  [PASS] ℓ_sync ≠ 2N_d（2N_d=88，差 2 倍） |44−88| = 44
+  ⟹ O83 指控成立: 原文「= 2N_d」係錯標籤; 正解 ℓ_sync = N_d = 44
+     且 λ_sync ≡ L_ring/88 = πR_H/44 ⟹ ℓ_sync = πR_H/λ_sync = 44 係定義恆等（同義反覆，非獨立預言）
+
+==============================================================================
+3. 缺陷 2 — T_CMB = 2·T_Pl·exp(-74)·(CY₃/10²)·(1-φ⁻⁹)
+==============================================================================
+  exp(-74)   = 7.28129017832e-33
+  φ⁻⁹        = 0.0131556174964248
+  1−φ⁻⁹      = 0.986844382503575
+  T_pred     = 2.72832090143 K
+  T_obs      = 2.72548 K
+  dev        = 0.001042349027 = 0.1042349 %
+  預言自身不確定度（主導 = T_Pl 2.4e-5 相對）: 0.002 %
+  ⟹ dev/預言不確定度 = 52.1175
+  [PASS] T_pred = 2.72832 K (4 位 2.7283) 2.7283209
+  [PASS] 原文 2.7284 係錯值 (第 5 位起) |2.7283209 − 2.7284| = 7.90986e-5
+  [PASS] dev = 0.104235% (唔係 0.01%) 0.1042349%
+  [PASS] 原文 0.01% 錯約 10× ratio 10.423×
+  ⟹ O83 指控成立: 值應 2.7283 (非 2.7284); dev = 0.104% (非 0.01%)
+     ⚠️ 精度分級: dev 0.104% 仍 ≪ 1%，屬「量級一致」而非「精確閉合」;
+        0.104% / 0.0024% (預言自身不確定度) = 43× ⟹ 偏差顯著，唔可以叫 0.1% 精確閉合
+
+==============================================================================
+4. P3 全域殘留掃描
+==============================================================================
+
+  【2N_d 錯標籤】71 處
+    final_result.md:6  CMB 聲學峰位置由 K_Chain/K_Tree 結構公式閉合，零自由參數：ℓ_m = 44·(M−C(9−m,2)) + ((m−1)(L₅−L₀) mod F₅²) → 220/537/810/
+    final_result.md:9  - ℓ_sync = π·R_H/λ_sync = 44 = 2N_d ✅（結構）
+    final_result.md:28  受影響行：L6/L9 (2N_d)
+    final_result.md:30  ### 更正 1：ℓ_sync 結構標籤 — 「= 2N_d」係錯
+    final_result.md:33  N_d = 44 ⟹ 2N_d = 88
+    final_result.md:34  ℓ_sync = πR_H/λ_sync = π×4129.94/294.88 = 43.999556 = N_d  (非 2N_d)
+    final_result.md:35  2π 全圈投影 = 2πR_H/λ_sync = 87.999113 = 88 = 2N_d   ← 兩者係唔同量，原文混淆
+    final_result.md:59  · ℓ_sync 標籤：「= 2N_d」→ **N_d**（ℓ_sync = 43.9996；2N_d = 88 係 2π 全圈）
+    SESSION_START.md:73  | H1/H5 | ℓ_sync = 2N_d 標籤錯 | ✅ 成立（ℓ_sync = 43.9996 = **N_d**；2N_d = 88 係 2π 全圈） |
+    01_problem_record.md:159  ### 更正 1：ℓ_sync 結構標籤 — 「= 2N_d」係錯
+    01_problem_record.md:162  N_d = 44 ⟹ 2N_d = 88
+    01_problem_record.md:163  ℓ_sync = πR_H/λ_sync = π×4129.94/294.88 = 43.999556 = N_d  (非 2N_d)
+    01_problem_record.md:164  2π 全圈投影 = 2πR_H/λ_sync = 87.999113 = 88 = 2N_d   ← 兩者係唔同量，原文混淆
+    README.md:9  **閉合鏈**：ℓ_sync=44=2N_d（純結構）→ ℓ_A=2·CY₃+M=301（0.25% vs Planck 301.76）→
+    README.md:34  受影響行：L9 (2N_d)
+    README.md:36  ### 更正 1：ℓ_sync 結構標籤 — 「= 2N_d」係錯
+    README.md:39  N_d = 44 ⟹ 2N_d = 88
+    README.md:40  ℓ_sync = πR_H/λ_sync = π×4129.94/294.88 = 43.999556 = N_d  (非 2N_d)
+    README.md:41  2π 全圈投影 = 2πR_H/λ_sync = 87.999113 = 88 = 2N_d   ← 兩者係唔同量，原文混淆
+    docs/04_peak_sequence.md:24  | 44 | 2N_d | K_Chain | 基本角頻率 ℓ_sync = πR_H/λ_sync |
+    docs/04_peak_sequence.md:90  44 = 2N_d = πR_H/λ_sync   (基本角頻率, 已閉合)
+    docs/04_peak_sequence.md:124  | 基本尺度 | 聲學視界 r_s (擬合) | **ℓ_sync = 2N_d = 44 (結構)** |
+    docs/04_peak_sequence.md:160  受影響行：L24/L90/L124 (2N_d)
+    docs/04_peak_sequence.md:162  ### 更正 1：ℓ_sync 結構標籤 — 「= 2N_d」係錯
+    docs/04_peak_sequence.md:165  N_d = 44 ⟹ 2N_d = 88
+    docs/04_peak_sequence.md:166  ℓ_sync = πR_H/λ_sync = π×4129.94/294.88 = 43.999556 = N_d  (非 2N_d)
+    docs/04_peak_sequence.md:167  2π 全圈投影 = 2πR_H/λ_sync = 87.999113 = 88 = 2N_d   ← 兩者係唔同量，原文混淆
+    docs/14_o83_handoff_adjudication.md:14  | H1 | 2026-10-23T13:16:30 | handed_off | 標籤錯：P3 自訂 N_d=44 ⟹ 「ℓ_sync = 2N_d = 44」內部矛盾（2N_d=88）；正解 ℓ_
+    docs/14_o83_handoff_adjudication.md:33  N_d = 44 ⟹ 2N_d = 88
+    docs/14_o83_handoff_adjudication.md:34  ℓ_sync = π × 4129.94 / 294.88 = 43.999556        = N_d      (非 2N_d)
+    docs/14_o83_handoff_adjudication.md:35  2π 全圈投影 = 2π·R_H/λ_sync     = 87.999113      = 2N_d     ← 原文混淆兩者
+    docs/14_o83_handoff_adjudication.md:39  - ✅ **O83 對**，原文「ℓ_sync = 2N_d = 44」係錯標籤
+    docs/14_o83_handoff_adjudication.md:121  - `scripts/02:91` `ℓ_sync = π/θ = 2πR_H/λ_sync = 88 ← 88 = 2N_d!` —— 此處 88 = 2N_d **正確**（2π 全圈）
+    docs/14_o83_handoff_adjudication.md:122  - `scripts/02:86` 探索註釋（`2×N_d?` 假設檢驗過程）
+    docs/14_o83_handoff_adjudication.md:130  | **P4** `p4_cmb_cold_spot` | `01_problem_record:82`（T_CMB 2.7284）、`:88`（ℓ_sync=2N_d）、`docs/03:66,69
+    docs/14_o83_handoff_adjudication.md:131  | **P10** `p10_ktree_structure` | `docs/04:94`（ℓ_sync=2N_d）、`:119`（T_CMB 2.7284, dev 0.107%） | 標籤錯；d
+    docs/14_o83_handoff_adjudication.md:132  | **O32** `o32_galaxy_rotation` | `scripts/01:74` 註釋（ℓ_sync=44=2N_d） | 純註釋，無計算依賴 | `handoff` → O32 |
+    docs/03_first_results.md:27  ### 2.1 ℓ_sync = 2N_d = 44 — 結構確認 ✅
+    docs/03_first_results.md:30  ℓ_sync = π × R_H/λ_sync = π × 4129.94/294.88 = 44.0 = 2N_d
+    docs/03_first_results.md:97  | ℓ₁ | r_s/D_A 擬合 | **5×ℓ_sync = 5F₅×2N_d (0.05%)** |
+    docs/03_first_results.md:134  受影響行：L17 (T_CMB), L27/L30/L97 (2N_d)
+    docs/03_first_results.md:136  ### 更正 1：ℓ_sync 結構標籤 — 「= 2N_d」係錯
+    docs/03_first_results.md:139  N_d = 44 ⟹ 2N_d = 88
+    docs/03_first_results.md:140  ℓ_sync = πR_H/λ_sync = π×4129.94/294.88 = 43.999556 = N_d  (非 2N_d)
+    docs/03_first_results.md:141  2π 全圈投影 = 2πR_H/λ_sync = 87.999113 = 88 = 2N_d   ← 兩者係唔同量，原文混淆
+    docs/06_complete_record.md:46  ### 2.1 ℓ_sync = 2N_d = 44（🟢 結構確認）
+    docs/06_complete_record.md:49  ℓ_sync = π × R_H/λ_sync = π × 4129.94/294.88 = 44.0 = 2N_d
+    docs/06_complete_record.md:69  | 44 | 2N_d | K_Chain | 基本角頻率 |
+    docs/06_complete_record.md:239  受影響行：L25 (T_CMB), L46/L49/L69 (2N_d)
+    docs/06_complete_record.md:241  ### 更正 1：ℓ_sync 結構標籤 — 「= 2N_d」係錯
+    docs/06_complete_record.md:244  N_d = 44 ⟹ 2N_d = 88
+    docs/06_complete_record.md:245  ℓ_sync = πR_H/λ_sync = π×4129.94/294.88 = 43.999556 = N_d  (非 2N_d)
+    docs/06_complete_record.md:246  2π 全圈投影 = 2πR_H/λ_sync = 87.999113 = 88 = 2N_d   ← 兩者係唔同量，原文混淆
+    scripts/AUDIT_D_o83_handoff.py:7  缺陷 1 (O83 13:16 / 18:42): ℓ_sync = 2N_d = 44 內部矛盾
+    scripts/AUDIT_D_o83_handoff.py:8  P3 原文: ℓ_sync = πR_H/λ_sync = 44.0 = 2N_d
+    scripts/AUDIT_D_o83_handoff.py:9  若 N_d = 44 ⟹ 2N_d = 88 ≠ 44
+    scripts/AUDIT_D_o83_handoff.py:10  本審計: 由定義獨立算 ℓ_sync，判定其結構標籤應為 N_d 抑或 2N_d
+    scripts/AUDIT_D_o83_handoff.py:16  另掃: P3 全文檔之殘留命中（2N_d / 2.7284 / 0.01%）
+    scripts/AUDIT_D_o83_handoff.py:71  print(f"  ℓ_sync / (2N_d) = {mp.nstr(l_sync/(2*Nd), 10)}")
+    scripts/AUDIT_D_o83_handoff.py:72  print(f"  2π 投影 (全圈): 2π·R_H/λ_sync = {mp.nstr(2*mp.pi*RH/lam_sync, 8)} = 2N_d = 88")
+    scripts/AUDIT_D_o83_handoff.py:75  check("ℓ_sync / N_d = 1 ⟹ 結構標籤係 N_d（非 2N_d）",
+    scripts/AUDIT_D_o83_handoff.py:77  check("ℓ_sync ≠ 2N_d（2N_d=88，差 2 倍）", abs(l_sync - 2*Nd) > 40,
+    scripts/AUDIT_D_o83_handoff.py:79  print("  ⟹ O83 指控成立: 原文「= 2N_d」係錯標籤; 正解 ℓ_sync = N_d = 44")
+    scripts/AUDIT_D_o83_handoff.py:119  "2N_d 錯標籤": re.compile(r'2N_d|2×N_d'),
+    scripts/AUDIT_D_o83_handoff.py:147  for rel, ln, s in hits["2N_d 錯標籤"]:
+    scripts/AUDIT_D_o83_handoff.py:149  legit.append((rel, ln, "ℓ=88 全圈 = 2N_d 正確 / 探索註釋"))
+    scripts/AUDIT_D_o83_handoff.py:156  f"2N_d {len(hits['2N_d 錯標籤'])} / 2.7284 {len(hits['T_CMB 值 2.7284'])} / 0.01% {len(hits['dev 0.01%']
+    scripts/02_acoustic_peaks_structural.py:86  # ℓ_A = 2×CY₃ + 2×M - 2×N_d? = 268+66-88 = 246 ✗
+    scripts/02_acoustic_peaks_structural.py:91  # ℓ_sync = π/θ = 2πR_H/λ_sync = 88 ← 88 = 2N_d!
+    scripts/02_acoustic_peaks_structural.py:173  # 即係: SYNC 模式 (λ_sync) 投影到天球 → ℓ = 44 (= N_d; 2N_d=88 係 2π 全圈投影)
+    scripts/02_acoustic_peaks_structural.py:277  print(f"ℓ_sync = πR_H/λ_sync = 44 = N_d ✅ (結構; 2π 全圈 = 88 = 2N_d)")
+
+  【T_CMB 值 2.7284】21 處
+    final_result.md:60  · T_CMB：2.7284 → **2.728320901 K**；dev 0.01% → **0.104235%**（屬量級一致，非精確閉合）
+    01_problem_record.md:12  - **CMB 存在已經解決** — T_CMB = 2×T_Pl×exp(-74)×(CY₃/10²)×(1-φ⁻⁹) = 2.7284 K (0.01% ✅)
+    01_problem_record.md:45  - T_CMB = 2.7284 K 已閉合（SYNC 底噪）— 幅度問題已解決
+    01_problem_record.md:90  T_CMB = 2×T_Pl×exp(-74)×(CY₃/10²)×(1-φ⁻⁹) = 2.7284 K ✅
+    01_problem_record.md:149  *前置：CMB 存在已閉合 (T=2.7284K, SYNC 底噪)。C_ℓ 精細結構 = 本項目目標。*
+    01_problem_record.md:177  原文 2.7284  → 第 5 位起錯
+    docs/14_o83_handoff_adjudication.md:15  | H2 | 2026-10-23T13:19:56 | handed_off | T_CMB 百分比錯約 10×：實算 dev=0.104%（2.7283 vs 觀測 2.72548），公式值 2.
+    docs/14_o83_handoff_adjudication.md:51  = 2.728320901 K                 （原文 2.7284 → 第 5 位起錯）
+    docs/14_o83_handoff_adjudication.md:130  | **P4** `p4_cmb_cold_spot` | `01_problem_record:82`（T_CMB 2.7284）、`:88`（ℓ_sync=2N_d）、`docs/03:66,69
+    docs/14_o83_handoff_adjudication.md:131  | **P10** `p10_ktree_structure` | `docs/04:94`（ℓ_sync=2N_d）、`:119`（T_CMB 2.7284, dev 0.107%） | 標籤錯；d
+    docs/03_first_results.md:17  **T_CMB = 2×T_Pl×exp(-74)×(CY₃/10²)×(1-φ⁻⁹) = 2.7284 K (0.01%)**
+    docs/03_first_results.md:154  原文 2.7284  → 第 5 位起錯
+    docs/06_complete_record.md:25  | H1 | CMB **存在已解決** — T_CMB = 2×T_Pl×exp(-74)×(CY₃/10²)×(1-φ⁻⁹) = 2.7284 K (0.01%) | 已閉合 |
+    docs/06_complete_record.md:259  原文 2.7284  → 第 5 位起錯
+    scripts/AUDIT_D_o83_handoff.py:13  P3 原文: T_CMB = 2×T_Pl×exp(-74)×(CY₃/10²)×(1-φ⁻⁹) = 2.7284 K (0.01%)
+    scripts/AUDIT_D_o83_handoff.py:16  另掃: P3 全文檔之殘留命中（2N_d / 2.7284 / 0.01%）
+    scripts/AUDIT_D_o83_handoff.py:102  check("原文 2.7284 係錯值 (第 5 位起)", abs(T_pred - mp.mpf('2.7284')) > 5e-5,
+    scripts/AUDIT_D_o83_handoff.py:103  f"|{mp.nstr(T_pred, 9)} − 2.7284| = {mp.nstr(abs(T_pred-mp.mpf('2.7284')), 6)}")
+    scripts/AUDIT_D_o83_handoff.py:108  print("  ⟹ O83 指控成立: 值應 2.7283 (非 2.7284); dev = 0.104% (非 0.01%)")
+    scripts/AUDIT_D_o83_handoff.py:120  "T_CMB 值 2.7284": re.compile(r'2\.7284'),
+    scripts/AUDIT_D_o83_handoff.py:156  f"2N_d {len(hits['2N_d 錯標籤'])} / 2.7284 {len(hits['T_CMB 值 2.7284'])} / 0.01% {len(hits['dev 0.01%']
+
+  【dev 0.01%】17 處
+    final_result.md:60  · T_CMB：2.7284 → **2.728320901 K**；dev 0.01% → **0.104235%**（屬量級一致，非精確閉合）
+    SESSION_START.md:74  | H2/H6 | T_CMB 值/百分比 | ✅ 成立（2.728320901 K；dev **0.104235%** 非 0.01%；屬量級一致非精確閉合） |
+    01_problem_record.md:12  - **CMB 存在已經解決** — T_CMB = 2×T_Pl×exp(-74)×(CY₃/10²)×(1-φ⁻⁹) = 2.7284 K (0.01% ✅)
+    01_problem_record.md:178  dev vs 觀測 2.72548 K = 0.104235 %      （原文 0.01%，錯 10.4×）
+    docs/14_o83_handoff_adjudication.md:52  dev = (2.728320901 − 2.72548)/2.72548 = 0.1042349 %   （原文 0.01% → 錯 10.4×）
+    docs/14_o83_handoff_adjudication.md:59  dev/預言不確定度 = 43× 屬顯著偏差，原文標 ✅ 及「0.01%」皆須撤回
+    docs/03_first_results.md:17  **T_CMB = 2×T_Pl×exp(-74)×(CY₃/10²)×(1-φ⁻⁹) = 2.7284 K (0.01%)**
+    docs/03_first_results.md:155  dev vs 觀測 2.72548 K = 0.104235 %      （原文 0.01%，錯 10.4×）
+    docs/06_complete_record.md:25  | H1 | CMB **存在已解決** — T_CMB = 2×T_Pl×exp(-74)×(CY₃/10²)×(1-φ⁻⁹) = 2.7284 K (0.01%) | 已閉合 |
+    docs/06_complete_record.md:260  dev vs 觀測 2.72548 K = 0.104235 %      （原文 0.01%，錯 10.4×）
+    scripts/AUDIT_D_o83_handoff.py:13  P3 原文: T_CMB = 2×T_Pl×exp(-74)×(CY₃/10²)×(1-φ⁻⁹) = 2.7284 K (0.01%)
+    scripts/AUDIT_D_o83_handoff.py:16  另掃: P3 全文檔之殘留命中（2N_d / 2.7284 / 0.01%）
+    scripts/AUDIT_D_o83_handoff.py:104  check("dev = 0.104235% (唔係 0.01%)", abs(dev*100 - mp.mpf('0.104235')) < 5e-4,
+    scripts/AUDIT_D_o83_handoff.py:106  check("原文 0.01% 錯約 10×", abs(dev*100/mp.mpf('0.01') - mp.mpf('10.4')) < 0.2,
+    scripts/AUDIT_D_o83_handoff.py:108  print("  ⟹ O83 指控成立: 值應 2.7283 (非 2.7284); dev = 0.104% (非 0.01%)")
+    scripts/AUDIT_D_o83_handoff.py:121  "dev 0.01%": re.compile(r'0\.01%'),
+    scripts/AUDIT_D_o83_handoff.py:156  f"2N_d {len(hits['2N_d 錯標籤'])} / 2.7284 {len(hits['T_CMB 值 2.7284'])} / 0.01% {len(hits['dev 0.01%']
+
+  分類:
+    合法/待核: ('docs/04_peak_sequence.md', 24, '? 需人工核')
+    合法/待核: ('scripts/02_acoustic_peaks_structural.py', 86, 'ℓ=88 全圈 = 2N_d 正確 / 探索註釋')
+    合法/待核: ('scripts/02_acoustic_peaks_structural.py', 91, 'ℓ=88 全圈 = 2N_d 正確 / 探索註釋')
+  [PASS] 殘留掃描完成（命中數已列） 2N_d 71 / 2.7284 21 / 0.01% 17
+
+==============================================================================
+AUDIT-D SUMMARY: 8 PASS / 0 FAIL / 8 total
+==============================================================================
