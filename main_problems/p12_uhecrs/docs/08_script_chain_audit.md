@@ -135,6 +135,7 @@ script 28–31 未在 README 表列；docs/03 §4.3 未指向 31；docs/05 未�
 | P12 docs/07 §5 | 提及 3.99σ「另一統計量」 | 需註明已撤回 | append 附註 |
 | P12 四檔 | 3.43σ / 3.99σ / 2.66σ | 同上 | 附註 + 狀態行 |
 | **P5 crystal_stress**（docs/04、final_result、SESSION_START、docs/06） | 2.66σ / 3.99σ / 3.43σ | 同源錯誤 | **register handoff（唔改 P5）** |
+| **P11 little_red_dots**（records/02 LRD 記錄，兩處「3.43σ 🟢」+「雙重對稱 3.5σ+」） | 星系團真空 3.43σ | LEE 後 2.33σ | **register handoff（唔改 P11）** |
 | O7 / O110 / O121 / O173 | 機制／數值輸入 | 無論文數字依賴 2.66/3.99/3.43 | register 回覆交付 |
 | 其他 O（O83 等） | 無直接引用 | 無 | — |
 
