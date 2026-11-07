@@ -1,7 +1,7 @@
 ====================================================================================
 24 — O2 文檔數字漂移 / 引用斷鏈守衛
 ====================================================================================
-producer 輸出解析：86 個數值 key
+producer 輸出解析：90 個數值 key
 [PASS] 10_prereg_h5_wall_node.md:spec hash 前16 含 18d78f31840cbb66
 [PASS] 10_prereg_h5_wall_node.md:MC seed 含 20261107
 [PASS] 10_prereg_h5_wall_node.md:MC N 含 100000
@@ -16,6 +16,15 @@ producer 輸出解析：86 個數值 key
 [PASS] 20_prereg_chirality_null.md:chirality spec hash 前16 含 2b6b3d0ed6a4bdfa
 [PASS] 20_prereg_chirality_null.md:MC N 含 200
 [PASS] 20_prereg_chirality_null.md:MC seed 含 20261110
+[PASS] 22_prereg_single_scale.md:single-scale v1 hash 前16 含 3385c4534ad5667d
+[PASS] 22_prereg_single_scale.md:single-scale v2 結構值 hash 前16 含 6c4aba967fc1d733
+[PASS] 22_prereg_single_scale.md:MC N 含 300
+[PASS] 22_prereg_single_scale.md:v1 MC seed 含 20261111
+[PASS] 22_prereg_single_scale.md:v2 MC seed 含 20261112
+[PASS] 24_script_doc_registry.md:登記表腳本數 含 腳本 **36** 支
+[PASS] 24_script_doc_registry.md:登記表產物數 含 產物 **36** 個
+[PASS] README.md:README 狀態文字 含 部分閉合
+[PASS] README.md:README 腳本範圍 含 scripts/01
 [PASS] 07_grf_sigma_ceiling.md:σ_node = 42.21
 [PASS] 07_grf_sigma_ceiling.md:GRF null SD = 9.19
 [PASS] 07_grf_sigma_ceiling.md:GRF z = 2.24
@@ -66,13 +75,17 @@ producer 輸出解析：86 個數值 key
 [PASS] 19_prereg_ladder_result.md:p_ladder = 0.64
 [PASS] 19_prereg_ladder_result.md:D4 obs = 0.699
 [PASS] 19_prereg_ladder_result.md:D4 null mean = 0.6663
+[PASS] 23_prereg_single_scale_result.md:p₅ = 0.0
+[PASS] 23_prereg_single_scale_result.md:d₅ obs = 0.0002178501
+[PASS] 23_prereg_single_scale_result.md:GRF min = 0.053
+[PASS] 23_prereg_single_scale_result.md:GRF mean = 6.597
 
 S 類 stale 掃描：未標註 0 處
 
-L 類 引用掃描：65 個引用（其中 13 個解析到上游/跨 O），斷鏈 0
+L 類 引用掃描：85 個引用（其中 13 個解析到上游/跨 O），斷鏈 0
 
-覆蓋率：全部 md 22 份 ｜ L3 7 ｜ drift 15 ｜ **未覆蓋 0**
+覆蓋率：全部 md 26 份 ｜ L3 7 ｜ drift 19 ｜ **未覆蓋 0**
 
 ====================================================================================
-DRIFT GUARD: claims 64/64 ｜ stale 未標註 0 ｜ 斷鏈 0 ｜ 未覆蓋 md 0 ⟹ ✅ PASS
+DRIFT GUARD: claims 77/77 ｜ stale 未標註 0 ｜ 斷鏈 0 ｜ 未覆蓋 md 0 ⟹ ✅ PASS
 ====================================================================================

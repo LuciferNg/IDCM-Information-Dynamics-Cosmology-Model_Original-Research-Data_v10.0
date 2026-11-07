@@ -150,6 +150,9 @@ READONLY_INPUTS = {
     '27_frame_joint_null.py': {'a5_nodes.txt', 'anchored_coloring.txt', 'prereg_frame_joint_spec.txt'},
     '28_ladder_null.py': {'prereg_ladder_spec_v2.txt'},
     '29_chirality_null.py': {'a5_nodes.txt', 'anchored_coloring.txt', 'prereg_chirality_spec.txt'},
+    '30_single_scale_null.py': {'prereg_single_scale_spec.txt'},
+    '31_registry_check.py': set(),
+    '32_single_scale_struct.py': {'prereg_single_scale_struct_spec.txt'},
 }
 produced = {}
 for p in disk:
@@ -167,7 +170,8 @@ VOIDED_ARTIFACTS = {
 }
 # ★ 2026-11-06: 凍結工件（由預註冊凍結步驟寫出，非由腳本產生）— 豁免孤兒判定
 FROZEN_ARTIFACTS = {'prereg_h5_spec.txt', 'prereg_frame_joint_spec.txt',
-                    'prereg_ladder_spec.txt', 'prereg_ladder_spec_v2.txt', 'prereg_chirality_spec.txt'}
+                    'prereg_ladder_spec.txt', 'prereg_ladder_spec_v2.txt', 'prereg_chirality_spec.txt',
+                    'prereg_single_scale_spec.txt', 'prereg_single_scale_struct_spec.txt'}
 orphan = sorted(data_txt - set(produced) - VOIDED_ARTIFACTS - FROZEN_ARTIFACTS)
 chk('A4a 每個 data/*.txt 有 producer', not orphan,
     f'孤兒 {orphan[:4]} | 豁免：作廢 {len(VOIDED_ARTIFACTS & data_txt)} + 凍結 {len(FROZEN_ARTIFACTS & data_txt)}')
@@ -278,6 +282,22 @@ for p in glob.glob(os.path.join(SCRIPTS, '*.py')):
     for kw in ('or True', 'if True:', 'and True'):
         if kw in t: taut.append((os.path.basename(p), kw))
 chk('A10 零恆真條件', not taut, f'{taut[:3]}')
+
+# ══ A17 三向對賬閘（腳本孤兒 / 產物無記錄 / README 存在，2026-11-06）══
+_S = sorted(os.path.basename(p) for p in glob.glob(os.path.join(SCRIPTS, '*.py')))
+_D = sorted(os.path.basename(p) for p in glob.glob(os.path.join(DATA, '*.txt'))
+            + glob.glob(os.path.join(DATA, '*.json')))
+_MD = [open(p, encoding='utf-8', errors='ignore').read()
+       for p in glob.glob(os.path.join(BASE, '*.md')) + glob.glob(os.path.join(BASE, 'docs', '*.md'))
+       if os.path.basename(p) != '24_script_doc_registry.md']   # 登記表不計入已記錄分母（否則自我循環）
+_BLOB = '\n'.join(_MD)
+_orph_s = [s for s in _S if (s[:-3] not in _BLOB and s not in _BLOB)]
+_orph_d = [d for d in _D if d not in _BLOB]
+chk('A17a 腳本零孤兒（每支至少被一份 md 提及）', not _orph_s, f'{len(_S)} 支，孤兒 {len(_orph_s)} {_orph_s[:4]}')
+chk('A17b 產物零無記錄（每個 txt/json 至少被一份 md 提及）', not _orph_d, f'{len(_D)} 個，無記錄 {len(_orph_d)} {_orph_d[:4]}')
+chk('A17c README.md 存在且非空', os.path.exists(os.path.join(BASE, 'README.md'))
+    and os.path.getsize(os.path.join(BASE, 'README.md')) > 500, 'README.md')
+chk('A17d 三向對賬表已生成（docs/24）', os.path.exists(os.path.join(BASE, 'docs', '24_script_doc_registry.md')), 'docs/24')
 
 # ══ 總結 ══
 print('\n' + '=' * 78)

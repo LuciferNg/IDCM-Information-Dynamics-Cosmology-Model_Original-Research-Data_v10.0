@@ -158,3 +158,22 @@ audit 0 FAIL / 0 WARN ×2 IDENTICAL ｜ selftest 注入全咬
 
 上方 prompt 之 5 個步驟（01–05）早已完成並擴展至 25 支腳本；**啟動 prompt 只作歷史記錄**，
 新 session 請以 `docs/14_open_problems.md` + `final_result.md` 為入口。
+
+---
+
+## 現況（2026-11-06 夜 · 第五／六輪後）
+
+```
+四族判定：位置 🔴（譜旋轉不變）｜節點 🔴（p_joint 0.360）｜手性 🔴（p_chi 0.255）｜振幅 🔴（p_ladder 0.64）
+殘餘唯一未決：單尺度 F₅ ↔ M(3.0°)
+  v1（目標=L2 登記值 150.20, seed 20261111）：p₅ = 0/300 🟢
+  ★ 但 150.20 = 5ε⁵/8·T_CMB 之四捨五入；結構值 = 149.9978 ⟹ d₅ 由 0.0218% 鬆到 0.1130%
+  v2（目標=結構值, 新 seed 20261112）：scripts/32 執行中 ⟹ 判詞以 v2 為準
+四數（截至 §R）：L1 30/30 ID（01–16, 19–30, 32 ＋ l2；09/09b/17/18 排除）｜L2 53 keys
+               ｜L3 15/15｜audit 30 PASS ×2 ID｜drift 64/64 claim、22/22 md
+三向對賬：scripts 34 支全在 scripts/｜孤兒 0（docs/24 登記）｜產物 35 個全部有記錄
+四件套：README.md（新建）｜SESSION_START.md（本段）｜01_problem_record.md（§R）｜final_result.md（已補）
+新腳本：31（三向對賬）、32（結構值單尺度 null）；新文檔：22/23/24
+```
+
+開新 session 時：先讀 `README.md` 檔案表 → `docs/14_open_problems.md`（A2-08/09/10）→ `docs/23`（v2 進度）。

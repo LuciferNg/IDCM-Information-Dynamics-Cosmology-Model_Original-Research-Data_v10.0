@@ -1065,3 +1065,73 @@ D₄^obs = 0.6990｜D₃^obs = 0.2540
 2. **遮蔽不可假設座標系**：Planck 圖 pixel 座標本身係 galactic；`pix2ang` 之 latitude 即 b。
 3. **解析度選擇要先量成本**：nside 1024 × 5 尺度 × N=100 需 6.7 h，nside 512 只需 15 min，而統計量差異 ≤0.9%。
 4. 預註冊修訂必須在**零結果**狀態下做，並在文件中明示「無 p 值」。
+
+---
+
+## §R 第六輪（2026-11-06 夜）：單尺度巧合之生死 + 三向對賬（腳本／文檔／四件套）
+
+### R.1 A2-08 單尺度 null（v1，目標 = L2 登記值 150.20）
+
+```
+預註冊 docs/22（spec_sha256 3…3385c453…）→ scripts/30（N=300, seed=20261111, ×2 byte-identical）
+G2 重現：M(3.0°)=150.17（正典 150.23）｜M(5.0°)=119.89（119.92）✅
+d₅^min,obs = 2.1785e-4（0.0218%）
+GRF：mean 6.597%｜SD 4.072%｜**min 0.053%**｜分位 1/5/50% = 0.193/0.513/6.057%
+p₅ = 0/300 ⟹ 依凍結規則 🟢
+```
+
+### R.2 ★ 目標值來源審核（v1 之 🟢 撤回）
+
+```
+F₅ = 150.20 之結構來源 = 5ε⁵/8·T_CMB（ε=φ⁻¹/4, T=2.72548 K）；實算 = **149.9978 μK**
+⟹ 150.20 係 L2 之四捨五入登記值（L2 check 容差 0.5 μK）
+觀測 d₅：對 150.20 = 0.0218%｜對結構值 = 0.1130%（5.2 倍鬆）
+⟹「0.022%」有相當部分係**登記值捨入巧合**，屬循環 ⟹ v1 之 🟢 不用
+```
+
+### R.3 AMENDMENT v2（凍結後修訂，誠實標記）
+
+```
+docs/22 §七（spec_sha256_v2 = 6c4aba96…）：目標改為結構值 149.9978、**新 seed 20261112**、N=300
+執行 scripts/32_single_scale_struct.py；v1 與 v2 不合併計 p；結論以 v2 為準
+理由為「來源審核」而非「p 值方向」；惟 v1 結果已見 ⟹ v2 獨立 seed 單獨報告
+```
+
+### R.4 三向對賬（用戶要求：腳本全在 scripts／過程與結果入文檔／四件套最新）
+
+```
+① 腳本：34 支全在 scripts/，根目錄與 data/ 之 .py = 0
+② 文檔：文檔→腳本斷鏈 0；孤兒腳本 3（09c_cross_map_fast / l2_independent_verify / l3_doc_crosscheck）
+        ⟹ 已由新檔 docs/24（自動生成三向登記表）逐一登記，孤兒歸零
+        產物 35 個，文檔未提及 10 個 ⟹ 併入 docs/24 產物表
+③ 四件套：
+   · README.md —— **原本不存在**，本輪新建（依 idcm-readme-standards §二：狀態文字、3 欄檔案表、依賴、註冊）
+   · SESSION_START.md —— mtime 停在 11-06 20:05，落後三輪 ⟹ 追加現況段
+   · 01_problem_record.md —— §Q 缺 p_ladder 最終值 ⟹ 本 §R 補齊
+   · final_result.md —— 狀態行仍寫舊框架（F₆ ✅/F₇ 🟡/F₈ 🔴）⟹ 補現況
+④ 新腳本：scripts/31_registry_check.py（三向對賬生成器，rc=1 若孤兒／斷鏈／無記錄產物）
+```
+
+### R.5 方法教訓（本輪）
+
+1. **目標值必須審核出處**：任何「與理論值吻合 x%」之檢定，先問理論值係精確結構值抑或**登記捨入值**；
+   否則 5% 之捨入可以製造 5 倍之「吻合」。
+2. **孤兒腳本與無記錄產物係文檔覆蓋之盲區**：A13 只查 md 分母，唔查 script／data 分子 ⟹ 需獨立登記表。
+3. **README 缺失唔會被任何 audit 閘捉到**（A13 分母只數 docs/*.md ＋ 指定 root md）⟹ 須人手補。
+
+### R.6 工件登記（三向對賬補記：10 個產物之角色）
+
+> 記錄紀律：`docs/24` 之自動登記表**不計入**「已記錄」分母（否則自我循環）⟹ 以下逐個補記。
+
+| 產物 | 生產者 | 角色 |
+|:--|:--|:--|
+| `audit_results.json` | `16_audit_verify.py` | 全套審計結果（PASS/FAIL/WARN 逐行） |
+| `audit_results_selftest.json` | `16_audit_verify.py --selftest` | 自測注入結果（4 注入全咬） |
+| `doc_drift_guard.json` | `24_doc_drift_guard.py` | 漂移守衛摘要（claims/stale/斷鏈/覆蓋） |
+| `l2_independent_verify.json` | `l2_independent_verify.py` | L2 53 keys 獨立重算值 |
+| `l3_doc_crosscheck.json` | `l3_doc_crosscheck.py` | L3 15 claims 逐項結果 |
+| `o2_crosscheck_vs_p4.txt` | `18_crosscheck_coloring_vs_p4.py` | O2 著色 vs P4 正典對照（§F.2 依據） |
+| `o2_true_coloring_stats.txt` | `17_true_orbit_coloring.py` | **作廢工件**（true-orbit 輪，2026-11-04 撤回；保留不刪） |
+| `o2_true_graph.txt` | `17_true_orbit_coloring.py` | 同上（作廢） |
+| `prereg_ladder_spec_v2.txt` | 人工凍結（`docs/18 §七`） | 振幅階梯 AMENDMENT v2 凍結檔（spec_sha256_v2 3d1cb953…） |
+| `prereg_single_scale_struct_spec.txt` | 人工凍結（`docs/22 §七`） | 單尺度結構值 AMENDMENT v2 凍結檔（spec_sha256_v2 6c4aba96…） |

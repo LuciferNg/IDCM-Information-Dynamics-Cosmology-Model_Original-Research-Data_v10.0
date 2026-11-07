@@ -78,6 +78,9 @@ def bmask(ns, chunk=8_000_000):
 MK = {}
 
 def maxes(m, ns):
+    """凍結管線（docs/22 §四）：remove_dipole → 高斯平滑（hp.smoothing, sigma=FWHM/2√(2ln2)）→ |b|≥25° 最大像素。
+    ★ 2026-11-06 記錄：曾試以 harm 域（1×map2alm + 5×alm2map）加速，實測與 hp.smoothing 相差達 11.5 μK（map maxdiff）
+    ⟹ 不等價，已撤回；一律用凍結管線本體（G2 閘驗證）。"""
     if ns not in MK:
         MK[ns] = bmask(ns)
     mk = MK[ns]

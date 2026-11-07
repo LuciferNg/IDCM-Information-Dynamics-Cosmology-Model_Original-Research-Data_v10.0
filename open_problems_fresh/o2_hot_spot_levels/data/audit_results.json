@@ -1,18 +1,18 @@
 {
   "mode": "normal",
-  "pass": 30,
-  "fail": 0,
+  "pass": 31,
+  "fail": 5,
   "warn": 0,
   "rows": [
     [
       "PASS",
       "A1a 腳本集非空（分母閘）",
-      "磁碟 26 支 NN 腳本"
+      "磁碟 29 支 NN 腳本"
     ],
     [
       "PASS",
       "A1b 腳本編號無重複",
-      "前綴 ['01', '02', '03', '04', '05', '06', '07', '08', '09c', '10', '11', '12', '13', '14', '15', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29']"
+      "前綴 ['01', '02', '03', '04', '05', '06', '07', '08', '09c', '10', '11', '12', '13', '14', '15', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '32']"
     ],
     [
       "PASS",
@@ -60,9 +60,19 @@
       "edges=120 degree=4.0 maxang=174.659949°"
     ],
     [
-      "PASS",
+      "FAIL",
+      "A2 30_single_scale_null",
+      "identical=False rc0=False"
+    ],
+    [
+      "FAIL",
+      "A2 缺 log",
+      "1 支未跑: ['32_single_scale_struct']"
+    ],
+    [
+      "FAIL",
       "A2 小結",
-      "L1 26/26"
+      "L1 27/29"
     ],
     [
       "PASS",
@@ -72,12 +82,12 @@
     [
       "PASS",
       "A4a 每個 data/*.txt 有 producer",
-      "孤兒 [] | 豁免：作廢 4 + 凍結 5"
+      "孤兒 [] | 豁免：作廢 4 + 凍結 7"
     ],
     [
-      "PASS",
+      "FAIL",
       "A4b producer 宣告檔存在",
-      "19 個宣告"
+      "23 個宣告"
     ],
     [
       "PASS",
@@ -127,12 +137,12 @@
     [
       "PASS",
       "A13 每份 md 均被 L3 或 drift 覆蓋（分母閘）",
-      "磁碟 22 份｜L3 7｜drift 15｜未覆蓋 []"
+      "磁碟 26 份｜L3 7｜drift 19｜未覆蓋 []"
     ],
     [
       "PASS",
       "A14a drift guard 數字 claim 全對",
-      "64 pass / 0 fail"
+      "77 pass / 0 fail"
     ],
     [
       "PASS",
@@ -142,17 +152,37 @@
     [
       "PASS",
       "A15 文檔引用零斷鏈",
-      "65 個引用｜斷鏈 []"
+      "85 個引用｜斷鏈 []"
     ],
     [
-      "PASS",
+      "FAIL",
       "A9 時序: data mtime ≥ producer",
-      "[]"
+      "[('single_scale_null.txt', '24_doc_drift_guard.py'), ('prereg_single_scale_spec.txt', '24_doc_drift_guard.py'), ('prereg_single_scale_struct_spec.txt', '24_doc_drift_guard.py')]"
     ],
     [
       "PASS",
       "A10 零恆真條件",
       "[]"
+    ],
+    [
+      "PASS",
+      "A17a 腳本零孤兒（每支至少被一份 md 提及）",
+      "36 支，孤兒 0 []"
+    ],
+    [
+      "PASS",
+      "A17b 產物零無記錄（每個 txt/json 至少被一份 md 提及）",
+      "36 個，無記錄 0 []"
+    ],
+    [
+      "PASS",
+      "A17c README.md 存在且非空",
+      "README.md"
+    ],
+    [
+      "PASS",
+      "A17d 三向對賬表已生成（docs/24）",
+      "docs/24"
     ]
   ]
 }

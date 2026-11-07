@@ -104,6 +104,12 @@ E['jn_pjoint'] = need(r'\*\*p_joint = \d+/(\d+) = ([\d.]+)\*\*', jn_, 'jn_pjoint
 E['jn_mean'] = need(r'mean \+([\d.]+)｜SD', jn_, 'jn_mean') if re.search(r'mean \+[\d.]+｜SD', jn_) else need(r'mean ([+-][\d.]+)', jn_, 'jn_mean')
 E['jn_med'] = need(r'分位 50/90/99% = \+([\d.]+)', jn_, 'jn_med')
 
+ss_ = rd('single_scale_null.txt')
+E['ss_p5'] = need(r'p_5 = \d+/\d+ = ([\d.]+)', ss_, 'ss_p5')
+E['ss_d5'] = need(r'PRIMARY d₅\^min = ([\d.eE+-]+)', ss_, 'ss_d5')
+E['ss_min'] = need(r'd\^GRF mean [\d.]+%｜SD [\d.]+%｜min ([\d.]+)%', ss_, 'ss_min')
+E['ss_mean'] = need(r'd\^GRF mean ([\d.]+)%', ss_, 'ss_mean')
+
 ld_ = rd('ladder_null.txt')
 E['ld_p4'] = need(r'\*\*p_ladder\(D₄\) = \d+/\d+ = ([\d.]+)\*\*', ld_, 'ld_p4')
 E['ld_d4obs'] = need(r'PRIMARY   D₄\^obs = ([\d.]+)', ld_, 'ld_d4obs')
@@ -162,6 +168,10 @@ _spec2 = rd('prereg_frame_joint_spec.txt')
 _h15 = re.search(r'spec_sha256\s*=\s*([0-9a-f]{64})', _spec2).group(1)
 _h18 = re.search(r'spec_sha256_v2\s*=\s*([0-9a-f]{64})', rd('prereg_ladder_spec_v2.txt')).group(1)
 _h20 = re.search(r'spec_sha256\s*=\s*([0-9a-f]{64})', rd('prereg_chirality_spec.txt')).group(1)
+_h22a = re.search(r'spec_sha256\s*=\s*([0-9a-f]{64})', rd('prereg_single_scale_spec.txt')).group(1)
+_h22b = re.search(r'spec_sha256_v2\s*=\s*([0-9a-f]{64})', rd('prereg_single_scale_struct_spec.txt')).group(1)
+_n_scripts = len([f for f in os.listdir(os.path.join(BASE, 'scripts')) if f.endswith('.py')])
+_n_data = len([f for f in os.listdir(os.path.join(BASE, 'data')) if f.endswith(('.txt', '.json'))])
 STR_CLAIMS += [
     ('docs/15_prereg_frame_joint.md', 'hash', _h15[:16], 'frame-joint spec hash 前16'),
     ('docs/15_prereg_frame_joint.md', 'N = 200', '200', 'MC N'),
@@ -172,6 +182,15 @@ STR_CLAIMS += [
     ('docs/20_prereg_chirality_null.md', 'hash', _h20[:16], 'chirality spec hash 前16'),
     ('docs/20_prereg_chirality_null.md', 'N = 200', '200', 'MC N'),
     ('docs/20_prereg_chirality_null.md', 'seed = 20261110', '20261110', 'MC seed'),
+    ('docs/22_prereg_single_scale.md', 'hash', _h22a[:16], 'single-scale v1 hash 前16'),
+    ('docs/22_prereg_single_scale.md', 'hash', _h22b[:16], 'single-scale v2 結構值 hash 前16'),
+    ('docs/22_prereg_single_scale.md', 'N = 300', '300', 'MC N'),
+    ('docs/22_prereg_single_scale.md', 'seed = 20261111', '20261111', 'v1 MC seed'),
+    ('docs/22_prereg_single_scale.md', 'seed = 20261112', '20261112', 'v2 MC seed'),
+    ('docs/24_script_doc_registry.md', '腳本', f'腳本 **{_n_scripts}** 支', '登記表腳本數'),
+    ('docs/24_script_doc_registry.md', '產物', f'產物 **{_n_data}** 個', '登記表產物數'),
+    ('README.md', '狀態', '部分閉合', 'README 狀態文字'),
+    ('README.md', 'scripts', 'scripts/01', 'README 腳本範圍'),
 ]
 
 # ── C 類 claims：(doc, anchor, key, tol, label) ──────────────
@@ -238,6 +257,11 @@ CLAIMS = [
     ('docs/19_prereg_ladder_result.md', 'p_ladder(D₄) = 64/100', 'ld_p4', 1e-2, 'p_ladder'),
     ('docs/19_prereg_ladder_result.md', 'D₄^obs', 'ld_d4obs', 1e-2, 'D4 obs'),
     ('docs/19_prereg_ladder_result.md', 'mean 0.6663', 'ld_mean', 1e-2, 'D4 null mean'),
+    # docs/23（單尺度結果 v1）
+    ('docs/23_prereg_single_scale_result.md', 'p₅ = 0/300', 'ss_p5', 1e-2, 'p₅'),
+    ('docs/23_prereg_single_scale_result.md', 'd₅^min,obs', 'ss_d5', 1e-2, 'd₅ obs'),
+    ('docs/23_prereg_single_scale_result.md', 'min 0.053%', 'ss_min', 1e-2, 'GRF min'),
+    ('docs/23_prereg_single_scale_result.md', 'mean 6.597%', 'ss_mean', 1e-2, 'GRF mean'),
 ]
 
 # ── S 類 stale 掃描：(值, 必要標註詞) ────────────────────────
