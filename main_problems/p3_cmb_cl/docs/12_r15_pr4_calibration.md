@@ -171,3 +171,28 @@ PR4→ACT bins (16): 354.7 | 592.8 | 1195.9
 
 「co-add 段間組合不一致」嘅推論失效（各段 co-add 由同一組 cross，差別在 SNR 權重）。
 詳見 `docs/13_audit_r1r15.md` §3.3。
+
+
+---
+
+## ⚠️ R16 後續（2026-11-07）— 成因歸屬修正（append-only）
+
+本檔 §3 判「PR4 高ℓ數據異常」方向正確；成因歸屬由「beam / foreground 未分離」
+修正為 **未減白噪聲 floor**：
+
+```
+★ excess = D_PR4 − D_共識(PR3內插) ∝ ℓ^2.44   （白噪聲於 D_ℓ 空間預期 ℓ²）
+第三方 2400-2500: SPT-3G 101.2 / ACT DR6 84.8 / PR3 83.9  vs  PR4 **219.5** = 2.59×
+高 SNR 子集（143/217 系）移除 100GHz 後 ratio 仍 **2.609**（全 15 = 2.615）⟹ 非權重問題
+217×217 / 143×143 = 1.124 ⟹ 非 foreground 頻率依賴
+只有 PR4 喺 2400-2500 反升（+3.8%），其餘三方跌 −20~−29%
+```
+
+**機制**：`dl_PR4_v4.2` 係 cross-spectra **含未減 noise**（D1 慣例）；ℓ>2200 時
+signal ≈ 120 μK² 而 noise 項（∝ℓ²）升至 ≈100+ μK² ⟹ noise floor 主導 ⟹ D 曲線反升。
+
+**守則收緊**（取代本檔 §5）：
+- PR4 1ℓ 格限 **ℓ ≲ 2000**（原 1700）；ℓ>2000 noise floor 佔 excess 40%+
+- 高ℓ定量一律用 PR3 9ℓ + SPT/ACT 官方 binned（已減 noise）
+
+證據：`scripts/25_r16_highl_origin.py` → `logs/25_r16_highl_origin.out`；裁決 `docs/15_r16_highl_origin.md`
