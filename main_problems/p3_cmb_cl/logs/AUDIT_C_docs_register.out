@@ -5,13 +5,13 @@ L1 檔案完整性
   [PASS] 09_highl_tail_transfer.md: 有標題/日期 
   [PASS] 10_r13_microband_pr4.md: fence 偶數且 FFFD=0 fence=20 FFFD=0
   [PASS] 10_r13_microband_pr4.md: 有標題/日期 
-  [PASS] 11_r14_lambda_ladder.md: fence 偶數且 FFFD=0 fence=24 FFFD=0
+  [PASS] 11_r14_lambda_ladder.md: fence 偶數且 FFFD=0 fence=26 FFFD=0
   [PASS] 11_r14_lambda_ladder.md: 有標題/日期 
   [PASS] 12_r15_pr4_calibration.md: fence 偶數且 FFFD=0 fence=24 FFFD=0
   [PASS] 12_r15_pr4_calibration.md: 有標題/日期 
   scripts 09-23 缺 log 編號: 無
   [PASS] scripts 09-23 全部有正典 log 0 缺
-  scripts 總數 = 28
+  scripts 總數 = 29
   [PASS] audit 腳本落碟 (AUDIT_A/B/C) 
 
 ==============================================================================
@@ -73,8 +73,8 @@ L4 append-only 檢查
 ==============================================================================
   09_highl_tail_transfer.md: +0 / -0 (未 commit 變更)
   10_r13_microband_pr4.md: +0 / -0 (未 commit 變更)
-  11_r14_lambda_ladder.md: +0 / -0 (未 commit 變更)
-  12_r15_pr4_calibration.md: +25 / -0 (未 commit 變更)
+  11_r14_lambda_ladder.md: +24 / -0 (未 commit 變更)
+  12_r15_pr4_calibration.md: +0 / -0 (未 commit 變更)
   [PASS] append-only 檢查完成 (未 commit 變更已列出) 
 
 ==============================================================================
