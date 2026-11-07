@@ -1135,3 +1135,29 @@ docs/22 §七（spec_sha256_v2 = 6c4aba96…）：目標改為結構值 149.9978
 | `o2_true_graph.txt` | `17_true_orbit_coloring.py` | 同上（作廢） |
 | `prereg_ladder_spec_v2.txt` | 人工凍結（`docs/18 §七`） | 振幅階梯 AMENDMENT v2 凍結檔（spec_sha256_v2 3d1cb953…） |
 | `prereg_single_scale_struct_spec.txt` | 人工凍結（`docs/22 §七`） | 單尺度結構值 AMENDMENT v2 凍結檔（spec_sha256_v2 6c4aba96…） |
+
+### R.7 結構值單尺度 null 結果（A2-08 v2）⟹ p₅ = 1/300 = 0.0033
+
+```
+scripts/32（N=300, seed=20261112, nside 512）r1/r2 rc=0/0、byte-identical ✅｜G1/G2 雙閘通過
+F₅^struct = 5ε⁵/8·T_CMB = 149.9978 μK（零 CMB 輸入）；觀測 d₅ = 0.1130%（3.0°）
+d₅^GRF：mean 6.420%｜SD 3.929%｜min 0.054%｜1/5/50% = 0.383/0.722/6.143%
+**p₅^struct = 1/300 = 0.0033**（Binomial 95% 上界 p < 0.011）⟹ 凍結規則 🟢（限制性）
+三圖探索（scripts/33，後驗、不獨立）：SMICA 0.1130%｜NILC 0.2146%｜Commander 1.9518%（普通）
+⟹ 巧合集中於 SMICA/NILC；Commander 不支持 ⟹ **只可作假設，須 SO DR1/ACT DR6 獨立重測**（docs/25）
+```
+
+### R.8 三向對賬終值（本輪收尾）
+
+```
+scripts 36 支（01–33 ＋ 09b/09c ＋ l2/l3）全在 scripts/｜scripts/ 外 .py = 0
+docs 21 份 ＋ 根 7 份（含新建 README.md）｜data txt/json 38 個
+scripts/31 三向對賬：孤兒 0、無記錄產物 0、斷鏈 0（rc 0/0 ID）
+```
+
+### R.9 方法教訓（延續 R.5）
+
+4. **加速必須驗等價**：harm 域（1×map2alm + 5×alm2map）與 `hp.smoothing` 實測相差 11.5 μK ⟹ 撤回用凍結管線；
+   任何「只改實作」的優化都要有 G2 型重現閘把關。
+5. **存活主張要立即做前景穩健性**：p=0.0033 看似強，但三圖中 Commander 完全普通 ⟹ 訊號對前景殘留有感，
+   不可宣稱宇宙學訊號。

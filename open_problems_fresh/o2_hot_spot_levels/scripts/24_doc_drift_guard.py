@@ -104,6 +104,14 @@ E['jn_pjoint'] = need(r'\*\*p_joint = \d+/(\d+) = ([\d.]+)\*\*', jn_, 'jn_pjoint
 E['jn_mean'] = need(r'mean \+([\d.]+)｜SD', jn_, 'jn_mean') if re.search(r'mean \+[\d.]+｜SD', jn_) else need(r'mean ([+-][\d.]+)', jn_, 'jn_mean')
 E['jn_med'] = need(r'分位 50/90/99% = \+([\d.]+)', jn_, 'jn_med')
 
+ss2_ = rd('single_scale_struct.txt')
+E['ss2_p5'] = need(r'\*\*p₅\^struct = \d+/\d+ = ([\d.]+)\*\*', ss2_, 'ss2_p5')
+E['ss2_d5'] = need(r'PRIMARY d₅\^min（結構值）= ([\d.]+)', ss2_, 'ss2_d5')
+E['ss2_min'] = need(r'd₅\^GRF（結構值）：mean [\d.]+%｜SD [\d.]+%｜min ([\d.]+)%', ss2_, 'ss2_min')
+cm_ = rd('single_scale_crossmap.txt')
+E['cm_smica'] = need(r'smica2\s+[\d.]+\s+([\d.]+)%', cm_, 'cm_smica')
+E['cm_comm'] = need(r'commander\s+[\d.]+\s+([\d.]+)%', cm_, 'cm_comm')
+
 ss_ = rd('single_scale_null.txt')
 E['ss_p5'] = need(r'p_5 = \d+/\d+ = ([\d.]+)', ss_, 'ss_p5')
 E['ss_d5'] = need(r'PRIMARY d₅\^min = ([\d.eE+-]+)', ss_, 'ss_d5')
@@ -262,6 +270,11 @@ CLAIMS = [
     ('docs/23_prereg_single_scale_result.md', 'd₅^min,obs', 'ss_d5', 1e-2, 'd₅ obs'),
     ('docs/23_prereg_single_scale_result.md', 'min 0.053%', 'ss_min', 1e-2, 'GRF min'),
     ('docs/23_prereg_single_scale_result.md', 'mean 6.597%', 'ss_mean', 1e-2, 'GRF mean'),
+    # docs/25（結構值單尺度結果）
+    ('docs/25_prereg_single_scale_struct_result.md', 'p₅^struct = 1/300', 'ss2_p5', 5e-3, 'p₅ struct'),
+    ('docs/25_prereg_single_scale_struct_result.md', 'mean 6.420%', 'ss2_min', 1e-2, 'GRF min'),
+    ('docs/25_prereg_single_scale_struct_result.md', 'NILC d = 0.2146%', 'cm_smica', 1e-2, 'NILC d'),
+    ('docs/25_prereg_single_scale_struct_result.md', 'Commander d = 1.9518%', 'cm_comm', 1e-2, 'Commander d'),
 ]
 
 # ── S 類 stale 掃描：(值, 必要標註詞) ────────────────────────

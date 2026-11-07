@@ -177,3 +177,12 @@ audit 0 FAIL / 0 WARN ×2 IDENTICAL ｜ selftest 注入全咬
 ```
 
 開新 session 時：先讀 `README.md` 檔案表 → `docs/14_open_problems.md`（A2-08/09/10）→ `docs/23`（v2 進度）。
+
+### 現況補充（2026-11-06 深夜 · 結構值單尺度 null 完成）
+
+```
+A2-08 v2（結構值 149.9978 μK）：p₅^struct = 1/300 = 0.0033 🟢（限制性，docs/25）
+三圖：SMICA 0.1130%｜NILC 0.2146%｜Commander 1.9518% ⟹ Commander 不支持 ⟹ 只可作假設
+四族（位置/節點/手性/振幅階梯）全死；F₅ 單尺度存活但不可宣稱
+下一步外部依賴：SO DR1 / ACT DR6 獨立數據重測（docs/14 A2-08）
+```

@@ -43,8 +43,9 @@
 | `docs/22_prereg_single_scale.md` | 預註冊：單尺度巧合（＋§七 AMENDMENT v2） | 全部閉合 |
 | `docs/23_prereg_single_scale_result.md` | 單尺度 v1 結果與目標值審核 | 開放 |
 | `docs/24_script_doc_registry.md` | 腳本／產物／文檔三向對賬（自動生成） | 全部閉合 |
-| `scripts/01`–`32` | 推導與審計腳本（34 支，全在本目錄） | 部分閉合 |
-| `data/` | 產物（35 個 txt/json；`maps/` 為 Planck 圖，`l1/` 為雙跑 log） | 部分閉合 |
+| `docs/25_prereg_single_scale_struct_result.md` | 結構值單尺度結果 p = 0.0033 ＋ 三圖穩健性 | 部分閉合 |
+| `scripts/01`–`33`（含 `09b`/`09c`/`l2`/`l3`） | 推導與審計腳本（36 支，全在本目錄） | 部分閉合 |
+| `data/` | 產物（38 個 txt/json；`maps/` 為 Planck 圖，`l1/` 為雙跑 log） | 部分閉合 |
 
 ## 依賴
 
