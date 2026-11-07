@@ -1,7 +1,7 @@
 ====================================================================================
 24 — O2 文檔數字漂移 / 引用斷鏈守衛
 ====================================================================================
-producer 輸出解析：80 個數值 key
+producer 輸出解析：86 個數值 key
 [PASS] 10_prereg_h5_wall_node.md:spec hash 前16 含 18d78f31840cbb66
 [PASS] 10_prereg_h5_wall_node.md:MC seed 含 20261107
 [PASS] 10_prereg_h5_wall_node.md:MC N 含 100000
@@ -10,6 +10,12 @@ producer 輸出解析：80 個數值 key
 [PASS] 15_prereg_frame_joint.md:frame-joint spec hash 前16 含 1f369ec1652c3b58
 [PASS] 15_prereg_frame_joint.md:MC N 含 200
 [PASS] 15_prereg_frame_joint.md:MC seed 含 20261108
+[PASS] 18_prereg_ladder_null.md:ladder spec v2 hash 前16 含 3d1cb953811d068b
+[PASS] 18_prereg_ladder_null.md:MC N 含 100
+[PASS] 18_prereg_ladder_null.md:MC seed 含 20261109
+[PASS] 20_prereg_chirality_null.md:chirality spec hash 前16 含 2b6b3d0ed6a4bdfa
+[PASS] 20_prereg_chirality_null.md:MC N 含 200
+[PASS] 20_prereg_chirality_null.md:MC seed 含 20261110
 [PASS] 07_grf_sigma_ceiling.md:σ_node = 42.21
 [PASS] 07_grf_sigma_ceiling.md:GRF null SD = 9.19
 [PASS] 07_grf_sigma_ceiling.md:GRF z = 2.24
@@ -54,13 +60,19 @@ producer 輸出解析：80 個數值 key
 [PASS] 17_prereg_joint_null_result.md:p_joint 摘要 = 0.36
 [PASS] 17_prereg_joint_null_result.md:M_GRF mean = 18.66
 [PASS] 17_prereg_joint_null_result.md:M_GRF 中位 = 18.26
+[PASS] 21_prereg_chirality_result.md:p_chi = 0.255
+[PASS] 21_prereg_chirality_result.md:T_chi^obs = 32.9
+[PASS] 21_prereg_chirality_result.md:T_chi SD = 41.1
+[PASS] 19_prereg_ladder_result.md:p_ladder = 0.64
+[PASS] 19_prereg_ladder_result.md:D4 obs = 0.699
+[PASS] 19_prereg_ladder_result.md:D4 null mean = 0.6663
 
 S 類 stale 掃描：未標註 0 處
 
-L 類 引用掃描：59 個引用（其中 13 個解析到上游/跨 O），斷鏈 0
+L 類 引用掃描：65 個引用（其中 13 個解析到上游/跨 O），斷鏈 0
 
-覆蓋率：全部 md 18 份 ｜ L3 7 ｜ drift 11 ｜ **未覆蓋 0**
+覆蓋率：全部 md 22 份 ｜ L3 7 ｜ drift 15 ｜ **未覆蓋 0**
 
 ====================================================================================
-DRIFT GUARD: claims 52/52 ｜ stale 未標註 0 ｜ 斷鏈 0 ｜ 未覆蓋 md 0 ⟹ ✅ PASS
+DRIFT GUARD: claims 64/64 ｜ stale 未標註 0 ｜ 斷鏈 0 ｜ 未覆蓋 md 0 ⟹ ✅ PASS
 ====================================================================================

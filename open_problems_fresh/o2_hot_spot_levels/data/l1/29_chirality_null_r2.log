@@ -1,0 +1,31 @@
+================================================================================================
+29 — 預註冊執行：手性對照之跨宇宙 null
+================================================================================================
+G1 spec hash：now=2b6b3d0ed6a4bdfa6c120f54… frozen=2b6b3d0ed6a4bdfa6c120f54… ⟹ ✅ 一致
+   凍結：N = 200｜seed = 20261110｜FWHM 5.0°｜配置 60 × 360 = 21,600
+PIX 索引建立（orig / mirror）完成
+G2 重現閘：pct_orig = 95.8%（docs/16 值 96.1）｜pct_mirror = 62.9%（63.2）
+   ⟹ ✅ 重現｜T_chi^obs = 32.9 pp
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o2_hot_spot_levels/scripts/29_chirality_null.py:151: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  g = np.asarray(hp.synfast(cl, 512, lmax=1023, verbose=False), dtype=np.float64)
+  … 20/200：T_chi mean -9.0 pp｜max +51.1
+  … 40/200：T_chi mean -4.7 pp｜max +54.7
+  … 60/200：T_chi mean -6.1 pp｜max +54.7
+  … 80/200：T_chi mean -1.5 pp｜max +78.3
+  … 100/200：T_chi mean -1.5 pp｜max +78.3
+  … 120/200：T_chi mean -0.3 pp｜max +82.3
+  … 140/200：T_chi mean +0.9 pp｜max +82.3
+  … 160/200：T_chi mean +0.3 pp｜max +89.7
+  … 180/200：T_chi mean -0.2 pp｜max +89.7
+  … 200/200：T_chi mean +1.1 pp｜max +89.7
+
+T_chi^GRF：mean +1.1 pp｜SD 41.1｜min -98.5｜max +89.7｜分位 50/90/95/99% = +2.2/+54.7/+69.5/+82.3
+**p_chi = 51/200 = 0.255**（T_chi^obs = +32.9 pp）
+
+── 依凍結判決規則（docs/20 §三）
+  🔴 p_chi = 0.255 ≥ 0.05 ⟹ 手性對照差可由 GRF 平凡產生 ⟹ **docs/16 之手性線索不得再引用為機制證據**。
+
+── 明示限制（docs/20 §五）
+  1. FWHM 固定 5.0° ｜2. 錨點固定冷斑方向（不測錨點特殊性）
+  3. C_ℓ 為觀測譜 ｜4. mirror 係對照組，非競爭模型
+  5. p 解析度 = 1/N = 0.005

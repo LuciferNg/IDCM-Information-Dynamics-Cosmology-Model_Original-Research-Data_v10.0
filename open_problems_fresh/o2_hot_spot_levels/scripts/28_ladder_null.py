@@ -27,7 +27,7 @@ import healpy as hp
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SMICA = os.path.join(BASE, 'data', 'maps', 'smica2.fits')
-SPEC = os.path.join(BASE, 'data', 'prereg_ladder_spec.txt')
+SPEC = os.path.join(BASE, 'data', 'prereg_ladder_spec_v2.txt')
 DOC = os.path.join(BASE, 'docs', '18_prereg_ladder_null.md')
 OUT = os.path.join(BASE, 'data', 'ladder_null.txt')
 
@@ -41,11 +41,12 @@ def dump(rc):
 
 # ══ G1
 spec = open(SPEC, encoding='utf-8').read()
-frozen = re.search(r'spec_sha256\s*=\s*([0-9a-f]{64})', spec).group(1)
-N = int(re.search(r'^N\s*=\s*(\d+)', spec, re.M).group(1))
-SEED = int(re.search(r'^seed\s*=\s*(\d+)', spec, re.M).group(1))
+frozen = re.search(r'spec_sha256_v2\s*=\s*([0-9a-f]{64})', spec).group(1)
+N = int(re.search(r'N\s*=\s*(\d+)\s*｜', spec).group(1))
+SEED = int(re.search(r'seed\s*=\s*(\d+)', spec).group(1))
 doc = open(DOC, encoding='utf-8').read()
-core = doc[doc.index('## 二、統計量'):doc.index('## 五、明示限制')]
+# v2 凍結範圍 = §七.2（改動）+ §七.3（不變之統計量/判決）
+core = doc[doc.index('### 七.2'):doc.index('### 七.4')]
 now = hashlib.sha256('\n'.join([l.rstrip() for l in core.splitlines() if l.strip()]).encode()).hexdigest()
 say('=' * 96)
 say('28 — 預註冊執行：振幅族（Fibonacci ladder）全域 null')
@@ -53,28 +54,22 @@ say('=' * 96)
 say(f'G1 spec hash：now={now[:24]}… frozen={frozen[:24]}… ⟹ {"✅ 一致" if now == frozen else "🔴 不一致"}')
 if now != frozen:
     say('🔴 規格被改動 ⟹ 作廢'); dump(1)
-say(f'   凍結：N = {N}｜seed = {SEED}｜尺度 0.5/1.0/3.0/5.0/10.0°｜階梯 F₅..F₈ = 150.2/240.32/390.52/630.84 μK')
+say(f'   凍結（v2）：N = {N}｜seed = {SEED}｜nside 512｜尺度 0.5/1.0/3.0/5.0/10.0°｜階梯 150.2/240.32/390.52/630.84 μK')
 
 SCALES = [0.5, 1.0, 3.0, 5.0, 10.0]
 FIB = {5: 150.2, 6: 240.32, 7: 390.52, 8: 630.84}
 CANON = {0.5: 353.42, 1.0: 277.58, 3.0: 150.23, 5.0: 119.92, 10.0: 83.4}
 BMIN = 25.0
 
-from astropy.coordinates import SkyCoord
-import astropy.units as u
-M_EQ2GAL = SkyCoord(x=[1, 0, 0], y=[0, 1, 0], z=[0, 0, 1], representation_type='cartesian',
-                    frame='icrs').galactic.cartesian.xyz.value   # rows = 基向量之 galactic 像
-
-def bmask(nside, chunk=4_000_000):
-    """|b| ≥ 25°（純矩陣運算，分塊避免 50M×3 記憶體尖峰）"""
+def bmask(nside, chunk=8_000_000):
+    """|b| ≥ 25°。★ Planck 圖之 pixel 座標本身係 galactic ⟹ 直接用 pix2ang 之 latitude，
+    唔可以當 ICRS 再轉（2026-11-06 修：此為 G2 gate 捉到之真 bug）。"""
     npix = hp.nside2npix(nside)
     out = np.empty(npix, dtype=bool)
     for i0 in range(0, npix, chunk):
         idx = np.arange(i0, min(i0 + chunk, npix))
-        x, y, z = hp.pix2vec(nside, idx)
-        P = np.stack([x, y, z], axis=1)
-        zg = P @ M_EQ2GAL.T[:, 2]
-        out[i0:i0 + len(idx)] = np.abs(np.degrees(np.arcsin(np.clip(zg, -1, 1)))) >= BMIN
+        _, lat = hp.pix2ang(nside, idx, lonlat=True)
+        out[i0:i0 + len(idx)] = np.abs(lat) >= BMIN
     return out
 
 MASK = {}
@@ -100,13 +95,18 @@ def Dsum(dd, rungs):
     return float(sum(dd[n][1] for n in rungs))
 
 # ══ 觀測（nside 2048 正典）
-say('\n觀測側（SMICA nside 2048, |b| ≥ 25°）：')
+NSIDE = 512
+say(f'\n觀測側（SMICA 降 nside {NSIDE}, |b| ≥ 25°；與 null 同 footing）：')
 m2048 = np.asarray(hp.read_map(SMICA, field=0), dtype=np.float64)
-Mobs = maxes(m2048, 2048, SCALES)
-bad = [(s, Mobs[s], CANON[s]) for s in SCALES if abs(Mobs[s] - CANON[s]) > 0.5]
+m512 = hp.ud_grade(m2048, NSIDE)
+Mobs = maxes(m512, NSIDE, SCALES)
 for s in SCALES:
-    say(f'  M({s:>4.1f}°) = {Mobs[s]:8.2f} μK（正典 {CANON[s]:8.2f}，Δ {Mobs[s]-CANON[s]:+.2f}）')
-say(f'G2 管線重現閘：{"✅ 全部在 0.5 μK 內" if not bad else "🔴 偏差 " + str(bad)}')
+    say(f'  M({s:>4.1f}°) = {Mobs[s]:8.2f} μK（正典@2048 {CANON[s]:8.2f}，Δ {Mobs[s]-CANON[s]:+.2f}，'
+        f'{100*(Mobs[s]-CANON[s])/CANON[s]:+.2f}%）')
+# G2 v2：只以 3.0° / 5.0° 把關（docs/18 §七.2）
+bad = [(s, Mobs[s], CANON[s]) for s in (3.0, 5.0) if abs(Mobs[s] - CANON[s]) > 0.5]
+say(f'G2 管線重現閘（v2：3.0° 與 5.0° ≤ 0.5 μK）：'
+    f'{"✅ 通過" if not bad else "🔴 偏差 " + str(bad)}')
 if bad:
     dump(1)
 
@@ -120,14 +120,13 @@ say(f'\nPRIMARY   D₄^obs = {D4_obs:.4f}')
 say(f'SECONDARY D₃^obs = {D3_obs:.4f}')
 
 # ══ Null
-say(f'\nNull（nside 1024, lmax 1023, N = {N}, seed = {SEED}）：')
-m512 = hp.ud_grade(m2048, 512)
+say(f'\nNull（nside {NSIDE}, lmax 1023, N = {N}, seed = {SEED}）：')
 cl = hp.anafast(m512, lmax=1023)
 np.random.seed(SEED)
 D4 = np.empty(N); D3 = np.empty(N)
 for i in range(N):
-    g = np.asarray(hp.synfast(cl, 1024, lmax=1023, verbose=False), dtype=np.float64)
-    Mg = maxes(g, 1024, SCALES)
+    g = np.asarray(hp.synfast(cl, NSIDE, lmax=1023, verbose=False), dtype=np.float64)
+    Mg = maxes(g, NSIDE, SCALES)
     dd = devs(Mg)
     D4[i] = Dsum(dd, (5, 6, 7, 8)); D3[i] = Dsum(dd, (5, 6, 7))
     if (i + 1) % 10 == 0:
@@ -153,7 +152,7 @@ if (p4 >= 0.05) != (p3 >= 0.05):
     say(f'  ⚠️ D₃（= {p3:.2f}）與 D₄ 判詞不同 ⟹ 依規格以 D₄ 為判，此衝突必須明示。')
 say('')
 say('── 明示限制（docs/18 §五）')
-say('  1. obs 用 nside 2048、null 用 nside 1024（0.5° 之 resol 差 ≪ 30′ beam）')
+say(f'  1. obs 與 null 皆用 nside {NSIDE}（同 footing；vs 正典@2048 最大損失 0.9%，僅 0.5°）')
 say('  2. C_ℓ 用觀測譜 ⟹ 數據為先驗 ｜3. 階梯值為 L2 登記值，未調整 ｜4. 只測頂點振幅')
 say(f'  5. p 解析度 = 1/N = {1.0/N:.2f}')
 dump(0)

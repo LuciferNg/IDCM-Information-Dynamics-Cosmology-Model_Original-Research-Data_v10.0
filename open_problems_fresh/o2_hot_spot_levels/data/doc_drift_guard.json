@@ -1,12 +1,12 @@
 {
-  "claims_pass": 52,
+  "claims_pass": 64,
   "claims_fail": 0,
   "fails": [],
   "stale_untagged": [],
   "dangling": [],
   "uncovered_docs": [],
-  "n_refs": 59,
-  "producer_keys": 80,
+  "n_refs": 65,
+  "producer_keys": 86,
   "drift_docs": [
     "docs/07_grf_sigma_ceiling.md",
     "docs/08_readout_extension_negative.md",
@@ -18,7 +18,11 @@
     "docs/14_open_problems.md",
     "docs/15_prereg_frame_joint.md",
     "docs/16_frame_robustness.md",
-    "docs/17_prereg_joint_null_result.md"
+    "docs/17_prereg_joint_null_result.md",
+    "docs/18_prereg_ladder_null.md",
+    "docs/19_prereg_ladder_result.md",
+    "docs/20_prereg_chirality_null.md",
+    "docs/21_prereg_chirality_result.md"
   ],
   "l3_docs": [
     "01_problem_record.md",
@@ -45,6 +49,10 @@
     "docs/15_prereg_frame_joint.md",
     "docs/16_frame_robustness.md",
     "docs/17_prereg_joint_null_result.md",
+    "docs/18_prereg_ladder_null.md",
+    "docs/19_prereg_ladder_result.md",
+    "docs/20_prereg_chirality_null.md",
+    "docs/21_prereg_chirality_result.md",
     "final_result.md",
     "independent_audit_20260909.md",
     "literature_comparison.md"

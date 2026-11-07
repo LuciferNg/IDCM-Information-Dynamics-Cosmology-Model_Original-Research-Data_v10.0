@@ -104,6 +104,16 @@ E['jn_pjoint'] = need(r'\*\*p_joint = \d+/(\d+) = ([\d.]+)\*\*', jn_, 'jn_pjoint
 E['jn_mean'] = need(r'mean \+([\d.]+)｜SD', jn_, 'jn_mean') if re.search(r'mean \+[\d.]+｜SD', jn_) else need(r'mean ([+-][\d.]+)', jn_, 'jn_mean')
 E['jn_med'] = need(r'分位 50/90/99% = \+([\d.]+)', jn_, 'jn_med')
 
+ld_ = rd('ladder_null.txt')
+E['ld_p4'] = need(r'\*\*p_ladder\(D₄\) = \d+/\d+ = ([\d.]+)\*\*', ld_, 'ld_p4')
+E['ld_d4obs'] = need(r'PRIMARY   D₄\^obs = ([\d.]+)', ld_, 'ld_d4obs')
+E['ld_mean'] = need(r'D₄\^GRF：mean ([\d.]+)', ld_, 'ld_mean')
+
+ch_ = rd('chirality_null.txt')
+E['ch_p'] = need(r'\*\*p_chi = \d+/\d+ = ([\d.]+)\*\*', ch_, 'ch_p')
+E['ch_tobs'] = need(r'T_chi\^obs = ([+-][\d.]+) pp', ch_, 'ch_tobs')
+E['ch_sd'] = need(r'SD ([\d.]+)｜', ch_, 'ch_sd')
+
 fl_ = rd('frame_lookelsewhere.txt')
 E['fl_pframe'] = need(r'\*\*p_frame = ([\d.]+)\*\*', fl_, 'fl_pframe')
 E['fl_zframe'] = need(r'z_frame = \+([\d.]+)σ', fl_, 'fl_zframe')
@@ -150,10 +160,18 @@ STR_CLAIMS = [
 # docs/15 凍結規格：hash / N / seed
 _spec2 = rd('prereg_frame_joint_spec.txt')
 _h15 = re.search(r'spec_sha256\s*=\s*([0-9a-f]{64})', _spec2).group(1)
+_h18 = re.search(r'spec_sha256_v2\s*=\s*([0-9a-f]{64})', rd('prereg_ladder_spec_v2.txt')).group(1)
+_h20 = re.search(r'spec_sha256\s*=\s*([0-9a-f]{64})', rd('prereg_chirality_spec.txt')).group(1)
 STR_CLAIMS += [
     ('docs/15_prereg_frame_joint.md', 'hash', _h15[:16], 'frame-joint spec hash 前16'),
     ('docs/15_prereg_frame_joint.md', 'N = 200', '200', 'MC N'),
     ('docs/15_prereg_frame_joint.md', 'seed', '20261108', 'MC seed'),
+    ('docs/18_prereg_ladder_null.md', 'hash', _h18[:16], 'ladder spec v2 hash 前16'),
+    ('docs/18_prereg_ladder_null.md', 'N = 100', '100', 'MC N'),
+    ('docs/18_prereg_ladder_null.md', 'seed = 20261109', '20261109', 'MC seed'),
+    ('docs/20_prereg_chirality_null.md', 'hash', _h20[:16], 'chirality spec hash 前16'),
+    ('docs/20_prereg_chirality_null.md', 'N = 200', '200', 'MC N'),
+    ('docs/20_prereg_chirality_null.md', 'seed = 20261110', '20261110', 'MC seed'),
 ]
 
 # ── C 類 claims：(doc, anchor, key, tol, label) ──────────────
@@ -212,6 +230,14 @@ CLAIMS = [
     ('docs/17_prereg_joint_null_result.md', 'p_joint = 0.360', 'jn_pjoint', 1e-2, 'p_joint 摘要'),
     ('docs/17_prereg_joint_null_result.md', 'mean   +18.66', 'jn_mean', 1e-2, 'M_GRF mean'),
     ('docs/17_prereg_joint_null_result.md', '分位 50% +18.26', 'jn_med', 1e-2, 'M_GRF 中位'),
+    # docs/21（手性對照結果）
+    ('docs/21_prereg_chirality_result.md', 'p_chi = 51/200', 'ch_p', 1e-2, 'p_chi'),
+    ('docs/21_prereg_chirality_result.md', 'T_chi^obs', 'ch_tobs', 1e-2, 'T_chi^obs'),
+    ('docs/21_prereg_chirality_result.md', 'SD 41.1', 'ch_sd', 1e-2, 'T_chi SD'),
+    # docs/19（振幅階梯結果）
+    ('docs/19_prereg_ladder_result.md', 'p_ladder(D₄) = 64/100', 'ld_p4', 1e-2, 'p_ladder'),
+    ('docs/19_prereg_ladder_result.md', 'D₄^obs', 'ld_d4obs', 1e-2, 'D4 obs'),
+    ('docs/19_prereg_ladder_result.md', 'mean 0.6663', 'ld_mean', 1e-2, 'D4 null mean'),
 ]
 
 # ── S 類 stale 掃描：(值, 必要標註詞) ────────────────────────

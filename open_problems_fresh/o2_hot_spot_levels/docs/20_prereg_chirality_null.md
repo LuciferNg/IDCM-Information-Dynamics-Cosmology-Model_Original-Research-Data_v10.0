@@ -65,3 +65,10 @@ docs/16  mirror p_frame = 0.368（同 sky，探索性）
 docs/17  GRF×frame 聯合（節點族）p = 0.360 ⟹ 已死
 本檔：手性「對照差」本身之跨宇宙 null ⟹ 決定 docs/16 之線索可否保留
 ```
+---
+
+## 七、凍結識別（追加於凍結之後，**不動 §二–§四** ⟹ spec_sha256 保持有效）
+
+```
+spec_sha256 = 2b6b3d0ed6a4bdfa6c120f542b8b5471dba7e1680e979d2545e601615c3d6fa4
+```
