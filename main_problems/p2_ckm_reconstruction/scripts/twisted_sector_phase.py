@@ -341,9 +341,9 @@ print(f"""
 """)
 
 # 儲存
-np.save("main_problems/p2_ckm_reconstruction/V_ckm_twisted.npy", V_final)
+np.save("data/V_ckm_twisted.npy", V_final)
 
-with open("main_problems/p2_ckm_reconstruction/twisted_sector_results.txt", "w") as f:
+with open("data/twisted_sector_results.txt", "w") as f:
     f.write("Twisted Sector 相位分析結果\n")
     f.write(f"θ₁₂ = 13.58° (PDG 13.04°)\n")
     f.write(f"θ₂₃ = 3.97° (PDG 2.38°)\n")

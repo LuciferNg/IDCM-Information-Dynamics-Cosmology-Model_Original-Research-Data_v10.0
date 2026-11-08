@@ -175,7 +175,7 @@ for name, target in pmns_targets.items():
         i, j, k, l, ratio = best
         lines.append(f"  {name}: beat({i},{j})/beat({k},{l}) = {ratio:.10f} (err={best_err:.2e})")
 
-with open("main_problems/p2_ckm_reconstruction/pmns_beat_search_corrected.txt", "w") as f:
+with open("data/pmns_beat_search_corrected.txt", "w") as f:
     f.write("\n".join(lines))
 
 print("已儲存結果 ✅")

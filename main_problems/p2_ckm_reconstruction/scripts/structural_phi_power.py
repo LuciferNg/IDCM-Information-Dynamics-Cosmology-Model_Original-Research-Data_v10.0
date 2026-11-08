@@ -268,7 +268,7 @@ print(f"  3. Z₃×Z₅ 電荷 → 世代結構")
 print(f"  4. K_Chain 離散譜 → γ_n = 4sin²(πn/88)")
 
 # 存檔
-with open("main_problems/p2_ckm_reconstruction/structural_phi_power.txt", "w") as f:
+with open("data/structural_phi_power.txt", "w") as f:
     f.write("IDCM v10.0 — 結構 φ-power 公式推導\n")
     f.write("=" * 60 + "\n\n")
     f.write(f"結論: beat ratio 本身係精確嘅三角函數表達式，\n")

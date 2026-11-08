@@ -134,5 +134,5 @@ for label, i, j in [("V_ud",0,0), ("V_us",0,1), ("V_ub",0,2),
     print(f"  {label:>8} | {V_abs[i,j]:>10.5f} | {V_PDG[i,j]:>10.5f} | {err:>9.2f}%")
 
 # 儲存最佳矩陣
-np.save("main_problems/p2_ckm_reconstruction/V_ckm_optimal.npy", V)
+np.save("data/V_ckm_optimal.npy", V)
 print(f"\n  已儲存最佳 CKM 矩陣 ✅")

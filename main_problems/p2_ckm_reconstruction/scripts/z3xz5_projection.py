@@ -391,12 +391,12 @@ up_vecs_z5 = []
 down_vecs_z5 = []
 for i in range(6):
     vec = evecs_mix[:, i]
-    w_up = sum(abs(v[j])**2 for j in up_labels)
-    w_down = sum(abs(v[j])**2 for j in down_labels)
+    w_up = sum(abs(vec[j])**2 for j in up_labels)
+    w_down = sum(abs(vec[j])**2 for j in down_labels)
     if w_up > w_down:
-        up_vecs_z5.append(v)
+        up_vecs_z5.append(vec)
     else:
-        down_vecs_z5.append(v)
+        down_vecs_z5.append(vec)
 
 U_z5 = np.array(up_vecs_z5[:3]).T
 D_z5 = np.array(down_vecs_z5[:3]).T
@@ -465,8 +465,8 @@ print(f"""
 """)
 
 # 儲存
-np.save("main_problems/p2_ckm_reconstruction/V_ckm_z5.npy", V_ckm_z5)
-np.save("main_problems/p2_ckm_reconstruction/mix_6x6.npy", mix_6x6)
+np.save("data/V_ckm_z5.npy", V_ckm_z5)
+np.save("data/mix_6x6.npy", mix_6x6)
 
 lines = []
 lines.append("IDCM v10.0 — Z₃ × Z₅ 對稱性分析結果")
@@ -488,7 +488,7 @@ lines.append(f"θ₁₂ = {θ12_z5:.4f}°")
 lines.append(f"θ₂₃ = {θ23_z5:.4f}°")
 lines.append(f"θ₁₃ = {θ13_z5:.4f}°")
 
-with open("main_problems/p2_ckm_reconstruction/z3xz5_analysis.txt", "w") as f:
+with open("data/z3xz5_analysis.txt", "w") as f:
     f.write("\n".join(lines))
 
 print("已儲存所有結果 ✅")

@@ -320,7 +320,7 @@ lines.append("  3. CY₃ 投影保持實數性")
 lines.append("  4. Majorana 質量項自然存在")
 lines.append("  5. 0 自由參數, 純幾何推導")
 
-with open("main_problems/p2_ckm_reconstruction/mcomp_majorana_results.txt", "w") as f:
+with open("data/mcomp_majorana_results.txt", "w") as f:
     f.write("\n".join(lines))
 
 print("已儲存所有結果 ✅")

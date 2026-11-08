@@ -444,7 +444,7 @@ print("\n" + "─" * 80)
 print("9. 儲存結果")
 print("─" * 80)
 
-np.save("main_problems/p2_ckm_reconstruction/V_ckm_final.npy", V_ckm_final)
+np.save("data/V_ckm_final.npy", V_ckm_final)
 
 lines = []
 lines.append("IDCM v10.0 — θ₁₃ 推導結果")
@@ -469,7 +469,7 @@ lines.append("V_CKM (IDCM):")
 for row in V_abs_final:
     lines.append(f"  [{', '.join(f'{x:.6f}' for x in row)}]")
 
-with open("main_problems/p2_ckm_reconstruction/theta13_results.txt", "w") as f:
+with open("data/theta13_results.txt", "w") as f:
     f.write("\n".join(lines))
 
 print("已儲存結果 ✅")

@@ -357,9 +357,9 @@ print(f"""
 """)
 
 # 儲存
-np.save("main_problems/p2_ckm_reconstruction/V_ckm_phi_power.npy", V_norm)
-np.save("main_problems/p2_ckm_reconstruction/V_ckm_complex.npy", V_complex)
-np.save("main_problems/p2_ckm_reconstruction/V_ckm_wolfenstein.npy", V_idcm_wolf)
+np.save("data/V_ckm_phi_power.npy", V_norm)
+np.save("data/V_ckm_complex.npy", V_complex)
+np.save("data/V_ckm_wolfenstein.npy", V_idcm_wolf)
 
 lines = []
 lines.append("IDCM v10.0 — φ-power CKM 結果")
@@ -380,7 +380,7 @@ lines.append(f"V_CKM (φ-power):")
 for row in V_norm:
     lines.append(f"  [{', '.join(f'{x:.6f}' for x in row)}]")
 
-with open("main_problems/p2_ckm_reconstruction/phi_power_ckm_results.txt", "w") as f:
+with open("data/phi_power_ckm_results.txt", "w") as f:
     f.write("\n".join(lines))
 
 print("已儲存所有結果 ✅")

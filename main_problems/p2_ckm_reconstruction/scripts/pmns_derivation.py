@@ -489,8 +489,8 @@ print("\n" + "─" * 80)
 print("11. 儲存結果")
 print("─" * 80)
 
-np.save("main_problems/p2_ckm_reconstruction/PMNS_pred.npy", PMNS_pred)
-np.save("main_problems/p2_ckm_reconstruction/PMNS_A.npy", PMNS_A)
+np.save("data/PMNS_pred.npy", PMNS_pred)
+np.save("data/PMNS_A.npy", PMNS_A)
 
 lines = []
 lines.append("IDCM v10.0 — PMNS 混合矩陣推導結果")
@@ -522,7 +522,7 @@ lines.append("PMNS (結構公式):")
 for row in PMNS_pred_abs:
     lines.append(f"  [{', '.join(f'{x:.6f}' for x in row)}]")
 
-with open("main_problems/p2_ckm_reconstruction/pmns_results.txt", "w") as f:
+with open("data/pmns_results.txt", "w") as f:
     f.write("\n".join(lines))
 
 print("已儲存所有結果 ✅")

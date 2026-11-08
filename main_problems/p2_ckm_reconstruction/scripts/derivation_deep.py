@@ -289,7 +289,7 @@ print("\n" + "─" * 80)
 print("5. 儲存結果")
 print("─" * 80)
 
-np.save("main_problems/p2_ckm_reconstruction/V_ckm_delta72.npy", V_ckm)
+np.save("data/V_ckm_delta72.npy", V_ckm)
 
 lines = []
 lines.append("IDCM v10.0 — 深入推導結果")
@@ -312,7 +312,7 @@ lines.append("")
 lines.append("4. Beat 三角函數化簡:")
 lines.append(f"   tan(θ₁₂) = √2 × cos(π/16) × sin(π/176) / sin(3π/88)")
 
-with open("main_problems/p2_ckm_reconstruction/derivation_deep_results.txt", "w") as f:
+with open("data/derivation_deep_results.txt", "w") as f:
     f.write("\n".join(lines))
 
 print("已儲存結果 ✅")

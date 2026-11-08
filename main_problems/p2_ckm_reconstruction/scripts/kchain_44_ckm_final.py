@@ -253,7 +253,7 @@ print("\n" + "─" * 80)
 print("5. 儲存結果")
 print("─" * 80)
 
-np.save("main_problems/p2_ckm_reconstruction/V_ckm_beat.npy", V_ckm_beat)
+np.save("data/V_ckm_beat.npy", V_ckm_beat)
 
 lines = []
 lines.append("=" * 60)
@@ -280,7 +280,7 @@ lines.append(f"θ₁₃ = {math.degrees(θ13_beat):.4f}°")
 lines.append(f"δ   = {math.degrees(δ_beat):.2f}°")
 lines.append(f"J_CP = {J_beat:.2e}")
 
-with open("main_problems/p2_ckm_reconstruction/kchain_44_beat_ckm_results.txt", "w") as f:
+with open("data/kchain_44_beat_ckm_results.txt", "w") as f:
     f.write("\n".join(lines))
 
 print("已儲存所有結果 ✅")

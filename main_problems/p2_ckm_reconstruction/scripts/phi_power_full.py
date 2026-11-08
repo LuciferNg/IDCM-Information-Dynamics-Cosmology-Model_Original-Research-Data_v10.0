@@ -235,7 +235,7 @@ print(f"\n{'='*80}")
 print(f"6. 儲存結果")
 print(f"{'='*80}")
 
-with open("main_problems/p2_ckm_reconstruction/phi_power_full.txt", "w") as f:
+with open("data/phi_power_full.txt", "w") as f:
     f.write(f"IDCM v10.0 — Beat Formula φ-power 全表達式化簡\n")
     f.write(f"φ = (1+√5)/2 ≈ {φ:.10f}\n")
     f.write("=" * 60 + "\n\n")

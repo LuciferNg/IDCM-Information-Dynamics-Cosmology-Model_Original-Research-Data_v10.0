@@ -290,8 +290,8 @@ down_weight = np.array([0, 1, 0, 1, 0, 1])  # indices 1,4,7 in doublet_idx
 up_vecs, down_vecs = [], []
 for i in range(6):
     vec = U_6[:, i]
-    w_up = np.sum(np.abs(v)**2 * up_weight)
-    w_down = np.sum(np.abs(v)**2 * down_weight)
+    w_up = np.sum(np.abs(vec)**2 * up_weight)
+    w_down = np.sum(np.abs(vec)**2 * down_weight)
     if w_up > w_down:
         up_vecs.append(vec)
     else:
@@ -360,11 +360,11 @@ print(f"""
 """)
 
 # 儲存
-np.save("main_problems/p2_ckm_reconstruction/V_ckm_vev.npy", V_ckm_vev)
-np.save("main_problems/p2_ckm_reconstruction/V_ckm_6d.npy", V_ckm_6d)
-np.save("main_problems/p2_ckm_reconstruction/w_u.npy", w_u)
-np.save("main_problems/p2_ckm_reconstruction/w_d.npy", w_d)
-np.save("main_problems/p2_ckm_reconstruction/w_cross.npy", w_cross)
+np.save("data/V_ckm_vev.npy", V_ckm_vev)
+np.save("data/V_ckm_6d.npy", V_ckm_6d)
+np.save("data/w_u.npy", w_u)
+np.save("data/w_d.npy", w_d)
+np.save("data/w_cross.npy", w_cross)
 
 lines = []
 lines.append("IDCM v10.0 — Higgs VEV 幾何分佈結果")
@@ -385,7 +385,7 @@ lines.append(f"  θ₂₃ = {θ23_6:.4f}° (PDG: {θ23_PDG}°)")
 lines.append(f"  θ₁₃ = {θ13_6:.4f}° (PDG: {θ13_PDG}°)")
 lines.append(f"  J_CP = {J_6:.2e} (PDG: {J_CP_PDG:.2e})")
 
-with open("main_problems/p2_ckm_reconstruction/vev_profile_results.txt", "w") as f:
+with open("data/vev_profile_results.txt", "w") as f:
     f.write("\n".join(lines))
 
 print("已儲存所有結果 ✅")

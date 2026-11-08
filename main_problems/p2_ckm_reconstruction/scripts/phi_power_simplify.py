@@ -247,7 +247,7 @@ for name, val in formulas.items():
     if expr.startswith("+·"): expr = expr[2:]
     lines.append(f"{name:>20} = {expr} = {approx:.10f} (err {err:.2e})")
 
-with open("main_problems/p2_ckm_reconstruction/phi_power_simplification.txt", "w") as f:
+with open("data/phi_power_simplification.txt", "w") as f:
     f.write("\n".join(lines))
 
 print("已儲存結果 ✅")

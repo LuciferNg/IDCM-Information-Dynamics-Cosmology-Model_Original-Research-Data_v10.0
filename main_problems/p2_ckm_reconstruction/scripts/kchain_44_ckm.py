@@ -463,7 +463,7 @@ lines.append(f"θ₁₂ = {θ12_c:.4f}°")
 lines.append(f"θ₂₃ = {θ23_c:.4f}°")
 lines.append(f"θ₁₃ = {θ13_c:.4f}°")
 
-with open("main_problems/p2_ckm_reconstruction/kchain_44_ckm_results.txt", "w") as f:
+with open("data/kchain_44_ckm_results.txt", "w") as f:
     f.write("\n".join(lines))
 
 print("已儲存結果 ✅")

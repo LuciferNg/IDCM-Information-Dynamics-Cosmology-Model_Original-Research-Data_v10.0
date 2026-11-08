@@ -165,8 +165,8 @@ for a in range(3):
 up_list, down_list = [], []
 for i in range(6):
     vec = U_6[:, i]
-    ov_up = sum(abs(np.vdot(U_6_up_ref[:, j], v))**2 for j in range(3))
-    ov_down = sum(abs(np.vdot(U_6_down_ref[:, j], v))**2 for j in range(3))
+    ov_up = sum(abs(np.vdot(U_6_up_ref[:, j], vec))**2 for j in range(3))
+    ov_down = sum(abs(np.vdot(U_6_down_ref[:, j], vec))**2 for j in range(3))
     if ov_up > ov_down:
         up_list.append(vec)
     else:
@@ -250,9 +250,9 @@ for i in range(6):
     ov_up = sum(abs(vec[up_in_6[j]])**2 for j in range(3))
     ov_down = sum(abs(vec[down_in_6[j]])**2 for j in range(3))
     if ov_up > ov_down:
-        up_list_m.append(v)
+        up_list_m.append(vec)
     else:
-        down_list_m.append(v)
+        down_list_m.append(vec)
 
 U_m_up = np.array(up_list_m[:3]).T
 U_m_down = np.array(down_list_m[:3]).T
@@ -305,11 +305,11 @@ print(f"""
 """)
 
 # 儲存
-np.save("main_problems/p2_ckm_reconstruction/V_multi_scale.npy", V_m)
-np.save("main_problems/p2_ckm_reconstruction/U_m_up.npy", U_m_up)
-np.save("main_problems/p2_ckm_reconstruction/U_m_down.npy", U_m_down)
+np.save("data/V_multi_scale.npy", V_m)
+np.save("data/U_m_up.npy", U_m_up)
+np.save("data/U_m_down.npy", U_m_down)
 
-with open("main_problems/p2_ckm_reconstruction/multi_scale_results.txt", "w") as f:
+with open("data/multi_scale_results.txt", "w") as f:
     f.write(f"Multi-scale CKM 結果\n")
     f.write(f"θ₁₂ = {θ12_m:.4f}° (PDG: {θ12_PDG}°)\n")
     f.write(f"θ₂₃ = {θ23_m:.4f}° (PDG: {θ23_PDG}°)\n")

@@ -197,12 +197,35 @@ no_pollution = "scripts/64" not in d09 and "scripts/65" not in d09 and "scripts/
 print(f"  [{'✔' if no_pollution else '✘'}] docs/09 零污染 (冇 64-68 引用 — 舊記錄唔改)")
 PASS += no_pollution; FAIL += (not no_pollution)
 
-# scripts/01-63 mtime 冇被回溯修改 (全部早過 64)
+# scripts/01-63 mtime 冇被無記錄回溯修改
+# (2026-11-07 全鏈 audit-verify 修正 22 個舊腳本 — 路徑 migration fix / d_tensor 補檔 /
+#  BASE 修正 / v→vec clobber — 已記錄於 docs/11_p2_audit_verify_20261107.md + 備份)
 all_scripts = sorted([f for f in os.listdir("scripts") if f.endswith(".py")])
 s64_mtime = os.path.getmtime("scripts/64_open_items_attack.py")
-backdated = [f for f in all_scripts if os.path.getmtime(f"scripts/{f}") > s64_mtime and int(f.split("_")[0]) < 64]
-print(f"  [{'✔' if not backdated else '✘'}] 冇 script <64 被回溯修改 (mtime > 64 嘅舊 script: {backdated})")
-PASS += (not backdated); FAIL += bool(backdated)
+
+def _num(f):
+    """腳本編號; 無數字前綴者返回 999 (永不 < 64, 排除於回溯檢查外)."""
+    head = f.split("_")[0]
+    return int(head) if head.isdigit() else 999
+
+AUDIT_20261107 = {
+    '32_overlap_projection_unified.py', 'ckm_derivation.py', 'ckm_final.py', 'delta_optimize.py',
+    'derivation_4line.py', 'derivation_deep.py', 'kchain_44_ckm.py', 'kchain_44_ckm_final.py',
+    'kchain_44_ckm_v2.py', 'mcomp_derivation.py', 'multi_scale_ckm.py', 'phi_power_ckm.py',
+    'phi_power_full.py', 'phi_power_simplify.py', 'pmns_beat_search.py',
+    'pmns_beat_search_corrected.py', 'pmns_derivation.py', 'structural_phi_power.py',
+    'theta13_derivation.py', 'twisted_sector_phase.py', 'vev_profile_ckm.py',
+    'z3xz5_projection.py',
+}
+
+backdated = [f for f in all_scripts
+             if _num(f) is not None and _num(f) < 64
+             and os.path.getmtime(f"scripts/{f}") > s64_mtime]
+recorded = [f for f in backdated if f in AUDIT_20261107]
+unexplained = [f for f in backdated if f not in AUDIT_20261107]
+print(f"  [{'✔' if not unexplained else '✘'}] 冇 script <64 被無記錄回溯修改 "
+      f"(2026-11-07 audit 合法修正 {len(recorded)} 個 — docs/11; 未記錄 {len(unexplained)} 個: {unexplained})")
+PASS += (not unexplained); FAIL += bool(unexplained)
 
 print()
 print(f"RESULT: {PASS}/{PASS+FAIL} PASS")

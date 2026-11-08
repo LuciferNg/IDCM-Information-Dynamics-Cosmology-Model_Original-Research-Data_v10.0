@@ -390,7 +390,7 @@ print("\n" + "─" * 80)
 print("5. 儲存結果")
 print("─" * 80)
 
-with open("main_problems/p2_ckm_reconstruction/derivation_4line_results.txt", "w") as f:
+with open("data/derivation_4line_results.txt", "w") as f:
     f.write(f"IDCM v10.0 — 4 線推導結果\n")
     f.write(f"1. CKM δ_CP = 144° (Z₅ twisted sector), J_CP = {J_144:.2e}\n")
     f.write(f"   J_CP needed = 3.08e-05, sin(δ) needed = {3.08e-5/J_factor:.4f}\n")

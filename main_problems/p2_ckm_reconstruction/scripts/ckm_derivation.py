@@ -472,11 +472,11 @@ up_vecs_p = []
 down_vecs_p = []
 for i in range(6):
     vec = U_6p[:, i]
-    w_up = sum(abs(v[j])**2 * up_weight[j] for j in range(6))
+    w_up = sum(abs(vec[j])**2 * up_weight[j] for j in range(6))
     if w_up > 0.5:
-        up_vecs_p.append(v)
+        up_vecs_p.append(vec)
     else:
-        down_vecs_p.append(v)
+        down_vecs_p.append(vec)
 
 U_6p_up = np.array(up_vecs_p[:3]).T if len(up_vecs_p) >= 3 else U_6p[:, :3]
 U_6p_down = np.array(down_vecs_p[:3]).T if len(down_vecs_p) >= 3 else U_6p[:, 3:6]
@@ -553,10 +553,10 @@ print(f"""
 """)
 
 # 儲存
-np.save("main_problems/p2_ckm_reconstruction/V_ckm_D.npy", V_ckm_D)
-np.save("main_problems/p2_ckm_reconstruction/V_ckm_E.npy", V_ckm_E)
-np.save("main_problems/p2_ckm_reconstruction/V_ckm_F.npy", V_ckm_F)
-np.save("main_problems/p2_ckm_reconstruction/V_ckm_G.npy", V_ckm_G)
+np.save("data/V_ckm_D.npy", V_ckm_D)
+np.save("data/V_ckm_E.npy", V_ckm_E)
+np.save("data/V_ckm_F.npy", V_ckm_F)
+np.save("data/V_ckm_G.npy", V_ckm_G)
 
 lines = []
 lines.append("IDCM v10.0 — SU(2)_L 幾何投影器結果")
@@ -572,7 +572,7 @@ lines.append("")
 lines.append("核心發現: θ₁₂ ≈ 13.58° 接近 PDG (0.54° 誤差)")
 lines.append("需要正確 SU(2)_L 投影算符修正 θ₂₃ 同 θ₁₃")
 
-with open("main_problems/p2_ckm_reconstruction/su2_projector_results.txt", "w") as f:
+with open("data/su2_projector_results.txt", "w") as f:
     f.write("\n".join(lines))
 
 print("已儲存所有結果 ✅")

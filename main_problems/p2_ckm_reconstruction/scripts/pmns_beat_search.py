@@ -364,7 +364,7 @@ print("\n" + "─" * 80)
 print("10. 儲存結果")
 print("─" * 80)
 
-np.save("main_problems/p2_ckm_reconstruction/PMNS_beat.npy", PMNS_pred)
+np.save("data/PMNS_beat.npy", PMNS_pred)
 
 lines = []
 lines.append("=" * 60)
@@ -417,7 +417,7 @@ lines.append(f"θ₂₃ = {math.degrees(θ23_pmns):.4f}° (PDG 42.2°)")
 lines.append(f"θ₁₃ = {math.degrees(θ13_pmns):.4f}° (PDG 8.54°)")
 lines.append(f"δ_CP = {math.degrees(δ_pmns):.2f}° (PDG 232°)")
 
-with open("main_problems/p2_ckm_reconstruction/pmns_beat_search_results.txt", "w") as f:
+with open("data/pmns_beat_search_results.txt", "w") as f:
     f.write("\n".join(lines))
 
 print("已儲存所有結果 ✅")

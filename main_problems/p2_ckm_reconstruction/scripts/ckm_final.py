@@ -249,9 +249,9 @@ print(f"""
 """)
 
 # 儲存
-np.save("main_problems/p2_ckm_reconstruction/V_ckm_final.npy", V_idcm)
+np.save("data/V_ckm_final.npy", V_idcm)
 
-with open("main_problems/p2_ckm_reconstruction/ckm_final_results.txt", "w") as f:
+with open("data/ckm_final_results.txt", "w") as f:
     f.write(f"IDCM v10.0 — CKM 最終結果\n")
     f.write(f"θ₁₂ = {θ12_idcm:.4f}° (PDG {θ12_PDG}°)\n")
     f.write(f"θ₂₃ = {θ23_idcm:.4f}° (PDG {θ23_PDG}°)\n")

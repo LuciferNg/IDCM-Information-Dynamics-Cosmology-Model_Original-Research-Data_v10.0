@@ -363,7 +363,7 @@ lines.append(f"mode 25: Z₃=1, Z₅=0, γ=2.4251")
 lines.append("")
 lines.append("未完待續: 需要搵 θ₂₃, θ₁₃, V_cb 嘅 beat 公式")
 
-with open("main_problems/p2_ckm_reconstruction/kchain_44_beat_ckm_results.txt", "w") as f:
+with open("data/kchain_44_beat_ckm_v2_results.txt", "w") as f:
     f.write("\n".join(lines))
 
 print("已儲存結果 ✅")
