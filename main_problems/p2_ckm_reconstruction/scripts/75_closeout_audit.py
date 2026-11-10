@@ -29,8 +29,13 @@ def warn(name, cond, detail=""):
 
 print("=" * 84); print("A1. L1 — 全鏈雙跑 byte-identical"); print("=" * 84)
 l1dir = "/tmp/p2_closeout_l1"
+# 審計工具自身唔自查 (自我參照污染: 其輸出唔可進入被檢目錄)
+SELF_EXEMPT = {"closeout_l2_l3", "75_closeout_audit"}
 if os.path.isdir(l1dir):
-    a_files = sorted(glob.glob(f"{l1dir}/*.a"))
+    a_files = [x for x in sorted(glob.glob(f"{l1dir}/*.a"))
+               if os.path.basename(x)[:-2] not in SELF_EXEMPT]
+    exempted = [os.path.basename(x) for x in sorted(glob.glob(f"{l1dir}/*.a"))
+                if os.path.basename(x)[:-2] in SELF_EXEMPT]
     same = diff = 0
     difflist = []
     for fa in a_files:
@@ -38,7 +43,13 @@ if os.path.isdir(l1dir):
         if not os.path.exists(fb): continue
         if open(fa, "rb").read() == open(fb, "rb").read(): same += 1
         else: diff += 1; difflist.append(os.path.basename(fa)[:-2])
-    chk("L1 雙跑一致", diff == 0, f"same={same} diff={diff} {difflist[:3]}")
+    chk("L1 雙跑一致 (生產鏈)", diff == 0, f"same={same} diff={diff} {difflist[:3]}")
+    print(f"  [INFO] 自查豁免 (審計工具): {exempted if exempted else '無輸出檔'}")
+    # L1b: 非審計輔助腳本 (closeout_l2_l3) 雙跑一致
+    c = f"{l1dir}/closeout_l2_l3"
+    if os.path.exists(c + ".a") and os.path.exists(c + ".b"):
+        chk("L1b closeout_l2_l3 雙跑一致",
+            open(c + ".a", "rb").read() == open(c + ".b", "rb").read())
 else:
     warn("L1 目錄", False, f"{l1dir} 缺失 — 需先跑 closeout_l1_byte_identical.sh")
 

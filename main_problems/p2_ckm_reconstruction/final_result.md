@@ -24,6 +24,7 @@ CKM 9/9 元素 <1% + PMNS 閉合集全閉合 + P7 tanβ 幾何生成閉環 + 全
 - 時序完整性: scripts 47→70 mtime 單調 (09-08 → 09-09), docs/01-08 零污染, 冇回溯修改
 - **★ 2026-11-07 全鏈 audit-verify (docs/11)**: 70/70 腳本重跑 exit=0; 既有 58 data 檔 **byte-identical 零漂移**; 修正 6 類斷鏈 (migration 路徑 ×21, d_tensor 補檔, 32 BASE, v/vec clobber ×4 腳本, 輸出檔碰撞, 69 T3 crash); 下游零重算 (方法 F 分支修正零文檔引用); 引用覆蓋 70/70
 - **★ 2026-11-07 殘留攻堅 (docs/12)**: θ₂₃@55 🟡→🟢 — **N(2N_gen,L₄) = 6×7+6+7 = 55 = 2B·L₄−1 = F₁₀ 三式 EXACT** (B=N_gen+1 強制); 全塔 {11..88} 掃描 **只有 N=55 有結構解, 唯一 (6,7)** ⟹ 55-home 由 selection 升級為恆等式導出; m_t/m_b → **Handoff O64** (非 P2 範圍); 殘 🟡 = N(a,b) 形式算子起源
+- **★ 2026-11-08 Closeout 後第二輪 audit-verify (docs/16)**: 76/76 腳本全有引用 · L1 生產鏈 73/73 byte-identical · docs/11–15 claims 21/21 零漂移 · 恒等式鏈 12/12 · register outgoing 2 已送達/incoming 已 merged · 下游零漂移（m_t/m_b 全旁證、θ₂₃ 數值不變、跨條目 5 檔一致）· 修正 75_closeout_audit 自我參照污染 → 39/39 PASS 自身兩跑 identical
 - **★ 2026-11-07 階段性 Closeout (docs/15)**: verdict `partial` — L1 73/73 byte-identical · L2 32 keys + 16/16 恆等式 · L3a 15/15 claims 零漂移 · audit 38/38 PASS（含 6 負控制）; 開放項: ① home 算子起源 🟡 (handoff O155) ② m_t/m_b (handoff O64)
 - **★ 2026-11-07 續攻堅 (docs/13, scripts/72)**: **θ₂₃ 主項隔離** = atan(L₄/2N_gen) = atan(7/6) = **49.39870535°** (0.41%) + **home 修正解析** Δ = −0.2021170° (x⁵ 展開比值 1.0000706, 殘差 0.007%); 純常數閉式 θ₂₃ = atan[sin(L₄π/N)/sin(2N_genπ/N)], N = 2B·L₄−1 = 55; **⚠️ 負結果**: 1σ 唔係區分器 (任何結構 N 命中) + N(a,b) 形式對所有角密度級擬合 (冇預測力) + 55 六個結構表達 (過擬合警告); 殘 🟡 = home=(a+1)(b+1)−1 算子起源（**已 Handoff O155** — CRT 檢驗屬重新編碼，P2 內部路徑窮盡：texture 全滅 / chain beat null）
 

@@ -74,6 +74,23 @@ audit  38/38 PASS / 0 FAIL / 0 WARN（A1–A10，含 6 負控制）
 
 **開放項一件都冇消失**: ① home 算子起源 🟡（handoff O155）② m_t/m_b（handoff O64）。
 
+### ★ 2026-11-08 Closeout 後第二輪 audit-verify（docs/16）
+
+```
+①腳本齊全   76/76 全有文檔引用；docs 15 檔
+②L1 補跑     生產鏈 73/73 byte-identical；★ 修正 75_closeout_audit 非 idempotent
+             （審計自我參照污染 → SELF_EXEMPT + L1b）→ 39/39 PASS，自身兩跑 identical
+③文檔審計    docs/11–15 claims 21/21 零漂移；斷鏈 scripts 0 / docs 0 / data 0
+             恒等式鏈 12/12 PASS
+④register    outgoing 2 已送達（O64 / O155）；incoming 1（已 merged）；無回送
+⑤⑥下游影響  m_t/m_b 全屬旁證（零推導依賴）；θ₂₃ 數值不變；跨條目 5 檔引用一致
+             ⟹ 零下游漂移，無需重算
+⑦四件套     已同步（本段 + row 54 + README + final_result）
+⑧開放問題   0 🔴 / 1 🟡（O155）/ 1 已 handoff（O64）
+```
+
+**兩個工具假陽性已修（非文檔漂移）**: docs/13 `−0.20211699787295` 負號漏寫；`data/XXX.npy` 模板佔位符。
+
 ## §5 上游依賴
 
 O34 (88-site 奇偶分解) → O35 (拍頻→質量) → O53 (CY₃ 36,98) → O142 (T̂ 矩陣元) →

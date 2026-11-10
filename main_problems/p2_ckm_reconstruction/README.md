@@ -23,6 +23,7 @@ P7 tanβ = N_gen³+B/L₅ = 301/11（0.004%）+ H_Higgs 直和身份閉合。
 | `docs/11_p2_audit_verify_20261107.md` | 全鏈 audit-verify（70 腳本重跑 + 零漂移） | 閉合 |
 | `docs/12–14` | 殘留攻堅：55-home 恆等式 / θ₂₃ 結構分解 / CRT 檢驗 | 閉合 |
 | `docs/15_stage_closeout_20261107.md` | **階段性 Closeout（四數 + verdict partial）** | 閉合 |
+| `docs/16_closeout_audit_r2_20261108.md` | **Closeout 後第二輪 audit-verify（8 項全鏈）** | 閉合 |
 | `scripts/` | 計算腳本（70 檔，全部可重跑 exit=0） | 閉合 |
 | `data/` | 數據（59 檔，含上游 d_tensor_positive.npy） | 閉合 |
 | `_backup_pathfix_20261107_155526/` | 2026-11-07 路徑修正前腳本備份 | 備份 |
