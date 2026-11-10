@@ -1,6 +1,6 @@
 # P3 / R18 — 高ℓ尾形式判別（重做版：線性回歸法）
 
-> **日期**: 2026-11-07（重做）
+> **日期**: 2026-11-07
 > **狀態**: ✅ **形式 = 純 Silk damping 高斯**；ℓ_D = 1387 = Silk 1411 **±1.7%**
 > **Script**: `scripts/27_r18_form_identity.py`　**Log**: `logs/27_r18_form_identity.out`
 > **結果**: 4 PASS / 0 FAIL / 4

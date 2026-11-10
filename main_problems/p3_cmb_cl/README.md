@@ -78,3 +78,22 @@ L14「剩缺口 = 高ℓ尾傳輸函數模型」進展（R1-R15 十五輪）:
 | `scripts/` | 02-24 推導驗證 + AUDIT_A/B/C/D 四支審計器 |
 | `logs/` | 02-24 正典輸出 + 4 支審計 log |
 | 外部數據 | PR4 HiLLiPoP 38 fits → `/home/wsl/data/planck_2020_hillipop/`（875MB，持久） |
+
+---
+
+## ⚠️ §狀態更新（第三輪，append-only）— 本段取代前述檔案表之 docs 範圍
+
+```
+本輪新增（docs 15-18）:
+  docs/15  R16 高ℓ異常成因（PR4 = 未減噪聲 floor, excess ∝ ℓ^2.44）
+  docs/16  R17 λ 階梯判決（觀測 ≈ CAMB lensed ≤13%；O256 S6·S7 形式層否證）
+  docs/17  R18 形式判別（ℓ_D = 1364·1418·1379 ≈ Silk 1411，VIF 42-50）
+  docs/18  AUDIT 第三輪（AUDIT_E 28 PASS · 0 FAIL，八點交付）
+
+scripts: 31 支（26 推導驗證 + AUDIT_A-E 五支審計器）；散落 0；孤兒 0；斷鏈 0
+
+高ℓ尾最終狀態:
+  🟡 形式閉合 = 純 Silk damping 高斯, ℓ_D ≈ 1387 = 1411 ± 3%
+  🔴 IDCM 特有簽名 = 無（R13 微帶 + R17 曲率 + R18 形式 三重否證）
+  🟡 剩餘: ℓ_D 三實驗系統差 1364 vs 1418（5.6σ，bin 寬、誤差模型、beam 未分離）
+```

@@ -1,7 +1,7 @@
 ==============================================================================
 ① 腳本全部在 scripts/ ?
 ==============================================================================
-  scripts/ 共 30 支
+  scripts/ 共 31 支
     02_acoustic_peaks_structural.py
     03_peak_sequence_search.py
     05_camb_peak_verification.py
@@ -32,6 +32,7 @@
     AUDIT_B_r13r15.py
     AUDIT_C_docs_register.py
     AUDIT_D_o83_handoff.py
+    AUDIT_E_r16r18.py
 
   scripts/ 以外之可執行檔: 0 ✅
   [PASS] scripts/ 以外零散落 .py/.sh/.ipynb 0 件
@@ -45,7 +46,7 @@
 ==============================================================================
 ② 每支腳本之過程與結果已入文檔 ?
 ==============================================================================
-  docs 14 份 + 4 狀態檔；logs 30 份
+  docs 15 份 + 4 狀態檔；logs 31 份
 
   腳本                                       引用  首 3 引用來源 / log
   02_acoustic_peaks_structural.py           2  ['docs/14_o83_handoff_adjudication.md', 'docs/06_complete_record.md'] log✅
@@ -71,13 +72,14 @@
   22_lambda_ladder_transition.py            1  ['docs/11_r14_lambda_ladder.md'] log✅
   23_pr4_highl_calibration.py               1  ['docs/12_r15_pr4_calibration.md'] log✅
   24_script_doc_registry.py                 2  ['docs/09_highl_tail_transfer.md', 'docs/13_audit_r1r15.md'] log✅
-  25_r16_highl_origin.py                    2  ['docs/12_r15_pr4_calibration.md', 'docs/15_r16_highl_origin.md'] log✅
-  26_r17_lambda_ladder_binned.py            1  ['docs/16_r17_lambda_ladder_verdict.md'] log✅
-  27_r18_form_identity.py                   1  ['docs/17_r18_form_identity.md'] log✅
+  25_r16_highl_origin.py                    3  ['docs/12_r15_pr4_calibration.md', 'docs/15_r16_highl_origin.md', 'docs/18_audit_round3_r16r18.md'] log✅
+  26_r17_lambda_ladder_binned.py            2  ['docs/18_audit_round3_r16r18.md', 'docs/16_r17_lambda_ladder_verdict.md'] log✅
+  27_r18_form_identity.py                   2  ['docs/17_r18_form_identity.md', 'docs/18_audit_round3_r16r18.md'] log✅
   AUDIT_A_r1r12.py                          2  ['docs/09_highl_tail_transfer.md', 'docs/13_audit_r1r15.md'] log✅
   AUDIT_B_r13r15.py                         1  ['docs/13_audit_r1r15.md'] log✅
   AUDIT_C_docs_register.py                  1  ['docs/13_audit_r1r15.md'] log✅
   AUDIT_D_o83_handoff.py                    7  ['docs/04_peak_sequence.md', 'docs/14_o83_handoff_adjudication.md', 'docs/03_first_results.md'] log✅
+  AUDIT_E_r16r18.py                         1  ['docs/18_audit_round3_r16r18.md'] log✅
   [PASS] 零孤兒腳本（每支有文檔引用） 孤兒: []
   [PASS] 每支腳本有正典 log 缺 log: []
 
@@ -88,31 +90,31 @@
 ③ 四份狀態檔是否最新 ?
 ==============================================================================
 
-  01_problem_record.md  (mtime 2026-11-07 13:29, 9.6h 前, 7168 chars)
+  01_problem_record.md  (mtime 2026-11-11 01:27, 0.1h 前, 7736 chars)
       R15/R13: ✅
       AUDIT: ✅
       O83: ✅
       高ℓ尾: ✅
-  [PASS] 01_problem_record.md 今日更新 (<24h) 9.6h
+  [PASS] 01_problem_record.md 今日更新 (<24h) 0.1h
   [PASS] 01_problem_record.md 含 O83 修正標記 
 
-  SESSION_START.md  (mtime 2026-11-07 23:03, 0.0h 前, 5531 chars)
+  SESSION_START.md  (mtime 2026-11-11 01:26, 0.1h 前, 5852 chars)
       R15/R13: ✅
       AUDIT: ✅
       O83: ✅
       高ℓ尾: ✅
-  [PASS] SESSION_START.md 今日更新 (<24h) 0.0h
+  [PASS] SESSION_START.md 今日更新 (<24h) 0.1h
   [PASS] SESSION_START.md 含 O83 修正標記 
 
-  README.md  (mtime 2026-11-07 13:28, 9.6h 前, 2378 chars)
+  README.md  (mtime 2026-11-11 01:30, 0.0h 前, 2922 chars)
       R15/R13: ✅
       AUDIT: ✅
       O83: ✅
       高ℓ尾: ✅
-  [PASS] README.md 今日更新 (<24h) 9.6h
+  [PASS] README.md 今日更新 (<24h) 0.0h
   [PASS] README.md 含 O83 修正標記 
 
-  final_result.md  (mtime 2026-11-07 23:03, 0.0h 前, 3213 chars)
+  final_result.md  (mtime 2026-11-11 01:30, 0.0h 前, 3623 chars)
       R15/R13: ✅
       AUDIT: ✅
       O83: ✅
@@ -126,13 +128,13 @@
   final_result 狀態行: 🟢 已閉合（主體: ℓ_A + 峰 m=1-4 + 三重外部驗證）→ 剩缺口另註冊
   [PASS] final_result 有狀態行 
   [PASS] final_result 已加 2026-11-07 更新段 
-  README 提及 docs 編號: ['02', '03', '06', '08', '09', '10', '11', '12', '13', '14']
-  [PASS] README 提及 docs 09-14（高ℓ尾+審計） ['02', '03', '06', '08', '09', '10', '11', '12', '13', '14']
+  README 提及 docs 編號: ['02', '03', '06', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18']
+  [PASS] README 提及 docs 09-14（高ℓ尾+審計） ['02', '03', '06', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18']
 
 ==============================================================================
 ④ docs 編號完整性
 ==============================================================================
-  docs 編號: [3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+  docs 編號: [3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
   缺號: [7]
     缺 docs/07: 被引用於 無
   [PASS] docs 缺號已列 缺 [7]
