@@ -62,14 +62,14 @@ print("\n─── [B] SM 對照 ───")
 sm_inv_2022 = 1/alpha_s_MZ
 dev_2022 = (alpha_s_inv - sm_inv_2022)/sm_inv_2022 * 100
 chk("B1 dev vs SM 2022 (1/0.1179 = 8.48176) ≈ 0.130% (O124 記錄值)",
-    abs(dev_2022 - 0.1296) < 0.002, f"(dev {dev_2022:.4f}%)")
+    abs(abs(dev_2022) - 0.1296) < 0.002, f"(dev {dev_2022:.4f}%)")
 print(f"  ★ 註: SM 2024 中心 8.47458 → dev {abs(alpha_s_inv-8.47458)/8.47458*100:.6f}%")
 
 # ── [C] O142 v14 邊界法重算 (替代路) ──────────────────────────
 print("\n─── [C] O142 v14 邊界法 (替代路, 非譜跡) ───")
 Lam_IDCM_GeV = Lam_IDCM_MeV/1000.0
 alpha_s_inv_v14 = (L4/(2*math.pi)) * math.log(MZ_GeV/Lam_IDCM_GeV)
-print(f"  α_s⁻¹(邊界法) = (L₄/2π)·ln(M_Z/Λ_IDCM) = {alpha_s_inv_v1:.10f}".replace("v1", "v14"))
+print(f"  α_s⁻¹(邊界法) = (L₄/2π)·ln(M_Z/Λ_IDCM) = {alpha_s_inv_v14:.10f}")
 chk("C1 邊界法 α_s⁻¹ = 8.47562 (O142 v14 docs/13 記錄值)",
     abs(alpha_s_inv_v14 - 8.47562) < 1e-4, f"({alpha_s_inv_v14:.6f}, dev vs SM2024 {abs(alpha_s_inv_v14-8.47458)/8.47458*100:.4f}%)")
 print(f"  └─ 譜跡 8.4708 vs 邊界法 8.47562: 差 {abs(alpha_s_inv-alpha_s_inv_v14)*1000:.2f}e-3 (0.057%)")

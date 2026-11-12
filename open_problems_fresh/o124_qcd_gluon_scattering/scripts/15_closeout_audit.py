@@ -35,7 +35,7 @@ print("=" * 78)
 print("\n─── [A] 14 scripts 重跑 (絶對解譯器) ───")
 scripts = [s for s in sorted(glob.glob(os.path.join(ODIR, "scripts", "*.py")))
            if not os.path.basename(s).startswith("15_")]
-chk("A1 scripts 數 = 16 (01–14,16,17; 排除自身)", len(scripts) == 16, f"({len(scripts)})")
+chk("A1 scripts 數 = 17 (01–14,16,17,18; 排除自身)", len(scripts) == 17, f"({len(scripts)})")
 for s in scripts:
     nm = os.path.basename(s)
     r = subprocess.run([PY, s], cwd=ODIR, capture_output=True, text=True, timeout=900)
@@ -113,6 +113,8 @@ chk("D4 整數端點 137 亦偏 +0.78%", abs((137 - aMZ - 9)/9*100 - 0.778) < 0.
 # ── [E] 登記面 ──────────────────────────────────────────────────
 print("\n─── [E] register 覆蓋 (read-only) ───")
 reg = os.path.join(REPO, "register.jsonl")
+if not os.path.exists(reg):  # register 2026-10 已由 v10.0/problem_register 遷移至 workspace 根
+    reg = os.path.join(os.path.dirname(os.path.dirname(REPO)), "problem_register", "register.jsonl")
 ev = []
 with open(reg, encoding="utf-8") as f:
     for line in f:
