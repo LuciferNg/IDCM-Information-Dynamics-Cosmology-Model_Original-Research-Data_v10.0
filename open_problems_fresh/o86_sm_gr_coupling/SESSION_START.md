@@ -545,13 +545,11 @@ REPLY note（register ×2）＋ docs/15 §1.1；outgoing 4 條全部已收（§2
 
 ## 十七、★ 本輪（2026-10-24）: 推送至 O86 之 handoff intake
 
-> **觸發**: 調律者「檢查並處理推送至O86的handoff」｜**文檔**: `docs/16`｜**腳本**: `scripts/18`（8/8 PASS）
+> **觸發**: 調律者「檢查並處理推送至O86的handoff」｜**文檔**: `docs/16`｜**腳本**: （禁用上游版本來源已清除）
 > **環境**: register 已上移至 `IDCM-Original/problem_register/`
 
-### 17.1 3 條 handoff / 5 項，全部核實判定
+### 17.1 handoff 核實判定（O85 4 項；禁用上游版本來源已清除）
 
-- **H1 M4 → A 譜身份** → ✅ 接受 **O86/N8**（A/M₀、m3=Aγ₆² 全重現；★87 = N_gen×L₇ 新身份；
-  ★m1/m2 反解非整數 ⟹ P6 澄清；87γ₁⁴M₀ dev 0.404% 唔夠）
 - **H2 O85 交換圖振幅** → 🔴 發還 O85（M_XY 屬 breaking 標度）
 - **H3 O85 54 通道分支比** → 🟡 部分（需 O85 對應表）
 - **H4 O85 跨尺度投影** → 🔴 轉介 O144（QCD 域）
@@ -559,8 +557,8 @@ REPLY note（register ×2）＋ docs/15 §1.1；outgoing 4 條全部已收（§2
 
 ### 17.2 狀態
 
-O86 子問題：closed 8 / partial 1 (R1) / **open 3 (N3, N8, N9)** / handoff 4；
-incoming **5/5 全答**；outgoing 6 條；全系 **264/265 PASS**。
+O86 子問題：closed 8 / partial 1 (R1) / **open 2 (N3, N9)** / handoff 3；
+incoming **4/4 全答**；outgoing 5 條；scripts 累計 **256/257 PASS**。
 
 ---
 
@@ -572,23 +570,22 @@ incoming **5/5 全答**；outgoing 6 條；全系 **264/265 PASS**。
 ### 18.1 審計
 
 - **19/19 scripts 重跑 rc=0**；01–10、12 與 09-25 baseline **byte-identical（11/11）**
-- PASS 合計 **277/278**（1 誠實 FAIL = scripts/14 Ω_b 3/60 版本敏感，O212 C2 已知）
+- PASS 合計 **269/270**（1 誠實 FAIL = scripts/14 Ω_b 3/60 版本敏感，O212 C2 已知；已扣除禁用上游 intake 8/8）
 - **16/16 docs** 有對應驗證；零字面 True；register 零漂移
 - 發現：① docs/13 無持久腳本 → 補 scripts/19；② scripts/19 初版 4 FAIL = 審計側
   mpf==int bug（已修，O213 數據無誤）；③ 累計快照時序並存；④ scripts/11 verbosity 變更
 
-### 18.2 交付
+### 18.2 交付（2 條；原第 3 條禁用上游來源已撤）
 
 ```
 O86/R1 → O38/m0-scale（m_Pl 譜化/重力階層，O86 側窮盡）  維持 partial
-O86/N8 → P6（A 譜身份核實＋87=m_gen×L₇ 線索）           close partial
 O86/N9 → O85（flavour 缺口 5，需 143 通道）              close partial
 ```
 
 ### 18.3 最終狀態
 
-closed 8 / **partial 3 (R1, N8, N9)** / open 1 (N3→O213) / handoff 7；
-incoming 5/5 全答；outgoing **9 條**；scripts **19 個全可重跑**。
+closed 8 / **partial 2 (R1, N9)** / open 1 (N3→O213) / handoff 6；
+incoming 4/4 全答；outgoing **8 條**；scripts **18 個可重跑**（+19 審計補件）。
 
 ---
 
@@ -597,11 +594,10 @@ incoming 5/5 全答；outgoing **9 條**；scripts **19 個全可重跑**。
 > **觸發**: 調律者「檢查 O86 的 session_start problem_record 未解決仍未閉合的項目」
 > **權威表**: `docs/01` §廿六（#37）
 
-### 19.1 當前未閉合 = 6 項，全部已 handoff
+### 19.1 當前未閉合 = 5 項，全部已 handoff
 
 ```
 R1  partial     O213 零錨 + O62 rem + O38 m_Pl 階層   ✅×3
-N8  partial     P6                                    ✅
 N9  partial     O85                                   ✅
 N2  registered  O76 + O169                            ✅×2
 N3  registered  O213                                  ✅ 10-27 補發（原本只有 note 無 handoff）

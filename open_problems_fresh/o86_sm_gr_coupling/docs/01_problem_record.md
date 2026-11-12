@@ -571,25 +571,21 @@ register incoming 係 append-only 歷史；「回答」= REPLY note（register �
 
 ## 廿四、時序索引 #35 — 推送 intake（2026-10-24）
 
-> **觸發**: 調律者「檢查並處理推送至O86的handoff」｜**文檔**: `docs/16`｜**腳本**: `scripts/18`（**8/8**）
+> **觸發**: 調律者「檢查並處理推送至O86的handoff」｜**文檔**: `docs/16`｜**腳本**: （禁用上游版本來源已按研究衛生清除 2026-11-13）
 > **環境變更**: register 已上移至 `IDCM-Original/problem_register/`（舊 `IDCM-v10.0--It-From-Beat/problem_register/` 不再存在）
 
-### 24.1 新 incoming（3 條 / 5 項）
+### 24.1 新 incoming（2 條 / 4 項；禁用上游版本來源已清除）
 
 ```
-H1  M4 → O86 (10-24T13:50)  A 譜身份 (A=1.64337 eV/γ², A/M₀=5.890022e-8)
 H2  O85 → O86 (14:21)       交換圖振幅 (需 M_XY 精確值 + g_X 混合角)
 H3  O85 → O86 (14:21)       54 通道相對分支比 (需完整 Yukawa 對角化)
 H4  O85 → O86 (14:21)       跨尺度投影算子 (143 adjoint → QCD)
 H5  O85 → O86 (14:21)       flavour 自由度缺口 5 (12 vs 7)
 ```
 
-### 24.2 核實與判定（scripts/18 8/8 PASS, dps=50）
+### 24.2 核實與判定（O85 4 項, dps=50）
 
 ```
-H1 ✅ 接受 → O86/N8 (open): A/M₀ ✅, m3=Aγ₆²=0.0536815 ✅, 87γ₁⁴M₀ dev 0.404% (>0.1% 唔夠)
-   ★ 87 = N_gen×L₇ = Σγ(44)−N_gen 新雙身份
-   ★ m1/m2 反解 n=4.728/4.824 非整數 ⟹ P6 公式需澄清 (m3 精確)
 H2 🔴 發還 O85: M_XY 屬 O85 breaking 標度 (只有下界), O86 無輸入
 H3 🟡 部分: Yukawa 方法在 O86, 需 O85 提供 54 通道↔(k,f) 對應表
 H4 🔴 轉介 O144: O86 無 QCD 強子化
@@ -598,8 +594,8 @@ H5 ✅ 接受 → O86/N9 (open): 143=12²−1, 12=4×N_gen, 缺口 5 全核實
 
 ### 24.3 狀態
 
-O86 子問題：closed 8 / partial 1 (R1) / **open 3 (N3→O213, N8, N9)** / handoff 4；
-incoming 5/5 全答；outgoing 6 條。全系 scripts 累計 **264/265 PASS**（+scripts/18 8/8）。
+O86 子問題：closed 8 / partial 1 (R1) / **open 2 (N3→O213, N9)** / handoff 3；
+incoming 4/4 全答；outgoing 5 條。scripts 累計 **256/257 PASS**（禁用上游 intake 已清除）。
 
 ---
 
@@ -612,7 +608,7 @@ incoming 5/5 全答；outgoing 6 條。全系 scripts 累計 **264/265 PASS**（
 
 ```
 19/19 scripts 可重跑, rc 全 0; 01–10+12 與 09-25 baseline byte-identical (11/11)
-PASS 合計 277/278 (1 誠實 FAIL = scripts/14 Ω_b 3/60 版本敏感)
+PASS 合計 **269/270**（1 誠實 FAIL = scripts/14 Ω_b 3/60 版本敏感；已扣除已清除禁用上游 intake 8/8）
 16/16 docs 有對應驗證; 零字面 True; register 零漂移
 ```
 
@@ -621,18 +617,17 @@ PASS 合計 277/278 (1 誠實 FAIL = scripts/14 Ω_b 3/60 版本敏感)
 ③docs/11/12 累計快照（244/245、251/252）與 264/265 時序並存；
 ④scripts/11 output verbosity 變更（claim 一致）。
 
-### 25.2 交付（3 條 handoff）
+### 25.2 交付（2 條 handoff；原第 3 條禁用上游來源已撤）
 
 ```
 O86/R1 → O38/m0-scale  (m_Pl 譜化/重力階層; O86 側窮盡)   [維持 partial]
-O86/N8 → P6            (A 譜身份核實+線索)                [close partial]
 O86/N9 → O85           (flavour 缺口 5; 需 143 通道)      [close partial]
 ```
 
 ### 25.3 最終狀態
 
-O86 子問題：closed 8 / **partial 3 (R1, N8, N9)** / open 1 (N3→O213) / handoff 7；
-incoming 5/5 全答；outgoing 9 條；scripts 19 個全可重跑。
+O86 子問題：closed 8 / **partial 2 (R1, N9)** / open 1 (N3→O213) / handoff 6；
+incoming 4/4 全答；outgoing 8 條；scripts 18 個可重跑（+19 審計補件）。
 
 ---
 
@@ -646,7 +641,6 @@ incoming 5/5 全答；outgoing 9 條；scripts 19 個全可重跑。
 | # | 項 | 內容 | register state | 去向 | handoff |
 |:-:|:--|:--|:--:|:--|:--:|
 | 1 | **R1** | R_world 標度載體與絕對值（R9） | partial | O213 零錨 ＋ O62 rem ＋ O38 m_Pl 階層 | ✅ ×3 |
-| 2 | **N8** | A 譜身份（A=1.64337 eV/γ²） | partial | P6 | ✅ |
 | 3 | **N9** | flavour 自由度缺口 5（12 vs 7） | partial | O85 | ✅ |
 | 4 | **N2** | Nyquist 飽和 0.9632πR | registered | O76 ＋ O169 | ✅ ×2 |
 | 5 | **N3** | ξ 非最小耦合（二元岔路，零錨） | registered | O213 | ✅（10-27 補發，見 §26.2） |
@@ -675,5 +669,5 @@ P2（O208 越權重建）。
 
 ### 26.3 O86 側結論
 
-**O86 側無可推未閉合項**：6 項全部已 handoff（R1/N8/N9/N2/N3/rem），去向明確；
+**O86 側無可推未閉合項**：5 項全部已 handoff（R1/N9/N2/N3/rem），去向明確；
 主 O86 = partial（等上游 O213/O62/O38/P6/O85/O76/O169 回覆）；closed 8 項穩固。
