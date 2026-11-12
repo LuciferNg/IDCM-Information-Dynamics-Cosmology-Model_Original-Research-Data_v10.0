@@ -9,14 +9,13 @@
 |:--|:--|
 | [`README.md`](README.md) | 一頁摘要：核心結果表 + 驗證狀態 + handoff 矩陣 |
 | [`final_result.md`](final_result.md) | RESULT_TEMPLATE 格式之最終結果 |
-| [`docs/01_problem_record.md`](docs/01_problem_record.md) | **主文檔**：問題陳述、推導、§十一 時序索引（#1–29）、§十二 閉合水位（38 項）|
+| [`docs/01_problem_record.md`](docs/01_problem_record.md) | **主文檔**：問題陳述、推導、§十一 時序索引、§十二 閉合水位 |
 | [`SESSION_START.md`](SESSION_START.md) | 接手入口：必讀次序、式子、禁區、收工條件 |
-| [`docs/23_current_gaps.md`](docs/23_current_gaps.md) | 開放問題四分類（A 本 O／B 已發還／C 跨 O／D 已降級）|
 
 ## 目錄結構
 
 ```
-docs/     01–21（01 主文檔；20 全檔案 audit；21 空洞 check 誠實化）
+docs/     01–18（01 主文檔）
 scripts/  01–17 + 12b/12c（19 支，全數兩跑 byte-identical）
 logs/     01–17（19 檔，與 scripts 一一對應）
 data/     14 個 JSON（deterministic，零時間戳）
@@ -26,10 +25,10 @@ data/     14 個 JSON（deterministic，零時間戳）
 
 - **L1**：19/19 script 兩跑 `cmp` IDENTICAL
 - **L2**：scripts/08 獨立審計器 63/63（不 import 原 script 重算）
-- **L3**：逐 doc 數字核（docs/20、docs/21）
+- **L3**：逐 doc 數字核（見 `docs/01` §十二 水位表）
 - **L4**：交叉引用 0 斷
 - **PASS/FAIL**：313 PASS / 7 FAIL（7 FAIL 全屬預期實證負結果）
-- **誠實化**：14 處空洞 `check(...,True)` → `note()`（見 docs/21）
+- **誠實化**：14 處空洞 `check(...,True)` → `note()`（見 `docs/01` §十二 水位表）
 
 ## 禁區（勿重推）
 

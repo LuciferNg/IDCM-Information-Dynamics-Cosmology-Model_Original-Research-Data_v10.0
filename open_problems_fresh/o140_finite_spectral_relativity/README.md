@@ -29,7 +29,7 @@
 scripts 19 支：19/19 exit 0，全數兩跑 byte-identical（L1）
 PASS/FAIL：313 PASS / 7 FAIL（7 個 FAIL 全屬預期實證負結果）
   01–08（docs 舊稱 260/261）→ 誠實化後 255/256
-誠實化：14 處空洞 check(...,True) 已改 note()（docs/21）
+誠實化：14 處空洞 check(...,True) 已改 note()（詳見 `docs/01` §十二 水位表）
 data 14/14 deterministic、零時間戳；交叉引用 0 斷
 ```
 
@@ -53,4 +53,4 @@ data 14/14 deterministic、零時間戳；交叉引用 0 斷
 
 ## 開放問題
 
-見 [`docs/23_current_gaps.md`](docs/23_current_gaps.md)（A 本 O／B 已發還／C 跨 O／D 已降級）。
+現時開放項見 [`docs/01_problem_record.md`](docs/01_problem_record.md) §十二 水位表 與 register 子項狀態（`O140/highz-tension` registered、`O140/k-n-dual-index` partial、其餘 4 子項 closed）。

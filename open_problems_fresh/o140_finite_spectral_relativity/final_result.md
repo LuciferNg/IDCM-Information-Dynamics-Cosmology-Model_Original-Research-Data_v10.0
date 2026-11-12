@@ -30,7 +30,7 @@ O140 ← 無 (第一性原理); 宇宙學應用 → O76 (1+z=4^ℓ), → O137 (F
 
 ## ⚠️ 更正（2026-10-25, append-only — 原文不動）
 
-**空洞 check 誠實化**（權威檔 `docs/21_vacuous_check_correction.md`）：14 處 `check("…", True)` 概念陳述／定義恆真／無結論項已改 `note()`（唔入 PASS/FAIL 分母）。
+**空洞 check 誠實化**：14 處 `check("…", True)` 概念陳述／定義恆真／無結論項已改 `note()`（唔入 PASS/FAIL 分母）；對照見 `docs/01` §十二 水位表。
 本文所引舊計數與新值對照如下；**FAIL 數不變，物理／數學結論零影響**（改動全屬概念陳述，無一涉及計算式）。
 
 | 舊值（本文） | 新值 | 差異來源 |
@@ -48,11 +48,11 @@ O140 ← 無 (第一性原理); 宇宙學應用 → O76 (1+z=4^ℓ), → O137 (F
 |:--|:--|:--|
 | L1 兩跑 byte-identical | **19/19 DIFF=0** | logs/01–17 |
 | L2 獨立審計器 | scripts/08 **63/63** | logs/08 |
-| L3 逐 doc 數字核 | 全對（docs/20–22） | docs/20 |
-| L4 交叉引用 | **0 斷** | docs/20 §五 |
-| 全 19 支 PASS/FAIL | **313 PASS / 7 FAIL**（FAIL 全屬預期負結果）| docs/21 §二 |
-| 01–08 誠實化 | 260/261 → **255/256** | docs/21 |
-| data | 14/14 deterministic、零時間戳 | docs/20 §三 |
+| L3 逐 doc 數字核 | 全對（見 §十二 水位表） | docs/01 |
+| L4 交叉引用 | **0 斷** | docs/01 §十一 |
+| 全 19 支 PASS/FAIL | **313 PASS / 7 FAIL**（FAIL 全屬預期負結果）| docs/01 §十二 |
+| 01–08 誠實化 | 260/261 → **255/256** | docs/01 §十二 |
+| data | 14/14 deterministic、零時間戳 | data/ |
 
 ### 子項狀態（register 實況）
 
@@ -71,6 +71,4 @@ O140 ← 無 (第一性原理); 宇宙學應用 → O76 (1+z=4^ℓ), → O137 (F
 
 ### 新增文檔
 
-- `docs/21_vacuous_check_correction.md` — 14 處空洞 check → note()，PASS 分母誠實化
-- `docs/23_current_gaps.md` — 缺口四分類（A3／B1／C4／D7）＋ 收工判據
 - `README.md` ＋ root `01_problem_record.md` — 四件套補齊
