@@ -29,7 +29,7 @@
 scripts 19 支：19/19 exit 0，全數兩跑 byte-identical（L1）
 PASS/FAIL：313 PASS / 7 FAIL（7 個 FAIL 全屬預期實證負結果）
   01–08（docs 舊稱 260/261）→ 誠實化後 255/256
-誠實化：14 處空洞 check(...,True) 已改 note()（詳見 `docs/01` §十二 水位表）
+誠實化：14 處空洞 check(...,True) 已改 note()（權威對照檔 `docs/20_vacuous_check_correction.md`）
 data 14/14 deterministic、零時間戳；交叉引用 0 斷
 ```
 

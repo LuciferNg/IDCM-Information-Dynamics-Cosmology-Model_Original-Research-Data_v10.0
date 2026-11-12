@@ -15,7 +15,7 @@
 ## 目錄結構
 
 ```
-docs/     01–18（01 主文檔）
+docs/     01–20（01 主文檔；19 全檔案 audit；20 空洞 check 誠實化）
 scripts/  01–17 + 12b/12c（19 支，全數兩跑 byte-identical）
 logs/     01–17（19 檔，與 scripts 一一對應）
 data/     14 個 JSON（deterministic，零時間戳）
@@ -25,10 +25,10 @@ data/     14 個 JSON（deterministic，零時間戳）
 
 - **L1**：19/19 script 兩跑 `cmp` IDENTICAL
 - **L2**：scripts/08 獨立審計器 63/63（不 import 原 script 重算）
-- **L3**：逐 doc 數字核（見 `docs/01` §十二 水位表）
+- **L3**：逐 doc 數字核（docs/19 §四）
 - **L4**：交叉引用 0 斷
 - **PASS/FAIL**：313 PASS / 7 FAIL（7 FAIL 全屬預期實證負結果）
-- **誠實化**：14 處空洞 `check(...,True)` → `note()`（見 `docs/01` §十二 水位表）
+- **誠實化**：14 處空洞 `check(...,True)` → `note()`（權威對照檔 `docs/20_vacuous_check_correction.md`）
 
 ## 禁區（勿重推）
 

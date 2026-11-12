@@ -193,7 +193,7 @@ SESSION_START.md                  — 本交接文件
 
 ## ⚠️ 更正（2026-10-25, append-only — 原文不動）
 
-**空洞 check 誠實化**：14 處 `check("…", True)` 概念陳述／定義恆真／無結論項已改 `note()`（唔入 PASS/FAIL 分母）；對照見本檔 §十二 水位表。
+**空洞 check 誠實化**：14 處 `check("…", True)` 概念陳述／定義恆真／無結論項已改 `note()`（唔入 PASS/FAIL 分母）；權威對照檔 `docs/20_vacuous_check_correction.md`。
 本文所引舊計數與新值對照如下；**FAIL 數不變，物理／數學結論零影響**（改動全屬概念陳述，無一涉及計算式）。
 
 | 舊值（本文） | 新值 | 差異來源 |
@@ -209,7 +209,7 @@ SESSION_START.md                  — 本交接文件
 ### 本輪做咗乜
 
 1. **全 19 支 script 兩跑 byte-identical**（L1，DIFF=0）
-2. **空洞 check 誠實化**：14 處 `check(...,True)` → `note()`（對照見 `docs/01` §十二 水位表）
+2. **空洞 check 誠實化**：14 處 `check(...,True)` → `note()`（權威對照檔 `docs/20_vacuous_check_correction.md`）
    - 影響：03 16→15、05 10→7、08 64→63、10 12→11、14 6→4、16 7→4、17 17→15
    - 01–08 總計 260/261 → **255/256**；全 19 支 **313 PASS / 7 FAIL**
 3. **四件套補齊**：README.md、root 01_problem_record.md（原本缺）
