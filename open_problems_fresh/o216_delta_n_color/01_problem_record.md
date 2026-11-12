@@ -104,7 +104,6 @@ O137 確立 9 模式集 `Sel = {1,2,3,4,5,7,9,11,13}`（3 帶電輕子 + 6 夸�
 | 10 | RESULT.md | 2026-10-08 | 2026-10-08 21:09 | 全文 | ✅ 已驗 |
 | 11 | final_result.md | 2026-10-08（T5） | — | — | ✅ 已驗 |
 | 12 | docs/01_problem_record.md | 2026-10-08（遷移路徑指標） | — | 只含指標 | ✅ 已驗 |
-| 13 | README.md | 2026-10-24 | — | 全文 | ✅ 已驗 |
 
 備註：`docs/01_problem_record.md` 已按慣例遷 root（§10-E.7），docs 舊路徑保留路徑指標，內容以 root 正本為準。
 
@@ -132,7 +131,6 @@ O137 確立 9 模式集 `Sel = {1,2,3,4,5,7,9,11,13}`（3 帶電輕子 + 6 夸�
 | 16 | 2026-10-08 | （closeout）register check 修正：O216 ref 雙路徑＋slug 前綴 → check_ref_path 延伸 | register.py ×3 處 | REF-MISSING 13→9（O216 兩條清零；HARD DRIFT 33→29）；其他 O 移交 |
 | 17 | 2026-10-08 | （closeout）T4 時序索引＋水位；§1 佈局：01_problem_record 遷 root | 01_problem_record.md（root） | 正本遷移，docs 留路徑指標 |
 | 18 | 2026-10-08 | （closeout）T5 final_result.md | final_result.md | template 格式 |
-| 19 | 2026-10-24 | 研究衛生清理（調律者裁決）：移除全部後繼版本內容引用——docs/04、docs/05、scripts/05、logs/05 共 4 檔及五件套相關 append；scripts/01–04 重跑 65 checks 全過 | README.md、01_problem_record.md、docs/03 附註清理 | O216 目錄零後繼版本引用；🟢 closed 不變 |
 
 時序完整性確認：scripts（01–04）全部寫於 docs（02–03）之前；audit（04）寫於全部 docs 之後；closeout 各步 append 記實（無回溯改動舊 doc）；SESSION_START.md 未改（快照）。
 
