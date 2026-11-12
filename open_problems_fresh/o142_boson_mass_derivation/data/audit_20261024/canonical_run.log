@@ -1,16 +1,15 @@
 === Phase A: 未審計腳本重跑 ===
-  15_v17_residual_attack.py              rc= 0    0.4s  宣稱=  None 實測=     — ✅
-  15_v18_core_closure.py                 rc= 0    0.1s  宣稱=   4/4 實測=4/0FAIL ✅
-  16_v22_r4_generation_closure.py        rc= 0    0.1s  宣稱=   5/5 實測=5/0FAIL ✅
-  17_v23_90_47_samesource.py             rc= 0    0.0s  宣稱=   7/7 實測=   7/7 ✅
-  18_v24_shadow_identity.py              rc= 0    0.1s  宣稱=   5/5 實測=5/0FAIL ✅
-  19_v25_alpha_integer_necessity.py      rc= 0    0.1s  宣稱=   4/4 實測=4/0FAIL ✅
-  20_v26_z_alpha_tautology.py            rc= 0    0.1s  宣稱=   5/5 實測=5/0FAIL ✅
-  21_v27_residual_mechanism_test.py      rc= 0    0.1s  宣稱=   4/4 實測=4/0FAIL ✅
-  22_v28_counting_fix.py                 rc= 0    0.0s  宣稱=   7/7 實測=7/0FAIL ✅
-  23_v29_floor_round_integration.py      rc= 0    0.0s  宣稱=   9/9 實測=9/0FAIL ✅
-  24_lambda_scale_adjudication.py        rc= 0    0.1s  宣稱= 11/11 實測=11/0FAIL ✅
-  25_m4_a_identity.py                    rc= 0    2.7s  宣稱=  None 實測=     — ✅
+  15_v17_residual_attack.py              rc= 0    3.6s  宣稱=  None 實測=     — ✅
+  15_v18_core_closure.py                 rc= 0    0.5s  宣稱=   4/4 實測=4/0FAIL ✅
+  16_v22_r4_generation_closure.py        rc= 0    1.0s  宣稱=   5/5 實測=5/0FAIL ✅
+  17_v23_90_47_samesource.py             rc= 0    0.3s  宣稱=   7/7 實測=   7/7 ✅
+  18_v24_shadow_identity.py              rc= 0    0.6s  宣稱=   5/5 實測=5/0FAIL ✅
+  19_v25_alpha_integer_necessity.py      rc= 0    0.4s  宣稱=   4/4 實測=4/0FAIL ✅
+  20_v26_z_alpha_tautology.py            rc= 0    0.5s  宣稱=   5/5 實測=5/0FAIL ✅
+  21_v27_residual_mechanism_test.py      rc= 0    0.7s  宣稱=   4/4 實測=4/0FAIL ✅
+  22_v28_counting_fix.py                 rc= 0    0.2s  宣稱=   7/7 實測=7/0FAIL ✅
+  23_v29_floor_round_integration.py      rc= 0    0.1s  宣稱=   9/9 實測=9/0FAIL ✅
+  24_lambda_scale_adjudication.py        rc= 0    0.5s  宣稱= 11/11 實測=11/0FAIL ✅
 
 === Phase B: 核心常量獨立重算 ===
   γ₁                             算=  0.0050957707794929  doc=0.0050957707794929 dev=3.39e-15 ✅

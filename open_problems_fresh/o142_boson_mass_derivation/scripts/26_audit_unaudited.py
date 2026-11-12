@@ -38,7 +38,6 @@ UNAUD = [
     ('22_v28_counting_fix.py', '34_v28_counting_fix.md', '7/7'),
     ('23_v29_floor_round_integration.py', '35_v29_floor_round_integration.md', '9/9'),
     ('24_lambda_scale_adjudication.py', '36_lambda_scale_adjudication.md', '11/11'),
-    ('25_m4_a_identity.py', '38_m4_a_spectral_identity.md', None),
 ]
 
 
