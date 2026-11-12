@@ -23,8 +23,12 @@ Gemini 主張逐條對照:
   G8  2/3 + 1/60 = 41/60 ; 1.5/90 = 1/60 ; 61.5 = 60 + 1.5 = 41*1.5
   G9  2 = E-O = mu^2 (O41) ; 90 = F11+1 ; 88 = F11-1
   G10 60 節點 Rhombicosidodecahedron chi = V-E+F = 2
-  G11 near-miss traps: sum vs (2 - 1/phi), sum vs L10/89
-  G12 Planck 一致性: 41/60 vs 0.6834±0.0056 (Gemini 引用) 及 0.6847±0.0073 (Planck 2018 TT,TE,EE+lowE+lensing)
+  G11 4/(phi^4-1) vs 41/60 : delta1 = 5.176e-5 ; M* = 32.990683 != 33
+  G12 19/41 vs 3/(4phi) : delta2 (Ω_m/Ω_L 嘅整數 vs phi 形式)
+  G13 19/123 vs phi^-1/4 : delta3 (ε_exact vs ε_phi)
+  G14 4phi/3 vs 41/19 : delta4 (O39 「精確 4φ/3」審計)
+  G15 near-miss traps: sum vs (2 - 1/phi), sum vs L10/89
+  G16 Planck 一致性: 41/60 vs 0.6834±0.0056 (Gemini 引用) 及 0.6847±0.0073 (Planck 2018 TT,TE,EE+lowE+lensing)
 """
 from fractions import Fraction as F
 import math, mpmath as mp
@@ -154,8 +158,37 @@ V, E_, F_ = 60, 120, 62
 check("χ = 60-120+62 = 2", V - E_ + F_ == 2)
 check("χ = 2 同 E-O = 2 數值相同但連結未推導", True)
 
+print("\n[10] G11: 41/60 vs 4/(phi^4-1)")
+phi4m1 = phi**4 - 1
+d1 = mp.mpf(41) / 60 - 4 / phi4m1
+check("4/(phi^4-1) = 0.6832815729997476", abs(4 / phi4m1 - mp.mpf("0.68328157299974763569")) < mp.mpf(1e-14))
+check("delta1 = 5.176033e-5", abs(d1 - mp.mpf("5.176033e-5")) < mp.mpf(1e-9))
+Mstar = 2 * 90 * (4 / phi4m1 - mp.mpf(0.5))
+check("M* = 32.990683 != 33 (Q1 拆穿)", abs(Mstar - mp.mpf("32.9906831400")) < mp.mpf(1e-9) and Mstar != 33)
+check("M* = 33 - 180*delta1", abs(Mstar - (33 - 180 * d1)) < mp.mpf(1e-25))
+print(f"    delta1 = {mp.nstr(d1, 12)} ; M* = {mp.nstr(Mstar, 12)}")
 
-print("\n[11] G11: near-miss traps (φ-power 陷阱防止)")
+print("\n[11] G12: 19/41 vs 3/(4*phi)  (Ω_m/Ω_L 整數 vs phi 形式)")
+d2 = mp.mpf(19) / 41 - 3 / (4 * phi)
+check("19/41 = 0.4634146", abs(mp.mpf(19) / 41 - mp.mpf("0.4634146341463415")) < mp.mpf(1e-15))
+check("3/(4phi) = 0.4635255", abs(3 / (4 * phi) - mp.mpf("0.4635254915624211")) < mp.mpf(1e-15))
+check("delta2 = -1.109e-4 (第二個 δ 族成員)", abs(d2 - mp.mpf("-1.109e-4")) < mp.mpf(1e-7))
+print(f"    delta2 = {mp.nstr(d2, 12)}")
+
+print("\n[12] G13: 19/123 vs phi^-1/4  (ε_exact vs ε_phi)")
+d3 = mp.mpf(19) / 123 - 1 / (4 * phi)
+check("ε_exact = 19/123 = 0.1544715", abs(mp.mpf(19) / 123 - mp.mpf("0.15447154471544716")) < mp.mpf(1e-15))
+check("phi^-1/4 = 0.1545085", abs(1 / (4 * phi) - mp.mpf("0.1545084971874737")) < mp.mpf(1e-15))
+check("delta3 = -3.7e-5", abs(d3 - mp.mpf("-3.7e-5")) < mp.mpf(1e-6))
+print(f"    delta3 = {mp.nstr(d3, 12)}")
+
+print("\n[13] G14: 4*phi/3 vs 41/19 (O39 「精確 4φ/3」審計)")
+d4 = 4 * phi / 3 - mp.mpf(41) / 19
+check("4phi/3 = 2.15738  vs  41/19 = 2.15789 唔相等", abs(d4) > mp.mpf(1e-6))
+check("|delta4| = 5.16e-4 (0.024%) - 「精確」標籤要修正", abs(d4 - mp.mpf("-5.16085e-4")) < mp.mpf(1e-7))
+print(f"    delta4 = {mp.nstr(d4, 12)}")
+
+print("\n[14] G15: near-miss traps (φ-power 陷阱防止)")
 sum_dec = mp.mpf(3649) / 2640
 t1 = 2 - 1 / phi
 t2 = mp.mpf(L10) / F11   # 123/89
@@ -163,7 +196,7 @@ check("和 vs (2-1/phi): Δ = 2.31e-4 ∈ 陷阱窗 (1e-5,1e-3) — 接近但唔
 check("和 vs L10/89: Δ = 1.75e-4 ∈ 陷阱窗 — 接近但唔係恆等", mp.mpf(1e-5) < abs(sum_dec - t2) < mp.mpf(1e-3))
 print(f"    sum = {mp.nstr(sum_dec, 10)} ; 2-1/phi = {mp.nstr(t1, 10)} ; L10/F11 = {mp.nstr(t2, 10)}")
 
-print("\n[12] G12: Planck 一致性 (外部引用, 標注來源)")
+print("\n[15] G16: Planck 一致性 (外部引用, 標注來源)")
 val_idcm = mp.mpf(41) / 60
 g_center, g_err = mp.mpf("0.6834"), mp.mpf("0.0056")   # Gemini 引用 (corpus 冇源, 待外部核)
 p_center, p_err = mp.mpf("0.6847"), mp.mpf("0.0073")   # Planck 2018 TT,TE,EE+lowE+lensing (Aghanim+2020)
