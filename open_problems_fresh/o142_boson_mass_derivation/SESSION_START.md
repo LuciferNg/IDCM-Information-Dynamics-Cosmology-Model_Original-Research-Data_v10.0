@@ -188,7 +188,7 @@ O124 ×3（10-09 05:56 b₂ / 10-13 11:56 requirement / 10-14 11:58 docs/18）+ 
 
 > **觸發**: 用戶「驗證及審計 O142 所有未審計過的文檔及腳本」
 > **審計引擎**: `scripts/26_audit_unaudited.py`（A 重跑／B 核心常量／C 文檔數字）
-> **文件**: `docs/40_full_audit_v17_v31.md`｜log: `data/audit_20261024/canonical_run.log`
+> **文件**: `docs/38_full_audit_v17_v30.md`｜log: `data/audit_20261024/canonical_run.log`
 
 - ⓪ **覆蓋界定**：既有審計鏈（docs/12 → scripts 01–10 + docs 01–11；docs/17 → v16；docs/20/21 → v14/15 + handoff；docs/27 → v19–v21）**唔重做**；本輪 = **v17–v30：11 腳本 + 15 文檔**
 - ① **Phase A（重跑）11/11 ✅**：全部 rc=0、PASS 數與文檔全對、0 FAIL；`py_compile` 51/51 通過；12 個未審腳本全部 read-only（零副作用）
