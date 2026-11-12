@@ -1,6 +1,6 @@
 # O142 docs/40 — 全目錄審計：v17–v30 未審範圍（11 腳本 ／ 15 文檔）
 
-> **日期**: 2026-10-24
+> **日期**: 2026-10-24（**2026-11-13 修訂**：檔名保留 `v17_v31` 歷史後綴；v31 已按研究衛生「v10.0 禁 v11.0 內容」清除，本檔現覆蓋 **v17–v30**）
 > **觸發**: 用戶「驗證及審計 O142 所有未審計過的文檔及腳本」
 > **審計引擎**: `scripts/26_audit_unaudited.py`（A 重跑 / B 核心常量 / C 文檔數字）
 > **Canonical run**: `data/audit_20261024/canonical_run.log`（exit 1 = 2 個已記錄 FLAG）／`summary_26.json`／逐腳本 log 在 `data/audit_20261024/logs/`
@@ -87,7 +87,7 @@ docs/34 bound/dive；docs/35 round artifact 分解）。**結果：20 ✅、2 FL
 | # | 項 | 發現 | 處置 |
 |:-:|:--|:--|:--|
 | D1 | `01_problem_record.md` 狀態行 | stale：停在 v29，缺 v30（docs/36） | ✅ 已補（狀態行 + row 42） |
-| D2 | `final_result.md` 狀態行 | **嚴重 stale**：停在 v13（2026-09-19），缺 v14–v31 | ✅ 已更新至 v31 現況 |
+| D2 | `final_result.md` 狀態行 | **嚴重 stale**：停在 v13（2026-09-19），缺 v14–v30 | ✅ 已更新至 v30 現況 |
 | D3 | docs/28 R4 🟢 | 定性過強（tautology） | ✅ append-only 附註（FLAG-A） |
 | D4 | 腳本前綴重複 | `10_`×9、`11_`×4、`12_`×4、`13_`×4、`14_`×4、`15_`×5、`16_`×2（同名數字不同版本） | 📝 歷史命名，**唔改**（改咗會斷 register ref 與舊 doc 引用） |
 | D5 | `README.md` O142 行 | O142 目錄外之 shared 文件 | ⏸ 唔改（10-19 已加更正附註；要改需用戶明示） |
@@ -120,7 +120,7 @@ docs/34 bound/dive；docs/35 round artifact 分解）。**結果：20 ✅、2 FL
 
 ## §7 誠實標記（審計自身邊界）
 
-1. Phase C 只抽 **22 個代表數字**（headline claims），唔係逐個數字全掃——但 Phase A 已用「腳本重跑」覆蓋每版本嘅自檢集（10 個有計數腳本合計 **61 個 PASS 檢查**，另 v17 inline、v31 表格）。
+1. Phase C 只抽 **22 個代表數字**（headline claims），唔係逐個數字全掃——但 Phase A 已用「腳本重跑」覆蓋每版本嘅自檢集（10 個有計數腳本合計 **61 個 PASS 檢查**，另 v17 inline）。
 2. `docs/36`（v30）係本 session 自己產出，帶自審成分；Phase B 已獨立覆蓋其核心常量（Λ、σ、γ₂₀、v），Phase C 覆蓋 v/Λ 比值。
 3. 審計引擎 `scripts/26` 本身**未被第三方審計**（自指問題，同 docs/12 對 scripts/05 嘅處理相同）。
 4. 本輪冇改任何歷史結論，只加附註與狀態行；更正全部 append-only（原文一字不動）。
