@@ -5,17 +5,16 @@ O148 scripts/03_corpus_trace.py
 ===============================
 規範身份 → corpus 出處追溯 (用戶鐵律: 腳本發現必須 trace 到 docs)。
 
-逐條 identity 喺 v10/v11 corpus 搜尋對應文檔行號, 輸出 file:line 引用。
+逐條 identity 喺 v10 corpus 搜尋對應文檔行號, 輸出 file:line 引用。
 冇出處嘅 identity 標 [NO-CORPUS] (即 O148 新註冊 / 新結果)。
 """
 import re, os, sys
 
 ROOT = "/home/wsl/Projects/IDCM-Original"
 V10  = os.path.join(ROOT, "IDCM-v10.0--It-From-Beat")
-V11  = os.path.join(ROOT, "IDCM-v11.0--Reality-Architecture")
 
 MD_FILES = []
-for base in (V10, V11):
+for base in (V10,):
     for dirpath, dirnames, filenames in os.walk(base):
         if "node_modules" in dirpath or ".git" in dirpath:
             continue
