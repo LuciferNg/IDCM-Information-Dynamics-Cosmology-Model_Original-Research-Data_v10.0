@@ -16,17 +16,17 @@
 ## 目錄結構
 
 ```
-docs/     01–22（01 主文檔；20 全檔案 audit；21 空洞 check 誠實化；22 M5 handoff 處理）
+docs/     01–21（01 主文檔；20 全檔案 audit；21 空洞 check 誠實化）
 scripts/  01–17 + 12b/12c（19 支，全數兩跑 byte-identical）
 logs/     01–17（19 檔，與 scripts 一一對應）
 data/     14 個 JSON（deterministic，零時間戳）
 ```
 
-## 驗證水位（2026-11-07）
+## 驗證水位（2026-10-25）
 
 - **L1**：19/19 script 兩跑 `cmp` IDENTICAL
 - **L2**：scripts/08 獨立審計器 63/63（不 import 原 script 重算）
-- **L3**：逐 doc 數字核（docs/20、docs/21、docs/22）
+- **L3**：逐 doc 數字核（docs/20、docs/21）
 - **L4**：交叉引用 0 斷
 - **PASS/FAIL**：313 PASS / 7 FAIL（7 FAIL 全屬預期實證負結果）
 - **誠實化**：14 處空洞 `check(...,True)` → `note()`（見 docs/21）
@@ -36,8 +36,6 @@ data/     14 個 JSON（deterministic，零時間戳）
 ```
 ⛔ α = φ²；α_s⁻¹ = F₆+sin²θ_W+1/B
 ⛔ 質量譜選取規則喺 ε-譜乘積方向（docs/11 三期 null）
-⛔ flavour→mode 映射（docs/19 §三：不存在；任何提供皆後驗湊數）
-⛔ mode → J^PC 完整選擇規則（docs/22 §二：自由度不足 ≥1）
 ⛔ √ε 作質量階梯（docs/16 裁定：m_k = M₀ε_k）
 ⛔ Σtan²=1247 當新閉式（docs/18：= 4ζ_N(1)−N 之線性切片）
 ⛔ 22/π ≈ 7 當結構（Archimedes 有理近似）

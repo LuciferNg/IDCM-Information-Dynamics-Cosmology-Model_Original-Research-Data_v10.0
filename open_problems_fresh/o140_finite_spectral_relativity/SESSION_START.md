@@ -204,7 +204,7 @@ SESSION_START.md                  — 本交接文件
 
 ---
 
-## 第 4 輪狀態（2026-11-07, audit-verify + handoff）
+## 第 4 輪狀態（2026-10-25, audit-verify）
 
 ### 本輪做咗乜
 
@@ -212,9 +212,8 @@ SESSION_START.md                  — 本交接文件
 2. **空洞 check 誠實化**：14 處 `check(...,True)` → `note()`（docs/21）
    - 影響：03 16→15、05 10→7、08 64→63、10 12→11、14 6→4、16 7→4、17 17→15
    - 01–08 總計 260/261 → **255/256**；全 19 支 **313 PASS / 7 FAIL**
-3. **M5 incoming handoff 處理**（10-28 收到，10 日未回）→ docs/22 ＋ register 正式回覆
-4. **四件套補齊**：README.md、root 01_problem_record.md（原本缺）
-5. **缺口四分類**：docs/23（A3 本 O／B4 已發還／C4 跨 O／D7 已降級）
+3. **四件套補齊**：README.md、root 01_problem_record.md（原本缺）
+4. **缺口四分類**：docs/23（A3 本 O／B1 已發還／C4 跨 O／D7 已降級）
 
 ### 接手時必讀次序
 
@@ -224,8 +223,6 @@ README.md → docs/23_current_gaps.md → docs/01 §十一 時序索引 → 本�
 
 ### 禁區（勿重推）
 
-- flavor→mode 映射（docs/19 §三：不存在）
-- mode → J^PC 完整規則（docs/22 §2.4：自由度不足）
 - 質量譜選取規則喺 ε-譜乘積方向（docs/11 三期 null）
 - √ε 作質量階梯（docs/16 裁定 m_k = M₀ε_k）
 - Σtan²=1247 當新閉式（docs/18：ζ_N 切片）

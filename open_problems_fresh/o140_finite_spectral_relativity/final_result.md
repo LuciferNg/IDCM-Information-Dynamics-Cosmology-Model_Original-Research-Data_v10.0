@@ -1,6 +1,6 @@
 # O140 — 有限譜化相對論 (Finite-Spectral Relativity, FSR)
 
-## 狀態: 🟡 部分閉合 (keep open — 6 子項: 4 closed / 1 partial / 1 registered; 高紅移 z>0.8 張力待 JWST)｜最後更新 2026-11-07
+## 狀態: 🟡 部分閉合 (keep open — 6 子項: 4 closed / 1 partial / 1 registered; 高紅移 z>0.8 張力待 JWST)｜最後更新 2026-10-25
 
 ## 結論
 從第一性原理(有限譜+離散波動方程+相對論原理)建立自足相對論體系，IDCM 是 N=44 特例；不引用任何 IDCM 痕跡。SR 全部方程在離散階梯上精確成立(16/16)，GR 由譜作用量導出；有限譜使理論 UV 完備(20/20)，不再有發散與奇點。Gemini 四道牆全部攻破(9/9)，三個無主子問題已推(39/39)，獨立審計 64/64。
@@ -40,7 +40,7 @@ O140 ← 無 (第一性原理); 宇宙學應用 → O76 (1+z=4^ℓ), → O137 (F
 
 ---
 
-## 更新（2026-11-07, 第 4 輪 audit-verify — append-only）
+## 更新（2026-10-25, 第 4 輪 audit-verify）
 
 ### 驗證狀態（權威數字）
 
@@ -58,21 +58,19 @@ O140 ← 無 (第一性原理); 宇宙學應用 → O76 (1+z=4^ℓ), → O137 (F
 
 ```
 🟢 closed  FSR-to-SR（17→15/15 誠實化後）、spectral-zeta、local-l-level、velocity-composition
-🟡 partial k-n-dual-index（質量表校準三期 null；J^PC 不可解封 — docs/22 §2.4）
+🟡 partial k-n-dual-index（質量表校準三期 null）
 📄 registered highz-tension（等 JWST z>1 精確 D_L）
 ```
 
-### Handoff（2026-11-07）
+### Handoff（2026-10-25）
 
 | 方向 | 對象 | 狀態 |
 |:--|:--|:--|
-| in | O137 / O244 / O246 / M4×2 | ✅ 全部已回 |
-| in | **M5（10-28，route E4）** | ✅ **11-07 回覆**：P=(−1)^{k+1} 可給；J／C 不可；J^PC 自由度不足 ≥1 |
-| out | O137（FSR-QFT）／M4／**M5** | ✅ 全部已發 |
+| in | O137 / O244 / O246 | ✅ 全部已回 |
+| out | O137（FSR-QFT） | ✅ 已發 |
 
 ### 新增文檔
 
 - `docs/21_vacuous_check_correction.md` — 14 處空洞 check → note()，PASS 分母誠實化
-- `docs/22_m5_handoff_processing.md` — M5 三項接口判定
-- `docs/23_current_gaps.md` — 缺口四分類（A3／B4／C4／D7）＋ 收工判據
+- `docs/23_current_gaps.md` — 缺口四分類（A3／B1／C4／D7）＋ 收工判據
 - `README.md` ＋ root `01_problem_record.md` — 四件套補齊
