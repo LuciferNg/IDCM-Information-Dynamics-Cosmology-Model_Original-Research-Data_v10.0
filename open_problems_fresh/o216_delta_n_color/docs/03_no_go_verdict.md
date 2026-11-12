@@ -79,3 +79,34 @@
 - 角色置換 σ_g：O209 docs/10 → O67 merged_o222（唔重疊）
 - 分支荷 / 中心荷（B−L mod B）：O210 docs/08（唔重疊，本 O 只引用其結論：唯一 well-typed 分支荷 = 中心荷）
 - 禁區：唔好以「鏈層週期／目錄命中」重推色荷規則
+
+---
+
+## 6. 維度論證（完備版）＋ 色數層級精確化【2026-11-13 append】
+
+> 本節為閉合後 append，§1–§5 原文不改。依據：`docs/04_derivation_direction_review.md` 檢討 P2/P3；
+> 計算：`scripts/05_direction_review.py`（8 PASS / 0 FAIL，log `logs/05_direction_review.out`）。
+
+### 6.1 主論證重述：abelian ⟹ irrep 全 1 維
+
+鏈層對稱群 = 平移 **Z₈₈ × 反射 Z₂**，**全 abelian** ⟹ 所有 irrep **1 維**（88 個）
+⟹ **冇 3 維不可約表示** ⟹ 冇可承載 SU(3) triplet 嘅 sector。
+
+「3 ∤ 88」由主論證**降為輔助算術**：維度論證唔依賴 88 有冇 3 因子——就算鏈長有 3 因子，
+abelian 對稱群仍然冇 3 維 irrep。原 §3 屏障 A 保留為算術輔證，主論證以本節為準。
+
+### 6.2 四支「3 態」來源全封
+
+| 支 | 封死方式 | 證據 |
+|:--|:--|:--|
+| (i) 對稱扇區 | abelian ⟹ 88 個 1 維 irrep ⟹ 冇 3 維 sector | §6.1 |
+| (ii) 譜簡併 | γ_n = 4sin²(nπ/88), n=1..44 嚴格遞增；44/44 distinct；最大簡併度 1 | `scripts/05` |
+| (iii) index 差 | 密度 q_obs 45.73%/17.09% 🔴；事前 6 候選 fail；Δn mod 3 = {0,0,1} 只 2 類 | `docs/02`、`scripts/05` |
+| (iv) 拓撲 winding | π₁(C_88) = ℤ；mod-3 可定義但 winding 係單一整數標籤，非 3 態多重集 | `scripts/05` |
+
+### 6.3 色數層級精確化
+
+`3 = B−1` 之中 **B = 4 = K_tree 分支因子 L₃**（**唔係** K_chain 長度）。
+即：色數嘅結構來源 = **tree**（SU(4)_PS 嵌入分解 4 = 3_{1/3} ⊕ 1_{−1}）；鏈層只提供 1 維 sector。
+
+正確表述：**色荷係 K_tree 分支 B=4 之規範嵌入層標籤，非鏈層譜量。**
