@@ -18,13 +18,10 @@
 | `RESULT.md` / `final_result.md` | 閉合摘要（template 格式） |
 | `docs/02_density_baseline.md` | 密度基準（O208 標準：N_search / N_mc / q_obs） |
 | `docs/03_no_go_verdict.md` | no-go 五屏障 + 裁決 |
-| `docs/04_handoff_response_spectator_label_operator.md` | M4 入站 handoff 答覆（2026-10-24）：標籤層無 spectator 依賴算子 |
-| `docs/05_audit_report.md` | 內容審計報告（2026-10-24，o-record-content-audit） |
 | `scripts/01_density_baseline.py` | 密度基準（9 checks） |
 | `scripts/02_color_routes.py` | 三路線（17 checks） |
 | `scripts/03_nogo_barriers.py` | no-go 五屏障（11 checks，含 register 真查） |
 | `scripts/04_AUDIT_independent_recheck.py` | 獨立重驗（28 checks，零 import 原 script） |
-| `scripts/05_audit_20261024.py` | 內容審計工具（本輪新增，可重跑） |
 | `scripts/run_chain.sh` | driver：`--execute` 全鏈（9+17+11+28 = 65 checks） |
 | `logs/*.out` | canonical 執行輸出 |
 
@@ -33,7 +30,6 @@
 ```bash
 cd open_problems_fresh/o216_delta_n_color
 bash scripts/run_chain.sh --execute          # 65 checks
-/usr/bin/python3 scripts/05_audit_20261024.py  # 內容審計
 ```
 
 ## 禁區
