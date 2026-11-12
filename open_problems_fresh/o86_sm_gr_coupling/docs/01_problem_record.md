@@ -602,18 +602,18 @@ incoming 4/4 全答；outgoing 5 條。scripts 累計 **256/257 PASS**（禁用�
 ## 廿五、時序索引 #36 — 全量審計＋交付 handoff（2026-10-24）
 
 > **觸發**: 調律者「驗證及審計O86所有未審計過的文檔及腳本，然後交付 handoff」
-> **文檔**: `docs/17_full_audit_20261024.md`｜**新腳本**: `scripts/19_o213_verification.py`（13/13）
+> **文檔**: `docs/17_full_audit_20261024.md`｜**新腳本**: `scripts/18_o213_verification.py`（13/13）
 
 ### 25.1 審計結果
 
 ```
-19/19 scripts 可重跑, rc 全 0; 01–10+12 與 09-25 baseline byte-identical (11/11)
+18/18 scripts 可重跑, rc 全 0; 01–10+12 與 09-25 baseline byte-identical (11/11)
 PASS 合計 **269/270**（1 誠實 FAIL = scripts/14 Ω_b 3/60 版本敏感；已扣除已清除禁用上游 intake 8/8）
 16/16 docs 有對應驗證; 零字面 True; register 零漂移
 ```
 
-**發現 4 項**：①docs/13 之 O213 核實無持久腳本 ⟹ 補 scripts/19（13/13）；
-②scripts/19 初版 4 FAIL = 審計側 mpf==int bug（已修，O213 數據無誤）；
+**發現 4 項**：①docs/13 之 O213 核實無持久腳本 ⟹ 補 scripts/18（13/13）；
+②scripts/18 初版 4 FAIL = 審計側 mpf==int bug（已修，O213 數據無誤）；
 ③docs/11/12 累計快照（244/245、251/252）與 264/265 時序並存；
 ④scripts/11 output verbosity 變更（claim 一致）。
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-O86 — scripts/19: docs/13 (O213 零錨核實) 重現腳本  [審計補件 2026-10-24]
+O86 — scripts/18: docs/13 (O213 零錨核實) 重現腳本  [審計補件 2026-10-24]
 ==========================================================================
 背景: docs/13 之 10 項 EXACT 核實於 2026-10-18 用 /tmp 一次性腳本完成,
       未落 scripts/ ⟹ 不可重跑 (審計缺口)。本腳本為正式重現件。
@@ -21,14 +21,14 @@ O86 — scripts/19: docs/13 (O213 零錨核實) 重現腳本  [審計補件 2026
   ⑫ ρ = Πe^{−γ_n²}·e^{−N_d/B}·e^{−rem}  (ln 一致性)
   ⑬ ★ 新對偶 Πγ(87) = 7744 = 88²
 
-dps=100; 零字面 True; 輸出 data/19_o213_verification_output.txt
+dps=100; 零字面 True; 輸出 data/18_o213_verification_output.txt
 """
 from mpmath import mp, mpf, sin, pi, exp, log, nstr, nprod as _np
 import os, sys, math
 
 mp.dps = 100
 _here = os.path.dirname(os.path.abspath(__file__))
-_out = open(os.path.join(_here, '..', 'data', '19_o213_verification_output.txt'), 'w', encoding='utf-8')
+_out = open(os.path.join(_here, '..', 'data', '18_o213_verification_output.txt'), 'w', encoding='utf-8')
 class _Tee:
     def __init__(self, f, o): self.f, self.o = f, o
     def write(self, s): self.f.write(s); self.o.write(s)
@@ -55,7 +55,7 @@ chi = 2*(h11 - h21)
 rem = mpf('0.082129232580244854110185')
 
 print("="*74)
-print("O86 scripts/19 — docs/13 (O213 零錨核實) 重現  [審計補件]")
+print("O86 scripts/18 — docs/13 (O213 零錨核實) 重現  [審計補件]")
 print("="*74)
 print(f"B={B} N_d={Nd} h11={h11} h21={h21} F₈={F8}")
 print(f"Σγ(44)={nstr(S1,12)}  Σγ²={nstr(S2,12)}  Σγ³={nstr(S3,12)}")
