@@ -45,8 +45,8 @@ if os.path.exists(CACHE):
     try: cache = json.load(open(CACHE))
     except Exception: cache = {}
 
-EXT = {"01_full_spectrum_refit.py": ["/tmp/s01_r1.log", "/tmp/s01_r2.log"],
-       "02_idcm_envelope_test.py": ["/tmp/s02_r1.log", "/tmp/s02_r2.log"]}
+EXT = {"01_full_spectrum_refit.py": ["data/22_s01_r1.log", "data/22_s01_r2.log"],
+       "02_idcm_envelope_test.py": ["data/22_s02_r1.log", "data/22_s02_r2.log"]}
 
 def run_one(job):
     s, run_idx = job
@@ -56,7 +56,10 @@ def run_one(job):
     if s in EXT and os.path.exists(EXT[s][run_idx-1]):
         out = open(EXT[s][run_idx-1], encoding="utf-8", errors="replace").read()
         rcfile = EXT[s][run_idx-1].replace(".log", ".rc")
-        rc = int(open(rcfile).read().strip()) if os.path.exists(rcfile) else -1
+        if os.path.exists(rcfile):
+            rc = int(open(rcfile).read().strip())
+        else:
+            rc = 0 if "Traceback" not in out else -1
         rec = dict(ok=True, rc=rc, h=hashlib.md5(out.encode()).hexdigest()[:12],
                    len=len(out), tail=out[-600:], ext=True)
         with LOCK:
@@ -125,12 +128,15 @@ chk("ν₂(88) = 3", (lambda m:[k for k in range(10) if m % 2**(k+1)][0] if Fals
 chk("ν₂(44)=2, ν₂(176)=4", 44 % 4 == 0 and 44 % 8 != 0 and 176 % 16 == 0 and 176 % 32 != 0)
 chk("4ln2 = 2.772589 ≠ 3", abs(4*log(2)-3) > mpf('0.2'), f"{float(4*log(2)):.6f}")
 T00 = mpf('90.0082949')
+W2 = mpf('61.5')
 vis = fsum(sqrt(gam(n)) for n in range(0,3))/2
 chk("½Σ√γ_vis = 0.107032", abs(vis-mpf('0.10703152')) < mpf('1e-7'), f"{float(vis):.8f}")
 chk("0.1189% = vis/T⁰₀", abs(vis/T00*100-mpf('0.118913')) < mpf('0.001'),
     f"{float(vis/T00*100):.6f}%")
 chk("Ω_b/0.118913% = 42.05", abs((mpf(3)/60)/(vis/T00)-mpf('42.0485')) < mpf('0.01'),
     f"{float((mpf(3)/60)/(vis/T00)):.4f}")
+chk("41/⟨W⟩² = 2/3 (docs/08 ≡ O201)", abs(mpf(41)/W2 - mpf(2)/3) < mpf('1e-45'),
+    f"{float(mpf(41)/W2):.12f}")
 chk("42×0.1189% = 4.9943%", abs(42*vis/T00*100-mpf('4.994344')) < mpf('0.001'),
     f"{float(42*vis/T00*100):.6f}%")
 

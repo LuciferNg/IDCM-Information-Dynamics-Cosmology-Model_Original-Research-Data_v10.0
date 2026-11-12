@@ -227,7 +227,30 @@ data/     33_audit_v2_final.log, 33_l1_cache_v2.json, 37_audit_v3_final.log
 
 ```
 docs/37_audit_v3.md              ← 本檔
-data/37_audit_v3_final.log        ← 完整 log
+data/37_audit_v3_final.log        ← 完整 log (md5 f5a42e722dcb026b53dfa8e9658dd8a3)
 data/37_l1_cache_v3.json          ← L1 cache
 scripts/37_audit_verify_v3.py     ← 審計器
+```
+
+---
+
+## 八、全鏈 8 項收尾（2026-09-11）
+
+| # | 任務 | 結果 |
+|:-:|:--|:--|
+| 1 | 所有腳本儲存 + 推導記錄 | ✅ 39/39 scripts，0 孤兒 |
+| 2 | audit-verify 未審計部分 | ✅ 162/162 |
+| 3 | 數字漂移 / 斷鏈 + 下游重算 | ✅ 發現 41/⟨W⟩² = 2/3 恆等 |
+| 4 | Register handoff 檢查 | ✅ incoming 3 / outgoing 已核 |
+| 5 | Handoff 處理及回送 | ✅ P1 note 筆誤更正 |
+| 6 | 交付後 audit + 影響檢查 | ✅ 60 缺口 1 升級 🟢 |
+| 7 | 四文件同步 | ✅ README / SESSION_START / final_result / problem_record |
+| 8 | 開放問題整理 | ✅ 3 項（A1 / A1′ / B） |
+
+**新增發現（步驟 3）：**
+```
+docs/08: 60 = Σγ × μ²/N_gen = 90 × 2/3
+O201:    60 = 41Σγ/⟨W⟩² = 41×90/61.5
+恆等:    41/61.5 = 82/123 = 2/3
+⟹ 60 有雙重獨立推導 ⟹ docs/05 缺口 1 由 🟡 升 🟢
 ```

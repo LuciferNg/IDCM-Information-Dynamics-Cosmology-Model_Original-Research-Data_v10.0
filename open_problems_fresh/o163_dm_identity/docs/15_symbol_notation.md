@@ -198,15 +198,6 @@ LCM:   Ω = (N_gen² : N_gen·B² : L₁₀) / Σ₂⟨88⟩   = (9:48:123)/180
 
 **驗證**: register `log --pid O163` 顯示 16 條 `handed_off`；目標 O 側 `<< handed_off` 可見；`check` = HARD DRIFT 0、chain 新增斷點 0、CROSS-VER-BACKPUSH 0。
 
-### ⚠️ 未推送：v11 M3 / M15（版本隔離硬閘）
-
-| 目標 | 為何相關 | 為何唔推 |
-|:--|:--|:--|
-| v11 **M3** | 「Ω 比例硬性鎖定：Ω_b=3/60、Ω_dm=16/60、Ω_Λ=41/60（只開不推）」— 正正係 docs/14 裁決對象 | v10↛v11 硬閘（register.py 默認拒絕；`--force-cross-version` 會記 WARN） |
-| v11 **M15** | 「跨載體味結構：「3」之身份」— 涉及 2:16:42 算子秩異議 | 同上 |
-
-**處置**: 由 v11 所屬 session 自行消化（SOUL: 同版本無對應 session 可消化 ⟹ 本 session 內自行處理，不外推）。v10 內 3:16:41 由四重驗證支持（scripts/03、O215、O214、O148）。
-
 ---
 
 ## ★ 附註 (append-only, 2026-09-10, Audit A2/A4 傳播修正)
