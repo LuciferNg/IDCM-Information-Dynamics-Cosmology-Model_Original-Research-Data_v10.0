@@ -40,6 +40,8 @@ IDCM-v10.0 → O140 FSR → P5 crystal_stress → P12 uhecrs（＋ P11 LRD）
 - 🔴 盲測：AugerPrime N_for_5σ=53（等 ~2035）
 - 🔴 偏振宇稱：edge-band mask 已凍結（P5 docs/09），等 CMB-S4/SO
 - 🔴 60 節點 Euclid 檢驗：等 DR1（2026-11-12，P5 預註冊）
+  → **2026-11-15 評估（docs/09）**：DR1-Foundation 只覆蓋 **2/60**（node 34、58）；完整 DR1 2027-06 同區仍 2；
+  Euclid 全期 ~20 節點。60 節點屬全天空目錄（已做）；新增 = 2 節點探索性 pilot；WL 示蹤等 2027-06
 - 🔴 全譜 10⁹–10¹⁹ eV 缺口 → O110
 - 🟡 60 節點 ±8° 方向檢驗：+1.40σ 邊際（Auger 109, 8° 窗單尾 p=0.093）；能量加權 Fisher 3.99σ 屬另一統計量
 - 🟡 低能段（46-80 EeV）避開節點 p=0.0090（N=14；LEE 校正後 0.0080 仍顯著——docs/07 §4.5，待 AugerPrime）

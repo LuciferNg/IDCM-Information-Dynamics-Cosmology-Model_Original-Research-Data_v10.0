@@ -152,3 +152,21 @@ O110 全譜缺口；look-elsewhere 校正 / RA 曝光非均勻 null（方法論�
 - **孤兒**：`auger_catalogHybrid.csv` 無 script 使用（早期下載未用），已記錄不參與任何結論
 - **handoff**：O7/O110/O121/O173 incoming 全部回覆交付；**新增 P12 → P5**（同源統計更正）
 - 記錄：`docs/08_script_chain_audit.md`；輸出：`data/{p12_chain_inventory,cluster_vacuum_reverify,joint_test_reverify}.json`
+
+---
+
+## 2026-11-15 — Euclid DR1-Foundation 對 P12 阻塞嘅評估（docs/09）
+
+**問題**：原阻塞「60 節點 A₅ 獨立方向檢驗（需 Euclid DR1，P5 預註冊）」是否解鎖？
+
+- 官方 memo（EUCL-EST-ME-8-020 v1.3）：DR1-Foundation = LE1 + WS LE2/LE3 **除 §3.2.7**；**無 cluster
+  catalog、無 WL shear**；完整 DR1 = 2027 年中加 §3.2.7。WS 1900 deg²（北 500 / 南 1400）。
+- 覆蓋實測（O179 coverage map nside=8192，量得 2108.5 deg²）：**2/60 節點**——node 34（RA 226.75,
+  Dec +74.16）與 node 58（93.29, −35.74），cov_frac = 1.000；其餘 58 個 0.000。P5 獨立核對 E[n]=2.76、
+  P(0)=6.3% → 一致。
+- **完整性質**：完整 DR1（2027-06）覆蓋同區 → 仍 2 節點；Euclid 全寬場 14,000 deg²（34%）→ ≈20 節點。
+  **「60 節點」以 Euclid 做唔到**（要全天空：PSZ2/MCXC/Abell 已做、DESI 第 5 重已做）。
+- 新增可做：2 節點探索性 pilot（星系密度；HATS 目錄已可下載——node34 1.35M rows / 3.07 deg²，
+  node58 26k / 0.060 deg²）；效應 ~22% vs σ_LSS ~10% → 合併 ~2–3σ，唔會 5σ；WL 示蹤等 2027-06。
+- **判決**：🔴 60 節點阻塞未解除；🟡 pilot 解鎖；🟢 框架更正（Euclid = 獨立 tracer 交叉驗證，非 60 節點載體）。
+- 記錄：`docs/09_euclid_dr1_assessment.md`；register note + P5 handoff（route-4 措辭）。
