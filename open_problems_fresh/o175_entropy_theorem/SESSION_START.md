@@ -10,3 +10,13 @@
 > - **D15** 🔀 **→ O180** (09-13 用戶指示開新 O 系列): 相位繞數 → 空間投影嚴格場論翻譯 (θ_k = kπ/176 winding → ψ_k(1) 邊界值機制, 投影核 K(ℓ)) — 見 o180_winding_fieldtheory_translation/
 > - **監測** 🟡 冷斑 A = 134.2 μK 冇長期漂移 (P-B1) — 單 epoch, 等 Planck 多期數據
 > - **D19** ✅ 池/圈 = 364 身份 (09-13 補錄, 來源 final_result 剩餘 #2): **已由 O177 閉合** (2026-09-13, 1 script 23/23) — 364 = B·L₄·F₇ = B(F₁₁+μ²) = 8(N_d+1)+B 家族四 (o160 T21); 零參數預言 R_rel = 364·E_strain/T_ring (dev 0.019%); 池週轉時標 t_turn = T_ring/364 = 232.5 Myr
+
+## register 對照 (2026-11-14, 用戶檢查指示)
+
+> **定位**: SESSION_START = register 未有正式記錄前嘅 handoff 暫存.
+> 已 register 項只引用; 未 register 項保留暫存.
+
+| 項 | register 狀態 | 引用 |
+|:---|:---|:---|
+| D3 / D19 | ✅ 已閉合 (D3: O175 conclusion; D19: O177) | O175 conclusion / O177 |
+| D1 / D2 / D4 / D15 / 監測 | 🔴 未 register | 本檔為唯一記錄 (handoff 暫存) |

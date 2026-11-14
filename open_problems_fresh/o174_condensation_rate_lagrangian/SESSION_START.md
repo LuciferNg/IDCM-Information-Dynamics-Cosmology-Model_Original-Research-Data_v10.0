@@ -43,6 +43,16 @@
 > - **D18** 🟡 O171 本體 (09-13 補錄, 來源 01_problem_record 剩餘 #3):
 >   「點解 A₅ 配分係階乘」嘅群論源 — O171 自己範圍, 本 O 外判
 
+## register 對照 (2026-11-14, 用戶檢查指示)
+
+> **定位**: SESSION_START = register 未有正式記錄前嘅 handoff 暫存.
+> 已 register 項只引用; 未 register 項保留暫存.
+
+| 項 | register 狀態 | 引用 |
+|:---|:---|:---|
+| D5 / D6 / D7 / D13 / D14 | ✅ registered (conclusion 文字提及) | O174 conclusion 2026-10-24 |
+| D17 / D18 | 🔴 未 register | 本檔為唯一記錄 (handoff 暫存) |
+
 ---
 
 ## ⚠️ 修改提示 (2026-09-17) — 下游 O202 併入之新命題 (需 O174 session 跟進)

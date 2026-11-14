@@ -2,7 +2,7 @@
 
 > **日期**: 2026-09-13
 > **狀態**: 🟢 本階段閉合 — R1-R4 用新公布數據執行完畢 (docs/01-07, scripts/01-05)
-> **剩餘**: 等數據監測項 (Euclid DR1 2026尾 / AugerPrime / Gaia DR4 / JWST Cycle 3-4)
+> **剩餘**: 等數據監測項 (Euclid DR1-Foundation 已出 11-12 → docs/12: P13 部分解鎖; AugerPrime / Gaia DR4 / JWST Cycle 3-4)
 > **遺留攻堅**: P12′ 重新錨定 (收返 O176, 用戶指示唔另開新 O)
 > **衍生開放問題** (來源: docs/08 跨 O 盤點):
 > - **D8** 🟢 **已閉合 (09-13 scripts/07 14/14 + 06 攻堅, docs/09 兩版)**: r_LRD =
@@ -22,6 +22,16 @@
 > - **D20** 🔴 data-gated: P1 z<2 反彈測試 (09-13 補錄, 來源 problem_record 剩餘 #4; O173 P1 預言家族): 低 z mass-complete 樣本, 操作定義 = 後代/事件 (唔係 LRD-classic)。⚠️ 跨 O 重複: O174 D17 引用本項 — 本項係唯一正典記錄, O174 側後果 = 反彈需新機制 (開新 O)
 > - **D21** 🔴 data-gated: R1 數值閉合 M_host = M_BH×306 (09-13 補錄, 來源 problem_record 剩餘 #5): 需 z=0 閉合樣本 + IFU 宿主分解 (Ishikawa+26 開路)
 > - **D22** 🟡 data-gated: 新預言待測 (09-13 補錄, 來源 problem_record 🟡 新預言): z=3 後代 5.5% / z=2 2.9% / z=1 1.2% / z=0.5 0.68% (Billand+25 樣本可測, 但佢哋冇報 BH 質量)
+
+## register 對照 (2026-11-14, 用戶檢查指示)
+
+> **定位**: SESSION_START = register 未有正式記錄前嘅 handoff 暫存.
+> 已 register 項只引用; 未 register 項保留暫存.
+
+| 項 | register 狀態 | 引用 |
+|:---|:---|:---|
+| D8 / D9 | ✅ registered (conclusion 文字提及) | O176 conclusion 2026-10-24 |
+| D10 / D11 / D12 / D16 / D20 / D21 / D22 | 🔴 未 register | 本檔為唯一記錄 (handoff 暫存) |
 
 
 ---

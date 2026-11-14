@@ -54,6 +54,16 @@ crystal_stress LRD 本體論討論 (2026-09-11) 確立:
 > - **P18** 🟡 可證偽預言: ξ 隨 z 增長 (ξ(3)/ξ(0) ≈ 4094 = 4^6 — 高 z LRD
 >   clustering 更強) — 凝聚場 2-點函數嘅層級預言 (P1 數密度嘅空間伴侶);
 >   等 JWST 大樣本 clustering 測量 (Zhang+26 已開路, N=98)
+
+## register 對照 (2026-11-14, 用戶檢查指示)
+
+> **定位**: 本 SESSION_START 內容 = register_problem 未有正式記錄前嘅 handoff 暫存.
+> 已 register 項只作引用; 未 register 項保留為暫存 (等 register 處理).
+
+| 項 | register 狀態 | 引用 |
+|:---|:---|:---|
+| D3 | ✅ 已 register (note) | O173 note 2026-11-14「D3 閉合同步程序補記」 |
+| D5 / P18 | 🔴 未 register | 本檔為唯一記錄 (handoff 暫存) |
 ---
 
 ## ⚠️ 修改提示 (2026-09-16) — 上游 O138 狀態更新
