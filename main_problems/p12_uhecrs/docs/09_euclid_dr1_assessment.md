@@ -61,7 +61,15 @@ PSZ1/PSZ2/MCXC/Abell 已做過，DESI CluMPR 第 5 重已做）。
    Euclid 角色 = 獨立 tracer 交叉驗證（2 → ~20 節點），唔係 60 節點載體。
 ```
 
-## 五、建議下一步（未執行）
+## 五、Pilot 結果（已執行，2026-11-15 → docs/10）
+
+2 節點 pilot 用 Euclid MER `skymap`（nside=64）星系密度：
+- **node 34**（內圈可用 90%）：ratio ρ(0–4.5°)/ρ(6–9°) = **0.9992**，z = **−0.23** → **無凹陷**
+- node 58：內圈只有 33% 可用（近邊界）→ 不採用（ratio 1.146, z=+2.14）
+- 合併可用節點 n=1 → z = −0.23 ⟹ **NULL**（星系密度見唔到節點核心真空；唔可否證 docs/05，唔同 tracer）
+- 詳 `docs/10_euclid_node_pilot.md`、`data/euclid_node_pilot.json`
+
+## 六、建議下一步（未執行）
 
 1. **pilot（可即刻做，1–2 日）**：node 34/58 各取 4.5° 內 Euclid 星系密度 vs 同 survey 隨機對照
    （mask-aware、occupied-area 校正）；報 2 節點合併 z，明確標「探索性、非預註冊」。

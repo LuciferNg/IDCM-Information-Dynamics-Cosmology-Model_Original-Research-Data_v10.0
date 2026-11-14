@@ -170,3 +170,20 @@ O110 全譜缺口；look-elsewhere 校正 / RA 曝光非均勻 null（方法論�
   node58 26k / 0.060 deg²）；效應 ~22% vs σ_LSS ~10% → 合併 ~2–3σ，唔會 5σ；WL 示蹤等 2027-06。
 - **判決**：🔴 60 節點阻塞未解除；🟡 pilot 解鎖；🟢 框架更正（Euclid = 獨立 tracer 交叉驗證，非 60 節點載體）。
 - 記錄：`docs/09_euclid_dr1_assessment.md`；register note + P5 handoff（route-4 措辭）。
+
+---
+
+## 2026-11-15 — Euclid 2 節點 pilot（docs/10）
+
+**執行**：`scripts/32_euclid_node_pilot.py`（Euclid DR1 MER wide HATS `skymap` nside=64 計數圖
+888,152,165 objects；erosion 後 2,158 interior pixels = 1,811 deg²；比率統計量 ρ(0–4.5°)/ρ(6–9°)；
+null = footprint 內 118 個隨機中心，seed 20261115）。
+
+| 節點 | 內圈可用面積 | ratio | z | 判定 |
+|:-:|:-:|:-:|:-:|:--|
+| 34 | 57.1 deg²（90%）| **0.9992** | **−0.23** | ✅ 無凹陷（NULL）|
+| 58 | 20.8 deg²（33%）| 1.1457 | +2.14 | ⚠️ 面積不足，不採用 |
+
+**判決**：🟡 pilot NULL — 星系密度見唔到節點核心真空。**唔可否證 docs/05**（星系 ≠ 星系團、單節點、
+nside=64 粗解析度）；「暗物質示蹤」仍等完整 DR1 WL（2027-06）。正式 cluster 檢驗要 §3.2.7 或
+全天空 cluster 目錄（eRASS1 / DESI DR2）。

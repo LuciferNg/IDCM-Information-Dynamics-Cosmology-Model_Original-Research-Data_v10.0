@@ -63,6 +63,9 @@ source:  遷移自 open_problems_fresh/crystal_stress/uhecrs（2026-09-27 分拆
    完整 DR1（2027-06）同區 1900 deg² → 仍 2；全寬場 14,000 deg² → ~20 —— **「60 節點」結構上要全天空目錄**
    （PSZ1/PSZ2/MCXC/Abell 已做；DESI 第 5 重已做）。新增可做 = 2 節點探索性 pilot（星系密度；無 cluster catalog、
    無 WL；合併功效 ~2–3σ）；「暗物質示蹤集中喺節點」仍等 WL（2027-06）
+🟡 （2026-11-15 pilot 已跑，docs/10）星系密度（nside=64）：**可用節點 1 個（node 34，內圈 90% 面積）
+   ratio 0.9992, z=−0.23 → 無凹陷**；node 58 內圈僅 33% 不採用。結果 NULL（唔可否證 docs/05：
+   星系 ≠ 星系團；單節點；粗解析度）。正式 cluster 檢驗仍等 §3.2.7 / WL（2027-06）
 🟢→🔴 （2026-10-18 更新）32 阻挫邊側已用 Auger 109 事件完成獨立檢驗 → **否證**（docs/07）；60 節點側嘅 Euclid DR1 檢驗仍待
 🔴 路線 3 補完後仍未閉合：高能段（E>166 EeV）樣本、look-elsewhere 校正、RA 曝光非均勻 null
 > ⚠️ 更正附註（2026-10-20, append-only）：**look-elsewhere 校正已由 script 26 收口**（family-max null，
@@ -117,6 +120,7 @@ source:  遷移自 open_problems_fresh/crystal_stress/uhecrs（2026-09-27 分拆
 | 15 | 2026-11-07 | 統計構造更正：2.66σ（混向 Fisher）與 3.99σ（加權 df 錯）**撤回**；正確值 0.0308 / 0.0152 | docs/08 §三；scripts/31；data/joint_test_reverify.json |
 | 16 | 2026-11-07 | 星系團真空 LEE：Fisher4 3.43σ → p=0.0198（2.33σ）；Fisher5 同族 2.33σ；DESI 4.22σ 獨立腿 | docs/05 附註；scripts/30；data/cluster_vacuum_reverify.json |
 | 17 | 2026-11-15 | Euclid DR1-Foundation 評估：覆蓋 2/60 節點（34、58）；60 節點結構上要全天空；2 節點 pilot 🟡；WL 等 2027-06 | docs/09；O179 coverage json；P5 route4 json |
+| 18 | 2026-11-15 | 2 節點 pilot 執行：node34 ratio 0.9992（z=−0.23，NULL）；node58 面積不足不採用 | docs/10；scripts/32；data/euclid_node_pilot.json |
 
 ## 七、相關文件
 

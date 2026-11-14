@@ -20,6 +20,8 @@ GZK = Nyquist 天花板（2.18%）、Oh-My-God 上限（1.08%）、Auger 各向�
 | `docs/07_frustration_edge_and_lowenergy.md` | 路線 3 補完：32 阻挫邊預言檢驗（🔴 否證）+ 低能段避開 p=0.009 | 🔴/🟡 |
 | `docs/08_script_chain_audit.md` | 全鏈審計（2026-11-07）：28 支 script 盤點 / 2 項統計構造撤回 / Fisher4 LEE | 🔴 |
 | `docs/09_euclid_dr1_assessment.md` | Euclid DR1-Foundation 評估（2026-11-15）：覆蓋 2/60 節點；60 節點要全天空 | 🟡 |
+| `docs/10_euclid_node_pilot.md` | 2 節點 pilot（星系密度）：node34 ratio 0.9992（z=−0.23, NULL）；node58 面積不足 | 🟡 |
+| `scripts/32` | Euclid pilot（nside=64 skymap 密度剖面 + erosion 面積校正）| 🟡 |
 | `SESSION_START.md` | 起手式 + 交接（下一 session 起點） | 🟢 |
 | `final_result.md` | 結論摘要（RESULT_TEMPLATE 格式） | 🟢 |
 | `scripts/01-21` | 能量尺度 / GZK / 各向異性 / LSS / 偏振 / 盲測 21 支 | 🟢（歷史，重驗見 P5 scripts/10-16） |
