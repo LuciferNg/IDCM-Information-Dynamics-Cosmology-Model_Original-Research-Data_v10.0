@@ -70,6 +70,10 @@ source:  遷移自 open_problems_fresh/crystal_stress/uhecrs（2026-09-27 分拆
    88/134/140/466 個 cluster（PSZ1/PSZ2/MCXC/Abell），相對缺 22/12/13/4% = broad shallow antibias；
    星系 count 對 cluster-level 22% 偏缺敏感度 ~10⁻⁵ → pilot 零功效（唔係反證）。**r_vac 與耦合符號
    從未推導** → 開放（屬結構缺口，非數據缺口）
+🟢 （2026-11-15 RAG 重查後，docs/11）**節點核心 = 凝聚極大，唔係空洞**：O173 docs/14「凝聚體喺節點上形成」
+   ＋ O179 GL（μ²=2, λ=2/123 → |Φ|²=61.5=⟨W⟩²）＋ P(i)∝W(i)。Healing length ξ=√(K/2μ²)=0.707 晶格單位
+   → ξ_ang ≈ 15–19°（A₅ 間距 26.2°）⟹ **4.5–6.5° 唔可能係 healing-length 核**（結構否定該讀法）。
+   ⚠️ 張力：P4 機制二（渦旋核 |Φ|→0, 🔴 未驗證）vs O173/O179（凝聚極大）→ 已 handoff P4/O179
 🟢→🔴 （2026-10-18 更新）32 阻挫邊側已用 Auger 109 事件完成獨立檢驗 → **否證**（docs/07）；60 節點側嘅 Euclid DR1 檢驗仍待
 🔴 路線 3 補完後仍未閉合：高能段（E>166 EeV）樣本、look-elsewhere 校正、RA 曝光非均勻 null
 > ⚠️ 更正附註（2026-10-20, append-only）：**look-elsewhere 校正已由 script 26 收口**（family-max null，
