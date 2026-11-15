@@ -91,3 +91,12 @@ A₅ 節點 = 拓撲渦旋奇點 (相位無法定義)
 >   仍係真空主張最強獨立腿。
 > ⟹ 3.43σ 之「無 LEE」讀法唔可再引用；誠實值 = naive 3.45σ / LEE 2.33σ（DESI 4.22σ 獨立支持）。
 > 產物：`scripts/30_cluster_vacuum_reverify.py`、`data/cluster_vacuum_reverify.json`、`docs/08`。
+
+---
+
+> ⚠️ **附註（2026-11-15, append-only）— 「真空」措辭校正**
+> 本文「節點核心真空」係指 **4.5–6.5° 內 cluster 密度相對低 10–30%**（PSZ1 obs 88 vs MC 113.3），
+> **唔係空無一物**：4.5° cap 內實際有 88（PSZ1）/134（PSZ2）/140（MCXC）/466（Abell）個 cluster。
+> 「物質被推開」屬事後詮釋；IDCM 未推導過耦合符號，亦未推導 r_vac（本文三個候選全部冇閉合）。
+> 功效注意：星系密度（467k deg⁻²）對 cluster-level 22% 偏缺嘅敏感度只有 ~10⁻⁵，星系 count 測唔到。
+> 詳 `docs/10_euclid_node_pilot.md` §五。

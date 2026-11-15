@@ -187,3 +187,8 @@ null = footprint 內 118 個隨機中心，seed 20261115）。
 **判決**：🟡 pilot NULL — 星系密度見唔到節點核心真空。**唔可否證 docs/05**（星系 ≠ 星系團、單節點、
 nside=64 粗解析度）；「暗物質示蹤」仍等完整 DR1 WL（2027-06）。正式 cluster 檢驗要 §3.2.7 或
 全天空 cluster 目錄（eRASS1 / DESI DR2）。
+
+**詮釋校正（同日，docs/10 §5）**：「節點核心真空」唔係「空洞」——
+4.5° cap 內實際有 88（PSZ1）/134（PSZ2）/140（MCXC）/466（Abell）個 cluster，相對缺 22/12/13/4%，
+屬 broad shallow antibias；星系 count 對 cluster-level 22% 偏缺嘅敏感度只有 ~10⁻⁵，
+所以 pilot NULL 係零信息、唔係反證。**r_vac 與耦合符號從未推導**（docs/05 三個候選全冇閉合）→ 結構缺口。

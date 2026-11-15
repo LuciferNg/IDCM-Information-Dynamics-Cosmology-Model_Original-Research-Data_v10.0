@@ -66,6 +66,10 @@ source:  遷移自 open_problems_fresh/crystal_stress/uhecrs（2026-09-27 分拆
 🟡 （2026-11-15 pilot 已跑，docs/10）星系密度（nside=64）：**可用節點 1 個（node 34，內圈 90% 面積）
    ratio 0.9992, z=−0.23 → 無凹陷**；node 58 內圈僅 33% 不採用。結果 NULL（唔可否證 docs/05：
    星系 ≠ 星系團；單節點；粗解析度）。正式 cluster 檢驗仍等 §3.2.7 / WL（2027-06）
+🟡 （2026-11-15 詮釋校正，docs/10 §5 ＋ docs/05 附註）「節點核心真空」**唔係空洞**：4.5° cap 內實際有
+   88/134/140/466 個 cluster（PSZ1/PSZ2/MCXC/Abell），相對缺 22/12/13/4% = broad shallow antibias；
+   星系 count 對 cluster-level 22% 偏缺敏感度 ~10⁻⁵ → pilot 零功效（唔係反證）。**r_vac 與耦合符號
+   從未推導** → 開放（屬結構缺口，非數據缺口）
 🟢→🔴 （2026-10-18 更新）32 阻挫邊側已用 Auger 109 事件完成獨立檢驗 → **否證**（docs/07）；60 節點側嘅 Euclid DR1 檢驗仍待
 🔴 路線 3 補完後仍未閉合：高能段（E>166 EeV）樣本、look-elsewhere 校正、RA 曝光非均勻 null
 > ⚠️ 更正附註（2026-10-20, append-only）：**look-elsewhere 校正已由 script 26 收口**（family-max null，
