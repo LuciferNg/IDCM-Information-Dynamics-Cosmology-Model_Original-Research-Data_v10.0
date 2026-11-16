@@ -1,0 +1,146 @@
+{
+  "checks": [
+    {
+      "name": "A1 hop 階梯 Σ=60 ∧ ⟨hop⟩=4 (=B)",
+      "pass": true,
+      "detail": "60, 4.0"
+    },
+    {
+      "name": "A2 σ₃ 重現",
+      "pass": true,
+      "detail": "167.227589427"
+    },
+    {
+      "name": "A3 17/15 ∧ σ_window 重現",
+      "pass": true,
+      "detail": "1.1333333333, 189.5246"
+    },
+    {
+      "name": "A4 V_max 重現 (4 位)",
+      "pass": true,
+      "detail": "409.7809"
+    },
+    {
+      "name": "A5 v_abs 重現",
+      "pass": true,
+      "detail": "289.758881"
+    },
+    {
+      "name": "A6 depth_max 重現",
+      "pass": true,
+      "detail": "0.981684361"
+    },
+    {
+      "name": "A7 τ_eff=28/15 ∧ depth 重現",
+      "pass": true,
+      "detail": "1.866667, 0.845362"
+    },
+    {
+      "name": "A8 窗 [122.5,457.0] 重現",
+      "pass": true,
+      "detail": "[122.531,456.986]"
+    },
+    {
+      "name": "B1 去重數 = 12",
+      "pass": true,
+      "detail": "12"
+    },
+    {
+      "name": "B2 命中數 = 9/12",
+      "pass": true,
+      "detail": "9/12"
+    },
+    {
+      "name": "B3 σ mean/median 重現",
+      "pass": true,
+      "detail": "N=13, 189.2886, 184.3778"
+    },
+    {
+      "name": "B4 depth max/median 重現",
+      "pass": true,
+      "detail": "N=13, 0.9452, 0.8158"
+    },
+    {
+      "name": "B5 μ_hat/SE 重現",
+      "pass": true,
+      "detail": "235.7293 ± 21.5954"
+    },
+    {
+      "name": "C null ±1500 (O252 用)",
+      "pass": null,
+      "detail": "p_single=0.1115, p_ge=4.264e-07"
+    },
+    {
+      "name": "C null ±700 (實際 scan filter)",
+      "pass": null,
+      "detail": "p_single=0.2389, p_ge=0.0002703"
+    },
+    {
+      "name": "C null ±500 (實測 dip 範圍)",
+      "pass": null,
+      "detail": "p_single=0.3345, p_ge=0.003957"
+    },
+    {
+      "name": "C null ±400 (實測 |dv| max, 剔 bound)",
+      "pass": null,
+      "detail": "p_single=0.4181, p_ge=0.02107"
+    },
+    {
+      "name": "C empirical centre 180",
+      "pass": null,
+      "detail": "10/12"
+    },
+    {
+      "name": "C empirical centre 204.89",
+      "pass": null,
+      "detail": "10/12"
+    },
+    {
+      "name": "C empirical centre 235.7",
+      "pass": null,
+      "detail": "10/12"
+    },
+    {
+      "name": "C empirical centre 289.76",
+      "pass": null,
+      "detail": "9/12"
+    }
+  ],
+  "struct": {
+    "sig3": 167.22758942727745,
+    "sig_window": 189.52460135091445,
+    "vmax": 409.78093969296054,
+    "v_abs": 289.75888125788805,
+    "depth_max": 0.9816843611112658,
+    "tau_eff": 1.8666666666666665,
+    "depth_med": 0.8453617354507452,
+    "window": [
+      122.5312918306106,
+      456.9864706851655
+    ]
+  },
+  "stats": {
+    "n_uniq": 12,
+    "n_hits": 9,
+    "sig_mean": 189.28861845031588,
+    "sig_med": 184.37776076491215,
+    "depth_max": 0.9451542270215912,
+    "depth_med": 0.8157836509374428,
+    "mu_hat": 235.72932836140617,
+    "se": 21.59535921848413
+  },
+  "dv_abs": [
+    29.088243918259103,
+    89.58196191977665,
+    134.553502188079,
+    148.45157381239025,
+    211.6917766106451,
+    223.09814976835196,
+    232.2758487527216,
+    265.8117449648438,
+    265.93882193014565,
+    291.45269326750775,
+    365.4391169240636,
+    799.9999999999999
+  ]
+}
