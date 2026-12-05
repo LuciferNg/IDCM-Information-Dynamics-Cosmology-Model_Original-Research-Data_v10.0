@@ -8,11 +8,21 @@ O89-8: Gemini 5 問題全盤驗證
 4. EW 1.05% = 21/20 修正因子
 5. 指數 {1,2,3,8} 李代數證明
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 
 import numpy as np
 import json, os, math
 
-BASE = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o89_mass_hierarchy_coupling'
+BASE = _IDCM_REPO + '/open_problems_fresh/o89_mass_hierarchy_coupling'
 
 # ============================================================
 # 常數

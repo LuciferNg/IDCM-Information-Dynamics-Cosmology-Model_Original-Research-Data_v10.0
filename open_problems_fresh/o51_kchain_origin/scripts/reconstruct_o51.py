@@ -2,10 +2,20 @@
 """
 Reconstruct O51 01_problem_record.md — original content + new section 10
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import os
 
 # Read the current (overwritten) file to get section 10
-current_file = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o51_kchain_origin/01_problem_record.md"
+current_file = _IDCM_REPO + "/open_problems_fresh/o51_kchain_origin/01_problem_record.md"
 backup_dir = "/home/wsl/.hermes/backups"
 
 with open(current_file) as f:

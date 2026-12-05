@@ -11,6 +11,16 @@ FINAL_AUDIT.py — O8 最終核對 (第 3 重獨立驗證, 由 02_results.md 出
 
 T1-T7 係 script 99 已有; 呢度做 T8-T20 擴展核對 (doc 內所有公式)。
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import healpy as hp
 import numpy as np
 import math
@@ -36,7 +46,7 @@ def check(name, cond, detail=""):
 
 # ===== 載入節點 =====
 nodes = []
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt") as f:
+with open(_IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt") as f:
     for line in f:
         ra, dec = map(float, line.split())
         nodes.append((ra, dec))
@@ -51,7 +61,7 @@ sc = SkyCoord(ra=nodes[:, 0]*u.deg, dec=nodes[:, 1]*u.deg, frame='icrs')
 gal = sc.galactic
 l_deg, b_deg = gal.l.deg, gal.b.deg
 
-cache_dir = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
+cache_dir = _IDCM_REPO + "/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
 
 # ===== T8: 邊長 26.0913 + 距離層 =====
 dists = []
@@ -269,7 +279,7 @@ for f_ in fails:
     print(f"  ❌ {f_}")
 print("="*72)
 
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o8_scale_radius/data/final_audit.txt", "w") as f:
+with open(_IDCM_REPO + "/open_problems_fresh/o8_scale_radius/data/final_audit.txt", "w") as f:
     f.write(f"# O8 最終核對 (第 3 重獨立驗證)\n")
     f.write(f"# {len(passes)} PASS / {len(fails)} FAIL\n")
     for p in passes:

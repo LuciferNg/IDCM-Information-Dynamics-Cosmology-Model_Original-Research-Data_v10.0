@@ -12,6 +12,16 @@ IDCM 預測: UHECR 到達方向集中喺 60 A₅ 節點 (拓撲渦旋應力釋�
 
 方法: 每個事件到最近節點嘅角距離, 同隨機分佈比較
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import math, os, json, random
 
 def ang_dist(ra1, dec1, ra2, dec2):
@@ -19,7 +29,7 @@ def ang_dist(ra1, dec1, ra2, dec2):
     cosd = math.sin(dec1)*math.sin(dec2) + math.cos(dec1)*math.cos(dec2)*math.cos(ra1-ra2)
     return math.degrees(math.acos(max(-1, min(1, cosd))))
 
-BASE = '/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data'
+BASE = _IDCM_REPO + '/main_problems/p4_cmb_cold_spot/data'
 nodes = []
 with open(os.path.join(BASE, 'a5_nodes.txt')) as f:
     for line in f:

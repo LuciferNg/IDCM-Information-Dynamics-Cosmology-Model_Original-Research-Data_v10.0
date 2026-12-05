@@ -15,11 +15,21 @@ angle(v_i,a_i) 有 2 個值 (90±2.67), 共軛假設失敗。
    (g_i → g_j 嘅對應: π(i)=j ⇔ g_j = ? · g_i · ?)
 4. 關鍵: π 唔係等距但保持邊緣 — 點解? 邊緣 26.09° 嘅「離散性」?
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np
 import math
 from collections import defaultdict, deque, Counter
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = _IDCM_REPO + "/open_problems_fresh"
 
 phi = (1+5**0.5)/2
 inv_phi = 1/phi

@@ -4,9 +4,19 @@ O114 最終數值核對腳本
 =====================
 核對所有關鍵數值、公式、交叉引用嘅一致性。
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np, math, os, json
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o114_sm_phenomenology"
+BASE = _IDCM_REPO + "/open_problems_fresh/o114_sm_phenomenology"
 passed = 0; failed = 0
 def check(name, cond, detail=""):
     global passed, failed
@@ -102,12 +112,12 @@ check(f"M_Z'(H₆) = {M_Z_cascade[5]:.2e} GeV",
 # ============================================================
 print("\n--- 6. 交叉引用核對 ---")
 # O107 docs
-o107_closure = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o107_extra_u1_physical/docs/02_closure_report.md"
-o107_problem = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o107_extra_u1_physical/docs/01_problem_record.md"
-o107_session = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o107_extra_u1_physical/SESSION_START.md"
-o114_session = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o114_sm_phenomenology/SESSION_START.md"
-readme = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/README.md"
-o110_gap = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o110_system_integration/docs/02_gap_analysis.md"
+o107_closure = _IDCM_REPO + "/open_problems_fresh/o107_extra_u1_physical/docs/02_closure_report.md"
+o107_problem = _IDCM_REPO + "/open_problems_fresh/o107_extra_u1_physical/docs/01_problem_record.md"
+o107_session = _IDCM_REPO + "/open_problems_fresh/o107_extra_u1_physical/SESSION_START.md"
+o114_session = _IDCM_REPO + "/open_problems_fresh/o114_sm_phenomenology/SESSION_START.md"
+readme = _IDCM_REPO + "/open_problems_fresh/README.md"
+o110_gap = _IDCM_REPO + "/open_problems_fresh/o110_system_integration/docs/02_gap_analysis.md"
 
 for fpath in [o107_closure, o107_problem, o107_session, o114_session, readme, o110_gap]:
     check(f"File exists: {os.path.basename(fpath)}", os.path.exists(fpath), "")

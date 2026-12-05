@@ -12,11 +12,21 @@ O51 第六階段: 完整 Inverse Problem — 由 SMICA 60 節點溫度求 N, τ
   
 求解: 由 60 個 T_j 反推 N, τ, T_0
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import json, math, sys, itertools
 
 # ============ 1. 讀數據 ============
 nodes = []
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/smica_smoothed.txt') as f:
+with open(_IDCM_REPO + '/main_problems/p4_cmb_cold_spot/data/smica_smoothed.txt') as f:
     for line in f:
         if line.startswith('#') or not line.strip():
             continue

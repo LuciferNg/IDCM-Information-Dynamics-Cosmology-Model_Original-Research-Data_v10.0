@@ -11,12 +11,22 @@ O7 開放問題 A 深入: 多尺度端點 vs connector 溫度梯度
 3. 比較 deg-1 (端點) vs deg-2 (connector) vs 非阻挫
 4. 睇有冇尺度依賴結構
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np, math, os
 from collections import defaultdict, deque
 from scipy.stats import ttest_ind, mannwhitneyu
 
-DATA = "/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data"
-CACHE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
+DATA = _IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data"
+CACHE = _IDCM_REPO + "/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
 
 # ============ 1. 載入圖 ============
 nodes = []

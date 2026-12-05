@@ -5,12 +5,22 @@ Self Loop 指令分析 — 44×44 全矩陣對角線 (i=i)
 拍頻 = i<j (946 個, 差頻≠0)
 Self loop = i=j (44 個, 差頻=0) — master_atlas 標記 "DIAG zero/self"
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import csv, math
 from math import pi, sin, gcd, lcm
 
 # ===== 讀 master_atlas =====
 rows = list(csv.DictReader(open(
-    '/home/wsl/Projects/IDCM/IDCM-v10.0/beat_periodic_table/data/master_atlas.csv')))
+    _IDCM_REPO + '/main_problems/p13_beat_periodic_table/data/master_atlas.csv')))
 
 print("="*72)
 print("1. Self Loop (DIAG zero/self) 全部 44 個")

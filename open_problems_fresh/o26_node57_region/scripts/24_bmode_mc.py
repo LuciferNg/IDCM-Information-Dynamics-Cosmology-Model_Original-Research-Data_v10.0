@@ -8,12 +8,22 @@ naive EB estimator 喺 den=Σ(EE−BB)≈0 時爆炸。
 2. 每個模擬計 β (用相同 estimator)
 3. β 分佈 = noise floor → 觀察 β 嘅顯著性
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import healpy as hp
 import numpy as np
 import math
 from astropy.io import fits
 
-MAP = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o26_node57_region/data/smica_iqu_2048.fits"
+MAP = _IDCM_REPO + "/open_problems_fresh/o26_node57_region/data/smica_iqu_2048.fits"
 
 results = []
 def log(*args):
@@ -90,6 +100,6 @@ log(f"\n觀察 β = {beta_obs_deg:.2f}°")
 log(f"  相對 MC noise floor: {(beta_obs_deg - np.mean(betas))/np.std(betas):.2f}σ")
 log(f"  {'✅ 喺 noise 內 (無法分辨)' if abs(beta_obs_deg) < 2*np.std(betas) else '⚠️ 超出 noise'}")
 
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o26_node57_region/data/node57_bmode_mc.txt", "w") as f:
+with open(_IDCM_REPO + "/open_problems_fresh/o26_node57_region/data/node57_bmode_mc.txt", "w") as f:
     f.write("\n".join(results) + "\n")
 print(f"\n✅ 結果寫入 data/node57_bmode_mc.txt")

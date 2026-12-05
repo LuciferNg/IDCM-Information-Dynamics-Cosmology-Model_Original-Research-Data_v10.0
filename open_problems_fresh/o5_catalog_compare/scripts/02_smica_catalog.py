@@ -18,6 +18,16 @@ Algorithm (spherical flood-fill):
     hp.get_all_neighbours) that also pass the threshold
   each connected component = one spot; peak = extremal pixel
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 
 import numpy as np
 import healpy as hp
@@ -26,7 +36,7 @@ import os
 from collections import deque
 
 SMICA = '/tmp/smica2.fits'
-OUTDIR = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare/data'
+OUTDIR = _IDCM_REPO + '/open_problems_fresh/o5_catalog_compare/data'
 os.makedirs(OUTDIR, exist_ok=True)
 
 FWHM_DEG = 5.0        # O2-verified scale: node0 (cold spot) = -124.6 μK here

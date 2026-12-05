@@ -16,12 +16,22 @@ Tensor embedding SU(12) ⊃ SU(4)×SU(3):
   ★ V_Λ = 264 + 19 = 6×44 + 44 - 25 = 7×44 - 25
   ★ 7 = 6+1 = (extra U(1)) + (U(1)_Y that survives)
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np
 import json, os, math
 
 phi = (1 + math.sqrt(5)) / 2
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o90_extra_u1_vacuum_energy"
+BASE = _IDCM_REPO + "/open_problems_fresh/o90_extra_u1_vacuum_energy"
 
 print("=" * 72)
 print("O90: 6 Extra U(1) ↔ V_Λ = 283.0821 — 結構閉合")
@@ -118,7 +128,7 @@ print(f"    = 6×44 = (extra U(1)) × (world chain) ★★★")
 print("\n[3] F(γ) = 264.0821 ≈ 264 = 6N_d")
 
 # 3a. 載入 κ 數據
-O53_dir = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o53_cy3_reality/data/polytopes"
+O53_dir = _IDCM_REPO + "/open_problems_fresh/o53_cy3_reality/data/polytopes"
 kappa_path = os.path.join(O53_dir, "cy36_98_intersection_full.json")
 if os.path.exists(kappa_path):
     d = json.load(open(kappa_path))

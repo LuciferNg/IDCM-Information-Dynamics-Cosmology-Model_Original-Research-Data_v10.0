@@ -14,6 +14,16 @@ node_temps.txt line 58 = '57 1 8.2073 34.55 52.71 8' → l=34.55 b=52.71 ✓
 nside=2048 下 pixel 極細, SMICA/NILC pixel 中心值可以差 200 μK (白噪), 唔係 bug。
 但 NILC 0.5°=-203 vs SMICA=-5.76 太誇張 — 用更高平滑核 1° 起對比 + 檢查 cache。
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import healpy as hp
 import numpy as np
 import math
@@ -21,7 +31,7 @@ import os
 from astropy.coordinates import SkyCoord
 import astropy.units as u
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = _IDCM_REPO + "/open_problems_fresh"
 CACHE = "/tmp/cache_o3"
 OUT = os.path.join(BASE, "o26_node57_region", "data")
 

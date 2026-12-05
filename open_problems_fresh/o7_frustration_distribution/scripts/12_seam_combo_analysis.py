@@ -13,6 +13,16 @@ O7 開放問題 D 深入: 奇面組合 ΔT 差異 + S18 冷斑關聯
 3. S18 嘅節點 47 係咪喺冷斑附近?
 4. 縫合線端點溫度 (唔係 ΔT) 有冇奇面組合差異?
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np, math
 from collections import defaultdict, deque
 import healpy as hp
@@ -20,8 +30,8 @@ from astropy.coordinates import SkyCoord
 import astropy.units as AU
 from scipy.stats import ttest_ind, mannwhitneyu, pearsonr, spearmanr
 
-DATA = "/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data"
-CACHE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
+DATA = _IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data"
+CACHE = _IDCM_REPO + "/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
 
 # ============ 1. 載入 ============
 nodes = []

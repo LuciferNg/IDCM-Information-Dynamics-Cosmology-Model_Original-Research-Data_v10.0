@@ -5,11 +5,21 @@ O100-P6: ACT DR4 完整 C_ℓ → P(k) → σ8 流程
 ACT DR4 唔覆蓋 ℓ<326 (第一峰在 ℓ=220 外)。用 ACT 高 ℓ 數據外推歸一化。
 從 ACT DR4 論文 (Choi+2020): D₁(ACT) ≈ 5300 μK² (vs Planck 5750).
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np, os, json
 
-WORK = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o100_cl_to_pk"
+WORK = _IDCM_REPO + "/open_problems_fresh/o100_cl_to_pk"
 R_world = 4129.64; h = 0.6727; D1_planck = 5750.0; Tcmb = 2.72548e6; R8 = 8.0
-DATADIR = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o9_high_ell_peaks/data"
+DATADIR = _IDCM_REPO + "/open_problems_fresh/o9_high_ell_peaks/data"
 
 def top_hat(x): 
     x = np.where(np.abs(x) < 1e-15, 1e-15, x)

@@ -10,10 +10,20 @@ O7 Task 4: 面分配驗證 — 每個面嘅阻挫邊數 (Δ=1, □=0/2, ⬠=1)
 5. 阻挫邊總數 = Σ(frust) / 2 = 32?
 6. 每條阻挫邊涉及嘅 2 個面類型
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np
 from collections import defaultdict, Counter
 
-DATA = "/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data"
+DATA = _IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data"
 
 # ============ 1. 載入面數據 ============
 faces = []  # [(type, vertices, colors, frust)]

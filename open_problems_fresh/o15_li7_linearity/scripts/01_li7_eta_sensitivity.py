@@ -7,9 +7,19 @@ IDCM: ⁷Li/H = η_B × 2ε(1-ε)  →  ∝ η_B (線性)
 
 目標: 分辨需要 η_B 範圍, 用文獻數據評估可行性
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import math
 import sys
-sys.path.insert(0, '/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p1_bbn/scripts')
+sys.path.insert(0, _IDCM_REPO + '/main_problems/p1_bbn/scripts')
 import numpy as np
 
 # ============================================================

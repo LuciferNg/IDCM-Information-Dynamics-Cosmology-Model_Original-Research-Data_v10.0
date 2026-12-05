@@ -18,6 +18,16 @@ O5 Step 5: Scale matching + special-position checks
    (the F₆/F₅ scales) and check node alignment — a node might host a
    hot spot at fine scale even if the 5.0° map shows nothing.
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 
 import numpy as np
 import healpy as hp
@@ -25,7 +35,7 @@ import json
 import os
 CACHE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data/smooth_cache')
 
-BASE = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare'
+BASE = _IDCM_REPO + '/open_problems_fresh/o5_catalog_compare'
 NODES = np.loadtxt(f'{BASE}/../cmb_cold_spot/data/a5_nodes.txt')
 OUTDIR = f'{BASE}/data'
 

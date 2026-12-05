@@ -5,6 +5,16 @@ Q: which h11 values are Lucas sums? And do those h11 families exist
 in the HF database? Test: h11 ∈ {L_a + L_b} for Lucas L.
 Also: which h11 = 2×L (even Lucas double)?
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import os, json, math
 
 def lucas(n):
@@ -46,7 +56,7 @@ def main():
     # which of these h11 appear in HF database with h21=98?
     # HF: real h11 = HF h12 (swap). Check h12 column for these values
     import pyarrow.parquet as pq
-    HF = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o53_cy3_reality/data/polytopes-4d"
+    HF = _IDCM_REPO + "/open_problems_fresh/o53_cy3_reality/data/polytopes-4d"
     import os as _os
     files = sorted(f for f in _os.listdir(HF) if f.endswith(".parquet"))
     # target h11 values that are Lucas sums (real h11 = HF h12)

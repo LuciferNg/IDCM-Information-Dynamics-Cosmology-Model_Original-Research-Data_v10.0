@@ -21,6 +21,16 @@ C. 對徑點大尺度: CMB 偶極移除後, 對徑區應該係「背景平均」
 5. 相位模型: T 嘅絕對值同 hop 有冇關係? (對徑點應該近零?)
 6. 大尺度背景: 節點 57 10° 區域 mean vs 全天空
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import healpy as hp
 import numpy as np
 import math
@@ -30,7 +40,7 @@ from scipy import stats
 from astropy.coordinates import SkyCoord
 import astropy.units as u
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = _IDCM_REPO + "/open_problems_fresh"
 NODE_FILE = os.path.join(BASE, "cmb_cold_spot/data/a5_nodes.txt")
 CACHE = "/tmp/cache_o3"
 OUT = os.path.join(BASE, "o6_antipode_check/data")

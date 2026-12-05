@@ -10,12 +10,22 @@ O7 開放問題 C: 縫合線端點異常 isotropic
 2. 如果強制阻挫邊數 = 32 (飽和), 會唔會都 isotropic?
 3. 可否寫成可證偽預測？
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np
 import math
 from collections import defaultdict, deque
 from scipy.stats import chi2
 
-DATA = "/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data"
+DATA = _IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data"
 rng = np.random.RandomState(42)
 
 # ============ 1. 載入 ============

@@ -19,6 +19,16 @@ Fermion content (O88):
 
 β 函數: 已知 SM/MSSM 標準值 hardcoded，避免 counting confusion
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 
 import numpy as np
 import json, os, math
@@ -401,7 +411,7 @@ results = {
                   f"α₁⁻¹(M_Z)={best_a1 if best_scenario=='SM' else best_a1_m:.1f} (Δ{d1_rel if best_scenario=='SM' else d1_rel_m:.0f}%)"
 }
 
-out_path = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o89_mass_hierarchy_coupling/data/05_gauge_coupling_unification.json'
+out_path = _IDCM_REPO + '/open_problems_fresh/o89_mass_hierarchy_coupling/data/05_gauge_coupling_unification.json'
 os.makedirs(os.path.dirname(out_path), exist_ok=True)
 with open(out_path, 'w') as f:
     json.dump(results, f, indent=2, default=str)

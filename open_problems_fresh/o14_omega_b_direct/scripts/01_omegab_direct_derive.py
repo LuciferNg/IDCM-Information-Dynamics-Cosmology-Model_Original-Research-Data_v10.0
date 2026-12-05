@@ -10,9 +10,19 @@ O14: Ω_b 直接推導 — 唔借 Ω_Λ
   C: η_B 獨立推導 → Ω_b = η_B·m_p·n_γ/ρ_c
   D: K_Chain 質量分配 P_n → Ω_b 投影
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import math
 import sys
-sys.path.insert(0, '/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p1_bbn/scripts')
+sys.path.insert(0, _IDCM_REPO + '/main_problems/p1_bbn/scripts')
 
 # ============ IDCM 核心常數 ============
 phi = (1 + 5**0.5) / 2          # 1.61803398875

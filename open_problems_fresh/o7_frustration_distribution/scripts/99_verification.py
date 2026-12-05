@@ -4,10 +4,20 @@ O7 雙重驗證 — 獨立重算所有關鍵數值
 ============================================
 從原始數據重新計算每個聲稱嘅數字
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np, math
 from collections import defaultdict, deque, Counter
 
-DATA = "/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data"
+DATA = _IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data"
 passed, failed = 0, 0
 
 def check(name, value, expected, tol=1e-3):
@@ -278,7 +288,7 @@ check("端點 R_len", round(R_len, 4), 0.0029, 0.0005)
 # ============ 8. Verify all scripts exist ============
 print(f"\n📐 [8] 腳本存在性檢查")
 import os
-script_dir = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o7_frustration_distribution/scripts"
+script_dir = _IDCM_REPO + "/open_problems_fresh/o7_frustration_distribution/scripts"
 expected_scripts = [
     "01_edge_type_correlation.py", "02_cold_hot_symmetry.py",
     "03_spatial_clustering.py", "04_face_allocation.py",

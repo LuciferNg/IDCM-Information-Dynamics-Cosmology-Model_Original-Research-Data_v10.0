@@ -11,6 +11,16 @@ O7 開放問題 A 深入 2: 排列檢定 + 邊級雙峰重驗證
 3. 縫合線級: 沿縫合線溫度 profile
 4. Bootstrap 信賴區間
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np, math, os
 from collections import defaultdict, deque
 import healpy as hp
@@ -18,8 +28,8 @@ from astropy.coordinates import SkyCoord
 import astropy.units as u
 AU = u  # alias to avoid variable shadowing
 
-DATA = "/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data"
-CACHE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
+DATA = _IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data"
+CACHE = _IDCM_REPO + "/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
 
 # ============ 1. 載入 ============
 nodes = []

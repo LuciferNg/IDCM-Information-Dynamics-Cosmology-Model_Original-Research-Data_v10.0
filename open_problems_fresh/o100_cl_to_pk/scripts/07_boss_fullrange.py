@@ -11,12 +11,22 @@ O100-A (v2): BOSS DR12 全 k 範圍 P(k) 對照 — 正確 wiggle 方法
   [2] 形狀: IDCM 平滑線譜 × b² vs BOSS (k∈[0.05,0.30], 模型支援區)
   [3] σ8: 全範圍星系值 + b∈[1.7,2.2]×growth(z_eff→0) → 0.748 喺唔喺範圍內
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import json
 import numpy as np
 from scipy.ndimage import gaussian_filter1d
 from scipy.interpolate import interp1d
 
-WORK = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o100_cl_to_pk"
+WORK = _IDCM_REPO + "/open_problems_fresh/o100_cl_to_pk"
 DATA = f"{WORK}/data/gilmarin16"
 h = 0.6727
 R8 = 8.0

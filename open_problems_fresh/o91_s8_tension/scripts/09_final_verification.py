@@ -9,6 +9,16 @@ O91/09: 最終驗證 — 核對 O91 所有關鍵數值
   4. Script 路徑檔案完整性
   5. 文檔一致性
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import math
 import numpy as np
 import os
@@ -142,7 +152,7 @@ for z, (expected, tol) in key_ratios.items():
 
 # ============ 4. 檔案完整性 ============
 print("\n--- 4. 檔案完整性 ---")
-base = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o91_s8_tension"
+base = _IDCM_REPO + "/open_problems_fresh/o91_s8_tension"
 expected_files = [
     "01_problem_record.md",
     "docs/01_attack_log.md",

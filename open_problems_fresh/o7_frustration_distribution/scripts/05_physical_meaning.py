@@ -9,12 +9,22 @@ O7 Task 5: 物理意義 — 阻挫邊 = 縫合線 → 空間分佈預測
 4. 物理預測: 溫度梯度異常, 可觀測信號
 5. SMICA 驗證 (如果數據可用)
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np
 import math
 from collections import defaultdict, Counter, deque
 import os
 
-DATA = "/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data"
+DATA = _IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data"
 
 # ============ 1. 載入數據 ============
 nodes = []

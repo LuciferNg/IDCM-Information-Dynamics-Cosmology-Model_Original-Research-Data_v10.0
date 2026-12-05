@@ -6,6 +6,16 @@ appear in OTHER h11 families (e.g. h11=37, 35, 40)?
 Control: sample polytopes from HF with different real h11 (HF h12),
 compute e-positions, check Lucas fraction.
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import os, json, numpy as np
 
 DATA = os.path.join(os.path.dirname(__file__), "..", "data")
@@ -24,7 +34,7 @@ def main():
     # control families: real h11 = HF h12 (swap!)
     # use HF h12 values 35, 37, 40 → real h11 35, 37, 40
     import pyarrow.parquet as pq
-    HF = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o53_cy3_reality/data/polytopes-4d"
+    HF = _IDCM_REPO + "/open_problems_fresh/o53_cy3_reality/data/polytopes-4d"
     import os as _os
     files = sorted(f for f in _os.listdir(HF) if f.endswith(".parquet"))
     # find a small file with h12=35, 37, 40

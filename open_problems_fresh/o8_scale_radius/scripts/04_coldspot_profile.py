@@ -6,6 +6,16 @@
 用冷斑 (節點 0) 本體溫度 profile 量度半峰半徑
 → 對比 26.09/2π = 4.153° 同 180/44 = 4.091°
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import healpy as hp
 import numpy as np
 import math
@@ -18,7 +28,7 @@ phi = (1 + 5**0.5) / 2
 
 # ===== 1. 節點 =====
 nodes = []
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt") as f:
+with open(_IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt") as f:
     for line in f:
         ra, dec = map(float, line.split())
         nodes.append((ra, dec))
@@ -27,7 +37,7 @@ sc = SkyCoord(ra=nodes[:, 0]*u.deg, dec=nodes[:, 1]*u.deg, frame='icrs')
 gal = sc.galactic
 l_deg, b_deg = gal.l.deg, gal.b.deg
 
-cache_dir = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
+cache_dir = _IDCM_REPO + "/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
 
 # ===== 2. 冷斑徑向 profile (多尺度) =====
 print("=== 冷斑 (節點 0) 徑向 profile ===")
@@ -100,7 +110,7 @@ for s in all_scales:
     print(f"{s:>6}{T0*1e6:>10.1f}{hr:>10.2f}{dev:>9.1f}%" if hr == hr else f"{s:>6}{T0*1e6:>10.1f}{'N/A':>10}")
 
 # ===== 4. 儲存 (完整數據, 唔係得 header) =====
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o8_scale_radius/data/coldspot_profile.txt", "w") as f:
+with open(_IDCM_REPO + "/open_problems_fresh/o8_scale_radius/data/coldspot_profile.txt", "w") as f:
     f.write(f"# O8 冷斑 profile 分析\n")
     f.write(f"# 冷斑 (209°,-57°) 中心溫度 + 半峰半徑 per 平滑尺度\n")
     f.write(f"# 格式: scale centerT_uK HWHM_deg\n")

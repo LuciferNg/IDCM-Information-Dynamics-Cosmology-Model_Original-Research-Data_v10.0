@@ -9,12 +9,22 @@ O7 Task 3: 空間聚類 — 阻挫邊聚類係數 vs 隨機圖對照
 4. 隨機對照 B: 隨機選 32 條邊 (保留邊數, 隨機選)
 5. 阻挫邊子圖嘅 degree 分佈 vs 隨機
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np
 import math
 import random
 from collections import defaultdict, Counter, deque
 
-DATA = "/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data"
+DATA = _IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data"
 random.seed(42)
 
 # ============ 1. 載入數據 ============

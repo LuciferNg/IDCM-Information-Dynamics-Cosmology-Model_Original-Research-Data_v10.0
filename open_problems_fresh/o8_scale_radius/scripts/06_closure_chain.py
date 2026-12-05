@@ -9,6 +9,16 @@
 3. 星系團真空 4.5-5° 一致性
 4. 可證偽預測: 其他節點影響範圍 = 4.15°
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import healpy as hp
 import numpy as np
 import math
@@ -23,7 +33,7 @@ phi = (1 + 5**0.5) / 2
 eps = (1/phi)/4
 
 nodes = []
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt") as f:
+with open(_IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt") as f:
     for line in f:
         ra, dec = map(float, line.split())
         nodes.append((ra, dec))
@@ -32,7 +42,7 @@ sc = SkyCoord(ra=nodes[:, 0]*u.deg, dec=nodes[:, 1]*u.deg, frame='icrs')
 gal = sc.galactic
 l_deg, b_deg = gal.l.deg, gal.b.deg
 
-cache_dir = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
+cache_dir = _IDCM_REPO + "/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
 
 # ===== 1. 冷斑 profile 形狀 =====
 print("=== 1. 冷斑 profile 形狀 (4.17° 平滑) ===")
@@ -143,7 +153,7 @@ print(f"""
 """)
 
 # 儲存
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o8_scale_radius/data/closure_chain.txt", "w") as f:
+with open(_IDCM_REPO + "/open_problems_fresh/o8_scale_radius/data/closure_chain.txt", "w") as f:
     f.write(f"# O8 完整閉合鏈\n")
     f.write(f"# a = {a_edge:.6f}°\n")
     f.write(f"# r = a/2π = {pred:.6f}°\n")

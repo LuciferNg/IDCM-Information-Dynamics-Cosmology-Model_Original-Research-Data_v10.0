@@ -6,6 +6,16 @@ O89-1: Φ比例質量層級分析
 - M_GUT, M_PS, M_R, M_EW
 - 比較 φ 比例 vs γ_n 比例 vs K_Tree 比例
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 
 import numpy as np
 import json, os, sys
@@ -146,7 +156,7 @@ results = {
     'gamma_power_for_EW': np.log(246.82/M_Planck) / np.log(gamma_1),
 }
 
-out_path = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o89_mass_hierarchy_coupling/data/01_phi_hierarchy.json'
+out_path = _IDCM_REPO + '/open_problems_fresh/o89_mass_hierarchy_coupling/data/01_phi_hierarchy.json'
 os.makedirs(os.path.dirname(out_path), exist_ok=True)
 with open(out_path, 'w') as f:
     json.dump(results, f, indent=2, default=str)

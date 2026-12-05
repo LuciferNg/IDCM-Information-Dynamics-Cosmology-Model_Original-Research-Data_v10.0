@@ -15,12 +15,22 @@
 5. g* 係咩旋轉? (180°? 軸?)
 6. 推廣: 對徑對 hop 和 = 8 嘅群論意義
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np
 import math
 import os
 from collections import defaultdict, deque
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = _IDCM_REPO + "/open_problems_fresh"
 
 # ============ 1. A₅ 群生成 ============
 phi = (1+5**0.5)/2

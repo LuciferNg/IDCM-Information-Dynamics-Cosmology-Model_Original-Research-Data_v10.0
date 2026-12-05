@@ -4,10 +4,20 @@ O58 script 11b — HF metadata audit via PALP (fast).
 For sampled rows, write vertices to a temp .poly and run poly.x -g
 to get Hodge numbers. PALP is ~100x faster than CYTools h21 computation.
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import pyarrow.parquet as pq
 import random, os, json, subprocess, re, sys, tempfile
 
-HF = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o53_cy3_reality/data/polytopes-4d"
+HF = _IDCM_REPO + "/open_problems_fresh/o53_cy3_reality/data/polytopes-4d"
 N_SAMPLE = 15
 
 def palp_hodge(verts):

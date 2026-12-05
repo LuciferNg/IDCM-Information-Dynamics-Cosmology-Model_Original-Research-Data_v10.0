@@ -16,6 +16,16 @@
 用法: python3 scripts/23_fix_paths_persistent.py [--apply]
 無 --apply = dry-run 只報告。
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import os, sys, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,9 +33,9 @@ O3 = os.path.dirname(HERE)
 NEW_BASE = os.path.dirname(O3)  # open_problems_fresh
 
 OLD_BASES = [
-    '"/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"',
-    '"/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o3_node_temperatures"',
-    '"/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot"',
+    '_IDCM_REPO + "/open_problems_fresh"',
+    '_IDCM_REPO + "/open_problems_fresh/o3_node_temperatures"',
+    '_IDCM_REPO + "/main_problems/p4_cmb_cold_spot"',
 ]
 NEW_BASE_MAP = {
     OLD_BASES[0]: f'"{NEW_BASE}"',

@@ -52,11 +52,21 @@ n2=14 → n0=10, n1=36
 需要 (c): n0, n2 偶數 → n2 偶數 ✓ (12)
 需要更多約束 — 縫合線結構
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np
 import math
 from collections import defaultdict, deque, Counter
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = _IDCM_REPO + "/open_problems_fresh"
 
 nodes = []
 with open(f"{BASE}/cmb_cold_spot/data/a5_nodes.txt") as f:

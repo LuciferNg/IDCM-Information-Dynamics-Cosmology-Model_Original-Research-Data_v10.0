@@ -12,6 +12,16 @@ NSIDE=2048, std=84.07 μK
   4. 同隨機場對比嘅統計顯著性
   5. 全天區相關性 (60 節點 SMICA 溫度 vs IDCM 模型)
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import json, math, sys
 import numpy as np
 import healpy as hp
@@ -46,7 +56,7 @@ A_n = [2*math.sin(math.pi*n/88) for n in range(1,45)]
 print("=" * 62)
 print("真實 SMICA 數據")
 print("=" * 62)
-SMICA_PATH = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare/data/smooth_cache/smica2_smooth0.5.fits'
+SMICA_PATH = _IDCM_REPO + '/open_problems_fresh/o5_catalog_compare/data/smooth_cache/smica2_smooth0.5.fits'
 m_smica = hp.read_map(SMICA_PATH)
 nside_s = hp.get_nside(m_smica)
 print(f"SMICA: NSIDE={nside_s}, npix={len(m_smica)}, std={m_smica.std()*1e6:.2f} μK")
@@ -59,7 +69,7 @@ print("=" * 62)
 
 # 60 節點座標 (ICRS) → Galactic
 nodes_icrs = []
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt') as f:
+with open(_IDCM_REPO + '/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt') as f:
     for line in f:
         ra, dec = map(float, line.split())
         nodes_icrs.append((ra, dec))

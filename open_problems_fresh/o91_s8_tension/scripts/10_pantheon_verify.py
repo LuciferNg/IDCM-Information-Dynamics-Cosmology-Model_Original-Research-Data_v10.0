@@ -12,6 +12,16 @@ O91/10: Pantheon+ 驗證 IDCM D_A(z) 幾何
   4. Fit absolute magnitude M, compare χ²
   5. 如果 IDCM χ² 同 ΛCDM 可比 → 幾何無被排除
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import math
 import numpy as np
 
@@ -47,7 +57,7 @@ print("=" * 70)
 
 # ============ 1. 載入 Pantheon+ ============
 print("\n--- 1. 載入 Pantheon+ 1701 SNe ---")
-data_dir = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o76_z_redshift_translation/data/pantheon/"
+data_dir = _IDCM_REPO + "/open_problems_fresh/o76_z_redshift_translation/data/pantheon/"
 data_path = data_dir + "Pantheon+SH0ES.dat"
 cov_path = data_dir + "Pantheon+SH0ES_STAT+SYS.cov"
 

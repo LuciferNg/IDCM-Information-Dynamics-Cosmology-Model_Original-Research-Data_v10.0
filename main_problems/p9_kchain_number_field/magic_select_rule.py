@@ -5,6 +5,16 @@
 magic: gcd1→7, gcd2→14, gcd8→20, gcd11→33, gcd22→22
 問題: 有冇統一嘅選擇函數 f(類別) → 代表?
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 from math import gcd
 
 def phi(n):
@@ -127,7 +137,7 @@ print("="*72)
 # 檢查: 每行 label 嘅格式
 import csv
 rows = []
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/beat_periodic_table/data/master_atlas.csv') as f:
+with open(_IDCM_REPO + '/main_problems/p13_beat_periodic_table/data/master_atlas.csv') as f:
     reader = csv.DictReader(f)
     for r in reader:
         rows.append({'n': int(r['n']), 'm': int(r['m']), 'd': int(r['d']), 'label': r['label'].strip()})

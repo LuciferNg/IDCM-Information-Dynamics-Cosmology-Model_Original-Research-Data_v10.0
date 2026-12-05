@@ -9,6 +9,16 @@
 
 用 o5_catalog_compare/data/smooth_cache/ 嘅 cache (唔使重平滑)
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import healpy as hp
 import numpy as np
 import math
@@ -19,7 +29,7 @@ phi = (1 + 5**0.5) / 2
 
 # ===== 1. 載入節點 =====
 nodes = []
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt") as f:
+with open(_IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt") as f:
     for line in f:
         ra, dec = map(float, line.split())
         nodes.append((ra, dec))
@@ -30,7 +40,7 @@ l_deg, b_deg = gal.l.deg, gal.b.deg
 print(f"60 節點載入 ✅")
 
 # ===== 2. 載入平滑 cache (多尺度) =====
-cache_dir = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
+cache_dir = _IDCM_REPO + "/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
 scales = [0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 4.17, 5.0, 7.0, 10.0]
 
 maps = {}
@@ -131,9 +141,9 @@ dev = abs(np.median(half_radii) - 26.091346/(2*np.pi))/(26.091346/(2*np.pi))*100
 print(f"  實測 vs a/2π 偏差: {dev:.1f}%")
 
 # 儲存
-np.save("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o8_scale_radius/data/radial_profiles.npy", all_prof)
-np.save("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o8_scale_radius/data/half_radii.npy", half_radii)
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o8_scale_radius/data/radial_summary.txt", "w") as f:
+np.save(_IDCM_REPO + "/open_problems_fresh/o8_scale_radius/data/radial_profiles.npy", all_prof)
+np.save(_IDCM_REPO + "/open_problems_fresh/o8_scale_radius/data/half_radii.npy", half_radii)
+with open(_IDCM_REPO + "/open_problems_fresh/o8_scale_radius/data/radial_summary.txt", "w") as f:
     f.write(f"# O8 節點影響半徑實測 (SMICA 4.17° 平滑 cache)\n")
     f.write(f"# 中心 mean|T| = {center_abs*1e6:.2f} μK\n")
     f.write(f"# 30° 基準 = {base*1e6:.2f} μK\n")

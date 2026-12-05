@@ -4,6 +4,16 @@ O109 — 66 = Λ²(12) fermion 對應: 完整結構分析
 ===========================================
 Phase 1-4: Decompose 66, map to SM, analyze 2×K_tree, build mapping table.
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 
 import json
 import numpy as np
@@ -304,7 +314,7 @@ results = {
 }
 
 # Save
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o109_lambda2_fermion/data/01_decomposition_66.json", "w") as f:
+with open(_IDCM_REPO + "/open_problems_fresh/o109_lambda2_fermion/data/01_decomposition_66.json", "w") as f:
     json.dump(results, f, indent=2, ensure_ascii=False)
 
 print("✅ Phase 1-4 complete: results saved to data/01_decomposition_66.json")

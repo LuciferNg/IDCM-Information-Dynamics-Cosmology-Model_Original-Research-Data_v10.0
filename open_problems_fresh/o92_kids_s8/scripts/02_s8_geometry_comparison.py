@@ -13,6 +13,16 @@ O92/02: KiDS-1000 S8 — IDCM Lensing Kernel 幾何比較
 
 KiDS-1000 參考: Asgari+2021, A&A 645, A104 (arXiv:2007.15633)
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import math
 import numpy as np
 
@@ -291,6 +301,6 @@ record = f"""# O92: KiDS-1000 S8 驗證結果
 | KiDS-Legacy (2025) S8=0.815 更新 | 🔴 需未來 |
 | Cosmic Chronometers H(z) 驗證 | 🔴 O93 |
 """
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o92_kids_s8/docs/01_first_results.md", "w") as f:
+with open(_IDCM_REPO + "/open_problems_fresh/o92_kids_s8/docs/01_first_results.md", "w") as f:
     f.write(record)
 print("  結果已寫入 docs/01_first_results.md")

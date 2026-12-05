@@ -11,6 +11,16 @@ cytools tri.sr_ideal() 有 pairs + triples (3-ary) generators!
   2. 25 anomaly 喺 cytools 嘅身份
   3. 3-ary generators 嘅角色 (co-simplex 消去!)
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import sys, os, json
 import numpy as np
 from itertools import combinations
@@ -53,7 +63,7 @@ print(f"  3-ary (triples): {len(triples)}")
 print(f"  總: {len(pairs) + len(triples)}")
 
 # ============ 1. 對照 sage ============
-d = json.load(open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o53_cy3_reality/data/polytopes/cy36_98_sage_export.json"))
+d = json.load(open(_IDCM_REPO + "/open_problems_fresh/o53_cy3_reality/data/polytopes/cy36_98_sage_export.json"))
 sr_sage = set(tuple(sorted(p)) for p in d["sr_ideal"])
 print(f"\n[2] sage vs cytools pairs")
 print(f"  sage unique: {len(sr_sage)}")

@@ -8,6 +8,16 @@
 4. 節點 57 嘅尺度譜 vs 冷斑: 結構尺度差異
 5. 對徑點「+8.21 μK」係咪尺度依賴假象?
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import healpy as hp
 import numpy as np
 import math
@@ -16,7 +26,7 @@ from collections import defaultdict, deque
 from astropy.coordinates import SkyCoord
 import astropy.units as u
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = _IDCM_REPO + "/open_problems_fresh"
 NODE_FILE = os.path.join(BASE, "cmb_cold_spot/data/a5_nodes.txt")
 CACHE = "/tmp/cache_o3"
 OUT = os.path.join(BASE, "o6_antipode_check/data")

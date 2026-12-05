@@ -1,5 +1,15 @@
 #!/usr/bin/env python3
 """O5 node9: hop-level temperature comparison at 3.0 deg."""
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import os
 import numpy as np
 import healpy as hp
@@ -7,7 +17,7 @@ from collections import deque, defaultdict
 from astropy.coordinates import SkyCoord
 import astropy.units as u
 
-nodes = np.loadtxt('/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt')
+nodes = np.loadtxt(_IDCM_REPO + '/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt')
 
 # CRITICAL: SMICA is GALACTIC. Convert ICRS -> Galactic first.
 sc_all = SkyCoord(ra=nodes[:, 0] * u.deg, dec=nodes[:, 1] * u.deg, frame='icrs')

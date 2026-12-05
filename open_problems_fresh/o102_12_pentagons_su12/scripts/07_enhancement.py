@@ -10,10 +10,20 @@ Three independent proofs:
   2. Representation structure mismatch: reducible vs irreducible
   3. Cayley triviality: any finite group embeds in any SU(N) for N≥|G|
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import os, math, json
 import numpy as np
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0"
+BASE = _IDCM_REPO + ""
 phi = (1 + math.sqrt(5)) / 2
 
 passed, failed = 0, 0

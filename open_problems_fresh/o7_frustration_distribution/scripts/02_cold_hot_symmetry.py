@@ -8,12 +8,22 @@ O7 Task 2: 冷熱對稱 — 16/16 分佈有冇額外結構 (半球/經緯度)?
 3. 經度分佈 (冷-冷有冇經度聚類?)
 4. 隨機對照: 隨機著色 10000 次睇 16/16 分佈係咪典型
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np
 import math
 from collections import defaultdict, Counter
 import random
 
-DATA = "/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data"
+DATA = _IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data"
 random.seed(42)
 
 # ============ 1. 載入數據 ============

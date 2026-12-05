@@ -17,6 +17,16 @@ Checks:
   7. Rotation p-value for all-35 mean-nearest < 0.1 (weak signal)
   8. File existence: all data artifacts present
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 
 import numpy as np
 import healpy as hp
@@ -24,7 +34,7 @@ import json
 import os
 import sys
 
-BASE = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare'
+BASE = _IDCM_REPO + '/open_problems_fresh/o5_catalog_compare'
 NODES = np.loadtxt(f'{BASE}/../cmb_cold_spot/data/a5_nodes.txt')
 OUTDIR = f'{BASE}/data'
 

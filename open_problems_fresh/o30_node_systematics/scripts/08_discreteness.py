@@ -18,6 +18,16 @@ O30 已否定「全部 60 節點有異常」(連續異常: z<1.5σ 全線)。
      vs 隨機 46 點 95% 分位 + bootstrap CI
 框架: 4.17° 平滑 SMICA (1-3), smooth_cache 全尺度 (3)
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import healpy as hp
 import numpy as np
 import os
@@ -25,7 +35,7 @@ from astropy.coordinates import SkyCoord
 import astropy.units as u
 from scipy import stats, optimize
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = _IDCM_REPO + "/open_problems_fresh"
 CACHE_DIR = os.path.join(BASE, "o5_catalog_compare/data/smooth_cache")
 NODES = os.path.join(BASE, "cmb_cold_spot/data/a5_nodes.txt")
 OUT = os.path.join(BASE, "o30_node_systematics/data")

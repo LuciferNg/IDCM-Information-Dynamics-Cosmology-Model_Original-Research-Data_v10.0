@@ -13,6 +13,16 @@
 
 呢個截距就係「真實結構半徑」— 對比 a/2π = 4.153°
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import healpy as hp
 import numpy as np
 import math
@@ -26,7 +36,7 @@ phi = (1 + 5**0.5) / 2
 
 # ===== 1. 節點 =====
 nodes = []
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt") as f:
+with open(_IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt") as f:
     for line in f:
         ra, dec = map(float, line.split())
         nodes.append((ra, dec))
@@ -35,7 +45,7 @@ sc = SkyCoord(ra=nodes[:, 0]*u.deg, dec=nodes[:, 1]*u.deg, frame='icrs')
 gal = sc.galactic
 l_deg, b_deg = gal.l.deg, gal.b.deg
 
-cache_dir = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
+cache_dir = _IDCM_REPO + "/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
 
 # ===== 2. 冷斑半峰半徑 per 平滑尺度 (高精度) =====
 scales = [0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 4.17, 5.0, 7.0, 10.0]
@@ -115,7 +125,7 @@ print(f"如果 R² 高 (>0.95): 模型正確, 截距 = 真實半徑")
 print(f"如果 R² 低: profile 唔係 Gaussian, 要諗其他")
 
 # 儲存
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o8_scale_radius/data/desmear_result.txt", "w") as f:
+with open(_IDCM_REPO + "/open_problems_fresh/o8_scale_radius/data/desmear_result.txt", "w") as f:
     f.write(f"# O8 去平滑外推結果\n")
     f.write(f"# HWHM_true (σ→0) = {hwhm_true:.4f}° (擬合 R²={rval**2:.4f})\n")
     f.write(f"# a/2π = {pred:.4f}° → 偏差 {(hwhm_true-pred)/pred*100:.2f}%\n")

@@ -10,10 +10,20 @@ O114-2: 6 水平對稱性 H₁…H₆ Anomaly Check
 → U(1)_H_i ⊂ SU(12) Cartan → 理論上 anomaly 自動相消
 → 但 mixed anomalies (U(1)_H_i × SM²) 決定低能有效理論嘅耦合結構
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np
 import json, os, math
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o114_sm_phenomenology"
+BASE = _IDCM_REPO + "/open_problems_fresh/o114_sm_phenomenology"
 os.makedirs(os.path.join(BASE, "data"), exist_ok=True)
 
 print("=" * 72)

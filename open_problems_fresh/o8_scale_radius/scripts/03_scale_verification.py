@@ -10,6 +10,16 @@ A. 角徑向 profile 高精度半峰半徑 (interpolated)
 B. 信號對比度隨尺度嘅變化 (邊個尺度信號最強?)
 C. 星系團真空 (4.5-5°) 交叉: 同 4.17° 一致?
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import healpy as hp
 import numpy as np
 import math
@@ -23,7 +33,7 @@ pred_a_2pi = a_edge/(2*np.pi)
 
 # ===== 1. 載入節點 =====
 nodes = []
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt") as f:
+with open(_IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt") as f:
     for line in f:
         ra, dec = map(float, line.split())
         nodes.append((ra, dec))
@@ -33,7 +43,7 @@ gal = sc.galactic
 l_deg, b_deg = gal.l.deg, gal.b.deg
 
 # ===== 2. 高精度 profile (4.17° 平滑, 0.2° bins) =====
-cache_dir = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
+cache_dir = _IDCM_REPO + "/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
 m = hp.remove_dipole(hp.read_map(f"{cache_dir}/smica2_smooth4.17.fits", field=0))
 nside = hp.get_nside(m)
 
@@ -128,7 +138,7 @@ print(f"""
 """)
 
 # 儲存
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o8_scale_radius/data/scale_verification.txt", "w") as f:
+with open(_IDCM_REPO + "/open_problems_fresh/o8_scale_radius/data/scale_verification.txt", "w") as f:
     f.write(f"# O8 尺度閉合驗證\n")
     f.write(f"# 半峰半徑 median = {med:.4f}°, mean = {half_radii.mean():.4f}°, std = {half_radii.std():.4f}\n")
     f.write(f"# a/2π = {pred_a_2pi:.4f}° (偏差 {abs(med-pred_a_2pi)/pred_a_2pi*100:.2f}%)\n")
@@ -136,5 +146,5 @@ with open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o8_scale_radiu
     f.write(f"# 180/44 = {180/44:.4f}° (偏差 {abs(med-180/44)/(180/44)*100:.2f}%)\n")
     for s, c, tn, ts in contrast:
         f.write(f"# scale {s}: contrast={c:.3f} node={tn:.1f} bg={ts:.1f}\n")
-np.save("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o8_scale_radius/data/half_radii_fine.npy", half_radii)
+np.save(_IDCM_REPO + "/open_problems_fresh/o8_scale_radius/data/half_radii_fine.npy", half_radii)
 print("\n✅ 已存: data/scale_verification.txt, data/half_radii_fine.npy")

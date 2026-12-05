@@ -14,6 +14,16 @@ PSZ1 星系團 — 修正對照: 全天空均勻 vs 打散 RA
   如果修正後仍然 p~1 (星系團避開節點) → 可能係真 signal!
   如果修正後 p~0.5 (冇差異) → 之前嘅結果係方法假象
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import struct
 import xml.etree.ElementTree as ET
 import base64
@@ -48,7 +58,7 @@ cl_dec = np.array([c['dec'] for c in clusters])
 print(f"星系團: {len(clusters)}")
 
 # ============ 2. 60 節點 ============
-CMB_DATA = '/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data'
+CMB_DATA = _IDCM_REPO + '/main_problems/p4_cmb_cold_spot/data'
 nodes = []
 with open(os.path.join(CMB_DATA, 'a5_nodes.txt')) as f:
     for line in f:

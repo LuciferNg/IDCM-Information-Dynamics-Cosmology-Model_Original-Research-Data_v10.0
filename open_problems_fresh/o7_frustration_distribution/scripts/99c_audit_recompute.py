@@ -7,6 +7,16 @@ O7 完整審計: 獨立重算本 session 所有關鍵數值
 
 唔依賴任何 08-15 腳本, 全部從頭計算 (independent re-derivation)。
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np, math, json
 from collections import defaultdict, deque
 import healpy as hp
@@ -14,9 +24,9 @@ from astropy.coordinates import SkyCoord
 import astropy.units as AU
 from scipy.stats import ttest_ind, mannwhitneyu, binomtest
 
-DATA = "/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data"
-O5 = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare/data"
-CACHE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
+DATA = _IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data"
+O5 = _IDCM_REPO + "/open_problems_fresh/o5_catalog_compare/data"
+CACHE = _IDCM_REPO + "/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
 
 passed, failed = 0, 0
 def check(name, cond, detail=""):

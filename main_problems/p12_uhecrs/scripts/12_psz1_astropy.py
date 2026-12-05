@@ -7,6 +7,16 @@ PSZ1 星系團 — A₅ 節點對齊檢驗 (astropy 正確解析)
 
 注意: 用天球均勻隨機做 null (全天樣本), 唔係打散 RA
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import math, os, json
 import numpy as np
 from astropy.io import votable
@@ -20,7 +30,7 @@ cl_z = np.array([np.nan if np.isnan(x) else x for x in t['redshift']])
 print(f"星系團: {len(cl_ra)} 個 (全天)")
 
 # ============ 2. 60 節點 ============
-CMB_DATA = '/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data'
+CMB_DATA = _IDCM_REPO + '/main_problems/p4_cmb_cold_spot/data'
 nodes = []
 with open(os.path.join(CMB_DATA, 'a5_nodes.txt')) as f:
     for line in f:

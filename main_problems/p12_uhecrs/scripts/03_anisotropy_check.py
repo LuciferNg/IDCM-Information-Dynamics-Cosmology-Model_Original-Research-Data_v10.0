@@ -16,6 +16,16 @@ IDCM 預測:
   - 如果 UHECR 係晶體應力釋放: 事件應該貼近節點 (Δθ < 15°)
   - 隨機背景符合率: 60 節點 × π(15°)² / 41253 deg² ≈ 10%
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import math
 import os
 import random
@@ -57,7 +67,7 @@ def load_frustration_edges(path):
             })
     return edges
 
-BASE = '/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data'
+BASE = _IDCM_REPO + '/main_problems/p4_cmb_cold_spot/data'
 nodes = load_nodes(os.path.join(BASE, 'a5_nodes.txt'))
 edges = load_frustration_edges(os.path.join(BASE, 'frustration_edges.txt'))
 print(f"載入: {len(nodes)} 節點, {len(edges)} 阻挫邊")

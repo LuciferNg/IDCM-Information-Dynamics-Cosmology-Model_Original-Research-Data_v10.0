@@ -10,6 +10,16 @@ cytools SR: 450 pairs + 34 triples
   2. 34 triples 係咪全部喺 554 零入面?
   3. 3-ary 同 co-simplex 嘅關係 (3-ary = 唔喺任何 face!)
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import sys, os, json
 import numpy as np
 from itertools import combinations
@@ -49,7 +59,7 @@ print(f"[1] 34 個 3-ary generators (active <36): {len(tri_active)}")
 print(f"  {tri_active}")
 
 # ============ 1. 3-ary → κ ============
-kappa36 = np.array(json.load(open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o53_cy3_reality/data/polytopes/cy36_98_intersection_full.json"))["kappa"])[:36,:36,:36]
+kappa36 = np.array(json.load(open(_IDCM_REPO + "/open_problems_fresh/o53_cy3_reality/data/polytopes/cy36_98_intersection_full.json"))["kappa"])[:36,:36,:36]
 print(f"\n[2] 3-ary generators 嘅 κ 值")
 all_zero = True
 for t in tri_active:
@@ -61,7 +71,7 @@ check("全部 3-ary κ=0", all_zero, "")
 
 # ============ 2. 3-ary 喺 554 零? ============
 print(f"\n[3] 3-ary 喺 co-simplex 554 零?")
-d = json.load(open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o53_cy3_reality/data/polytopes/cy36_98_sage_export.json"))
+d = json.load(open(_IDCM_REPO + "/open_problems_fresh/o53_cy3_reality/data/polytopes/cy36_98_sage_export.json"))
 simplices = d["simplices"]
 cosimp = set()
 for s in simplices:

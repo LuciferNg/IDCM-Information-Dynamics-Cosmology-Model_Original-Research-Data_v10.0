@@ -4,12 +4,22 @@
 判斷標準: exit code = 0 且 最後 PASS 行冇 FAIL (真正嘅 FAIL)
 注意: 部分 scripts 輸出 ❌ 係「候選排除」嘅預期標記, 唔係失敗
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import subprocess
 import os
 import sys
 import re
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = _IDCM_REPO + "/open_problems_fresh"
 projects = ["o37_wfield_lagrangian", "o38_kappa_prediction", "o39_wfield_condensate"]
 total_pass = 0
 total_fail = 0

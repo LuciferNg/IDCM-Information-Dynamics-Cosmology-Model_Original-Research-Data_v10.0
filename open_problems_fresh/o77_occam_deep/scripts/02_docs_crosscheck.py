@@ -11,6 +11,16 @@ O77 — docs 交叉驗證: 所有記錄文檔嘅數字 vs 獨立重算
 
 方法: 全部由 x²+x−1=0 起, 獨立重算每個公式, 然後逐個核對文檔數字。
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import math
 import re
 import os
@@ -264,7 +274,7 @@ print("=" * 78)
 print("C. 引用來源可追溯性 (docs 提到嘅 O 系列)")
 print("=" * 78)
 
-repo = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+repo = _IDCM_REPO + "/open_problems_fresh"
 refs = {
     "O72 docs/04": "o72_kchain_ktree_reality/docs/04_occam_table.md",
     "O72 docs/12": "o72_kchain_ktree_reality/docs/12_H_series_framework.md",

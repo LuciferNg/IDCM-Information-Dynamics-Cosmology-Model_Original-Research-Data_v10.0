@@ -6,10 +6,20 @@ Question: within real h11=36 family (across ALL vertex-count files),
 how many have h21=98? Is (36,98) an island?
 Also: real (36,98) count per vertex file.
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import pyarrow.parquet as pq
 import os, time, json
 
-HF = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o53_cy3_reality/data/polytopes-4d"
+HF = _IDCM_REPO + "/open_problems_fresh/o53_cy3_reality/data/polytopes-4d"
 
 def main():
     files = [f for f in sorted(os.listdir(HF)) if f.endswith(".parquet")]

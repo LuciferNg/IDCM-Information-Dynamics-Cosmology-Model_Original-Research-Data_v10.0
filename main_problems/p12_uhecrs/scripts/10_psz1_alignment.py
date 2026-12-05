@@ -8,6 +8,16 @@ Planck PSZ1 星系團目錄 — A₅ 節點對齊檢驗
 IDCM 預測: 星系團 (物質凝聚點) 應該對齊 60 個 A₅ 節點投影
   如果 A₅ 網格係空間骨架, 節點 = 物質凝聚中心
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import struct
 import xml.etree.ElementTree as ET
 import base64
@@ -43,7 +53,7 @@ print(f"星系團數目: {len(clusters)}")
 print(f"樣本: {clusters[0]['name']} (RA={clusters[0]['ra']:.2f}, Dec={clusters[0]['dec']:.2f})")
 
 # ============ 2. 載入 60 A₅ 節點 ============
-CMB_DATA = '/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data'
+CMB_DATA = _IDCM_REPO + '/main_problems/p4_cmb_cold_spot/data'
 nodes = []
 with open(os.path.join(CMB_DATA, 'a5_nodes.txt')) as f:
     for line in f:

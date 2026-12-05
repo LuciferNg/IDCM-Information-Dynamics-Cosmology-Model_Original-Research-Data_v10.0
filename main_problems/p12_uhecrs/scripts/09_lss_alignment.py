@@ -26,6 +26,16 @@ IDCM 結構預測:
 
 呢個 script: 框架 + 用 SDSS 空洞目錄做初步 (如果搵到公開數據)
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import math, os, json
 
 phi = (1 + 5**0.5)/2
@@ -36,7 +46,7 @@ print("DESI 大尺度結構 — A₅ 網格對齊檢驗框架")
 print("="*70)
 
 # ============ 1. 節點/邊幾何 ============
-CMB_DATA = '/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data'
+CMB_DATA = _IDCM_REPO + '/main_problems/p4_cmb_cold_spot/data'
 nodes = []
 with open(os.path.join(CMB_DATA, 'a5_nodes.txt')) as f:
     for line in f:
@@ -118,7 +128,7 @@ print(f"{'='*70}")
 # 檢查有冇本地數據
 import os
 sz_files = []
-for root, dirs, files in os.walk('/home/wsl/Projects/IDCM/IDCM-v10.0'):
+for root, dirs, files in os.walk(_IDCM_REPO + ''):
     for f in files:
         if 'psz' in f.lower() or 'sz' in f.lower() and f.endswith(('.csv', '.dat', '.fits')):
             sz_files.append(os.path.join(root, f))

@@ -11,6 +11,16 @@ sage 484 raw = 475 unique + 9 重複
   3. 25 anomaly = 34 triples 嘅 pair-subsets
   4. 554 零 = 450 pairs 兩同 + 34 triples 三互異 + 其他
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import sys, os, json
 import numpy as np
 from itertools import combinations
@@ -45,9 +55,9 @@ for g in sr:
     elif len(g) == 3:
         triples.add(tuple(sorted(int(x) for x in g)))
 
-d = json.load(open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o53_cy3_reality/data/polytopes/cy36_98_sage_export.json"))
+d = json.load(open(_IDCM_REPO + "/open_problems_fresh/o53_cy3_reality/data/polytopes/cy36_98_sage_export.json"))
 simplices = d["simplices"]
-kappa36 = np.array(json.load(open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o53_cy3_reality/data/polytopes/cy36_98_intersection_full.json"))["kappa"])[:36,:36,:36]
+kappa36 = np.array(json.load(open(_IDCM_REPO + "/open_problems_fresh/o53_cy3_reality/data/polytopes/cy36_98_intersection_full.json"))["kappa"])[:36,:36,:36]
 sr_sage = set(tuple(sorted(p)) for p in d["sr_ideal"])
 
 print("[1] SR ideal 結構")

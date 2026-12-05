@@ -7,11 +7,21 @@
 問題: 物理參數嘅「行選擇」有冇結構規則?
       高次數行 = 最大代數複雜度 → 編碼最大信息?
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import csv
 from math import gcd
 
 rows = []
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/beat_periodic_table/data/master_atlas.csv') as f:
+with open(_IDCM_REPO + '/main_problems/p13_beat_periodic_table/data/master_atlas.csv') as f:
     reader = csv.DictReader(f)
     for r in reader:
         rows.append({'n': int(r['n']), 'm': int(r['m']), 'd': int(r['d']),

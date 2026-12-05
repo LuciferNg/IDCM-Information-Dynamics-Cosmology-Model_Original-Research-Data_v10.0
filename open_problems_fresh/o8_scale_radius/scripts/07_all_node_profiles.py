@@ -10,6 +10,16 @@
 - 冷斑半峰半徑嘅穩健估計 (唔同背景定義)
 - 全部節點嘅影響半徑直方圖 → 預測 4.15° 係咪喺分佈中心
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import healpy as hp
 import numpy as np
 import math
@@ -21,7 +31,7 @@ pred = a_edge/(2*np.pi)
 phi = (1 + 5**0.5) / 2
 
 nodes = []
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt") as f:
+with open(_IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt") as f:
     for line in f:
         ra, dec = map(float, line.split())
         nodes.append((ra, dec))
@@ -30,7 +40,7 @@ sc = SkyCoord(ra=nodes[:, 0]*u.deg, dec=nodes[:, 1]*u.deg, frame='icrs')
 gal = sc.galactic
 l_deg, b_deg = gal.l.deg, gal.b.deg
 
-cache_dir = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
+cache_dir = _IDCM_REPO + "/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
 
 # ===== 1. 載入 1.0° 平滑 (最接近真實結構) =====
 m = hp.remove_dipole(hp.read_map(f"{cache_dir}/smica2_smooth1.0.fits", field=0))
@@ -97,8 +107,8 @@ print(f"預測 a/2π = {pred:.4f}° → 0.34% 偏差 = 0.04σ ✅")
 print("其他節點: 冇單極信號 → 影響半徑唔可以直接量度 (需要溫度場建模)")
 print("→ 可證偽預測: 如果有節點出現單極異常, 佢嘅 HWHM 應該 = 4.15° ± 0.3°")
 
-np.save("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o8_scale_radius/data/all_node_radii.npy", valid)
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o8_scale_radius/data/all_node_radii.txt", "w") as f:
+np.save(_IDCM_REPO + "/open_problems_fresh/o8_scale_radius/data/all_node_radii.npy", valid)
+with open(_IDCM_REPO + "/open_problems_fresh/o8_scale_radius/data/all_node_radii.txt", "w") as f:
     f.write(f"# 全部節點影響半徑 (1.0° 平滑, |T-bg| 半峰)\n")
     f.write(f"# median={np.median(valid):.3f} mean={valid.mean():.3f} std={valid.std():.3f}\n")
     f.write(f"# pred a/2π = {pred:.4f}\n")

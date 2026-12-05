@@ -13,6 +13,16 @@ O3 已發現: A₅ 有 30 對近對徑 (174.66°), 全部同色, hop 和 = 8。
 5. 冷斑 0↔57 喺 30 對中嘅排名 (差/和)
 6. 對徑對嘅 30° 區域 mean 相關 (大尺度背景)
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import healpy as hp
 import numpy as np
 import math
@@ -20,7 +30,7 @@ import os
 from astropy.coordinates import SkyCoord
 import astropy.units as u
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = _IDCM_REPO + "/open_problems_fresh"
 CACHE = "/tmp/cache_o3"
 OUT = os.path.join(BASE, "o26_node57_region", "data")
 

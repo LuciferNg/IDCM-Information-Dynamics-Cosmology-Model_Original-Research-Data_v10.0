@@ -7,12 +7,22 @@
 → 低次數端點集: {n : deg ω_n < 40} = 24 個
 → deg<40 拍頻數 = C(24,2) = 276! (已知 276 ✅)
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import csv
 from math import gcd, lcm
 
 # 讀 master_atlas
 rows = []
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/beat_periodic_table/data/master_atlas.csv') as f:
+with open(_IDCM_REPO + '/main_problems/p13_beat_periodic_table/data/master_atlas.csv') as f:
     reader = csv.DictReader(f)
     for r in reader:
         rows.append({

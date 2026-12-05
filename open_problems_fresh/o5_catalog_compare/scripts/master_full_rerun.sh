@@ -13,7 +13,7 @@
 
 set -u  # 未定義變數即 error (但唔 set -e, 我哋要逐個 script 捕獲 exit code)
 
-BASE="/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare"
+BASE="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)/open_problems_fresh/o5_catalog_compare"
 LOG="$BASE/data/full_rerun_$(date +%Y%m%d_%H%M%S).log"
 mkdir -p "$BASE/data"
 

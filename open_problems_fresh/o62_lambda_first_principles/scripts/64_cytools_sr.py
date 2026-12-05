@@ -18,6 +18,16 @@ hypothesis: anomaly pairs 有共同 simplex 但冇共同「edge 作為 cone face
   
 最終測試: cytools 直接計 SR ideal
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import sys, os, json
 import numpy as np
 from itertools import combinations
@@ -75,7 +85,7 @@ for i in range(48):
 print(f"  冇共同 cone pairs: {len(sr_cone)}")
 
 # 同 sage 對照 (active only)
-d = json.load(open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o53_cy3_reality/data/polytopes/cy36_98_sage_export.json"))
+d = json.load(open(_IDCM_REPO + "/open_problems_fresh/o53_cy3_reality/data/polytopes/cy36_98_sage_export.json"))
 sr_sage = set(tuple(sorted(p)) for p in d["sr_ideal"])
 sr_active = set((i,j) for (i,j) in sr_cone if i < 36 and j < 36)
 print(f"  sage unique: {len(sr_sage)}")

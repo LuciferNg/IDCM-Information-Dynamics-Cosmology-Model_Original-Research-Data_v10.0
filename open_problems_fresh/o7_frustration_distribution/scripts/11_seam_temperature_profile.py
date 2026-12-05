@@ -12,6 +12,16 @@ O7 開放問題 D: 縫合線沿線溫度梯度模式
 5. ΔT 大嘅縫合線連住邊啲區域?
 6. 多尺度驗證: 細尺度 (1°) vs 粗尺度 (5°) ΔT 變化
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np, math, os
 from collections import defaultdict, deque
 import healpy as hp
@@ -19,8 +29,8 @@ from astropy.coordinates import SkyCoord
 import astropy.units as AU
 from scipy.stats import ttest_ind, spearmanr, pearsonr
 
-DATA = "/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data"
-CACHE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
+DATA = _IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data"
+CACHE = _IDCM_REPO + "/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
 
 # ============ 1. 載入 ============
 nodes = []

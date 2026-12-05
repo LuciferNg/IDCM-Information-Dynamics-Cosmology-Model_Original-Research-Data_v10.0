@@ -9,12 +9,22 @@ UHECR 各向異性正式檢驗 — 能量分層 + 阻挫邊大圓距離
   2. 能量分層 (E>130, E>150 EeV) — 高能量事件嘅訊號應更強
   3. 阻挫邊距離用大圓垂直距離 (唔係端點距離)
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import math, os, json, csv
 import numpy as np
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(BASE, 'data')
-CMB_DATA = '/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data'
+CMB_DATA = _IDCM_REPO + '/main_problems/p4_cmb_cold_spot/data'
 
 def load_pts(path):
     pts = []

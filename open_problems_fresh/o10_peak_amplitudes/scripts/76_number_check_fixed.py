@@ -5,13 +5,23 @@ O10 76: 最終數值核對 (修正版) — 按 ℓ 直接對應
 從 planck_tt.txt (權威 ground truth) 讀取, 按 ℓ 值直接搵 D,
 核對所有文檔宣稱數值。
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np, math, os, json
 
 phi = (1 + 5**0.5) / 2
 eps = phi**-1/4
 
 # ============ 讀取權威數據 ============
-data_path = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o9_high_ell_peaks/data/planck_tt.txt"
+data_path = _IDCM_REPO + "/open_problems_fresh/o9_high_ell_peaks/data/planck_tt.txt"
 rows = []
 with open(data_path) as f:
     for line in f:

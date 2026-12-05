@@ -5,6 +5,16 @@ O100: P_3D(k) IDCM 線譜 vs BOSS DR12 (Gil-Marín 2016 全範圍) — 合併圖
 左: log-log P(k) — BOSS CMASS/LOWZ post-recon 點 + IDCM 9 線 (三角)
 右: wiggle P/P_smooth — 峰位 + IDCM 線位 (垂直虛線), 標出 0.5% 命中
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -13,7 +23,7 @@ plt.rcParams["font.sans-serif"] = ["WenQuanYi Zen Hei", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 plt.rcParams["mathtext.fontset"] = "dejavusans"
 
-WORK = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o100_cl_to_pk"
+WORK = _IDCM_REPO + "/open_problems_fresh/o100_cl_to_pk"
 DATA = f"{WORK}/data/gilmarin16"
 
 def load_measurement(path):

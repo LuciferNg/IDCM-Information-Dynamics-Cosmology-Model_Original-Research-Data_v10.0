@@ -3,6 +3,16 @@ O87 驗證複核 Script
 ====================
 驗證 O87 所有推導、公式、數值正確
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import math
 import sys
 
@@ -131,7 +141,7 @@ check("256 × 1496 = 382,976 (docs ≈383,000)", 256 * 1496 == 382976)
 # ============================================================
 print("\n--- 7. 文件一致性檢查 ---")
 # 讀取 docs 入面嘅關鍵數字
-docs_path = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o87_mode_1496_physics/docs"
+docs_path = _IDCM_REPO + "/open_problems_fresh/o87_mode_1496_physics/docs"
 
 # Check docs exist
 import os

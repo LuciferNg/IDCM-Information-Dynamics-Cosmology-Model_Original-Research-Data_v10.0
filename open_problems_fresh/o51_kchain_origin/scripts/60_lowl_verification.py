@@ -14,6 +14,16 @@ IDCM (N=131) 硬性預言:
   3. 同 SMICA 觀測嘅 l=2,3 相位比較
   4. 統計顯著性: IDCM 相位鎖定 vs 隨機高斯
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import json, math, sys
 import numpy as np
 
@@ -142,7 +152,7 @@ print("=" * 62)
 import os
 smica_path = None
 for p in ['/tmp/smica2.fits', '/tmp/smica.fits', 
-          '/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/idcm_interference_map.fits']:
+          _IDCM_REPO + '/main_problems/p4_cmb_cold_spot/data/idcm_interference_map.fits']:
     if os.path.exists(p):
         smica_path = p
         break
@@ -183,7 +193,7 @@ else:
     print("  用 O19 feathered 數據做間接對比")
     
     # 用 O19 數據
-    with open('/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o19_lowl_dodecahedron/data/cl_feathered.json') as f:
+    with open(_IDCM_REPO + '/open_problems_fresh/o19_lowl_dodecahedron/data/cl_feathered.json') as f:
         o19 = json.load(f)
     cl_norm = o19['cl_normalized']
     print(f"  O19 C₂/C₂ = 1.0 (基準)")

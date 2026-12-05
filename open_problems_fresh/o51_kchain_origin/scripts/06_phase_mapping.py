@@ -16,6 +16,16 @@ O51 第五階段: CMB → K_Chain 相位映射 (正模型 + 反推)
   冷斑節點: A₅ node 40, 位置 (209°, -57°)
   冷斑溫度: -134.2 μK = A·cos(θ_cold), A=134.2μK
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import json, math, sys
 
 RESULTS = {}
@@ -57,7 +67,7 @@ print("  → 冷斑相位 θ_cold = π (反相)")
 # 檢查有冇 A₅ 節點座標
 import os
 as_paths = []
-for root, dirs, files in os.walk('/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh'):
+for root, dirs, files in os.walk(_IDCM_REPO + '/open_problems_fresh'):
     for f in files:
         if 'rhombicosidodecahedron' in f.lower() or 'a5_nodes' in f.lower() or 'node_coords' in f.lower():
             as_paths.append(os.path.join(root, f))

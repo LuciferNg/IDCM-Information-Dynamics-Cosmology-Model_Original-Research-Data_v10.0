@@ -5,10 +5,20 @@ Q: is the 20+ vertex cutoff special to (36,98), or does it apply to
 other high-h21 families? Test: h21=96, 97, 99, 100 families' vertex max.
 Use HF metadata (swap: real h21 = HF h11).
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import os, json
 import pyarrow.parquet as pq
 
-HF = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o53_cy3_reality/data/polytopes-4d"
+HF = _IDCM_REPO + "/open_problems_fresh/o53_cy3_reality/data/polytopes-4d"
 
 def main():
     files = sorted(f for f in os.listdir(HF) if f.endswith(".parquet"))

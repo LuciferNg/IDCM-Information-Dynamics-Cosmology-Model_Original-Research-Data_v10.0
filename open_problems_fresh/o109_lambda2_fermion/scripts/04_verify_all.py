@@ -5,6 +5,16 @@ O109 — 完整驗證腳本
 驗證所有推導、公式、數值、跨文檔一致性。
 所有檢查獨立重新計算，不依賴已有腳本輸出。
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 
 import numpy as np
 import json, os, sys
@@ -139,7 +149,7 @@ check("66 = 6×11", 66 == 6*L_5)  # 6 extra U(1) × rank
 # 7. d_tensor based verification
 # ============================================================
 print("\n## 7. d_tensor computation verification")
-data_dir = "/home/wsl/Projects/IDCM/IDCM-v10.0/data"
+data_dir = _IDCM_REPO + "/data"
 d12_path = os.path.join(data_dir, "d_tensor_final.npy")
 if os.path.exists(d12_path):
     d12 = np.load(d12_path)
@@ -228,7 +238,7 @@ else:
 # 8. Cross-document consistency
 # ============================================================
 print("\n## 8. Cross-document consistency")
-base = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o109_lambda2_fermion"
+base = _IDCM_REPO + "/open_problems_fresh/o109_lambda2_fermion"
 
 # Check all files exist
 expected_files = [

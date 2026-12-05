@@ -11,6 +11,16 @@
   6. 剔除 node0/node9 重複 (系統性 vs 單一強冷)
 框架: ICRS→Galactic + query_disc (C 實作, 快)
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import healpy as hp
 import numpy as np
 import os, time
@@ -18,7 +28,7 @@ from astropy.coordinates import SkyCoord
 import astropy.units as u
 from scipy import stats
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = _IDCM_REPO + "/open_problems_fresh"
 CACHE = os.path.join(BASE, "o5_catalog_compare/data/smooth_cache/smica2_smooth4.17.fits")
 NODES = os.path.join(BASE, "cmb_cold_spot/data/a5_nodes.txt")
 OUT = os.path.join(BASE, "o30_node_systematics/data")

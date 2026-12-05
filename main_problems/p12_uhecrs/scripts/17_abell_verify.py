@@ -8,6 +8,16 @@ Abell 光學星系團 — 第四重獨立驗證 (5250 星系團)
 Abell 目錄: 光學星系團 (星系密度過量), 完全獨立於 SZ/X-ray
 → 如果 Abell 都顯示節點核心真空 → 4 個目錄 3 種方法一致 = 鐵證
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import math, os, json
 import numpy as np
 from astropy.io import votable
@@ -21,7 +31,7 @@ cl_dec = np.array(t['dec'], dtype=float)
 print(f"Abell 光學星系團: {len(cl_ra)} 個")
 
 # ============ 節點 ============
-CMB_DATA = '/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data'
+CMB_DATA = _IDCM_REPO + '/main_problems/p4_cmb_cold_spot/data'
 nodes = []
 with open(os.path.join(CMB_DATA, 'a5_nodes.txt')) as f:
     for line in f:

@@ -8,6 +8,16 @@ P3: 6_{2/3} color sextet phenomenology
 P4: 1_{-2} Majorana → seesaw
 P5: 36 = h11 vs (6,6) coincidence
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 
 import numpy as np
 import json, os, sys
@@ -15,7 +25,7 @@ import json, os, sys
 np.set_printoptions(precision=6, suppress=True)
 
 # Load d_tensor
-data_dir = "/home/wsl/Projects/IDCM/IDCM-v10.0/data"
+data_dir = _IDCM_REPO + "/data"
 d12 = np.load(os.path.join(data_dir, "d_tensor_final.npy"))  # (12, 12, 12)
 print(f"d_tensor shape: {d12.shape}")
 
@@ -684,7 +694,7 @@ def convert_numpy(obj):
     return obj
 
 # Save
-out_path = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o109_lambda2_fermion/data/02_all_problems_results.json"
+out_path = _IDCM_REPO + "/open_problems_fresh/o109_lambda2_fermion/data/02_all_problems_results.json"
 os.makedirs(os.path.dirname(out_path), exist_ok=True)
 with open(out_path, "w") as f:
     json.dump(results, f, indent=2, ensure_ascii=False, default=convert_numpy)

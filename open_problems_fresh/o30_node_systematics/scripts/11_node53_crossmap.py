@@ -6,11 +6,21 @@ O27 判據: 三地圖一致 (<5% spread) + 平譜 → 真實結構
 node53 喺 3 種 component-separation 方法嘅熱信號一致?
 資源: o5_catalog_compare/data/smooth_cache/ 有 4.17° 三地圖
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import healpy as hp
 import numpy as np
 import os, json
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh"
+BASE = _IDCM_REPO + "/open_problems_fresh"
 CACHE = os.path.join(BASE, "o5_catalog_compare/data/smooth_cache")
 OUT = os.path.join(BASE, "o30_node_systematics/data")
 

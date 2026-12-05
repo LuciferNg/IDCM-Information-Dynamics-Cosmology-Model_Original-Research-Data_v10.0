@@ -5,6 +5,16 @@ O7 文檔 vs 數據核對 — 確認報告中每個數字都有腳本輸出支�
 核對: docs/01_o7_complete_report.md 嘅每個關鍵數字 vs 實際腳本輸出
 包含 5 個開放問題 (A/B/C/D/E) 嘅新增聲稱
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import os, re, subprocess
 
 passed, failed = 0, 0
@@ -22,7 +32,7 @@ print("=" * 70)
 print("O7 文檔 vs 數據核對 (含 5 開放問題)")
 print("=" * 70)
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o7_frustration_distribution"
+BASE = _IDCM_REPO + "/open_problems_fresh/o7_frustration_distribution"
 DOC = f"{BASE}/docs/01_o7_complete_report.md"
 
 with open(DOC) as f:

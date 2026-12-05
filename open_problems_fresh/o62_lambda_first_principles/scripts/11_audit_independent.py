@@ -12,6 +12,16 @@ O62 AUDIT 01: 獨立重算 — 從零開始 (唔用任何舊 code)
   7. Y(γ) kernel = 4, rank M = 32
   8. random t 統計
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import json, math
 import numpy as np
 
@@ -31,7 +41,7 @@ def check(name, got, expect, tol, detail=""):
         failed += 1
         print(f"  ❌ {name}: {got:.8f} vs {expect:.8f} (tol {tol}) {detail}")
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0"
+BASE = _IDCM_REPO + ""
 
 # ============ 1. κ 數據 ============
 print("\n[1] κ 數據")

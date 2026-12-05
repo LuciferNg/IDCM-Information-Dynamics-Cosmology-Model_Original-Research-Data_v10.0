@@ -4,6 +4,16 @@
 首次建鏈 (2026-11-04)。四數: L1 / L2 / L3 / audit
 負控制: --selftest 故意破壞輸入，相關閘必須 FAIL
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import os, re, json, sys, glob, subprocess
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -239,7 +249,7 @@ for _p in glob.glob(os.path.join(SCRIPTS, '*.py')):
     if os.path.basename(_p) == SELF:          # 排除自身（本閘含該字串作 pattern）
         continue
     _t = open(_p, encoding='utf-8').read()
-    if '/home/wsl/Projects/IDCM/IDCM-v10.0' in _t:
+    if _IDCM_REPO + '' in _t:
         _ghost.append(os.path.basename(_p))
 chk('A16 腳本零 ghost tree 引用（/home/wsl/Projects/IDCM/IDCM-v10.0）', not _ghost, f'{_ghost[:3]}')
 

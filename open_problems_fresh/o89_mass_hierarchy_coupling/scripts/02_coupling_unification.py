@@ -7,6 +7,16 @@ O89-2: SU(12) → SM Gauge Coupling Unification
 - SU(12) → SU(4)×SU(3) → SU(2)_L×SU(2)_R×SU(3) → SU(2)_L×U(1)_Y×SU(3)_c → SM
 - 比較 M_GUT, M_PS, M_R 下嘅 coupling 值
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 
 import numpy as np
 import json, os
@@ -187,7 +197,7 @@ results = {
     }
 }
 
-out_path = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o89_mass_hierarchy_coupling/data/02_coupling_unification.json'
+out_path = _IDCM_REPO + '/open_problems_fresh/o89_mass_hierarchy_coupling/data/02_coupling_unification.json'
 os.makedirs(os.path.dirname(out_path), exist_ok=True)
 with open(out_path, 'w') as f:
     json.dump(results, f, indent=2, default=str)

@@ -8,11 +8,21 @@ Purpose: O50 upgrade — compare the true CY₃ triple intersection tensor
 Report: nnz counts, rank, sparsity, block structure, any 12×12×12 sub-block
 that could map to d_tensor.
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import subprocess, os, json, sys, numpy as np
 from itertools import permutations
 
 DATA = os.path.join(os.path.dirname(__file__), "..", "data")
-O53_DATA = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o53_cy3_reality/data"
+O53_DATA = _IDCM_REPO + "/open_problems_fresh/o53_cy3_reality/data"
 OLD_DATA = "/home/wsl/Projects/IDCM-Original/ICDM-v6.0--Information-Dynamics-Cosmology-Model/data/cy_search/data"
 
 def main():

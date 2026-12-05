@@ -9,7 +9,7 @@
 
 set -u
 
-BASE="/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare"
+BASE="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)/open_problems_fresh/o5_catalog_compare"
 LOG="$BASE/data/full_rerun_resume_$(date +%Y%m%d_%H%M%S).log"
 mkdir -p "$BASE/data"
 

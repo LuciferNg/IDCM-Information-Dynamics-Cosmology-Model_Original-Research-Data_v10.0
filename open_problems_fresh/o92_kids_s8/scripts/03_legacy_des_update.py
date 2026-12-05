@@ -8,6 +8,16 @@ KiDS-Legacy (2025) 搵到 S8 = 0.815, 同 Planck 0.73σ 一致。
 IDCM 論證: S8 張力 = ΛCDM 系統誤差, 非物理宇宙嘅不一致。
 KiDS-Legacy 嘅進步直接證實呢個論點 — 張力源於分析假設, 唔係新物理。
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import math
 
 PASS = 0
@@ -174,6 +184,6 @@ S8 張力隨分析改善自然消失 → 張力源於 ΛCDM 分析系統誤差, 
 IDCM O76 D_A(z) 幾何同 ΛCDM 喺弱透鏡關鍵紅移差異 14-76%,
 解釋點解 ΛCDM 外推產生虛假張力。
 """
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o92_kids_s8/docs/02_legacy_des_update.md", "w") as f:
+with open(_IDCM_REPO + "/open_problems_fresh/o92_kids_s8/docs/02_legacy_des_update.md", "w") as f:
     f.write(record)
 print("\n  結果已寫入 docs/02_legacy_des_update.md")

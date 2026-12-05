@@ -10,6 +10,16 @@
 5. 星系團真空一致性
 全部 PASS 先可以寫記錄
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import healpy as hp
 import numpy as np
 import math
@@ -28,7 +38,7 @@ passes = []
 
 # ===== T1: 節點間距 (直接由節點 txt 算) =====
 nodes = []
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt") as f:
+with open(_IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt") as f:
     for line in f:
         ra, dec = map(float, line.split())
         nodes.append((ra, dec))
@@ -67,7 +77,7 @@ else:
 print(f"   {'✅' if abs(pred-4.1526)<0.01 else '❌'}")
 
 # ===== T3: 冷斑 HWHM 重算 (獨立 binning: 0.2°) =====
-cache_dir = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
+cache_dir = _IDCM_REPO + "/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
 sc = SkyCoord(ra=nodes[:, 0]*u.deg, dec=nodes[:, 1]*u.deg, frame='icrs')
 gal = sc.galactic
 l_deg, b_deg = gal.l.deg, gal.b.deg
@@ -183,7 +193,7 @@ for f in fails:
     print(f"  {f}")
 print("="*70)
 
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o8_scale_radius/data/verification_result.txt", "w") as f:
+with open(_IDCM_REPO + "/open_problems_fresh/o8_scale_radius/data/verification_result.txt", "w") as f:
     f.write(f"# O8 雙重驗證結果\n")
     f.write(f"# {len(passes)} PASS / {len(fails)} FAIL\n")
     f.write(f"# a = {a_edge:.6f}°, a/2π = {pred:.6f}°\n")

@@ -8,6 +8,16 @@ s=33 = M-pipeline 列, 16 格 (d=奇數 1..31)
 
 目標: 睇佢哋嘅 beat 值有冇形成「光譜」— 等差/等比/特殊間隔
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 from math import pi, sin
 
 N = 44
@@ -32,7 +42,7 @@ for i,j in sorted(s33, key=lambda x: x[0]):
     # 檢查 atlas
     label = ""
     import csv
-    with open('/home/wsl/Projects/IDCM/IDCM-v10.0/beat_periodic_table/data/master_atlas.csv') as f:
+    with open(_IDCM_REPO + '/main_problems/p13_beat_periodic_table/data/master_atlas.csv') as f:
         reader = csv.DictReader(f)
         for r in reader:
             if int(r['n'])==i and int(r['m'])==j and r['label'].strip():

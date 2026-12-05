@@ -10,6 +10,16 @@
 2. 4.17 vs 26.09 比例搜索 (φ 冪/ε/κ/π 組合)
 3. 尺度鏈: 26.09 → 4.17 → 冷斑 FWHM 一致性
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np
 import math
 from collections import defaultdict
@@ -21,7 +31,7 @@ FIB = {0: 0, 1: 1, 2: 1, 3: 2, 4: 3, 5: 5, 6: 8, 7: 13, 8: 21, 9: 34, 10: 55, 11
 
 # ===== 1. 載入節點 =====
 nodes = []
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt") as f:
+with open(_IDCM_REPO + "/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt") as f:
     for line in f:
         ra, dec = map(float, line.split())
         nodes.append((ra, dec))
@@ -161,7 +171,7 @@ print(f"兩者偏差: {abs(r1-r2)/r1*100:.2f}%  (26.09×44 = {edge_len*44:.1f} v
 print(f"即: 26.09 ≈ 360π/44 需要 {(edge_len*44/(360*np.pi)-1)*100:.2f}% 準確")
 
 # 儲存
-with open("/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o8_scale_radius/data/geometry_scale.txt", "w") as f:
+with open(_IDCM_REPO + "/open_problems_fresh/o8_scale_radius/data/geometry_scale.txt", "w") as f:
     f.write(f"# O8 幾何 + 比例搜索\n")
     f.write(f"# edge_len = {edge_len:.6f}°\n")
     f.write(f"# FWHM = {FWHM}° (Vielva R8)\n")

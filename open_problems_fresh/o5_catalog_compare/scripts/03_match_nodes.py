@@ -13,6 +13,16 @@ where f = fraction of sky covered by one node's disc of radius r.
 For r = 5°: f = (1-cos 5°)/2 = 0.0038; P ≈ 1-(1-0.0038)^60 ≈ 0.204.
 So ~20% of random spots would hit by chance — the null is NOT 0!
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 
 import numpy as np
 import json
@@ -20,7 +30,7 @@ import os
 from astropy.coordinates import SkyCoord
 import astropy.units as u
 
-BASE = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o5_catalog_compare'
+BASE = _IDCM_REPO + '/open_problems_fresh/o5_catalog_compare'
 NODES = np.loadtxt(f'{BASE}/../cmb_cold_spot/data/a5_nodes.txt')  # ICRS RA, Dec
 OUTDIR = f'{BASE}/data'
 HIT_RADIUS = 5.0  # degrees

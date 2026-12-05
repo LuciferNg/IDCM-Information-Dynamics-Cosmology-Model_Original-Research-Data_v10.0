@@ -5,6 +5,16 @@ O10 74: 文檔一致性核對 — 所有記錄文檔 vs 權威數值
 讀取所有 O10 記錄文檔, 提取關鍵數值, 同「已驗證權威值」核對,
 輸出不一致清單, 確保零幻覺。
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import re, os, math, json
 
 phi = (1 + 5**0.5) / 2
@@ -33,7 +43,7 @@ PEAKS = {221: 5816, 527: 2579, 815: 2553, 1121: 1246, 1409: 822}
 A_VALS = {2: 0.4434, 3: 0.4389, 5: 0.2143, 7: 0.1414}
 
 # ============ 讀取文檔 ============
-docs_dir = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o10_peak_amplitudes"
+docs_dir = _IDCM_REPO + "/open_problems_fresh/o10_peak_amplitudes"
 docs = ["01_problem_record.md", "02_results.md", "03_deltal2_and_silk.md",
         "04_prime_peaks_and_silk.md", "05_prime_peaks_closure.md", "06_factor_and_phase.md"]
 
