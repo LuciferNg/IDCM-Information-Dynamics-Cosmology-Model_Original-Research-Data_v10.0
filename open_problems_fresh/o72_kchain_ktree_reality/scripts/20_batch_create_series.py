@@ -2,9 +2,19 @@
 """
 批量建立 O76-O87 新 O 系列 (O72 未完成工作移交)
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import os
 
-BASE = os.path.expanduser("~/Projects/IDCM/IDCM-v10.0/open_problems_fresh")
+BASE = _IDCM_REPO + "/open_problems_fresh"
 
 # (編號, slug, 標題, 來源, 前置, 定位, 問題, 優先度)
 SERIES = [

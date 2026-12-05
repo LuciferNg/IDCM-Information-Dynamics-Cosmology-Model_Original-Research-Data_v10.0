@@ -11,6 +11,16 @@ Checks:
   6. d_tensor corr ≈ 0
   7. normal form matrix matches docs
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import json, os, sys, numpy as np
 
 DATA = os.path.join(os.path.dirname(__file__), "..", "data")
@@ -59,7 +69,7 @@ def main():
     check("K[0,0,0] = 4", K[0,0,0] == 4.0, f"({K[0,0,0]})")
 
     # 6. d_tensor corr
-    dt = np.load("/home/wsl/Projects/IDCM/IDCM-v10.0/data/d_tensor_final.npy")
+    dt = np.load(_IDCM_REPO + "/main_problems/p15_early_derivations/data/d_tensor_final.npy")
     K00 = K[0:12, 0:12, 0:12]
     mask = (np.abs(K00.flatten()) > 0) | (np.abs(dt.flatten()) > 0)
     corr = np.corrcoef(K00.flatten()[mask], dt.flatten()[mask])[0,1]

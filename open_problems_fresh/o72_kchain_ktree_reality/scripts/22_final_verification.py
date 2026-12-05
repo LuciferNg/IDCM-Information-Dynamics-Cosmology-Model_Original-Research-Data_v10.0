@@ -7,9 +7,19 @@ O72 session 全鏈驗證 — 所有推導/發現/計算/數值正確性
   [C] 可疑點 #9 嘅 O82 R5 狀態
   [D] 所有關鍵數值
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import os, glob
 
-BASE = os.path.expanduser("~/Projects/IDCM/IDCM-v10.0/open_problems_fresh")
+BASE = _IDCM_REPO + "/open_problems_fresh"
 ok = 0; total = 0
 def check(name, cond, detail=""):
     global ok, total

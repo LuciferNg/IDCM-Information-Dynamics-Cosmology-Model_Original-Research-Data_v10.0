@@ -3,6 +3,16 @@ O82 R5d: 閉合記錄 — 翻譯判決 + O72 收尾通知
 =============================================
 目標: O82 完整閉合判決 + 剩餘缺口清單 + O72 收尾條件更新。
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import os, json
 
 ok = 0; total = 0
@@ -24,9 +34,7 @@ print("=" * 72)
 print("Part 1: Scripts 完整性檢查")
 print("=" * 72)
 
-scripts_dir = os.path.expanduser(
-    "~/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o82_mass_generation/scripts"
-)
+scripts_dir = _IDCM_REPO + "/open_problems_fresh/o82_mass_generation/scripts"
 
 expected_scripts = [
     "01_translation_framework.py",

@@ -6,6 +6,16 @@ The old script 08 did `i-1, j-1, k-1` (double-shift) → WRONG mapping.
 Rebuild K[36³] directly from raw keys (no shift), recompute:
   nnz, rank, d_tensor correlation, kappa_36d_raw comparison.
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import subprocess, os, json, sys, numpy as np
 from itertools import permutations
 
@@ -57,7 +67,7 @@ def main():
                     print(f"  block ({b0//12},{b1//12},{b2//12}): {n} nnz")
 
     # d_tensor correlation (CORRECT: use raw keys, first 12 divisors = K[0:12])
-    dt_path = "/home/wsl/Projects/IDCM/IDCM-v10.0/data/d_tensor_final.npy"
+    dt_path = _IDCM_REPO + "/main_problems/p15_early_derivations/data/d_tensor_final.npy"
     if os.path.exists(dt_path):
         dt = np.load(dt_path)
         print(f"\nd_tensor_final: shape={dt.shape}, rank={np.linalg.matrix_rank(dt.reshape(12,-1))}, nnz={np.count_nonzero(dt)}")

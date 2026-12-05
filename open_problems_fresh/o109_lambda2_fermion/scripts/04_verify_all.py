@@ -149,7 +149,7 @@ check("66 = 6×11", 66 == 6*L_5)  # 6 extra U(1) × rank
 # 7. d_tensor based verification
 # ============================================================
 print("\n## 7. d_tensor computation verification")
-data_dir = _IDCM_REPO + "/data"
+data_dir = _IDCM_REPO + "/main_problems/p15_early_derivations/data"
 d12_path = os.path.join(data_dir, "d_tensor_final.npy")
 if os.path.exists(d12_path):
     d12 = np.load(d12_path)

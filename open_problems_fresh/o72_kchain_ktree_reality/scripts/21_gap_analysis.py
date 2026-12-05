@@ -4,9 +4,19 @@ O72 Gap Analysis: O76-O92 對照 O72 未完成工作 inventory
 目的: 檢查 O72 所有未完成工作 (docs/19) 係咪已被 O76-O92 覆蓋,
       判斷仲有冇需要開新 O 系列。
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import os
 
-BASE = os.path.expanduser("~/Projects/IDCM/IDCM-v10.0/open_problems_fresh")
+BASE = _IDCM_REPO + "/open_problems_fresh"
 
 # O72 未完成工作 inventory (from docs/19)
 inventory = {

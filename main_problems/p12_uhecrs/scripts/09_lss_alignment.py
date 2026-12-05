@@ -128,7 +128,7 @@ print(f"{'='*70}")
 # 檢查有冇本地數據
 import os
 sz_files = []
-for root, dirs, files in os.walk(_IDCM_REPO + ''):
+for root, dirs, files in os.walk(_IDCM_REPO):
     for f in files:
         if 'psz' in f.lower() or 'sz' in f.lower() and f.endswith(('.csv', '.dat', '.fits')):
             sz_files.append(os.path.join(root, f))

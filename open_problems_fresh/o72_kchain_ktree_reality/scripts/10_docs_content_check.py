@@ -10,6 +10,16 @@ O72 docs 內容 vs scripts 數值核對 (防幻覺最終關)
   [4] docs/10: O73 交叉影響 (BBN 72.73, CMB 67.41)
   [5] 所有 docs 檔案存在 + 非空
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np
 import os
 
@@ -21,7 +31,7 @@ def check(name, cond, detail=""):
     ok += cond
     print(f"[{'✅' if cond else '❌'}] {name} {detail}")
 
-docs_dir = os.path.expanduser("~/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o72_kchain_ktree_reality/docs")
+docs_dir = _IDCM_REPO + "/open_problems_fresh/o72_kchain_ktree_reality/docs"
 
 # [1] docs/01 核心數值
 print("=" * 72)

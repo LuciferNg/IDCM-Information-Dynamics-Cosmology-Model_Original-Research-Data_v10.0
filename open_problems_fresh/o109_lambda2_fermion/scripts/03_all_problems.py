@@ -25,7 +25,7 @@ import json, os, sys
 np.set_printoptions(precision=6, suppress=True)
 
 # Load d_tensor
-data_dir = _IDCM_REPO + "/data"
+data_dir = _IDCM_REPO + "/main_problems/p15_early_derivations/data"
 d12 = np.load(os.path.join(data_dir, "d_tensor_final.npy"))  # (12, 12, 12)
 print(f"d_tensor shape: {d12.shape}")
 

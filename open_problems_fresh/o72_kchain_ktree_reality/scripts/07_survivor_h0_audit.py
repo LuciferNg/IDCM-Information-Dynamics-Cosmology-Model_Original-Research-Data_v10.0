@@ -10,6 +10,16 @@ O72 自我質疑 05: 「生存閉合」H₀ 依賴性審計
   2. 如果冇 H₀, 係咪仍然成立?
   3. 如果有 H₀, 係咪用咗特定值 (72.59)?
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np
 
 phi = (1 + np.sqrt(5)) / 2
@@ -21,7 +31,7 @@ print("=" * 72)
 # 用 grep 搵公式來源 (實際核查, 唔靠記憶)
 import subprocess, os
 
-base = os.path.expanduser("~/Projects/IDCM/IDCM-v10.0/open_problems_fresh")
+base = _IDCM_REPO + "/open_problems_fresh"
 
 def grep(pattern, path, maxlines=3):
     """搵 pattern 喺 path 入面嘅行"""

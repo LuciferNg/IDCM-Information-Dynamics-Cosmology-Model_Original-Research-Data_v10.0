@@ -4,9 +4,19 @@ O82 script 02: Lagrangian 整合驗證 (R4) — O80 + O86 對接
 驗證 O80 (W-field Lagrangian) 同 O86 (SM×IDCM×GR Lagrangian)
 係咪已經 cover 咗質量生成所需嘅 Lagrangian 結構。
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import os
 
-BASE = os.path.expanduser("~/Projects/IDCM/IDCM-v10.0/open_problems_fresh")
+BASE = _IDCM_REPO + "/open_problems_fresh"
 
 ok = 0; total = 0
 def check(name, cond, detail=""):
@@ -65,7 +75,7 @@ print("O82 翻譯完整性檢查 (R1-R5)")
 print("=" * 72)
 
 # 檢查 O82 自己嘅 scripts 同 docs
-o82_dir = os.path.expanduser("~/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o82_mass_generation")
+o82_dir = _IDCM_REPO + "/open_problems_fresh/o82_mass_generation"
 scripts = [f for f in os.listdir(os.path.join(o82_dir, "scripts")) if f.endswith(".py")]
 docs = [f for f in os.listdir(os.path.join(o82_dir, "docs")) if f.endswith(".md")]
 

@@ -66,7 +66,7 @@ def main():
                     print(f"  block ({b0//12},{b1//12},{b2//12}): {n} nnz")
 
     # load d_tensor_final.npy
-    dt_path = "/home/wsl/Projects/IDCM/IDCM-v10.0/data/d_tensor_final.npy"
+    dt_path = _IDCM_REPO + "/main_problems/p15_early_derivations/data/d_tensor_final.npy"
     if os.path.exists(dt_path):
         dt = np.load(dt_path)
         print(f"\nd_tensor_final: shape={dt.shape}, rank={np.linalg.matrix_rank(dt.reshape(12,-1))}, nnz={np.count_nonzero(dt)}")

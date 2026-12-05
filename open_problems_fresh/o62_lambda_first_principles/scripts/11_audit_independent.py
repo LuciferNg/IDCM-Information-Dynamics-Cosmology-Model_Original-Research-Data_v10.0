@@ -41,7 +41,7 @@ def check(name, got, expect, tol, detail=""):
         failed += 1
         print(f"  ❌ {name}: {got:.8f} vs {expect:.8f} (tol {tol}) {detail}")
 
-BASE = _IDCM_REPO + ""
+BASE = _IDCM_REPO
 
 # ============ 1. κ 數據 ============
 print("\n[1] κ 數據")
@@ -103,7 +103,7 @@ check("19 = L₅+F₆", 11+8, 19, 0)
 
 # ============ 6. P̂ row-norm corr ============
 print("\n[6] P̂ row-norm")
-P = np.load(f"{BASE}/data/P_fixed_v2.npy")
+P = np.load(f"{BASE}/main_problems/p15_early_derivations/data/P_fixed_v2.npy")
 P_k = P[:36, :]
 row_norms = np.linalg.norm(P_k, axis=1)
 corr = np.corrcoef(row_norms, gamma36)[0,1]

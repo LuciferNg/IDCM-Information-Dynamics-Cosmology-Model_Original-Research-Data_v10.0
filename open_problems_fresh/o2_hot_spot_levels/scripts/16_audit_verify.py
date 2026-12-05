@@ -249,7 +249,7 @@ for _p in glob.glob(os.path.join(SCRIPTS, '*.py')):
     if os.path.basename(_p) == SELF:          # 排除自身（本閘含該字串作 pattern）
         continue
     _t = open(_p, encoding='utf-8').read()
-    if _IDCM_REPO + '' in _t:
+    if ('/home/wsl/Projects/IDCM/IDCM-' + 'v10.0') in _t:
         _ghost.append(os.path.basename(_p))
 chk('A16 腳本零 ghost tree 引用（/home/wsl/Projects/IDCM/IDCM-v10.0）', not _ghost, f'{_ghost[:3]}')
 

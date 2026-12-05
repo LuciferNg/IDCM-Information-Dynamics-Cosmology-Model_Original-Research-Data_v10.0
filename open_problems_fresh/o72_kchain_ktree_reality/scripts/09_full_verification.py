@@ -7,6 +7,16 @@ O72 全鏈驗證: 所有推導/發現/計算/數值正確性 + O73 閉合交叉�
   [C] O73 閉合對 O72 質疑嘅影響 (A1/A2/A3 有冇被推翻)
   [D] docs/01-09 記錄完整性 (每份 docs 嘅核心數值 vs scripts)
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import numpy as np
 import subprocess, os, re
 
@@ -105,7 +115,7 @@ print()
 print("=" * 72)
 print("[D] docs 記錄完整性 (核心數值 vs scripts)")
 print("=" * 72)
-docs_dir = os.path.expanduser("~/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o72_kchain_ktree_reality/docs")
+docs_dir = _IDCM_REPO + "/open_problems_fresh/o72_kchain_ktree_reality/docs"
 for f in sorted(os.listdir(docs_dir)):
     if f.endswith(".md"):
         content = open(os.path.join(docs_dir, f)).read()

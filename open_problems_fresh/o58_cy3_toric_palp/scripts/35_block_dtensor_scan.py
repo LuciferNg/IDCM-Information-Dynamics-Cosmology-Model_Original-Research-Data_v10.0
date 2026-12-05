@@ -5,10 +5,20 @@ Scan ALL 27 consecutive 12×12×12 sub-blocks of true κ vs d_tensor_final.
 Question: is there ANY block with strong correlation (linear OR non-linear)?
 Also try rank-1 / sign / sparsity-pattern comparisons.
 """
+# ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
 import os, json, numpy as np
 
 DATA = os.path.join(os.path.dirname(__file__), "..", "data")
-DT = "/home/wsl/Projects/IDCM/IDCM-v10.0/data/d_tensor_final.npy"
+DT = _IDCM_REPO + "/main_problems/p15_early_derivations/data/d_tensor_final.npy"
 
 def main():
     os.chdir(DATA)
