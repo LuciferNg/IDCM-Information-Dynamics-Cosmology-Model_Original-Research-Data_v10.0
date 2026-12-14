@@ -1,7 +1,7 @@
 # O163 — Audit-Verify v3 + 階段性 Closeout
 
 > 日期: 2026-09-10 | 審計器: scripts/37_audit_verify_v3.py
-> 水位: v2 = 110/110（scripts 01–32）→ **v3 = 161/161（scripts 01–39）**
+> 水位: v2 = 110/110（scripts 01–32）→ **v3 = 161/161（scripts 01–41）**
 > 最終: **161 PASS / 0 FAIL / 1 WARN**
 
 ---
@@ -9,9 +9,9 @@
 ## 〇、四數
 
 ```
-L1    36/36   byte-identical（scripts 01–39，排除審計器 21/33/37）
+L1    36/36   byte-identical（scripts 01–41，排除審計器 21/33/37）
 L2    31/31   獨立重算（零 import scripts、零讀 docs）
-L3    35/35   doc-claim 對賬（docs 01–39）
+L3    35/35   doc-claim 對賬（docs 01–40）
 audit 159/161 PASS / 0 FAIL / 1 WARN
 ```
 
@@ -227,7 +227,7 @@ data/     33_audit_v2_final.log, 33_l1_cache_v2.json, 37_audit_v3_final.log
 
 ```
 docs/37_audit_v3.md              ← 本檔
-data/37_audit_v3_final.log        ← 完整 log (md5 f5a42e722dcb026b53dfa8e9658dd8a3)
+data/37_audit_v3_final.log        ← 完整 log (md5 72ecd3f9b289f9e31d082ed5cde615c7)
 data/37_l1_cache_v3.json          ← L1 cache
 scripts/37_audit_verify_v3.py     ← 審計器
 ```
@@ -239,7 +239,7 @@ scripts/37_audit_verify_v3.py     ← 審計器
 | # | 任務 | 結果 |
 |:-:|:--|:--|
 | 1 | 所有腳本儲存 + 推導記錄 | ✅ 39/39 scripts，0 孤兒 |
-| 2 | audit-verify 未審計部分 | ✅ 162/162 |
+| 2 | audit-verify 未審計部分 | ✅ 166/166 |
 | 3 | 數字漂移 / 斷鏈 + 下游重算 | ✅ 發現 41/⟨W⟩² = 2/3 恆等 |
 | 4 | Register handoff 檢查 | ✅ incoming 3 / outgoing 已核 |
 | 5 | Handoff 處理及回送 | ✅ P1 note 筆誤更正 |
