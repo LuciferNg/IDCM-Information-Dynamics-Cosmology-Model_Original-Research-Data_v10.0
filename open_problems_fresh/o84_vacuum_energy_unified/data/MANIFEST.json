@@ -2,15 +2,15 @@
   "o": "O84",
   "title": "真空能統一 (90/88/283.0821) + renormalization",
   "status": "closed",
-  "generated_utc": "2026-10-08T13:07:07+00:00",
+  "generated_utc": "2026-12-17T06:52:40+00:00",
   "generator": "closeout T6 inline (excludes data/MANIFEST.json itself by design)",
   "verified": "scripts 01-05 = 99/99 PASS (18+7+40+21+13)",
-  "file_count": 21,
+  "file_count": 22,
   "files": [
     {
       "path": "01_problem_record.md",
-      "sha256": "7f19005f041e8a7b492de407400662e51d59a80b5e3852ddb6967a3537ef56c6",
-      "bytes": 11820,
+      "sha256": "d5ac7e13cc62ed0559eac9c57fe05e90a233096f1011645cf1a583d17485ccbc",
+      "bytes": 14008,
       "role": "problem_record (root 正本; §一-§八)"
     },
     {
@@ -21,8 +21,8 @@
     },
     {
       "path": "final_result.md",
-      "sha256": "ca075ef2d574bfd1f8439f0299c49068170535436353dbaf82e83a4491525bb6",
-      "bytes": 1699,
+      "sha256": "89b2fce8ebe898e00f9986a910dc3b8fe4dacee63c5fdad09b5fb75964cbf180",
+      "bytes": 1700,
       "role": "最終結論摘要 (RESULT_TEMPLATE)"
     },
     {
@@ -132,6 +132,12 @@
       "sha256": "e8a770bdeae1078c6db46fa1ca007a21b097301ba0fabba0540a6d1522658a4c",
       "bytes": 2560,
       "role": "scripts/05 log (13/13)"
+    },
+    {
+      "path": "README.md",
+      "sha256": "80ef038a847be592a5db65d7b0e0c838e565249c2b44c8987bd8a50a993ab027",
+      "bytes": 1748,
+      "role": "role-based 檔案導航 (phonebook) + state: closed"
     }
   ]
 }

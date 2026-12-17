@@ -180,3 +180,32 @@ L3 (Physical):        Λ_eff = V_Λ/M_Pl², Ω_Λ = ⟨W⟩²/Σγ = 61.5/90 = 0
 > **跨 thread 來源**：O240 鏈（thread 103676: `20261008_143117_abc8416c` → `20261008_152726_b7812c` → `20261008_193353_32e67a`）
 > 以 append-only 寫入 SESSION_START 共 5 節通知；本 O 於 §六 逐項獨立重驗（R1 21/21 + R2 13/13）。
 > **寫入者全集** = 上述 4 session + O240 鏈（僅 patch SESSION_START）；其餘 136 session 只係歷史長 session 提及（噪音），無任何 O84 寫入。
+
+## 十、污染事件與還原時序 (2026-12-17 四件套檢查, append-only)
+
+> 本節由 2026-12-17 檢查寫入；§一–§九 原文不動。
+
+### 事件時序（HKT）
+
+| # | 時間 | 事件 | 證據 |
+|:-:|:-----|:-----|:-----|
+| 1 | 2026-10-08 21:0x | 本 O closeout 完成（commit `249dc63`，99/99 PASS） | §六–§九 |
+| 2 | 2026-10-15 23:34:45 | 全 repo 路徑修復（195 檔，commit `13de03d5`）令 root/docs mtime 變；**內容 = HEAD 不變** | sha 未變 |
+| 3 | 2026-10-24 05:10:33 | `final_result.md` 迭代史加後移除（`a15aa9f6` → `ed168ec2`）；現 1700 B 無迭代史殘留 | git log |
+| 4 | **2026-12-05 21:02:32** | ⚠️ **污染事件**：`SESSION_START.md` → **415 B**、`docs/01_problem_record.md` → **951 B**（scaffold：「🔴 已註冊 — 待攻堅」） | autosave 快照 fp `f3dfb488…` / `fp94be45…`（mtime 12-05 21:02:32） |
+| 5 | 2026-12-17 13:50:36 | 第二次截斷嘗試（快照重存，內容仍 scaffold） | autosave ts `20261217_135036` |
+| 6 | **2026-12-17 13:52:02** | ✅ **還原**：寫回完整版 SESSION_START **8091 B**、docs/01 **5334 B**（= git HEAD） | autosave ts `20261217_135202`；disk sha = HEAD sha |
+| 7 | 2026-12-17 14:45 | 本次檢查：四件套 4/4 = git HEAD，零污染殘留；全目錄 = HEAD | `git status` 空 |
+
+### autosave 判定（唔用於還原，理由）
+
+`usercustomize.py` 只快照「**將被截斷嘅舊內容**」。O84 喺 autosave 只有 4 個快照
+（2× `SESSION_START.md` 415 B、2× `01_problem_record.md` 951 B）——**全部係 scaffold（污染版）**。
+⟹ 用 autosave 還原 = 還原到污染版，**禁止**。正確版本喺 **git HEAD**（`git show HEAD:<path>`），
+已於 12-17 13:52:02 由外部操作寫回（非 Hermes session：state.db 該窗口零寫入記錄）。
+
+### 全 repo 規模（只記錄，不處理他 O）
+
+同一批次 13:50–13:52 產生 **46 個 autosave 快照**（20 `SESSION_START.md` + 18 `01_problem_record.md` + 8 JSON），
+屬全 repo 級批量覆蓋／還原事件。**冇污染入 git**：12-05 ~ 12-17 全部 commit 為正常研究提交。
+其他 O 之狀態屬他人範圍，本 O 不檢查、不修改。
