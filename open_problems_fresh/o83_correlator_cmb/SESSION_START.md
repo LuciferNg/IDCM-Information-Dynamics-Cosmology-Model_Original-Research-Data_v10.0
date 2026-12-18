@@ -1,5 +1,18 @@
 # O83 — SESSION START
 
+<!-- registry
+pid:     O83
+title:   Correlator ⟨φφ⟩ ↔ C_ℓ（propagator → CMB 角功率譜）
+state:   partial
+verdict: partial
+flags:   -
+owner:   O83
+created: 2026-08-27
+updated: 2026-12-18
+prereq:  O72, O80, O76
+source:  O72 Q5 移交 (docs/17, 18)
+-->
+
 > **Session**: 2026-08-25 (由 O72 移交)
 > **狀態**: 🔴 已註冊 — 待攻堅
 
@@ -106,4 +119,101 @@ docs/01_problem_record.md     — 10-15 覆蓋事件物證 (811 bytes, 不改)
 cd .../o83_correlator_cmb
 for s in scripts/0[1-7]*.py; do /usr/bin/python3 "$s"; done   # 129 實質 check
 /usr/bin/python3 scripts/08_audit.py                          # 審計 18 項
+```
+
+---
+
+## ★ 2026-12-18 FORMAT 合約補齊（append-only，上方原文不動）
+
+> 依 `_templates/FORMAT.md` §四：`SESSION_START.md` 固定五節。本檔原有「定位／交接點／相關資源」
+> （08-25 原文）+ 10-02 路徑衛生 + 10-23 審計狀態；**缺五節合約結構**。本節補齊，上方零改動。
+
+### 一、接手起點
+
+```
+狀態: 🟡 partial (register state=partial, verdict=partial)
+上一 session 停於: 2026-10-23 20:17（第三輪 O253 β 層 H1–H5 回應完成並發還）
+其後只發生: 10-24 final_result 迭代史移除(全樹)、11-05 P4 回執、11-07 P3 六條 REPLY、
+            12-05 污染、12-17 復原、12-17 O78 傳入預言
+⟹ 本 O 推導層最後動作 = 10-23 三輪；症狀: 兩檔（root 01 / 本檔）停留在 13:2x 審計時刻
+```
+
+### 二、先做嘅第一步
+
+```bash
+cd .../o83_correlator_cmb
+/usr/bin/python3 scripts/07_file_verifier.py     # 期望 89/89 PASS（含 08–13 exit code）
+/usr/bin/python3 scripts/08_audit.py             # 審計 20 項 (慢: sympy 約 131s)
+/usr/bin/python3 scripts/12_absolute_normalization.py   # A5/A6，需 Planck PR3 譜
+```
+接續工作（按阻塞程度排序）：
+```
+1. 🔴 A5 絕對標度 — 兩阻塞: (i) RMS 觀測量未定義 (ii) 全 ℓ 包絡缺失
+   ⟹ 需 P3/high-l-tail-transfer 傳輸函數（已發還, 未接）
+2. 🟡 A6 度量因子 ℓ(ℓ+1)/2π 結構來源（級聯作用於 D_ℓ 而非 C_ℓ 之理由）
+3. 🟡 A1 母函數 a_k={Z₂,N_gen,B} 第一性（k≤3 限制在峯數，非物理上限）
+4. 🟡 A3′ 44 奇模（observer sector）觀測通道
+5. 🟡 A2 峯位公式族盲掃（振幅族已掃完）
+```
+
+### 三、已知陷阱（唔好重蹈）
+
+```
+① 度量 D_ℓ vs C_ℓ：級聯 4/9 級只吻合 **D_ℓ binned 比**(1.85%)，對 C_ℓ 比差 7.17×
+   ⟹ 任何振幅比較必先聲明度規，否則 7× 級系統錯
+② ε⁵/8 = 1.1007e-5 只在 **14.57° 平滑**下等於 Planck；Planck 全天空 RMS = 4.0645e-5
+   ⟹ 唔准用「Planck RMS ≈ 1.1e-5」做絕對標度（屬平滑約定擬合）
+③ register note 硬截斷 200 字 ⟹ 長 note 必拆 2–3 條（10-23 已中招三次）
+④ 子晶格權重 W_A=W_B=22 恆 1/2 ⟹ 88-site 唔可能生成振幅比（此路已封，勿重推）
+⑤ Niven：cos(kπ/88) 有理僅 k∈{0,44,88} ⟹ γ/ω/sin/cos 算子族永久排除（勿再掃）
+⑥ 7 峰 + O48 Lorentz γ=49.5 承載方差不足（ε 側 −73%／Planck 側 +2.7×）
+   ⟹ 純離散譜定唔到絕對高度，必須全 ℓ 包絡
+```
+
+### 四、關鍵數字（已確立值 + 出處）
+
+```
+ε = φ⁻¹/4 = 0.1545084972                      docs/02；P4 閉合
+Σγ: 44-site 90 / 88-site 偶90 奇88 總178=2F₁₁  docs/02（sympy 精確）
+G_n(0) = 1/(2ω_n) ≡ 1/(4 sin(nπ/88))          代數恆等
+ℓ_m = 220 / 537 / 810 / 1014 / 1121 / 1340 / 1412   P3/O9（峰位, RMS 0.84% 權威）
+A_m 級聯 = 1, 4/9, 18/41, 9/49, 3/14, 16/121, 1/7    D_ℓ 比（見陷阱①）
+母函數: b_k = B·a_k − F₅ (B=4,F₅=5)；a_k = 2,3,4 = {Z₂,N_gen,B}
+盲掃 q_obs = 1/243,360 = 0.00041%（振幅族）
+熱佔據 n_B < 10^(−3.7×10⁹)；T_crit/T_CMB = 1.86×10¹⁹
+λ_sync = L_ring/88 = πR_world/44 = 294.8770 Mpc ⟹ ℓ_sync = 44 = N_d
+β* = B/E_J = 4/123（維里, 無量綱）；β_CMB = 6.592678e−30 (1/eV)；兩者唔同層
+Z(β) 域 Re β>0；極點 β = 2πik/ω_n；44 模 ⟹ 無熱力學極限/無相變
+```
+
+### 五、交接 / 依賴
+
+**傳入（3 條，register 顯示待承接 2）**
+| 來源 | ts | 內容 | 處置 |
+|:--|:--|:--|:--|
+| O253 | 10-23 18:47 | β 層 H1–H5 | ✅ 已承接：`docs/07`（裁決留 O253）|
+| P4 | 11-05 10:24 | 回執：ε⁵/8 判定成立並全文落實 | ✅ 已承接（本節 §三②引用其 14.5669° 結論）|
+| **O78** | 12-17 13:32 | 可證偽預言 C_ℓ 奇偶功率比 = Σγ_odd/Σγ_even = 88/90 = 0.97778（奇少 2.2222%）| 🟡 **已實測，見下** |
+
+**O78 預言實測（2026-12-18，Planck PR3 full TT，Var(D_ℓ)=2D_ℓ²/(2ℓ+1)+err²）**
+```
+範圍 ℓ=2..2507 :  R_obs = 1.00005 ± 0.00627   vs 0.97778  →  +2.28% = **+3.55σ**
+範圍 ℓ≥30      :  R_obs = 0.99820 ± 0.00615                →  +3.32σ
+範圍 ℓ=2..1412 :  R_obs = 0.99877 ± 0.00685                →  +3.06σ
+⟹ 觀測譜實質宇稱對稱 (R=1.000)；IDCM 44/45 預言呈 3.1–3.6σ 張力，方向相反
+⟹ 未達 5σ 判死門檻 ⟹ 記 🟡 張力, 需 O78 澄清 R 之 ℓ 定義域與 88/90 → ℓ 對映
+```
+
+**傳出（15 條，全數送達）**：P3×6、O9×4、P4×1、O10×1、P3/high-l-tail-transfer×1、O253×2
+- P3 11-07 REPLY 六條：H1–H6 全數已修（ℓ_sync 標籤、T_CMB 0.01%、高ℓ尾已閉環、2N_d/T_CMB 剩餘位置）
+
+**修正本檔上方陳舊數字（原文不動，以本行為準）**
+```
+檔案清單 缺項 ⟹ 補: docs/04_current_gaps.md、docs/05、docs/06、docs/07、
+                    scripts/09_w_n_structural.py ~ scripts/13_beta_layer_handoff.py
+「docs/02_derivation_record.md 8752 bytes」→ 實際 11,226 B（10-23 加了更正附註）
+「docs/03_audit_report.md 18 項」          → 實際 20 項（🟢13 🔴7）
+重跑指令「for s in scripts/0[1-7]*.py # 129 實質 check」
+  → 現行: scripts/01–13；07_file_verifier 89/89；08_audit 20 項
+狀態: 上方 body「🔴 已註冊 — 待攻堅」= 08-25 骨架物證；現行 🟡 partial
 ```
