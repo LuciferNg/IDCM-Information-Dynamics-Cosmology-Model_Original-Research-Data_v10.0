@@ -91,6 +91,11 @@ UHECR (E_GZK = hc/(L_P·φ⁴⁴)) + LRD 輻射 (1.54 M☉/yr/核) 持續放走�
 | 23 | 23_uhacr_auger.py | P9/P11 UHECR 返池簽名: Auger 對比 | 4/4 | docs/20 |
 | 24 | 24_negentropy_supply.py | ★低熵物質供應: 熵論重構 (Landauer 對偶) | 6/6 | docs/21 |
 | 25 | 25_doc_crosscheck3.py | ★全文檔獨立核對 (閉合程序: docs/01-21 由零重算) | 66/66 | 全 docs |
+| 26 | 26_gaia_dr4_wd_density.py | P15: Gaia DR4 100 pc WD 密度實測 (purity 反推 45.1%, 需 WD 分類) | 6/6 | docs/22 |
+| 27 | 27_capacity_identity.py | ★速度-容量恆等三層化 (L1 整圈精確 / L2 容量≡週轉速度積分 dev 0.0016% / L3 逐點否證) | 9/9 | docs/23 |
+| 28 | 28_node_uhacr_source.py | ★P9/P11 節點級源模型: 88源 mapping 否證 (58.7× vs 3.17×), 反推 N=1.32e7 | 8/8 | docs/24 |
+| 29 | 29_wd_sample_composition.py | ★P15 修正: 樣本 M dwarf 主導 (purity 45.1% 撤回); 藍端下限 n_WD≥1.84e-3 + 冷 WD 估値 4.59e-3 (96% Holberg) | 5/5 | docs/22 |
+| 30 | 30_devour_and_gzk.py | t_devour 診斷 (6 形式無身份) + P9 GZK 有效源數 (N_eff=155, 張力加劇 42.1×) | 4/4 | docs/25 |
 
 ### 事件時間線 (2026-09-12 → 09-13)
 
@@ -125,6 +130,19 @@ O95 (N_d=44) → O140 (FSR) → O159 (176-Laplacian D-D 腔) → O161 (離散 No
 - ⚠️ script 02 初版 0-indexed 奇偶對調 (Σ_even/odd 互換) → 修正後 28/28 (check 自身 bug)
 - ⚠️ script 06 初版 8 個 string-vs-numeric 假 FAIL → 修正後 58/58 (check 自身 bug)
 - ⚠️ script 25 初版 2 個 audit 自身 bug (M_Pl/R_H/L_P 輸入近似 dev 0.008% > tol 5e-5; L₆ check 誤寫 Lucas 前六項和) → 修正後 66/66 (check 自身 bug)
+
+**更正記錄 (2026-12-05, append-only — O121 handoff 處理)**:
+- ⚠️ **P8 表項/§7 行 63 之「冇奇點 → 冇 Hawking 蒸發」係錯嘅推論**:
+  Hawking 輻射只需視界, 唔需要奇點 (Hayward 正則黑洞亦有 Hawking 蒸發).
+  標準公式 T_H = ħc³/8πGk_BM, t_evap = 5120πG²M³/ħc⁴ **仍然適用** (O121 docs/04 8/8);
+  M ≥ 10⁹ M☉ → t_evap ≥ 10⁹⁴ yr ≫ 宇宙年齡 ⟹ 觀測預言「冇 γ 爆簽名」**不變**,
+  只係機制由「唔蒸發」改為「蒸發時標極長」. 已修正 docs/06 §1+P8、docs/10 §A、docs/17 P8.
+  原句保留 (本節上方表格行 63 原文不動) — 以本更正為準.
+- ⚠️ **UHECR 體積定義域錯配 (O121 handoff #2)**: script 01 原用 Hubble 體積
+  2.95e11 Mpc³ 乘 comoving emissivity 5e44 erg/Mpc³/yr → 低估 40.7×.
+  改用 comoving 1.2e13 → M_uhecr 82.5 → 3357 M☉/yr (0.499× 應變消耗率);
+  判詞由「次要通道」改「主通道之一」— 與 O175 D3 閉合一致. 詳 docs/01 §8.
+  受影響 scripts/01-05 已重跑全 PASS.
 
 ## 四、判準
 

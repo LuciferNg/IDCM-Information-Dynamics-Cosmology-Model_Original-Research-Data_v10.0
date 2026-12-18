@@ -1,7 +1,7 @@
 # O54 — 宇宙反物質豐度：反物質去咗邊？
 
 > **創建日期**: 2026-08-22
-> **狀態**: 🟢 **完整閉合 (28 檢查 121/121 PASS) — 6 sympy 數學驗證 + 10 結構推導 + 12 深入閉合。★反物質定義: 物質=差頻(拍頻投影), 反物質=和頻(同一乘積對偶分量); W-field 複數化 φ₂=和頻通道 (U(1) 荷±1); CY₃ (1,2) forms=反物質 (荷−1, S⁻); 對產生=2ħ·max(ω) 三步投影; 差額符號=δ_CKM 66.40°>0 ⟹ 差頻優先投影; ★F_proj=17=kernel 模式數=Nd−n*=44−27, m_p=17×M₀×ω_max×(1−1.1%); ★輕子質量閉合: m_e=M₀×γ₁×L₆/F₅=0.5118 (0.16%), m_μ=M₀×γ₇×(Nd−E_proj)=105.79 (0.13%), m_τ=M₀×γ₂₀×(Nd−L₄)=1770.9 (0.34%); ★正電子 CR 譜接駁: f_W=0.04·E^0.258, χ²/dof=1.4, W-field 共振 E_res=47.6MeV + CR boost; ★O53 A1/A2: c_f=SM電荷矩陣, 1/3量子化=3代; J*=I₃⊗J₁₂ 3代等權. ⚠️撤回 n_B̄=0 over-claim. docs/01-06.
+> **狀態**: 🟢 **已閉合 (28 檢查 123/123 PASS) — 6 sympy 數學驗證 + 10 結構推導 + 12 深入閉合。★反物質定義: 物質=差頻(拍頻投影), 反物質=和頻(同一乘積對偶分量); W-field 複數化 φ₂=和頻通道 (U(1) 荷±1); CY₃ (1,2) forms=反物質 (荷−1, S⁻); 對產生=2ħ·max(ω) 三步投影; 差額符號=δ_CKM 66.40°>0 ⟹ 差頻優先投影; ★F_proj=17=kernel 模式數=Nd−n*=44−27, m_p=17×M₀×ω_max×(1−1.1%); ★輕子質量閉合: m_e=M₀×γ₁×L₆/F₅=0.5118 (0.16%), m_μ=M₀×γ₇×(Nd−E_proj)=105.79 (0.13%), m_τ=M₀×γ₂₀×(Nd−L₄)=1770.8 (0.34%); ★正電子 CR 譜接駁: f_W=0.04·E^0.258, χ²/dof=1.4, W-field 共振 E_res=47.6MeV + CR boost; ★O53 A1/A2: c_f=SM電荷矩陣, 1/3量子化=3代; J*=I₃⊗J₁₂ 3代等權. 舊 n_B̄=0 over-claim 已推翻, 見 docs/02. docs/01-06.
 > **來源**: 調律者要求「開新O系列，研究宇宙的反物質豐度」+ 「先將以上所有推導以數學驗證過，然後再推導所有剩下項目」
 > **前置**: O13 (n/p = γ₇/γ₂₀ 機制) 🟢 + bbn/ (η_B 結構公式) 🟢 + O34 (88-site 奇偶分解) 🟢 + O37 (W-field Lagrangian) 🟢 + O53 (CY₃ 36,98) 🟢
 > **交接**: 見 SESSION_START.md
@@ -146,3 +146,78 @@ o54_antimatter_abundance/
 *框架：IDCM v10.0 (共震點宇宙學)*
 *狀態：🔴 未開始*
 *日期：2026-08-22*
+
+
+---
+
+## §水位 檔案閉合水位（2026-12-05 全鏈審計）
+
+| # | 檔案 | 上次檔案更新 (mtime) | 上次 closed-out | 已驗範圍 | 狀態 |
+|:-:|:-----|:---------------------|:----------------|:---------|:-----|
+| 1 | `scripts/01_kchain_mode_symmetry.py` | 2026-08-22 15:22 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 2 | `scripts/02_projection_kernel.py` | 2026-08-22 15:24 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 3 | `scripts/03_cp_phase_relation.py` | 2026-08-22 15:26 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 4 | `scripts/04_annihilation_cosmic_rays.py` | 2026-08-22 15:27 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 5 | `scripts/05_local_antiprojection.py` | 2026-08-22 15:38 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 6 | `scripts/06_antiparticle_origin.py` | 2026-09-24 09:41 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 7 | `scripts/07_beat_sum_frequency.py` | 2026-08-22 15:45 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 8 | `scripts/08_wfield_second_quantization.py` | 2026-08-22 15:46 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 9 | `scripts/09_cy3_charge_spinor.py` | 2026-08-22 15:48 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 10 | `scripts/10_ckm_cp_sign.py` | 2026-08-22 15:48 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 11 | `scripts/11_verify_kchain_spectrum.py` | 2026-08-22 15:58 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 12 | `scripts/12_verify_projection_kernel.py` | 2026-08-22 16:02 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 13 | `scripts/13_verify_beat_identity.py` | 2026-08-22 16:05 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 14 | `scripts/14_verify_wfield.py` | 2026-08-22 16:05 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 15 | `scripts/15_verify_cy3_charge.py` | 2026-08-22 16:07 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 16 | `scripts/16_verify_ckm_jcp.py` | 2026-08-22 16:10 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 17 | `scripts/17_positron_pair_production.py` | 2026-08-22 16:11 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 18 | `scripts/18_pair_production_mapping.py` | 2026-08-22 16:12 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 19 | `scripts/19_charge_pairing_proof.py` | 2026-08-22 16:13 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 20 | `scripts/20_sign_asymmetry.py` | 2026-08-22 16:13 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 21 | `scripts/21_positron_channel_quantitative.py` | 2026-12-05 23:51 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 22 | `scripts/22_cy3_projection_factor.py` | 2026-08-22 16:21 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 23 | `scripts/23_90_8_pairing.py` | 2026-08-22 16:21 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 24 | `scripts/24_electron_mass.py` | 2026-08-22 17:18 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 25 | `scripts/25_lepton_mass_hierarchy.py` | 2026-08-22 17:19 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 26 | `scripts/26_positron_spectrum_fit.py` | 2026-08-22 17:21 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 27 | `scripts/27_cr_spectrum_connection.py` | 2026-08-23 11:13 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 28 | `scripts/28_o53_a1_a2_closure.py` | 2026-08-23 11:20 | 2026-12-05 | 全文 | ✅ 已驗 (L1 exit 0, 兩跑 identical) |
+| 29 | `scripts/99_verify.py` | 2026-12-05 23:52 | 2026-12-05 | 全文 | ✅ 已驗 (123/123 PASS) |
+| 30 | `scripts/l1_reproducibility.py` | 2026-12-05 23:48 | 2026-12-05 | 全文 | ✅ 已驗 (runner, 29/29) |
+| 31 | `scripts/l2_independent_verify.py` | 2026-12-06 00:08 | 2026-12-05 | 全文 | ✅ 已驗 (27/27 PASS) |
+| 32 | `scripts/l3_doc_crosscheck.py` | 2026-12-06 00:04 | 2026-12-05 | 全文 | ✅ 已驗 (30/30 PASS, 負控制 6/6) |
+| 33 | `scripts/audit_p9_handoff.py` | 2026-12-06 00:09 | 2026-12-05 | 全文 | ✅ 已驗 (12/12 PASS) |
+| 34 | `docs/01_summary.md` | 2026-12-06 00:02 | 2026-12-05 | 全文 | ✅ 已驗 (L3 交叉核) |
+| 35 | `docs/02_correction_antimatter_exists.md` | 2026-10-15 23:34 | 2026-12-05 | 全文 | ✅ 已驗 (L3 交叉核) |
+| 36 | `docs/03_antimatter_definition.md` | 2026-10-15 23:34 | 2026-12-05 | 全文 | ✅ 已驗 (L3 交叉核) |
+| 37 | `docs/04_positron_cr_connection.md` | 2026-10-15 23:34 | 2026-12-05 | 全文 | ✅ 已驗 (L3 交叉核) |
+| 38 | `docs/05_lepton_mass_hierarchy.md` | 2026-10-15 23:34 | 2026-12-05 | 全文 | ✅ 已驗 (L3 交叉核) |
+| 39 | `docs/06_o53_a1_a2_closure.md` | 2026-10-15 23:34 | 2026-12-05 | 全文 | ✅ 已驗 (L3 交叉核) |
+| 40 | `docs/07_open_problems_inventory.md` | 2026-12-06 00:11 | 2026-12-05 | 全文 | ✅ 已驗 (L3 交叉核) |
+| 41 | `01_problem_record.md` | 2026-12-06 00:07 | 2026-12-05 | 全文 | ✅ 已驗 (fourdoc_sync: closed) |
+| 42 | `SESSION_START.md` | 2026-12-06 00:08 | 2026-12-05 | 全文 | ✅ 已驗 (fourdoc_sync: closed) |
+| 43 | `README.md` | 2026-12-06 00:06 | 2026-12-05 | 全文 | ✅ 已驗 (fourdoc_sync: closed) |
+| 44 | `final_result.md` | 2026-12-06 00:06 | 2026-12-05 | 全文 | ✅ 已驗 (fourdoc_sync: closed) |
+
+### 四數（2026-12-05）
+
+| 層 | 結果 |
+|:--|:--|
+| **L1 原樣重現** | **29/29 PASS**（逐支 exit 0，兩跑 byte-identical） |
+| **L2 獨立重推導** | **27/27 PASS**（9 條 IDENTITIES 差 = 0） |
+| **L3 文檔交叉核** | **30/30 PASS**（負控制 6/6 正確 FAIL） |
+| **綜合 verifier** | **123/123 PASS** |
+| **P9 handoff 驗證** | **12/12 PASS** |
+| register 未回執 | `set()`（空集） |
+| 斷鏈 | 0（doc_ref_number_sweep） |
+
+### 本輪處置
+
+| 項 | 動作 |
+|:--|:--|
+| `scripts/21` | 標 `status: SUPERSEDED`（原斷言基於「模式能量=正電子能量」，上限 0.95 GeV vs AMS-02 500 GeV）；`99_verify` 相應改 3 條檢查 |
+| `docs/01_summary.md` | Σγ_even/Σγ_odd 44/46 → 90/88（原值係 44-site `γ[::2]` 誤用）+ 檔頭後續修正塊 |
+| `01_problem_record.md` | m_τ 1770.9 → 1770.8（漂移修正） |
+| `SESSION_START.md` | 狀態行加可辨識詞 + 3 個斷鏈修正（src/ 路徑、l2/l3 加 scripts/ 前綴） |
+| 新增 | `README.md`、`final_result.md`、`docs/07_open_problems_inventory.md`、`scripts/l1/l2/l3`、`scripts/audit_p9_handoff.py` |
+| 開放問題 | 統一權威表 → `docs/07_open_problems_inventory.md`（OA/OB/OC 三類 + 舊清單對照） |

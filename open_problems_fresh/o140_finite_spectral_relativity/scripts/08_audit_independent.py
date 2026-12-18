@@ -149,9 +149,10 @@ check("r_d=πR_world/88·420/421≈147.0", abs(RD - 147.0)/147.0 < 1e-2,
 # 讀回 JSON
 with open(os.path.join(ROOT, 'data/observational_tests.json')) as f:
     obs = json.load(f)
-check("JSON: chi2_fsr=2006.8", abs(obs['chi2_fsr']-2006.8) < 0.1, f"χ²={obs['chi2_fsr']}")
+check("JSON: chi2_fsr=2077.5 (分支A 窗律+O76α; 舊式 2006.8)", abs(obs['chi2_fsr']-2077.5) < 0.1, f"χ²={obs['chi2_fsr']}")
+check("JSON: chi2_fsrB=2165.4 (分支B 窗律+α=0)", abs(obs['chi2_fsrB']-2165.4) < 0.2, f"χ²={obs['chi2_fsrB']}")
 check("JSON: chi2_lcdm=2002.1", abs(obs['chi2_lcdm']-2002.1) < 0.1, f"χ²={obs['chi2_lcdm']}")
-check("JSON: desi=12.82", abs(obs['chi2_desi']-12.82) < 0.02, f"χ²={obs['chi2_desi']}")
+check("JSON: desi=3.15 (O169 窗律; 舊式 12.82)", abs(obs['chi2_desi']-3.15) < 0.02, f"χ²={obs['chi2_desi']}")
 check("JSON: z离散 rms=0.2418", abs(obs['z_discrete_rms']-0.2418) < 0.01,
       f"rms={obs['z_discrete_rms']}")
 

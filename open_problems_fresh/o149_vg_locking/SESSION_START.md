@@ -150,4 +150,30 @@ CKM/PMNS 混合角能否由 K_Chain 色散結構**先驗鎖定**（群速度身�
 - **但係機制必然**（細角 ⟹ 細分子），唔係選擇規則
 - 排除兩個假信號：分母 d≥14（10/11）同 mean≈22（8/11）都係「大 d」嘅數學後果
 - 統一規則族 A/B/C 全部唔覆蓋 ⟹ 確認搜索產物
-- ★ 問題重新定義：譜幾何唔約束分母 ⟹ 需 K_chain 動力學（躍遷振幅/頂點守恆）
+- ★ 問題重新定義：譜幾何唔約束分母 ⟹ 需 K_chain 動力學（躍遷振幅／頂點守恆）
+
+---
+
+## 收尾（2026-12-15，八步流程）
+
+**① 腳本歸檔**：18/18 正典支（`01`–`16`、`18`、`99`）全在 `scripts/`；清冊 `docs/02_scripts_manifest.md`。全支自寫 `data/log_<NN>.txt`（18/18，無 Traceback）。`99` 為 doc-only（設計）。
+
+**② audit-verify**：新增 `scripts/17_audit_verify.py`（A1–A12 判據）→ `data/17_audit_verify.json`；報告 `docs/03_audit_report.md`。
+
+**③ 數字無漂移**：16 支 json 全量重跑，md5 逐字節相同（零漂移）；docs ↔ data 常數機核（A9/A10）。
+
+**④ incoming handoff**：1 條 — O137（2026-11-06）CKM/PMNS 剩餘項。
+
+**⑤ handoff 處理**（`scripts/18`）：
+- (a) Wolfenstein A → ✅ 已覆蓋（0.267σ）
+- (a) CKM δ_CP → 🔴 **範疇 no-go**（實數幅度譜不能生成么正相位）
+- (b) ν flavor↔mass → ❌ 超本 O 範圍（質量譜）
+- (c) Jarlskog 符號 → ✅ J_PMNS < 0 < J_CKM，與 O123 相容
+
+**⑥ 交付後審計**：全鏈 + 審計重跑，見 `docs/03`。
+
+**⑦ 四件套**：README / 01_problem_record / SESSION_START / final_result 已同步 **18/18**。
+
+**⑧ 殘留**：KR1–KR3（🟡）、MS1/DC1（🔴）、VD1（→O259）、NV1（→O137）。
+
+**L1 水位：18 / 18**

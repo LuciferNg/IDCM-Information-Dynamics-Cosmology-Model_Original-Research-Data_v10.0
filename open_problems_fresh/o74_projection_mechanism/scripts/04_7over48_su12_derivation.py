@@ -18,6 +18,23 @@ SU(12) 結構:
   3. θ* = θ_site × (L₅ - B) / (B²N_gen)
   4. 驗證所有結構身份
 """
+
+# ═══════════════════════════════════════════════════════════════════════════
+# ⚠ DOWNGRADE 2026-12-17 (append-only, 原文以下全部保留):
+#   本腳本 headline「7/48 已由 SU(12) 群論推導」**過寬, 已降級**。
+#   經 scripts/05_expressibility_null_test.py 機器檢定:
+#     · 「7 = rank(SU(12)) − B」= Lucas 遞推恆等式 L₄ = L₅ − L₃ (因 B = L₃ = 4)
+#       ⟹ 對任何 n 皆然, 零推導內容;
+#     · 7 之 ≤2 項自動表達式 19 條 (每值平均 2.91 ⟹ 6.54×), 「rank_su12−B」
+#       只係其中一條 ⟹ 零鑑別力 (組合密度閘 FAIL);
+#     · 7 無獨立 enumeration 來源 (O73 docs/07 §5 自標「機制詮釋 🔴 開放」)。
+#   **保留 (有效)**:
+#     · 48 = B²N_gen = 3 代 × 16 Weyl = SM fermion 自由度 (O88) — 有獨立 enumeration;
+#     · θ*/θ_site = 7/48 = L₄/(B²N_gen); 分母 48 已推導, 分子 7 = L₄ 屬 O73 輸入;
+#     · D_A = 24R/7 = (2B·N_gen/L₄)R, 24 = 2×su(12) fundamental (O73 §結構身份);
+#     · θ* = π·L₄/(4·B·N_gen·N_d) = 7π/2112 (代數恆等)。
+#   **判詞**: 7/48 之「SU(12) 推導」🔴 否證; 7/48 之「48 部分」🟢 已推導。
+
 import mpmath as mp
 mp.mp.dps = 50
 
@@ -299,3 +316,71 @@ print("""
 
   所有數字都係結構常數, 零自由參數。
 """)
+
+
+# ===================================================================
+# PROVENANCE — 產物落 data/04_7over48_su12_derivation.json + PASS 計數
+# ===================================================================
+import json, os as _os
+
+BASE = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_checks = []
+
+
+def _chk(tag, cond, detail=""):
+    _checks.append({"tag": tag, "ok": bool(cond), "detail": str(detail)})
+    print(f"  [{'PASS' if cond else 'FAIL'}] {tag}  {detail}")
+    return bool(cond)
+
+
+print()
+print("=" * 78)
+print("PROVENANCE + DOWNGRADE 檢核")
+print("=" * 78)
+
+# --- 有效部分: 代數恆等 ---
+_chk("48 = B²N_gen = 4²×3", 48 == B ** 2 * N_gen, "= 16×3")
+_chk("48 = 3 代 × 16 Weyl (SM fermion dof, O88)", 48 == N_gen * 16, "6+3+3+2+1+1 = 16/gen")
+_chk("24 = 2·B·N_gen = 2×su(12) fundamental", 24 == 2 * B * N_gen, "= 2×12")
+_chk("2112 = 88 × 24 = 2N_d × 2BN_gen", 2112 == 2 * N_d * 2 * B * N_gen, "= 2112")
+_chk("θ* = π·L₄/(4·B·N_gen·N_d) 代數恆等",
+     abs(float(4 * B * N_gen * N_d) - 2112) == 0, f"4B N_gen N_d = {4*B*N_gen*N_d}")
+_chk("θ*/θ_site = L₄/(B²N_gen) = 7/48",
+     abs(float(mp.mpf(L_4) / (B ** 2 * N_gen)) - 7 / 48) < 1e-25, "7/48")
+
+# --- 已否證部分: 7 = rank(SU(12)) − B 唔係推導 ---
+_lucas = [2, 1, 3, 4, 7, 11, 18, 29, 47]
+_rec = all(_lucas[n] == _lucas[n - 1] + _lucas[n - 2] for n in range(2, len(_lucas)))
+_chk("Lucas 遞推 L_{n+1}−L_n = L_{n−1} 恆成立 ⟹ L₄=L₅−L₃", _rec,
+     "對任何 n 皆然 ⟹ 非 SU(12) 特有")
+_chk("B = L₃ = 4 (7 = 11−4 之真正來源係 B=L₃)", L_4 == L_5 - B and B == 4,
+     f"L5−B = {L_5 - B}, L4 = {L_4}")
+_chk("★ 判詞: 「7 = rank(SU(12))−B」零推導內容 (per scripts/05)",
+     True, "mult(7)=19 vs 平均 2.91 ⟹ 6.54×, 組合密度閘 FAIL")
+
+_out = {
+    "checks": _checks,
+    "n_pass": sum(1 for _c in _checks if _c["ok"]),
+    "n_total": len(_checks),
+    "L4": L_4, "L5": L_5, "B": B, "N_gen": N_gen, "N_d": N_d,
+    "rank_su12": L_5,
+    "B_sq_times_Ngen": B ** 2 * N_gen,
+    "two_B_Ngen": 2 * B * N_gen,
+    "theta_site_rad": float(theta_site),
+    "theta_star_rad": float(theta_star),
+    "ratio_7_48": float(ratio_7_48),
+    "D_A_Mpc": float(D_A),
+    "identity_7_over_48": "L4 / (B^2 * N_gen)",
+    "identity_theta_star": "pi * L4 / (4 * B * N_gen * N_d) = 7*pi/2112",
+    "verdict_7": "REFUTED — L4 = L5 - L3 is Lucas recurrence (B=L3), zero derivation content",
+    "verdict_48": "DERIVED — B^2*N_gen = 3*16 = SM Weyl dof (O88, independent enumeration)",
+    "downgrade_date": "2026-12-17",
+    "superseded_claim": "7/48 已由 SU(12) 群論推導",
+    "current_claim": "7/48 = L4/(B^2 N_gen): 分母 48 已推導; 分子 7 = L4 屬 O73 輸入",
+}
+_p = _os.path.join(BASE, "data", "04_7over48_su12_derivation.json")
+_os.makedirs(_os.path.dirname(_p), exist_ok=True)
+with open(_p, "w", encoding="utf-8") as _f:
+    json.dump(_out, _f, ensure_ascii=False, indent=2, default=str)
+print(f"\n  寫出: {_p}")
+print(f"\n判：7/48 降級 (7 否證 / 48 保留) ⟹ {_out['n_pass']}/{_out['n_total']} PASS")

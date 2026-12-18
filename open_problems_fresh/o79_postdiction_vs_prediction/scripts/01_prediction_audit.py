@@ -54,7 +54,7 @@ KEY_FILES = {
     "O11 Maser 預言": "o11_maser_h0/01_problem_record.md",
     "O71 Σm_ν 生死測試": "o71_sum_mnu/01_problem_record.md",  # 根目錄, 唔係 docs/
     "O73 H7 預言": "o73_h0_first_principles/docs/11_h7_predictions.md",
-    "O73 閉合記錄": "o73_h0_first_principles/docs/03_closure_record.md",
+    "O73 閉合記錄": "o73_h0_first_principles/docs/13_closure_record.md",  # 原 03_, 已改名
     "O76 問題記錄": "o76_z_redshift_translation/01_problem_record.md",  # 根目錄 (有閉合狀態)
     "O76 time dilation": "o76_z_redshift_translation/scripts/19_time_dilation.py",
     "O72 預言清單": "o72_kchain_ktree_reality/docs/06_predictions.md",
@@ -97,28 +97,65 @@ p = os.path.join(OPEN, "o72_kchain_ktree_reality/docs/06_predictions.md")
 c, _ = read_first(p)
 check("O72 P1-P8 預言", "預言 8" in c or "P8" in c)
 
-# ============ 3. 時序審計 ============
-print("\n--- 3. 時序審計 (mtime 證據) ---")
-# 關鍵時序: O11 (08-20) < O73 (08-25), O71 (08-24) < O73 (08-25)
-def mtime(rel):
+# ============ 3. 時序審計 (內容日期證據) ============
+# ⚠️ repo 經 ghost→正典遷移, 全部 mtime 已重設為 sync 時間 ⟹ mtime 不可作時序證據。
+# 一律改用文檔內文自述日期 (標頭 `> **日期**:` / `> **註冊日期**:`) 判時序。
+print("\n--- 3. 時序審計 (內容日期, mtime 已失效) ---")
+
+DATE_RE = re.compile(r"\*\*(?:日期|創建日期|註冊日期|建立)\*\*[：:]\s*(\d{4}-\d{2}-\d{2})")
+# 後備: 標題內括號日期, 例 `## 閉合摘要 (2026-08-20)` (O11 冇標頭日期欄)
+DATE_RE_FALLBACK = re.compile(r"^#{2,3}.*?\((\d{4}-\d{2}-\d{2})", re.MULTILINE)
+
+def content_date(rel):
+    """由文檔內文標頭抽自述日期; 抽唔到回 None (禁靠 mtime)。"""
     p = os.path.join(OPEN, rel)
-    return os.path.getmtime(p) if os.path.isfile(p) else None
+    if not os.path.isfile(p):
+        return None
+    txt, _ = read_first(p)
+    m = DATE_RE.search(txt)
+    if m:
+        return m.group(1)
+    m = DATE_RE_FALLBACK.search(txt)
+    return m.group(1) if m else None
 
-o11_t = mtime("o11_maser_h0/01_problem_record.md")
-o71_t = mtime("o71_sum_mnu/01_problem_record.md")
-o73_pred_t = mtime("o73_h0_first_principles/docs/11_h7_predictions.md")
-o73_close_t = mtime("o73_h0_first_principles/docs/03_closure_record.md")
-o76_t = mtime("o76_z_redshift_translation/01_problem_record.md")
-o72_pred_t = mtime("o72_kchain_ktree_reality/docs/06_predictions.md")
+def mtime_note(rel):
+    """只用嚟報告遷移後 mtime, 唔作判據。"""
+    p = os.path.join(OPEN, rel)
+    if not os.path.isfile(p):
+        return "MISSING"
+    return datetime.fromtimestamp(os.path.getmtime(p)).strftime("%Y-%m-%d")
 
-check("O11 (Maser 預言) 早於 O73 (閉合)", o11_t is not None and o73_close_t is not None and o11_t < o73_close_t,
-      f"O11={datetime.fromtimestamp(o11_t).strftime('%m-%d')} < O73_close={datetime.fromtimestamp(o73_close_t).strftime('%m-%d')}" if o11_t and o73_close_t else "")
-check("O71 (Σm_ν) 早於 O73 閉合", o71_t is not None and o73_close_t is not None and o71_t < o73_close_t,
-      f"O71={datetime.fromtimestamp(o71_t).strftime('%m-%d')} < O73_close={datetime.fromtimestamp(o73_close_t).strftime('%m-%d')}" if o71_t and o73_close_t else "")
-check("O73 H7 預言 vs O73 閉合記錄 (同批次)", o73_pred_t is not None and o73_close_t is not None,
-      f"O73_pred={datetime.fromtimestamp(o73_pred_t).strftime('%m-%d %H:%M')} vs O73_close={datetime.fromtimestamp(o73_close_t).strftime('%m-%d %H:%M')}")
-check("O72 預言清單存在 (P1-P8 源頭)", o72_pred_t is not None,
-      f"O72_pred={datetime.fromtimestamp(o72_pred_t).strftime('%m-%d %H:%M')}" if o72_pred_t else "")
+REL_O11 = "o11_maser_h0/01_problem_record.md"
+REL_O71 = "o71_sum_mnu/01_problem_record.md"
+REL_O73_PRED = "o73_h0_first_principles/docs/11_h7_predictions.md"
+REL_O73_CLOSE = "o73_h0_first_principles/docs/13_closure_record.md"   # 原 03_, 已改名 (檔名沿革見該檔標頭)
+REL_O72_PRED = "o72_kchain_ktree_reality/docs/06_predictions.md"
+
+d_o11 = content_date(REL_O11)
+d_o71 = content_date(REL_O71)
+d_o73p = content_date(REL_O73_PRED)
+d_o73c = content_date(REL_O73_CLOSE)
+d_o72p = content_date(REL_O72_PRED)
+
+print(f"  O11 Maser 預言      內容日期={d_o11}   (mtime={mtime_note(REL_O11)})")
+print(f"  O71 Σm_ν            內容日期={d_o71}   (mtime={mtime_note(REL_O71)})")
+print(f"  O73 H7 預言         內容日期={d_o73p}   (mtime={mtime_note(REL_O73_PRED)})")
+print(f"  O73 閉合記錄(13_)   內容日期={d_o73c}   (mtime={mtime_note(REL_O73_CLOSE)})")
+print(f"  O72 docs/06 預言    內容日期={d_o72p}   (mtime={mtime_note(REL_O72_PRED)})")
+
+check("O73 閉合記錄 (docs/13_) 存在且載內容日期", d_o73c is not None, f"got {d_o73c}")
+check("O11 載內容日期", d_o11 is not None, f"got {d_o11}")
+check("O71 載內容日期", d_o71 is not None, f"got {d_o71}")
+check("O11 (Maser 預言) 內容日期 早於/等於 O73 閉合",
+      d_o11 is not None and d_o73c is not None and d_o11 <= d_o73c,
+      f"O11={d_o11} <= O73_close={d_o73c}")
+check("O71 (Σm_ν) 內容日期 早於/等於 O73 閉合",
+      d_o71 is not None and d_o73c is not None and d_o71 <= d_o73c,
+      f"O71={d_o71} <= O73_close={d_o73c}")
+check("O73 H7 預言與閉合記錄同日批次",
+      d_o73p is not None and d_o73c is not None and d_o73p == d_o73c,
+      f"O73_pred={d_o73p} == O73_close={d_o73c}")
+check("O72 docs/06 預言清單存在且載內容日期", d_o72p is not None, f"got {d_o72p}")
 
 # ============ 4. 分類統計 ============
 print("\n--- 4. 分類統計 (O79 closure record) ---")
@@ -148,14 +185,14 @@ check("可證偽比例 90% (19/21)", n_a + n_b + n_c == 19, f"got {n_a+n_b+n_c}"
 result = {
     "date": "2026-08-25",
     "key_files": {k: os.path.isfile(os.path.join(OPEN, v)) for k, v in KEY_FILES.items()},
-    "timeline": {
-        "O11_maser_prediction": datetime.fromtimestamp(o11_t).strftime("%Y-%m-%d") if o11_t else None,
-        "O71_sum_mnu": datetime.fromtimestamp(o71_t).strftime("%Y-%m-%d") if o71_t else None,
-        "O73_h7_predictions": datetime.fromtimestamp(o73_pred_t).strftime("%Y-%m-%d") if o73_pred_t else None,
-        "O73_closure_record": datetime.fromtimestamp(o73_close_t).strftime("%Y-%m-%d") if o73_close_t else None,
-        "O76_problem_record": datetime.fromtimestamp(o76_t).strftime("%Y-%m-%d") if o76_t else None,
-        "O72_predictions": datetime.fromtimestamp(o72_pred_t).strftime("%Y-%m-%d") if o72_pred_t else None,
+    "timeline_content_dates": {
+        "O11_maser_prediction": d_o11,
+        "O71_sum_mnu": d_o71,
+        "O73_h7_predictions": d_o73p,
+        "O73_closure_record_docs13": d_o73c,
+        "O72_predictions": d_o72p,
     },
+    "timeline_evidence": "content-date (mtime invalid after repo migration)",
     "classification": {"A": n_a, "B": n_b, "C": n_c, "D": n_d, "total": total},
     "pass": PASS, "fail": FAIL,
 }

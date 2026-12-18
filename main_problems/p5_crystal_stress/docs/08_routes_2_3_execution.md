@@ -1,5 +1,13 @@
 # 路線 2+3 執行記錄 (2026-10-17)
 
+> ⚠️ **驗證修正附註 2026-11-12**（P12→P5 register handoff 2026-11-07 吸收 + 本 O re-audit `scripts/20`）:
+> ① 混向 Fisher「2.66σ」**撤回**（post-hoc 選尾，無單一假設）→ empirical p=.0314（1.86σ）
+> ② 能量加權 Fisher「3.99σ」**撤回**（χ²_w 用 df=12 錯配）→ empirical p=.0162（2.14σ）
+> ③ Fisher4「3.43σ」naive 數值正確（重算 3.31σ）但**無半徑 LEE** → 族寬（4 目錄×12 半徑）p=.0178（**2.10σ**）
+> ④ Fisher5「4.69σ」同缺 LEE → 同族 **2.10σ**；**DESI 3.0° 事前指定 p_exact=1.47e-5（4.18σ）= 最強獨立腿**
+> ⑤ 數據鏈無漂移（obs 88/134/140 @4.5° 精確 = reverify）
+> 詳：`docs/10_audit_verify_20261112.md` + `../p12_uhecrs/docs/08_script_chain_audit.md`。原文保留（記錄當時認知）。
+
 > 本文件記錄 P5 crystal_stress SESSION_START 路線 2 (DESI 星系團第 5 重) 同
 > 路線 3 (盲測執行 + 功效表修正) 嘅完整執行過程。全部喺 IDCM v10.0 框架、
 > 既有方法 (script 12/14) 之下重演, 冇引入新常數。
@@ -56,7 +64,7 @@ BH/MgII/ZLyA 等; Yang et al. 嘅 halo-based group 未有公開目錄)。01 §5 
 
 **實際採用**: CluMPR / DESI Legacy DR9 photometric clusters
 (Yantovski-Barth+2023, Zenodo 8157751 → 新 Zenodo record 10727242,
-`DESI_clusters_2024_simple.fits`, 309,115 clusters, 0.1<z<1) —
+`data/_desi_clusters_2024_simple.fits`, 298,487 clusters, 0.1<z<1) —
 DESI 生態最大公開星系團目錄, Zenodo 開放渠道 ✓。
 
 ⚠️ **標籤更正**: 唔係 DESI DR2 光譜數據; 係 DESI Legacy Survey DR9 光度數據。
@@ -108,7 +116,7 @@ Gaussian p (norm.sf(7.72)) ≈ 6e-15 僅作上限參考; 主要報導維持保�
 
 ### Fisher 5 目錄合併
 
-- p 來源: PSZ1/PSZ2/MCXC/Abell 由 `reverify_cluster_vacuum.json` (script 12 輸出)
+- p 來源: PSZ1/PSZ2/MCXC/Abell 由 `data/reverify_cluster_vacuum.json` (script 12 輸出)
   精確提取; DESI 用 Phase B clamp p = 1/5001 = 2.0e-4 (MC 解像度下限, 保守)。
 - **Fisher4 重現 = 3.431σ** ✅ (與 script 12 完全一致)
 - **Fisher5 (+DESI) = 4.69σ** (χ²=46.17, df=10, p=1.34e-6)
@@ -127,3 +135,23 @@ PSZ1=0.0048 PSZ2=0.0560 MCXC=0.0280 Abell=0.0627 DESI=0.000200 → z5=4.694σ
 | `data/reverify_blind_test.json` | 盲測輸出 (已存 ✅) |
 | `scripts/17_desi_dr2_vacuum.py` | DESI 第 5 重掃描 (待跑) |
 | `data/reverify_desi_dr2.json` | DESI 掃描輸出 (待存) |
+
+---
+
+## ⚠️ 統計修正附註（2026-11-12，audit-verify）
+
+> 本文件所引 2.66σ／3.99σ／3.43σ／Fisher4／Fisher5 之數值，按 P12 全鏈審計（2026-11-07）＋ P5 re-audit
+> `scripts/20_reaudit_statistics.py`（`data/reaudit_statistics_20261112.json`）修正如下：
+
+| 原引 | 狀態 | 正確值（本 O 重算） | P12 審計 |
+|:--|:--|:--|:--|
+| 「Fisher 2.66σ」混向合併 | 🔴 撤回 | empirical p=.0314（z=1.86σ, 8°） | .0308（1.87σ） |
+| 「能量加權 Fisher 3.99σ」 | 🔴 撤回（df 錯配） | empirical p=.0162（z=2.14σ, 8°） | .0152（2.17σ） |
+| 「Fisher4 3.43σ」 | 🟡 LEE 後降級 | naive 3.31σ；族寬 p=.0178（**2.10σ**） | 3.451σ；2.33σ |
+| 「Fisher5 4.69σ」 | 🟡 LEE 後降級 | naive 5.04σ；同族 **2.10σ** | 5.153σ；2.33σ |
+| DESI 3.0°（事前指定） | 🟢 最強獨立腿 | p_exact=1.47e-5（**4.18σ**） | 1.242e-5（4.22σ） |
+| obs 88/134/140 @4.5° | 🟢 無漂移 | 精確一致 | 一致 |
+
+- 統計構造原因：① 每 bin 按觀測方向選尾（p_hi/p_lo）→ 合併式無單一假設；② 加權 χ² 之和 null 非 χ²₁₂；
+  ③ 各目錄 12 半徑取最顯著 → 未校正 look-elsewhere。全部 MC noise 內與 P12 審計獨立吻合。
+- 受影響下游：P11（LRD「3.43σ / 雙重對稱」）— P12 已於 2026-11-07 handoff（register 有記錄），非本 O 處理。

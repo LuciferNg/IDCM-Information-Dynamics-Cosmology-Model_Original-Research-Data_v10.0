@@ -283,6 +283,51 @@ chk("I11 檔案清單 scripts 範圍 = 01-29", 'scripts/01-29' in TXT['root01'],
 chk("I12 檔案清單含 docs/05", '05_gemini_verification' in TXT['root01'], "")
 chk("I13 final_result 有「可證偽預言」段", '可證偽預言' in TXT['final'], "")
 
+# ================= J. 防回滾閘 (scaffold 殘留) =================
+print("\n" + "=" * 78)
+print("J. 防回滾: 建檔 scaffold 殘留檢測")
+print("=" * 78)
+# 2026-08-25 建檔 scaffold 特徵串 (回滾污染指紋)
+SCAFFOLD = [
+    '已註冊 — 待攻堅',
+    '✅ 待建立',
+    '1. 待攻堅 (由 O72 SESSION_START 移交)',
+    'O72 docs/19_unfinished_inventory.md — 移交清單',
+]
+# 證據行豁免: 記錄污染事件時必然逐字引用 scaffold, 該等行唔算殘留
+EVIDENCE_MARK = ('污染', '回滾', 'scaffold', '快照', '殘留', '證據')
+
+def residue(txt):
+    """只掃**非證據行**嘅 scaffold 命中 (證據行 = 明確標示引用污染指紋嘅行)"""
+    bad = []
+    for line in txt.split('\n'):
+        if any(m in line for m in EVIDENCE_MARK):
+            continue
+        for s in SCAFFOLD:
+            if s in line:
+                bad.append((s, line.strip()[:60]))
+    return bad
+
+for key, name in [('root01', '01_problem_record.md'), ('final', 'final_result.md'),
+                  ('d01', 'docs/01_problem_record.md')]:
+    bad = residue(TXT[key])
+    chk(f"J-{key}  {name} 無 scaffold 殘留 (證據行豁免)", not bad, f"命中 {len(bad)} 條: {bad[:2]}")
+
+# session 例外: 原文保留 L4 狀態行, 但必須有「原文保留」註記同行
+sess = TXT['session']
+has_scaffold = '已註冊 — 待攻堅' in sess
+has_note = '原文保留' in sess
+chk("J-session  SESSION_START scaffold 行有「原文保留」註記伴隨", (not has_scaffold) or has_note,
+    f"scaffold={has_scaffold} 註記={has_note}")
+# 成品標記用穩定值 (唔用會隨擴充變動嘅審計分母)
+chk("J-ver  三份主檔皆有第 3 輪成品標記 (22/22)",
+    all('22/22' in TXT[k] for k in ('root01', 'final', 'session')),
+    "22/22 應出現於 root01/final/session")
+chk("J-count  root01 非證據行無「已註冊 — 待攻堅」",
+    not any('已註冊 — 待攻堅' in l for l in TXT['root01'].split('\n')
+            if not any(m in l for m in EVIDENCE_MARK)),
+    "")
+
 # ================= 總結 =================
 print("\n" + "=" * 78)
 print(f"O76/27 文檔審計: PASS = {len(PASS)}  FAIL = {len(FAIL)}")

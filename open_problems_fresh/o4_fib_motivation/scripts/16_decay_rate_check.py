@@ -12,6 +12,14 @@ O4 核心宣稱: A(d) = F₅·φ^(-d), 每 hop 衰減 φ⁻¹
 3. 統計檢定: 偏差係咪顯著?
 4. 如果唔係 φ⁻¹, 係咩?
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (原 /tmp + 舊鏡像硬編碼全數斷鏈) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)   # data/<n>
+_MP = lambda n: _os.path.join(_MAPS, n)   # data/maps/<n>
+# --- end path fix ---
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -27,7 +35,7 @@ print("O4 16: 每步衰減率獨立檢查")
 print("=" * 72)
 
 # 載入數據
-nodes = np.loadtxt('/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt')
+nodes = np.loadtxt(_DT('a5_nodes.txt'))
 vecs = np.array([np.array([math.cos(math.radians(d))*math.cos(math.radians(r)),
                            math.cos(math.radians(d))*math.sin(math.radians(r)),
                            math.sin(math.radians(d))]) for r, d in nodes])
@@ -49,7 +57,7 @@ while q:
             dist[v] = dist[u] + 1
             q.append(v)
 
-m = hp.read_map('/tmp/smica2.fits', field=0)
+m = hp.read_map(_MP('smica2.fits'), field=0)
 nside = hp.get_nside(m)
 sc = SkyCoord(ra=nodes[:, 0]*astro_u.deg, dec=nodes[:, 1]*astro_u.deg, frame='icrs')
 gal = sc.galactic
@@ -127,7 +135,7 @@ print(f"歸一化: {[f'{r:.3f}' for r in ratios]}")
 print(f"F 比例:  [1.000, 0.600, 0.400, 0.200]")
 print(f"φ 比例:  [1.000, 0.618, 0.382, 0.236]")
 
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_fib_motivation/data/decay_rate_check.txt', 'w') as f:
+with open(_DT('decay_rate_check.txt'), 'w') as f:
     f.write("# O4 16: 每步衰減率檢查\n")
     f.write(f"# 0.5° 平滑: d1/d0={np.mean(d1_vals)/layer_mean[0]:.4f}, d2/d1={np.mean(d2_vals)/np.mean(d1_vals):.4f}\n")
     f.write(f"# ln 迴歸斜率={slope:.4f} (理論 -lnφ={-math.log(phi):.4f}), R²={r**2:.4f}\n")

@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 """C02_frame_audit.py — 座標 frame 審計 (冷斑位置交叉驗證)"""
+# --- audit-verify 2026-11-05: 路徑參數化 (H07) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)
+_MP = lambda n: _os.path.join(_MAPS, n)
+# --- end path fix ---
+_OPF = _os.path.normpath(_os.path.join(_HERE, '..', '..'))
 import numpy as np
 from astropy.coordinates import SkyCoord
 import astropy.units as u
@@ -29,7 +38,7 @@ print(f"\n4. 之前 C01 script 用 reference (263.86°, -48.74°) 係錯嘅幻�
 print(f"   實際文獻: 冷斑 Galactic (209°, -57°)")
 print(f"   (263.86, -48.74) 係邊度嚟? — 冇根據, 應該刪除")
 
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_renew/data/C02_frame_audit.txt', 'w') as f:
+with open(_DT('C02_frame_audit.txt'), 'w') as f:
     f.write("# O4_renew C02: 座標 frame 審計\n")
     f.write(f"coldspot_galactic=209,-57\n")
     f.write(f"a5_nodes0_as_ICRS={g_a5.l.deg:.2f},{g_a5.b.deg:.2f}\n")

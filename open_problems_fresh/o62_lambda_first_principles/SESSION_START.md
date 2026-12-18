@@ -378,3 +378,79 @@ SR pair 唔保證 κ=0 (45 反例) — 必要條件 = 共 simplex (350/350)
 - ℚ 上 monic 最小多項式度數 20 已搵出（係數 1.8e49 不可用）
 
 **驗證**: 主 agent 120 位 mpmath 重算——Trace EXACT、e₂ = 44341908 EXACT。
+
+---
+
+## ⚔️ 十一期: 目標二完整閉合（scripts 71-73, 2026-12-17）
+
+### ★★★ 核心恆等式: h11 = 2B² + B = B(2B+1) = B·N_gen²
+
+```
+h11 = 36 = 2(4²) + 4 = 32 + 4 = B(2B+1) = 4 × 9 = B · N_gen²
+
+等價:
+  36 = r + B        (r = 32 = 2B² GLSM U(1) 數)
+  36 = 2B² + B      (B = 4)
+  36 = B · N_gen²   (N_gen = 3)
+
+★ 精確恆等式 (非近似) — 由 GLSM 維度帳推出
+```
+
+### GLSM 維度帳（完整）
+
+```
+Q: 32 × 37
+  r = 32 U(1) = 2B²
+  N = 37 fields = 37 active 點 (48 − 11, 11 = N_d/B)
+  rank = 32 (full), kernel = 5 = F₅ = B+1
+  vacuum manifold complex dim = N − r = 5
+
+D-term: Σ_i Q_i^a |φ_i|² = ζ^a (32 條)
+  ⟹ 2N − 32 (gauge) − 32 (D-term) = 10 real = 5 complex
+```
+
+### ★ 凍結 24 自由度（藍圖核心問題解決）
+
+```
+★★★ 24 = N − kernel − 2B = 37 − 5 − 8
+等價: 32 − 8 = 24
+```
+
+### ❌ div0/div8 鏡像對沖 → 假設否決（誠實）
+
+```
+q0 (col 0): nz=31, Σ=−742, range [−64, 0]
+q8 (col 8): nz=32, Σ=+733, range [−2, 64]
+q0 = −q8? FALSE | |q0|=|q8|? FALSE | support 31≠32
+
+🔴 冇精確鏡像對沖算符 — 但 Σ −742 vs +733 近乎相反 (🟡 近似對沖)
+```
+
+### 其他確認
+
+```
+✅ 所有 32 U(1) Σcharge = 0 (CY anomaly-free)
+✅ 5 條 linear relations: 非零 = [32, 30, 20, 33, 32]
+✅ h21 = 98 = Σγ + 2B = 90 + 8
+✅ 37 active 點 = 37 GLSM fields
+```
+
+**驗證**: scripts/73 十一期 Audit **17/17 PASS**；docs/07_phase11_glsm_closure.md。
+
+---
+
+## 📥 入站 Handoff 指針（pointer block, 2026-12-17）
+
+> 本節為 **append-only** 指針塊：指向所有入站 Handoff 之處理位置與裁決。
+> 歷史原文不刪，僅以本節統一指向最新狀態。
+
+| HF | 來源 | 日期 | 裁決 | 落點 |
+|:--:|:-----|:-----|:-----|:-----|
+| HF1 | O87 audit | 2026-12-17 | ✅ 成立 — docs/03 star 值 point 32 = **30**（原寫 18 屬 point 33）；另記 CY3 點索引屬 triangulation artifact | docs/03 §三·01_problem_record §HF 表 |
+| HF2 | O240 #1 | 2026-10-08 | ✅ 成立 — G(γ) 嚴格 1e-8 = **15 正/17 負/4 零模**；`36−17=19` 係浮點產物（禁區） | docs/01 §7c 問題3·01_problem_record |
+| HF3 | O240 #2 | 2026-10-08 | ✅ 成立 — 19 = \|Σκ_diag\|/20 = 380/20 EXACT（雙路徑） | SESSION_START §精確值更正 #2 |
+| HF4 | O240 #3 | 2026-10-08 | ✅ 成立 — F(γ) → 264.082129232580244854...（float64 誤差 1.255e-14），append-only 更正 | SESSION_START §精確值更正 |
+| HF5 | O240 #3b | 2026-10-08 | ✅ 成立 — Trace(Δ) = −30050/3 ∉ ℤ ⟹ Δ ∉ 𝒪 | SESSION_START §精確值更正 |
+| HF6 | O86/R1 | 2026-10-08 | ✅ 成立 — rem 無閉式（PSLQ 重跑確認） | docs/01 §7c 問題1 |
+
+**驗證器**: `scripts/69_handoff_verify.py`（HF1–HF6，**16/16 PASS**），產物 `data/69_handoff_verify.json`。

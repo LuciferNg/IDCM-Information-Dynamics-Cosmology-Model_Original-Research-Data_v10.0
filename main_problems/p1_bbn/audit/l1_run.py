@@ -14,8 +14,13 @@ LOGD = os.path.join(HERE, "l1_logs")
 os.makedirs(LOGD, exist_ok=True)
 PY = "/usr/bin/python3"
 SCRIPTS = ["scripts/02_eta_b_structural.py",
+           "scripts/03_first_results_legacy.py",
            "scripts/04_li7_suppression.py",
-           "scripts/07_he3_and_omegab.py"]
+           "scripts/07_he3_and_omegab.py",
+           "scripts/08_omegab_structural.py",
+           "scripts/10_residual_checks.py",
+           "scripts/11_o163_recompute.py",
+           "scripts/15_predictive_power.py"]
 
 env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
 results = []

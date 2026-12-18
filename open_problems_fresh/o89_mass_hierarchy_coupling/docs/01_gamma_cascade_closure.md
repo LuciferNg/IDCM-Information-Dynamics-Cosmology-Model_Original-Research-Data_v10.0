@@ -1,10 +1,29 @@
 # O89 — Mass Hierarchy 第一性原理：γ₁ 級聯閉合報告 🎯
 
+> ## ⚠️ 全局降級（2026-12-17，append-only）
+>
+> **本報告之「閉合」判詞已作廢。** 觸發：register 2026-10-03 O85 未承接 handoff。
+> 證據：`scripts/10_upstream_revalidation.py`（17/17 PASS）、`scripts/l2_independent_verify.py`（9/9 IDENT）。
+>
+> | 段落 | 失效原因 | 現行依據 |
+> |:--|:--|:--|
+> | §一 M_GUT/M_PS/M_R「第一性原理」 | **3 階階梯唔存在**（O85 `docs/01` §五：GUT/PS/R 階梯已刪，改 7 級 λ_m 階梯）；tensor 鏈 `12=(4,3)` 首步違保秩定理（rank 5≠11）| `O85 docs/01 §五`、`docs/09 §B`；`docs/03` §二.1 |
+> | §一 M_EW「1.05% 閉合」 | **循環 target**：246.82 係 O59 輸出，非觀測。對 v_SM=246.2196 實為 **0.805%**，且劣於 O59 既有式 **0.2457%**（差 3.28×）| `docs/03` §二.4 |
+> | §三 Φ vs γ₁ | 負結果保留；但 γ₁ 亦唔係上游級聯因子 | `docs/03` §一「仍有效」 |
+> | §四 Gauge coupling | **SU(12) 非統一群**：index=1 要求 g₃/g₂=1，實測 1.88191；所需 index 0.28236 非整數 | `docs/03` §二.2 |
+> | §五 46/46 PASS | 含**假 PASS**（`α_GUT⁻¹>0` 恆真、`Δ=57.2%` 失敗亦算 PASS）| `docs/03` F2 |
+>
+> **仍有效**：γ₁ = 4sin²(π/88) 之算術身份；M_Pl×γ₁ⁿ 三個**數值**本身；「φ-power 非級聯因子」負結果。
+> 詳見 → `docs/03_upstream_downgrade.md`
+
 > **日期**: 2026-08-26
 > **狀態**: 🟢 **全盤閉合 — γ₁ 級聯 + Gauge Coupling Unification (46/46 驗證 PASS)**
 > **腳本**: scripts/01-99
 > **驗證**: 99_verify.py — **46/46 PASS** ✅ | 08_gemini_verification.py — **22/23 PASS** ✅
 > **前置**: O85 (breaking chain 🟢), O59 (v_geom 🟢), O62 (V_Λ 🟢), O88 (fermion content 🟢)
+
+> ⚠️ **更正（append-only）**：上方「狀態 🟢 全盤閉合」已作廢，現行狀態 = 🔴 **降級（前提否證）**。
+> 「前置 O85 🟢」亦已失效 —— O85 於 2026-10-05 由零重建，本記錄依附之 3 階鏈不存在。
 
 ---
 

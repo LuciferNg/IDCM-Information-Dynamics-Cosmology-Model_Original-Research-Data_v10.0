@@ -6,7 +6,9 @@ O85-20: VL Yukawa y_Y 承接 O86 湯川第一性原理（開放項①收窄）
 用戶 focus: 「IDCM 應該已經對湯川耦合以第一性原理攻破」—— 正確！
 IDCM 現有已閉合湯川框架 (v10.0):
   O86 §3.1: y_f = √2·M₀·γ_k·S_f / v (34/34 PASS; 輕子 e/μ/τ 0.16%/0.13%/0.34% 🟢)
-  O59:      12D Yukawa 譜 1+11 = Cartan(1) + Rank(11); λ_max = 52−29/66 = 51.56
+  O59:      12D Yukawa 譜 1+11 = Cartan(1) + Rank(11); λ_max_clean = Nd−2B−1/γ₂₀ = 36−1/γ₂₀ = 35.4170
+          ⚠️ 51.56 = 52−29/66 係 hybrid/final 版本之【污染值】（O59 docs/08 明標 contamination）—— 作廢
+          本支 §E code 一律用 clean 35.4170/35.4178（見 L136-137）
   O65:      Rank-1 Yukawa 結構 Y_ij ∝ ω_i·ω_j = √(γ_i·γ_j) → CKM/PMNS 閉合
   γ_k = 4sin²(πk/88) = 同 O85 嘅 λ_m 譜
 

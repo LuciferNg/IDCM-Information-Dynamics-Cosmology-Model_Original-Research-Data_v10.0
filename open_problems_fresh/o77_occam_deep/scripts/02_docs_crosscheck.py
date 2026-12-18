@@ -1,7 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-O77 — docs 交叉驗證: 所有記錄文檔嘅數字 vs 獨立重算
+O77 — docs 交叉驗證: 所有記錄文檔嘅數字 vs 獨立重算  [⚠️ 期望值層已失效，見下]
+
+╔══════════════════════════════════════════════════════════════════════════╗
+║ ⚠️ 本腳本 B 部分之期望值【抄自 docs】⟹ 只證「文檔↔腳本一致」，           ║
+║    不證「對外有效」(自我確認)。且下列期望值現已失效 (2026-12-17 審計):    ║
+║                                                                          ║
+║   L91 / L242  「文檔: 6.503」 / abs(odm_ob − 6.503)/6.503*100            ║
+║     → 6.503 係【循環值】(由 IDCM 自身 Ω_b = 19/450 算出，非 Planck)      ║
+║     → 真 Planck Ω_DM/Ω_b = 5.364327；現行結構 16/3 = 5.333333 (−0.578%)  ║
+║     → 13/2 已被 O73 O5-1 (09-23) 以 17.6σ 排除                           ║
+║   Ω_b/Ω_m 2/15 期望值 0.13328 → 真 0.157126；現行 3/19 (+0.489%)         ║
+║   冷斑 / A_s 期望值 → 見 scripts/01 失效橫幅                             ║
+║                                                                          ║
+║ 現行權威: scripts/03_recanonical_recompute.py / l2_independent_verify.py ║
+║           docs/07 §2（循環 target 證據）+ docs/08                        ║
+║ 歷史數字一律保留不刪 (append-only)。                                     ║
+╚══════════════════════════════════════════════════════════════════════════╝
 =====================================================
 驗證範圍:
   A. 公式獨立重算 (唔用 scripts/01 嘅結果, 由頭推)
@@ -282,7 +298,7 @@ refs = {
     "O72 docs/14": "o72_kchain_ktree_reality/docs/14_H3_verdict.md",
     "O72 docs/15": "o72_kchain_ktree_reality/docs/15_H4_verdict.md",
     "O72 docs/16": "o72_kchain_ktree_reality/docs/16_H5_verdict.md",
-    "O73 docs/03": "o73_h0_first_principles/docs/03_closure_record.md",
+    "O73 docs/13": "o73_h0_first_principles/docs/13_closure_record.md",
     "O73 docs/11": "o73_h0_first_principles/docs/11_h7_predictions.md",
     "O76 docs/01": "o76_z_redshift_translation/docs/01_problem_record.md",
     "O62 docs/01": "o62_lambda_first_principles/docs/01_lambda_first_principles_closure.md",

@@ -46,4 +46,19 @@ CKM/PMNS 混合角可以由 K_Chain 色散結構**先驗鎖定**：受抑制嘅 
 4. k-ladder 統計已降為邊緣顯著（p_eff≈4e-3）— 若要求 5σ 級證據，需獨立預言（樣本外驗證）
 
 ## 依賴
-O146 → O149（O65 交叉: γ-ratio = v_g²-ratio）
+
+- 上游：O146 §10（後驗搜索審計）→ O149 取代受抑制扇區
+- 交叉：O65（γ-ratio 先驗）、O123（δ_PMNS / J 符號）、O137（CKM/PMNS 剩餘項 handoff）
+- 下游：O259（V_td 第三機制，已 handoff）
+- 文檔：`main_problems/p15_early_derivations/docs/ckm_derivation.md`、`pmns_derivation.md`
+- O146 → O149（O65 交叉: γ-ratio = v_g²-ratio）
+
+---
+
+## 收尾水位（2026-12-15）
+
+- **L1 正典支**：18/18（`scripts/01`–`16`、`18`、`99`）
+- **審計器**：`scripts/17_audit_verify.py` → `data/17_audit_verify.json`
+- **canonical log**：18/18（`data/log_<NN>.txt`，無 Traceback）
+- **零漂移**：16 支 json 重跑 md5 逐字節相同
+- **文檔**：`docs/01`（§一–二十三）、`docs/02`（清冊）、`docs/03`（審計報告）

@@ -11,6 +11,14 @@ O4 機制 4: 節點振幅等級係咪由阻挫邊能量量子化決定?
 
 同時測試: 節點等級 vs 阻挫連接數嘅相關性
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (原 /tmp + 舊鏡像硬編碼全數斷鏈) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)   # data/<n>
+_MP = lambda n: _os.path.join(_MAPS, n)   # data/maps/<n>
+# --- end path fix ---
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -28,13 +36,13 @@ print("O4 04: 拓撲位錯 — 阻挫能量量子化 → 等級?")
 print("=" * 72)
 
 # ---------- 1. 載入 + 平滑 SMICA ----------
-m = hp.read_map('/tmp/smica2.fits', field=0)
+m = hp.read_map(_MP('smica2.fits'), field=0)
 nside = hp.get_nside(m)
 fwhm_rad = np.radians(4.17)
 sigma_rad = fwhm_rad / (2 * np.sqrt(2 * np.log(2)))
 m_smooth = hp.remove_dipole(hp.smoothing(m, sigma=sigma_rad))
 
-nodes = np.loadtxt('/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt')
+nodes = np.loadtxt(_DT('a5_nodes.txt'))
 sc = SkyCoord(ra=nodes[:, 0]*u.deg, dec=nodes[:, 1]*u.deg, frame='icrs')
 gal = sc.galactic
 pix = hp.ang2pix(nside, gal.l.deg, gal.b.deg, lonlat=True)
@@ -143,7 +151,7 @@ for d in range(9):
     print(f"d={d}: n={len(idx)}, |T| mean={absT_d.mean():.1f} μK, std={absT_d.std():.1f}")
 
 # 儲存
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_fib_motivation/data/frustration_energy.txt', 'w') as f:
+with open(_DT('frustration_energy.txt'), 'w') as f:
     f.write("# O4 04: 阻挫能量量子化\n")
     f.write(f"# node k(dist) T_obs_uK absT\n")
     for i in range(60):

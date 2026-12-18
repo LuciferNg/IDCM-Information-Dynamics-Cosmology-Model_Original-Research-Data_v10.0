@@ -10,6 +10,14 @@
 3. λ₂ = φ⁻² 有冇解析證明? (定係淨係數值?)
 4. 截斷點 d=2 有冇嚴格推導?
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (原 /tmp + 舊鏡像硬編碼全數斷鏈) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)   # data/<n>
+_MP = lambda n: _os.path.join(_MAPS, n)   # data/maps/<n>
+# --- end path fix ---
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -26,13 +34,13 @@ print("=" * 72)
 
 # ---------- 1. d=1 層 gap ----------
 print("\n=== 1. d=1 層觀測 vs 理論 (最重要 gap) ===")
-m = hp.read_map('/tmp/smica2.fits', field=0)
+m = hp.read_map(_MP('smica2.fits'), field=0)
 nside = hp.get_nside(m)
 fwhm_rad = np.radians(4.17)
 sigma_rad = fwhm_rad / (2 * np.sqrt(2 * np.log(2)))
 m_smooth = hp.remove_dipole(hp.smoothing(m, sigma=sigma_rad))
 
-nodes = np.loadtxt('/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt')
+nodes = np.loadtxt(_DT('a5_nodes.txt'))
 sc = SkyCoord(ra=nodes[:, 0]*astro_u.deg, dec=nodes[:, 1]*astro_u.deg, frame='icrs')
 gal = sc.galactic
 pix = hp.ang2pix(nside, gal.l.deg, gal.b.deg, lonlat=True)
@@ -164,7 +172,7 @@ print("""
   O4-8. A₅ ⊗ K_Chain 完整張量結構未納入 (O4 只考慮 A₅ 幾何部分)
 """)
 
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_fib_motivation/data/open_issues.txt', 'w') as f:
+with open(_DT('open_issues.txt'), 'w') as f:
     f.write("# O4 開放問題量化\n")
     f.write(f"# d=1: obs={d1_vals.mean():.1f} vs theory=92.7, t={t_stat:.2f}, p={p_val:.3f}\n")
     f.write(f"# Green G1/G0={G1_over_G0:.4f}, 擴散={decay_diff:.4f}, 波={omega2:.6f}=φ⁻¹\n")

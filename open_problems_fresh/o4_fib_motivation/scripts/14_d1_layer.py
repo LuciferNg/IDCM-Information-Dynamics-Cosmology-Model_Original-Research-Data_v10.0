@@ -12,6 +12,14 @@ O4 最明顯 gap: d=1 (4 節點) 觀測 46.2 vs 理論 92.7 μK
 3. 其他平滑尺度: 0.5°-7° 嘅 d=1 層 mean
 4. 與 O2 熱斑 (F₆/F₇) 嘅關係: d=1 節點有冇熱斑?
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (原 /tmp + 舊鏡像硬編碼全數斷鏈) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)   # data/<n>
+_MP = lambda n: _os.path.join(_MAPS, n)   # data/maps/<n>
+# --- end path fix ---
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -25,7 +33,7 @@ print("=" * 72)
 print("O4 14: d=1 層低估深入分析")
 print("=" * 72)
 
-nodes = np.loadtxt('/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt')
+nodes = np.loadtxt(_DT('a5_nodes.txt'))
 vecs = np.array([np.array([math.cos(math.radians(d))*math.cos(math.radians(r)),
                            math.cos(math.radians(d))*math.sin(math.radians(r)),
                            math.sin(math.radians(d))]) for r, d in nodes])
@@ -76,7 +84,7 @@ print(f"實際: color = {[color[i] for i in d1]} → 全部熱 (0) ✅")
 
 # ---------- 2. 平滑效應 (全解析度 nside 2048 — 完整測試) ----------
 print("\n=== 2. 平滑效應 (nside 2048 全解析度) ===")
-m = hp.read_map('/tmp/smica2.fits', field=0)
+m = hp.read_map(_MP('smica2.fits'), field=0)
 nside = hp.get_nside(m)
 sc = SkyCoord(ra=nodes[:, 0]*astro_u.deg, dec=nodes[:, 1]*astro_u.deg, frame='icrs')
 gal = sc.galactic
@@ -145,7 +153,7 @@ E. 真實物理: d=1 衰減比 φ⁻¹ 更快? (可能係多模疊加唔係純�
 關鍵測試: 如果係平滑效應, 細 FWHM 應該 d1/d0 接近 φ⁻¹
 """)
 
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_fib_motivation/data/d1_layer.txt', 'w') as f:
+with open(_DT('d1_layer.txt'), 'w') as f:
     f.write("# O4 14: d=1 層分析\n")
     f.write(f"# d=1 nodes: {d1}, colors: {[color[i] for i in d1]}\n")
     f.write(f"# FWHM d1/d0 (重用 loop 結果, 唔重新平滑): ")

@@ -1,5 +1,8 @@
 {
   "test": "正電子 W-field 通道定量",
+  "status": "SUPERSEDED",
+  "superseded_by": "26_positron_spectrum_fit + 27_cr_spectrum_connection",
+  "superseded_reason": "此輪假設模式能量投影後直接成正電子能量 (上限 0.95 GeV)，與 AMS-02 10-500 GeV 差兩個量級；26/27 改用 W-field 共振 + CR Lorentz boost",
   "Gamma_n_prop": "M₀·γ_n",
   "F_proj": 17,
   "peak_E_GeV": 1.0,
@@ -7,5 +10,5 @@
   "f_10GeV": 0.19886473983854563,
   "f_300GeV": 0.03644279249253811,
   "mode_22_E_GeV": 0.6707831301010632,
-  "conclusion": "正電子產生率∝M₀γ_n; F_proj=17; 模式譜主峰~1GeV; 方向一致; χ²/dof=0.02"
+  "conclusion": "SUPERSEDED: 此輪模式能量上限 1.0 GeV (F_proj×M₀×ω_max) 非正電子能量; 正電子譜以 26/27 (f_W=0.04·E^0.258, χ²/dof=1.4) 為準; 仍有效: Γ_n=M₀γ_n, F_proj=17"
 }

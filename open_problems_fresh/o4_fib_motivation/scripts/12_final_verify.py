@@ -25,6 +25,14 @@ D. 物理閉合
   D3. 3 級 = ε³ = 2+1 (data+inversion)
   D4. BFS = Cayley word length (群論距離)
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (原 /tmp + 舊鏡像硬編碼全數斷鏈) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)   # data/<n>
+_MP = lambda n: _os.path.join(_MAPS, n)   # data/maps/<n>
+# --- end path fix ---
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -48,7 +56,7 @@ def check(name, cond, detail=""):
 
 # ---------- A. A₅ 結構 ----------
 print("\n--- A. A₅ 結構 ---")
-nodes = np.loadtxt('/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt')
+nodes = np.loadtxt(_DT('a5_nodes.txt'))
 vecs = np.array([np.array([math.cos(math.radians(d))*math.cos(math.radians(r)),
                            math.cos(math.radians(d))*math.sin(math.radians(r)),
                            math.sin(math.radians(d))]) for r, d in nodes])
@@ -165,7 +173,7 @@ check("C1b F₄=3≈5φ⁻¹", abs(F[4] - 5*phi**-1) < 0.1, f"3 vs {5*phi**-1:.3
 check("C1c F₃=2≈5φ⁻²", abs(F[3] - 5*phi**-2) < 0.1, f"2 vs {5*phi**-2:.3f} (4.7%)")
 
 # BIC 重算
-m = hp.read_map('/tmp/smica2.fits', field=0)
+m = hp.read_map(_MP('smica2.fits'), field=0)
 nside = hp.get_nside(m)
 fwhm_rad = np.radians(4.17)
 sigma_rad = fwhm_rad / (2 * np.sqrt(2 * np.log(2)))
@@ -213,7 +221,7 @@ else:
             print(f"  ❌ {name}")
 print("=" * 72)
 
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_fib_motivation/data/final_verification.txt', 'w') as f:
+with open(_DT('final_verification.txt'), 'w') as f:
     f.write("# O4 12: 最終雙重驗證\n")
     for name, c in results:
         f.write(f"{'✅' if c else '❌'} {name}\n")

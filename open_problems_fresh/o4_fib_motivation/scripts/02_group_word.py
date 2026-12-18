@@ -13,6 +13,14 @@ O4 機制 2: 節點等級由群元素 word length / 最短路徑數決定?
 物理鏈: 冷斑 = ℓ=44 SYNC 源 → A₅ 網格傳播 → Green 函數 = φ 衰減
 → Fibonacci 整數閉合 = F₅, F₄, F₃
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (原 /tmp + 舊鏡像硬編碼全數斷鏈) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)   # data/<n>
+_MP = lambda n: _os.path.join(_MAPS, n)   # data/maps/<n>
+# --- end path fix ---
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -25,7 +33,7 @@ print("O4 02: A₅ 群結構 — word length, 路徑數, 特徵標, Green 函數
 print("=" * 72)
 
 # ---------- 1. 載入節點 + 建圖 ----------
-nodes = np.loadtxt('/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt')
+nodes = np.loadtxt(_DT('a5_nodes.txt'))
 vecs = np.array([np.array([math.cos(math.radians(d))*math.cos(math.radians(r)),
                            math.cos(math.radians(d))*math.sin(math.radians(r)),
                            math.sin(math.radians(d))]) for r, d in nodes])
@@ -165,7 +173,7 @@ for d in range(9):
     print(f"{d:>3} {len(idx):>4} {E_mean:>9.4f} {E_mean/E_by_d[0]:>8.4f}")
 
 # 儲存
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_fib_motivation/data/group_word.txt', 'w') as f:
+with open(_DT('group_word.txt'), 'w') as f:
     f.write("# O4 02: A₅ 群結構分析\n")
     f.write(f"# BFS d node path_count G_green sqrtE\n")
     for i in range(60):

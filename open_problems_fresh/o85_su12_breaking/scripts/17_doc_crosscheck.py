@@ -43,7 +43,7 @@ for df in data_files:
     all_ok &= ok
 chk('D1', f'★ 01-20 共 {len(data_files)-1} 個 data JSON: total==passed==checks 數',
     all_ok, f'每檔 {[os.path.basename(f) for f in data_files if os.path.basename(f) != "17_doc_crosscheck.json"]}')
-chk('D2', '★ data 檔數 = 24（01-20 + 22 Λ + 23 X/Y B−L + 24 channel 可辨識性 + 25 審計；scripts/21 無 data 輸出）', len(data_files) == 24)
+chk('D2', '★ data 檔數 = 27（01-20 + 21 S(m)補寫 + 22 Λ + 23 X/Y B−L + 24 channel + 25/26/27 審計）', len(data_files) == 27)
 
 # =====================================================================
 # ② docs 關鍵數字抽樣
@@ -80,6 +80,8 @@ pairs = [
     ('docs/21_xy_bl_judgement.md', ['B−L', '4/3', '31/31']),
     ('docs/22_channel_split_identifiability.md', ['Cartan', 'rank = 2', '21/21']),
     ('docs/23_audit_new_round.md', ['56/56', 'finding', 'dps=50']),
+    ('docs/24_scripts_manifest.md', ['清冊', 'manifest', '496/496']),
+    ('docs/25_layer2c_audit.md', ['30/30', '14/14', 'D4']),
 ]
 ok_docs = True
 for fname, needles in pairs:
@@ -99,9 +101,9 @@ print("③ 檔案集對稱")
 print("=" * 78)
 
 scripts = sorted(glob.glob('scripts/*.py'))
-chk('D4', f'★ scripts 數 = 25（01-20 + 21 S(m) + 22 Λ + 23 X/Y B−L + 24 channel 可辨識性 + 25 Layer-2b 審計）', len(scripts) == 25,
+chk('D4', f'★ scripts 數 = 27（01-20 + 21 S(m) + 22 Λ + 23 X/Y B−L + 24 channel + 25 Layer-2b + 26 Layer-2c + 27 漂移掃描）', len(scripts) == 27,
     f'實際 {[os.path.basename(s) for s in scripts]}')
-chk('D5', '★ docs 數 = 23（01-23）', len(glob.glob('docs/*.md')) == 23)
+chk('D5', '★ docs 數 = 25（01-25）', len(glob.glob('docs/*.md')) == 25)
 # logs 正典
 logs = sorted(glob.glob('logs/*.out'))
 chk('D6', '★ logs/ 有正典 log（每 script 一支 .out）', len(logs) >= len(scripts),

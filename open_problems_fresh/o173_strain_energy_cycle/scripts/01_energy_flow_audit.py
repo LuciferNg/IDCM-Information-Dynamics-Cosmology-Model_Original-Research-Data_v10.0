@@ -130,12 +130,16 @@ t_cond_arith = M_obs_med/Mdot_rad
 print(f"  ⚠️ 交接文檔「凝聚時標 3.2e7 yr = 6.97e6/1.54」算術檢查: 6.97e6/1.54 = {mp.nstr(t_cond_arith/1e6,4)} Myr ≠ 32 Myr")
 ck("C4 交接算術修正: 6.97e6/1.54 = 4.5 Myr (32 Myr 對應率 0.218)", abs(t_cond_arith - mp.mpf('4.53e6'))/mp.mpf('4.53e6') < mp.mpf('0.02'), f"= {mp.nstr(t_cond_arith/1e6,4)} Myr")
 
-# UHECR 釋放率 (標準 emissivity ~5e44 erg/Mpc³/yr ≥ 1e18.5 eV)
-V_uni = 4*mp.pi/3*R_H_m**3/(mp.mpf('3.085677581e22'))**3   # Mpc³
-P_uhecr = mp.mpf('5e44')*V_uni                              # erg/yr
+# UHECR 釋放率 (標準 emissivity ~5e44 erg/Mpc³/yr ≥ 1e18.5 eV — **comoving** 密度)
+# ⚠️ 更正 (2026-12-05, O121 handoff): 原版用 4π/3·R_H³ = 2.95e11 Mpc³ (Hubble 體積),
+#    與 emissivity 嘅 comoving 定義域不符 (低估 1.2e13/2.95e11 = 40.7×). 改用 comoving,
+#    與 scripts/07 及 O175 D3 閉合 (V_comov=1.2e13) 一致.
+V_comov = mp.mpf('1.2e13')       # Mpc³ (可觀測宇宙 comoving)
+P_uhecr = mp.mpf('5e44')*V_comov                              # erg/yr
 M_uhecr = (P_uhecr*1e-7)/(M_sun*c**2)                       # M☉/yr (1 M☉c² = 1.79e47 J)
-print(f"  宇宙體積 = {mp.nstr(V_uni,5)} Mpc³; UHECR 功率 ≈ {mp.nstr(P_uhecr,3)} erg/yr = {mp.nstr(M_uhecr,4)} M☉/yr")
-ck("C5 UHECR 釋放 (~80 M☉/yr) ≪ 節點應變消耗率 6731 M☉/yr — 次要通道", M_uhecr < rate_strain_node/mp.mpf('10'), f"= {mp.nstr(M_uhecr,4)} M☉/yr vs {mp.nstr(rate_strain_node,5)}")
+print(f"  宇宙體積 (comoving) = {mp.nstr(V_comov,5)} Mpc³; UHECR 功率 ≈ {mp.nstr(P_uhecr,3)} erg/yr = {mp.nstr(M_uhecr,4)} M☉/yr")
+ck("C5 UHECR 釋放 ≈ 0.5× 節點應變消耗率 → 主通道之一 (同 O175 D3 池釋放=UHECR 一致)",
+   mp.mpf('0.3') < M_uhecr/rate_strain_node < mp.mpf('0.7'), f"= {mp.nstr(M_uhecr,4)} M☉/yr vs {mp.nstr(rate_strain_node,5)} M☉/yr")
 
 print("\n" + "="*74)
 print("Part D — 時標層級 (hierarchy)")

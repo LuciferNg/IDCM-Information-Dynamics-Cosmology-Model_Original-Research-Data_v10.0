@@ -32,7 +32,7 @@ Cepheid 嘅基本模式 (n=1) 透過 3 個結構因子耦合到 sync node：
 |:----|:--:|:-----|
 | γ₁ | 0.005096 | K_Chain 基本模式 eigenvalue |
 | κ | 1/16 = 0.0625 | QG 耦合尺度 |
-| λ_sync | 294.88 | Sync node 能量 |
+| λ_sync | 294.88 | Sync node 能量 (O73: λ_sync = L_ring/88 = πR_world/44 = 294.8770 Mpc) |
 
 **耦合強度 = γ₁ · κ · λ_sync = 0.0939**
 

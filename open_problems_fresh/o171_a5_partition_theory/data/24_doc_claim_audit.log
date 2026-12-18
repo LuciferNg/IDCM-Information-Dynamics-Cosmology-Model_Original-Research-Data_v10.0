@@ -278,7 +278,7 @@ O171 scripts/24 — 文檔聲稱全面核對 (docs/01–16)
   [PASS] P9-9 docs/03 §19.5 存在 (O73 閉合更正) 
   [PASS] P9-10 docs/03 §19.5 含狀態表 (R_world 🟢 / c 🟢 / 分派律 🟡) 
   [PASS] P9-11 ★ SESSION_START.md 未改 (開題快照, 禁回溯) 
-  [PASS] P9-12 ★ SESSION_START 最後 commit 係第一輪 (唔係本輪) (f063fa2 O171 第十一輪: R_world 第一性原理分解)
+  [PASS] P9-12 ★ SESSION_START 最後 commit 係第一輪 (唔係本輪) (d9d4f69e O171 第十一輪: R_world 第一性原理分解)
   [PASS] P9-13 ★ 後期更正 doc 全部以 附錄/新節/註記 形式記載 (無靜默回溯) ([])
   [PASS] P9-14 ★★ R_world 鎖定值跨 docs/29,30,03 + final_result 一致 
   [PASS] P9-15 ★★ ε 支持律 3/3 跨 docs/30 + docs/26 附錄 + final_result 
@@ -329,16 +329,16 @@ O171 scripts/24 — 文檔聲稱全面核對 (docs/01–16)
   [PASS] P6-新 27 存在 
 
 === Q: 文檔覆蓋完整性 ===
-  docs = 33;  scripts = 58
-  [PASS] Q1 docs 編號連續 01–33 (共 33 份) 
-  [PASS] Q2 scripts 編號連續 00–57 (共 58 個) 
+  docs = 35;  scripts = 63
+  [PASS] Q1 docs 編號連續 01–35 (共 35 份) 
+  [FAIL] Q2 scripts 編號連續 00–62 (共 63 個) 
   未被 docs 提及嘅 script: []
   [PASS] Q3 所有 scripts 都被至少一份 doc 提及 (缺 [])
   引用不存在 script 嘅 doc: []
   [PASS] Q4 所有 doc 引用嘅 script 都存在 (壞引用 [])
 
 === R: PASS 數聲稱 vs 實際 log ===
-  實際總 PASS (不含本 script 24_doc_claim_audit) = 1316;  FAIL 腳本 = []
+  實際總 PASS (不含本 script 24_doc_claim_audit) = 1602;  FAIL 腳本 = []
   [PASS] R1 全部 log 存在且 0 FAIL (問題 [])
   §六/§七 記錄之 per-script PASS 對照: 23 條;  不符 = []
   [PASS] R2 ★ §六/§七 每個記錄 PASS 數同實際 log 一致 (排除本 script) (不符 [])
@@ -356,8 +356,8 @@ O171 scripts/24 — 文檔聲稱全面核對 (docs/01–16)
   [PASS] S1 §六 含「第七輪」時序段 
   [PASS] S1 §六 含「第八輪」時序段 
   [PASS] S2 §六 標明「禁回溯污染」 
-  §六 索引條目編號 = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'] … 共 170
-  [PASS] S3 §六 索引條目編號連續 (0 起) (實際 170 條)
+  §六 索引條目編號 = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'] … 共 182
+  [PASS] S3 §六 索引條目編號連續 (0 起) (實際 182 條)
   [PASS] S4 存在「更正條目」記錄 (不回溯改寫) 
   [PASS] S5 final_result.md 含「## 狀態」 
   [PASS] S5 final_result.md 含「## 結論」 
@@ -365,5 +365,6 @@ O171 scripts/24 — 文檔聲稱全面核對 (docs/01–16)
   [PASS] S5 final_result.md 含「## 依賴」 
 
 ================================================================================
-RESULT: 280/280 PASS
+RESULT: 279/280 PASS
+FAILED: ['Q2 scripts 編號連續 00–62 (共 63 個)']
 ================================================================================

@@ -83,10 +83,10 @@ print("九期 44 總結:")
 print("=" * 72)
 out = {
     "test": "O62 九期 44: anomaly boundary",
-    "anomaly": [(i, j) for (i, j) in anomaly],
-    "anom_points": sorted(anom_pts) if 'anom_pts' in dir() else [],
-    "extreme": sorted(extreme) if 'extreme' in dir() else [],
-    "n_anom": len(anomaly)
+    "anomaly": [(int(i), int(j)) for (i, j) in anomaly],
+    "anom_points": sorted(int(x) for x in anom_pts) if 'anom_pts' in dir() else [],
+    "extreme": sorted(int(x) for x in extreme) if 'extreme' in dir() else [],
+    "n_anom": int(len(anomaly))
 }
 os.makedirs(os.path.join(os.path.dirname(__file__), "..", "data"), exist_ok=True)
 with open(os.path.join(os.path.dirname(__file__), "..", "data", "44_anomaly.json"), "w") as f:

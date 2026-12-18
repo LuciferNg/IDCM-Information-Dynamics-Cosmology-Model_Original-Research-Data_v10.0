@@ -1,7 +1,7 @@
 # O86 — SM × IDCM × GR 耦合 Lagrangian
 
 > **創建日期**: 2026-08-25
-> **狀態**: 🟡 **部分閉合 (partial, 2026-10-08 同步 README/register)**
+> **狀態**: 🟡 **部分閉合 (partial, 2026-12-05 同步；register state=partial)**
 > **來源**: O72 Q10 移交
 > **前置**: O80 (W-field Lagrangian) 🟢, O76 (z 紅移) 🟢
 

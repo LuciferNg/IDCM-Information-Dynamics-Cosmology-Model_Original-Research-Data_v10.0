@@ -258,12 +258,21 @@ print()
 # FSR: mu_FSR(z) = 5log10((1+z)^{1-n/p} * D_A(l)/10pc) + M
 # ΛCDM: mu_LCDM(z) = 5log10((1+z) * D_C(z)/10pc) + M
 # 兩者都用同一 M — 比較距離模數差
-C_DELAY = -0.1697
+C_DELAY = -0.1697   # ★舊式常數（已淘汰）— 僅留作對照；O169 判 C 應為 −φ⁻³ = −0.2360679 且 (1−4^{−ℓ}) 因子多餘
+_SEC_CUM = np.cumsum(np.array([0.0] + [1.0/math.cos(math.pi*n/88) for n in range(1, 29)]))
 def d_app(ell):
+    """FSR D_A(ℓ) — O169 權威零參數窗律 (2026-09-23 🟢 主體閉合)。
+
+    D_A(ℓ) = R(1 − 4^{−ℓ})·E(ℓ),  E(ℓ) = 1 + ℓ + (⟨sec⟩_{1..K(z)} − 1)(1 − 4^{−mℓ}), m = 6
+    K(z) = 7(3 + z/17), 端點 K(0)=21, K(z_max)=28。
+    舊式（C=−0.1697, proj=1+2φ⁻¹ℓ）已被 O169 判死（斜率排除 4.88σ；χ²(D_M×6) 13.09 vs 2.45）。
+    """
     base = R_world * (1 - 4**(-ell))
-    proj = 1 + 2*PHI**(-1)*ell
-    delta = C_DELAY * (ell - 0.5) * (1 - 4**(-ell))
-    return base * (proj + delta)
+    z = 4**ell - 1
+    K = min(28, max(1, int(round(7*(3 + z/17)))))
+    secm = _SEC_CUM[K]/K
+    E = 1 + ell + (secm - 1)*(1 - 4**(-6*ell))
+    return base * E
 
 def dc_lcdm(z):
     zz = np.geomspace(1e-6, max(z, 1e-4), 2000)

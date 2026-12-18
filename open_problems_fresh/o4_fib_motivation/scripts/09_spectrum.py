@@ -11,6 +11,14 @@
 
 同時: 隨機遊走衰減率 = 第二特徵值 = ?
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (原 /tmp + 舊鏡像硬編碼全數斷鏈) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)   # data/<n>
+_MP = lambda n: _os.path.join(_MAPS, n)   # data/maps/<n>
+# --- end path fix ---
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -22,7 +30,7 @@ print("O4 09: A₅ 圖譜 — Laplacian 特徵值嘅 φ 結構")
 print("=" * 72)
 
 # ---------- 1. 圖 ----------
-nodes = np.loadtxt('/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt')
+nodes = np.loadtxt(_DT('a5_nodes.txt'))
 vecs = np.array([np.array([math.cos(math.radians(d))*math.cos(math.radians(r)),
                            math.cos(math.radians(d))*math.sin(math.radians(r)),
                            math.sin(math.radians(d))]) for r, d in nodes])
@@ -115,7 +123,7 @@ print("  即實際圖嘅生成元集合唔同 (混合 3A/5A)")
 print("  → 0.382 = φ⁻² 係實際幾何圖嘅特徵值!")
 
 # 儲存
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_fib_motivation/data/spectrum.txt', 'w') as f:
+with open(_DT('spectrum.txt'), 'w') as f:
     f.write("# O4 09: A₅ 圖譜 φ 結構\n")
     f.write(f"# Laplacian 特徵值: {np.round(eigvals[:12], 6)}\n")
     f.write(f"# λ₂ = {eigvals[1]:.6f}, φ⁻² = {phi**-2:.6f}, 差 {(eigvals[1]-phi**-2)/phi**-2*100:.2f}%\n")

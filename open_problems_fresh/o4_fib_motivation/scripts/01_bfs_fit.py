@@ -8,6 +8,14 @@ O4 核心問題 1: 節點振幅 A(d) 係 F_{5-d}×30 (整數 Fibonacci 級)
 對每個 BFS 距離層, 用 SMICA 4.17° 平滑數據計觀測 |T| mean,
 同每個候選模型比較 (χ² 用層內 spread 做誤差)。
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (原 /tmp + 舊鏡像硬編碼全數斷鏈) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)   # data/<n>
+_MP = lambda n: _os.path.join(_MAPS, n)   # data/maps/<n>
+# --- end path fix ---
 import numpy as np
 import healpy as hp
 import math
@@ -26,13 +34,13 @@ print("O4 01: BFS 距離函數 — Fibonacci 級 vs φ 衰減")
 print("=" * 72)
 
 # ---------- 1. 載入 SMICA (4.17° = R8 平滑, 同 23_smica_fibonacci.py) ----------
-m = hp.read_map('/tmp/smica2.fits', field=0)
+m = hp.read_map(_MP('smica2.fits'), field=0)
 nside = hp.get_nside(m)
 fwhm_rad = np.radians(4.17)
 sigma_rad = fwhm_rad / (2 * np.sqrt(2 * np.log(2)))
 m_smooth = hp.remove_dipole(hp.smoothing(m, sigma=sigma_rad))
 
-nodes = np.loadtxt('/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt')
+nodes = np.loadtxt(_DT('a5_nodes.txt'))
 sc = SkyCoord(ra=nodes[:, 0]*u.deg, dec=nodes[:, 1]*u.deg, frame='icrs')
 gal = sc.galactic
 pix = hp.ang2pix(nside, gal.l.deg, gal.b.deg, lonlat=True)
@@ -148,7 +156,7 @@ print(f"即係: 只保留 3 個級 = 3 代結構 (N_gen=3, ε³ 截斷)")
 print(f"BFS 層數: 0,1,2 = 3 級 (對應 2+1 = data+inversion)")
 
 # 儲存
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_fib_motivation/data/bfs_fit.txt', 'w') as f:
+with open(_DT('bfs_fit.txt'), 'w') as f:
     f.write("# O4 01: BFS 距離層統計\n")
     f.write(f"# 平滑: 4.17° FWHM, 節點: a5_nodes.txt, BFS 源: node 0 (冷斑)\n")
     f.write(f"# d n_nodes obs_absT_mean_uK obs_absT_std_uK F5-d_x30 150phi^-d 150phi^-d2\n")

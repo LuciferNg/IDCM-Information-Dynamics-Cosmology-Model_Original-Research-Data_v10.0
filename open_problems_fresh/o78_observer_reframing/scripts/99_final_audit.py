@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-O78 scripts/99_final_audit.py
-==============================
-最終 audit: 跨 doc 數值一致性 + 檔案完整性 + 所有推導核對。
+O78 scripts/99_final_audit.py — 最終審計 (A 層)
+===============================================
+設計鐵律 (per closeout 協議):
+  ① 任何總數/水位**一律由 data/*.json 現算**, 禁寫死。
+  ② 審計器**排除自己** (自身 json/log 於最後才寫, 否則必出假 FAIL)。
+  ③ doc 所引水位與現算值必須相等 (防「審計綠但水位偏低」)。
+  ④ FAIL 判定用 ok 布林, 不用 grep "FAIL" 字串。
+  ⑤ doc-claim 錨不綁死鏈長 (用 regex, 不寫死 scripts/01-08 一類)。
 
-檢查:
-  A. 數值一致性 (docs 之間)
-  B. 檔案完整性 (所有 docs/scripts 存在)
-  C. 跨 doc 引用一致性
-  D. 所有推導記錄完整
+產物: data/99_final_audit.json
 """
 # ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
 import os as _os
@@ -21,182 +22,182 @@ while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
         break
     _IDCM_REPO = _up
 # ────────────────────────────────────────────────────────────────────────────
+import json
 import os
-import math
 import re
 
 BASE = _IDCM_REPO + "/open_problems_fresh/o78_observer_reframing"
 DOCS = os.path.join(BASE, "docs")
 SCRIPTS = os.path.join(BASE, "scripts")
 DATA = os.path.join(BASE, "data")
+OUT = os.path.join(DATA, "99_final_audit.json")
+SELF = os.path.basename(os.path.abspath(__file__))
 
-ok = 0
-total = 0
+checks = []
 
-def check(name, cond, detail=""):
-    global ok, total
-    total += 1
-    ok += cond
-    mark = "PASS" if cond else "FAIL"
-    print(f"  [{mark}] {name} {detail}")
 
-def read_file_text(path):
-    try:
-        with open(path) as f:
-            return f.read()
-    except:
-        return ""
+def ck(key, ok, detail=""):
+    checks.append({"key": key, "ok": bool(ok), "detail": str(detail)})
+    print(f"  [{'PASS' if ok else 'FAIL'}] {key} {detail}")
+
+
+def read(p):
+    with open(p, encoding="utf-8") as f:
+        return f.read()
+
+
+def load_json(name):
+    p = os.path.join(DATA, name)
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
 
 def main():
+    os.makedirs(DATA, exist_ok=True)
     print("=" * 70)
-    print("O78 script 99: 最終 audit — 跨 doc 數值一致性 + 完整性")
+    print("O78 script 99: 最終審計 (A 層) — 派生量現算, 排除自己")
     print("=" * 70)
 
-    # ================================================================
-    # A. 檔案完整性
-    # ================================================================
-    print("\n[A] 檔案完整性")
-    expected_docs = [
-        "01_problem_record.md", "02_pure_math_reframing.md",
-        "03_interpolation_modes.md", "04_physical_role.md",
-        "05_ssh_analogy.md", "06_verdict.md", "07_closure_record.md"
-    ]
-    expected_scripts = [
-        "01_pure_math_reframing.py", "02_ssb_mass_term.py",
-        "03_ssh_dimerization.py", "04_parity_observables.py",
-        "05_verification_audit.py", "06_nyquist_identity.py",
-        "07_cmb_parity_prediction.py", "08_amplitude_phase_duality.py",
-        "99_final_audit.py"
-    ]
-    for d in expected_docs:
-        p = os.path.join(DOCS, d)
-        check(f"docs/{d} 存在", os.path.exists(p))
-    for s in expected_scripts:
-        p = os.path.join(SCRIPTS, s)
-        check(f"scripts/{s} 存在", os.path.exists(p))
-    check(f"data/ 目錄存在", os.path.isdir(DATA))
-    check(f"SESSION_START.md 存在", os.path.exists(os.path.join(BASE, "SESSION_START.md")))
+    # ----------------------------------------------------------------
+    # A. 檔案盤點 (派生)
+    # ----------------------------------------------------------------
+    print("\n[A] 檔案盤點")
+    all_py = sorted(f for f in os.listdir(SCRIPTS) if f.endswith(".py"))
+    canon = [f for f in all_py if re.match(r"^\d\d_.*\.py$", f) and f != SELF]
+    helper = [f for f in all_py if re.match(r"^(l2_|l3_).*\.py$", f)]
+    driver = sorted(f for f in os.listdir(SCRIPTS) if f.endswith(".sh"))
+    ck("A 推導支齊 01–08", len(canon) == 8, f"({len(canon)} 支)")
+    ck("A 審計支齊 l2/l3", len(helper) == 2, f"({helper})")
+    ck("A 驅動支存在", len(driver) >= 1, f"({driver})")
+    docs = sorted(f for f in os.listdir(DOCS) if f.endswith(".md"))
+    required_docs = {"01_problem_record.md", "02_pure_math_reframing.md",
+                     "03_interpolation_modes.md", "04_physical_role.md",
+                     "05_ssh_analogy.md", "06_verdict.md", "07_closure_record.md",
+                     "08_residual_and_open.md"}
+    ck("A 文檔齊 (required ⊆ 實際)", required_docs <= set(docs),
+       f"({len(docs)} 份; 缺 {sorted(required_docs - set(docs))})")
 
-    # ================================================================
-    # B. 核心數值一致性 (跨 doc)
-    # ================================================================
-    print("\n[B] 核心數值一致性 (跨 doc)")
-    # 讀取所有 docs
-    doc_texts = {}
-    for d in expected_docs:
-        p = os.path.join(DOCS, d)
+    missing_log = [f for f in canon
+                   if not os.path.exists(os.path.join(DATA, f"log_{f[:2]}.txt"))]
+    ck("A 每支推導支有 data/log_NN.txt", not missing_log, f"(缺: {missing_log})")
+
+    # ----------------------------------------------------------------
+    # B. 上游層全綠 (讀 JSON, 不重跑)
+    # ----------------------------------------------------------------
+    print("\n[B] 上游層全綠")
+    l2 = load_json("l2_independent_verify.json")
+    l3 = load_json("l3_doc_crosscheck.json")
+    ck("B L2 存在且全綠", bool(l2) and l2.get("all_pass"),
+       f"({l2['n_pass']}/{l2['n_total']})" if l2 else "(缺)")
+    ck("B L3 存在且全綠", bool(l3) and l3.get("all_pass"),
+       f"({l3['n_pass']}/{l3['n_total']})" if l3 else "(缺)")
+
+    # ----------------------------------------------------------------
+    # C. 四件套
+    # ----------------------------------------------------------------
+    print("\n[C] 四件套")
+    four = ["01_problem_record.md", "SESSION_START.md", "final_result.md", "README.md"]
+    for f in four:
+        ck(f"C {f} 存在", os.path.exists(os.path.join(BASE, f)))
+
+    states = {}
+    for f in four:
+        p = os.path.join(BASE, f)
         if os.path.exists(p):
-            doc_texts[d] = read_file_text(p)
-    all_text = "\n".join(doc_texts.values())
+            t = read(p)
+            m = re.search(r"狀態\**:?\s*([🟢🟡🔴])", t)
+            states[f] = m.group(1) if m else "?"
+    ck("C 四件套狀態標記一致", len(set(states.values())) == 1, f"({states})")
 
-    # 關鍵數值清單
-    values = [
-        ("Σγ_odd = 88", r"Σγ_odd.*88", "88"),
-        ("Σγ_even = 90", r"Σγ_even.*90", "90"),
-        ("Σγ_all = 178", r"Σγ_all.*178|178\s*=\s*2F", "178"),
-        ("μ² = 2", r"μ².*=.*2", "2"),
-        ("⟨W⟩² = 61.5", r"⟨W⟩².*61\.5|61\.5", "61.5"),
-        ("V_min = −61.5", r"V_min.*−61\.5|−61\.5", "−61.5"),
-        ("λ = 2/123", r"λ.*2/123|2/123", "2/123"),
-        ("88/90 = 44/45", r"88/90.*44/45|44/45", "44/45"),
-        ("264 = 3×88", r"264.*3.*88|3×88", "264"),
-        ("61.5/28.5 = 41/19", r"61\.5/28\.5.*41/19|41/19", "41/19"),
-        ("γ_{2n} = γ_n^(44)", r"γ_{2n}.*γ_n", "identity"),
-        ("γ_{2n−1} = half-int", r"半整數.*插值|half-int", "half"),
-        ("γ_44 = 2 = μ²", r"γ_44.*=.*2|Nyquist.*=.*μ²", "2"),
-        ("C_ℓ 奇偶比 = 0.9778", r"0\.9778|88/90.*0\.9778", "0.9778"),
-        ("44 = 因果視界", r"因果視界|causal horizon", "causal"),
-        ("88 = 波相位對偶", r"波相位對偶|phase-dual", "phase"),
-    ]
+    d1 = read(os.path.join(DOCS, "01_problem_record.md"))
+    ck("C docs/01 已標作廢並指回根版",
+       d1.startswith("# 🔻 本檔作廢") and "../01_problem_record.md" in d1, "")
 
-    for label, pattern, expected in values:
-        found = re.search(pattern, all_text, re.IGNORECASE)
-        check(f"數值 {label}", found is not None, f"({expected})")
+    # ----------------------------------------------------------------
+    # D. 命名更正 (原命名恢復) 全覆蓋
+    # ----------------------------------------------------------------
+    print("\n[D] 命名更正覆蓋")
+    texts = {f"docs/{f}": read(os.path.join(DOCS, f)) for f in docs}
+    for f in four:
+        p = os.path.join(BASE, f)
+        if os.path.exists(p):
+            texts[f] = read(p)
+    lacking = [n for n, t in texts.items()
+               if "世界/觀察者" in t and "因果視界" not in t]
+    ck("D 用「世界/觀察者」者必載「因果視界」", not lacking, f"(缺: {lacking})")
+    root_t = texts.get("01_problem_record.md", "")
+    ck("D 根記錄載命名史", "因果視界" in root_t and "v9" in root_t, "")
 
-    # ================================================================
-    # C. 跨 doc 引用一致性
-    # ================================================================
-    print("\n[C] 跨 doc 引用一致性")
-    # docs/06 引用 scripts/01-05 → 應該係 29/29 (舊), 但已更新到 44/44
-    verdict = doc_texts.get("06_verdict.md", "")
-    closure = doc_texts.get("07_closure_record.md", "")
-    check("docs/06 引用 scripts 全 PASS", "44/44" in closure or "29/29" in verdict)
-    check("docs/07 有 44/44 PASS", "44/44" in closure)
-    check("docs/07 有 8 scripts", "scripts/01-08" in closure)
-    check("docs/06 有原命名歷史", "因果視界" in verdict and "causal horizon" in verdict)
-    check("docs/06 有 v9 引入", "v9" in verdict)
-    check("docs/07 有原命名更正", "命名更正" in closure or "原命名恢復" in closure)
+    # ----------------------------------------------------------------
+    # E. 水位一致性: doc 所引 L2/L3 數 == JSON 現算
+    # ----------------------------------------------------------------
+    print("\n[E] 水位一致性 (doc 引用 vs JSON 現算)")
+    allt = "\n".join(texts.values())
+    if l2:
+        found = re.findall(r"L2[^\n]{0,90}?(\d+)\s*/\s*(\d+)", allt)
+        ok = any(int(a) == l2["n_pass"] and int(b) == l2["n_total"] for a, b in found)
+        ck("E doc 所引 L2 水位 == 現算", ok,
+           f"(JSON {l2['n_pass']}/{l2['n_total']}; doc 有 {sorted(set(found))[:4]})")
+    if l3:
+        found = re.findall(r"L3[^\n]{0,90}?(\d+)\s*/\s*(\d+)", allt)
+        ok = any(int(a) == l3["n_pass"] and int(b) == l3["n_total"] for a, b in found)
+        ck("E doc 所引 L3 水位 == 現算", ok,
+           f"(JSON {l3['n_pass']}/{l3['n_total']}; doc 有 {sorted(set(found))[:4]})")
 
-    # ================================================================
-    # D. 所有推導記錄完整
-    # ================================================================
-    print("\n[D] 推導記錄完整性")
-    # 每個 script 對應嘅推導應該有 doc 記錄
-    script_topics = [
-        ("01", "Z2 分級", "02_pure_math_reframing.md"),
-        ("02", "SSB 質量項", "04_physical_role.md"),
-        ("03", "SSH 類比", "05_ssh_analogy.md"),
-        ("04", "可觀測對應", "04_physical_role.md"),
-        ("05", "獨立 audit", "07_closure_record.md"),
-        ("06", "Nyquist 身份", "07_closure_record.md"),
-        ("07", "CMB parity", "07_closure_record.md"),
-        ("08", "振幅-相位對偶", "07_closure_record.md"),
-    ]
-    for snum, topic, target_doc in script_topics:
-        doc_path = os.path.join(DOCS, target_doc)
-        doc_text = doc_texts.get(target_doc, "")
-        check(f"script {snum} ({topic}) 有記錄", os.path.exists(doc_path) and len(doc_text) > 100)
+    # ----------------------------------------------------------------
+    # F. 腳本 → 文檔 覆蓋
+    # ----------------------------------------------------------------
+    print("\n[F] 腳本 → 文檔覆蓋")
+    uncovered = [f for f in canon if f[:-3] not in allt]
+    ck("F 每支推導支有文檔記錄", not uncovered, f"(缺: {uncovered})")
+    uncovered_h = [f for f in helper if f[:-3] not in allt]
+    ck("F 每支審計支有文檔記錄", not uncovered_h, f"(缺: {uncovered_h})")
 
-    # ================================================================
-    # E. 格式一致性
-    # ================================================================
-    print("\n[E] 格式一致性")
-    for dname, text in doc_texts.items():
-        check(f"docs/{dname} 有 header", text.startswith("# "))
-        check(f"docs/{dname} 有日期", "日期" in text or "Date" in text)
-        check(f"docs/{dname} 有狀態", "🟢" in text or "🔴" in text or "🟡" in text)
+    # ----------------------------------------------------------------
+    # G. 禁區 / 誠實標記
+    # ----------------------------------------------------------------
+    print("\n[G] 禁區與誠實標記")
+    ck("G 禁區節存在", "## 六、禁區" in root_t, "")
+    ck("G 開放項台帳存在", "## 五、開放項台帳" in root_t, "")
+    ck("G CMB SNR 附 σ 假設與敏感度",
+       ("6.98" in allt) and (("3.49" in allt) or ("敏感度" in allt)), "")
+    ck("G 「觀察者」已標為後期 re-label",
+       ("後期 re-label" in allt) or ("re-label" in allt), "")
+    ck("G H2 平凡性未被推翻", ("H2" in allt) and ("平凡" in allt), "")
 
-    # ================================================================
-    # F. 最終驗證: 獨立數值重算 (跟 script 05 一樣, 但獨立寫一次)
-    # ================================================================
-    print("\n[F] 獨立數值重算 (第二次, 確保一致)")
-    N = 44
-    N88 = 88
-    S_odd = sum(4 * math.sin(math.pi * k / (2 * N88)) ** 2 for k in range(1, N88 + 1, 2))
-    S_even = sum(4 * math.sin(math.pi * k / (2 * N88)) ** 2 for k in range(2, N88 + 1, 2))
-    S_all = S_odd + S_even
-    mu2 = S_even - S_odd
-    lam = 2.0 / 123.0
-    W2 = mu2 / (2 * lam)
-    Vmin = -(mu2 ** 2) / (4 * lam)
-    g44 = 4 * math.sin(math.pi * 44 / (2 * N88)) ** 2
-    pred_ratio = 88.0 / 90.0
+    # ----------------------------------------------------------------
+    # 匯總
+    # ----------------------------------------------------------------
+    npass = sum(1 for c in checks if c["ok"])
+    total = len(checks)
+    out = {
+        "layer": "A",
+        "checks": checks,
+        "n_pass": npass,
+        "n_total": total,
+        "all_pass": npass == total,
+        "derived": {
+            "canon_scripts": len(canon),
+            "helper_scripts": len(helper),
+            "docs": len(docs),
+            "l2": f"{l2['n_pass']}/{l2['n_total']}" if l2 else None,
+            "l3": f"{l3['n_pass']}/{l3['n_total']}" if l3 else None,
+        },
+    }
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=2, sort_keys=True)
 
-    check("Σγ_odd = 88", abs(S_odd - 88) < 1e-9, f"({S_odd:.10f})")
-    check("Σγ_even = 90", abs(S_even - 90) < 1e-9, f"({S_even:.10f})")
-    check("Σγ_all = 178", abs(S_all - 178) < 1e-9, f"({S_all:.10f})")
-    check("μ² = 2", abs(mu2 - 2) < 1e-9, f"({mu2:.10f})")
-    check("⟨W⟩² = 61.5", abs(W2 - 61.5) < 1e-9, f"({W2:.10f})")
-    check("V_min = −61.5", abs(Vmin + 61.5) < 1e-9, f"({Vmin:.10f})")
-    check("γ_44 = 2", abs(g44 - 2) < 1e-9, f"({g44:.10f})")
-    check("C_ℓ 奇偶比 = 88/90", abs(pred_ratio - 88 / 90) < 1e-12, f"({pred_ratio:.10f})")
-    check("μ² = γ_44", abs(mu2 - g44) < 1e-9, f"(μ²={mu2}, γ_44={g44})")
-
-    # ================================================================
-    # 總結
-    # ================================================================
     print("\n" + "=" * 70)
-    print(f"最終 audit 結果: {ok}/{total} PASS")
-    if total == ok:
-        print("🎉 全部 PASS — O78 所有推導、公式、數值、文檔完整一致!")
-        print("  8 scripts × 44/44 PASS")
-        print("  7 docs 全部完整, 數值一致")
-        print("  原命名歷史已恢復 (44=因果視界, 88=波相位對偶)")
-        print("  跨 doc 引用一致")
+    print(f"最終 audit 結果: {npass}/{total} PASS → data/99_final_audit.json")
+    if npass == total:
+        print("🎉 全綠 — O78 全鏈一致，無漂移")
     else:
-        print(f"❌ 有 {total-ok} 個 FAIL — 需要修正")
+        print(f"❌ {total - npass} 個 FAIL — 需修正")
     print("=" * 70)
-    return 0 if total == ok else 1
+    return 0 if npass == total else 1
+
 
 if __name__ == "__main__":
     import sys

@@ -125,3 +125,22 @@ o4_fib_motivation/
 > ⚠️ 依據 `idcm-closeout` §8.1：跨 O 問題**只登記移交，唔准就地修**。本節由**外部審計**寫入，
 > 本 O 之 session **有權刪去或改寫本節**（上方內容不受影響）——但如果決定保留，
 > 請在 GATE / 下輪 round doc 裏明文記下「已接納 / 已處理」。
+
+---
+
+## ★ 2026-11-05 上游身份審計（append-only）
+
+> 觸發: register handoff O1/edge-length (2026-11-04) + P4 (2026-11-04)。
+> 獨立重算: `../o4_renew/scripts/H02` (六項) / `H04` (PSLQ) / `H05` (精確 charpoly)。
+> 完整影響矩陣: `../o4_renew/04_true_orbit_impact.md`。**本節唔改動上方任何內容。**
+
+### 前置資料修正（原「BFS 距離分佈: 1+4+8+11+12+11+8+4+1 (直徑8)」作廢）
+
+真 orbit（truncated dodecahedron, degree 3）BFS profile = **[1,3,4,6,8,10,8,10,6,3,1]**（直徑 10）。
+
+### ghost-tree 路徑問題：已處理（2026-11-05）
+
+上方「全樹路徑衛生審計註記」所列 16 個 ghost-tree call site **已全部參數化**：
+`../o4_renew/scripts/H01_path_fix.py` 改 20 支 scripts 共 **48 處**（`/tmp/*.fits` 17 處 + 舊鏡像路徑 31 處），殘留 0。
+map 以 symlink 接入 `data/maps/`（指向 p14 planck_pr3），`a5_nodes.txt` → `data/a5_nodes.txt`。
+新增 `scripts/run_all_v3_full21.sh`（覆蓋 01–21 全部 21 支；舊 v2 只覆蓋 01–14）。

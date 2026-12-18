@@ -131,3 +131,23 @@ W3=312.13 🔴) — 窗中心身份維持開放, O252 R13 reinforced;
 O252 兩條路徑 (𝒫 經 O143 / hop 經 O179) 皆結構性關閉。
 
 詳細: SESSION_START.md「重新開放 (2026-10-18)」節。
+
+---
+
+## 八、Euclid DR1-Foundation 阻塞評估 (2026-11-14, append-only)
+
+> 用戶問: DR1-Foundation (2026-11-12) 已發佈, 原先 P1/P3/P4/P5 阻塞是否可推。
+> 詳細: docs/07_euclid_dr1_feasibility.md · scripts/09 (coverage) + 10 (W 預言)
+
+**覆蓋 (官方 HEALPix map 實測)**: DR1-Foundation **只覆蓋 2/60 個 A₅ 節點**:
+- node 34: RA 226.75, Dec +74.16, hop=6, frust=0, W=1.0000
+- node 58: RA 93.29, Dec −35.74, hop=3, frust=1, W=1.4857
+- 預言密度比 W(34)/W(58) = **0.673**
+
+**實測 (S3 HATS MER wide)**: 面積修正後 (occupied pixels) 總密度 422,318 / 435,767 deg⁻²
+(ratio 1.03); brightness-matched (flux_vis>0.2) 密度比 = **0.68** — 同預言 0.673 差 1%,
+但 threshold scan 係 **post-hoc** (未預註冊) ⟹ **唔可當命中**, 只係「兼容跡象」。
+
+**判定**: 🟡 阻塞部分解除 (2 節點可檢驗, P1/P4/P5); 🔴 完整 P1 (60 節點相關性)
+等 full DR1 (2027-06); 🔴 P3 (多圈位置漂移) 仍理論內部。IRSA TAP 對大表太慢
+(COUNT 4 min timeout), S3 HATS parquet 係可用路徑。

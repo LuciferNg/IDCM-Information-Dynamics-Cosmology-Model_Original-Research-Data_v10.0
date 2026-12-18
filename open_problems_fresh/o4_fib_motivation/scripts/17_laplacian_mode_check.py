@@ -13,6 +13,14 @@ O4 16 發現: 層均衰減唔係 φ⁻¹ (偏差 -47%), 層內分散極大
 2. 定係 |T| 根本冇圖譜結構 (純噪聲)?
 3. 同「F₅·φ^(-d) 層均」vs「特徵模態疊加」邊個解釋力高?
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (原 /tmp + 舊鏡像硬編碼全數斷鏈) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)   # data/<n>
+_MP = lambda n: _os.path.join(_MAPS, n)   # data/maps/<n>
+# --- end path fix ---
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -29,7 +37,7 @@ print("O4 17: 特徵模態投影分析 — |T| 有冇圖譜結構?")
 print("=" * 72)
 
 # ---------- 載入 ----------
-nodes = np.loadtxt('/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt')
+nodes = np.loadtxt(_DT('a5_nodes.txt'))
 vecs = np.array([np.array([math.cos(math.radians(d))*math.cos(math.radians(r)),
                            math.cos(math.radians(d))*math.sin(math.radians(r)),
                            math.sin(math.radians(d))]) for r, d in nodes])
@@ -60,7 +68,7 @@ L = D - A
 eigvals, eigvecs = np.linalg.eigh(L)
 
 # 溫度
-m = hp.read_map('/tmp/smica2.fits', field=0)
+m = hp.read_map(_MP('smica2.fits'), field=0)
 nside = hp.get_nside(m)
 sc = SkyCoord(ra=nodes[:, 0]*astro_u.deg, dec=nodes[:, 1]*astro_u.deg, frame='icrs')
 gal = sc.galactic
@@ -133,7 +141,7 @@ for fwhm in [0.5, 4.17]:
     print(f"Spearman ρ = {rho:.4f}, p = {p_sp:.3f}")
     print(f"→ {'距離相關顯著' if p_sp < 0.05 else '距離相關唔顯著 — φ 衰減缺乏獨立支持!'}")
 
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_fib_motivation/data/laplacian_mode_check.txt', 'w') as f:
+with open(_DT('laplacian_mode_check.txt'), 'w') as f:
     f.write("# O4 17: 特徵模態投影分析\n")
     for fwhm in [0.5, 4.17]:
         f.write(f"# FWHM={fwhm}: 見 stdout\n")

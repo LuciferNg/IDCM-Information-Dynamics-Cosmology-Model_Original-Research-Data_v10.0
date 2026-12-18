@@ -7,11 +7,20 @@ B2: 多重度 3?
 B3: vertex-transitive 60/60?
 B4: 隨機對照 λ₂ ≈ 0?
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (H07) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)
+_MP = lambda n: _os.path.join(_MAPS, n)
+# --- end path fix ---
+_OPF = _os.path.normpath(_os.path.join(_HERE, '..', '..'))
 import numpy as np
 import math
 from collections import defaultdict, deque
 
-BASE = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh'
+BASE = _OPF
 phi = (1 + 5**0.5) / 2
 print("=" * 72)
 print("O4_renew B01: 圖譜獨立驗證")

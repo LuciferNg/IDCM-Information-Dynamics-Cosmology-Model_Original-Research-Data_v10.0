@@ -7,6 +7,14 @@
 
 檢查: 高緯 4 節點子集 (|b|≥30°) 喺 SMICA/NILC/Commander 嘅 ratio
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (原 /tmp + 舊鏡像硬編碼全數斷鏈) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)   # data/<n>
+_MP = lambda n: _os.path.join(_MAPS, n)   # data/maps/<n>
+# --- end path fix ---
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -15,7 +23,7 @@ from astropy.coordinates import SkyCoord
 import astropy.units as astro_u
 from scipy import stats as st
 
-BASE = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh'
+BASE = _os.path.normpath(_os.path.join(_HERE, '..', '..'))
 
 print("=" * 72)
 print("O4 21: 高緯 ΔE=0 子集跨地圖驗證")
@@ -56,9 +64,9 @@ print(f"高緯 ΔE=0 節點: {highlat_dE0}")
 print(f"高緯其他節點 (n={len(highlat_others)}): {highlat_others}")
 
 maps = {
-    'SMICA':    ('/tmp/smica2.fits',    False),
-    'NILC':     ('/tmp/nilc.fits',      True),
-    'Commander':('/tmp/commander.fits', True),
+    'SMICA':    (_MP('smica2.fits'),    False),
+    'NILC':     (_MP('nilc.fits'),      True),
+    'Commander':(_MP('commander.fits'), True),
 }
 
 print(f"\n{'地圖':<10} {'FWHM':>5} {'高緯ΔE=0 mean':>14} {'高緯其他 mean':>14} {'ratio':>7} {'Welch p':>8}")

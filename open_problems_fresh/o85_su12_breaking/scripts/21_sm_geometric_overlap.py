@@ -30,8 +30,10 @@ def gamma(n):
     return 4 * math.sin(math.pi * n / 88) ** 2
 
 results = []
+checks = []   # 2026-10-24 Layer-2c 審計：補記錄逐項 check（原支只存 bool，無 data 產物）
 def check(name, cond, detail=""):
     results.append(cond)
+    checks.append({"tag": f"S{len(checks)+1}", "name": name, "pass": bool(cond), "detail": str(detail)})
     print(f"  [{'PASS' if cond else 'FAIL'}] {name}" + (f" -- {detail}" if detail else ""))
 
 print("=" * 74)
@@ -137,4 +139,23 @@ print("\n--- 結果 ---")
 print(f"  PASS: {results.count(True)} / FAIL: {results.count(False)}  (total {len(results)})")
 print("[O85-Sf] FINAL:", "S(m)=1 結構判定成立 + O137/CY₃ no-go 引用"
       if results.count(False) == 0 else "FAIL")
+
+# --- data 產物（2026-10-24 Layer-2c 審計補回；結論未變，逐 check 原樣記錄）---
+import json as _json, os as _os
+_DATA = {
+    "total": len(results),
+    "passed": results.count(True),
+    "failed": results.count(False),
+    "n_pass": results.count(True),
+    "n_fail": results.count(False),
+    "n_total": len(results),
+    "checks": checks,
+    "scripts_num": "21",
+    "note": "本支原只印 stdout（無 data 產物）；2026-10-24 由 Layer-2c 全 docs 漂移掃描（scripts/27 A1）"
+            "發現有 doc 宣稱 15/15 而無可機器核之 data ⟹ 補寫逐 check 記錄。結論未變（15/15 維持）。",
+}
+_os.makedirs("data", exist_ok=True)
+with open("data/21_sm_geometric_overlap.json", "w") as _f:
+    _json.dump(_DATA, _f, indent=2, ensure_ascii=False)
+print(f"  ✅ data/21_sm_geometric_overlap.json 已寫（{_DATA['passed']}/{_DATA['total']}）")
 exit(0)

@@ -94,3 +94,30 @@ Miras = 73.29 = H₀_idcm × (1+κφ⁻¹/4) ✅ (0.01%)
 - **處理**: ① `note` 補記四輪攻堅結果（ref docs/07，append-only，state 保持 closed）；② `handoff` O186→P8（H0 張力）載兩個觀測閘觸發條件：RR Lyrae Hubble-flow H₀ σ<0.5（判 P3=73.06）、MCP N≳124 星系（判候選 φ⁻¹/34=73.9095 vs 幾何 72.59）
 - **驗證**: `check` HARD DRIFT 0 / STATUS-DRIFT 0 / REF-MISSING 0；P8 incoming 已見 O186 條目
 - **時間戳**: register 事件 ts=2026-10-29（發佈日）；攻堅工作本身 2026-10-10（git commit 日期一致）
+
+## Session 記錄 (2026-12-05) — 八步全鏈收尾（docs/08）
+
+- **① 腳本歸檔**: scripts/05_attack_verify.py（攻堅四輪計算 19/19，補 heredoc 缺口）＋ scripts/06_chain_audit.py（審計器）；scripts 共 6 支，logs 5 支，data 2 個 JSON。
+- **② audit-verify**: 01–05 重跑 44/44（5+6+8+6+19）＋ 07 9/9 ＋ 08 8/8，logs 01–04 與 canonical **逐字節 identical**；06 審計器 88/88 綠。
+- **③ 數字無漂移**: canonical 60-dps 重算；docs 值全在 0.5 ulp；docs/02 69.78 截斷已附註；無斷鏈（markdown 0 斷、scripts 引用全存在）。
+- **④ register incoming**: O186* = **0**（全 jsonl 掃描，精確 target 匹配，無子 pid）。
+- **⑤ handoff**: 既有 O186→P8 觀測閘（10-29）維持；本輪新增 **O186→O16 回執**（Cepheid 零軸 vs P6、M-家族獨立核對一致）。
+- **⑥ 下游影響**: O16 Gaia DR4（Δα≈−0.002）與 O186 零軸一致；O16 P6/P7 屬其自身層，不影響 O186 數值；v11 0 引用。
+- **⑦ 四件套**: README / 01_problem_record / SESSION_START / final_result 同步。
+- **⑧ 殘留**: R1/R6/R7 數據閘；新開放 N1–N7（docs/08 §7）。
+- **本輪零 git**（並行 agent 指示），全部改動在碟未提交。
+
+## Session 記錄 (2026-12-05) — Gaia DR4 相關性（docs/09）
+
+- **實測**（TAP 直查）：DR4 開放 2026-12-02；gaia_source 2,000,033,276；vari_rrlyrae 246,380（新增 metallicity）；vari_long_period_variable 4,437,454。
+- **關鍵量**：DR3→DR4 視差差（DR4 SNR>10、ruwe<1.4、LPV 樣本）中位 Δϖ ≈ −(18–58) µas；p=0.5–1 mas 等於 **−8.4%**，大過 O186 0.5–1% 判別精度。
+- **判定**：DR4 無直接 H₀；O186 預言不變。TRGB（HST/CCHP）與 Maser（VLBI）不受影響；Miras 73.3±2.6（Huang+2020 用 Gaia DR2）需 DR4 重校；RR Lyrae P3 仍未測試（R6 閘不變）。
+- **新開放**：N8 DR4-based Miras/RR 零點重校；N9 DR4 RR Lyrae metallicity（246k）→ n=6 家族控制測試。
+- **產物**：scripts/07_gaia_dr4_check.py（9/9）、data/07_gaia_dr4.json、docs/09。handoff → P8（見 register）。
+
+## Session 記錄 (2026-12-05) — MCP 2026 再分析（docs/10）
+
+- **文獻**：Pesce+2026 erratum（spot tables 更新）；Stiskalek & Desmond 2026 (2609.17684) 71.6±3.7；arXiv:2608.06247 C15 71.5±2.6／M25 69.7±2.6；Boruah+2021 70.1±2.9。
+- **實測比較**：候選 73.9095 對全部 PV-corrected 值 4/4 較幾何 72.59 更遠；2ΔlnL 全利幾何（+0.32…+1.39，單個 <3.84）；幾何 max|z|=1.11σ。
+- **判定**：**R1 🟡→🔴**（「0.013% 命中」撤回；代數身份 34=F₉=N_d−10 保留）；**R7 維持 🟡**；**N4 結案**（比較框架 = PV-corrected）。
+- **產物**：scripts/08_mcp_2026_update.py（8/8）、data/08_mcp_2026.json、docs/10；docs/07＋docs/08 append 撤回指針。handoff → P8。

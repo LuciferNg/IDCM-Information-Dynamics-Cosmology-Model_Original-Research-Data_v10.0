@@ -205,3 +205,60 @@ print("""
   - 驗證 θ_site 扣除嘅 QFT 來源
   - 檢查 7/48 係咪有更深結構 (世代投影?)
 """)
+
+
+# ===================================================================
+# PROVENANCE — 產物落 data/02_theta_site_pivot.json + PASS 計數
+# ===================================================================
+import json, os as _os
+
+BASE = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+
+_checks = []
+
+
+def _chk(tag, cond, detail=""):
+    _checks.append({"tag": tag, "ok": bool(cond), "detail": str(detail)})
+    print(f"  [{'PASS' if cond else 'FAIL'}] {tag}  {detail}")
+    return bool(cond)
+
+
+print()
+print("=" * 74)
+print("PROVENANCE: 產物落盤 + 檢核")
+print("=" * 74)
+
+_chk("θ_site = 2π/88 = π/44", abs(float(theta_site) - float(mp.pi / 44)) < 1e-30,
+     f"{mp.nstr(theta_site,12)} rad")
+_chk("θ* = 7π/2112", abs(float(theta_star) - float(7 * mp.pi / 2112)) < 1e-30,
+     f"{mp.nstr(theta_star,12)} rad")
+_chk("θ*/θ_site = 7/48", abs(float(ratio) - 7 / 48) < 1e-25,
+     f"ratio={mp.nstr(ratio,12)}, 7/48={mp.nstr(mp.mpf(7)/48,12)}")
+_chk("ω_cmb = ω_ring(1-π/44)", abs(float(w_cmb) - float(omega_ring * (1 - mp.pi / 44))) < 1e-20,
+     f"{mp.nstr(w_cmb,8)}")
+_chk("Δω = ω_ring·θ_site", abs(float(omega_ring * theta_site) - float(omega_ring * mp.pi / 44)) < 1e-20,
+     f"{mp.nstr(omega_ring*theta_site,6)}")
+_chk("2112 = 88 × 24 = 2N_d × 2BN_gen", 2112 == 88 * 24,
+     "88×24=2112; 88=2N_d, 24=2BN_gen")
+_chk("48 = B²N_gen = 4²×3", 48 == 4 ** 2 * 3, "= 16×3")
+
+_out = {
+    "checks": _checks,
+    "n_pass": sum(1 for _c in _checks if _c["ok"]),
+    "n_total": len(_checks),
+    "theta_site_rad": float(theta_site),
+    "theta_star_rad": float(theta_star),
+    "ratio_theta_star_over_site": float(ratio),
+    "seven_over_48": 7 / 48,
+    "omega_ring": float(omega_ring),
+    "omega_cmb": float(w_cmb),
+    "delta_omega": float(omega_ring * theta_site),
+    "identity_2112": "88 * 24 = 2*N_d * 2*B*N_gen",
+    "identity_48": "B^2 * N_gen = 16*3",
+}
+_p = _os.path.join(BASE, "data", "02_theta_site_pivot.json")
+_os.makedirs(_os.path.dirname(_p), exist_ok=True)
+with open(_p, "w", encoding="utf-8") as _f:
+    json.dump(_out, _f, ensure_ascii=False, indent=2, default=str)
+print(f"\n  寫出: {_p}")
+print(f"\n判：θ_site 樞紐 ⟹ {_out['n_pass']}/{_out['n_total']} PASS")

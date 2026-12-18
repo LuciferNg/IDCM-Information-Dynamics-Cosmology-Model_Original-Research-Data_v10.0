@@ -13,6 +13,14 @@ O4 機制 3: 節點振幅等級 F₃/F₄/F₅ 係咪由 K_Chain 譜 γ_n 組合
 - 冷斑 (d=0) = 主模式 n=44 (SYNC, ℓ=44)
 - 高階模式疊加: F_m 係咪對應 γ_n 嘅代數組合?
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (原 /tmp + 舊鏡像硬編碼全數斷鏈) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)   # data/<n>
+_MP = lambda n: _os.path.join(_MAPS, n)   # data/maps/<n>
+# --- end path fix ---
 import numpy as np
 import math
 
@@ -101,7 +109,7 @@ print(f"ε 截斷階: ε³ = {eps**3:.6f} ≈ 1/41.6 (3 代截斷)")
 print(f"RMS = ε⁵/8: 5 個管道量化單元, /8 = 2³ 二分")
 
 # 儲存
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_fib_motivation/data/kchain_spectrum.txt', 'w') as f:
+with open(_DT('kchain_spectrum.txt'), 'w') as f:
     f.write("# O4 03: K_Chain 譜分析\n")
     f.write(f"# n gamma 1/gamma amplitude\n")
     for n in range(1, 44):

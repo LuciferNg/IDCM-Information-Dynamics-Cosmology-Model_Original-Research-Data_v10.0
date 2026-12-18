@@ -17,6 +17,14 @@ O4 核心閉合: 點解振幅按 φ 每 hop 衰減?
 
 驗證: λ₂ = φ⁻² 精確度, √λ₂ = φ⁻¹, 多重度 3 = F₄
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (原 /tmp + 舊鏡像硬編碼全數斷鏈) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)   # data/<n>
+_MP = lambda n: _os.path.join(_MAPS, n)   # data/maps/<n>
+# --- end path fix ---
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -47,7 +55,7 @@ print(f"維數平方和: 1+9+9+16+25 = 60 = |A₅| ✅")
 
 # ---------- 3. 圖譜 λ₂ = φ⁻² ----------
 print("\n=== 3. A₅ 圖譜: λ₂ = φ⁻² (精確) ===")
-nodes = np.loadtxt('/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt')
+nodes = np.loadtxt(_DT('a5_nodes.txt'))
 vecs = np.array([np.array([math.cos(math.radians(d))*math.cos(math.radians(r)),
                            math.cos(math.radians(d))*math.sin(math.radians(r)),
                            math.sin(math.radians(d))]) for r, d in nodes])
@@ -135,7 +143,7 @@ print("""
 """)
 
 # 儲存
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_fib_motivation/data/spectrum_closure.txt', 'w') as f:
+with open(_DT('spectrum_closure.txt'), 'w') as f:
     f.write("# O4 10: 光譜閉合\n")
     f.write(f"# cos(36°)={math.cos(math.radians(36)):.10f}, φ/2={phi/2:.10f}\n")
     f.write(f"# cos(72°)={math.cos(math.radians(72)):.10f}, (φ-1)/2={(phi-1)/2:.10f}\n")

@@ -14,7 +14,7 @@
 | P5 | 宿主干涉比 4.96 否決 | ✅ | docs/07 |
 | P6 | 冇老化 | ✅ | crystal_stress |
 | P7 | 種子上限 | ✅ | 434 LRD (0.27) + **UHz1 δ_eff 91.4** |
-| P8 | 冇 Hawking | ✅ | null (冇蒸發觀測) |
+| P8 | Hawking 時標極長 (蒸發不可見) | ✅ | null (冇蒸發觀測) |
 | P9 | UHECR 返池簽名 | 🟡 | Auger UHECR-Cen A/AGN 關聯方向支持 |
 | P10 | 冇回收中 | ✅ | null (BHMF 冇萎縮端) |
 | P11 | 噴流/UHECR 返池 | 🟡 | 同 P9 (AGN 噴流 = 返池通道) |

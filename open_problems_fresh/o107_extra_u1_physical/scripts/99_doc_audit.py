@@ -223,10 +223,10 @@ check("02_verify 最後修正 (09-08)",
 # docs 引用檢查: docs/01 同 docs/02 唔應該引用 docs/10 (後者係 sibling 09-05 後加)
 check("docs/01 冇引用 docs/10 (零前向引用)", "docs/10" not in contents["docs/01_problem_record.md"], "")
 check("docs/02 冇引用 docs/10 (零前向引用)", "docs/10" not in contents["docs/02_closure_report.md"], "")
-# SESSION_START 嘅 528=2×264 來自 O107-04 (09-08 正當推導), 唔係引用 docs/10 — 合法
-check("SESSION_START 528=2×264 出自 O107-04 (09-08)", 
-      "528 = 2×264" in contents["SESSION_START.md"] and "O107-04" in contents["SESSION_START.md"], 
-      "(O107-04 推導, 唔係 docs/10 引用)")
+# SESSION_START 現況 (2026-12-05): 528 用 132 腿表述, 並已標 falsified
+check("SESSION_START 標 falsified 狀態並保留 528=4×132 腿",
+      ("falsified" in contents["SESSION_START.md"]) and ("528 = 4 × 132" in contents["SESSION_START.md"]),
+      "(2026-12-05 更正版)")
 
 # ============================================================
 # 9. 總結
@@ -240,5 +240,5 @@ else:
     print(f"\n  ❌ {failed} 項失敗")
 
 with open(os.path.join(BASE, "data", "99_doc_audit.json"), "w") as f:
-    json.dump({"passed": passed, "failed": failed, "date": "2026-09-08"}, f, indent=2)
+    json.dump({"passed": passed, "failed": failed, "date": "2026-12-05"}, f, indent=2)
 print("\n✅ 審計結果已保存到 data/99_doc_audit.json")

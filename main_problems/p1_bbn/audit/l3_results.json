@@ -410,6 +410,12 @@
   },
   {
    "doc": "09_summary.md",
+   "claim": "6.2116e-10",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "09_summary.md",
    "claim": "6.2116×10⁻¹⁰",
    "key": "eta_B",
    "status": "PASS"
@@ -590,7 +596,19 @@
   },
   {
    "doc": "11_o163_handoff_absorption.md",
+   "claim": "2.456846e-5",
+   "key": "D_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
    "claim": "9.3843e-6",
+   "key": "He3_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "11_o163_handoff_absorption.md",
+   "claim": "9.384318e-6",
    "key": "He3_H",
    "status": "PASS"
   },
@@ -802,6 +820,144 @@
    "doc": "final_result.md",
    "claim": "0.674071",
    "key": "h_cmb",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/02_eta_b_structural.md",
+   "claim": "6.2116238",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/02_eta_b_structural.md",
+   "claim": "0.0227185937",
+   "key": "Omega_b_h2",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/02_eta_b_structural.md",
+   "claim": "0.142618",
+   "key": "n_over_p",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/02_eta_b_structural.md",
+   "claim": "0.2496",
+   "key": "Yp",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/02_eta_b_structural.md",
+   "claim": "0.249633",
+   "key": "Yp",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/02_eta_b_structural.md",
+   "claim": "16/3",
+   "key": "ratio_DM_b",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/02_eta_b_structural.md",
+   "claim": "3/19",
+   "key": "ratio_b_m",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/02_eta_b_structural.md",
+   "claim": "0.67407112",
+   "key": "h_cmb",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/02_eta_b_structural.md",
+   "claim": "0.674071",
+   "key": "h_cmb",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/02_eta_b_structural.md",
+   "claim": "5.3333",
+   "key": "ratio_DM_b",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/02_eta_b_structural.md",
+   "claim": "0.157895",
+   "key": "ratio_b_m",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/07_he3_and_omegab.md",
+   "claim": "67.407112",
+   "key": "H0_cmb",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/07_he3_and_omegab.md",
+   "claim": "67.423",
+   "key": "H0_BBN_O5-3",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/13_o163_omega_b_status.md",
+   "claim": "6.2116e-10",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/13_o163_omega_b_status.md",
+   "claim": "6.2116238",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/13_o163_omega_b_status.md",
+   "claim": "0.0227185937",
+   "key": "Omega_b_h2",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/13_o163_omega_b_status.md",
+   "claim": "2.456846e-5",
+   "key": "D_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/13_o163_omega_b_status.md",
+   "claim": "9.384318e-6",
+   "key": "He3_H",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/13_o163_omega_b_status.md",
+   "claim": "3/19",
+   "key": "ratio_b_m",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/14_open_residuals_and_upstream.md",
+   "claim": "6.2116e-10",
+   "key": "eta_B",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/14_open_residuals_and_upstream.md",
+   "claim": "16/3",
+   "key": "ratio_DM_b",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/14_open_residuals_and_upstream.md",
+   "claim": "4.9724",
+   "key": "Omega_b_mass",
+   "status": "PASS"
+  },
+  {
+   "doc": "docs/15_predictive_power.md",
+   "claim": "0.142618",
+   "key": "n_over_p",
    "status": "PASS"
   }
  ],
@@ -1029,6 +1185,41 @@
    "value": "2.555×10⁻⁵",
    "status": "OK(line-marker)",
    "text": "| D/H | 2.555×10⁻⁵ (1.12%) | **2.457×10⁻⁵** (−2.74%) | 🟡 η_B 傳播 |"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 148,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "**前設問題**: 重現 2026-08-15 首推舊鏈（Ω_Λ=4/(φ⁴−1) → Ω_b=Ω_m/(1+6.5030) → η_B），"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 156,
+   "value": "6.0622e-10",
+   "status": "OK(line-marker)",
+   "text": "**結論**: Ω_Λ=0.68328157、Ω_b=0.04221224、Ω_bh²=0.02224293、η_B=6.0816e-10（舊文檔 6.0622e-10，"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 156,
+   "value": "0.02224",
+   "status": "OK(line-marker)",
+   "text": "**結論**: Ω_Λ=0.68328157、Ω_b=0.04221224、Ω_bh²=0.02224293、η_B=6.0816e-10（舊文檔 6.0622e-10，"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 156,
+   "value": "0.04221",
+   "status": "OK(line-marker)",
+   "text": "**結論**: Ω_Λ=0.68328157、Ω_b=0.04221224、Ω_bh²=0.02224293、η_B=6.0816e-10（舊文檔 6.0622e-10，"
+  },
+  {
+   "doc": "03_first_results.md",
+   "line": 156,
+   "value": "0.68328",
+   "status": "OK(line-marker)",
+   "text": "**結論**: Ω_Λ=0.68328157、Ω_b=0.04221224、Ω_bh²=0.02224293、η_B=6.0816e-10（舊文檔 6.0622e-10，"
   },
   {
    "doc": "04_li7_suppression.md",
@@ -1829,6 +2020,20 @@
    "text": "即「觀測值」本身就係 IDCM 用舊 D/H=2.555e-5 嘅**預測值** —— **循環引用**。"
   },
   {
+   "doc": "10_residual_resolution.md",
+   "line": 171,
+   "value": "2.555e-5",
+   "status": "OK(line-marker)",
+   "text": "**事前判準**: R1 指數差須 <0.1%（結構上仍取 −φ）；R2 須證明 9.76e-6 = φ⁻²×2.555e-5；"
+  },
+  {
+   "doc": "10_residual_resolution.md",
+   "line": 178,
+   "value": "2.555e-5",
+   "status": "OK(line-marker)",
+   "text": "**結論**: R1 D/H 差 0.033% 🟢（−φ 權威）；R2 9.759232e-6 = φ⁻²×2.555e-5 循環引用確證 🟢；"
+  },
+  {
    "doc": "SESSION_START.md",
    "line": 12,
    "value": "13/2",
@@ -2233,6 +2438,48 @@
    "value": "2.555×10⁻⁵",
    "status": "OK(line-marker)",
    "text": "| 4 | 04 §6 | 舊 D/H 2.555×10⁻⁵ 未覆蓋 | append 審計補充 |"
+  },
+  {
+   "doc": "docs/02_eta_b_structural.md",
+   "line": 38,
+   "value": "6.0622e-10",
+   "status": "OK(line-marker)",
+   "text": "舊值 6.0622e-10 作廢（兩個已放棄值 h² 互補，O215 docs/04 §2）。"
+  },
+  {
+   "doc": "docs/07_he3_and_omegab.md",
+   "line": 12,
+   "value": "2.555e-5",
+   "status": "OK(line-marker)",
+   "text": "- 舊「Cooke 2022 9.76e-6」係循環引用（φ⁻²×2.555e-5 = IDCM 自預測），禁止再用"
+  },
+  {
+   "doc": "docs/07_he3_and_omegab.md",
+   "line": 13,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "- Ω_b 舊值 6.5030/13/2/2/15 全屬排除區（17.58σ/14.47σ）"
+  },
+  {
+   "doc": "docs/07_he3_and_omegab.md",
+   "line": 13,
+   "value": "2/15",
+   "status": "OK(line-marker)",
+   "text": "- Ω_b 舊值 6.5030/13/2/2/15 全屬排除區（17.58σ/14.47σ）"
+  },
+  {
+   "doc": "docs/07_he3_and_omegab.md",
+   "line": 13,
+   "value": "6.5030",
+   "status": "OK(line-marker)",
+   "text": "- Ω_b 舊值 6.5030/13/2/2/15 全屬排除區（17.58σ/14.47σ）"
+  },
+  {
+   "doc": "docs/14_open_residuals_and_upstream.md",
+   "line": 55,
+   "value": "13/2",
+   "status": "OK(line-marker)",
+   "text": "| **O201 docs/27**（11-02→O203/O168） | 3:16:41 正典確認；13/2 17.58σ 排除有結構理由（99.788% 隱藏鏡像能量） | ✅ 支持 P1；無需改"
   }
  ],
  "doc_refs": [
@@ -2282,6 +2529,21 @@
    "status": "OK"
   },
   {
+   "doc": "01_problem_record.md",
+   "ref": "open_problems_fresh/o163_dm_identity/docs/25_a1_rerun_verdict.md",
+   "status": "OK"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "ref": "open_problems_fresh/o163_dm_identity/docs/34_two_located.md",
+   "status": "OK"
+  },
+  {
+   "doc": "01_problem_record.md",
+   "ref": "docs/13_o163_omega_b_status.md",
+   "status": "OK"
+  },
+  {
    "doc": "03_first_results.md",
    "ref": "SESSION_START.md",
    "status": "OK"
@@ -2309,6 +2571,16 @@
   {
    "doc": "09_summary.md",
    "ref": "11_o163_handoff_absorption.md",
+   "status": "OK"
+  },
+  {
+   "doc": "09_summary.md",
+   "ref": "docs/13_o163_omega_b_status.md",
+   "status": "OK"
+  },
+  {
+   "doc": "09_summary.md",
+   "ref": "docs/15_predictive_power.md",
    "status": "OK"
   },
   {
@@ -2357,6 +2629,11 @@
    "status": "OK"
   },
   {
+   "doc": "11_o163_handoff_absorption.md",
+   "ref": "docs/13_o163_omega_b_status.md",
+   "status": "OK"
+  },
+  {
    "doc": "SESSION_START.md",
    "ref": "01_problem_record.md",
    "status": "OK"
@@ -2384,6 +2661,16 @@
   {
    "doc": "SESSION_START.md",
    "ref": "README.md",
+   "status": "OK"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "ref": "docs/13_o163_omega_b_status.md",
+   "status": "OK"
+  },
+  {
+   "doc": "SESSION_START.md",
+   "ref": "docs/14_open_residuals_and_upstream.md",
    "status": "OK"
   },
   {
@@ -2439,6 +2726,26 @@
   {
    "doc": "README.md",
    "ref": "docs/12_audit_verify.md",
+   "status": "OK"
+  },
+  {
+   "doc": "README.md",
+   "ref": "docs/13_o163_omega_b_status.md",
+   "status": "OK"
+  },
+  {
+   "doc": "docs/13_o163_omega_b_status.md",
+   "ref": "open_problems_fresh/o163_dm_identity/docs/25_a1_rerun_verdict.md",
+   "status": "OK"
+  },
+  {
+   "doc": "docs/13_o163_omega_b_status.md",
+   "ref": "open_problems_fresh/o163_dm_identity/docs/34_two_located.md",
+   "status": "OK"
+  },
+  {
+   "doc": "docs/13_o163_omega_b_status.md",
+   "ref": "open_problems_fresh/o163_dm_identity/docs/39_p1_impact.md",
    "status": "OK"
   }
  ]

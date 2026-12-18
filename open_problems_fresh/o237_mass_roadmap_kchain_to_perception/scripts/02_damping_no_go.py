@@ -35,6 +35,12 @@ TAU_ELEC_PDG = 6.6e28                 # 電子壽命下界 (yr, PDG)
 def gam(n): return 4*mp.sin(mp.mpf(n)*mp.pi/88)**2
 
 print(f"\n[*] tick = T_ring/88 = {TICK_YR:.6e} yr  (O235 T1)")
+# λ_sync = c·tick（docs/02 §1.6 時間標；producer 補充輸出，零公式改動）
+C_KM_S = 2.99792458e5
+YR_S = 3.15576e7
+KM_PER_MPC = 3.0856775814913673e19
+LAMBDA_SYNC_MPC = C_KM_S * YR_S * TICK_YR / KM_PER_MPC
+print(f"[*] λ_sync = c·tick = {LAMBDA_SYNC_MPC:.3f} Mpc  (docs/02 §1.6)")
 print(f"[*] 電子壽命下界 = {TAU_ELEC_PDG:.1e} yr (PDG)")
 
 # ================================================================ §1 條件①

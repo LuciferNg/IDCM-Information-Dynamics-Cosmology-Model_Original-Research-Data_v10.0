@@ -69,3 +69,17 @@
 - 原 O3 (22_complete_summary.md §14) 已閉合
 - 相關: O2 (熱斑 F₆/F₇) 已閉合; O6 (阻挫邊分佈) 待做
 - **開放問題**: O4-9 (距離衰減假象) + O4-10 (BIC 遺漏) + O4-11 (SMICA 特定) — 詳見 `06_fatal_finding.md` + `07_tasks12_findings.md`
+---
+
+## ★ 2026-11-05 上游身份審計（append-only）
+
+> 觸發: register handoff O1/edge-length (2026-11-04) + P4 (2026-11-04)。
+> 獨立重算: `../o4_renew/scripts/H02` (六項) / `H04` (PSLQ) / `H05` (精確 charpoly)。
+> 完整影響矩陣: `../o4_renew/04_true_orbit_impact.md`。**本節唔改動上方任何內容。**
+
+### 狀態更新
+
+O4 原「🟡 部分閉合（數學 ✅ / 觀測 ❌）」→ **🔴 數學側亦不成立**（λ₂=φ⁻² 只對非真 orbit 成立）。
+
+仍然有效：F₅ = 150 μK = 5ε⁵/8×T_cmb；冷斑位置；A₅ 特徵標 φ 鏈。
+詳細：`../o4_renew/04_true_orbit_impact.md`（逐項裁決表）。下游影響只經 register handoff（O3/O5/O7/O137/O223/O1）。

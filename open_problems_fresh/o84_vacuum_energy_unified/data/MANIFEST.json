@@ -2,7 +2,7 @@
   "o": "O84",
   "title": "真空能統一 (90/88/283.0821) + renormalization",
   "status": "closed",
-  "generated_utc": "2026-12-17T06:52:40+00:00",
+  "generated_utc": "2026-12-18T07:00:26+00:00",
   "generator": "closeout T6 inline (excludes data/MANIFEST.json itself by design)",
   "verified": "scripts 01-05 = 99/99 PASS (18+7+40+21+13)",
   "file_count": 22,
@@ -15,8 +15,8 @@
     },
     {
       "path": "SESSION_START.md",
-      "sha256": "5012e69ff523def017d2996d67729aed717cbda702d134d06d2203b584b8a018",
-      "bytes": 8091,
+      "sha256": "268062eb14d2384a6903174a9a893d033646af887b9bfaa8941be3c1fafb1e83",
+      "bytes": 8913,
       "role": "session_start (不可變快照 + O240 5 節通知 + 承接 R1/R2 + closeout 節)"
     },
     {
@@ -33,14 +33,14 @@
     },
     {
       "path": "docs/01_renormalization_scheme.md",
-      "sha256": "f1c0378d9720db1c800d30d04f06ee75aeef25b5fe5a4fd8056a2ac378caa219",
-      "bytes": 15035,
+      "sha256": "dfc40d6c95dd6366b1052075decd7d23524a5ca3d21f47082cb0e3c16bde7ad1",
+      "bytes": 15965,
       "role": "四層次推導主記錄 + §9.1 判決承接"
     },
     {
       "path": "docs/02_verification_log.md",
-      "sha256": "98ebee75f20faac16a046e796e3f8b7a0e80b2f6a94d5105d46a0554da68c199",
-      "bytes": 3770,
+      "sha256": "e324615611e62af66c53851c9425623734db3f945342ddacca727caba7fa8abe",
+      "bytes": 4379,
       "role": "驗證核對記錄"
     },
     {

@@ -240,7 +240,9 @@ with open(os.path.join(DATA, "21_positron_channel_quantitative.json")) as f:
 check("產生率 ∝ M₀γ_n", "M₀·γ_n" in d21["Gamma_n_prop"])
 check("F_proj = 17", d21["F_proj"] == 17)
 check("χ²/dof < 2", d21["chi2_dof"] < 2, f"({d21['chi2_dof']:.2f})")
-check("正電子上升 (W-field)", "方向一致" in d21["conclusion"])
+check("檢查 21 已標 SUPERSEDED (由 26/27 取代)", d21["status"] == "SUPERSEDED")
+check("仍有效: F_proj = 17", d21["F_proj"] == 17)
+check("仍有效: Γ_n = M₀·γ_n", d21["Gamma_n_prop"] == "M₀·γ_n")
 
 # ============ 22. 檢查 22: CY₃ 投影放大因子 ============
 print("\n[22] data/22_cy3_projection_factor.json")

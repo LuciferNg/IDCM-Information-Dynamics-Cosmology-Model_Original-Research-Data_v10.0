@@ -180,6 +180,26 @@ o149_vg_locking/
     ├── 01_vg_spectrum.json … 07_blind_test.json  # 對應 scripts 01–07 輸出
 ```
 
+### 十一·更新（2026-12-15，收尾輪）— 全支清冊
+
+> 上方原清單（01–07、99）保留不動；本節為 2026-10-29/12-15 新增支之補列。
+
+| # | 腳本 | 產物 | 文檔節 |
+|:--|:--|:--|:--|
+| 08 | `scripts/08_stat_audit.py` | `data/08_stat_audit.json` | §十四 |
+| 09 | `scripts/09_posterior_audit.py` | `data/09_posterior_audit.json` | §十五 |
+| 10 | `scripts/10_ladder_geometry.py` | `data/10_ladder_geometry.json` | §十六 |
+| 11 | `scripts/11_independence_audit.py` | `data/11_independence_audit.json` | §十七 |
+| 12 | `scripts/12_m_origin.py` | `data/12_m_origin.json` | §十八 |
+| 13 | `scripts/13_precision_vtd.py` | `data/13_precision_vtd.json` | §十九 |
+| 14 | `scripts/14_ladder_bounds.py` | `data/14_ladder_bounds.json` | §二十 |
+| 15 | `scripts/15_ladder_length.py` | `data/15_ladder_length.json` | §二十一 |
+| 16 | `scripts/16_mid_sector_audit.py` | `data/16_mid_sector_audit.json` | §二十二 |
+| 17 | `scripts/17_audit_verify.py` | `data/17_audit_verify.json` | docs/03 |
+| 18 | `scripts/18_o137_handoff.py` | `data/18_o137_handoff.json` | §二十三 |
+
+全 18 支各有 `data/log_<NN>.txt`。完整清冊見 `docs/02_scripts_manifest.md`。
+
 ## 十二、總結
 
 1. **定理 1-3（✅ 新）**: 混合扇區 = 群速度比語言（恆等式 + Z₂ 字典 + v_g 下限）
@@ -627,3 +647,52 @@ V_td（0.0086 < floor）**應該佔第三級**，但 k=4 第三級被 Fib 邊界
 - ★ **問題重新定義**：唔係「未搵到規則」，而係「**譜幾何本身唔約束分母**」。若要突破，需要由 **K_chain 動力學**（躍遷振幅、頂點守恆）而非譜幾何給出分子/分母配對機制。
 
 > 呢輪係負結果，但排除了兩個假信號（分母 d 大、mean 靠近 22），避免日後誤用。
+
+## 二十三、O137 handoff 處理（2026-12-15，script 18）
+
+**來源**：register handoff O137 → O149（2026-11-06）。三項要求：(a) CKM δ_CP 與 Wolfenstein A 結構來源；(b) ν flavor↔mass 映射；(c) Jarlskog 符號與 O123 相容性。
+
+### 23.1 (a) Wolfenstein A — 已覆蓋 ✅
+
+`A = beat(16,35)/beat(10,28) = 0.829999870268`（docs §六 公式表已列）。
+PDG `A = 0.826 ± 0.015` ⟹ 偏差 **0.267σ**（0.48% 相對，σ_rel = 1.82%）。
+
+→ 依 §19.1 口徑：屬「與中心值一致」，非精密預言。**無新工作**。
+
+### 23.2 (c) Jarlskog 符號 — 與 O123 相容 ✅
+
+| 量 | 值 | 符號 |
+|:--|--:|:--|
+| J_CKM = A²λ⁶η̄ | **+3.1195e-05** | **> 0**（δ_CKM = 65.70° ∈ (0,π)）|
+| J_PMNS（θ₂₃=42.2°, δ=211.7175°） | −0.01746274 | < 0 |
+| J_PMNS（θ₂₃=49.0°, δ=211.7175°） | **−0.01737572** | **< 0** |
+| O123 記載 | −0.0176 | — |
+
+⟹ **J_PMNS < 0 < J_CKM**，與 O123 完全相容。符號差異來源 = δ 象限（CKM δ ∈ (0,π)；PMNS δ ∈ (π,2π)，δ_PMNS = π + atan(β)）。兩個 octant 皆為負 ⟹ 符號結論穩健。
+
+### 23.3 (a) CKM δ_CP — 範疇 no-go 🔴
+
+O149 全部工具（`beat`、`v_g`、k-ladder）皆為**實數幅度**：
+- `beat(a,b) = |ω_a − ω_b| ≥ 0`（946/946 非負，機核）
+- `v_g(n) = cos(nπ/88) > 0`
+- `g_k = sin·sin/(sin·cos)`（實數比）
+
+δ_CP 係 CKM 矩陣之**么正相位**（`U = R₁₂R₁₃R₂₃·diag(1,1,e^{−iδ})`），屬 U(3) 相位自由度，**不可由 ℝ⁺ 比值生成**。
+
+⟹ **判定：幅度譜幾何 → 相位 = 範疇錯（no-go）**。即使保留 beat 符號，實數譜只給離散 ±1 相位，不給連續 δ。
+⟹ δ_CP 需**複數結構**（么正矩陣或 Jarlskog 不變量），不在 O149 譜幾何範疇 → 需新 O。
+⟹ O149 能提供嘅只有 **J 符號**（因符號只依賴 δ 象限，而象限已由 O123 結構區分）。
+
+### 23.4 (b) ν flavor↔mass 映射 — 不在本 O 範圍 ❌
+
+O149 主題 = **混合角**（mixing angles）。flavor↔mass 映射屬**質量譜**領域（M 系列 / O120 一類）。
+→ 不在本 O 處理，以 register handoff 回覆 O137。
+
+### 23.5 處置總結
+
+| 項 | 判定 | 去向 |
+|:--|:--|:--|
+| (a) Wolfenstein A | ✅ 已覆蓋（0.267σ） | 本 O |
+| (a) CKM δ_CP | 🔴 範疇 no-go | 需複數結構之新 O（register handoff）|
+| (b) ν flavor↔mass | ❌ 超範圍 | register 回覆 O137 |
+| (c) Jarlskog 符號 | ✅ 相容（J_PMNS < 0 < J_CKM） | 本 O |

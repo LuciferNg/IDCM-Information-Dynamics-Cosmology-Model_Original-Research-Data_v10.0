@@ -22,7 +22,11 @@ docs/10 拆解基礎:
 import math, json
 
 N = 44
-HC = 1.97327e-16      # eV·m
+HC = 1.9732698e-7     # ħc in eV·m (CODATA: 197.3269804 MeV·fm)。
+# ★ 2026-12-05 更正: 原值 1.97327e-16 錯 1e9（把 ħc = 1.97327e−7 eV·m 誤置為 e−16），
+#   令 E_min 細 1e9、ℓ_obs 全部高 14.95。比值 Δℓ = log₄(n_p/n_o) 不受影響（E_min 抵消），
+#   但 ℓ_obs 絕對值錯。交叉驗證: 用正確 ħc 時 167.306 GeV ⟹ ℓ = 71.73 ≈ O139 所述「ℓ ≳ 70」；
+#   用錯值則 167.306 GeV ⟹ ℓ = 86.68，與 O139 差 16 層 ⟹ 反證原值為誤。
 R_MPC = 4129.94
 R_M = R_MPC * 3.0857e22
 E_min = HC/R_M        # 環一圈相位周期能量
@@ -44,6 +48,17 @@ def ell_of_n(n, F=2*math.pi): return math.log(F*n/44, 4)
 def v_of_n(n): return math.cos(math.pi*n/88) if n <= 88 else None
 def gamma_of_n(n): return 1/math.sin(math.pi*n/88)
 def doppler_of_n(n): return 1/math.tan(math.pi*n/(4*44))
+
+print("="*72)
+print("0. 常數錨定（2026-12-05 更正後新增）")
+print("="*72)
+check("ħc = 1.9732698e-7 eV·m (CODATA 197.3269804 MeV·fm)",
+      abs(HC - 1.9732698e-7)/1.9732698e-7 < 1e-6, f"HC = {HC:.6e} eV·m")
+check("E_min = ħc/R_world 量級正確 (1e-33 eV)",
+      abs(math.log10(E_min) + 33) < 1.0, f"E_min = {E_min:.6e} eV")
+check("O139 交叉錨: 167.306 GeV ⟹ ℓ ≈ 71.7（其『ℓ ≳ 70』一致）",
+      abs(ell_of_n(n_of_E(167.306e9)) - 71.73) < 0.5,
+      f"ℓ(167.306 GeV) = {ell_of_n(n_of_E(167.306e9)):.3f}")
 
 print("="*72)
 print("1. 層級差 Δℓ = log₄(n_p/n_o) — 組合數之比")

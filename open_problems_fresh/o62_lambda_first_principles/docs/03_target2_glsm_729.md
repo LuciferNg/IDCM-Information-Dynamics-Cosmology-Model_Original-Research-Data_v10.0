@@ -38,7 +38,19 @@ Batyrev: h11 = l(Δ) − 4 − Σ_int(Γ) = 42 − 4 − 2 = 36 ✓
 7 動態 = 高-star 內部點 (star ≥ 20):
   {0, 6, 12, 14, 17, 30, 32}
   point 0 = (0,0,0,0) 中心, star=144 (全部 simplex)
-  point 6, 12, 14, 17, 30, 32: star ∈ {24, 32, 24, 30, 24, 18...}
+  point 6, 12, 14, 17, 30, 32: star = {24, 32, 24, 30, 24, 30}
+    (實值來源 data/34_structure.json)
+
+  > ⚠️ 更正 (2026-12-17, append-only, 依 O87 audit N1 + script 69 HF1):
+  > 原寫「star ∈ {24, 32, 24, 30, 24, 18...}」— 末項 18 係錯。
+  > 實值 point 32 → **30**；18 屬 point 33 (非 7 動態集)。
+  > 已由 scripts/69_handoff_verify.py HF1 核實並落 data/69_handoff_verify.json。
+  >
+  > ⚠️ 另記 (O87 2026-12-17 判詞): CY3 點索引屬 triangulation-dependent artifact
+  > (置換 p 值 0.14583、λ_loc 41)，**具體索引不宜作結構常數**;
+  > 本 O 之 o58_cy3_toric_palp/data/star_k_relation.json 亦早已記錄 "star size is
+  > triangulation-dependent (NOT universal)"。故 7 之**計數**可用，
+  > 具體集合 {0,6,12,14,17,30,32} 只屬本 triangulation 之事實陳述。
 
 29 固定 = 37 active − 7 動態 − 1 (div0 scaling) = 29 = L_7 ✓
          = 24 低-star 內部 + 6 頂點 − 1 = 29 ✓

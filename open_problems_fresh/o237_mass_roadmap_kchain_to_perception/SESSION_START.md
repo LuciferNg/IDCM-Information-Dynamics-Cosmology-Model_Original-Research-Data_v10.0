@@ -232,6 +232,48 @@ source:  2026-10-07 調律者:「要先有路線圖，用整個由K-Chain駐波�
 | 商值版 | O237 scripts/19-20 | A5 scheme e=1,u=2,d=3,s=4,μ=5,c=7,τ=9,b=11 | {3.59,3.80,3.66,41.32,30.03,186.06,159.64,255.75} |
 
 **兩套唔可以混**（同 docs/10 F_proj 同名唔同義同類）——跨 O 引用必先核對索引 scheme。
+
+---
+
+## 十四、2026-11-07 全鏈 audit-verify（append-only；用戶 8 項指令）
+
+> 本輪係**審計輪**，唔新增推導。四數：**L1 22/22 · L2 16/16 · L3 59/59 · audit 32/32**。
+
+### 14.1 腳本／文檔完整性（指令 1）
+
+- `scripts/` = 22 支 L1（`01`–`22`）＋ `l2_independent_verify.py` ＋ `l3_doc_crosscheck.py` ＋ `audit_o237.py` ＋ `run_chain.sh`
+- `docs/` = 18 份（`01`–`18`）；每支 L1 至少被一份記錄文檔引用（①b 全綠）
+- 全部推導產物落碟：L1 → `logs/NN_*.out`（22/22）；L2/L3/audit → `data/*.json` ＋ `data/run_*.log`
+
+### 14.2 審計四數（指令 2）
+
+| 層 | 範圍 | 結果 |
+|:---|:-----|:-----|
+| L1 | 22 支原樣重跑 | 22/22 exit 0；22/22 log byte-identical |
+| L2 | 65 derived keys（獨立重算，mpmath dps=40） | 16/16 PASS（7 IDENTITIES 差 < 1e−30） |
+| L3 | 45 claims / 13 份 doc | 59/59 PASS；13/13 全命中 |
+| audit | 六項＋⑦ 反向覆蓋 | 32/32 PASS；0 orphan |
+
+### 14.3 本輪修正（真漂移）
+
+1. `logs/15_h0_projection_identity.out`：dev 寫 0.0007%（stale）→ 重跑 0.0016%（docs/12 正確值）；原 log 已備份
+2. `scripts/02_damping_no_go.py`：**補 λ_sync = c·tick producer 輸出**（294.883 Mpc）——docs/02 引用值原本無 producer（② 逆向綁定 gap）；零公式改動，其餘 21 支 byte-identical 驗證無漂移
+3. `01_problem_record.md` §二 S0：`U_n = e^{inπ/88}` → **`e^{inπ/44}`**（88-ring；176-L path 才用 e^{ikπ/88}）——與 docs/14 §二 一致
+4. `scripts/l2_independent_verify.py` 首版 log-log 用 m 而非 C_f（斜率 2.0634＝1+1.0634、截距差 log M₀）——L3 捉到，改為 C_f 定義後 0.9464／1.0634／5.9793 全對
+
+### 14.4 Handoff（指令 4-6）
+
+- Outgoing：U1→O170、U2→O234、U7→O147（已交付）
+- 回送 O48：C_f 鋸齒三候選全負（P=0.8593／0.9837／0.0113／0.0806）＋C_f 同名唔同義警告 → O48 交回收口
+- 回送 O206：U5 體驗層收貨確認（docs/46 12/12 已吸收）＋舊 handoff 作廢
+- 下游影響：handoff 引用值全部經 L2/L3 驗證；O237 內部無需重算；跨 O 部分只 register handoff
+
+### 14.5 四件套（指令 7-8）
+
+- `01_problem_record.md`：§三 U1–U7 全加判＋依據 doc；§六b 檔案閉合水位；時序索引 row 13
+- `SESSION_START.md`：本節（append-only）
+- `README.md`：新建（≤60 行，只狀態）
+- `final_result.md`：新建（RESULT_TEMPLATE 格式，零歷史，含 🔴 否證＋⚪️ 未推導段）
 ---
 
 ## ⚠️ P6 handoff 影響傳播（2026-10-24，append-only 附註）

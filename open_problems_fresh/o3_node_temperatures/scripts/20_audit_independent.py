@@ -13,7 +13,7 @@
 
 任何 FAIL → 先檢查 check 自身 (O148 分流), 唔好為 PASS 改文檔。
 """
-import os, re, math
+import os, re, math, hashlib
 import numpy as np
 from scipy import stats
 from collections import Counter, deque, defaultdict
@@ -45,7 +45,7 @@ scripts_dir = os.path.join(O3, "scripts")
 script_names = sorted(os.listdir(scripts_dir))
 for i in range(1, 20):
     check(f"script {i:02d}", any(s.startswith(f"{i:02d}_") and s.endswith(".py") for s in script_names))
-py_scripts = [s for s in script_names if s.endswith(".py") and not s.startswith(("20_", "21_", "22_", "23_", "24_", "25_"))]
+py_scripts = [s for s in script_names if s.endswith(".py") and not s.startswith(("20_", "21_", "22_", "23_", "24_", "25_", "26_", "26b_", "27_"))]
 check("scripts 19 個 .py (excl audit)", len(py_scripts) == 19, f"got {len(py_scripts)}")
 check("13b DEPRECATED 存在", os.path.exists(os.path.join(scripts_dir, "13b_node45_multiscale_fast.py.DEPRECATED")))
 
@@ -522,7 +522,7 @@ doc01 = open(os.path.join(O3, "01_problem_record.md")).read()
 check("01 索引 #19", "| 19 |" in doc01)
 check("01 索引 #20", "| 20 |" in doc01)
 check("01 索引 #21", "| 21 |" in doc01)
-check("README scripts 25", "scripts/ (25 個)" in open(os.path.join(O3, "README.md")).read())
+check("README scripts 27", "scripts/ (27 個)" in open(os.path.join(O3, "README.md")).read())
 check("final_result 存在", os.path.exists(os.path.join(O3, "final_result.md")))
 
 # ============ Q. 路徑衛生 (skill §3.1③) + 可重現性 ============
@@ -552,16 +552,32 @@ check("data/maps 三地圖 cache 齊", maps_ok)
 _raw_ok = all(os.path.exists(os.path.join(O3, "data/maps", f)) for f in
               ["smica2.fits", "nilc.fits", "commander.fits"])
 check("data/maps 原始三地圖 symlink 齊", _raw_ok, "(p14 symlink)")
-# 可重現性: L1 兩跑 summary (若存在)
-_sum = "/tmp/l1_runs/summary.txt"
+# 可重現性: L1 兩跑 summary（持久 data/stage_closeout，非 /tmp）
+_sum = os.path.join(O3, "data", "stage_closeout", "summary.json")
 if os.path.exists(_sum):
-    _txt = open(_sum, encoding="utf-8").read()
-    _r1 = re.findall(r"run1 rc=(\d+)", _txt)
-    _r2 = re.findall(r"run2 rc=(\d+)", _txt)
-    check("L1 run1 全 rc=0", len(_r1) > 0 and all(int(x) == 0 for x in _r1), f"{sum(int(x)==0 for x in _r1)}/{len(_r1)}")
-    check("L1 run2 全 rc=0", len(_r2) > 0 and all(int(x) == 0 for x in _r2), f"{sum(int(x)==0 for x in _r2)}/{len(_r2)}")
+    import json as _json
+    _s = _json.load(open(_sum))
+    check("L1 兩跑 rc=0 both", _s.get("rc0_both") == _s.get("total"), f"{_s.get('rc0_both')}/{_s.get('total')}")
+    check("L1 兩跑 byte-identical", _s.get("identical") == _s.get("total"), f"{_s.get('identical')}/{_s.get('total')}")
+    check("L1 零 traceback", len(_s.get("tracebacks") or []) == 0)
 else:
-    print("  [WARN] /tmp/l1_runs/summary.txt 未存在 — L1 可重現性外部驗證未接入")
+    print("  [WARN] data/stage_closeout/summary.json 未存在 — L1 可重現性未接入")
+
+# ============ R. P4 身份更正 (2026-12-05) + 診斷支歸檔 ============
+check("26_legacy_tree_probe.py 存在", os.path.exists(os.path.join(scripts_dir, "26_legacy_tree_probe.py")))
+check("26b_legacy_context.py 存在", os.path.exists(os.path.join(scripts_dir, "26b_legacy_context.py")))
+_d01 = open(os.path.join(O3, "01_problem_record.md"), encoding="utf-8").read()
+_df = open(os.path.join(O3, "final_result.md"), encoding="utf-8").read()
+_dr = open(os.path.join(O3, "README.md"), encoding="utf-8").read()
+_ds = open(os.path.join(O3, "SESSION_START.md"), encoding="utf-8").read()
+check("01 有 P4 撤回更正節", "上游身份審計 — 更正" in _d01 and "撤回" in _d01)
+check("01 AL1 已標撤銷", "✅ **12-05 撤銷**" in _d01)
+check("01 記 RID 正典", "Rhombicosidodecahedron" in _d01 and "RID" in _d01)
+check("01 記零數字重算", "零數字重算" in _d01 or "零重算" in _d01)
+check("final_result 有身份更正段", "身份更正 (2026-12-05" in _df)
+check("README 狀態行記 AL1 撤銷", "AL1 撤銷" in _dr.split("\n")[2] if len(_dr.split("\n")) > 2 else False)
+check("SESSION_START 記 P4 撤回", "P4 撤回" in _ds)
+check("node_temps md5 不變", hashlib.md5(open(os.path.join(O3, "data", "node_temps.txt"), "rb").read()).hexdigest() == "502c20866b5192ca0a4993a7886b2272")
 
 # ============ 結果 ============
 print(f"\n{'='*66}")

@@ -39,7 +39,7 @@ with open(RAW) as f:
         p = line.split()
         if len(p) < 20: continue
         try:
-            z=float(p[4]); a50=float(p[15]); a16=float(p[14]); a84=float(p[16])
+            z=float(p[4]); a50=float(p[14]); a16=float(p[15]); a84=float(p[16])  # 2026-12-05 fix: header mwa_50=14, mwa_16=15 (was swapped)
         except ValueError: continue
         rows.append((z,a50,a16,a84))
 z=np.array([r[0] for r in rows]); A50=np.array([r[1] for r in rows])
@@ -92,7 +92,7 @@ for lbl, age_myr in [("Helton+2024 (15 Myr)", 15), ("Carniani+2024 (36 Myr)", 36
 # ---- E. 判決 ----
 print("\n[Ε] 判決")
 rat = A50/t
-print(f"  mwa_50 > t_age: {nv['mwa50']}/{N} (0%)   mwa_84 > t_age: {nv['mwa84']}")
+print(f"  mwa_50 > t_age: {nv['mwa50']}/{N} ({100*nv['mwa50']/N:.1f}%)   mwa_84 > t_age: {nv['mwa84']}")
 print(f"  A50/t 中位 = {np.median(rat):.3f}, p95 = {np.percentile(rat,95):.3f}, max = {rat.max():.3f}")
 print(f"  上包絡 max mwa_50 (z 升序): {[str(round(r['max_mwa50'],2)) for r in rows_out if r['N']>30]}")
 mvals = [r["max_mwa50"] for r in rows_out if r["N"] > 30]
@@ -101,7 +101,7 @@ print(f"  單調下降 (拒 z-無關包絡)? {declines}")
 if nv["mwa50"] > 0:
     verdict = ("🔴 R6 數據側: 出現 mwa_50 > t_age(z) ⟹ ΛCDM 天花板被違反; IDCM 方向獲支持 (需核 SED prior)")
 elif declines and nv["mwa50"] == 0:
-    verdict = ("🟡 R6 數據側(偏 ΛCDM): 0/2,282 中位違反; 上包絡隨 z 單調下降 (4.55→0.52 Gyr), "
+    verdict = (f"🟡 R6 數據側(偏 ΛCDM): {nv['mwa50']}/{N} 中位違反; 上包絡隨 z 單調下降 ({mvals[0]:.2f}→{mvals[-1]:.2f} Gyr), "
                "**非 z-無關** ⟹ IDCM『無天花板/與 z 無關』形式被拒; ΛCDM 天花板形狀獲支持。"
                "⚠️ 但 prior 壓制違反 + z<6 選樣效應限制決定性")
 else:

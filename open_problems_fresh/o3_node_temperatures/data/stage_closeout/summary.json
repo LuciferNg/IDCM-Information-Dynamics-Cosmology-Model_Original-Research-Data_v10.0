@@ -3,14 +3,14 @@
   "rc0_both": 20,
   "identical": 20,
   "tracebacks": [],
-  "elapsed_s": 1023.2,
+  "elapsed_s": 1096.9,
   "results": [
     {
       "script": "01_node_temps.py",
       "rc1": 0,
-      "sec1": 1.68,
+      "sec1": 1.62,
       "rc2": 0,
-      "sec2": 1.27,
+      "sec2": 1.53,
       "identical": true,
       "bytes": 939,
       "traceback": false
@@ -18,9 +18,9 @@
     {
       "script": "02_stats_tests.py",
       "rc1": 0,
-      "sec1": 6.32,
+      "sec1": 6.87,
       "rc2": 0,
-      "sec2": 6.7,
+      "sec2": 6.81,
       "identical": true,
       "bytes": 1295,
       "traceback": false
@@ -28,9 +28,9 @@
     {
       "script": "03_extreme_test.py",
       "rc1": 0,
-      "sec1": 4.39,
+      "sec1": 4.2,
       "rc2": 0,
-      "sec2": 4.58,
+      "sec2": 4.59,
       "identical": true,
       "bytes": 1873,
       "traceback": false
@@ -38,9 +38,9 @@
     {
       "script": "04_ladder_corr.py",
       "rc1": 0,
-      "sec1": 0.83,
+      "sec1": 0.95,
       "rc2": 0,
-      "sec2": 0.76,
+      "sec2": 0.95,
       "identical": true,
       "bytes": 2540,
       "traceback": false
@@ -48,9 +48,9 @@
     {
       "script": "05_verify.py",
       "rc1": 0,
-      "sec1": 75.11,
+      "sec1": 82.9,
       "rc2": 0,
-      "sec2": 76.84,
+      "sec2": 81.97,
       "identical": true,
       "bytes": 1085,
       "traceback": false
@@ -58,9 +58,9 @@
     {
       "script": "06_node57_puzzle.py",
       "rc1": 0,
-      "sec1": 55.63,
+      "sec1": 53.67,
       "rc2": 0,
-      "sec2": 50.36,
+      "sec2": 54.92,
       "identical": true,
       "bytes": 2138,
       "traceback": false
@@ -68,9 +68,9 @@
     {
       "script": "07_plots.py",
       "rc1": 0,
-      "sec1": 1.66,
+      "sec1": 1.92,
       "rc2": 0,
-      "sec2": 1.56,
+      "sec2": 2.04,
       "identical": true,
       "bytes": 85,
       "traceback": false
@@ -78,9 +78,9 @@
     {
       "script": "08_zero_energy_nodes.py",
       "rc1": 0,
-      "sec1": 1.08,
+      "sec1": 1.27,
       "rc2": 0,
-      "sec2": 1.07,
+      "sec2": 1.27,
       "identical": true,
       "bytes": 1259,
       "traceback": false
@@ -88,9 +88,9 @@
     {
       "script": "09_hallucination_check.py",
       "rc1": 0,
-      "sec1": 0.15,
+      "sec1": 0.17,
       "rc2": 0,
-      "sec2": 0.17,
+      "sec2": 0.22,
       "identical": true,
       "bytes": 1713,
       "traceback": false
@@ -98,9 +98,9 @@
     {
       "script": "10_red_flag_check.py",
       "rc1": 0,
-      "sec1": 1.84,
+      "sec1": 2.01,
       "rc2": 0,
-      "sec2": 1.78,
+      "sec2": 1.98,
       "identical": true,
       "bytes": 914,
       "traceback": false
@@ -108,9 +108,9 @@
     {
       "script": "11_cross_map_zeroE.py",
       "rc1": 0,
-      "sec1": 145.68,
+      "sec1": 157.69,
       "rc2": 0,
-      "sec2": 147.47,
+      "sec2": 160.26,
       "identical": true,
       "bytes": 500,
       "traceback": false
@@ -118,9 +118,9 @@
     {
       "script": "12_midlayer_rotation_test.py",
       "rc1": 0,
-      "sec1": 6.68,
+      "sec1": 8.61,
       "rc2": 0,
-      "sec2": 6.76,
+      "sec2": 9.12,
       "identical": true,
       "bytes": 541,
       "traceback": false
@@ -128,9 +128,9 @@
     {
       "script": "13_node45_multiscale.py",
       "rc1": 0,
-      "sec1": 28.15,
+      "sec1": 29.37,
       "rc2": 0,
-      "sec2": 27.9,
+      "sec2": 27.69,
       "identical": true,
       "bytes": 2679,
       "traceback": false
@@ -138,9 +138,9 @@
     {
       "script": "14_high4_positions.py",
       "rc1": 0,
-      "sec1": 0.74,
+      "sec1": 0.62,
       "rc2": 0,
-      "sec2": 0.76,
+      "sec2": 0.68,
       "identical": true,
       "bytes": 631,
       "traceback": false
@@ -148,9 +148,9 @@
     {
       "script": "15_high4_multiscale.py",
       "rc1": 0,
-      "sec1": 11.05,
+      "sec1": 10.29,
       "rc2": 0,
-      "sec2": 10.48,
+      "sec2": 9.96,
       "identical": true,
       "bytes": 2078,
       "traceback": false
@@ -158,9 +158,9 @@
     {
       "script": "16_high4_vs_node45.py",
       "rc1": 0,
-      "sec1": 1.34,
+      "sec1": 1.46,
       "rc2": 0,
-      "sec2": 1.4,
+      "sec2": 1.56,
       "identical": true,
       "bytes": 1613,
       "traceback": false
@@ -168,9 +168,9 @@
     {
       "script": "17_antipodal_pairs.py",
       "rc1": 0,
-      "sec1": 0.15,
+      "sec1": 0.18,
       "rc2": 0,
-      "sec2": 0.17,
+      "sec2": 0.18,
       "identical": true,
       "bytes": 1860,
       "traceback": false
@@ -178,9 +178,9 @@
     {
       "script": "18_node45_region.py",
       "rc1": 0,
-      "sec1": 1.68,
+      "sec1": 1.71,
       "rc2": 0,
-      "sec2": 1.34,
+      "sec2": 2.05,
       "identical": true,
       "bytes": 1424,
       "traceback": false
@@ -188,9 +188,9 @@
     {
       "script": "19_full_hallucination_check.py",
       "rc1": 0,
-      "sec1": 149.89,
+      "sec1": 162.89,
       "rc2": 0,
-      "sec2": 148.08,
+      "sec2": 159.25,
       "identical": true,
       "bytes": 3820,
       "traceback": false
@@ -198,9 +198,9 @@
     {
       "script": "22_antipodal_temp_check.py",
       "rc1": 0,
-      "sec1": 20.34,
+      "sec1": 20.51,
       "rc2": 0,
-      "sec2": 19.38,
+      "sec2": 20.92,
       "identical": true,
       "bytes": 1738,
       "traceback": false

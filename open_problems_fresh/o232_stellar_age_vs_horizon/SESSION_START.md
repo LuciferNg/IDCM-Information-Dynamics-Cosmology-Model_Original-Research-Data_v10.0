@@ -229,3 +229,122 @@ docs/01 已列 D1–D6 六條分歧與淨結論。**未消之核心**：τ = 13.
 **§一 原設問題（「該量測係排除 IDCM、抑或相容？」）之直接答案已補**（`01_problem_record.md` §十六）：
 
 **兩者皆非——排除不成立（R1：τ≠天花板，測試正交）、相容不能宣稱（R4：AGE↔AGE NO-MAP）；正解 = 「正交／無約束力」＋「星齡前線零正面預言」**。壓力面不變（R6 包絡跟 ΛCDM、Q3 0/7、Q4 🟡）。
+
+---
+
+## 十三、更新（2026-12-05 八步協議，append-only）— 全鏈 audit-verify
+
+**本輪零 git 命令；零本 O 以外檔案寫入。** 審計器 `scripts/07_audit_verify.py`（`data/07_audit_verify.json`）**68/68 PASS**。
+
+- **① 腳本歸檔**：scripts 01–06 全在 `scripts/`；無 ghost path、無 `/tmp`／ckpt 依賴；新增 07 審計器。全部推導過程與結果已落 docs 01–07＋data/logs。
+- **② L1**：scripts 01–06 重跑 6/6 `exit 0`；stdout 對正典 log **6/6 byte-identical**；JSON 兩跑冪等 6/6。
+- **② L2**：獨立重算 8 項全符（τ=R/c、τ=977.79222168/ω_ring、A_U 積分、13.8/τ、A★−τ/σ、t_age(10/17)、JADES 0/2,282＋包絡單調、Q3 0/7）。
+- **③ 數字無漂移**：docs/02「scripts/03（2/4）」= pre-patch → append §8 更正為 **3/4**（原文保留）；`data/02`、`data/03` 具名入 doc；全部 ≥4dp 數字可追溯。**零下游數值重算**（判詞不變）。
+- **④ Handoff 檢查**：register `status --pid O232` = incoming **0**、待承接 **0**；只有 note（O213 裁決已收）。
+- **⑤ Handoff 交付**：本輪無新跨 O 要求；既有 R5→O213 已於 2026-10-05 完成並收裁決。
+- **⑥ 交付後 audit**：本輪 audit 於所有寫入後重跑，MANIFEST 重建後再核（唯讀）。
+- **⑦ 四件套**：補建 `README.md`；`01_problem_record.md`／`SESSION_START.md`／`README.md`／`final_result.md` 四份狀態一致（closed／closed／🟢）。
+- **⑧ 殘留**：本 O 域內殘留 = 0（R1–R6、Q1–Q4 全裁決；R5 已由 O213 裁定）。新開放問題（LRD／星系團年齡）屬 p11／O179 域，只經 register handoff（見 §十四，如適用）。
+
+---
+
+## 十四、跨 O 交接（2026-12-05，append-only）
+
+- **新問題（out of scope）**：「星系團內星系年齡是否相似／IDCM 連續製造是否預言 age spread」——屬 `little_red_dots`（p11）＋O179 域，不屬 O232。
+- **診斷要點**：p11 已閉合「宇宙連續製造星系核」；O179 已閉合「凝聚位置 = W(i) 吸引子（重複）＋4^{−ℓ} 時間層級」⟹ 原提問前提（「唔會喺相同位置重複生成」）與 IDCM 已閉合結論相反。觀測：富團大質量早型星系 red sequence 同步（scatter ±0.05 mag，spread ≲ 1 Gyr），全族 downsizing＋環境差異。
+- **交付**：register `handoff` O232 → `little_red_dots`（ref = `01_problem_record.md` §十八）；零寫入對方目錄。
+- **對本 O 影響**：零（R1–R6、Q1–Q4 不變）。
+
+- **判據增補（2026-12-05）**：audit 加入 D9／D10 語義漂移檢查後，最終 **70/70 PASS**（`data/07_audit_verify.json`）。
+
+- **Gaia DR4 檢查（2026-12-05）**：只影響 Q3 候選 HD 140283 視差（DR3 16.267→DR4 16.222 mas，−0.28%；Δ(m−M)=+0.006 mag）⟹ 年齡影響 <0.03 Gyr，0/7 不變；R1–R6 零依賴。見 §二十。
+
+---
+
+## 十五、R6 殘留攻堅（2026-12-05，append-only）
+
+- `scripts/08_r6_age_z_null.py`（`data/08_r6_age_z_null.json`）**7/7 PASS**。
+- **T1** Spearman ρ(age,z) = **−0.8013**（10^5 置換 p < 1e-5；控質量 partial ρ = **−0.6992**）⟹ 強烈拒絕「IDCM z-無關年齡」。
+- **T2** 7 箱上包絡單調下降；z-無關 null 置換 p = **8.20e-04**。
+- **T3** mwa84 > t_age 只有 **5/2,282（0.22%）**，5 個全部 mwa50 < t_age（上誤差尾）；壓制因子 ~73×。
+- **R6 維持 🟡（數據側偏 ΛCDM，非決定性）**；剩餘系統 = z<6 選樣＋SED prior。R1／R3／R4／Q3／Q4 不變。
+
+- **更新（2026-12-05，R6 攻堅後）**：加入 scripts/08 後，全鏈 audit = **76/76 PASS**。
+
+---
+
+## 十七、mwa50/mwa16 索引更正（2026-12-05，append-only）
+
+`data/raw/dlv.txt` header 之 mwa_50 係第 14 欄、mwa_16 第 15 欄；scripts/04、08 曾對調。已修並重跑：
+- 7 箱上包絡（mwa50）= **5.912 / 4.828 / 2.367 / 1.652 / 0.890 / 0.710 / 0.396 Gyr**（原 4.555/... 係 mwa16）。
+- ρ(age,z) = **−0.8045**（原 −0.8013）；控質量 **−0.7053**（原 −0.6992）；單調置換 p = **7.60e-04**（原 8.20e-04）。
+- **0/2,282 違反、5 個 mwa84 全屬上誤差尾：不變**；R6 維持 🟡，結論不變。
+
+- **更新（2026-12-05，索引更正後）**：加入 D11／D12 後，全鏈 audit = **78/78 PASS**。
+
+---
+
+## 十八、R6 殘留攻堅 II（2026-12-05，append-only）— 質量分箱
+
+`scripts/09_r6_mass_binned.py`（`data/09_r6_mass_binned.json`）**6/6 PASS**：
+- 四箱 ρ = **−0.5681 / −0.5478 / −0.6855 / −0.7586**，全部置換 p < 1e-4；N = 704 / 510 / 602 / 350；z 跨度 6.4–11.3。
+- ⟹ age–z 反相關**唔係 mass downsizing**；R6 仍 🟡（z<6 選樣未完全去除），但 mass 解釋已排除。
+
+- **更新（2026-12-05，質量分箱後）**：加入 scripts/09 後，全鏈 audit = **84/84 PASS**。
+
+---
+
+## 十九、R6 殘留攻堅 III（2026-12-05，append-only）— selection proxies
+
+`scripts/10_r6_selection_proxies.py`（`data/10_r6_selection_proxies.json`）**6/6 PASS**：
+- P1 z-flat −0.8047；P2 高質量（N=347）−0.7535；P3 低質量 20% 切（N=1,822）−0.8005；P4 等 N 重抽（−0.8107 ± 0.0068）。
+- 全部與 baseline −0.8045 差 ≤0.051 ⟹ 選樣 proxy 解釋唔到；R6 仍 🟡（完整 M_lim(z) 未在檔內）。
+
+- **更新（2026-12-05，selection proxies 後）**：加入 scripts/10 後，全鏈 audit = **90/90 PASS**。
+
+---
+
+## 二十、R6 殘留攻堅 IV（2026-12-05，append-only）— 獨立選樣切分
+
+`scripts/11_r6_sample_splits.py`（`data/11_r6_sample_splits.json`）**6/6 PASS**：
+- phot（1,895）−0.7820；spec（368）−0.8078；GDS（1,142）−0.8118；GDN（1,140）−0.7958；全部 p<1e-4。
+- 與 baseline 最大差 0.0225 ⟹ 唔係單一 z_type／field 通道；R6 仍 🟡。
+- **全鏈 audit = 96/96 PASS**。
+
+---
+
+## 二十一、R6 殘留攻堅 V（2026-12-05，append-only）— UNCOVER cross-sample
+
+`scripts/12_r6_uncover_crosssample.py`（`data/12_r6_uncover_crosssample.json`）**6/6 PASS**：
+- UNCOVER DR4 SPS 74,020 rows → quiescent（log sSFR<−10.5、m>8、0.5<z<8）N=115。
+- ρ(mwa,z) = **−0.8569**（p<1e-4）；質量箱 −0.6346／−0.7333／−0.9767；與 JADES −0.8045 差 0.0524。
+- ⟹ 獨立樣本同向；R6 仍 🟡（N=115、高質量箱主導、single field）。**全鏈 audit = 102/102 PASS**。
+
+---
+
+## 二十二、樣本重定義更正（2026-12-05，append-only）— R6 舊結論撤回
+
+- 2,282 = UMAP candidate pool；最終 quiescent = Table 1 **44** 粒（3<z<6，sSFR≤0.2/t_U）。
+- `scripts/13`（`data/13`）7/7：quiescent ρ=**−0.3363**（p=**0.0238**）；包絡 [1.652,1.171,0.794,0.831,0.173,0.710] **非單調**；0/44 超齡；parent pool ρ=−0.8045（artifact）。
+- **舊 R6「數據側偏 ΛCDM」撤回**；R6 維持 🟡（無決定性）。scripts 04/06/08–11 之 2,282 數字只屬 pool。
+- 全鏈 audit = **109/109 PASS**。
+
+- **更正（2026-12-05）**：上節「109/109」係誤寫；實際 **108/108 PASS**。
+
+---
+
+## 二十三、三項後續（2026-12-05，append-only）— magnification／M_lim／CEERS
+
+- ① UNCOVER `mu_num_50` 有效 100%、中位 1.300；SPS 已 on-the-fly demagnify，質量 intrinsic，唔再除 mu。
+- ② JADES 選樣 = 六波段 29 AB mag；冇官方 M_lim(z) 表；44 已係最終 quiescent。完整 Pozzetti 需 43,926 parent sources（不在 dlv.txt）。
+- ③ CEERS（10,323 rows）quiescent 3<z<6 N=22、ρ=−0.3461（p=0.1186）；與 JADES 44（−0.3363）差 0.0098。
+- ④ UNCOVER 正確判據（0.5<z<8）N=136、ρ=−0.8961；強負來自低 z 延伸，非 3<z<6。
+- `scripts/14` 7/7；全鏈 audit = **114/114 PASS**。
+
+---
+
+## 二十四、R6 高 z 收口（2026-12-05，append-only）
+
+- UNCOVER：0.5<z<3 N=130、ρ=−0.8837；3<z<6 N=6、ρ=+0.0857（無統計力）；0.5<z<8 N=136、−0.8961。
+- 高 z（JADES44＋CEERS22）Fisher pooled：ρ=**−0.3394**、Z=−2.738、p=**0.00619**；Q p=0.968（同質）。
+- 判詞：3<z<6 弱負（2.7σ）、非決定性；UNCOVER 強負係低 z；R6 🟡 收口。`scripts/15` 7/7；audit **120/120**。

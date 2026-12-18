@@ -4,12 +4,21 @@ E01_file_verify.py — O4_renew 檔案寫入驗證
 =================================================================
 檢查: 03_discovery_correction.md 入面每個數字 vs 實際 data file
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (H07) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)
+_MP = lambda n: _os.path.join(_MAPS, n)
+# --- end path fix ---
+_OPF = _os.path.normpath(_os.path.join(_HERE, '..', '..'))
 import numpy as np
 import math
 import os
 import re
 
-BASE = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_renew'
+BASE = _os.path.join(_OPF, 'o4_renew')
 phi = (1 + 5**0.5) / 2
 
 def read_file(path):

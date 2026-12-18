@@ -121,3 +121,17 @@ D/H = 2.555×10⁻⁵ (已閉合)
 | H₀ = 72.59 | **67.407112** (h_cmb×100) | O5-3 |
 
 L3 審計已核：本檔舊值全部由本表覆蓋，無數字漂移遺留。
+
+---
+
+## 腳本執行記錄 — script 08 (Ω_b 結構鏈)
+
+**前設問題**: κ = B⁻² = 1/16 → e⁻ⁿ > κ 可見模式 = 3 = N_gen；60 = N_d + B²；3:16:41 份額。
+**事前判準**: 可見模式數須恰為 3（非假設）；三比值 vs Planck |z|<2σ；60 = 41Σγ/⟨W⟩² 須 EXACT。
+**執行記錄**:
+```
+canonical cmd: PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 scripts/08_omegab_structural.py
+exit 0 · 0.10s · 38 行 · log logs/08_omegab_structural.log · sha256 154ba5beabee8d62…
+```
+**結論**: n_crit = ln 16 = 2.7726 → 可見 n={0,1,2} → 3=N_gen 🟢；60=44+16、41=44−3、19=3+16；
+16/3 −0.48σ、3/19 +0.92σ 🟢；60 = 41×90/61.5 = 60.0000000000 EXACT（Λ 每 dof = 3/2）。

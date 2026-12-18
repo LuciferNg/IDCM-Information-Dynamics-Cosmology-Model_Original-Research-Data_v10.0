@@ -105,3 +105,21 @@ Monte Carlo 誤差傳播: M_b, M_d, q, a, b 全部按 Zhang+2024 誤差擾動 (N
 - `scripts/06_m31_rar_v2.py` — 數據提取 (Zhang+2024)
 - `scripts/07_m31_rar_v3.py` — 正式檢驗 (Zhang+2024 質量模型)
 - `scripts/08_m31_rar_strict.py` — Monte Carlo 誤差傳播
+
+---
+
+## §N 數值正典化 E1 — best-fit 與 MC-mean 兩欄並列 (append-only, 2026-12-17)
+
+上文表內 V_IDCM 用 **MC 擾動均值**（`scripts/08`），下文為 **best-fit 零擾動**（`scripts/l2_independent_verify.py`）。
+兩者差 1–1.5 km/s，屬誤差傳播方法差異，非漂移。現行（可獨立重算）值：
+
+| 量 | MC-mean（上文表） | **best-fit（現行正典）** |
+|:---|:---:|:---:|
+| V_IDCM(25 kpc) | 221 km/s | **219.9 km/s** |
+| V_IDCM(125 kpc) | 207 km/s | **205.4 km/s** |
+| IDCM 下跌 | 14 km/s (7%) | **14.5 km/s (6.6%)** |
+| χ²/dof 內圈 (R≤20) | 0.19 | **1.041** |
+
+- 觀測下跌 **23%**（219.28 → 168.53 km/s）不受方法影響，L2 key `m31_obs_drop_pct` = 23.14。
+- 判詞不變：內圈（R≤20 kpc）零參數 RAR 成立；外圈形狀差異仍屬**方法存疑**（見上「方法論發現」）。
+

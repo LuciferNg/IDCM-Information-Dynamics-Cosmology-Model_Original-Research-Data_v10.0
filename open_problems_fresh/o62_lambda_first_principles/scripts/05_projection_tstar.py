@@ -16,6 +16,8 @@ import sys, os, math, json
 import numpy as np
 
 BASE = os.path.join(os.path.dirname(__file__), "..", "..", "..")
+# p15 src/ 係 projection_operator.py 現址 (2026-12-17 路徑修正; 原 src/ 已遷入 main_problems)
+P15 = os.path.join(BASE, "main_problems", "p15_early_derivations")
 phi = (1 + math.sqrt(5)) / 2
 
 print("=" * 72)
@@ -39,6 +41,7 @@ print("\n[1] 重建 P̂ (o57 版本)")
 P_paths = [
     os.path.join(BASE, "open_problems_fresh", "o57_cy3_projection_gen", "data", "P_fixed_v2.npy"),
     os.path.join(BASE, "data", "P_fixed_v2.npy"),
+    os.path.join(P15, "data", "P_fixed_v2.npy"),
 ]
 P = None
 for p in P_paths:
@@ -48,6 +51,7 @@ for p in P_paths:
         break
 if P is None:
     print("  ⚠️ P_fixed_v2.npy 未搵到 — 用 src/projection_operator.py 重建")
+    sys.path.insert(0, os.path.join(P15, "src"))
     sys.path.insert(0, os.path.join(BASE, "src"))
     from projection_operator import CY3ProjectionOperator
     op = CY3ProjectionOperator()

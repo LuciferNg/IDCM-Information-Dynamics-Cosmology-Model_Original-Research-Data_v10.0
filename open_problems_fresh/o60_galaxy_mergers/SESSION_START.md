@@ -50,3 +50,30 @@ O60e: 恆星年齡上限 7.5% 偏差 🟡 分析中
 - scripts/01-18 (分析 + verifier, 全 PASS)
 - data/massari2026_lkh.pdf (原始論文)
 - data/m31_rotation_2024.pdf (Zhang+2024)
+
+---
+
+## §N 狀態快照補正（append-only, 2026-12-17）
+
+> 上文為第 1 輪快照，原文一字不改。本節為現行狀態。
+
+**現行狀態**：🟡 部分閉合（質量階梯合併規則 ✅｜合併時鐘候選 🟡｜M31 內圈 RAR 🟢｜VPOS 🔴）
+
+**檢查總數（現算）**：L1 **20/20**｜L2 **85 keys**｜L3 **61/61**｜audit **16/16**
+
+**與上文快照之落差（逐項）**：
+
+| 上文快照寫法 | 現行 | 理由 |
+|:--|:--|:--|
+| 「M31 外圈形狀 🔴 開放」 | 🟡 方法差異 | Zhang+2024 Jeans 方法特有；Sofue+2015 只跌 10%（docs/02 方法論發現） |
+| 「合併時鐘 🔴 未推導」 | 🟢 候選閉合 | LKH→n=7、GSE→n=8、Sgr→n=15、M31 盤→n=15；p≈2.8e-4（docs/04） |
+| 「質量比 0.24」（上文未列 M_tot） | M_tot **1.45e10**、比值 **0.24** | f_star 正典 = 1/L₇ = 1/29（docs/03 勘誤 E1） |
+| 「scripts/01–18」 | `01`–`20` ＋ `l2_`／`l3_`／`audit_` | 新增 script 20（VPOS 軸 null test）＋ L2／L3／audit 三層驗證 |
+| 上文無四件套 | `README.md`、`final_result.md` 已建 | 四件套齊 |
+
+**下一手第一動作鏈**：
+
+1. 跑 `python3 scripts/audit_verify.py`（應印 audit 16/16 PASS）；紅 → 先讀 `docs/05_audit_verify.md` §2 閘表定位。
+2. 跑 `python3 scripts/l2_independent_verify.py` → `python3 scripts/l3_doc_crosscheck.py`（應 85 keys / 61/61）。
+3. 改任何數字前先讀 `docs/05` §3（E1–E3 歸型紀錄），避免重推已判路線。
+4. 殘留清單見 `01_problem_record.md` §10（碼 GA1–RH8）；LC3 屬 O57，**只可 handoff，不可自處理**。

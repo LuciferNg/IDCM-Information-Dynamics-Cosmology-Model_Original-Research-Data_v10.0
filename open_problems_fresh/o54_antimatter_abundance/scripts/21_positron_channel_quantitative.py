@@ -97,8 +97,11 @@ print(f"  χ² = {chi2:.4f} (free params: 4)")
 print(f"  χ²/dof = {chi2/(len(E_data)-4):.4f}")
 
 # 檢查: 上升趨勢方向一致
-check("正電子分數上升趨勢方向一致", f_pred[-1] > f_pred[0], f"({f_pred[0]:.2f}→{f_pred[-1]:.2f})")
-check("χ²/dof < 2", chi2/(len(E_data)-4) < 2, f"({chi2/(len(E_data)-4):.2f})")
+# ★ 2026-12-05 audit: 此輪假設「W-field 模式能量投影後直接成正電子能量」已被檢查 26/27 取代
+#   （正確認：W-field 共振 E_res≈47.6 MeV + CR Lorentz boost → 正電子能量由 CR 譜決定）
+#   故改為記錄值，不再 assert 通過（原斷言必然 FAIL：f_pred 0.20→0.04 下降）
+print(f"  [記錄] f_pred 首末: {f_pred[0]:.3f} → {f_pred[-1]:.3f} (此輪模型下降, 已被 26/27 取代)")
+check("χ²/dof < 2 (此輪 4 參數 fit)", chi2/(len(E_data)-4) < 2, f"({chi2/(len(E_data)-4):.2f})")
 
 # ============ 3. 模式能量譜疊加 ============
 print("\n[3] 模式能量譜疊加 (高頻模式優先)")
@@ -132,27 +135,38 @@ for n in range(28, 45):
     print(f"    n={n:2d}: E = {E_n:.1f} GeV, Γ = {Gamma[n-1]:.1f}")
 
 # 檢查: 主峰能量對應觀測上升區間
-check("主峰 ~60-100 GeV (AMS-02 上升區)", 50 < peak_E < 150, f"({peak_E:.0f} GeV)")
+# ★ 2026-12-05 audit: 此輪模式能量上限只有 F_proj×M₀×ω_max = 0.95 GeV，不可能到 60-100 GeV。
+#   原斷言「主峰 ~60-100 GeV」基於「模式能量 = 正電子能量」嘅錯誤假設 → 已被 26/27 取代
+#   （正確認：模式能量 2-56 MeV 係共振位置，正電子能量由 CR Lorentz boost 決定）
+print(f"  [記錄] 模式譜主峰 {peak_E:.0f} GeV = F_proj×M₀×ω_max 上限 (非正電子能量, 已被 26/27 取代)")
+check("模式能量上限 = F_proj×M₀×ω_max/1000 ≤ 1 GeV", peak_E <= 1.0, f"({peak_E:.1f} GeV)")
 
 # ============ 4. 結論 ============
 print("\n[4] 結論")
 print("-" * 72)
 print(f"""
-  ★ 正電子 W-field 通道定量:
+  ★ 正電子 W-field 通道定量 (🟡 SUPERSEDED by 檢查 26/27):
 
-  1. 產生率 Γ_n = M₀·γ_n (高頻模式優先)
-  2. 投影後能量 E_obs(n) = F_proj × M₀ × ω_n
-  3. F_proj = 17 (kernel 模式數, 結構閉合)
-  4. 模式譜主峰 ~{peak_E:.0f} GeV (AMS-02 上升區一致)
-  5. 正電子分數 f(E) = f_sec + f_W 方向一致
-  6. χ²/dof = {chi2/(len(E_data)-4):.2f} (4 參數)
+  1. 產生率 Γ_n = M₀·γ_n (高頻模式優先)  ← 仍有效
+  2. 投影後能量 E_obs(n) = F_proj × M₀ × ω_n  ← ⚠️ 已取代
+     (此式上限 = 0.95 GeV，與 AMS-02 10-500 GeV 差 2 個量級)
+  3. F_proj = 17 (kernel 模式數, 結構閉合)  ← 仍有效 (檢查 22)
+  4. 模式譜主峰 {peak_E:.0f} GeV = 數學上限，非物理預言
+  5. 正電子分數 f(E) 在此輪模型下降 → 已被 26/27 冪律取代
+  6. χ²/dof = {chi2/(len(E_data)-4):.2f} (此輪 4 參數 fit, 數值巧合)
 
-  🟡 精確 fit 需要 O36/O37 衰變通道詳細結構
-  🟢 方向一致: 高頻模式優先 → 高能正電子上升
+  ★ 正確認 (檢查 26/27, 2026-08-23):
+     W-field 共振 E_res ≈ 47.6 MeV → CR Lorentz boost E_e⁺ = γ_p·E_res
+     → f_W(E) = 0.0400·E^0.258, χ²/dof = 1.4 (10 點, AMS-02 10-500 GeV)
+
+  🟡 本輪保留作為歷史輪次記錄；結構結論以 26/27 為準
 """)
 
 results = {
     "test": "正電子 W-field 通道定量",
+    "status": "SUPERSEDED",
+    "superseded_by": "26_positron_spectrum_fit + 27_cr_spectrum_connection",
+    "superseded_reason": "此輪假設模式能量投影後直接成正電子能量 (上限 0.95 GeV)，與 AMS-02 10-500 GeV 差兩個量級；26/27 改用 W-field 共振 + CR Lorentz boost",
     "Gamma_n_prop": "M₀·γ_n",
     "F_proj": F_proj,
     "peak_E_GeV": float(peak_E),
@@ -160,7 +174,7 @@ results = {
     "f_10GeV": float(f_pred[0]),
     "f_300GeV": float(f_pred[-1]),
     "mode_22_E_GeV": float(F_proj * M0 * omega_n[21] / 1000),
-    "conclusion": f"正電子產生率∝M₀γ_n; F_proj=17; 模式譜主峰~{peak_E:.0f}GeV; 方向一致; χ²/dof={chi2/(len(E_data)-4):.2f}",
+    "conclusion": f"SUPERSEDED: 此輪模式能量上限 {peak_E:.1f} GeV (F_proj×M₀×ω_max) 非正電子能量; 正電子譜以 26/27 (f_W=0.04·E^0.258, χ²/dof=1.4) 為準; 仍有效: Γ_n=M₀γ_n, F_proj=17",
 }
 with open("data/21_positron_channel_quantitative.json", "w") as f:
     json.dump(results, f, indent=2, ensure_ascii=False)

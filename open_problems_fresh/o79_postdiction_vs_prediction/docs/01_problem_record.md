@@ -1,3 +1,9 @@
+> ⚠️ **本檔作廢，已併入 `open_problems_fresh/o79_postdiction_vs_prediction/01_problem_record.md`（正典根檔）。**
+> 作廢日期: 2026-12-17。原因: 同 O 內 `01_problem_record.md` 出現根目錄與 `docs/` 兩個實體，狀態行各自漂移
+> （本檔停於「🔴 已註冊 — 待攻堅」，而 register 與根檔皆為 closed）。
+> 本檔獨有之「問題陳述／攻擊路線／驗證標準」段落已併入正典根檔 §一。
+> **本檔以下原文一字不動，僅作歷史留存，禁再作判詞依據。** 新權威檔 = 根目錄 `01_problem_record.md`。
+
 # O79 — post-diction vs blind prediction
 
 > **日期**: 2026-08-25

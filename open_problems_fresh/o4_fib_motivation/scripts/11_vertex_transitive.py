@@ -10,6 +10,14 @@ O4 關鍵驗證: λ₂ = φ⁻² 係咪 A₅ 圖結構內稟性質?
 2. Rotation test: 旋轉成個節點集 → λ₂ 保持 (幾何恆等)
 3. 對照組: 隨機 60 點圖 (唔係 A₅ 軌道) → λ₂ 幾乎肯定唔係 φ⁻²
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (原 /tmp + 舊鏡像硬編碼全數斷鏈) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)   # data/<n>
+_MP = lambda n: _os.path.join(_MAPS, n)   # data/maps/<n>
+# --- end path fix ---
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -21,7 +29,7 @@ print("O4 11: Vertex-transitivity + 旋轉測試")
 print("=" * 72)
 
 # ---------- 1. 載入冷斑軌道 ----------
-nodes = np.loadtxt('/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt')
+nodes = np.loadtxt(_DT('a5_nodes.txt'))
 vecs = np.array([np.array([math.cos(math.radians(d))*math.cos(math.radians(r)),
                            math.cos(math.radians(d))*math.sin(math.radians(r)),
                            math.sin(math.radians(d))]) for r, d in nodes])
@@ -155,7 +163,7 @@ if len(profiles) == 1 and lam2_rot.std() < 1e-10:
 """)
 
 # 儲存
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_fib_motivation/data/vertex_transitive.txt', 'w') as f:
+with open(_DT('vertex_transitive.txt'), 'w') as f:
     f.write("# O4 11: vertex-transitivity + 旋轉\n")
     f.write(f"# profiles: {len(profiles)} (1 = vertex-transitive)\n")
     f.write(f"# λ₂={lam2:.12f}, φ⁻²={phi**-2:.12f}, 差={abs(lam2-phi**-2):.2e}\n")

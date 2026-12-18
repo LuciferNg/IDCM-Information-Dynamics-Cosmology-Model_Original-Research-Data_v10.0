@@ -10,6 +10,15 @@ D02_ladder_verdict.py — 階梯性衰減最終判決 (O4_renew)
 4. 用未平滑/0.5°/4.17° 三種尺度
 5. 冷斑 node 0 vs 其他節點嘅 |T| 分佈
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (H07) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)
+_MP = lambda n: _os.path.join(_MAPS, n)
+# --- end path fix ---
+_OPF = _os.path.normpath(_os.path.join(_HERE, '..', '..'))
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -18,7 +27,7 @@ from astropy.coordinates import SkyCoord
 import astropy.units as astro_u
 from scipy import stats as st
 
-BASE = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh'
+BASE = _OPF
 print("=" * 72)
 print("O4_renew D02: 階梯性衰減最終判決")
 print("=" * 72)
@@ -46,7 +55,7 @@ while q:
             q.append(v)
 
 # ---------- SMICA ----------
-m = hp.read_map('/tmp/smica2.fits', field=0)
+m = hp.read_map(_MP('smica2.fits'), field=0)
 nside = hp.get_nside(m)
 sc = SkyCoord(ra=nodes[:, 0]*astro_u.deg, dec=nodes[:, 1]*astro_u.deg, frame='icrs')
 gal = sc.galactic

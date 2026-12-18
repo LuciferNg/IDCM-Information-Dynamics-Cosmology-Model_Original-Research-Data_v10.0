@@ -1,64 +1,120 @@
 {
   "O": "O232",
-  "built": "2026-10-05 21:21:40",
-  "purpose": "O232 closeout 2026-10-05 — trail C4（最終版含原設問題裁決 §十六 後刷新）",
+  "built": "2026-12-05 23:44:33",
+  "purpose": "O232 R6 highz meta final",
   "untracked_by_design": [
-    "MANIFEST.json"
+    "data/07_audit_verify.json",
+    "data/MANIFEST.json",
+    "logs/07_audit_verify.out"
   ],
   "files": [
     {
       "path": "01_problem_record.md",
-      "sha256": "f0be66308af2c32faf3cc83144a6369e33d99bfa0297c5f19cd98c9b98f9fd76",
-      "bytes": 26394,
-      "mtime": "2026-10-05 21:21:18"
+      "sha256": "1033bec245d1b92f305a6e5faece938ed2910f09e50891cbd76ba5988ba2270e",
+      "bytes": 45397,
+      "mtime": "2026-12-05 23:44:17"
+    },
+    {
+      "path": "README.md",
+      "sha256": "1f8ffd50d30675ef95cc96635c4f25e30f9d79a8cf46cde260e67d29d3efac41",
+      "bytes": 5958,
+      "mtime": "2026-12-05 23:44:17"
     },
     {
       "path": "SESSION_START.md",
-      "sha256": "671c3815795cd1244b8d8a8e7c0e388926e6ab5402dc00d96a7a4ac51c268e2a",
-      "bytes": 12848,
-      "mtime": "2026-10-05 21:21:07"
+      "sha256": "b82e66db09dd25e084cc001bd74005ded90b211d7ecb302de267d02c9b733bfb",
+      "bytes": 20966,
+      "mtime": "2026-12-05 23:44:05"
     },
     {
       "path": "final_result.md",
-      "sha256": "d2cf75fb084c39f70fdf77df155382a9ef0769c00a876c3e8d5655b26324b92b",
-      "bytes": 9499,
-      "mtime": "2026-10-05 21:21:07"
+      "sha256": "c201b58299ed4690c99f676a2f481169183413cc8057cde25bb78929f40e0e6d",
+      "bytes": 15207,
+      "mtime": "2026-12-05 23:44:05"
     },
     {
       "path": "data/01_idcm_age_ladder.json",
       "sha256": "29d6ed9aa4674fe7004a56b0f8ec7708851914faf874b7e432e32d454e4fd2af",
       "bytes": 2790,
-      "mtime": "2026-10-05 14:13:31"
+      "mtime": "2026-12-05 17:00:59"
     },
     {
       "path": "data/02_stellar_age_tail.json",
       "sha256": "d9c917f804d1fe3e10bbc10f4489ecac39121c258fe85ae2552a9cc58d224809",
       "bytes": 1184,
-      "mtime": "2026-10-05 14:13:31"
+      "mtime": "2026-12-05 17:00:59"
     },
     {
       "path": "data/03_ceiling_criterion.json",
       "sha256": "57d23ba9cdbf6085883758a077e9bacc1ce2e7299f05b25dc4cd80962902f595",
       "bytes": 1474,
-      "mtime": "2026-10-05 14:13:31"
+      "mtime": "2026-12-05 17:00:59"
     },
     {
       "path": "data/04_jades_age_ceiling.json",
-      "sha256": "97a2f9c76bbff4879875aba2e42ac982e64b05628fa37d919392c5cd2b5c03d9",
-      "bytes": 2424,
-      "mtime": "2026-10-05 14:13:45"
+      "sha256": "6c3ae2d3c94445988447a26b63f3fd852caf17cb424be2bc6b79a6bc49d191e7",
+      "bytes": 2418,
+      "mtime": "2026-12-05 17:01:14"
     },
     {
       "path": "data/05_r3_r4_definition_ladder.json",
       "sha256": "0ac553935014aebcc9dc843a3d749c8499b334f930b9fd1718302e031aec42f4",
       "bytes": 1013,
-      "mtime": "2026-10-05 14:13:45"
+      "mtime": "2026-12-05 17:01:14"
     },
     {
       "path": "data/06_stellar_age_candidates.json",
       "sha256": "a6f68ee38cd235a89649739925865711e605a184249e318498b673f821179361",
       "bytes": 2430,
-      "mtime": "2026-10-05 14:13:45"
+      "mtime": "2026-12-05 17:01:14"
+    },
+    {
+      "path": "data/08_r6_age_z_null.json",
+      "sha256": "30984e918d27354e6e6a981b93ce7461e98f36c3cb82ceee130e90f5c23ceb69",
+      "bytes": 2108,
+      "mtime": "2026-12-05 17:02:02"
+    },
+    {
+      "path": "data/09_r6_mass_binned.json",
+      "sha256": "9ea03e247c21a057ac3290ab8331c668d10a79523bfd7346e34c7fdb1b4c30f2",
+      "bytes": 1888,
+      "mtime": "2026-12-05 17:02:08"
+    },
+    {
+      "path": "data/10_r6_selection_proxies.json",
+      "sha256": "59601b0385d875f2d808453b549cdf7144aebff919c00608ae4f2430f8d36a24",
+      "bytes": 1231,
+      "mtime": "2026-12-05 17:02:09"
+    },
+    {
+      "path": "data/11_r6_sample_splits.json",
+      "sha256": "d5a206b1d027ca662eb08e5bbad870ec1a61a1a9bb0c81d46670325199fac9e7",
+      "bytes": 1528,
+      "mtime": "2026-12-05 17:02:19"
+    },
+    {
+      "path": "data/12_r6_uncover_crosssample.json",
+      "sha256": "6dc0ec57dae2c9fb01486b5c4b2776d19128ba196a7c3240f7d4ae5cbc2a71b9",
+      "bytes": 1473,
+      "mtime": "2026-12-05 17:02:20"
+    },
+    {
+      "path": "data/13_quiescent_redefinition.json",
+      "sha256": "21ed17d1b870c6ce768005910c4172e054e9d4f88e9dc85ed430cd05cfc99fb9",
+      "bytes": 1521,
+      "mtime": "2026-12-05 17:02:21"
+    },
+    {
+      "path": "data/14_ceers_crosssample.json",
+      "sha256": "2159ed9a42227fa550837b8e9de42d9badd83db2c1c22e11f7c3205fad54f851",
+      "bytes": 1781,
+      "mtime": "2026-12-05 17:02:24"
+    },
+    {
+      "path": "data/15_r6_highz_meta.json",
+      "sha256": "bf7798fa1a5ccfda511f90093b7d703e6922ef10095ae72e5383ca094c4ce237",
+      "bytes": 1672,
+      "mtime": "2026-12-05 23:43:47"
     },
     {
       "path": "data/raw/LAMOST_Gaia_subgiants_Xiangetal2024.fits",
@@ -67,52 +123,88 @@
       "mtime": "2026-10-05 04:07:25"
     },
     {
+      "path": "data/raw/ceers_bagpipes.cat",
+      "sha256": "172144a7e5035a7562c7f03a7fc3531f0a6e0ca30e18812a4ef6d793071e0dd6",
+      "bytes": 30376917,
+      "mtime": "2026-12-05 16:55:29"
+    },
+    {
       "path": "data/raw/dlv.txt",
       "sha256": "22ddb9704358fddb2a881d0772dcb01e9f78f8df6a4b9614c45607edbe0d3dac",
       "bytes": 335252,
       "mtime": "2026-10-05 04:23:58"
     },
     {
+      "path": "data/raw/gaia_dr3_hd140283.json",
+      "sha256": "3c35fd7a2b2338faf0c87b9f0f0cb750605882e1e59c976914006201e33480f4",
+      "bytes": 2837,
+      "mtime": "2026-12-05 13:08:27"
+    },
+    {
+      "path": "data/raw/gaia_dr4_hd140283.json",
+      "sha256": "a3b159a00ca6119270bd2b0614d698245cb73b4629d4da231151874f99f15b25",
+      "bytes": 2838,
+      "mtime": "2026-12-05 13:08:27"
+    },
+    {
+      "path": "data/raw/jades_table1_ids.txt",
+      "sha256": "d14ea2c2329c1e31b1b29fbc3567ccb57054406aa0b435eeb73712ef4dc00216",
+      "bytes": 314,
+      "mtime": "2026-12-05 16:44:02"
+    },
+    {
+      "path": "data/raw/uncover_dr4_magnification.txt",
+      "sha256": "e939704be221045c6b176cc0cc1d55a8f270d6911d9ea371552018f9293a09ee",
+      "bytes": 20881600,
+      "mtime": "2024-08-07 08:01:20"
+    },
+    {
+      "path": "data/raw/uncover_dr4_sps.fits",
+      "sha256": "7008e1d1b30c9f9a6f8f5ecdab98d0addc77ed597830ef40eb72a093cbd3d1ce",
+      "bytes": 65905920,
+      "mtime": "2024-12-05 19:03:59"
+    },
+    {
       "path": "docs/01_paper_vs_idcm_divergence.md",
       "sha256": "2579c2477b5d28f1a19d31917921fd602a07cb913e66beced33a4a5a40ffe4d4",
       "bytes": 6755,
-      "mtime": "2026-10-05 03:38:02"
+      "mtime": "2026-10-15 23:34:46"
     },
     {
       "path": "docs/02_r1_rendering_depth_verdict.md",
-      "sha256": "0ed41aa387815bdded40762f68b8fb5ffc24c078a51d71f40d82dac728ca5498",
-      "bytes": 5242,
-      "mtime": "2026-10-05 04:10:41"
+      "sha256": "3fbaf66046e0faac877a665697f4ad0f37cc13a8c7d0d3fdd03812894ccc94eb",
+      "bytes": 6462,
+      "mtime": "2026-12-05 12:24:30"
     },
     {
       "path": "docs/03_r6_highz_ceiling_verdict.md",
-      "sha256": "29c989136744d640d3ec1cbaa5a29d6a1d929ba96a0a38714273209535c0a5a0",
-      "bytes": 4628,
-      "mtime": "2026-10-05 09:33:51"
+      "sha256": "00c0e77d43b1d455d31f706a01b81e6db191bcd78b745f9dcca506e06d874bde",
+      "bytes": 14000,
+      "mtime": "2026-12-05 23:44:05"
     },
     {
       "path": "docs/04_r3_13p8_definition.md",
       "sha256": "f9793e5ba5c12cdb609e2f28dfc66e61730b8a46554118869c3915b79015a7f1",
       "bytes": 2886,
-      "mtime": "2026-10-05 12:25:09"
+      "mtime": "2026-10-15 23:34:46"
     },
     {
       "path": "docs/05_r4_translation_layer.md",
       "sha256": "efb14cce25eca39d8b706cbc69047ef7bb908c73585ce75191e00525a53613a6",
       "bytes": 2834,
-      "mtime": "2026-10-05 12:25:09"
+      "mtime": "2026-10-15 23:34:46"
     },
     {
       "path": "docs/06_milkyway_stellar_age_questions.md",
       "sha256": "d3aaa461a226a402e77cd866b4bdf97c3ead782dfae09e8268273548ebb0bfe1",
       "bytes": 4115,
-      "mtime": "2026-10-05 12:38:34"
+      "mtime": "2026-10-15 23:34:46"
     },
     {
       "path": "docs/07_no_bigbang_falsifiability.md",
-      "sha256": "c3de4d3eccab253837904953d89c193c6e4370342fb7f75586bf9ca626217979",
-      "bytes": 3644,
-      "mtime": "2026-10-05 12:38:34"
+      "sha256": "45e45cc7fb02c865f9ea5fb972f4447579c79f23f93433422b6c6f0e6b32dc1d",
+      "bytes": 3805,
+      "mtime": "2026-12-05 13:44:46"
     },
     {
       "path": "logs/01_idcm_age_ladder.out",
@@ -134,9 +226,9 @@
     },
     {
       "path": "logs/04_jades_age_ceiling.out",
-      "sha256": "5d5785d09f4e45fe42b85d58767282dd5aa523e37dbed76f0f416fc4b568756e",
-      "bytes": 2900,
-      "mtime": "2026-10-05 09:33:33"
+      "sha256": "a42187fb3b128a954e904b215a15e21f6c1aa64e4cff0b41e71c0a53899b7a79",
+      "bytes": 2902,
+      "mtime": "2026-12-05 13:42:43"
     },
     {
       "path": "logs/05_r3_r4_definition_ladder.out",
@@ -149,6 +241,54 @@
       "sha256": "6a9b4dedb29d66fbd1e198a5690af34d7101fed445bf378b98bca84ded5b280a",
       "bytes": 3272,
       "mtime": "2026-10-05 12:38:06"
+    },
+    {
+      "path": "logs/08_r6_age_z_null.out",
+      "sha256": "993279b21403735e13903c9dec5fa45149428239ddd0c9d659235fa0bb1648e1",
+      "bytes": 1413,
+      "mtime": "2026-12-05 13:39:05"
+    },
+    {
+      "path": "logs/09_r6_mass_binned.out",
+      "sha256": "1ba187e432263a2f4aa4b05116b39c77f83a296d17b6af35c5e35e5713b80a1b",
+      "bytes": 1106,
+      "mtime": "2026-12-05 14:06:02"
+    },
+    {
+      "path": "logs/10_r6_selection_proxies.out",
+      "sha256": "fd7cb583090c1bd8eb72643ba68afe389a57fa92674a30af333a9656e3b3d62a",
+      "bytes": 1012,
+      "mtime": "2026-12-05 15:31:59"
+    },
+    {
+      "path": "logs/11_r6_sample_splits.out",
+      "sha256": "731a24f50b94339b3a98c30bd9a421c396523ebe87cbc163d8d5f1e24aae151f",
+      "bytes": 1091,
+      "mtime": "2026-12-05 16:07:44"
+    },
+    {
+      "path": "logs/12_r6_uncover_crosssample.out",
+      "sha256": "7ae00a85b26ab2c7479af2e5026bdf85820ac0707f128bbc3a56138a7eff85cd",
+      "bytes": 831,
+      "mtime": "2026-12-05 16:25:29"
+    },
+    {
+      "path": "logs/13_quiescent_redefinition.out",
+      "sha256": "eb5446ce5fbc7df25a8a0f606b7a7203b8bf65eb704d31265fb00fac83f61fa2",
+      "bytes": 1173,
+      "mtime": "2026-12-05 16:44:34"
+    },
+    {
+      "path": "logs/14_ceers_crosssample.out",
+      "sha256": "f0fe8d5b370adb149ecfd74395200b0c573ccce08207f18ed20540b1c6478d9c",
+      "bytes": 1096,
+      "mtime": "2026-12-05 16:58:03"
+    },
+    {
+      "path": "logs/15_r6_highz_meta.out",
+      "sha256": "eec620fe253f5f119bb7dc5062c9342871343d85e868a0f0e2a4daa9e12903ec",
+      "bytes": 1094,
+      "mtime": "2026-12-05 23:43:47"
     },
     {
       "path": "scripts/01_idcm_age_ladder.py",
@@ -170,9 +310,9 @@
     },
     {
       "path": "scripts/04_jades_age_ceiling.py",
-      "sha256": "7d3cb91043f063708ecffd4510aa8fce98fb0ff437ad4255ce8b990507d668c0",
-      "bytes": 6067,
-      "mtime": "2026-10-05 09:33:14"
+      "sha256": "1956bd1b257e2897f1a9dfbb2ea25baf16f9d6ea0a0bacbd458965bc74feccd1",
+      "bytes": 6182,
+      "mtime": "2026-12-05 13:41:14"
     },
     {
       "path": "scripts/05_r3_r4_definition_ladder.py",
@@ -185,7 +325,61 @@
       "sha256": "f60c5ae9c51ab84f07dfc2af65bcc350728d822ccc6c6df0f84e6b676fc117c5",
       "bytes": 4658,
       "mtime": "2026-10-05 12:38:02"
+    },
+    {
+      "path": "scripts/07_audit_verify.py",
+      "sha256": "6b4bf7298c0683dab6720dc7df8ed03f9be1a9513cd603b11b87da9d11619bda",
+      "bytes": 18894,
+      "mtime": "2026-12-05 23:44:17"
+    },
+    {
+      "path": "scripts/08_r6_age_z_null.py",
+      "sha256": "18fed7a93d47fb2b151afaff064b7b5ea4c9301ac4c71960540a29b4c0670837",
+      "bytes": 5757,
+      "mtime": "2026-12-05 13:37:45"
+    },
+    {
+      "path": "scripts/09_r6_mass_binned.py",
+      "sha256": "97d0aec3359b69770f73a7857bb8f710c16aa703177af9fb90a60714889c1223",
+      "bytes": 3688,
+      "mtime": "2026-12-05 14:05:41"
+    },
+    {
+      "path": "scripts/10_r6_selection_proxies.py",
+      "sha256": "038fcfd200b90c4fb543e77c5baba81ac722399233dc441895a6ab689f642fb9",
+      "bytes": 4961,
+      "mtime": "2026-12-05 15:31:30"
+    },
+    {
+      "path": "scripts/11_r6_sample_splits.py",
+      "sha256": "dc7563b6e563c7f08109d6e64f450e1721915e493639b620a398dc361c44f2ea",
+      "bytes": 3810,
+      "mtime": "2026-12-05 16:07:26"
+    },
+    {
+      "path": "scripts/12_r6_uncover_crosssample.py",
+      "sha256": "3af3cf158980fe70c29506b807d34b578cf0d244bc5718e97f46827600428540",
+      "bytes": 4051,
+      "mtime": "2026-12-05 16:25:14"
+    },
+    {
+      "path": "scripts/13_quiescent_redefinition.py",
+      "sha256": "99c3d9894ad44e58d2e1204a81def344f2414acaaa2d9887c88f9fc448501b13",
+      "bytes": 4719,
+      "mtime": "2026-12-05 16:44:18"
+    },
+    {
+      "path": "scripts/14_ceers_crosssample.py",
+      "sha256": "09f9febda1307c4d4d6901d6644513ec85a5f0c5588aa0d9081531d7f84b44b6",
+      "bytes": 5741,
+      "mtime": "2026-12-05 16:57:25"
+    },
+    {
+      "path": "scripts/15_r6_highz_meta.py",
+      "sha256": "094ed1eb92553243db8f3cdfd3f23d97c4af67a3b5d4bfe37b17117c21d0d67c",
+      "bytes": 4858,
+      "mtime": "2026-12-05 23:43:34"
     }
   ],
-  "count": 30
+  "count": 62
 }

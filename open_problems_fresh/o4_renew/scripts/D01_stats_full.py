@@ -7,6 +7,15 @@ D2: 排除 node 0 控制
 D3: 每步衰減率
 D4: p-value 獨立重算
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (H07) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)
+_MP = lambda n: _os.path.join(_MAPS, n)
+# --- end path fix ---
+_OPF = _os.path.normpath(_os.path.join(_HERE, '..', '..'))
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -15,7 +24,7 @@ from astropy.coordinates import SkyCoord
 import astropy.units as astro_u
 from scipy import stats as st
 
-BASE = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh'
+BASE = _OPF
 phi = (1 + 5**0.5) / 2
 print("=" * 72)
 print("O4_renew D01: 統計獨立驗證")
@@ -45,7 +54,7 @@ while q:
 ang = np.array([math.degrees(math.acos(np.clip(np.dot(vecs[0], vecs[i]), -1, 1))) for i in range(60)])
 
 # ---------- SMICA ----------
-m = hp.read_map('/tmp/smica2.fits', field=0)
+m = hp.read_map(_MP('smica2.fits'), field=0)
 nside = hp.get_nside(m)
 sc = SkyCoord(ra=nodes[:, 0]*astro_u.deg, dec=nodes[:, 1]*astro_u.deg, frame='icrs')
 gal = sc.galactic

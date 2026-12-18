@@ -73,13 +73,14 @@ EOM 統一 (free 定 sine-Gordon?) — 由 O72 未完成工作移交。
 ## 文檔
 
 ```
-- docs/01_problem_record.md            ← 問題記錄 + 推導時序索引 (19 事件)
+- docs/01_problem_record.md            ← 問題記錄 + 推導時序索引 (26 事件, 序 0–25) + §十/§十一 註記
 - docs/01_derivation_record.md         ← 推導記錄 (2026-08-25/26 + dated 註記)
 - docs/02_analysis_report.md           ← 分析報告 (2026-08-25 + dated 註記)
 - docs/03_doc_crosscheck_20260919.md   ← 文檔核對報告 (2026-09-19)
 - docs/04_open_problem_attack_20260920.md ← 開放問題攻堅記錄 (2026-09-20)
 - final_result.md                      ← 結論摘要 (RESULT_TEMPLATE 格式, 🟡 部分閉合)
 - POINTER_o204_ej_identity.md          ← O204 跨 O 註記 (E_J 身份裁定)
+- README.md                            ← 四件套入口 (2026-12-17 補建)
 ```
 
 ## 未閉合 / 待辦

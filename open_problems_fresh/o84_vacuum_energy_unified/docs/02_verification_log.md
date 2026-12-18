@@ -84,3 +84,16 @@
 **場論學家 Q7: ✅ 閉合** — 90, 88/90, 283.0821, −61.5 四個「能量」已統一為四層次 renormalization scheme，由 UV lattice bare regulator 經過 SSB counterterm 同 CY₃ geometric completion 到達 physical Λ_eff。全部係數結構閉合，零自由參數，冇 UV 發散。
 
 **65/65 PASS, 22/22 交叉核對一致** — 無幻覺。
+---
+
+## 附註更正1（2026-12-18，append-only）：水位更新 65/65 → 99/99
+
+> 上文（2026-08-26）記錄嘅 **65/65** 係 scripts/01–03 第一輪驗證，保留為當時快照。
+> Closeout（2026-10-08）後全鏈為 scripts/01–05 = **99/99 PASS**（18+7+40+21+13）：
+
+| 腳本 | 範疇 | 結果 |
+|:--|:--|:--|
+| `scripts/04_handover_ruling.py` | 判決承接 R1（O240 Q1–Q5） | **21/21 PASS** |
+| `scripts/05_handover_ruling_r2.py` | 判決承接 R2（Q3 升格） | **13/13 PASS** |
+
+`22/22 交叉核對` 係第一輪（08-26）記錄；全部結論已由 R1/R2 獨立重驗覆蓋。

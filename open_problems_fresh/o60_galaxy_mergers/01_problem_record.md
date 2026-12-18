@@ -166,3 +166,113 @@ o60_galaxy_mergers/
 5. **🔴 衛星系平面 (VPOS)**: 垂直 M31 連線假說否證 (64.3°)，13.5°=27/2 弱跡象，需 O57 投影數學。
 
 **最重要嘅方法論教訓**: 唔好將 ΛCDM 嘅「12.3 Gyr ago」直接翻譯成 IDCM 嘅「12.3 Gyr 相位」— 合併時間應該對應 K_Chain 模式週期 (共振時標)，而質量軸由質量階梯提供。時間軸同質量軸都有結構: 質量 → d 級, 時間 → n 模式。呢個係 O60 最重要嘅結構閉合方向。
+
+---
+
+## 8. 審計輪（2026-12-17）— 全鏈 L1／L2／L3／audit
+
+**四數水位（現算）**：L1 **20/20**｜L2 **85 keys**｜L3 **61/61**｜audit **16/16**
+
+### 8.1 三層驗證基建（本輪新建）
+
+| 層 | 檔案 | 判據 |
+|:--|:--|:--|
+| L1 | `scripts/01`–`20`（20 支） | 各跑兩次，stdout sha256 byte-identical，全 exit 0 |
+| L2 | `scripts/l2_independent_verify.py` | 零 import L1、零讀 doc；由原始量重算 85 keys |
+| L3 | `scripts/l3_doc_crosscheck.py` | 期望值**只**來自 L2 JSON；61 claims（含四件套＋3 份 docs） |
+| audit | `scripts/audit_verify.py` | A1–A16 閘（可重現性／產物／水位／斷鏈／零歷史／register／備份） |
+
+### 8.2 本輪發現之漂移與處置
+
+- **E1（真漂移，已修）** `f_star` 常數：`scripts/10` 用 0.034 捨入、`scripts/11`／`19` 用正典 1/L₇=1/29。
+  已把 `scripts/10` 改為 `F_STAR = 1.0/29.0`；`docs/03` append §N 勘誤 E1（原文不動）；
+  M_tot 1.47e10→**1.45e10**、Sgr 1.18e10→**1.16e10**、比值 0.25→**0.24**；d 級不變（4.38／4.38／4.43）。
+  **判詞不變**。
+- **E2（審計器 bug，已修）** L2 首版 `kpc_m` 用 km/kpc 誤當 m/kpc（差 1000×），表面「揭發」χ²/dof=14.98、
+  外圈跌 51%。歸型 = **① 載體 bug**，非 ③ 真結果。修後與 L1 一致（1.041／6.63%）。
+- **E3（方法差異，非漂移）** `docs/02` 表內 V_IDCM 為 MC 均值（221／207／跌 7%），best-fit 為
+  219.9／205.4／跌 6.6%。已 append §N 數值正典化 E1 兩欄並列。
+
+### 8.3 register 狀態
+
+- 入站 `target_pid == O60`：**0 條**（全 kind 掃描）。幽靈交接 grep：**0 命中**。外來 note：**0 條**。
+- 出站：**1 條** `handed_off` → **O57**（LC3，ref `docs/06_handoff_O57_vpos_projection.md`）。
+  → 本主題**入站零待承接**；O60 state 不變（closed）。
+
+### 8.4 四件套（兩名對照）
+
+| 用戶名 | 實檔 |
+|:--|:--|
+| `problem_start.md` | `01_problem_record.md` |
+| `session_start.md` | `SESSION_START.md` |
+| `readme.md` | `README.md`（本輪新建） |
+| `final_result.md` | `final_result.md`（本輪新建） |
+
+---
+
+## 9. 檔案閉合水位（2026-12-17）
+
+| # | 檔案 | 上次 closed-out | 已驗範圍 | 狀態 |
+|:-:|:--|:--|:--|:--|
+| 1 | `scripts/01`–`20` | 2026-12-17 | 全支（雙跑 hash） | ✅ 19/19 |
+| 2 | `scripts/l2_independent_verify.py` | 2026-12-17 | 全檔 | ✅ 85 keys |
+| 3 | `scripts/l3_doc_crosscheck.py` | 2026-12-17 | 全檔 | ✅ 61/61 |
+| 4 | `scripts/audit_verify.py` | 2026-12-17 | 全檔 | ✅ 16/16 |
+| 5 | `01_problem_record.md` | 2026-12-17 | 全文 | ✅ |
+| 6 | `SESSION_START.md` | 2026-12-17 | 全文＋快照補正塊 | ✅ |
+| 7 | `README.md` | 2026-12-17 | 全文 | ✅ |
+| 8 | `final_result.md` | 2026-12-17 | 全文（零歷史） | ✅ |
+| 9 | `docs/02`–`05` | 2026-12-17 | 全文（含勘誤節） | ✅ |
+
+---
+
+## 10. 殘留／新開放問題（本主題內，未越界）
+
+碼為本輪新立（兩字母＋數字，向後適用）；舊碼 O60a–e 保留不改。
+
+| 碼 | 問題 | 狀態 | 對應舊碼 |
+|:--|:--|:--|:--|
+| **GA1** | 合併時鐘需精密星流年齡擴樣（M31 PAndAS／Cen A／M33） | ⚪️ 待外部數據 | O60d |
+| **KB2** | M31 外圈形狀需獨立旋轉測量（HII region／PNe，非 Jeans） | ⚪️ 待外部數據 | O60a |
+| **LC3** | VPOS／GPOA 之 K_Chain 投影幾何 | 🔴 阻塞於 **O57**（機核已證：A₅ 60 節點 min-angle 8.84°，null percentile 35.5%，E_rand=0.357 ⟹ 現成軸無預言力；見 docs/05 §7、scripts/20） | O60b |
+| **MD4** | t_iso 14.48 vs τ 13.47 之 7.5% 偏差機制 | 🟡 未解釋 | O60e |
+| **NE5** | M31–MW 軌道 43.5 Gyr ≈ 0.514 T_sync 之結構身份 | 🟡 半週期巧合或結構，未判 | O60c |
+| **PF6** | M31 事件時間為粗略文獻值（±2 Gyr），合併時鐘統計受此限制 | 🟡 已知界限 | — |
+| **QG7** | Null test percentile 6.35%（>5%）→ 合併時鐘未達 5σ | 🟡 候選未閉合 | — |
+| **RH8** | n 模式選擇（LKH→n=7 等）無第一性原理推導，存後驗擬合風險 | 🔴 方法論缺口 | — |
+
+**上游依賴更新檢查**：本輪掃過 v10 `O32`（f_peak=1/L₇ 正典，未變）、`O39/O51`（τ、T_sync，未變）；
+無上游改動需要本主題重算。v11 系列無推送至本主題之內容。
+
+---
+
+## 11. 腳本 → 產物 → 記錄位置（全 20 支，本輪補）
+
+判據：每支 L1 腳本必須 (i) stdout 有對應 log（`logs/<stem>_a|b.txt`）、(ii) 主要產物在文檔可查、
+(iii) 若證據地位已被 L2／L3 取代，明寫「證據已由 L2/L3 承接」（腳本保留，不刪）。
+
+| # | 腳本 | 主要產物（現行值） | 記錄位置 |
+|:-:|:--|:--|:--|
+| 01 | `01_timescale_analysis.py` | τ=13.4701、T_sync=84.6349、t_true=11100.64 Gyr | 本文 §3.1 |
+| 02 | `02_merger_clock.py` | step=0.9618 Gyr；τ/step=14.006；間隔 1.87／4.68／6.24 步 | 本文 §3.2 |
+| 03 | `03_tau_14steps.py` | τ/step = 44/π = 14.0056（幾何恆等，**非**新閉合） | 本文 §3.2 |
+| 04 | `04_local_group.py` | 質量階梯 d=3 4.53e12／d=4 7.08e10／d=5 1.11e9 | 本文 §3.3 |
+| 05 | `05_m31_rar.py` | Sofue-2015 版初步（R>5 kpc 偏差 4–9%）；**證據已由 07／08 及 L2 承接** | docs/02 腳本節 |
+| 06 | `06_m31_rar_v2.py` | Zhang+2024 Table 2 數據抽取（20 內圈＋5 外圈） | docs/02 §數據 |
+| 07 | `07_m31_rar_v3.py` | best-fit χ²/dof=1.041；V(25)=219.9、V(125)=205.4 | docs/02 §N 正典化 E1 |
+| 08 | `08_m31_rar_strict.py` | MC 誤差傳播版 χ²/dof=0.19（R≤20 kpc）、0.36（R>40 kpc） | docs/02 §N E1（MC 欄） |
+| 09 | `09_local_group_consistency.py` | 軌道 43.5 Gyr（0.514 T_sync）；v_rel/v_esc=0.71；零速度面 ΛCDM 1.27 Mpc vs 觀測 1.05 | docs/04 §A／本文 §7 |
+| 10 | `10_merger_mass_ladder.py` | 質量階梯合併規則；M_tot 1.45e10／1.16e10；d 4.38／4.43；比值 0.2417 | docs/03 全篇＋§N E1 |
+| 11 | `11_verifier.py` | 19 項獨立重算（歷史輪）；**證據已由 L2／L3 承接** | docs/05 §2 |
+| 12 | `12_merger_clock_v2.py` | 模式匹配 LKH→7／GSE→8／Sgr→15／t_iso→6 | docs/04 §C 表 |
+| 13 | `13_merger_clock_null.py` | null：真實均值 1.50% vs 隨機 3.09%，percentile **6.37%**（L1 RNG；L2 獨立實作為 6.35%，差 0.02pp 屬 N=10⁵ 之 MC 噪聲，σ≈0.08pp） | final_result §密度基準 |
+| 14 | `14_vpos_geometry.py` | VPOS 法向量 vs M31 = 64.26°；vs 盤 = 103.50°；M31 距平面 25.74° | docs/04 §B 表 |
+| 15 | `15_vpos_deep.py` | VPOS 平面與盤傾角 13.5°；vs 冷斑 46.22° | docs/04 §B |
+| 16 | `16_outer_shape.py` | IDCM 外圈跌 6.63% vs 觀測 23.14%；R_cut 掃描（best 408 kpc，χ²=0.3/5，無結構意義） | docs/02 §方法論發現 |
+| 17 | `17_clock_external.py` | M31 盤→n=15（1.33%）、M31 合併→n=11（1.33%）；n=15 雙星系命中 | docs/04 §C |
+| 18 | `18_clock_verifier.py` | 模式週期斷言 6/6；四強命中 p=2.81e-4 | docs/04 §C 統計 |
+| 19 | `19_final_verifier.py` | 28 項核對（歷史輪）；**證據已由 L2／L3 承接** | docs/05 §2 |
+| 20 | `20_vpos_axis_null.py` | A₅ 60 節點 min-angle 8.84°，null percentile 35.47%，E_rand=0.357（有鑑別力） | docs/05 §7（E4） |
+
+**取代關係（append-only，不刪檔）**：`05` → 07／08；`11`／`19` → `l2_independent_verify.py` ＋ `l3_doc_crosscheck.py`。
+上述取代只轉移**證據地位**，腳本仍納入 L1 雙跑集（20/20）。

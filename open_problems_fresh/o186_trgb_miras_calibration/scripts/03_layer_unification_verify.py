@@ -49,6 +49,9 @@ sh0es_dev = abs(sh0es_pred - sh0es_obs) / sh0es_obs * 100
 print(f"  SH0ES H₀ = {H0_idcm} × (1+φ⁻¹/100) = {sh0es_pred:.2f} (vs {sh0es_obs}, {sh0es_dev:.4f}%) {'✅' if sh0es_dev < 0.01 else '❌'}")
 
 # ============ Q2: Cepheid 相移抵消 ============
+# [2026-12-05 audit] 本段「Σ κφ⁻¹/n → 0（連續譜干涉）」已被 docs/07 第三輪 MC 否證：
+#   uniform random phase 下 σ_X = 0.90κφ⁻¹ = 3.48%，並非 0。現行立場 = Cepheid 校準載體
+#   零修正軸（n_Cep ∉ L1，SH0ES 0.0019% 命中強制）。輸出保留為歷史基線，不改判據。
 print("\n[Q2] Cepheid 群體相移抵消")
 print("-" * 72)
 print(f"  個體 Cepheid: n=1 單模態脈動 → κφ⁻¹/1 = {kappa*phi_inv:.6f}")

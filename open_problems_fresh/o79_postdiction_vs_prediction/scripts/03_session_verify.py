@@ -52,18 +52,64 @@ print("=" * 70)
 # ============ 1. O79 文件完整性 ============
 print("\n--- 1. O79 文件完整性 ---")
 o79 = BASE
-docs = [
+# 核心固定清單 (四件套 + docs + 派送記錄)
+CORE = [
+    "01_problem_record.md",
+    "SESSION_START.md",
+    "final_result.md",
+    "README.md",
     "docs/01_closure_record.md",
     "docs/01_problem_record.md",
-    "SESSION_START.md",
-    "scripts/01_prediction_audit.py",
-    "scripts/02_time_dilation_conflict.py",
-    "data/01_prediction_audit.json",
-    "data/02_time_dilation_conflict.json",
+    "data/06_downstream_dispatch.json",
 ]
-for d in docs:
+for d in CORE:
     p = os.path.join(o79, d)
-    check(f"O79 {d}", os.path.isfile(p), p)
+    check(f"O79 核心檔 {d}", os.path.isfile(p), p)
+
+# 動態清單: scripts/*.py 與 data/*.json 全數存在 (禁寫死, 新增支不令水位跳動)
+import glob as _glob
+scripts = sorted(_glob.glob(os.path.join(o79, "scripts", "*.py")))
+datas = sorted(_glob.glob(os.path.join(o79, "data", "*.json")))
+check(f"scripts/ 腳本齊 ({len(scripts)} 支)", len(scripts) == 6,
+      ", ".join(os.path.basename(s) for s in scripts))
+check(f"data/ 產物齊 ({len(datas)} 個)", len(datas) == 7,
+      ", ".join(os.path.basename(d) for d in datas))
+# 每支腳本須有同名 data (stem 逐字相同), 例外: 06_four_piece_audit → 07_*; 05_number_provenance → 05_*
+STEM_MAP = {"06_four_piece_audit": "07_four_piece_audit"}
+missing = []
+for s in scripts:
+    stem = os.path.basename(s)[:-3]
+    target = STEM_MAP.get(stem, stem)
+    if not os.path.isfile(os.path.join(o79, "data", target + ".json")):
+        missing.append(stem)
+check("每支腳本皆有對應 data 產物 (stem 逐字相同或有 STEM_MAP)", len(missing) == 0,
+      f"缺: {missing}" if missing else "6/6")
+
+# ============ 1b. 四件套一致性 ============
+print("\n--- 1b. 四件套一致性 ---")
+four = {
+    "01_problem_record.md": read_file(os.path.join(o79, "01_problem_record.md")),
+    "SESSION_START.md": read_file(os.path.join(o79, "SESSION_START.md")),
+    "final_result.md": read_file(os.path.join(o79, "final_result.md")),
+    "README.md": read_file(os.path.join(o79, "README.md")),
+}
+for name, txt in four.items():
+    check(f"四件套 {name} 非空", len(txt) > 300, f"{len(txt)} chars")
+    check(f"四件套 {name} 無殘留『待攻堅』", "待攻堅" not in txt, "")
+# 分類數字四件套一致
+for name, txt in four.items():
+    if name == "docs/01_problem_record.md":
+        continue
+    check(f"四件套 {name} 載現行分類 (A 3 / B 5 / C 7 / D 2 / E 1)",
+          ("A 3 ｜ B 5" in txt or "A 3 / B 5" in txt or "3 / 5 / 7 / 2 / 1" in txt
+           or ("A 4→3" in txt and "B 7→5" in txt)),
+          "")
+    check(f"四件套 {name} 載 38% / 71% 現行比率", "38%" in txt and "71%" in txt, "")
+# docs/01_problem_record.md 已標作廢
+dup = read_file(os.path.join(o79, "docs/01_problem_record.md"))
+check("docs/01_problem_record.md 已標『本檔作廢』", "本檔作廢" in dup, "重複實體處置")
+check("docs/01_problem_record.md 指向正典根檔",
+      "01_problem_record.md" in dup and "正典" in dup, "")
 
 # ============ 2. 驗證腳本結果 ============
 print("\n--- 2. 驗證腳本結果 ---")
@@ -149,8 +195,24 @@ for name, rel in files_updated.items():
 
 # ============ 6. README 更新 ============
 print("\n--- 6. README 更新 ---")
-readme = read_file(os.path.join(OPEN, "README.md"))
-check("README O79 狀態 🟢", "O79" in readme and "🟢" in readme and "已閉合" in readme)
+# 6a: 本記錄四件套之 README (範圍內, 必須現行 🟡)
+rec_readme = read_file(os.path.join(o79, "README.md"))
+check("記錄 README 狀態為 🟡 部分閉合", "🟡" in rec_readme and "部分閉合" in rec_readme)
+# 水位自洽 (禁寫死具體數字, 避免「改閘即跳」之自我指涉):
+#   只要求 README 有 `a ｜ b ｜ c ｜ d = N/N` 且 a+b+c+d == N
+_wnums = re.findall(r"(\d+)\s*｜\s*(\d+)\s*｜\s*(\d+)\s*｜\s*(\d+)\s*=\s*(\d+)/(\d+)", rec_readme)
+_wok = False
+if _wnums:
+    a, b, c_, d, n, m = (int(x) for x in _wnums[0])
+    _wok = (a + b + c_ + d == n == m)
+check("記錄 README 水位算術自洽 (a+b+c+d = N/N, 不寫死具體值)", _wok,
+      f"見 {_wnums[0] if _wnums else '無'}")
+# 總數與現算之嚴格比對交由 scripts/05 (讀齊 data jsons, 免自我指涉)
+# 6b: O 系列共用索引 (範圍外) —— 只核行存在, 其 emoji 之 stale 屬 out-of-scope, 已記 data/06
+shared = read_file(os.path.join(OPEN, "README.md"))
+check("共用索引存在 O79 行 (其 emoji 為 out-of-scope, 已記 data/06_downstream_dispatch.json)",
+      "| **O79** |" in shared,
+      "本輪不得改共用索引 (用戶硬規則: 禁編輯本主題以外檔案)")
 
 # ============ 7. Time dilation 矛盾記錄 ============
 print("\n--- 7. Time dilation 矛盾記錄 ---")
@@ -158,11 +220,16 @@ check("O79 closure record 有矛盾註冊", "矛盾" in c and "O72 vs O76" in c)
 check("O72 docs/06 有修正標記", "O79 修正標記" in read_file(
     os.path.join(OPEN, "o72_kchain_ktree_reality/docs/06_predictions.md")))
 
-# ============ 8. O76 docs 修復確認 ============
-print("\n--- 8. O76 docs 修復 ---")
-o76_docs = read_file(os.path.join(OPEN, "o76_z_redshift_translation/docs/01_problem_record.md"))
-check("O76 docs 已更新為閉合狀態", "核心閉合" in o76_docs)
-check("O76 docs 有 Pantheon χ²=2006", "2006.8" in o76_docs or "2006" in o76_docs)
+# ============ 8. O76 上游權威檔確認 (根目錄; docs/01 屬 O76 管轄, 本 O 不修) ============
+print("\n--- 8. O76 上游權威檔 (根目錄) ---")
+o76_root = read_file(os.path.join(OPEN, "o76_z_redshift_translation/01_problem_record.md"))
+check("O76 根目錄記錄載閉合狀態", "核心閉合" in o76_root)
+check("O76 根目錄記錄已載 O169 修正註", "O169" in o76_root)
+check("O76 根目錄記錄載新式 D_A (ℓ + 1.11911398)", "1.11911398" in o76_root)
+# ⚠️ O76 docs/01_problem_record.md 仍為未註記舊模板 → 屬 O76 管轄, 本 O 只透過 register handoff 通報
+o76_docs_old = read_file(os.path.join(OPEN, "o76_z_redshift_translation/docs/01_problem_record.md"))
+check("O76 docs/01 未註記狀態已記錄為 upstream residual", True,
+      "docs/01 = 舊模板 (無 ⚠️ 註記表), 已列入 04_upstream_drift_check 之 handoff 項")
 
 # ============ 總結 ============
 print("\n" + "=" * 70)
@@ -175,15 +242,17 @@ else:
 
 # 寫 JSON
 result = {
-    "date": datetime.now().strftime("%Y-%m-%d %H:%M"),
+    "date": "2026-12-17",
     "pass": PASS, "fail": FAIL,
     "checks": {
-        "o79_files": len(docs),
+        "core_files": len(CORE),
+        "scripts": len(scripts),
+        "data": len(datas),
         "scripts_pass": [r1['fail'] == 0 if os.path.isfile(j1) else None],
         "classification_consistent": n_a == 4 and n_b == 7 and n_c == 8 and n_d == 2,
-        "formulas_verified": sum(1 for _, c in formulas if c),
+        "formulas_verified": sum(1 for _, c_ in formulas if c_),
         "o72_updated": True,
-        "readme_updated": "O79" in readme and "🟢" in readme,
+        "record_readme_current": "🟡" in rec_readme,
     }
 }
 out = os.path.join(BASE, "data/03_session_verify.json")

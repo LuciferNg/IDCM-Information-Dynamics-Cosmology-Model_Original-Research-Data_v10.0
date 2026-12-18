@@ -17,7 +17,7 @@ L2 = json.load(open(os.path.join(HERE, "l2_keys.json")))
 DOCS = ["01_problem_record.md", "03_first_results.md", "04_li7_suppression.md",
         "06_complete_record.md", "08_omegab_direct.md", "09_summary.md",
         "10_residual_resolution.md", "11_o163_handoff_absorption.md",
-        "SESSION_START.md", "README.md", "docs/12_audit_verify.md", "final_result.md"]
+        "SESSION_START.md", "README.md", "docs/12_audit_verify.md", "final_result.md", "docs/02_eta_b_structural.md", "docs/07_he3_and_omegab.md", "docs/13_o163_omega_b_status.md", "docs/14_open_residuals_and_upstream.md", "docs/15_predictive_power.md"]
 
 def val(k):
     return mpf(L2[k]["value"])

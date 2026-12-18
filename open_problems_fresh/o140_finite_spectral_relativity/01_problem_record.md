@@ -24,10 +24,10 @@ data/     14 個 JSON（deterministic，零時間戳）
 ## 驗證水位（2026-10-25）
 
 - **L1**：19/19 script 兩跑 `cmp` IDENTICAL
-- **L2**：scripts/08 獨立審計器 63/63（不 import 原 script 重算）
+- **L2**：scripts/08 獨立審計器 64/64（不 import 原 script 重算）
 - **L3**：逐 doc 數字核（docs/19 §四）
 - **L4**：交叉引用 0 斷
-- **PASS/FAIL**：313 PASS / 7 FAIL（7 FAIL 全屬預期實證負結果）
+- **PASS/FAIL**：**313 PASS / 9 FAIL**（9 FAIL 全屬實證負結果）
 - **誠實化**：14 處空洞 `check(...,True)` → `note()`（權威對照檔 `docs/20_vacuous_check_correction.md`）
 
 ## 禁區（勿重推）

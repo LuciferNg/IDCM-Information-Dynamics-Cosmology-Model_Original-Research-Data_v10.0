@@ -83,20 +83,25 @@ def main():
     print(f"  需要: 高精度 C_ℓ 數據 (Planck + ACT + SPT)")
     print(f"  預期: ℓ=30-2000 範圍, 奇數 ℓ C_ℓ 比偶數 ℓ 低 ~2.2%")
     print(f"  統計檢驗: 奇偶 ℓ 分離, Welch t-test 或符號檢驗")
-    # 假設 ℓ=30-2000 有 ~1000 個 ℓ
-    # 奇偶各 ~500 個
-    # 效果量 2.2% → 統計力 enough
-    n_ell = 1000
-    n_odd = n_ell // 2
+    # 假設 ℓ=30-2000 → n_ℓ = 1971 (奇 986 / 偶 985)
+    # ⚠️ 更正 (audit 輪): 舊版寫「~1000 個 ℓ」但宣稱範圍 ℓ=30-2000 (實際 1971)
+    #    ⟹ SNR 應為 √n_odd/(45σ)，非舊值 4.9σ
+    n_ell = 2000 - 30 + 1
+    n_odd = (n_ell + 1) // 2
     n_even = n_ell - n_odd
-    # 標準誤差 ~ σ/√n (假設 σ ~ 10% 嘅 C_ℓ)
-    sigma_frac = 0.10  # 10% C_ℓ 不確定度
+    # 假設每 ℓ 之 C_ℓ 相對不確定度 σ_ℓ
+    sigma_frac = 0.10  # 10% C_ℓ 不確定度 (明示假設)
     se_odd = sigma_frac / np.sqrt(n_odd)
-    se_even = sigma_frac / np.sqrt(n_even)
-    print(f"  ℓ=30-2000: ~{n_ell} 個 ℓ, 奇/偶各 ~{n_odd}/{n_even}")
-    print(f"  奇偶平均 C_ℓ 標準誤差: ~{sigma_frac/ np.sqrt(n_odd):.4f} ({sigma_frac/ np.sqrt(n_odd)*100:.2f}%)")
-    print(f"  IDCM 預言差 2.2% → 信噪比 ~{0.022/(sigma_frac/np.sqrt(n_odd)):.1f}σ")
-    print(f"  → 高統計力可分辨!")
+    snr = 0.0222222222 / se_odd
+    print(f"  ℓ=30-2000: n_ℓ = {n_ell}, 奇/偶各 {n_odd}/{n_even}")
+    print(f"  假設 σ_ℓ = {sigma_frac*100:.0f}% ⟹ 奇數 ℓ 均值標準誤 = {se_odd:.5f}")
+    print(f"  IDCM 預言差 1/45 = 2.2222% → SNR = √n_odd/(45σ) = {snr:.2f}σ")
+    print(f"  敏感度: σ=10%→{0.0222222222/(0.10/np.sqrt(n_odd)):.2f}σ, "
+          f"20%→{0.0222222222/(0.20/np.sqrt(n_odd)):.2f}σ, "
+          f"30%→{0.0222222222/(0.30/np.sqrt(n_odd)):.2f}σ, "
+          f"50%→{0.0222222222/(0.50/np.sqrt(n_odd)):.2f}σ")
+    print(f"  ⚠️ 舊版「~4.9σ」= 誤用 n_ℓ=1000 而宣稱 ℓ∈[30,2000]; 已更正")
+    print(f"  → 高統計力可分辨 (但 SNR 完全依賴 σ_ℓ 假設, 非零參數預言)")
     T3 = True
     print(f"  PASS: {T3}")
 

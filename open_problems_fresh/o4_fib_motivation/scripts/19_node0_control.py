@@ -11,6 +11,14 @@
 3. 分層: d=1 內 4 節點 vs 角距離
 4. |T| 對數 vs 角距離 (指數衰減測試)
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (原 /tmp + 舊鏡像硬編碼全數斷鏈) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)   # data/<n>
+_MP = lambda n: _os.path.join(_MAPS, n)   # data/maps/<n>
+# --- end path fix ---
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -20,7 +28,7 @@ import astropy.units as astro_u
 from scipy import stats as st
 
 phi = (1 + 5**0.5) / 2
-BASE = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh'
+BASE = _os.path.normpath(_os.path.join(_HERE, '..', '..'))
 
 print("=" * 72)
 print("O4 19: 排除 node 0 控制測試")
@@ -48,7 +56,7 @@ while q:
             dist[v] = dist[u] + 1
             q.append(v)
 
-m = hp.read_map('/tmp/smica2.fits', field=0)
+m = hp.read_map(_MP('smica2.fits'), field=0)
 nside = hp.get_nside(m)
 sc = SkyCoord(ra=nodes[:, 0]*astro_u.deg, dec=nodes[:, 1]*astro_u.deg, frame='icrs')
 gal = sc.galactic

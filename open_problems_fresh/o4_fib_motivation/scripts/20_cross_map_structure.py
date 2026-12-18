@@ -11,6 +11,14 @@
 如果三種獨立方法一致 → 結構係真實 (唔係 SMICA 特定假象)
 如果唔一致 → 結構係分離方法假象
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (原 /tmp + 舊鏡像硬編碼全數斷鏈) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)   # data/<n>
+_MP = lambda n: _os.path.join(_MAPS, n)   # data/maps/<n>
+# --- end path fix ---
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -20,7 +28,7 @@ import astropy.units as astro_u
 from scipy import stats as st
 
 phi = (1 + 5**0.5) / 2
-BASE = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh'
+BASE = _os.path.normpath(_os.path.join(_HERE, '..', '..'))
 
 print("=" * 72)
 print("O4 20: 獨立觀測數據 (NILC/Commander) 跨地圖驗證")
@@ -65,9 +73,9 @@ deltaE0 = np.where(k_count == 2)[0]
 
 # ---------- 地圖 ----------
 maps = {
-    'SMICA':    ('/tmp/smica2.fits',    False),
-    'NILC':     ('/tmp/nilc.fits',      True),
-    'Commander':('/tmp/commander.fits', True),
+    'SMICA':    (_MP('smica2.fits'),    False),
+    'NILC':     (_MP('nilc.fits'),      True),
+    'Commander':(_MP('commander.fits'), True),
 }
 
 FWHMS = [0.5, 4.17]

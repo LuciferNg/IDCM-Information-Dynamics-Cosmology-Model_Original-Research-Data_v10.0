@@ -13,14 +13,14 @@
     "O42 冷斑方案": true,
     "O77 Occam 閉合": true
   },
-  "timeline": {
+  "timeline_content_dates": {
     "O11_maser_prediction": "2026-08-20",
-    "O71_sum_mnu": "2026-08-25",
+    "O71_sum_mnu": "2026-08-24",
     "O73_h7_predictions": "2026-08-25",
-    "O73_closure_record": "2026-08-25",
-    "O76_problem_record": "2026-08-26",
+    "O73_closure_record_docs13": "2026-08-25",
     "O72_predictions": "2026-08-25"
   },
+  "timeline_evidence": "content-date (mtime invalid after repo migration)",
   "classification": {
     "A": 4,
     "B": 7,
@@ -28,6 +28,6 @@
     "D": 2,
     "total": 21
   },
-  "pass": 30,
+  "pass": 33,
   "fail": 0
 }

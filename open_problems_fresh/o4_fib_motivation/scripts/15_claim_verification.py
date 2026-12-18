@@ -26,12 +26,17 @@ C16: F₄/F₅ = 0.600 ≈ φ⁻¹, F₃/F₄ = 0.667 ≈ φ⁻¹
 import numpy as np
 import math
 import re
+import os as _os
+
+# --- audit-verify 2026-11-05: 路徑參數化 (原 BASE 指向舊鏡像 ghost tree) ---
+BASE = _os.path.normpath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'data'))
+# --- end path fix ---
 
 phi = (1 + 5**0.5) / 2
 eps = (1/phi) / 4
 T_cmb = 2.72548
 
-BASE = "/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_fib_motivation/data"
+BASE = _os.path.normpath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'data'))
 
 print("=" * 72)
 print("O4 15: 記錄文檔宣稱 vs 實際輸出 — 無幻覺交叉驗證")

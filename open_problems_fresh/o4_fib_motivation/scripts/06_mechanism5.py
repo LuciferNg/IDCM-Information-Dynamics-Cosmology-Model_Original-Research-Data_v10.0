@@ -15,6 +15,14 @@ O4 機制 5: ε³ 截斷 = 3 代 → 3 級?
 - 真正嘅「3」係: 冷斑 F₅ + 鄰居 F₄ + 基態 F₃
   = 源 + 第一層 + 其餘 (唔係 3 個獨立級)
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (原 /tmp + 舊鏡像硬編碼全數斷鏈) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)   # data/<n>
+_MP = lambda n: _os.path.join(_MAPS, n)   # data/maps/<n>
+# --- end path fix ---
 import numpy as np
 import math
 
@@ -94,7 +102,7 @@ print(f"→ BIC: continuous 37.6 << 5lv 50.1")
 print(f"→ 結論: 連續 φ 衰減係本質, 離散 Fibonacci 係整數閉合")
 
 # 儲存
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_fib_motivation/data/mechanism5.txt', 'w') as f:
+with open(_DT('mechanism5.txt'), 'w') as f:
     f.write("# O4 06: ε 截斷機制\n")
     f.write(f"# ε={eps:.6f}, ε³={eps**3:.6e}, ε⁵/8={eps**5/8:.6e}\n")
     f.write(f"# F₅=5ε⁵/8 (冷斑), F₄=3ε⁵/8, F₃=2ε⁵/8, F₂=1ε⁵/8\n")

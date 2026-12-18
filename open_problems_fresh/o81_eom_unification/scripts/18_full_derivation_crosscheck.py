@@ -377,7 +377,7 @@ pr = docs["docs/01_problem_record.md"]
 sec = pr.split("## 五、推導時序索引")[1].split("## 六、")[0]
 idx = [int(m) for m in re.findall(r"^\|\s*(\d+)\s*\|", sec, re.M)]
 CHECK("時序索引序號連續唯一", idx == list(range(len(idx))), f"{idx}")
-CHECK("時序索引含 0–24 (25 事件)", idx == list(range(25)), f"len = {len(idx)}")
+CHECK("時序索引含 0–25 (26 事件)", idx == list(range(26)), f"len = {len(idx)}")
 CHECK("禁回溯聲明存在", "禁止回溯" in sec and "禁止跨文檔污染" in sec)
 CHECK("時序依據聲明存在 (mtime + 檔內日期)", "mtime" in sec)
 CHECK("序 13 異常觀察如實記錄 (未回溯掩蓋)", "異常觀察" in sec or "stub" in sec)

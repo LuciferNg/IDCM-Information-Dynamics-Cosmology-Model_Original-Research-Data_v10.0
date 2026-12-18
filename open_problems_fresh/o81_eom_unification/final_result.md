@@ -50,9 +50,10 @@ O36 (質量生成) → O37 (W-field Lagrangian) → O39 (SSB 勢) → O72 Q3 →
 - 🔴 `scripts/08` 之 88-site 段含 `ω_88 ≈ 0` 除零偽值 (未進入任何結論)
 
 ## 文檔
-- `docs/01_problem_record.md` — 問題記錄 + **推導時序索引** (25 事件, 序 0–24) + §十 核對註記
+- `docs/01_problem_record.md` — 問題記錄 + **推導時序索引** (**26 事件, 序 0–25**) + §十 核對註記 + §十一 外部回退事件註記
 - `docs/01_derivation_record.md` — 推導記錄 (2026-08-25/26 + dated 註記)
 - `docs/02_analysis_report.md` — 分析報告 (2026-08-25 + dated 註記)
 - `docs/03_doc_crosscheck_20260919.md` — 文檔核對報告 (2026-09-19)
 - `docs/04_open_problem_attack_20260920.md` — **開放問題攻堅記錄 + §十三 核對更正 (2026-09-20, §1–§13)**
 - `POINTER_o204_ej_identity.md` — O204 跨 O 註記 (E_J 身份裁定)
+- `README.md` — 四件套入口 (2026-12-17 補建)

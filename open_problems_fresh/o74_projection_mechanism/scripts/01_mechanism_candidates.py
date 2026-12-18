@@ -139,3 +139,75 @@ print("""
      - ω_cmb 對每個 CMB 實驗嘅精確預言 (docs/05 已列)
      - θ* = 7π/2112 可證偽測試 (docs/07)
 """)
+
+
+# ===================================================================
+# PROVENANCE — 產物落 data/01_mechanism_candidates.json + PASS 計數
+# ===================================================================
+import json, os as _os
+
+BASE = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+
+_checks = []
+
+
+def _chk(tag, cond, detail=""):
+    _checks.append({"tag": tag, "ok": bool(cond), "detail": str(detail)})
+    print(f"  [{'PASS' if cond else 'FAIL'}] {tag}  {detail}")
+    return bool(cond)
+
+
+print()
+print("=" * 74)
+print("PROVENANCE: 產物落盤 + 檢核")
+print("=" * 74)
+
+_cands = {}
+for _nm, _v in candidates.items():
+    _cands[_nm] = {"value": float(_v),
+                   "dev_pct": float((_v - target) / target * 100)}
+
+_chk("ω_ring = c/R_world (世界環角頻率)",
+     abs(float(omega_ring) - float(c / R_world)) / float(omega_ring) < 1e-4,
+     f"ω_ring={mp.nstr(omega_ring,8)}, c/R={mp.nstr(c/R_world,8)}")
+_chk("λ_sync = 2πR/88 = πR/44", abs(float(lam_sync / R_world) - float(mp.pi / 44)) < 1e-30,
+     f"λ/R={mp.nstr(lam_sync/R_world,12)}")
+_chk("θ_site = 2π/88 = π/44", abs(float(theta_site) - float(mp.pi / 44)) < 1e-30,
+     f"{mp.nstr(theta_site,12)} rad")
+_cC = float(candidates["C. 頻率分裂 (1-λ_sync/R)"])
+_cD = float(candidates["D. 單 site 角 (1-2π/88)"])
+_cE = float(candidates["E. 半徑投影 c·(R-λ_sync)/R²"])
+_gapCE_rel = abs(_cC - _cE) / _cC
+_chk("機制 C = D 代數同式 (exact)", abs(_cC - _cD) < 1e-15, f"C-D={abs(_cC-_cD):.2e}")
+_chk("機制 E 與 C 差 = ω_ring 5sf 捨入 (rel ≤ 1e-6)",
+     _gapCE_rel <= 1e-6,
+     f"rel={_gapCE_rel:.3e} (= |72.59 − c/R_world|/ω_ring = {abs(float(omega_ring)-float(c/R_world))/float(omega_ring):.3e})")
+_chk("候選 A (1-1/88) 偏離 >5%", abs(_cands["A. 相位凍結 (1-1/88)"]["dev_pct"]) > 5,
+     f"dev={_cands['A. 相位凍結 (1-1/88)']['dev_pct']:.4f}%")
+_chk("候選 B (有效半徑) 偏離 >5%", abs(_cands["B. 有效半徑 c/(R-λ_sync)"]["dev_pct"]) > 5,
+     f"dev={_cands['B. 有效半徑 c/(R-λ_sync)']['dev_pct']:.4f}%")
+_chk("候選 C 偏離 <0.1%", abs(_cands["C. 頻率分裂 (1-λ_sync/R)"]["dev_pct"]) < 0.1,
+     f"dev={_cands['C. 頻率分裂 (1-λ_sync/R)']['dev_pct']:.6f}%")
+
+_out = {
+    "checks": _checks,
+    "n_pass": sum(1 for _c in _checks if _c["ok"]),
+    "n_total": len(_checks),
+    "omega_ring": float(omega_ring),
+    "R_world_Mpc": float(R_world),
+    "c_kms": float(c),
+    "lam_sync_Mpc": float(lam_sync),
+    "theta_site_rad": float(theta_site),
+    "theta_site_deg": float(theta_site * 180 / mp.pi),
+    "target_planck_omega_cmb": float(target),
+    "candidates": _cands,
+    "winner": "C/D/E (= 1 - θ_site)",
+    "gap_C_vs_E_rel": _gapCE_rel,
+    "note_omega_ring": "本表 A–D 用 ω_ring=72.59 (5sf 正典); E 用 c/R_world 精確鏈 ⟹ 差 3.77e-7, 純捨入非結構",
+}
+_p = _os.path.join(BASE, "data", "01_mechanism_candidates.json")
+_os.makedirs(_os.path.dirname(_p), exist_ok=True)
+with open(_p, "w", encoding="utf-8") as _f:
+    json.dump(_out, _f, ensure_ascii=False, indent=2, default=str)
+print(f"\n  寫出: {_p}")
+print(f"\n判：機制歸一 C/D/E ⟹ {_out['n_pass']}/{_out['n_total']} PASS")

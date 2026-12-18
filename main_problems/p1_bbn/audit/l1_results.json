@@ -9,6 +9,15 @@
   "stderr": ""
  },
  {
+  "script": "scripts/03_first_results_legacy.py",
+  "rc1": 0,
+  "rc2": 0,
+  "byte_identical": true,
+  "sha256_16": "8d195551a6b7f500",
+  "stdout_lines": 36,
+  "stderr": ""
+ },
+ {
   "script": "scripts/04_li7_suppression.py",
   "rc1": 0,
   "rc2": 0,
@@ -24,6 +33,42 @@
   "byte_identical": true,
   "sha256_16": "c2c2d28bfb17d3e9",
   "stdout_lines": 56,
+  "stderr": ""
+ },
+ {
+  "script": "scripts/08_omegab_structural.py",
+  "rc1": 0,
+  "rc2": 0,
+  "byte_identical": true,
+  "sha256_16": "154ba5beabee8d62",
+  "stdout_lines": 38,
+  "stderr": ""
+ },
+ {
+  "script": "scripts/10_residual_checks.py",
+  "rc1": 0,
+  "rc2": 0,
+  "byte_identical": true,
+  "sha256_16": "618ccee70d6bbbaa",
+  "stdout_lines": 38,
+  "stderr": ""
+ },
+ {
+  "script": "scripts/11_o163_recompute.py",
+  "rc1": 0,
+  "rc2": 0,
+  "byte_identical": true,
+  "sha256_16": "3aabc219e01efea9",
+  "stdout_lines": 43,
+  "stderr": ""
+ },
+ {
+  "script": "scripts/15_predictive_power.py",
+  "rc1": 0,
+  "rc2": 0,
+  "byte_identical": true,
+  "sha256_16": "330356b55082c045",
+  "stdout_lines": 42,
   "stderr": ""
  }
 ]

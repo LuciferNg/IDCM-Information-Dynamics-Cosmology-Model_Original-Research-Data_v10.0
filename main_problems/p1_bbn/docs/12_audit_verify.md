@@ -4,15 +4,15 @@
 
 ```
 上次審計: 無（P1 首次建立 audit 基建）
-範圍: scripts 02/04/07（3 支）＋ docs 12 份（01/03/04/06/08/09/10/11/SESSION_START/README/docs/12/final_result）
+範圍: scripts 7 支（02/03/04/07/08/10/11）＋ docs 16 份（含 docs/02,07,12,13,14＋final_result）
 ```
 
 ## 二、四數
 
 ```
-L1    3/3    byte-identical（每支跑兩次；audit_results.json 自身兩跑亦 identical）
+L1    7/7    byte-identical（每支跑兩次；audit_results.json 自身兩跑亦 identical）
 L2    78 keys 獨立重算（mpmath 50 dps；零 import scripts / 零讀 docs）
-L3    134/134 claims · 204 舊值 · 41 引用（0 DRIFT, 0 斷鏈）
+L3    158/158 claims · 217 舊值 · 52 引用（0 DRIFT, 0 斷鏈）
 audit 10/10   PASS / FAIL 0
 ```
 
@@ -20,14 +20,14 @@ audit 10/10   PASS / FAIL 0
 
 | # | 檢查 | 結果 |
 |:-:|:--|:--|
-| A1 | L1 scripts byte-identical | 3/3 |
+| A1 | L1 scripts byte-identical | 7/7 |
 | A2 | L2 結構恆等式（Σγ=90、Ω 和=1、60=44+16、Y_p 公式、n/p=γ₇/γ₂₀、κ=B⁻²、2ε=ε+ε、D/H −φ、³He φ⁻²、⁷Li 2ε(1−ε)、60=Σ√γ+3−δ、9.76e-6=φ⁻²×2.555e-5） | 12/12 |
-| A3 | L3 doc claims | 134/134 |
+| A3 | L3 doc claims | 158/158 |
 | A4 | scripts 輸出 ↔ L2 canonical | 8/8 |
-| A5 | 每份 doc 至少 1 個新權威 claim | 12/12 |
+| A5 | 每份 doc 至少 1 個新權威 claim | 16/16 |
 | A6 | 歷史 doc 有更正註覆蓋 | 5/5 |
-| A7 | 舊值 0 DRIFT | 204/204 |
-| A8 | 文檔引用 0 斷鏈 | 41/41 |
+| A7 | 舊值 0 DRIFT | 217/217 |
+| A8 | 文檔引用 0 斷鏈 | 52/52 |
 | A9 | register P1 refs 存在 | 70 ok / 0 missing |
 | A10 | D/H 跨檔數值收斂（≤0.1%） | 10 docs |
 

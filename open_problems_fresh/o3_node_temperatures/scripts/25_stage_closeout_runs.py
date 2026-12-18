@@ -18,7 +18,8 @@ os.makedirs(OUT, exist_ok=True)
 # L1 生產者: 01-19 + 22; 排除工具 20(audit)/21(fix)/23(paths)/24(drift)/25(self)
 EXCLUDE = {"20_audit_independent.py", "21_fix_02_results_table.py",
            "23_fix_paths_persistent.py", "24_numeric_drift_scan.py",
-           "25_stage_closeout_runs.py"}
+           "25_stage_closeout_runs.py", "26_legacy_tree_probe.py",
+           "26b_legacy_context.py", "27_handoff_receipts.py"}
 bases = sorted(f for f in os.listdir(SCRIPTS)
                if f.endswith(".py") and f not in EXCLUDE
                and f[0].isdigit())

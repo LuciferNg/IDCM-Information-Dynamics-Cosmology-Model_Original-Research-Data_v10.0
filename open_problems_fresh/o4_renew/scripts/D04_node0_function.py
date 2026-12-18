@@ -10,6 +10,15 @@ D04_node0_function.py — 冷斑節點 0 喺 A₅ 網絡嘅功能定位
 5. 同 ΔE=0 節點關係
 6. 喺「路由/通信」框架嘅角色
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (H07) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)
+_MP = lambda n: _os.path.join(_MAPS, n)
+# --- end path fix ---
+_OPF = _os.path.normpath(_os.path.join(_HERE, '..', '..'))
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -17,7 +26,7 @@ import healpy as hp
 from astropy.coordinates import SkyCoord
 import astropy.units as astro_u
 
-BASE = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh'
+BASE = _OPF
 print("=" * 72)
 print("O4_renew D04: 冷斑節點 0 功能定位")
 print("=" * 72)

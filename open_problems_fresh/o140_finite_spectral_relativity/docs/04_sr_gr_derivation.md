@@ -259,3 +259,12 @@ Key results:
 - O76: $z$ redshift translation, $D_A(\ell)$, $D_L/D_A = (1+z)^{0.857}$
 - O140: FSR first-principles derivation (docs/03)
 - FSR verification scripts: scripts/01 (N=44), 02 (generic N)
+---
+
+## ⚠️ 更正指針（2026-12-05, append-only）
+
+本文 §（"The distance-redshift relation matches Pantheon+ data: χ² = 2006.8 vs ΛCDM 2002.1, Δχ² = +4.7"）及 §（"FSR vs ΛCDM cosmology: Pantheon+ χ² comparison (2006.8 vs 2002.1)"）**已過時**：
+
+D_A(ℓ) 改用上游 O169 權威零參數窗律後，同一 Pantheon+ 1701 SNe 全協方差重擬合得 **χ² = 2077.5、Δχ² = +75.3、ΔAIC = +73.3**。原句之「matches」不再成立。
+
+**不受影響**：本文 SR/GR 運動學與譜作用量推導（不涉 D_A）；`scripts/03`、`04`、`17` 全部維持原值。權威檔 `docs/06 §重大更正`。

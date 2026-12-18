@@ -190,3 +190,48 @@ audit 10/10   PASS / FAIL 0  (A1-A10)
 3. D/H σ < 0.5% → η_B 1.56% 偏差獨立判讀
 
 **重跑**：`PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 audit/audit.py`（exit 0 ⟺ 全綠）
+
+---
+
+## ★ 全鏈完整性 + Handoff + 殘留掃描 (2026-11-06)
+
+### 腳本完整性補齊（第 1 項）
+`scripts/` 由 3 支 → **7 支**（全推導鏈可重現）：
+| 腳本 | 覆蓋 |
+|:--|:--|
+| `02_eta_b_structural.py` | η_B 鏈 + n/p + Y_p + D/H |
+| `03_first_results_legacy.py` | 2026-08-15 首推舊鏈（LEGACY，全部作廢） |
+| `04_li7_suppression.py` | ⁷Li = η_B·2ε(1−ε) |
+| `07_he3_and_omegab.py` | ³He/H + Ω_b + BBN 鎖 H₀ |
+| `08_omegab_structural.py` | κ=B⁻² → N_gen=3 → 3:16:41 + 60 雙錨 |
+| `10_residual_checks.py` | R1-R6 殘留檢查 |
+| `11_o163_recompute.py` | O163 雙制全鏈 + 8 通道 z |
+
+文檔記錄：`docs/02`、`docs/07`（四段格式）＋ 03/04/08/10/11 各 append「腳本執行記錄」（canonical cmd / exit / 耗時 / 行數 / log sha256 / 結論）。`logs/` 存 7 支 canonical stdout。
+
+### 四數（終態）
+```
+L1    7/7    byte-identical（7 支各跑兩次；audit_results 自身兩跑 identical）
+L2    78 keys 獨立重算（mpmath 50 dps）
+L3    155/155 claims · 216 舊值 0 DRIFT · 50 引用 0 斷鏈
+audit 10/10   PASS（A1-A10）
+```
+
+### Handoff（第 4-6 項）
+| 方向 | 對象 | 內容 | 狀態 |
+|:--|:--|:--|:--|
+| 收 | O163（11-04 docs/39） | 強化型（60 雙錨 + A1d 澄清） | ✅ 吸收 |
+| 發 | O163 | 收據 + docs/25/28/34 已吸收 + 表述修正 | ✅ 交付 |
+| 發 | O201 | Ω_b 能量縫合（超 P1） | ✅ 交付 |
+| 發 | O168 | η_B 第一性（超 P1） | ✅ 交付 |
+
+### 表述精確化（O163 docs/25/28/34）
+`Ω_m:Ω_Λ=19:41` 零參數精確（0.43%/0.20%）；`Ω_b=3/60` **本體閉合**（3=rank P_κ）
+但能量對應 1.42% 級近似、**3 地位 = 觀測輸入（η_B）**；e⁻³ 數值更貼（0.99%）但本體矛盾；
+60≈3e³（0.4277%）數值退化、結構已判 3/60。**數值全部不變**（下游重跑 byte-identical）。
+詳見 `docs/13_o163_omega_b_status.md`。
+
+### 殘留／新開放（第 8 項）
+內部理論殘留 = **0**；新開放 7 項（N1 Ω_b 能量縫合→O201、N2 η_B 第一性→O168、
+N3 e⁻³ vs 3/60 判別→CMB-S4、N4 通道收斂、N5 ³He 數值、N6 D/H σ、N7 η_B 條件依賴→M10/O168）。
+v10/v11 上下游掃描：無任何更新推翻 P1 數值。詳見 `docs/14_open_residuals_and_upstream.md`。

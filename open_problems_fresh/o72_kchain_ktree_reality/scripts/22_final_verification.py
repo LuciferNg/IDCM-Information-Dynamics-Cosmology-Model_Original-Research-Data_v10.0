@@ -31,13 +31,15 @@ print("=" * 72)
 print("[A] O72 最終狀態")
 print("=" * 72)
 
-# A1: O72 problem record 狀態
-pr = os.path.join(BASE, "o72_kchain_ktree_reality/docs/01_problem_record.md")
+# A1: O72 problem record 狀態（正典 = 根目錄版；docs/ 版已標作廢，見 2026-12-17 審計輪）
+pr = os.path.join(BASE, "o72_kchain_ktree_reality/01_problem_record.md")
 with open(pr) as f:
     o72 = f.read()
-check("O72 狀態 = 全鏈閉合", "全鏈閉合" in o72 and "v8" in o72)
+check("O72 狀態 = 全鏈閉合", "全鏈閉合" in o72 and ("v8" in o72 or "v9" in o72))
 check("O72 有最終判決", "最終判決" in o72)
-check("O72 有 H1-H10 完成", "H1-H10" in o72 or "H1 ✅" in o72)
+check("O72 有 H 系列完成狀態表", "H 系列狀態" in o72 or "H1" in o72)
+check("docs/ 版已標作廢並指向根檔",
+      "本檔作廢" in open(os.path.join(BASE, "o72_kchain_ktree_reality/docs/01_problem_record.md")).read())
 
 # A2: docs 數量
 docs_dir = os.path.join(BASE, "o72_kchain_ktree_reality/docs")

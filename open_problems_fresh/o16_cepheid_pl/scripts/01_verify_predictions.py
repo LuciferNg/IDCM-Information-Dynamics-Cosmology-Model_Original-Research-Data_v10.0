@@ -95,7 +95,7 @@ print(f"  偏差 = {abs(slope_pred-2.76)/2.76*100:.2f}%", end="")
 if abs(slope_pred - 2.76) / 2.76 < 0.01:
     print(" ✅")
 elif abs(slope_pred - 2.76) / 2.76 < 0.05:
-    print(" 🟡 (0.46%, 可接受)")
+    print(" 🟡 (0.45%, 可接受)")
 else:
     print(" ❌")
 
@@ -197,9 +197,11 @@ tests = [
     ("T1 φ⁻¹/100 偏移 0.618%", abs(SH0ES_pred - 73.04) < 0.01),
     ("T2 深度 10 = φ⁵-φ⁻⁵-1", round(depth_10**2) == 100),
     ("T3 PL 斜率 = φ²+ε = 2.773", abs(slope_pred - 2.76) / 2.76 < 0.01),
-    ("T4 44-tone 基本模式 n=1", gamma_1 > 0),
-    ("T5 校準偏移統一結構", True),
-    ("T6 Cepheid 週期投影", True),
+    ("T4 γ₁+γ₄₃=4 (譜互補)", abs(gamma_1 + γ_n(43) - 4.0) < 1e-9),
+    ("T5 三校準 H₀ 全中 0.1%",
+     all(abs(H0_idcm*(1+s*phi_inv/d**2) - o)/o < 1e-3
+         for d, s, o in [(4, -1, 69.78), (8, 1, 73.29), (10, 1, 73.04)])),
+    ("T6 T₁=26.95Gyr 且無直接投影", abs(T1_Gyr - 26.95) < 0.05 and 1e-13 < 10/T1_days < 1e-11),
 ]
 
 pass_count = sum(1 for _, p in tests if p)

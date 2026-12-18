@@ -1,3 +1,8 @@
+> ⚠️ **本檔作廢, 已併入 `../01_problem_record.md`** (2026-08-25 八步收尾)
+> 原因: 雙檔並存 — 根目錄 `01_problem_record.md` 為四件套正典位置, 本檔內容
+> (問題陳述 + v1/v2 候選 + 開放問題) 已全文併入根檔 §0/§2/§5。
+> 本檔只作歷史留存, **禁止再更新**。v3 候選表權威 = `docs/03_naming_v3_candidates.md`。
+
 # O75 — 命名規範統一 (Naming Convention Unification)
 
 > **日期**: 2026-08-25

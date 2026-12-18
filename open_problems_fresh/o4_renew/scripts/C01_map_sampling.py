@@ -8,6 +8,15 @@ C3: node 0 溫度 (4.17° 平滑)
 C4: 層均 d1/d0
 C5: 跨地圖 (SMICA/NILC/Commander)
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (H07) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)
+_MP = lambda n: _os.path.join(_MAPS, n)
+# --- end path fix ---
+_OPF = _os.path.normpath(_os.path.join(_HERE, '..', '..'))
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -16,7 +25,7 @@ from astropy.coordinates import SkyCoord
 import astropy.units as astro_u
 from scipy import stats as st
 
-BASE = '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh'
+BASE = _OPF
 print("=" * 72)
 print("O4_renew C01: 觀測數據獨立驗證")
 print("=" * 72)
@@ -45,7 +54,7 @@ while q:
 
 # ---------- C1: SMICA 載入 ----------
 print(f"\nC1: SMICA map 載入")
-m = hp.read_map('/tmp/smica2.fits', field=0)
+m = hp.read_map(_MP('smica2.fits'), field=0)
 nside = hp.get_nside(m)
 npix = len(m)
 print(f"    nside = {nside}, npix = {npix}")
@@ -106,9 +115,9 @@ if 0 in layer and 1 in layer:
 # ---------- C5: 跨地圖 ----------
 print(f"\nC5: 跨地圖 (SMICA/NILC/Commander)")
 maps = {
-    'SMICA':    ('/tmp/smica2.fits',    False),
-    'NILC':     ('/tmp/nilc.fits',      True),
-    'Commander':('/tmp/commander.fits', True),
+    'SMICA':    (_MP('smica2.fits'),    False),
+    'NILC':     (_MP('nilc.fits'),      True),
+    'Commander':(_MP('commander.fits'), True),
 }
 for name, (path, is_nest) in maps.items():
     mm = hp.read_map(path, field=0)

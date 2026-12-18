@@ -43,7 +43,7 @@ E_strain 池 (1.565e12 M☉) ──η=φ⁻²¹──▶ 凝聚 (M_base×S×f) �
 | 節點 8 質量形成 (觀測平均) | 0.275 M☉/yr | 434×6.97e6 / 11 Gyr |
 | 節點 8 應變消耗 | 6,731 M☉/yr | 質量率 / η |
 | LRD 輻射 | 1.54 M☉/yr/核 | Lbol/(0.1c²), Lbol = 9.91·L_Edd (重現 dev 0.2%) |
-| UHECR 全宇宙 | ~82 M☉/yr | 5e44 erg/Mpc³/yr × 2.95e11 Mpc³ — 次要通道 |
+| UHECR 全宇宙 | ~3,357 M☉/yr | 5e44 erg/Mpc³/yr (comoving) × 1.2e13 Mpc³ — **主通道之一 (0.50× 應變消耗)** |
 
 **耗盡時標 (有限池分支)**:
 - 節點配額耗盡: 6.96 Myr (配額/消耗率) — 但節點已活動 11 Gyr → **1580× 再生需要**
@@ -69,3 +69,22 @@ t_cond (4.54 Myr)  ≪  T_ring (84.63 Gyr)  ≪  T_beat (45,963 Gyr)
 **創造鏈已閉合** (E_strain → η → M → λ → 輻射, 全部已驗證).
 **吸收/再生鏈: 有限池分支被證偽** — 淨係單一節點觀測已超池 13–47×,
 耗盡時標 0.23 Gyr ≪ 活動窗口. **再生係唯一一致分支** (詳見 docs/03).
+
+## 8. 更正記錄 (2026-12-05, append-only)
+
+**來源**: O121 handoff 2026-10-02「體積修正要求」(register: O121/return-rate → O173)。
+
+```
+原: M_uhecr = 5e44 erg/Mpc³/yr × 2.95e11 Mpc³ (Hubble 體積) = 82.5 M☉/yr
+   判詞: 「次要通道」(≪ 1/10 × 應變消耗率 6731 M☉/yr)
+新: M_uhecr = 5e44 erg/Mpc³/yr × 1.2e13 Mpc³ (comoving) = 3357 M☉/yr
+   判詞: 「主通道之一」(0.499× 應變消耗率)
+```
+
+**理由**: emissivity 5e44 erg/Mpc³/yr 係 **comoving** 密度,原版用 Hubble 體積
+(4π/3·R_H³ = 2.95e11 Mpc³) 屬定義域錯配,低估 40.7×。改用 comoving 後與
+scripts/07 及 O175 D3 閉合 (池釋放率 = UHECR 能量率, dev 0.26%) **一致** —
+原「次要通道」判詞反而與 D3 矛盾,修正後內部一致。
+
+**影響**: scripts/01 C5 判據改寫 (19/19 PASS);data/01_energy_flow.json 重算;
+scripts/02-05 重跑全 PASS (無下游漂移);docs/06/10/17 之 Hawking 描述另案修正。

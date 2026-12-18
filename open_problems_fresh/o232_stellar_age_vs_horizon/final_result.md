@@ -128,3 +128,91 @@ O51 → O213 → O73/O167 → O76 → O232
 - **壓力仍在**：R6 高 z 包絡跟 ΛCDM 天花板、Q3 0/7 超齡 ⟹ ΛCDM 5/5 兌現 vs IDCM 0/1 形式受損（Q4 🟡 維持）。
 
 （詳表：`01_problem_record.md` §十六；R1/R4/R6 證據：docs/02、docs/05、docs/03。）
+
+---
+
+## 現況同步（2026-12-05 audit-verify，append-only）
+
+- **狀態**：🟢 已閉合（state `closed`｜verdict `closed`）；四件套一致。
+- **全鏈審計**：`scripts/07_audit_verify.py` 68/68 PASS；scripts 01–06 重跑 stdout 6/6 byte-identical、JSON 冪等 6/6。
+- **更正**：docs/02 §7「scripts/03（2/4）」為 pre-patch，現行 **3/4**（append §8；原文保留）；`data/02`、`data/03` 已具名入文檔。
+- **零下游重算**：只更正狀態描述與 data 具名，τ／A_U／0/2,282／0/7／R1–R6 判詞全部不變。
+- **四件套**：新增 `README.md`；`data/MANIFEST.json` 重建覆蓋全部檔案。
+- **Register**：O232 `state=closed`，incoming handoff 0。
+- **本輪零 git**：全部改動在碟、未提交，待用戶一次過 commit。
+
+## 跨 O 交接（2026-12-05）
+
+- 新問題「星系團內星系年齡 vs IDCM 連續製造」不屬 O232 → register handoff 至 `little_red_dots`（p11＋O179 域）；本 O 零推導、零對方檔案寫入。詳見 `01_problem_record.md` §十八。
+
+- **判據增補（2026-12-05）**：audit 加入 D9／D10 語義漂移檢查後，最終 70/70 PASS。
+
+## 殘留（2026-12-05）
+
+- **本 O 域內殘留 = 0**：R1–R6、Q1–Q4 全裁決；R5 已由 O213 裁定。
+- 跨 O 已交接：P11（星系團年齡 vs 連續製造，2026-12-05）；O213（Q4 三子判據）；O76／O132（ℓ_cut 投影，未來）。
+- 記錄性 finding（不修上游）：v9 docstring 540 vs code 466 Myr；GS-z14-0 0.30 vs 文獻 0.015–0.036 Gyr。
+- **下一刀最值博**（域外）：P11 之 T1 — cluster 核活動位置分佈 vs O179 W(i)。
+
+- **Gaia DR4（2026-12-05）**：HD 140283 視差 −0.28%（Δ(m−M)=+0.006 mag）⟹ 年齡影響 <0.03 Gyr，Q3 0/7 不變；核心 R 系列零依賴。
+
+## R6 殘留攻堅（2026-12-05）
+
+- age–z Spearman **ρ=−0.8013**（p<1e-5；控質量 −0.6992）；上包絡單調置換 **p=8.20e-04**；mwa84 違反 5/2,282 全為上誤差尾。
+- **R6 保持 🟡（數據側偏 ΛCDM，非決定性）**：證據量化升級，剩餘 z<6 選樣＋SED prior；R1–R5、Q1–Q4 不變。
+- 產物：`scripts/08_r6_age_z_null.py`、`data/08_r6_age_z_null.json`、`docs/03` §7。
+
+- **更新（2026-12-05，R6 攻堅後）**：加入 scripts/08 後，audit = 76/76 PASS。
+
+## 更正（2026-12-05）— mwa50/mwa16 索引
+
+- R6 包絡應為 mwa50 **5.91→0.71 Gyr**（原文 4.55→0.52 係 mwa16）；ρ=**−0.8045**（原 −0.8013）；控質量 **−0.7053**；單調 p=**7.60e-04**。
+- **0/2,282 與 5 個 mwa84 尾不變**；R6 仍 🟡，所有裁決不變。
+
+- **更新（2026-12-05，索引更正後）**：加入 D11／D12 後，audit = 78/78 PASS。
+
+## R6 殘留攻堅 II（2026-12-05）
+
+- 質量分箱內 age–z：ρ = −0.5681 / −0.5478 / −0.6855 / −0.7586（四箱，p<1e-4；N=704/510/602/350）⟹ 排除 mass downsizing。
+- R6 仍 🟡（z<6 選樣未完全去除）；IDCM z-無關形式進一步受壓。
+
+- **更新（2026-12-05，質量分箱後）**：加入 scripts/09 後，audit = 84/84 PASS。
+
+## R6 殘留攻堅 III（2026-12-05）
+
+- Selection proxies：z-flat −0.8047；高質量（N=347）−0.7535；20% 低質量切（N=1,822）−0.8005；等 N 重抽 −0.8107±0.0068。
+- 全部保留強負相關（與 baseline 差 ≤0.051）⟹ 選樣 proxy 解釋唔到；R6 仍 🟡（完整 M_lim(z) 未在檔內）。
+
+- **更新（2026-12-05，selection proxies 後）**：加入 scripts/10 後，audit = 90/90 PASS。
+
+## R6 殘留攻堅 IV（2026-12-05）
+
+- 獨立切分：phot −0.7820（N=1,895）、spec −0.8078（368）、GDS −0.8118（1,142）、GDN −0.7958（1,140），全部 p<1e-4；與 baseline 差 ≤0.0225。
+- ⟹ 唔係單一選樣通道；R6 仍 🟡（完整 selection function／第二樣本未做）。audit 96/96。
+
+## R6 殘留攻堅 V（2026-12-05）
+
+- UNCOVER DR4 SPS cross-sample：N=115（quiescent, 0.5<z<8），ρ=−0.8569（p<1e-4）；質量箱 −0.6346/−0.7333/−0.9767；與 JADES 差 0.0524。
+- ⟹ 獨立 survey 同向；R6 仍 🟡（N=115、高質量箱主導、single field／selection model 未做）。audit 102/102。
+
+## ⚠️ R6 樣本重定義撤回（2026-12-05）
+
+- **2,282 係 UMAP candidate pool，唔係 quiescent 樣本**；論文最終 quiescent = Table 1 **44 粒**。
+- 44 粒：ρ=**−0.3363**（p=0.0238）、包絡非單調、0/44 超齡、質量箱 ρ=+0.137/−0.350/−0.444。
+- Parent pool 的 ρ=−0.8045 係選樣 artifact。**舊 R6「數據側偏 ΛCDM、IDCM z-無關被拒」撤回**；R6 維持 🟡（無決定性）。
+- 產物：`scripts/13_quiescent_redefinition.py`、`data/13_quiescent_redefinition.json`、`data/raw/jades_table1_ids.txt`。
+
+- **更正（2026-12-05）**：上節「109/109」係誤寫；實際 **108/108 PASS**。
+
+## 三項後續（2026-12-05）
+
+- ① Magnification：UNCOVER SPS 已 on-the-fly demagnify（`mu_num_50` 100% 有效、中位 1.300），質量 intrinsic，毋須再除 mu。
+- ② M_lim：JADES 六波段 29 AB mag 選樣；無官方 M_lim(z) 表；44 已是最終 quiescent。
+- ③ CEERS 第三 field：N=22、ρ=−0.3461（p=0.1186）；與 JADES 44（−0.3363）差 0.0098 ⟹ 3<z<6 quiescent 一致地弱負。
+- ④ UNCOVER 正確判據 N=136、ρ=−0.8961（低 z 主導）。R6 維持 🟡（無決定性）。
+
+## R6 高 z 收口（2026-12-05）
+
+- UNCOVER 分層：0.5<z<3（130）−0.8837；3<z<6（6）+0.0857；0.5<z<8（136）−0.8961。
+- 高 z Fisher meta（JADES44＋CEERS22）：ρ=**−0.3394**、Z=−2.738、p=**0.00619**、Q p=0.968。
+- **R6 最終：3<z<6 弱負（2.7σ）、非決定性**；UNCOVER 強負係低 z；舊 −0.80 已撤回。audit 120/120。

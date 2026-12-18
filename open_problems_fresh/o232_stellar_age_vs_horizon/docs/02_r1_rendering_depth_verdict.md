@@ -86,3 +86,10 @@ R6 🆕 高 z (8–15) 恆星齡判據（scripts/03 t_age(z) 表）→ 交觀測
 - 外部：arXiv:2607.00764v1（Banik+2026）；Xiang, Rix & Liu 2024 星表（NADC DOI 10.12149/101467；`data/raw/`，.gitignore 覆蓋）。
 - IDCM（只引用）：v9 `35_rendering_depth…`、`sync_bump_analysis/04_rendering_boundary.md`、`verify_young_galaxies.py`。
 - 計算：`scripts/02`（3/3）、`scripts/03`（2/4；2 個誠實 FAIL 之一為約定誤、一為 v9 不一致之 finding）。
+---
+
+## 8. 附註更正（append-only；2026-12-05 audit-verify）
+
+1. **scripts/03 水位更正**：§7 原文「`scripts/03`（2/4；2 個誠實 FAIL…）」係 **pre-patch 狀態**（原文保留）。現行 code 之 C2-c 已改為「v9 docstring 540 Myr vs 自身 code 466 Myr = 不一致 finding」斷言；重跑現行 code = **3/4 PASS**（1 個約定誤 FAIL 仍誠實保留）。正典 `logs/03_ceiling_criterion.out` 已於 2026-10-05 closeout 更新為 3/4；本節為 O232 全鏈 audit（2026-12-05）之直接核實（scripts 01–06 重跑 6/6 stdout byte-identical）。
+2. **數據檔具名**：本 doc §4 之數據 = `data/02_stellar_age_tail.json`（Xiang+2024 N=320,028）；§5/§7 之判據表 = `data/03_ceiling_criterion.json`（t_age(z) 表）。原文只寫 `scripts/02`／`scripts/03`，補上 JSON 產物名以符 data↔doc 追溯。
+3. **R5 狀態更新**：O213 已於 2026-10-05 20:56 裁定（`o213_world_dynamics/docs/13_handoff_adjudications.md` §4）：z=17 早端截斷唔成立為宇宙齡；216 Myr = ΛCDM t_age(17) 換算（非 IDCM 結構量）；τ+t_f 讀法無結構地位。原文「需 O51/O213 澄清語義」原樣保留；現狀見 `01_problem_record.md` §十五。

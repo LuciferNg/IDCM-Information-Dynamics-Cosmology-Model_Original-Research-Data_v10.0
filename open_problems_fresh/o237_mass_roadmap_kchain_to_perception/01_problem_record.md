@@ -27,13 +27,13 @@ source:  2026-10-07 調律者:「要先有路線圖，用整個由K-Chain駐波�
 **本 O 唔做推導**——只做路線圖＋未知數清單；每一項未知數嘅攻堅由佢嘅擁有 O 或新 O 承接。
 
 現狀一句話：**質量唔係一個量，係三個公式喺兩層入面** —— 質量譜 m_n = M₀√γ_n（chain 能量）、
-質量公式 m_f = M₀γ_nF_proj（粒子；γ = |1−U|² = 相位同步偏差嘅二階量）、中微子 m_ν = (γ₆v)²/M_comp
+質量公式 m_f = M₀γ_nF_proj（粒子；γ = |1−U|² = 相位同步偏差嘅二階量）、中微子 **m = A·γ_eff²**（A=1.64337 eV/γ², v_SM; m₃=0.0536815±3% eV; ⚠️ 舊式 (γ₆v)²/M_comp 已否證 — 見 docs/01 §七附註 + P6 docs/13）
 （dim-5 算子）—— 三者唔可以混（O49 skill Pitfall 6）。
 
 ## 二、已確立嘅結構（路線圖閉合資產，詳見 docs/01）
 
 ```txt
-🟢 S0 駐波基底: T̂/Ŝ on 88-L ring; γ_n = 4sin²(nπ/88) = |1−U_n|² (U_n = e^{inπ/88}) (O210 C6, O36)
+🟢 S0 駐波基底: T̂/Ŝ on 88-L ring; γ_n = 4sin²(nπ/88) = |1−U_n|² (U_n = e^{inπ/44}, 88-ring 每步相位 2π/88; 176-L path 才用 e^{ikπ/88}) (O210 C6, O36; docs/14 §二 修正)
 🟢 S1 拍頻: √γ_n = 2sin(nπ/88) = beat; tick Δt = T_ring/88 EXACT (O235 T1)
 🟢 S2 相位類: ℤ₄ Ŝ|k⟩ = i^k; deficit (μ²,−sec,0,+sec) EXACT (O235 T3, O210 mod-4 扇區定理)
 🟢 S3 模式選取: F = 前μ²偶 ∪ 前L₄奇 (O137); (rank%2,n%4) 格計數+奇偶 (O236 R1); r-odd 扇區 (R4)
@@ -47,16 +47,34 @@ source:  2026-10-07 調律者:「要先有路線圖，用整個由K-Chain駐波�
 🔴 感知耦合「點解讀做慣性質量」(O206↔O212)
 ```
 
-## 三、未確立（🔴 開放問題 — 未知數 U1–U7，詳見 docs/01 §四）
+## 三、未知數 U1–U7 現況（每項附判＋依據 doc；2026-11-07 audit 核）
 
 ```txt
-U1 🔴 M₀ 標度收斂: H₀ 兩路徑 (BBN 67.407 vs O170 71.157 −1.84σ) 未收斂 → M₀ 絕對標定 open
-U2 🔴 F_proj 幾何生成 (核心): gen2/gen3 + quark 投影因子後驗; 需 κ_ijk/φ=9 側推
-U3 🔴 Assignment 唯一性: A_γ vs A_Δm; 格形狀 assignment-invariant 但 label 係 convention
-U4 🟡 Beat-space 幾何化: √γ = beat 嘅幾何/算子身份未形式化 (內在運算設計)
-U5 🔴 感知耦合: 質量 = Object−? 關係 (O206 術語) 未接測量層
-U6 🔴 時序阻尼假說: 「質量 = 相位同步嘅時序阻尼」— 偏差/頻率一半閉合, 阻尼機制未定義 (見 docs/01 §五)
-U7 🟡 兩層 gap 0.73%: k/528 修正全閉合但 κ 先驗規則未推導 (O147 管轄)
+U1 🟢 投影結構閉合: 「H₀ 兩路徑未收斂」= 過時描述（O170 docs/11 已裁定 0.7116 = ω_ring 徑向投影）
+   docs/12 投影因子 chain 身份 8/8（(1−π/44)≈1−b₁ dev 0.0016%; M(0)=√2=1/v_g(22)）
+   docs/13 sin(πℓ) 𝒯 link 9/9（√λ₁₇=√2=M(0); λ₁₇=γ₂₂=2 中點模共享）
+   docs/15 讀法分離 7/7（位置讀振幅 sin; 能量讀強度 sin²）
+   剩 🟡「振幅 B=4 配分級」→ handoff O170（docs/11 §5 管轄）
+
+U2 🟢 定案 = 商殘餘（非漏網幾何）: docs/04+08-10 九族掃描全負; docs/16 b̂ 可逆但 Ĉ 無 𝒯 身份,
+   corr(C_f,γ)=+0.95 係 assignment 排序偽相關（log-log spread 10.1×）
+   C_e=18/5 唯一例外（chain 2-adic 扇區身份）
+   出路 = O234 凍結判準（lattice mu/md 1–2%、HL-LHC）→ handoff O234
+
+U3 🟢 convention 收口: docs/14 κ 表 sieve 5 測試全負（非 f(mode)/f(γ)/mod-4/13−n 對偶）
+   ⟹ label = 觀察者約定，非物理問題；格形狀（O236 R1）已閉合
+
+U4 🟢 閉合: docs/02 beat-space 10/10; docs/05 𝒯 算子層 12/12（b̂=√γ̂=|I−Û|, b̂²=γ̂, m̂=M₀b̂）
+
+U5 🟢 閉合: docs/14 形式化 14/14（質量 = Object−Frame 脫相位 |1−U|²=γ × M₀ × 商殘餘）
+   docs/17 讀數機制 5/5（M₀ 唯一性 = O212 dof=1; 儀器必然性）
+   O206 docs/46 體驗層 12/12（已收貨: 體驗 = Im P 投影讀數結構; ker P=41/60）
+
+U6 🟢 收口（no-go）: docs/03 2/2 — Γ_p = γ^p/tick 之 p≤8 被電子穩定性排除,
+   γ 冪律 fit C_f max dev 94.17%; 升格條件 ①②③④ 全未達 ⟹ 阻尼 = 🔴 未定義假說（維持）
+
+U7 🟢 κ 先驗核實: O147 docs/09 κ 可加性 21/21 + docs/11 κ(t)=0 6/6 + docs/12 種子生成 23/23
+   剩 🟡 κ 表「點解呢個組合」機制 → handoff O147
 ```
 
 ## 四、攻擊路線（路線圖交付後嘅下一步 — 唔喺本 O 推）
@@ -100,6 +118,18 @@ U7 🟡 兩層 gap 0.73%: k/528 修正全閉合但 κ 先驗規則未推導 (O14
 | 10 | 2026-10-07 | **續推第六輪（用戶: 繼續推）**: U1 sin(πℓ) 形式侯選閉合 (scripts/18 7/7, docs/15)——讀法分離: 位置讀振幅 sin(πℓ)=Im e^{iπℓ} (176-L 半圈 k=88ℓ), 能量讀強度 λ_k=B(Im e^{ikπ/68})²; sin 反號標回返 vs sin² 非負; O170 χ² 3.471 vs 5.669 撑; **U2 商殘餘算子化定案 (scripts/19+20, docs/16)**: b̂ 可逆, Ĉ 無 𝒯 身份, 商值無鏈數, corr(C_f,γ)=+0.95 偽相關拆解 (log-log spread 10.1× 唔係冪律) | docs/15-16, scripts/18-20, register notes |
 | 11 | 2026-10-07 | **續推第七輪（用戶: 繼續在O237內推完）**: **U5 測量讀數機制收口 (scripts/21 5/5, docs/17)**: V1 M₀ 唯一性 O212 dof=1; V2 協議閉環 m_f≡M₀γF; V3 儀器必然性 (譜間距全 M₀ 標度); V4 體驗層移 O206; ⚠️修正 m_p/M₀ 湊數風險; **O237 範圍內全推完 → done**: 餘下 4 項跨 O (O170 振幅B配分/O206 體驗層/O147 κ機制/O234 凍結判準) | docs/17, scripts/21, register notes |
 | 12 | 2026-10-24 | **跨 O handoff 修正＋register block drift 修復＋O48 交回收口 (docs/18, scripts/22 6/6)**: BLOCK-DRIFT 類⑦修復 (兩檔 block registered→partial, README+人手狀態行同步; 26→24, O237 零殘留); U5 handoff 修正 (O206 10-11 docs/46 已交回體驗層 12/12, 今日 handoff 重複作廢, 收貨閉合); handoff 登記 U1→O170/U2→O234/U7→O147; O48 三候選全負 (Φ18 P=0.8593/ΔC_f P=0.9837/乘積 P=0.0113 邊緣); ⚠️C_f 同名唔同義第二例 (CSG 網格 vs 商值) | docs/18, scripts/22, register notes |
+| 13 | 2026-11-07 | **全鏈 audit-verify（用戶 8 項指令）**: L1 22/22 exit 0 + byte-identical（修 logs/15 stale 0.0007%→0.0016%; scripts/02 補 λ_sync producer 輸出）; **L2 獨立重算 16/16 PASS（65 derived keys）**; **L3 文檔交叉核 59/59 PASS（13 份 doc 全命中）**; **audit 32/32 PASS（六項＋⑦ 反向覆蓋 0 orphan）**; handoff 回送 O48（三候選全負收口）＋O206（U5 收貨確認/舊 handoff 作廢）; 四件套同步（README+final_result 建立）; U1–U7 全部加判+依據 doc | scripts/l2_independent_verify.py, l3_doc_crosscheck.py, audit_o237.py, run_chain.sh, data/l2_*.json, l3_*.json, audit_o237.json |
+
+## 六b、檔案閉合水位（2026-11-07）
+
+| # | 範圍 | 已驗 | 狀態 |
+|:-:|:-----|:-----|:-----|
+| 1 | `scripts/01–22`（22 支 L1） | 原樣重跑 exit 0 ×22、log byte-identical ×22 | ✅ 已驗 |
+| 2 | `scripts/l2_independent_verify.py`（65 keys） | 16/16 PASS | ✅ 已驗 |
+| 3 | `scripts/l3_doc_crosscheck.py`（45 claims） | 59/59 PASS、13/13 doc 全命中 | ✅ 已驗 |
+| 4 | `scripts/audit_o237.py`（六項＋⑦） | 32/32 PASS、0 orphan | ✅ 已驗 |
+| 5 | `docs/01–18`（18 份） | 全部 4+ 位小數可追溯（白名單 4 條附理由） | ✅ 已驗 |
+| 6 | 四件套（problem_record/SESSION_START/README/final_result） | 狀態同步 | ✅ 已驗 |
 
 ## 七、相關文件
 

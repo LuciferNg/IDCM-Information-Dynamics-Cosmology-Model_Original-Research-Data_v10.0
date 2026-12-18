@@ -74,3 +74,19 @@ SESSION_START.md + final_result.md (初始), data/ docs/ scripts/ 待建
 ### 判準 (同 09-13, 不變)
 
 零新常數 · 結構強逼唯一解 · 可證偽 (預言窗中心) · Lagrangian/場論級
+
+---
+
+## Euclid DR1-Foundation 評估 (2026-11-14)
+
+> DR1-Foundation 2026-11-12 發佈 (~1900 deg²)。詳: docs/07 + scripts/09/10。
+
+- **覆蓋**: 官方 HEALPix map 實測 → **2/60 個 A₅ 節點** (node34: RA 226.75 +74.16,
+  W=1.0000; node58: RA 93.29 −35.74, W=1.4857) — 預言密度比 0.673
+- **實測** (S3 HATS MER wide): occupied-pixel 面積修正後總密度 422k/436k deg⁻²
+  (ratio 1.03); brightness-matched flux>0.2 → ratio **0.68** vs 預言 0.673 (差 1%)
+  — ⚠️ threshold scan post-hoc, **唔可當命中**, 只係兼容跡象
+- **判定**: 🟡 P1/P4/P5 部分可推 (2 節點); 🔴 完整 P1 (60 節點) 等 full DR1 2027-06;
+  🔴 P3 (多圈位置漂移) 仍理論內部
+- **存取**: IRSA TAP 大表太慢 (COUNT 4 min timeout); S3 `nasa-irsa-euclid-dr1`
+  HATS parquet 可用 (NESTED ordering, `Dir=Npix//10000*10000`)

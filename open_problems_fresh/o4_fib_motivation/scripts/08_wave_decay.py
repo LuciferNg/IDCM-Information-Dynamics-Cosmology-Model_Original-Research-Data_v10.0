@@ -24,6 +24,14 @@ O4 核心未解問題: 點解振幅按 BFS 距離 φ^(-d) 衰減?
 - class 5A/5B 嘅 χ₃ = φ 或 1-φ → |χ₃| ∈ {φ, 0.618}
 - 投影 |φ_k(e)φ_k(i)| = 3×|χ₃(g_i)| → 每步 word length 增加 → class 變化
 """
+# --- audit-verify 2026-11-05: 路徑參數化 (原 /tmp + 舊鏡像硬編碼全數斷鏈) ---
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+_DATA = _os.path.join(_HERE, '..', 'data')
+_MAPS = _os.path.join(_DATA, 'maps')
+_DT = lambda n: _os.path.join(_DATA, n)   # data/<n>
+_MP = lambda n: _os.path.join(_MAPS, n)   # data/maps/<n>
+# --- end path fix ---
 import numpy as np
 import math
 from collections import defaultdict, deque
@@ -36,7 +44,7 @@ print("O4 08: 波方程 + 特徵標投影衰減")
 print("=" * 72)
 
 # ---------- 1. 圖 ----------
-nodes = np.loadtxt('/home/wsl/Projects/IDCM/IDCM-v10.0/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt')
+nodes = np.loadtxt(_DT('a5_nodes.txt'))
 vecs = np.array([np.array([math.cos(math.radians(d))*math.cos(math.radians(r)),
                            math.cos(math.radians(d))*math.sin(math.radians(r)),
                            math.sin(math.radians(d))]) for r, d in nodes])
@@ -167,7 +175,7 @@ for d in range(9):
 print("(需要 SMICA 數據, 見 09 腳本)")
 
 # 儲存
-with open('/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_fib_motivation/data/wave_decay.txt', 'w') as f:
+with open(_DT('wave_decay.txt'), 'w') as f:
     f.write("# O4 08: 波方程衰減\n")
     f.write(f"# Laplacian 譜: Λ = {{0, 11/3×9, 4×16, 22/5×25}}\n")
     f.write(f"# 3-irrep 特徵函數 = χ₃(g): |χ₃(5A)|=φ, |χ₃(5B)|=0.618\n")

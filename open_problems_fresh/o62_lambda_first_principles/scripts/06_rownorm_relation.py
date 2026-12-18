@@ -15,6 +15,8 @@ import sys, os, math, json
 import numpy as np
 
 BASE = os.path.join(os.path.dirname(__file__), "..", "..", "..")
+# P_fixed_v2.npy 現址 (2026-12-17 路徑修正; 原 BASE/data/ 已遷入 main_problems/p15)
+P15 = os.path.join(BASE, "main_problems", "p15_early_derivations")
 phi = (1 + math.sqrt(5)) / 2
 
 print("=" * 72)
@@ -34,7 +36,7 @@ def check(name, cond, detail=""):
 
 # ============ 1. 載入 ============
 print("\n[1] 載入")
-P = np.load(os.path.join(BASE, "data", "P_fixed_v2.npy"))
+P = np.load(os.path.join(P15, "data", "P_fixed_v2.npy"))
 P_k = P[:36, :]
 row_norms = np.linalg.norm(P_k, axis=1)
 gamma36 = 4 * np.sin(np.pi * np.arange(1, 37) / 88) ** 2

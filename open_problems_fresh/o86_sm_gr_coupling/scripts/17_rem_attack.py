@@ -47,6 +47,7 @@ print("="*72)
 print("O86 scripts/17 — rem 攻堅 (O213 零錨 track 剩餘)")
 print("="*72)
 print(f"F(γ) = {fl(Fg,14)}   rem = {fl(rem,14)}  1/rem = {fl(1/rem,12)}")
+print(f"6·rem = {fl(6*rem,14)}   （Σκγγγ−1584 小數殘差, docs/14 引用 0.4928）")
 
 # ================= A. 譜窗口審計 =================
 print("\n" + "="*72)

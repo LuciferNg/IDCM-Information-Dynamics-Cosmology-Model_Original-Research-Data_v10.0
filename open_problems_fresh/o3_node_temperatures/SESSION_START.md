@@ -153,3 +153,28 @@ o3_node_temperatures/
   - **SK1** skill 銀河盤警告（越界，待授權）
 - **邊界**: O1/edge-length handoff 已吸收 + 回執；O21–O26/O30/O6/O52 零需重算；O21 屬獨立條目
 - **詳**: `01_problem_record.md` §階段性收尾｜`final_result.md`
+
+
+---
+
+## 📌 八步收尾 + P4 身份更正 (2026-12-05；register ts 2026-11-05T02:06)
+
+- **P4 撤回**「a5_nodes 非真 A₅ orbit」：實測 = RID（60v/120e/62f, degree 4, NN 26.091319°, χ=2）= IDCM 選圖本身（+chiral 2.6722°）。`a5_nodes_true` 作廢（A5 偏差 21.4036°）。
+- **O3 裁決**：AL1 → ✅ 撤銷；#9/#10 標籤復原（改述「RID 幾何強制」）；全部 10 項數值結論 **維持**；`node_temps.txt` md5 502c2086… 未變 ⟹ **零重算**。
+- **未採用**：O4 11-05T00:50 通知（建基於已作廢 a5_nodes_true）→ 已 handoff 更正。
+- **舊路徑判別**：`~/Projects/IDCM/.../o3_node_temperatures` = 0 檔案空殼（ghost shell），非正典；正典 89 檔（scripts 26/26b 為診斷支）。
+- **scripts 歸檔**：27 支 .py（13b .DEPRECATED 不入水位）；26/26b 已入 01 索引 #26/#27。
+- **四件套**：01_problem_record（含 §更正）、final_result、README、SESSION_START 已同步。
+
+
+---
+
+## 📌 八步收尾（2026-12-05 · verdict 維持 partial）
+
+- **四數**：L1 20/20（兩跑 identical，0 traceback，1096.9s）｜L2 199｜L3 191 token（池 6068，UNTRACEABLE 0 · 豁免 13）｜audit 199/199（A–R，兩跑 IDENTICAL md5 bf4f6a8d…）。
+- **① 腳本**：27 支 .py 全入 scripts/ + 01 索引 #1–28；13b .DEPRECATED 不入水位；無 oneoff/probes 遺留。
+- **④⑤ Handoff**：4 入向（O1、P4×2、O4）全部 [已回應]，待承接 **0**；出向 3 條回執（23:49）。27 驅動曾令回執重複 6 條，已修 driver + 冪等 guard，register note 更正（以 23:49 為準）。
+- **⑥ 下游**：O21–O26/O30/O6/O52 零重算；O22 本已用 RID；O4 數字（a5_nodes_true 已作廢）已 handoff 不採用；v11 零交集。
+- **⑧ 殘留**：GP1（銀河盤 8/12）、CS1（冷熱 p=0.06）、ND1（node45 多尺度）、SK1（skill 授權）、**LB1（新）舊路徑 ghost shell 0 檔案**。域內可推 = 0。
+
+- **L3 更正（append-only）**：上列「191 token / 池 6068 / 豁免 13」為中途值；文檔續寫後最終為 **201 token / 池 6211 / 豁免 23 / UNTRACEABLE 0**（log `data/stage_closeout/drift.r4.log`）。原文保留，以此行為準。
