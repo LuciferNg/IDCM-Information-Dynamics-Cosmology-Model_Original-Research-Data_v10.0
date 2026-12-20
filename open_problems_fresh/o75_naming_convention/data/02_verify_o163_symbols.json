@@ -1,0 +1,342 @@
+{
+  "pid": "O75",
+  "script": "02_verify_o163_symbols.py",
+  "source_handoff": "O163 -> O75 (register 2026-11-02, ref o163_dm_identity/docs/15)",
+  "engine": "mpmath 1.3.0 dps=60",
+  "checks": [
+    {
+      "name": "45 = N_d^∂ = N_d + 1",
+      "ok": true,
+      "detail": "44+1 = 45"
+    },
+    {
+      "name": "88 = N⟨88⟩ = 2N_d",
+      "ok": true,
+      "detail": "2×44 = 88"
+    },
+    {
+      "name": "90 = Σγ⟨88⟩ = N_d + N_d⁺",
+      "ok": true,
+      "detail": "44+46 = 90"
+    },
+    {
+      "name": "90 = B·N_d^∂/2",
+      "ok": true,
+      "detail": "4×45/2 = 90"
+    },
+    {
+      "name": "176 = N⟨176⟩ = 4N_d",
+      "ok": true,
+      "detail": "4×44 = 176"
+    },
+    {
+      "name": "176 = 2N⟨88⟩",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "180 = Σ₂⟨88⟩ = 4N_d^∂",
+      "ok": true,
+      "detail": "4×45 = 180"
+    },
+    {
+      "name": "180 = N⟨176⟩ + B",
+      "ok": true,
+      "detail": "176+4 = 180"
+    },
+    {
+      "name": "⟨W⟩² = N_d·L₁₀/N⟨88⟩ = 61.5",
+      "ok": true,
+      "detail": "61.5"
+    },
+    {
+      "name": "Π₆₀ = N_d + B² = 60",
+      "ok": true,
+      "detail": "44+16 = 60"
+    },
+    {
+      "name": "Π₉₀ = Σγ⟨88⟩ = 90",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Π₁₈₀ = Σ₂⟨88⟩ = 180",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "單位制份額 3:16:41",
+      "ok": true,
+      "detail": "(3, 16, 41)"
+    },
+    {
+      "name": "單位制和 = Π₆₀",
+      "ok": true,
+      "detail": "60"
+    },
+    {
+      "name": "γ 制份額 4.5:24:61.5",
+      "ok": true,
+      "detail": "['4.5', '24.0', '61.5']"
+    },
+    {
+      "name": "γ 制和 = Σγ⟨88⟩ = 90",
+      "ok": true,
+      "detail": "90.0"
+    },
+    {
+      "name": "LCM 制份額 9:48:123",
+      "ok": true,
+      "detail": "(9, 48, 123)"
+    },
+    {
+      "name": "LCM 制和 = Σ₂⟨88⟩ = 180",
+      "ok": true,
+      "detail": "180"
+    },
+    {
+      "name": "3/60 = 4.5/90 = 9/180",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "16/60 = 24/90 = 48/180",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "41/60 = 61.5/90 = 123/180",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Σγ⟨44⟩: Σ = 46",
+      "ok": true,
+      "detail": "現算 46.0"
+    },
+    {
+      "name": "Σγ⟨44⟩: odd = 22",
+      "ok": true,
+      "detail": "現算 22.0"
+    },
+    {
+      "name": "Σγ⟨44⟩: even = 24",
+      "ok": true,
+      "detail": "現算 24.0"
+    },
+    {
+      "name": "Σγ⟨88⟩: Σ = 90",
+      "ok": true,
+      "detail": "現算 90.0"
+    },
+    {
+      "name": "Σγ⟨88⟩: odd = 44",
+      "ok": true,
+      "detail": "現算 44.0"
+    },
+    {
+      "name": "Σγ⟨88⟩: even = 46",
+      "ok": true,
+      "detail": "現算 46.0"
+    },
+    {
+      "name": "Σγ⟨88:full⟩: Σ = 176",
+      "ok": true,
+      "detail": "現算 176.0"
+    },
+    {
+      "name": "Σγ⟨88:full⟩: odd = 88",
+      "ok": true,
+      "detail": "現算 88.0"
+    },
+    {
+      "name": "Σγ⟨88:full⟩: even = 88",
+      "ok": true,
+      "detail": "現算 88.0"
+    },
+    {
+      "name": "Σγ⟨176⟩: Σ = 178",
+      "ok": true,
+      "detail": "現算 178.0"
+    },
+    {
+      "name": "Σγ⟨176⟩: odd = 88",
+      "ok": true,
+      "detail": "現算 88.0"
+    },
+    {
+      "name": "Σγ⟨176⟩: even = 90",
+      "ok": true,
+      "detail": "現算 90.0"
+    },
+    {
+      "name": "Σγ⟨88⟩_odd = 44 = N_d",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Σγ⟨88⟩_even = 46 = N_d⁺",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Σγ⟨176⟩_odd = 88 = N⟨88⟩",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Σγ⟨176⟩_even = 90 = Σγ⟨88⟩",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Σγ⟨44⟩ = 46 = N_d⁺",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "N⟨176⟩ = 176 (節點數, 維度類)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Σγ⟨88:full⟩ = 176 (譜和, 能量類)",
+      "ok": true,
+      "detail": "176.0"
+    },
+    {
+      "name": "176 雙本體數值相同但本體無關 ⟹ 必須分符號",
+      "ok": true,
+      "detail": "數值撞車, 結構無關 — 禁寫裸 176"
+    },
+    {
+      "name": "½Σ√γ = 28.5083 (O163 附註2 值)",
+      "ok": true,
+      "detail": "現算 28.5082949279355"
+    },
+    {
+      "name": "½Σ√γ ≠ ⟨W⟩² = 61.5 (γ 制 vs 能量制 唔可混)",
+      "ok": true,
+      "detail": "零點能 28.50829493 vs ⟨W⟩² 61.5"
+    },
+    {
+      "name": "N_c = 3 = B−1 (QCD 色數, 不可作 88)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "N_d⁺ = 46 (世界自我維度, 不可作 45)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "N_d⁻ = 42 (觀察者側維度)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "N_d^∂ = 45 ≠ N_d⁺ = 46 (必須區分)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "(42, 44, 46) 和 = 132 = N_d(B−1)",
+      "ok": true,
+      "detail": "132 vs 132"
+    },
+    {
+      "name": "端點和 42+46 = 88 = N⟨88⟩",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "γ₄₄ = μ² = 2 ⟹ N_d± = 44±2",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "total": 50,
+    "pass": 50,
+    "fail": 0
+  },
+  "seven_symbols": {
+    "44": {
+      "sym": "N_d",
+      "gen": "—",
+      "body": "半鏈長/世界維度"
+    },
+    "45": {
+      "sym": "N_d^∂",
+      "gen": "N_d+1",
+      "body": "Dirichlet 鏈節點"
+    },
+    "88": {
+      "sym": "N⟨88⟩",
+      "gen": "2N_d",
+      "body": "88 鏈節點數"
+    },
+    "90": {
+      "sym": "Σγ⟨88⟩",
+      "gen": "N_d+N_d⁺",
+      "body": "88 鏈譜和"
+    },
+    "176": {
+      "sym": "N⟨176⟩",
+      "gen": "4N_d",
+      "body": "176 鏈節點數"
+    },
+    "178": {
+      "sym": "Σγ⟨176⟩",
+      "gen": "2Σγ⟨88⟩−μ²",
+      "body": "176 鏈譜和"
+    },
+    "180": {
+      "sym": "Σ₂⟨88⟩",
+      "gen": "2Σγ⟨88⟩",
+      "body": "雙倍譜和/LCM(60,90)"
+    }
+  },
+  "chains": {
+    "Σγ⟨44⟩": {
+      "N": 44,
+      "n_max": 22,
+      "sum": "46.0",
+      "odd": "22.0",
+      "even": "24.0"
+    },
+    "Σγ⟨88⟩": {
+      "N": 88,
+      "n_max": 44,
+      "sum": "90.0",
+      "odd": "44.0",
+      "even": "46.0"
+    },
+    "Σγ⟨88:full⟩": {
+      "N": 88,
+      "n_max": 88,
+      "sum": "176.0",
+      "odd": "88.0",
+      "even": "88.0"
+    },
+    "Σγ⟨176⟩": {
+      "N": 176,
+      "n_max": 88,
+      "sum": "178.0",
+      "odd": "88.0",
+      "even": "90.0"
+    }
+  },
+  "denominators": {
+    "Pi60": 60,
+    "Pi90": 90,
+    "Pi180": 180
+  },
+  "shares": {
+    "unit": "3:16:41",
+    "gamma": "4.5:24:61.5",
+    "lcm": "9:48:123"
+  },
+  "zero_point_energy_half_sum_sqrt_gamma": "28.508294927935470118",
+  "w2_61p5": "61.5"
+}

@@ -1,0 +1,202 @@
+{
+  "p5_reaudit_20261112": {
+    "N_MC": 5000,
+    "seed": 20261112,
+    "handoff_check": {
+      "H-a_mixed_fisher": {
+        "claimed_emp_p": 0.0308,
+        "claimed_z": 1.87,
+        "our_emp_p": 0.0314,
+        "our_z": 1.861
+      },
+      "H-b_weighted_fisher": {
+        "claimed_emp_p": 0.0152,
+        "claimed_z": 2.17,
+        "our_emp_p": 0.0162,
+        "our_z": 2.139
+      },
+      "H-c_fisher4_lee": {
+        "claimed_naive_z": 3.451,
+        "our_naive_z": 3.308,
+        "claimed_lee_p": 0.0198,
+        "claimed_lee_z": 2.33,
+        "our_lee_p": 0.0178,
+        "our_lee_z": 2.101
+      },
+      "H-d_fisher5": {
+        "claimed_naive_z": 5.153,
+        "our_naive_z": 5.037,
+        "claimed_lee_p": 0.0198,
+        "our_lee_p": 0.0178,
+        "claimed_desi_z": 4.22,
+        "our_desi_z": 4.179
+      },
+      "H-e_data_no_drift": {
+        "our_obs_4_5": {
+          "PSZ1": 88,
+          "PSZ2": 134,
+          "MCXC": 140,
+          "Abell": 466
+        },
+        "claimed": {
+          "PSZ1": 88,
+          "PSZ2": 134,
+          "MCXC": 140
+        }
+      }
+    },
+    "anisotropy": {
+      "8deg": {
+        "window_deg": 8,
+        "obs": [
+          0,
+          0,
+          27,
+          9,
+          2,
+          3
+        ],
+        "mc_mean": [
+          1.8,
+          2.3,
+          17.2,
+          7.9,
+          1.5,
+          1.2
+        ],
+        "original_fisher_mixed": {
+          "chi2": 29.26,
+          "p": 0.0036063748374087485,
+          "z": 2.687
+        },
+        "original_weighted": {
+          "S": 42.32,
+          "p": 2.938622367222903e-05,
+          "z": 4.018
+        },
+        "corrected_mixed_empirical": {
+          "p": 0.0314,
+          "z": 1.861
+        },
+        "corrected_weighted_empirical": {
+          "p": 0.0162,
+          "z": 2.139
+        }
+      },
+      "10deg": {
+        "window_deg": 10,
+        "obs": [
+          1,
+          4,
+          35,
+          14,
+          2,
+          3
+        ],
+        "mc_mean": [
+          2.7,
+          3.7,
+          26.8,
+          12.4,
+          2.3,
+          1.8
+        ],
+        "original_fisher_mixed": {
+          "chi2": 18.65,
+          "p": 0.09734087910620003,
+          "z": 1.297
+        },
+        "original_weighted": {
+          "S": 27.01,
+          "p": 0.007707999248761008,
+          "z": 2.422
+        },
+        "corrected_mixed_empirical": {
+          "p": 0.1382,
+          "z": 1.088
+        },
+        "corrected_weighted_empirical": {
+          "p": 0.1364,
+          "z": 1.097
+        }
+      }
+    },
+    "cluster_vacuum": {
+      "catalogs": {
+        "PSZ1": {
+          "n": 1227,
+          "pmin": 0.0052,
+          "r_best_deg": 4.5,
+          "obs_at_4_5": 88
+        },
+        "PSZ2": {
+          "n": 1653,
+          "pmin": 0.0626,
+          "r_best_deg": 4.5,
+          "obs_at_4_5": 134
+        },
+        "MCXC": {
+          "n": 1743,
+          "pmin": 0.0344,
+          "r_best_deg": 5.0,
+          "obs_at_4_5": 140
+        },
+        "Abell": {
+          "n": 5250,
+          "pmin": 0.0736,
+          "r_best_deg": 6.5,
+          "obs_at_4_5": 466
+        }
+      },
+      "fisher4_naive": {
+        "chi2": 28.019,
+        "p": 0.00047057547834892215,
+        "z": 3.308
+      },
+      "lee_family": {
+        "p": 0.0178,
+        "z": 2.101,
+        "per_catalog": {
+          "PSZ1": {
+            "p_min_obs": 0.0052,
+            "r_best": 4.5,
+            "lee_single_p": 0.0274
+          },
+          "PSZ2": {
+            "p_min_obs": 0.0626,
+            "r_best": 4.5,
+            "lee_single_p": 0.2086
+          },
+          "MCXC": {
+            "p_min_obs": 0.0344,
+            "r_best": 5.0,
+            "lee_single_p": 0.127
+          },
+          "Abell": {
+            "p_min_obs": 0.0736,
+            "r_best": 6.5,
+            "lee_single_p": 0.2438
+          }
+        }
+      }
+    },
+    "fisher5": {
+      "desi_3_0_exact": {
+        "obs": 11199,
+        "N": 298487,
+        "p_hat": 0.03899298796932529,
+        "p_exact": 1.4656681867025387e-05,
+        "z": 4.179
+      },
+      "fisher5_naive": {
+        "chi2": 50.281,
+        "p": 2.3699092204818015e-07,
+        "z": 5.037
+      },
+      "lee_cluster_family": {
+        "p": 0.0178,
+        "z": 2.101
+      }
+    }
+  }
+}

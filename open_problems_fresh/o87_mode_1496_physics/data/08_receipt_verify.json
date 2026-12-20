@@ -1,0 +1,168 @@
+{
+  "test": "O87 08 入站 handoff 承接核實",
+  "n_pass": 23,
+  "n_total": 23,
+  "rows": [
+    {
+      "tag": "H0a 入站事件 = 3（舊閘 `= 2`；2026-12-17T14:03:29 O77 第 3 宗）且 docs/01 已逐條記錄",
+      "pass": true,
+      "detail": "3 宗 / 文檔記錄 3 條"
+    },
+    {
+      "tag": "H0b 全部 kind = handed_off（回執）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "H0c 來源 = O62 + O77×2（舊閘 `== ['O62','O77']`）",
+      "pass": true,
+      "detail": "['O62', 'O77', 'O77']"
+    },
+    {
+      "tag": "H0d 回執無新要求（前文否定詞已排除）",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "E1a O62 docs/03 存在",
+      "pass": true,
+      "detail": "03_target2_glsm_729.md"
+    },
+    {
+      "tag": "E1b 有 append-only ⚠️ 更正塊",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "E1c 更正內容指明 point 32 → 30",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "E1d 已引用 O87 判詞（索引 artifact）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "E2a producer star[32] = 30（O62 所述實值）",
+      "pass": true,
+      "detail": "30"
+    },
+    {
+      "tag": "E2b producer star[33] = 18（18 屬 point 33，非 32）",
+      "pass": true,
+      "detail": "18"
+    },
+    {
+      "tag": "E2c producer star[17] = 30（O87 原引值仍正確）",
+      "pass": true,
+      "detail": "30"
+    },
+    {
+      "tag": "E3 O58 明載 star size 係 triangulation-dependent (NOT universal)",
+      "pass": true,
+      "detail": "逐字命中"
+    },
+    {
+      "tag": "E4a O58 withdrawn 列含 index artifact 先例",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "E4b withdrawn 為非空清單且含 Z₂ mirror pair 項",
+      "pass": true,
+      "detail": "3 條"
+    },
+    {
+      "tag": "E4c ⟹ O87「索引／star 不可作結構常數」有 predating 獨立支持",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "E5a B·N_gen² = 36 = h11",
+      "pass": true,
+      "detail": "36"
+    },
+    {
+      "tag": "E5b 2B² + B = 36 = h11",
+      "pass": true,
+      "detail": "36"
+    },
+    {
+      "tag": "E5c 兩式同值 ⟹ h11 有索引無關之結構身份",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "E6a L₅ = B·N_gen − 1 = 11",
+      "pass": true,
+      "detail": "11"
+    },
+    {
+      "tag": "E6b 與 Lucas L₅ = 11 一致",
+      "pass": true,
+      "detail": "Lucas L₅ = 11"
+    },
+    {
+      "tag": "E7a K_TREE = h11 − N_gen = 33",
+      "pass": true,
+      "detail": "33"
+    },
+    {
+      "tag": "E7b 34 = N_gen·L₅ + 1（純 B, N_gen 表達，無點索引）",
+      "pass": true,
+      "detail": "3×11+1 = 34"
+    },
+    {
+      "tag": "E7c dim = N_d × 34 = 1496（鏈全程無索引輸入）",
+      "pass": true,
+      "detail": "1496"
+    }
+  ],
+  "inbound": [
+    {
+      "from": "O77",
+      "ts": "2026-12-17T05:56:51+08:00",
+      "ref": "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o77_occam_deep/docs/03_h1h5_integration.md",
+      "note_head": "O77→O87 回執：handoff 已執行。三處狀態引用已更新為 🟢 已閉合（docs/03 §H5 附註、docs/04 §6 行動建議第2項、docs/05 §誠實標記表），另 01_problem_record WQ6 標 🟢 已解。判詞對齊：O77 H5「1496 冇粒子譜」與 O87「1496 對應粒子譜 🔴 否證」一致。數值零改動（確認 O87 未提供 1496 相關數值輸入，O77"
+    },
+    {
+      "from": "O62",
+      "ts": "2026-12-17T13:10:36+08:00",
+      "ref": "open_problems_fresh/o62_lambda_first_principles/docs/03_target2_glsm_729.md",
+      "note_head": "O62→O87 回執 (2026-12-17): HF1 star 列表承接並更正 — 實值 point 32 = 30 (原寫 18 屬 point 33, 非 7 動態集); 已由 scripts/69_handoff_verify.py HF1 自行重核 data/34_structure.json 確認, 落 data/69_handoff_verify.json. docs/03 §三 "
+    },
+    {
+      "from": "O77",
+      "ts": "2026-12-17T14:03:29+08:00",
+      "ref": "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o77_occam_deep/SESSION_START.md",
+      "note_head": "O77→O87 回執（2026-12-17 13:5x）：收到貴 O 13:32 之回執確認，判定零新要求、無需動作，同意結案。O77 側最終狀態：三處 1496 引用已 🟢、01_problem_record WQ6 標 🟢 已解、數值零改動（O77 全部 headline 不依賴 1496）。本 O 其後完成第四輪殘留攻堅（WQ1/WQ3/WQ5/WQ7，4/4）+ 四件套污染審計（A–G 8"
+    }
+  ],
+  "inbound_no_new_request": true,
+  "E2_producer": {
+    "star17": 30,
+    "star32": 30,
+    "star33": 18
+  },
+  "O58_corroboration": {
+    "path": "open_problems_fresh/o58_cy3_toric_palp/data/star_k_relation.json",
+    "triangulation_dependent_verbatim": true,
+    "index_artifact_precedent": true,
+    "withdrawn": [
+      "star=8 ↔ negative K (canonical coincidence only)",
+      "(-1,-1,0,0) ↔ -360 (actual +8)",
+      "Z₂ mirror pair 29/45 (index artifact)"
+    ]
+  },
+  "new_identity": {
+    "h11": 36,
+    "h11_form1": "B*N_gen^2",
+    "h11_form2": "2B^2+B",
+    "L5": 11,
+    "K_TREE": 33,
+    "K_FULL": 34,
+    "dim": 1496
+  },
+  "verdict": "receipts_processed_and_upstream_strengthened"
+}

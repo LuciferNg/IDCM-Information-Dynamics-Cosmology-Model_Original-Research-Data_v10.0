@@ -1,0 +1,89 @@
+{
+  "script": "15_r6_highz_meta.py",
+  "uncover": {
+    "low_z": {
+      "range": [
+        0.5,
+        3.0
+      ],
+      "N": 130,
+      "rho": -0.8836908874899289
+    },
+    "high_z": {
+      "range": [
+        3.0,
+        6.0
+      ],
+      "N": 6,
+      "rho": 0.08571428571428572
+    },
+    "all": {
+      "range": [
+        0.5,
+        8.0
+      ],
+      "N": 136,
+      "rho": -0.8960879729020562
+    }
+  },
+  "highz_fields": [
+    {
+      "name": "JADES44",
+      "N": 44,
+      "rho": -0.33629316420014094
+    },
+    {
+      "name": "CEERS22",
+      "N": 22,
+      "rho": -0.3461321287408244
+    }
+  ],
+  "pooled": {
+    "rho": -0.33941691543247704,
+    "Z": -2.7376831664003825,
+    "p": 0.006187365367468445,
+    "Q": 0.0016099460454557005,
+    "Q_df": 1,
+    "Q_p": 0.9679941619746877
+  },
+  "checks": [
+    {
+      "name": "C1 UNCOVER 0.5<z<3 N=130 且 rho<-0.7",
+      "pass": true,
+      "detail": "N=130, rho=-0.8837"
+    },
+    {
+      "name": "C2 UNCOVER 3<z<6 N<20（無統計力）",
+      "pass": true,
+      "detail": "N=6, rho=+0.0857"
+    },
+    {
+      "name": "C3 pooled 高 z rho in (-0.5,-0.2)",
+      "pass": true,
+      "detail": "rho=-0.3394"
+    },
+    {
+      "name": "C4 pooled p < 0.01",
+      "pass": true,
+      "detail": "p=0.00619"
+    },
+    {
+      "name": "C5 異質性 Q p > 0.05",
+      "pass": true,
+      "detail": "Q=0.0016, p=0.968"
+    },
+    {
+      "name": "C6 |pooled - JADES44| <= 0.05",
+      "pass": true,
+      "detail": "diff=0.0031"
+    },
+    {
+      "name": "C7 UNCOVER 低 z 與高 z rho 差 > 0.5",
+      "pass": true,
+      "detail": "diff=0.9694"
+    }
+  ],
+  "n_pass": 7,
+  "n_fail": 0,
+  "n_total": 7
+}

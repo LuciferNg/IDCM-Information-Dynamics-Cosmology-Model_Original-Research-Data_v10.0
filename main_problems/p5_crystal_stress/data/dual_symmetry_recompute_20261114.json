@@ -1,0 +1,43 @@
+{
+  "p5_dual_symmetry_20261112": {
+    "method": "Fisher \u5408\u4f75\u5169\u7368\u7acb\u73fe\u8c61 (2 tests, df=4); z=norm.isf(p)",
+    "sources": {
+      "cluster_lee_p": "P5 scripts/20_reaudit_statistics.py \u2192 data/reaudit_statistics_20261112.json",
+      "lrd_p": "P11 records/02_lrd_record.md L451 (\u66f4\u6b63 p=0.051; \u539f 0.044)"
+    },
+    "cases": {
+      "original_docs": {
+        "chi2": 22.471,
+        "p": 0.00016150587721450985,
+        "z": 3.596,
+        "label": "\u539f\u6587 p=0.00016=3.6\u03c3 (cluster 3.43\u03c3 + LRD .044)",
+        "cluster_p": 0.0003,
+        "lrd_p": 0.044
+      },
+      "p11_corrected": {
+        "chi2": 22.175,
+        "p": 0.0001849411632623581,
+        "z": 3.561,
+        "label": "P11 \u66f4\u6b63 (LRD .051) \u2192 3.55\u03c3",
+        "cluster_p": 0.0003,
+        "lrd_p": 0.051
+      },
+      "p5_lee": {
+        "chi2": 14.009,
+        "p": 0.007266472815597663,
+        "z": 2.444,
+        "label": "\u672c\u6b21 LEE (cluster .0178) + P11 .051",
+        "cluster_p": 0.0178,
+        "lrd_p": 0.051
+      },
+      "p5_lee_lrd_orig": {
+        "chi2": 14.304,
+        "p": 0.006384742315957009,
+        "z": 2.49,
+        "label": "\u672c\u6b21 LEE + LRD \u539f .044",
+        "cluster_p": 0.0178,
+        "lrd_p": 0.044
+      }
+    }
+  }
+}

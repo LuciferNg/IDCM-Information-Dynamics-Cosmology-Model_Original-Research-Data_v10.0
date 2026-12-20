@@ -1,0 +1,29 @@
+/home/wsl/.local/lib/python3.13/site-packages/cytools/config.py:151: UserWarning: 
+**************************************************************
+Warning: You have enabled experimental features of CYTools.
+Some of these features may be broken or not fully tested,
+and they may undergo significant changes in future versions.
+**************************************************************
+
+  warnings.warn(
+========================================================================
+O62 九期 48: Chow ring via cytools
+========================================================================
+[1] cytools intersection
+  cytools Polytope 冇 intersection_numbers (要 Triangulation)
+
+[2] Triangulation methods
+  intersection 相關: []
+
+[3] cytools triangulation 結構
+  cytools simplices: 144
+  sage∩cyt: 140, sage−cyt: 4, cyt−sage: 4
+
+[4] cytools 計 intersection (via triangulation)
+
+========================================================================
+九期 48 總結:
+========================================================================
+
+Passed: 0, Failed: 0
+🎉 九期 48 完成!

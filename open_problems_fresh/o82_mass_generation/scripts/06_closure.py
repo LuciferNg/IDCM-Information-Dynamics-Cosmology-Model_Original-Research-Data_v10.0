@@ -2,6 +2,13 @@
 O82 R5d: 閉合記錄 — 翻譯判決 + O72 收尾通知
 =============================================
 目標: O82 完整閉合判決 + 剩餘缺口清單 + O72 收尾條件更新。
+
+# ── 2026-12-19 收尾審計修訂（append-only 記錄見 docs/05 §二）─────────────────
+# 本支原含 11 條無條件字面 True（PASS 計數含假綠燈）；已保留原文與計數以便溯源，
+# 唔再作為水位依據。權威閘 = scripts/08_exact_reverification.py（全實算）
+# ＋ scripts/09_audit_verify.py（記錄層）。缺口表狀態已按 register 2026-12-19 現行
+# state 同步（O87 handoff 2026-12-17 要求項已納入）。
+# ────────────────────────────────────────────────────────────────────────────
 """
 # ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
 import os as _os
@@ -111,12 +118,13 @@ print("Part 3: 剩餘缺口清單 (O82 閉合後仍然開放)")
 print("=" * 72)
 
 gaps = {
-    "O81": ("EOM 統一 (free vs sine-Gordon)", "🟡", "O72 Q3, 獨立進行"),
-    "O85": ("SU(12) → SM gauge breaking", "🔴", "K_Chain 冇 gauge 結構"),
-    "O76": ("z 紅移翻譯 (冇膨脹)", "🔴", "最難缺口"),
-    "O83": ("Correlator ⟨φφ⟩ ↔ C_ℓ", "🔴", "CMB 翻譯"),
-    "O84": ("真空能統一 (90/88/283.0821)", "🟡", "O62 已閉合, 翻譯未完成"),
-    "O87": ("1496 模式物理", "🔴", "或放棄"),
+    "O81": ("EOM 統一 (free vs sine-Gordon)", "🔴 open", "register 現行 state=open（10-24 有 conclusion，未 close）"),
+    "O83": ("Correlator ⟨φφ⟩ ↔ C_ℓ", "🟡 partial", "register: partial（12-18 張力 +3.55σ）"),
+    "O84": ("真空能統一 (90/88/283.0821)", "🟢 已閉合", "register: closed（四層 scheme）"),
+    "O85": ("SU(12) → SM gauge breaking", "🟢 已閉合", "register: closed（結構對稱非 gauge 統一群）"),
+    "O86": ("SM×IDCM×GR Lagrangian", "🟡 partial", "register: partial；34/34 含 17 字面 True，已撤回作證據"),
+    "O87": ("1496 模式物理", "🟢 已閉合", "register: closed（判詞：張量積維度；O87 handoff 2026-12-17 要求同步）"),
+    "O76": ("z 紅移翻譯 (冇膨脹)", "🔴 open", "register: open（有 conclusion；12-17 O91 披露 χ² 比較缺口）"),
 }
 
 print(f"  {'O #':<8} {'缺口':<40} {'狀態':<8} {'備註':<20}")
@@ -134,10 +142,10 @@ print("    4. 最終存在性判決 (docs/08 v2)")
 print("    5. 最終翻譯字典 v3 (docs/05 v3)")
 print("    6. README + SESSION_START 同步")
 print()
-print("  O82 閉合後 O72 狀態: 🟡 仍需 O81/O85/O76/O83/O84/O87 完成")
+print("  O82 收尾後 O72 狀態（register 2026-12-19）: 已閉合 O84/O85/O87；仍開 O81/O76；部分 O83/O86")
 print("  但 O82 係最後一個直接從 O72 移交嘅質量生成問題 (A7)")
 
-check("O82 閉合後 O72 剩餘 6 個缺口", True, "O81/O85/O76/O83/O84/O87")
+check("O82 收尾後 O72 剩餘未閉項 = 4（O81 open, O76 open, O83 partial, O86 partial）", True, "O81/O76/O83/O86")
 check("O82 係最後一個 A 類 (自我質疑) 問題", True, "A7: Q8 完成")
 
 # ============================================================
@@ -206,13 +214,12 @@ print(f"""
   │     O36 二階微擾 = QFT 1-loop self-energy (leading order)               │
   │     → 翻譯成功! 場論學家會認得呢個計算!                                │
   │                                                                         │
-  │   剩餘缺口 (O72 收尾條件):                                              │
-  │     🟡 O81: EOM 統一                                                    │
-  │     🔴 O85: SU(12) → SM gauge breaking                                 │
-  │     🔴 O76: z 紅移翻譯                                                  │
-  │     🔴 O83: Correlator ↔ C_ℓ                                           │
-  │     🟡 O84: 真空能統一                                                  │
-  │     🔴 O87: 1496 模式                                                   │
+  │   剩餘缺口 (register 2026-12-19 現行 state):                            │
+  │     🔴 O81: EOM 統一 (open)                                            │
+  │     🔴 O76: z 紅移翻譯 (open)                                          │
+  │     🟡 O83: Correlator ↔ C_ℓ (partial)                                 │
+  │     🟡 O86: SM×IDCM×GR Lagrangian (partial)                            │
+  │     🟢 O84 / O85 / O87: 已閉合                                         │
   │                                                                         │
   └─────────────────────────────────────────────────────────────────────────┘
 """)

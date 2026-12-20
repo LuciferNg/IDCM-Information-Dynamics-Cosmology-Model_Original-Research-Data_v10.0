@@ -1,0 +1,79 @@
+{
+  "script": "13_quiescent_redefinition.py",
+  "source": "de la Vega+2025 JADES Table 1 (44 quiescent) vs dlv.txt parent pool (2,282)",
+  "N_quiescent": 44,
+  "N_parent": 2282,
+  "rho_quiescent": -0.33629316420014094,
+  "perm_p_quiescent": 0.02385,
+  "rho_parent": -0.8044752824656951,
+  "envelope": [
+    1.652,
+    1.171,
+    0.794,
+    0.831,
+    0.173,
+    0.71
+  ],
+  "envelope_monotone": false,
+  "mass_bins": [
+    {
+      "lo": 8,
+      "hi": 9.5,
+      "N": 13,
+      "rho": 0.13736263736263737
+    },
+    {
+      "lo": 9.5,
+      "hi": 10.5,
+      "N": 15,
+      "rho": -0.35
+    },
+    {
+      "lo": 10.5,
+      "hi": 12,
+      "N": 16,
+      "rho": -0.4441176470588235
+    }
+  ],
+  "violations_mwa50_gt_tage": 0,
+  "checks": [
+    {
+      "name": "C1 44/44 IDs 匹配",
+      "pass": true,
+      "detail": "44/44"
+    },
+    {
+      "name": "C2 parent pool N=2,282",
+      "pass": true,
+      "detail": "N=2282"
+    },
+    {
+      "name": "C3 quiescent rho > -0.5",
+      "pass": true,
+      "detail": "rho=-0.3363"
+    },
+    {
+      "name": "C4 quiescent p > 1e-4",
+      "pass": true,
+      "detail": "p=0.0238"
+    },
+    {
+      "name": "C5 quiescent 上包絡非單調",
+      "pass": true,
+      "detail": "[1.652, 1.171, 0.794, 0.831, 0.173, 0.71]"
+    },
+    {
+      "name": "C6 0/44 超齡",
+      "pass": true,
+      "detail": "0/44"
+    },
+    {
+      "name": "C7 parent pool rho < -0.7",
+      "pass": true,
+      "detail": "rho=-0.8045"
+    }
+  ],
+  "n_pass": 7,
+  "n_fail": 0,
+  "n_total": 7
+}

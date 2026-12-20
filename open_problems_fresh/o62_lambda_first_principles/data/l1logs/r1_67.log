@@ -1,0 +1,31 @@
+/home/wsl/.local/lib/python3.13/site-packages/cytools/config.py:151: UserWarning: 
+**************************************************************
+Warning: You have enabled experimental features of CYTools.
+Some of these features may be broken or not fully tested,
+and they may undergo significant changes in future versions.
+**************************************************************
+
+  warnings.warn(
+========================================================================
+O62 十期 67: SR 完整閉合 Audit
+========================================================================
+[1] SR ideal 結構
+  ✅ 450 pairs (triangulation-invariant) (450)
+  ✅ triples ∈ {34,35} (triangulation-dependent) (實際 35)
+  ✅ pairs+triples ∈ {484,485} (450+35=485)
+  ✅ pairs 0-35 = 421 (421)
+  ✅ 29 pairs 涉 36 (29)
+  ✅ triples 全部 κ=0 (35)
+  ✅ sage unique = no_edge37 + anomaly (450 + 26 = 475)
+  ✅ anomaly = triples pair-subsets (25/26 隨 triangulation) (26)
+
+[5] 554 零覆蓋
+  兩同零中 (i,j)∈pairs: 2/220
+  三互異零中 ⊆triples: 0/331
+
+========================================================================
+十期 67 Audit: Passed 8, Failed 0
+========================================================================
+
+Passed: 8, Failed: 0
+🎉 十期 67 完成 — SR ideal 完整閉合!

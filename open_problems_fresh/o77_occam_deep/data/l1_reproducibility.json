@@ -1,0 +1,40 @@
+{
+  "layer": "L1",
+  "date": "2026-12-17",
+  "n_scripts": 4,
+  "n_identical": 4,
+  "rows": [
+    {
+      "script": "01_occam_verification.py",
+      "rc1": 0,
+      "rc2": 0,
+      "sha256_a": "def12a58b11d01fa",
+      "sha256_b": "def12a58b11d01fa",
+      "identical": true
+    },
+    {
+      "script": "02_docs_crosscheck.py",
+      "rc1": 0,
+      "rc2": 0,
+      "sha256_a": "3c1e09e7ec0e597f",
+      "sha256_b": "3c1e09e7ec0e597f",
+      "identical": true
+    },
+    {
+      "script": "03_recanonical_recompute.py",
+      "rc1": 0,
+      "rc2": 0,
+      "sha256_a": "63807b82c0eb14f8",
+      "sha256_b": "63807b82c0eb14f8",
+      "identical": true
+    },
+    {
+      "script": "08_wq_residual_attack.py",
+      "rc1": 0,
+      "rc2": 0,
+      "sha256_a": "82f138acbe92eba9",
+      "sha256_b": "82f138acbe92eba9",
+      "identical": true
+    }
+  ]
+}

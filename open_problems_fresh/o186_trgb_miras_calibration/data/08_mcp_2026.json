@@ -1,0 +1,119 @@
+{
+ "pred_geom": 72.59,
+ "pred_cand": 73.90950256598103,
+ "data": [
+  {
+   "name": "P20 raw (no PV correction)",
+   "H0": 73.9,
+   "sigma": 3.0,
+   "kind": "raw",
+   "source": "Pesce+2020 MCP XIII",
+   "z_geom": -0.437,
+   "z_cand": 0.003,
+   "closer": "cand",
+   "two_dlnL_cand_minus_geom": -0.191
+  },
+  {
+   "name": "C15 PV",
+   "H0": 71.5,
+   "sigma": 2.6,
+   "kind": "pv",
+   "source": "arXiv:2608.06247 (C15 reconstruction)",
+   "z_geom": 0.419,
+   "z_cand": 0.927,
+   "closer": "geom",
+   "two_dlnL_cand_minus_geom": 0.683
+  },
+  {
+   "name": "M25 PV (non-linear)",
+   "H0": 69.7,
+   "sigma": 2.6,
+   "kind": "pv",
+   "source": "arXiv:2608.06247 (M25 reconstruction)",
+   "z_geom": 1.112,
+   "z_cand": 1.619,
+   "closer": "geom",
+   "two_dlnL_cand_minus_geom": 1.386
+  },
+  {
+   "name": "Manticore-Local",
+   "H0": 71.6,
+   "sigma": 3.7,
+   "kind": "pv",
+   "source": "Stiskalek & Desmond 2026 (2609.17684)",
+   "z_geom": 0.268,
+   "z_cand": 0.624,
+   "closer": "geom",
+   "two_dlnL_cand_minus_geom": 0.318
+  },
+  {
+   "name": "2M++ (Boruah)",
+   "H0": 70.1,
+   "sigma": 2.9,
+   "kind": "pv",
+   "source": "Boruah+2021 reanalysis",
+   "z_geom": 0.859,
+   "z_cand": 1.314,
+   "closer": "geom",
+   "two_dlnL_cand_minus_geom": 0.988
+  }
+ ],
+ "pv_median": 70.8,
+ "checks": [
+  {
+   "tag": "P1",
+   "name": "幾何 72.59 對所有 PV-corrected 值 <2σ",
+   "ok": true,
+   "detail": "max|z|=1.11"
+  },
+  {
+   "tag": "P2",
+   "name": "候選 73.9095 對所有 PV-corrected 值 <2σ（未否證）",
+   "ok": true,
+   "detail": "max|z|=1.62"
+  },
+  {
+   "tag": "P3",
+   "name": "候選在每個 PV-corrected 值都比幾何更遠（4/4）",
+   "ok": true,
+   "detail": "4/4 幾何較近"
+  },
+  {
+   "tag": "P4",
+   "name": "每個 PV-corrected 2ΔlnL 利幾何且 <3.84",
+   "ok": true,
+   "detail": "max=+1.39"
+  },
+  {
+   "tag": "P5",
+   "name": "raw 73.9 與 PV-corrected 中位差 >1.5 km/s",
+   "ok": true,
+   "detail": "median PV=70.80; Δ=+3.10"
+  },
+  {
+   "tag": "P6",
+   "name": "紀錄 MCP erratum（Pesce+2026 in press）：73.9 非最終值",
+   "ok": true,
+   "detail": "spot tables 4/5 星系更新；本輪不重算 erratum 距離"
+  },
+  {
+   "tag": "P7",
+   "name": "R1 候選由『0.013% 命中』降為『無經驗支持』",
+   "ok": true,
+   "detail": "PV-corrected 值全部低於候選；raw 73.9 系統偏高"
+  },
+  {
+   "tag": "P8",
+   "name": "幾何 P4 (72.59) 仍與所有 PV-corrected 值相容",
+   "ok": true,
+   "detail": "R7 維持 🟡（等更大樣本/erratum 最終值）"
+  }
+ ],
+ "pass": 8,
+ "fail": 0,
+ "n_pass": 8,
+ "n_fail": 0,
+ "n_total": 8,
+ "script": "scripts/08_mcp_2026_update.py",
+ "generated": "2026-12-05"
+}

@@ -1,0 +1,512 @@
+{
+  "test": "O87 09 四件套污染取證",
+  "n_pass": 21,
+  "n_total": 21,
+  "rows": [
+    {
+      "tag": "README.md 現行與 pre-write 快照不同（正常：快照取寫入前）",
+      "pass": true,
+      "detail": "snap=6e790efb7c0a"
+    },
+    {
+      "tag": "README.md 無回滾（縮水須同時失結果指紋；舊閘：只比 size）",
+      "pass": true,
+      "detail": "4085B → 3858B"
+    },
+    {
+      "tag": "final_result.md 現行與 pre-write 快照不同（正常：快照取寫入前）",
+      "pass": true,
+      "detail": "snap=09affe510aca"
+    },
+    {
+      "tag": "final_result.md 無回滾（縮水須同時失結果指紋；舊閘：只比 size）",
+      "pass": true,
+      "detail": "5515B → 5515B"
+    },
+    {
+      "tag": "01_problem_record.md 13:32 後有第三方寫入痕跡",
+      "pass": true,
+      "detail": "['13:50:36', '16:53:37', '17:00:37', '17:02:12', '17:09:30']"
+    },
+    {
+      "tag": "01_problem_record.md 現行未被退化為 scaffold",
+      "pass": true,
+      "detail": "現行 32993B"
+    },
+    {
+      "tag": "SESSION_START.md 13:32 後有第三方寫入痕跡",
+      "pass": true,
+      "detail": "['13:50:36', '13:50:36', '15:00:30', '17:00:37', '17:09:30']"
+    },
+    {
+      "tag": "SESSION_START.md 現行未被退化為 scaffold",
+      "pass": true,
+      "detail": "現行 9231B"
+    },
+    {
+      "tag": "docs/01_problem_record.md 13:32 後有第三方寫入痕跡",
+      "pass": true,
+      "detail": "['13:50:36', '16:53:37', '17:00:37', '17:02:12', '17:09:30']"
+    },
+    {
+      "tag": "docs/01_problem_record.md 現行未被退化為 scaffold",
+      "pass": true,
+      "detail": "現行 21715B"
+    },
+    {
+      "tag": "O87 無 scaffold 級 pre-write 快照 ⟹ 回滾源係非 Python 進程（與 §十一 判定一致）",
+      "pass": true,
+      "detail": "scaffold 快照 0 個時刻（O76/O83/O86 者屬他 O）"
+    },
+    {
+      "tag": "O87 回滾仍有獨立證據：13:50:36 同秒 pre-write 快照存在",
+      "pass": true,
+      "detail": "見下節還原核實"
+    },
+    {
+      "tag": "還原核實 01_problem_record.md：13:50:36 快照 sha256 前 16 == 檔名 fp",
+      "pass": true,
+      "detail": "1 條全核"
+    },
+    {
+      "tag": "還原核實 SESSION_START.md：13:50:36 快照 sha256 前 16 == 檔名 fp",
+      "pass": true,
+      "detail": "2 條全核"
+    },
+    {
+      "tag": "時序 docs/01_problem_record.md 現行 ⊇ 還原源（0 節遺失 ⟹ 無以舊覆新）",
+      "pass": true,
+      "detail": "缺=[]"
+    },
+    {
+      "tag": "時序 SESSION_START.md 現行 ⊇ 還原源（0 節遺失 ⟹ 無以舊覆新）",
+      "pass": true,
+      "detail": "缺=[]"
+    },
+    {
+      "tag": "01_problem_record.md 指紋達標（≥6/8）",
+      "pass": true,
+      "detail": "8/8 缺=[]"
+    },
+    {
+      "tag": "SESSION_START.md 指紋達標（≥3/8）",
+      "pass": true,
+      "detail": "5/8 缺=['ℚ(ζ₈₈)', '尺度階梯', '1.2651e−3']"
+    },
+    {
+      "tag": "README.md 指紋達標（≥4/8）",
+      "pass": true,
+      "detail": "5/8 缺=['ℚ(ζ₈₈)', 'h11 = B·N_gen', '1.2651e−3']"
+    },
+    {
+      "tag": "final_result.md 指紋達標（≥4/8）",
+      "pass": true,
+      "detail": "8/8 缺=[]"
+    },
+    {
+      "tag": "docs/01_problem_record.md 指紋達標（≥4/8）",
+      "pass": true,
+      "detail": "7/8 缺=['74/74']"
+    }
+  ],
+  "report": {
+    "01_problem_record.md": {
+      "path": "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o87_mode_1496_physics/01_problem_record.md",
+      "size": 32993,
+      "mtime": "17:25:12.068",
+      "ctime": "17:25:12.068",
+      "sha": "e4213ffd5b2b",
+      "snapshots": [
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/07145078/01_problem_record.md.1450B.fp6ad9b8a67624dcb5.20261217_133102",
+          "ts": "13:31:02",
+          "size": 1450,
+          "sha": "6ad9b8a67624",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 25
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/81594390/01_problem_record.md.15571B.fpd92a392ed67e3f76.20261217_133102",
+          "ts": "13:31:02",
+          "size": 15571,
+          "sha": "d92a392ed67e",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 266
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/79105104/01_problem_record.md.15574B.fp630530b02963d5ab.20261217_133158",
+          "ts": "13:31:58",
+          "size": 15574,
+          "sha": "630530b02963",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 266
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/68778284/01_problem_record.md.1450B.fpd2a70ae68fdb426d.20261217_133158",
+          "ts": "13:31:58",
+          "size": 1450,
+          "sha": "d2a70ae68fdb",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 25
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/98017136/01_problem_record.md.15574B.fpe21ee970100bbf3b.20261217_135036",
+          "ts": "13:50:36",
+          "size": 15574,
+          "sha": "e21ee970100b",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 266
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/33150734/01_problem_record.md.24559B.fpbcf33720a4f9997b.20261217_165337",
+          "ts": "16:53:37",
+          "size": 24559,
+          "sha": "bcf33720a4f9",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 376
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/33150734/01_problem_record.md.27322B.fp2885f8cf7e6ca843.20261217_170037",
+          "ts": "17:00:37",
+          "size": 27322,
+          "sha": "2885f8cf7e6c",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 415
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/33150734/01_problem_record.md.27322B.fpffa06f869c298086.20261217_170212",
+          "ts": "17:02:12",
+          "size": 27322,
+          "sha": "ffa06f869c29",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 415
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/33150734/01_problem_record.md.29717B.fp5dba8129c1f636a3.20261217_170930",
+          "ts": "17:09:30",
+          "size": 29717,
+          "sha": "5dba8129c1f6",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 448
+        }
+      ],
+      "n_snapshots": 9,
+      "latest_snapshot": {
+        "path": "/home/wsl/.hermes/backups/autosave/33150734/01_problem_record.md.29717B.fp5dba8129c1f636a3.20261217_170930",
+        "ts": "17:09:30",
+        "size": 29717,
+        "sha": "5dba8129c1f6",
+        "same_as_cur": false,
+        "scaffold": false,
+        "n": 448
+      },
+      "cur_matches_latest": false
+    },
+    "SESSION_START.md": {
+      "path": "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o87_mode_1496_physics/SESSION_START.md",
+      "size": 9231,
+      "mtime": "17:25:12.068",
+      "ctime": "17:25:12.068",
+      "sha": "6f40ecf76a12",
+      "snapshots": [
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/63428312/SESSION_START.md.1956B.fp96b8c1742545519b.20261217_133102",
+          "ts": "13:31:02",
+          "size": 1956,
+          "sha": "96b8c1742545",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 48
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/69733509/SESSION_START.md.1959B.fpa728a31c61a2f581.20261217_133158",
+          "ts": "13:31:58",
+          "size": 1959,
+          "sha": "a728a31c61a2",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 48
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/30546907/SESSION_START.md.1959B.fp157e259414a3b0f2.20261217_135036",
+          "ts": "13:50:36",
+          "size": 1959,
+          "sha": "157e259414a3",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 48
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/89576903/SESSION_START.md.4490B.fp5aff35b42256588b.20261217_135036",
+          "ts": "13:50:36",
+          "size": 4490,
+          "sha": "5aff35b42256",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 107
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/12484452/SESSION_START.md.4457B.fpf04bd6c20712e3ca.20261217_150030",
+          "ts": "15:00:30",
+          "size": 4457,
+          "sha": "f04bd6c20712",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 92
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/86964033/SESSION_START.md.6264B.fpfa2823f11879f2b8.20261217_170037",
+          "ts": "17:00:37",
+          "size": 6264,
+          "sha": "fa2823f11879",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 116
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/86964033/SESSION_START.md.7956B.fp4e12edfddd77959c.20261217_170930",
+          "ts": "17:09:30",
+          "size": 7956,
+          "sha": "4e12edfddd77",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 131
+        }
+      ],
+      "n_snapshots": 7,
+      "latest_snapshot": {
+        "path": "/home/wsl/.hermes/backups/autosave/86964033/SESSION_START.md.7956B.fp4e12edfddd77959c.20261217_170930",
+        "ts": "17:09:30",
+        "size": 7956,
+        "sha": "4e12edfddd77",
+        "same_as_cur": false,
+        "scaffold": false,
+        "n": 131
+      },
+      "cur_matches_latest": false
+    },
+    "README.md": {
+      "path": "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o87_mode_1496_physics/README.md",
+      "size": 3858,
+      "mtime": "17:02:12.139",
+      "ctime": "17:02:12.139",
+      "sha": "ad4eef9a791b",
+      "snapshots": [
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/95454828/README.md.3457B.fp32a079cb2f8745b5.20261217_133102",
+          "ts": "13:31:02",
+          "size": 3457,
+          "sha": "32a079cb2f87",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 60
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/95086885/README.md.3494B.fp8f9a03b7f41fc11f.20261217_133158",
+          "ts": "13:31:58",
+          "size": 3494,
+          "sha": "8f9a03b7f41f",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 60
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/86485789/README.md.3689B.fpf41e5f519c94a9d7.20261217_165337",
+          "ts": "16:53:37",
+          "size": 3689,
+          "sha": "f41e5f519c94",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 60
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/86485789/README.md.4085B.fp45db7f3d08a7ce79.20261217_170037",
+          "ts": "17:00:37",
+          "size": 4085,
+          "sha": "45db7f3d08a7",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 63
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/86485789/README.md.4085B.fp6e790efb7c0abf74.20261217_170212",
+          "ts": "17:02:12",
+          "size": 4085,
+          "sha": "6e790efb7c0a",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 63
+        }
+      ],
+      "n_snapshots": 5,
+      "latest_snapshot": {
+        "path": "/home/wsl/.hermes/backups/autosave/86485789/README.md.4085B.fp6e790efb7c0abf74.20261217_170212",
+        "ts": "17:02:12",
+        "size": 4085,
+        "sha": "6e790efb7c0a",
+        "same_as_cur": false,
+        "scaffold": false,
+        "n": 63
+      },
+      "cur_matches_latest": false
+    },
+    "final_result.md": {
+      "path": "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o87_mode_1496_physics/final_result.md",
+      "size": 5515,
+      "mtime": "17:00:37.600",
+      "ctime": "17:00:37.600",
+      "sha": "5d77f7054f13",
+      "snapshots": [
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/96734491/final_result.md.4350B.fp53d373ae8fe5462a.20261217_133102",
+          "ts": "13:31:02",
+          "size": 4350,
+          "sha": "53d373ae8fe5",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 86
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/00737717/final_result.md.6413B.fpc3d7e9b2535538c3.20261217_150030",
+          "ts": "15:00:30",
+          "size": 6413,
+          "sha": "c3d7e9b25355",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 111
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/79876256/final_result.md.5515B.fp09affe510aca2a80.20261217_170037",
+          "ts": "17:00:37",
+          "size": 5515,
+          "sha": "09affe510aca",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 94
+        }
+      ],
+      "n_snapshots": 3,
+      "latest_snapshot": {
+        "path": "/home/wsl/.hermes/backups/autosave/79876256/final_result.md.5515B.fp09affe510aca2a80.20261217_170037",
+        "ts": "17:00:37",
+        "size": 5515,
+        "sha": "09affe510aca",
+        "same_as_cur": false,
+        "scaffold": false,
+        "n": 94
+      },
+      "cur_matches_latest": false
+    },
+    "docs/01_problem_record.md": {
+      "path": "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o87_mode_1496_physics/docs/01_problem_record.md",
+      "size": 21715,
+      "mtime": "16:41:41.946",
+      "ctime": "16:41:41.946",
+      "sha": "c737cd15cb7a",
+      "snapshots": [
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/07145078/01_problem_record.md.1450B.fp6ad9b8a67624dcb5.20261217_133102",
+          "ts": "13:31:02",
+          "size": 1450,
+          "sha": "6ad9b8a67624",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 25
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/81594390/01_problem_record.md.15571B.fpd92a392ed67e3f76.20261217_133102",
+          "ts": "13:31:02",
+          "size": 15571,
+          "sha": "d92a392ed67e",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 266
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/79105104/01_problem_record.md.15574B.fp630530b02963d5ab.20261217_133158",
+          "ts": "13:31:58",
+          "size": 15574,
+          "sha": "630530b02963",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 266
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/68778284/01_problem_record.md.1450B.fpd2a70ae68fdb426d.20261217_133158",
+          "ts": "13:31:58",
+          "size": 1450,
+          "sha": "d2a70ae68fdb",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 25
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/98017136/01_problem_record.md.15574B.fpe21ee970100bbf3b.20261217_135036",
+          "ts": "13:50:36",
+          "size": 15574,
+          "sha": "e21ee970100b",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 266
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/33150734/01_problem_record.md.24559B.fpbcf33720a4f9997b.20261217_165337",
+          "ts": "16:53:37",
+          "size": 24559,
+          "sha": "bcf33720a4f9",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 376
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/33150734/01_problem_record.md.27322B.fp2885f8cf7e6ca843.20261217_170037",
+          "ts": "17:00:37",
+          "size": 27322,
+          "sha": "2885f8cf7e6c",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 415
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/33150734/01_problem_record.md.27322B.fpffa06f869c298086.20261217_170212",
+          "ts": "17:02:12",
+          "size": 27322,
+          "sha": "ffa06f869c29",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 415
+        },
+        {
+          "path": "/home/wsl/.hermes/backups/autosave/33150734/01_problem_record.md.29717B.fp5dba8129c1f636a3.20261217_170930",
+          "ts": "17:09:30",
+          "size": 29717,
+          "sha": "5dba8129c1f6",
+          "same_as_cur": false,
+          "scaffold": false,
+          "n": 448
+        }
+      ],
+      "n_snapshots": 9,
+      "latest_snapshot": {
+        "path": "/home/wsl/.hermes/backups/autosave/33150734/01_problem_record.md.29717B.fp5dba8129c1f636a3.20261217_170930",
+        "ts": "17:09:30",
+        "size": 29717,
+        "sha": "5dba8129c1f6",
+        "same_as_cur": false,
+        "scaffold": false,
+        "n": 448
+      },
+      "cur_matches_latest": false
+    }
+  },
+  "scaffold_batches": {}
+}

@@ -1,0 +1,77 @@
+========================================================================
+O87 05 — 複合譜審計（R2 張量積空轉）
+========================================================================
+
+[0] N_d=44  K_FULL=34  L=6.625  φ=1.61803398875
+  ✅ 0a K_FULL = 34 
+  ✅ 0b 格點數 = N_d × K_FULL = 1496 
+
+[Q1] 譜係否退化（1496 個乘積有幾多互異值）
+  ✅ Q1a γ 有 44 個 
+  ✅ Q1b μ 有 34 個 
+  ✅ Q1c γ_n 嚴格遞增 ⟹ 44 個互異 γ₁=0.005095770779  γ₄₄=4.0
+  ✅ Q1d γ 最小相對間距 ≫ 1e−50（可證互異） min_rel_gap=0.00127557
+  ✅ Q1e μ_m 嚴格遞減 ⟹ 34 個互異 μ₀=24.24058613  μ₃₃=3.075749686e-6
+  ✅ Q1f μ 最小相對間距 ≫ 1e−50 min_rel_gap=0.381966
+  ✅ Q1g 乘積總數 = 1496 
+    相鄰最小相對間距 = 0.001265061163
+    最密一對 = [((40, 7), (25, 6))]
+  ✅ Q1h 1496 個乘積**全部互異**（最小相對間距 ≫ 1e−50） min_rel_gap=0.0012650612
+  ✅ Q1i ⟹ 譜無塌縮: 1496 係忠實指標集, 非虛數維度 
+
+[Q2] Z₂ 對偶會否造碰撞：∃ (n,m,m') 使 γ_n·μ_m = γ_{44−n}·μ_{m'} ?
+  ✅ Q2a 恆等式 γ_n + γ_{44−n} = 4（n=1..43, 誤差 < 1e−55） max_err=6.223e-61
+  ✅ Q2b 88 = 2³·11 ⟹ disc(ℚ(ζ₈₈)) 質因子 ⊆ {2, 11} 
+  ✅ Q2c √5 需質數 5 ∉ {2, 11} ⟹ √5 ∉ ℚ(ζ₈₈) 
+  ✅ Q2d ⟹ φ = (1+√5)/2 ∉ ℚ(ζ₈₈) ⟹ φ^k ∉ ℚ(ζ₈₈) 對 k ≠ 0 （M9 已立：φ^x ∉ ℚ(ζ₈₈)）
+  ✅ Q2e tan²(πn/88) ∈ ℚ(ζ₈₈)⁺ 而 φ^(m−m') ∉ ℚ(ζ₈₈)（m≠m'）⟹ 無解 對偶方向碰撞被代數判死
+  ✅ Q2f 數值旁證: 原譜 vs 對偶譜最近相對距離 ≫ 1e−40（交集為空） min_cross_rel=0.61803399
+
+[Q3] 語料係否消費複合譜 λ_{n,m} = γ_n·μ_m（乘積）？
+    lambda_nm        命中  26 檔
+        · open_problems_fresh/o77_occam_deep/docs/03_h1h5_integration.md
+        · open_problems_fresh/o163_dm_identity/docs/29_kchain_coupling.md
+        · open_problems_fresh/o72_kchain_ktree_reality/docs/01_definition.md
+        · open_problems_fresh/o72_kchain_ktree_reality/docs/04_occam_table.md
+    gamma_times_mu   命中  28 檔
+        · open_problems_fresh/o77_occam_deep/docs/03_h1h5_integration.md
+        · open_problems_fresh/o163_dm_identity/docs/29_kchain_coupling.md
+        · open_problems_fresh/o221_low_energy_continuum/docs/02_gr_qm_reduction.md
+        · open_problems_fresh/o188_lattice_quantum_gravity/01_problem_record.md
+    mu_m_only        命中 125 檔
+        · open_problems_fresh/o77_occam_deep/docs/03_h1h5_integration.md
+        · open_problems_fresh/o222_qm_evaluation_semantics/docs/01_wfield_qm_inventory.md
+        · open_problems_fresh/o222_qm_evaluation_semantics/docs/frozen/01_wfield_qm_inventory.md
+        · open_problems_fresh/o247_natural_contamination_ladder/docs/03_ktree_transition_attack.md
+    K_tree_tensor    命中 169 檔
+        · open_problems_fresh/o206_per_mode_frequency/RESULT.md
+        · open_problems_fresh/o206_per_mode_frequency/docs/11_mapping_layer.md
+        · open_problems_fresh/o206_per_mode_frequency/docs/19_second_beat.md
+        · open_problems_fresh/o88_anomaly_fermion_rep/final_result.md
+  ✅ Q3a 存在消費型檔（H0「零消費」**已否證**；見 06 逐條查證） λ_{n,m} 命中 26 檔
+  ✅ Q3b 存在 γ_n·μ_m 乘積用法（H0 **已否證**） γ_n·μ_m 命中 28 檔
+  ✅ Q3c ⊗ 記法有出現（張量積定義存在）⟹ 對照組非零 169 檔
+
+========================================================================
+判決（R2）
+========================================================================
+
+  Q1 譜無退化: 1496 個 λ_{n,m} 全部互異（最小相對間距 0.00126506）
+     ⟹ 「空轉」**唔係**由譜塌縮造成。1496 係忠實 (n,m) 指標集。
+  Q2 對偶無碰撞: γ_n + γ_{44−n} = 4 精確, 但 γ_n·μ_m = γ_{44−n}·μ_{m'} 需
+     tan²(πn/88) = φ^(m−m'), 而 √5 ∉ ℚ(ζ₈₈)（disc 質因子 ⊂ {2,11}）⟹ 代數判死。
+     數值旁證: 原譜 vs 對偶譜最近相對距離 0.618 ≫ 1e−40。
+  Q3 語料消費: **H0「本 O 以外零檔消費乘積」已否證** ——
+     λ_{n,m} 命中 26 檔、γ_n·μ_m 命中 28 檔；
+     ⊗ 定義記法 169 檔。逐條分類與關鍵消費者見 scripts/06。
+
+  ⟹ R2 判: 「張量積空轉」**不能**簡單宣稱「從未被使用」（H0 錯）。
+     正確結論 = 三層（見 scripts/06/07 + docs/04）：
+       (i)  譜無退化（Q1/Q2 成立，1496 全互異、對偶無碰撞）
+       (ii) 譜**有**消費者，但全部係**否定性**用途（O123 譜全實 ⟹ 無相位；
+            O188 原始乘積 0 命中、值域不可比）
+       (iii) 空轉機制 = μ_m 係**尺度階梯**非譜（跨 φ^33 ≈ 10^6.9 數量級）
+  ⟹ 對主判詞無影響: 1496 = dim(K_chain ⊗ K_tree) 仍成立；
+     17 之索引 artifact 判定不變。
+
+判：複合譜審計 ⟹ 20/20 PASS

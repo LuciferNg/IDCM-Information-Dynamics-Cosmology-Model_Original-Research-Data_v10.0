@@ -1,0 +1,380 @@
+{
+  "layer": "L3_doc_crosscheck",
+  "note": "\u552f\u8b80 docs\uff1b\u671f\u671b\u503c\u53ea\u4f86\u81ea L2 key_values_float",
+  "claims_total": 36,
+  "claims_pass": 36,
+  "rows": [
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "\u03b3\u2081 = 4sin\u00b2(\u03c0/88) = ",
+      "key": "gamma_1",
+      "got": 0.0050957708,
+      "exp": 0.005095770779492918,
+      "tol": 1e-08,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "final_result.md",
+      "anchor": "\u03b3\u2081 = 4sin\u00b2(\u03c0/88) = ",
+      "key": "gamma_1",
+      "got": 0.0050957708,
+      "exp": 0.005095770779492918,
+      "tol": 1e-08,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "M_GUT = M_Planck\u00d7\u03b3\u2081 = ",
+      "key": "M_GUT",
+      "got": 6.2214e+16,
+      "exp": 6.221426544682902e+16,
+      "tol": 1e-05,
+      "ok": true,
+      "why": "sci\u00d710\u207f"
+    },
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "M_PS = \u00d7\u03b3\u2081\u00b2 = ",
+      "key": "M_PS",
+      "got": 317030000000000.0,
+      "exp": 317029635931567.25,
+      "tol": 1e-05,
+      "ok": true,
+      "why": "sci\u00d710\u207f"
+    },
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "M_R = \u00d7\u03b3\u2081\u00b3 = ",
+      "key": "M_R",
+      "got": 1615500000000.0,
+      "exp": 1615510355013.3582,
+      "tol": 1e-05,
+      "ok": true,
+      "why": "sci\u00d710\u207f"
+    },
+    {
+      "doc": "final_result.md",
+      "anchor": "M_Planck\u00d7\u03b3\u2081 = ",
+      "key": "M_GUT",
+      "got": 6.2214e+16,
+      "exp": 6.221426544682902e+16,
+      "tol": 1e-05,
+      "ok": true,
+      "why": "sciE"
+    },
+    {
+      "doc": "final_result.md",
+      "anchor": "\u00d7\u03b3\u2081\u00b2 = ",
+      "key": "M_PS",
+      "got": 317030000000000.0,
+      "exp": 317029635931567.25,
+      "tol": 1e-05,
+      "ok": true,
+      "why": "sciE"
+    },
+    {
+      "doc": "final_result.md",
+      "anchor": "\u00d7\u03b3\u2081\u00b3 = ",
+      "key": "M_R",
+      "got": 1615500000000.0,
+      "exp": 1615510355013.3582,
+      "tol": 1e-05,
+      "ok": true,
+      "why": "sciE"
+    },
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "`M_Pl \u00d7 \u03b3\u2081\u2078 \u00d7 N_d`\uff08\u672c\u8a18\u9304\uff09| ",
+      "key": "M_EW_gamma_formula",
+      "got": 244.2372,
+      "exp": 244.23721725998487,
+      "tol": 1e-06,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "`\u221a\u03bb_max \u00d7 M\u2080 \u00d7 88 \u00d7 14`\uff08O59 \u65e2\u6709\uff09| ",
+      "key": "O59_v_geom",
+      "got": 246.8244,
+      "exp": 246.82444016192747,
+      "tol": 1e-06,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "final_result.md",
+      "anchor": "M_Planck\u00d7\u03b3\u2081\u2078\u00d7N_d = ",
+      "key": "M_EW_gamma_formula",
+      "got": 244.2372,
+      "exp": 244.23721725998487,
+      "tol": 1e-06,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "\u5c0d\u771f v_SM=246.2196\uff0c\u03b3\u2081 \u5f0f\u504f\u5dee **",
+      "key": "M_EW_dev_vs_vSM_pct",
+      "got": 0.805,
+      "exp": 0.8051279183359626,
+      "tol": 0.005,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "O59 \u65e2\u6709\u5f0f **",
+      "key": "O59_dev_vs_vSM_pct",
+      "got": 0.2457,
+      "exp": 0.24565069634077116,
+      "tol": 0.005,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "final_result.md",
+      "anchor": "\u504f\u5dee **",
+      "key": "M_EW_dev_vs_vSM_pct",
+      "got": 0.805,
+      "exp": 0.8051279183359626,
+      "tol": 0.005,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "final_result.md",
+      "anchor": "\uff08dev ",
+      "key": "O59_dev_vs_vSM_pct",
+      "got": 0.2457,
+      "exp": 0.24565069634077116,
+      "tol": 0.005,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "\u03b3\u2081 \u5f0f\u52a3 ",
+      "key": "EW_ratio_inverse",
+      "got": 3.28,
+      "exp": 3.2775315939633014,
+      "tol": 0.005,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "final_result.md",
+      "anchor": "\u03b3\u2081 \u5f0f\u52a3 ",
+      "key": "EW_ratio_inverse",
+      "got": 3.28,
+      "exp": 3.2775315939633014,
+      "tol": 0.005,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "IDCM \u5be6\u6e2c g\u2083/g\u2082=",
+      "key": "g3_over_g2_O85",
+      "got": 1.88191,
+      "exp": 1.8819108037029173,
+      "tol": 1e-05,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "`\u03b1\u2083\u207b\u00b9/\u03b1\u2082\u207b\u00b9 = ",
+      "key": "required_embedding_index",
+      "got": 0.28236,
+      "exp": 0.2823591911,
+      "tol": 0.0001,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "| O89 \u66fe\u7528\uff08PDG \u56db\u6368\u4e94\u5165\uff09| 8.44 | 29.57 | ",
+      "key": "g3_over_g2_PDG",
+      "got": 1.871778,
+      "exp": 1.8717784330335865,
+      "tol": 1e-05,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "final_result.md",
+      "anchor": "\uff1b\u5be6\u6e2c `g\u2083/g\u2082 = ",
+      "key": "g3_over_g2_O85",
+      "got": 1.88191,
+      "exp": 1.8819108037029173,
+      "tol": 1e-05,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "final_result.md",
+      "anchor": "\uff08O85 \u5b58\u503c\uff09/ `",
+      "key": "g3_over_g2_PDG",
+      "got": 1.87178,
+      "exp": 1.8717784330335865,
+      "tol": 1e-05,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "final_result.md",
+      "anchor": "`\u03b1\u2083\u207b\u00b9/\u03b1\u2082\u207b\u00b9 = ",
+      "key": "required_embedding_index",
+      "got": 0.28236,
+      "exp": 0.2823591911,
+      "tol": 0.0001,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "\u9996\u6b65\u6bd4 = \u03bb\u2083/\u03bb\u2081 = ",
+      "key": "lambda_first_step_ratio",
+      "got": 8.969,
+      "exp": 8.969451342202879,
+      "tol": 0.0005,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "| 13 | 0.801445 | **",
+      "key": "lambda_span_13_over_1",
+      "got": 157.276,
+      "exp": 157.27643602074627,
+      "tol": 0.0001,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "final_result.md",
+      "anchor": "\u9996\u6b65\u6bd4 ",
+      "key": "lambda_first_step_ratio",
+      "got": 8.969,
+      "exp": 8.969451342202879,
+      "tol": 0.0005,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "\u03b3\u2081/\u03c6\u207b\u00b9\u2076 = ",
+      "key": "gamma1_over_phi_inv16",
+      "got": 11.25,
+      "exp": 11.24636380142749,
+      "tol": 0.005,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "`\u03c6\u207b\u00b9\u2076/\u03b3\u2081\u00b2 = ",
+      "key": "phi_inv16_over_gamma1_sq",
+      "got": 17.4493,
+      "exp": 17.449299131305807,
+      "tol": 1e-06,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "final_result.md",
+      "anchor": "`\u03b3\u2081/\u03c6\u207b\u00b9\u2076 = ",
+      "key": "gamma1_over_phi_inv16",
+      "got": 11.2464,
+      "exp": 11.24636380142749,
+      "tol": 1e-05,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "\u5c0d **v_SM = ",
+      "key": "v_SM",
+      "got": 246.2196,
+      "exp": 246.2196,
+      "tol": 1e-09,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "final_result.md",
+      "anchor": "\uff08\u5c0d v_SM=",
+      "key": "v_SM",
+      "got": 246.2196,
+      "exp": 246.2196,
+      "tol": 1e-09,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "**\u5168 ",
+      "key": "n_partitions",
+      "got": 77.0,
+      "exp": 77,
+      "tol": 0.0,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "final_result.md",
+      "anchor": "\u5168 ",
+      "key": "n_partitions",
+      "got": 77.0,
+      "exp": 77,
+      "tol": 0.0,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "\u27f9 \u9996\u6b65\u4e0d\u53ef\u80fd\uff0c\u5dee ",
+      "key": "rank_gap_tensor",
+      "got": 6.0,
+      "exp": 6,
+      "tol": 0.0,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "docs/03_upstream_downgrade.md",
+      "anchor": "\u9010\u7d1a\u7aae\u8209 3\u00d77 = ",
+      "key": "n_combo_gamma_lambda",
+      "got": 21.0,
+      "exp": 21,
+      "tol": 0.0,
+      "ok": true,
+      "why": "plain"
+    },
+    {
+      "doc": "final_result.md",
+      "anchor": "3\u00d77 = ",
+      "key": "n_combo_gamma_lambda",
+      "got": 21.0,
+      "exp": 21,
+      "tol": 0.0,
+      "ok": true,
+      "why": "plain"
+    }
+  ],
+  "docs_on_disk": [
+    "README.md",
+    "SESSION_START.md",
+    "docs/01_gamma_cascade_closure.md",
+    "docs/01_problem_record.md",
+    "docs/02_gauge_coupling_closure.md",
+    "docs/03_upstream_downgrade.md",
+    "final_result.md"
+  ],
+  "docs_not_in_coverage": [],
+  "claimed_but_missing": [],
+  "anchor_kind": "prefix-before-number\uff08\u7981\u9328\u8868\u683c\u55ae\u5143\u683c\uff09"
+}

@@ -1,0 +1,310 @@
+{
+  "layer": "audit",
+  "l1": [
+    {
+      "script": "01_lattice_laplacian_check.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "9fc09037149bef2d"
+    },
+    {
+      "script": "02_definition_verify.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "117ef874c1a32cf3"
+    },
+    {
+      "script": "03_self_refutation.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "c02d7dcd81cb0a6c"
+    },
+    {
+      "script": "04_look_elsewhere.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "aa5fe545f0ee2a46"
+    },
+    {
+      "script": "05_ktree_self_refutation.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "44f38eaeb68f4019"
+    },
+    {
+      "script": "06_h0_self_refutation.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "196ed4fa53038d4a"
+    },
+    {
+      "script": "07_survivor_h0_audit.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "b92dffbc428c1632"
+    },
+    {
+      "script": "08_44_origin_check.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "660f14041472592a"
+    },
+    {
+      "script": "09_full_verification.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "5cfae3e9d11adc22"
+    },
+    {
+      "script": "10_docs_content_check.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "9bf7114a2929925e"
+    },
+    {
+      "script": "11_phi_44_link.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "da76cb7d5911f1d6"
+    },
+    {
+      "script": "12_44_uniqueness.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "92461187b7db76cb"
+    },
+    {
+      "script": "13_H2_language_connection.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "37e28762c1462dc4"
+    },
+    {
+      "script": "14_H3_44_index.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "d239d55775fbda2a"
+    },
+    {
+      "script": "15_H3_33_44_same_origin.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "14233be129c3afa9"
+    },
+    {
+      "script": "16_H4_L_pslq.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "30e41892af599630"
+    },
+    {
+      "script": "17_H5_1496.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "19766f6bb47e57ca"
+    },
+    {
+      "script": "18_field_theorist_audit.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "c4ed8f28638c1523"
+    },
+    {
+      "script": "19_field_theorist_verify.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "27cf30a3c8ae9124"
+    },
+    {
+      "script": "22_final_verification.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": "讀他 O 閉合狀態（並行改動）；只核 rc=0",
+      "stdout_sha": "aa5fdd26d289af56"
+    },
+    {
+      "script": "23_o87_mu_adjudication.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "0586fc74985100be"
+    },
+    {
+      "script": "24_o169_correction_reverify.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "0d04c9a9e01ff19d"
+    },
+    {
+      "script": "26_doc_number_registry.py",
+      "identical": true,
+      "rc": [
+        0,
+        0
+      ],
+      "external_dependency": null,
+      "stdout_sha": "81b4524580734dc0"
+    }
+  ],
+  "l1_pass": 23,
+  "l1_total": 23,
+  "gates": [
+    {
+      "id": "A1 每支腳本有 run log（data/run_logs/）",
+      "ok": true,
+      "detail": "齊 23 支"
+    },
+    {
+      "id": "A2 每支腳本有 PASS 行或有具名例外",
+      "ok": true,
+      "detail": "有 PASS 8 支｜具名例外 15 支｜缺 []"
+    },
+    {
+      "id": "A3 docs 4+ 位小數可追溯（data/*.json + run_logs，rel tol 5e-4）",
+      "ok": true,
+      "detail": "未追溯 0 個｜池 494 個數值"
+    },
+    {
+      "id": "A4 四件套狀態一致（活文檔 head=🟢；歷史檔有現行指針塊）",
+      "ok": true,
+      "detail": "head states = {'01_problem_record.md': '🟢', 'README.md': '🟢', 'SESSION_START.md': '🟢', 'final_result.md': '🟢'}；歷史檔指針塊 = True"
+    },
+    {
+      "id": "A5 README ↔ docs 雙向（dangling=0 且未被表列=0）",
+      "ok": true,
+      "detail": "README 引用 21｜docs 實存 22｜dangling=[]｜未表列=[]"
+    },
+    {
+      "id": "A6 本目錄內路徑引用無斷鏈（跨記錄按前綴/前文判別，自身輸出例外）",
+      "ok": true,
+      "detail": "0 斷鏈"
+    },
+    {
+      "id": "A7 已作廢值無未標註殘留（豁免計數可見）",
+      "ok": true,
+      "detail": "0 未標註｜豁免 20"
+    },
+    {
+      "id": "A8 data/*.json 全部可 load（防截斷）",
+      "ok": true,
+      "detail": "全部 OK"
+    },
+    {
+      "id": "A9 水位現算（scripts 24 / docs 22 / data ≥2）",
+      "ok": true,
+      "detail": "scripts=24｜docs=22｜data=4"
+    }
+  ],
+  "n_pass": 9,
+  "n_total": 9,
+  "pass": 9,
+  "fail": 0,
+  "counts": {
+    "scripts": 24,
+    "docs": 22,
+    "data_json": 4
+  },
+  "exceptions": [
+    "01_lattice_laplacian_check.py",
+    "03_self_refutation.py",
+    "04_look_elsewhere.py",
+    "05_ktree_self_refutation.py",
+    "06_h0_self_refutation.py",
+    "07_survivor_h0_audit.py",
+    "08_44_origin_check.py",
+    "11_phi_44_link.py",
+    "12_44_uniqueness.py",
+    "13_H2_language_connection.py",
+    "14_H3_44_index.py",
+    "15_H3_33_44_same_origin.py",
+    "16_H4_L_pslq.py",
+    "17_H5_1496.py",
+    "18_field_theorist_audit.py"
+  ]
+}

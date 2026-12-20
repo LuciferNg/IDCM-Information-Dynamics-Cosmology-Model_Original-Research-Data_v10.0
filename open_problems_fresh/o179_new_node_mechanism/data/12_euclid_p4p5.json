@@ -1,0 +1,27 @@
+{
+  "P4": {
+    "verdict": "⚫ VOID (coverage 不足 — 冇節點 5° 外對照)",
+    "dist_max_34": 1.8379980926171322,
+    "dist_max_58": 0.3912301126353125
+  },
+  "P5": {
+    "verdict": "🔴 FAIL",
+    "colour_cut_q10": -0.5673072632545342,
+    "rho_red": 1.5607204783814845,
+    "prediction": 0.673,
+    "n34_area": 0.730693637407964,
+    "n58_area": 0.05983245712931169
+  },
+  "checks": [
+    {
+      "name": "P4: coverage extent 檢查完成",
+      "pass": true,
+      "detail": "⚫ VOID (coverage 不足 — 冇節點 5° 外對照)"
+    },
+    {
+      "name": "P5 必要條件: 每節點 N_red >= 50",
+      "pass": true,
+      "detail": "24130/1266"
+    }
+  ]
+}

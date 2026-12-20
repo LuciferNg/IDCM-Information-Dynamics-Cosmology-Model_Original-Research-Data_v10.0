@@ -1,0 +1,42 @@
+/home/wsl/.local/lib/python3.13/site-packages/cytools/config.py:151: UserWarning: 
+**************************************************************
+Warning: You have enabled experimental features of CYTools.
+Some of these features may be broken or not fully tested,
+and they may undergo significant changes in future versions.
+**************************************************************
+
+  warnings.warn(
+========================================================================
+O62 九期 52: all_36_98.poly 解析
+========================================================================
+[1] 解析結果
+  總 polytopes: 100
+  頂點數分佈: {6: 2, 7: 8, 8: 16, 9: 69, 10: 5}
+
+[2] 6 頂點 polytopes: 2
+  ✅ 有 6 頂點 (2)
+
+[3] 第一個 (canonical):
+  頂點數: 6
+    [1, 0, 0, 0]
+    [-15, -10, -4, 0]
+    [0, 0, 1, 0]
+    [1, 2, 0, 0]
+    [-47, -30, -12, -4]
+    [0, 0, 0, 1]
+
+[4] 6 頂點對照
+  P0: vertices=6, 同 canonical 相同? True
+  P1: vertices=6, 同 canonical 相同? False
+
+[5] cytools 檢查非 canonical 6 頂點
+  P1: h11=36, h12=98, 點數=53, dual點數=80
+
+  Canonical: h11=36, h12=98, 點數=48, dual點數=85
+
+========================================================================
+九期 52 總結:
+========================================================================
+
+Passed: 1, Failed: 0
+🎉 九期 52 完成!

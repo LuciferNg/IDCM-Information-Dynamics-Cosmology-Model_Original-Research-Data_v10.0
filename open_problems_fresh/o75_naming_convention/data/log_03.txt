@@ -1,0 +1,40 @@
+==============================================================================
+O75 — audit-verify 全鏈一致性審計
+==============================================================================
+
+--- L1 基建: scripts / data / log 齊全 ---
+  正典腳本 (不含本審計器): 3 支
+    · 01_verify_candidate_numbers.py
+    · 02_verify_o163_symbols.py
+    · 04_verify_o78_rename.py
+[PASS] 正典腳本 ≥ 1 — 3 支
+[PASS] 每支腳本有 data/<stem>.json (stem 逐字相同) — 全部齊
+[PASS] 每支腳本有 data/log_NN.txt — 全部齊
+[PASS] 每支 log 非空 (< 20 chars 視為空) — 全部非空
+[PASS] json 與 log 之 PASS/FAIL 計數一致 — 全部一致
+
+--- L2 數字溯源: docs/四件套 引用數字 vs data 池 ---
+  活躍文檔 8 份; 作廢檔 1 份 (排除出掃描)
+    排除 (作廢): docs/01_problem_record.md
+  掃描文檔: 8 份; data 數字 pool: 89 個
+[PASS] 文檔數字全部可溯源 (字串前綴 或 數值容差 ≤5e-5) — 全部命中 (容差層命中 2)
+
+--- L3 符號紀律 (O163 撞名禁區 + 鏈標籤鐵律) ---
+[PASS] 無撞名禁區誤用 (N_c=3 / N_d⁺=46 / N_d⁻=42 不被搶) — 零誤用
+[PASS] 無裸 Σγ (必帶 ⟨88⟩/⟨176⟩ 鏈標籤) — 零裸用
+[PASS] O78 命名紀律: re-label 短語須伴 O78/因果視界 指針 — 全部有指針
+
+--- L4 四件套 (problem_record / SESSION_START / README / final_result) ---
+[PASS] 四件套存在且非空: 01_problem_record.md — 11269 bytes
+    01_problem_record.md: 11269 bytes
+[PASS] 四件套存在且非空: SESSION_START.md — 3318 bytes
+    SESSION_START.md: 3318 bytes
+[PASS] 四件套存在且非空: README.md — 3658 bytes
+    README.md: 3658 bytes
+[PASS] 四件套存在且非空: final_result.md — 12219 bytes
+    final_result.md: 12219 bytes
+  狀態 emoji: {'01_problem_record.md': '🟡', 'SESSION_START.md': '🟡', 'README.md': '🟡', 'final_result.md': '🟡'}
+[PASS] 四件套狀態 emoji 一致 — 一致 (['🟡'])
+[PASS] docs/01_problem_record.md 已標作廢/已併入 (禁雙檔並存) — 已標記
+
+合計 15 檢查: PASS 15 / FAIL 0

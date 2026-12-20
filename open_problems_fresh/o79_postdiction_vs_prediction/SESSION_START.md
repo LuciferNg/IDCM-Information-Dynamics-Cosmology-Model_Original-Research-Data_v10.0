@@ -1,8 +1,8 @@
 # O79 — SESSION START
 
-> **Session**: 2026-08-25 起 (由 O72 H9 移交)｜**最後收尾**: 2026-12-17
+> **Session**: 2026-08-25 起 (由 O72 H9 移交)｜**前輪收尾**: 2026-12-17｜**本輪審計**: 2026-12-19
 > **狀態**: 🟡 **部分閉合** — 預言性分類已閉合；A1 待上游 O11 重算
-> **register**: `state=closed verdict=closed`（待承接 0，inbound handoff 0）
+> **register**: `state=partial verdict=partial`（待承接 0，inbound handoff 0；已派 2 條）
 
 ---
 
@@ -13,7 +13,7 @@ IDCM 全部閉合條目之預言性審計：逐條判定「閉合前已有書面
 
 判別框架：`A` TRUE blind 已確認｜`B` 真預言等數據｜`C` post→已轉可證偽｜`D` 純 post｜`E` 預言已撤銷。
 
-## 現行狀態快照 (2026-12-17)
+## 現行狀態快照 (2026-12-17 重算 · 2026-12-19 覆核無變)
 
 ```
 21 條目分類:  A 3 ｜ B 5 ｜ C 7 ｜ D 2 ｜ E 1 (B6 撤銷) ｜ 待重算 1 (A1)
@@ -30,7 +30,7 @@ O73 七預言:
   P2 NGC 4258 v_pec        🟡 定義衝突 (M25 262 vs 預言 130 km/s)
 ```
 
-## ★ 本輪 (2026-12-17) 核心發現
+## ★ 2026-12-17 核心發現（上游漂移重算）
 
 ```
 O169 (2026-09-15) 證偽舊伸長律 E = 1+2φ⁻¹ℓ (DESI DR2 D_M×6 排除 4.88σ)，
@@ -57,14 +57,37 @@ O79 以現行律 E = ℓ + 1.11911398 獨立重算 (scripts/04, mpmath dps=50):
 ## 已派 handoff
 
 - **O79 → O11**：Mendeleev 測試用已證偽律；A1/B1 之 χ²(5)=1.00/dof 須以現行律重算 (4.356/dof)；NGC 4258 於兩律下皆 >16σ，排除理由須重論證
-- **O79 → O76**：`docs/01_problem_record.md` 仍為未註記舊模板，與同 O `docs/02 §2` 聲稱之註記版不符（遷移中遺失或從未落檔）
+- **O79 → O76**：`docs/01_problem_record.md` 之註記狀態（派出時為未註記舊模板）；**2026-12-19 覆核：O76 docs/01 已於 2026-12-17 13:52 更新為 4844 B，載「核心閉合」×3 與 Pantheon χ² 2006 → 該 handoff 之故障描述已失效，保留作時序記錄，O76 端可自行關閉**
+
+## 本輪審計 (2026-12-19)
+
+### A. E: 2026-12-05 備份比對（唯讀，零寫入 E:）
+
+```
+E: 樹頂 mtime = 2026-12-06 02:40:06
+E: 10 個檔案，全部存在於正典版；正典另多 10 個檔 (final_result / README /
+   scripts/04-06 / data/04-07) —— E: 從未有過，非遺失
+逐行包含性: docs/01_problem_record.md 0 缺行
+            docs/01_closure_record.md 0 缺行 (append-only 紀律成立)
+            01_problem_record.md 缺 2 行 (狀態行 🟢→🟡、標題「關鍵結果」→ 歷史節) —— 屬刻意取代
+scripts/02 與 E: 逐 byte 完全相同；scripts/01、03 之差異全部為修正
+  (mtime→content_date、O73 docs/03→13、硬編檔檢→動態 glob)、實質檢查 4/4 保留
+★ E: SESSION_START.md sha256 = 198ce23d… = 2026-12-17 由 cache 追回之原文
+  ⟹ 追回版獲獨立備份 byte-exact 證實
+```
+
+### B. 四件套污染審計（`scripts/06`）
+
+揪出並修復 4 缺陷：①`01_problem_record.md` 狀態行 🟢 與 register `partial` 矛盾；②README/final_result 漏引 KT5；
+③舊分類缺「已作廢·禁引用」護欄；④`final_result.md` 關鍵公式違 RESULT_TEMPLATE 規則 3（版本對照）。
+備份缺口已補：pre-patch 備份 7 條（含 E: 證實之原文追回檔）。
 
 ## 驗證 (可重跑)
 
 ```bash
 cd open_problems_fresh/o79_postdiction_vs_prediction
 for s in scripts/0*.py; do /usr/bin/python3 "$s"; done
-# 01 33/33 · 02 13/13 · 03 67/67 · 04 40/40 = 153/153 PASS  (05/06 審計支另計)
+# 01 33/33 · 02 13/13 · 03 68/68 · 04 40/40 = 154/154 PASS  (05/06 審計支另計)
 ```
 
 ## 相關資源

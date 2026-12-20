@@ -1,0 +1,56 @@
+{
+  "script": "10_r6_selection_proxies.py",
+  "source": "de la Vega+2025 JADES (data/raw/dlv.txt)",
+  "N": 2282,
+  "baseline_rho": -0.8044752824656951,
+  "p1_z_flat": -0.804742679759384,
+  "p2_high_mass": {
+    "N": 347,
+    "rho": -0.7534509468958279
+  },
+  "p3_lowmass_cut": {
+    "N": 1822,
+    "rho": -0.8005465377755825
+  },
+  "p4_equal_N_resample": {
+    "nmin": 122,
+    "mean_rho": -0.8106960317180836,
+    "sd_rho": 0.006842207273552764,
+    "draws": 500
+  },
+  "checks": [
+    {
+      "name": "C1 N=2,282",
+      "pass": true,
+      "detail": "N=2282"
+    },
+    {
+      "name": "C2 z-flat weighted rho < -0.5",
+      "pass": true,
+      "detail": "rho=-0.8047"
+    },
+    {
+      "name": "C3 high-mass N>=300 且 rho < -0.5",
+      "pass": true,
+      "detail": "N=347, rho=-0.7535"
+    },
+    {
+      "name": "C4 20% cut N>=1500 且 rho < -0.5",
+      "pass": true,
+      "detail": "N=1822, rho=-0.8005"
+    },
+    {
+      "name": "C5 equal-N mean rho < -0.5 且 sd < 0.05",
+      "pass": true,
+      "detail": "mean=-0.8107, sd=0.0068"
+    },
+    {
+      "name": "C6 所有 proxy 與 baseline 差 <= 0.15",
+      "pass": true,
+      "detail": "max_diff=0.0510"
+    }
+  ],
+  "n_pass": 6,
+  "n_fail": 0,
+  "n_total": 6
+}

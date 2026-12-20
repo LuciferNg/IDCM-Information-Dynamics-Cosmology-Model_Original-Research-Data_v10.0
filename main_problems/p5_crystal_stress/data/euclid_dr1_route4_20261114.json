@@ -1,0 +1,58 @@
+{
+  "p5_euclid_dr1_route4_20261114": {
+    "release": {
+      "date": "2026-11-12",
+      "area_deg2": 1900,
+      "galaxies": "~900M",
+      "source": "ESA/COSMOS DR1 page + IRSA DR1 overview"
+    },
+    "rows": {
+      "DR1-Foundation (2026-11-12)": {
+        "area_deg2": 1900,
+        "sky_fraction": 0.0461,
+        "expected_nodes_in_footprint": 2.76,
+        "p_zero_nodes": 0.063,
+        "cap_4_5deg_area_deg2": 63.6,
+        "galaxies_per_node_cap": 30119000.0,
+        "poisson_rel_err_per_node": 0.000182,
+        "n_galaxies_needed_for_2_7pct_5sigma": 34293,
+        "per_node_test_feasible": true
+      },
+      "DR1 Complete (2027-06-16, 預計)": {
+        "area_deg2": 1900,
+        "sky_fraction": 0.0461,
+        "expected_nodes_in_footprint": 2.76,
+        "p_zero_nodes": 0.063,
+        "cap_4_5deg_area_deg2": 63.6,
+        "galaxies_per_node_cap": 30119000.0,
+        "poisson_rel_err_per_node": 0.000182,
+        "n_galaxies_needed_for_2_7pct_5sigma": 34293,
+        "per_node_test_feasible": true
+      },
+      "DR4 wide (2029+, 預計)": {
+        "area_deg2": 14000,
+        "sky_fraction": 0.3394,
+        "expected_nodes_in_footprint": 20.36,
+        "p_zero_nodes": 0.0,
+        "cap_4_5deg_area_deg2": 63.6,
+        "galaxies_per_node_cap": 29975576.0,
+        "poisson_rel_err_per_node": 0.000183,
+        "n_galaxies_needed_for_2_7pct_5sigma": 34293,
+        "per_node_test_feasible": true
+      }
+    },
+    "verdict": {
+      "all_nodes_claim_testable_DR1": false,
+      "reason_all_nodes": "60 節點聲稱需覆蓋全部節點；DR1 4.61% 天空 → 期望 2.76 個 (P(0)=6.3%)",
+      "per_node_pilot_possible": true,
+      "per_node_condition": "需至少一節點落入 footprint (P=93.7%) 且目錄可查",
+      "access_status_20261112": {
+        "irsa_tap_tables_present": true,
+        "sync_top2_timeout_s": 120,
+        "async_job": "28281902 → EXECUTING >2min, aborted",
+        "notes": "IRSA DR1 頁面: catalogs 正 incremental 加入 (coming weeks); 首日不宜依賴"
+      },
+      "recommendation": "路線 4 里程碑改為 DR4 (14,000 deg², ~20 節點) / DR1 Complete 高階 clustering 產品; DR1-F 只做單節點 pilot (等目錄載入)"
+    }
+  }
+}

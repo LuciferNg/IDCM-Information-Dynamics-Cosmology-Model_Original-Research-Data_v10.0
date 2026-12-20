@@ -1,0 +1,17 @@
+{
+  "test": "O62 十二期 74: A6 h11 第一性原理",
+  "B": 4,
+  "F8": 21,
+  "N_gen": 3,
+  "l_Delta": 42,
+  "Sigma_int": 2,
+  "h11": 36,
+  "h21": 98,
+  "identity_F8_repunit": true,
+  "identity_Ngen2": true,
+  "derivation": "h11 = 2F8 − B − 2 = 2(B²+B+1) − B − 2 = 2B² + B = B(2B+1) = B·N_gen²",
+  "P_hat_rows": 134,
+  "chi": -124,
+  "passed": 20,
+  "failed": 0
+}

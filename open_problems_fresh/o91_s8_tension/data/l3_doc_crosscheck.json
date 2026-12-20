@@ -1,0 +1,294 @@
+{
+  "E1 L2 有 _derived 且非空": {
+    "pass": true,
+    "detail": "n=74"
+  },
+  "C.b_spec (docs/06 §1)": {
+    "pass": true,
+    "detail": "L2 1.119114 ↔ 文檔 1.119114（rel 3.9e-14）"
+  },
+  "C.b_spec (docs/06 §2.1 C3/C4)": {
+    "pass": true,
+    "detail": "L2 1.119114 ↔ 文檔 1.119114（rel 0.0e+00）"
+  },
+  "C.b_spec (final_result 公式)": {
+    "pass": true,
+    "detail": "L2 1.119114 ↔ 文檔 1.119114（rel 3.9e-14）"
+  },
+  "C.b_spec (README 公式)": {
+    "pass": true,
+    "detail": "L2 1.119114 ↔ 文檔 1.119114（rel 3.9e-14）"
+  },
+  "C.χ²_IDCM 1989.8935 (docs/06)": {
+    "pass": true,
+    "detail": "L2 1989.8935 ↔ 文檔 1989.8935（rel 6.0e-09）"
+  },
+  "C.χ²_ΛCDM 2001.7890": {
+    "pass": true,
+    "detail": "L2 2001.789 ↔ 文檔 2001.789（rel 1.5e-08）"
+  },
+  "C.Δ=+11.8955": {
+    "pass": true,
+    "detail": "L2 11.895458 ↔ 文檔 11.8955（rel 3.5e-06）"
+  },
+  "C.χ²_IDCM (final_result 公平基準表)": {
+    "pass": true,
+    "detail": "L2 1989.8935 ↔ 文檔 1989.8935（rel 6.0e-09）"
+  },
+  "C.ΛCDM best-fit χ² (final_result)": {
+    "pass": true,
+    "detail": "L2 1988.9921 ↔ 文檔 1988.9921（rel 2.0e-08）"
+  },
+  "C.ΔAIC +3.0986 (final_result)": {
+    "pass": true,
+    "detail": "L2 3.0986283 ↔ 文檔 3.0986（rel 9.1e-06）"
+  },
+  "C.ΔBIC +13.9766 (final_result)": {
+    "pass": true,
+    "detail": "L2 13.976572 ↔ 文檔 13.9766（rel 2.0e-06）"
+  },
+  "C.gap 8.5168 (final_result)": {
+    "pass": true,
+    "detail": "L2 8.516828 ↔ 文檔 8.5168（rel 3.3e-06）"
+  },
+  "C.σ₈ 方差型 0.494413 (final_result)": {
+    "pass": true,
+    "detail": "L2 0.49441323 ↔ 文檔 0.494413（rel 4.7e-07）"
+  },
+  "C.高 z +0.10429 (final_result)": {
+    "pass": true,
+    "detail": "L2 0.10429268 ↔ 文檔 0.10429（rel 2.6e-05）"
+  },
+  "C.jackknife −8.574 (final_result)": {
+    "pass": true,
+    "detail": "L2 -8.5737819 ↔ 文檔 8.574（rel 2.5e-05）"
+  },
+  "C.Δχ² vs best-fit (final_result)": {
+    "pass": true,
+    "detail": "L2 -0.90137168 ↔ 文檔 0.9014（rel 3.1e-05）"
+  },
+  "C.χ²_IDCM (README)": {
+    "pass": true,
+    "detail": "L2 1989.8935 ↔ 文檔 1989.8935（rel 6.0e-09）"
+  },
+  "C.ΔAIC (README)": {
+    "pass": true,
+    "detail": "L2 3.0986283 ↔ 文檔 3.0986（rel 9.1e-06）"
+  },
+  "C.gap (README)": {
+    "pass": true,
+    "detail": "L2 8.516828 ↔ 文檔 8.5168（rel 3.3e-06）"
+  },
+  "C.bin 0.5-0.7 IDCM +0.01562": {
+    "pass": true,
+    "detail": "L2 0.015619672 ↔ 文檔 0.01562（rel 2.1e-05）"
+  },
+  "C.bin 0.5-0.7 ΛCDM −0.04243": {
+    "pass": true,
+    "detail": "L2 -0.042427252 ↔ 文檔 0.04243（rel 6.5e-05）"
+  },
+  "C.bin IDCM (final_result)": {
+    "pass": true,
+    "detail": "L2 0.015619672 ↔ 文檔 0.01562（rel 2.1e-05）"
+  },
+  "C.比值 z=0.1": {
+    "pass": true,
+    "detail": "L2 1.1300829 ↔ 文檔 1.1301（rel 1.5e-05）"
+  },
+  "C.比值 z=0.5": {
+    "pass": true,
+    "detail": "L2 1.493759 ↔ 文檔 1.4938（rel 2.7e-05）"
+  },
+  "C.比值 z=0.8": {
+    "pass": true,
+    "detail": "L2 1.7742635 ↔ 文檔 1.7743（rel 2.1e-05）"
+  },
+  "C.比值 z=2.0": {
+    "pass": true,
+    "detail": "L2 2.9723876 ↔ 文檔 2.9724（rel 4.2e-06）"
+  },
+  "C.比值表 z=0.5 (final_result)": {
+    "pass": true,
+    "detail": "L2 1.493759 ↔ 文檔 1.4938（rel 2.7e-05）"
+  },
+  "C.比值表 z=2.0 (final_result)": {
+    "pass": true,
+    "detail": "L2 2.9723876 ↔ 文檔 2.9724（rel 4.2e-06）"
+  },
+  "C.χ_avg 比 z_s=0.5": {
+    "pass": true,
+    "detail": "L2 1.3968469 ↔ 文檔 1.3968（rel 3.4e-05）"
+  },
+  "C.χ_avg 比 z_s=1.0": {
+    "pass": true,
+    "detail": "L2 1.7557752 ↔ 文檔 1.7558（rel 1.4e-05）"
+  },
+  "C.k_ratio z_s=0.5": {
+    "pass": true,
+    "detail": "L2 0.71589809 ↔ 文檔 0.7159（rel 2.7e-06）"
+  },
+  "C.k_ratio z_s=1.0": {
+    "pass": true,
+    "detail": "L2 0.569549 ↔ 文檔 0.5695（rel 8.6e-05）"
+  },
+  "C.k_ratio z_s=0.7 (final_result)": {
+    "pass": true,
+    "detail": "L2 0.64948164 ↔ 文檔 0.6495（rel 2.8e-05）"
+  },
+  "C.E(ℓ*) = 6.1714": {
+    "pass": true,
+    "detail": "L2 6.1714134 ↔ 文檔 6.1714134（rel 1.9e-10）"
+  },
+  "C.Nyquist 0.96322871": {
+    "pass": true,
+    "detail": "L2 0.96322871 ↔ 文檔 0.96322871（rel 1.8e-09）"
+  },
+  "C.H_eff(0) 72.5900274580": {
+    "pass": true,
+    "detail": "L2 72.590027 ↔ 文檔 72.590027（rel 3.6e-13）"
+  },
+  "C.H_eff(0) (README)": {
+    "pass": true,
+    "detail": "L2 72.590027 ↔ 文檔 72.590027（rel 3.6e-13）"
+  },
+  "C.C = −0.23606798": {
+    "pass": true,
+    "detail": "L2 -0.23606798 ↔ 文檔 0.23606798（rel 1.1e-08）"
+  },
+  "C.Σγ = 90": {
+    "pass": true,
+    "detail": "L2 90 ↔ 文檔 90（rel 0.0e+00）"
+  },
+  "C.Σγ² = 272": {
+    "pass": true,
+    "detail": "L2 272 ↔ 文檔 272（rel 0.0e+00）"
+  },
+  "C.Σγv_g² = 22": {
+    "pass": true,
+    "detail": "L2 22 ↔ 文檔 22（rel 0.0e+00）"
+  },
+  "C.Σγ_odd = 44": {
+    "pass": true,
+    "detail": "L2 44 ↔ 文檔 44（rel 0.0e+00）"
+  },
+  "C.Σγ_even = 46": {
+    "pass": true,
+    "detail": "L2 46 ↔ 文檔 46（rel 0.0e+00）"
+  },
+  "C.Σγ_odd = 44 (docs/06)": {
+    "pass": true,
+    "detail": "L2 44 ↔ 文檔 44（rel 0.0e+00）"
+  },
+  "C.Σγ_even = 46 (docs/06)": {
+    "pass": true,
+    "detail": "L2 46 ↔ 文檔 46（rel 0.0e+00）"
+  },
+  "C.beat 946": {
+    "pass": true,
+    "detail": "L2 946 ↔ 文檔 946（rel 0.0e+00）"
+  },
+  "C.⟨v_g⟩ = 0.893564": {
+    "pass": true,
+    "detail": "L2 0.89356403 ↔ 文檔 0.89356403（rel 1.2e-16）"
+  },
+  "C.a = 1 (docs/06 C1)": {
+    "pass": true,
+    "detail": "L2 1 ↔ 文檔 1（rel 0.0e+00）"
+  },
+  "C.gap = 8.5168": {
+    "pass": true,
+    "detail": "L2 8.516828 ↔ 文檔 8.5168（rel 3.3e-06）"
+  },
+  "C.K_Tree 需 1.5452 層": {
+    "pass": true,
+    "detail": "L2 1.5451581 ↔ 文檔 1.5452（rel 2.7e-05）"
+  },
+  "C.k_Nyq = 0.06694048": {
+    "pass": true,
+    "detail": "L2 0.066940477 ↔ 文檔 0.06694048（rel 4.5e-08）"
+  },
+  "C.λ_Nyq = 93.8623": {
+    "pass": true,
+    "detail": "L2 93.862273 ↔ 文檔 93.8623（rel 2.9e-07）"
+  },
+  "C.σ₈(方差型) = 0.494413": {
+    "pass": true,
+    "detail": "L2 0.49441323 ↔ 文檔 0.494413（rel 4.7e-07）"
+  },
+  "C.ΛCDM best-fit χ² = 1988.9921": {
+    "pass": true,
+    "detail": "L2 1988.9921 ↔ 文檔 1988.9921（rel 2.0e-08）"
+  },
+  "C.Δ vs best-fit = −0.9014": {
+    "pass": true,
+    "detail": "L2 -0.90137168 ↔ 文檔 0.9014（rel 3.1e-05）"
+  },
+  "C.ΔAIC = +3.0986": {
+    "pass": true,
+    "detail": "L2 3.0986283 ↔ 文檔 3.0986（rel 9.1e-06）"
+  },
+  "C.ΔBIC = +13.9766": {
+    "pass": true,
+    "detail": "L2 13.976572 ↔ 文檔 13.9766（rel 2.0e-06）"
+  },
+  "C.高 z 均值 +0.10429": {
+    "pass": true,
+    "detail": "L2 0.10429268 ↔ 文檔 0.10429（rel 2.6e-05）"
+  },
+  "C.高 z 截尾 +0.10596": {
+    "pass": true,
+    "detail": "L2 0.10596114 ↔ 文檔 0.10596（rel 1.1e-05）"
+  },
+  "C.jackknife 反轉 −8.574": {
+    "pass": true,
+    "detail": "L2 -8.5737819 ↔ 文檔 8.574（rel 2.5e-05）"
+  },
+  "F.docs/06_o169_correction_recompute.md 全命中（21/21）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.final_result.md 全命中（22/22）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.README.md 全命中（5/5）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.docs/07_residuals_r2.md 全命中（12/12）": {
+    "pass": true,
+    "detail": ""
+  },
+  "N1 b_spec +1% 必須 FAIL": {
+    "pass": true,
+    "detail": ""
+  },
+  "N2 χ²_IDCM +1% 必須 FAIL": {
+    "pass": true,
+    "detail": ""
+  },
+  "_summary": {
+    "checks": 67,
+    "fail": 0,
+    "by_doc": {
+      "docs/06_o169_correction_recompute.md": [
+        21,
+        21
+      ],
+      "final_result.md": [
+        22,
+        22
+      ],
+      "README.md": [
+        5,
+        5
+      ],
+      "docs/07_residuals_r2.md": [
+        12,
+        12
+      ]
+    }
+  },
+  "pass": 67,
+  "fail": 0
+}

@@ -1,0 +1,137 @@
+{
+  "①a 磁碟 L1 腳本 22 支": {
+    "pass": true,
+    "detail": "22"
+  },
+  "①b 每支 L1 至少被一份記錄文檔引用": {
+    "pass": true,
+    "detail": "全部有引用"
+  },
+  "② γ₁=0.005096 → scripts/02* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "② tick=9.617789e8 → scripts/02* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "② λ_sync=294.881 → scripts/02* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "② p門檻=8.6517 → scripts/02* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "② C_f(e)=3.5941 → scripts/03* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "② C_e=18/5=3.6 → scripts/03* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "② m₁=1.991696 → scripts/06* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "② m₄₄=55.801800 → scripts/06* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "② δM₀ 0.000500 → scripts/07* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "② Σγ=90 → scripts/01* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "② h11=36/h21=98 → scripts/14* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "② TrG=134 → scripts/14* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "② λ17=2 → scripts/16* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "② √λ17=√2 → scripts/16* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "② proj 0.928600 → scripts/15* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "② dev 0.0016% → scripts/15* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "② corr 0.9464 → scripts/19* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "② slope 1.0634 → scripts/20* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "② m_e=0.511836 → scripts/21* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "② MC P=0.8593 → scripts/22* + log 落地": {
+    "pass": true,
+    "detail": "script=Y log=Y"
+  },
+  "③ 零禁區路徑（讀或寫）": {
+    "pass": true,
+    "detail": "0 命中"
+  },
+  "④ l2_independent_verify.json 存在且 producer 存在": {
+    "pass": true,
+    "detail": ""
+  },
+  "④ l3_doc_crosscheck.json 存在且 producer 存在": {
+    "pass": true,
+    "detail": ""
+  },
+  "④ 每支 L1 有對應 logs/NN_*.out": {
+    "pass": true,
+    "detail": "22/22"
+  },
+  "⑤ L2 JSON 有 _derived": {
+    "pass": true,
+    "detail": "65 keys"
+  },
+  "⑤ 關鍵 headline 全部落碟（非 session inline）": {
+    "pass": true,
+    "detail": "OK"
+  },
+  "⑥a run_chain.sh 存在": {
+    "pass": true,
+    "detail": ""
+  },
+  "⑥b driver 自動拾取 L1(01-22)+L2+L3+audit（集合同源，零硬編碼）": {
+    "pass": true,
+    "detail": ""
+  },
+  "⑥c dry-run 集合 == 磁碟全集": {
+    "pass": true,
+    "detail": "缺: [] 多: []"
+  },
+  "⑦ 全部 docs 4+ 位小數可追溯（或白名單附理由）": {
+    "pass": true,
+    "detail": "0 orphan"
+  },
+  "_summary": {
+    "checks": 32,
+    "fail": 0,
+    "warn": 0,
+    "l1_count": 22,
+    "orphans": []
+  }
+}

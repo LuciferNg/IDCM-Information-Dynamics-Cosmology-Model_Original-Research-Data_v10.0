@@ -1,0 +1,107 @@
+==============================================================================
+O186 scripts/06: 全鏈審計 (2026-12-05)
+==============================================================================
+
+[A] 腳本歸檔／log 配對
+  ✅ [A] scripts/01_*.py 存在 — 01_mechanism_verify.py
+  ✅ [A] logs/01_verify.txt 存在
+  ✅ [A] 01 log PASS 數 = 5 — log=5
+  ✅ [A] 01 log 含通過標記
+  ✅ [A] scripts/02_*.py 存在 — 02_rr_lyrae_verify.py
+  ✅ [A] logs/02_verify.txt 存在
+  ✅ [A] 02 log PASS 數 = 6 — log=6
+  ✅ [A] 02 log 含通過標記
+  ✅ [A] scripts/03_*.py 存在 — 03_layer_unification_verify.py
+  ✅ [A] logs/03_verify.txt 存在
+  ✅ [A] 03 log PASS 數 = 8 — log=8
+  ✅ [A] 03 log 含通過標記
+  ✅ [A] scripts/04_*.py 存在 — 04_m_family_verify.py
+  ✅ [A] logs/04_verify.txt 存在
+  ✅ [A] 04 log PASS 數 = 6 — log=6
+  ✅ [A] 04 log 含通過標記
+  ✅ [A] scripts/05_*.py 存在 — 05_attack_verify.py
+  ✅ [A] logs/05_verify.txt 存在
+  ✅ [A] 05 log PASS 數 = 19 — log=19
+  ✅ [A] 05 log 含通過標記
+  ✅ [A] scripts/07_*.py 存在 — 07_gaia_dr4_check.py
+  ✅ [A] logs/07_verify.txt 存在
+  ✅ [A] 07 log PASS 數 = 9 — log=9
+  ✅ [A] 07 log 含通過標記
+  ✅ [A] scripts/08_*.py 存在 — 08_mcp_2026_update.py
+  ✅ [A] logs/08_verify.txt 存在
+  ✅ [A] 08 log PASS 數 = 8 — log=8
+  ✅ [A] 08 log 含通過標記
+  ✅ [A] data/05_attack_verify.json 存在
+  ✅ [A] JSON 具頂層 pass/fail/n_pass/n_fail/n_total — pass=19/19
+
+[B] Canonical 數值重算 ↔ 文檔
+  ✅ [B] docs/02_mechanism_derivation.md 載 '69.78' (TRGB H0 (截斷, 附註))
+  ✅ [B]   └ 值在 0.5 ulp 內 — true=69.786057
+  ✅ [B] docs/02_mechanism_derivation.md 載 '73.29' (Miras H0)
+  ✅ [B]   └ 值在 0.5 ulp 內 — true=73.290986
+  ✅ [B] docs/03_rr_lyrae_operator.md 載 '73.06' (RR H0)
+  ✅ [B]   └ 值在 0.5 ulp 內 — true=73.057324
+  ✅ [B] docs/03_rr_lyrae_operator.md 載 '0.006438' (RR coupling)
+  ✅ [B]   └ 值在 0.5 ulp 內 — true=0.006438
+  ✅ [B] docs/04_calibration_family_map.md 載 '73.04' (SH0ES H0)
+  ✅ [B]   └ 值在 0.5 ulp 內 — true=73.038631
+  ✅ [B] docs/04_calibration_family_map.md 載 '72.59' (geometry)
+  ✅ [B]   └ 值在 0.5 ulp 內 — true=72.590000
+  ✅ [B] docs/05_zero_point_and_layer_unification.md 載 '73.04' (SH0ES H0)
+  ✅ [B]   └ 值在 0.5 ulp 內 — true=73.038631
+  ✅ [B] docs/07_attack_session_20261010.md 載 '73.9095' (Maser candidate)
+  ✅ [B]   └ 值在 0.5 ulp 內 — true=73.909503
+  ✅ [B] docs/07_attack_session_20261010.md 載 '67.4071' (Planck projection)
+  ✅ [B]   └ 值在 0.5 ulp 內 — true=67.407086
+  ✅ [B] docs/08_audit_20261205.md 載 '0.038627124' (κφ⁻¹)
+  ✅ [B]   └ 值在 0.5 ulp 內 — true=0.038627
+  ✅ [B] README.md 載 '69.79' (TRGB H0)
+  ✅ [B]   └ 值在 0.5 ulp 內 — true=69.786057
+  ✅ [B] final_result.md 載 '73.29' (Miras H0)
+  ✅ [B]   └ 值在 0.5 ulp 內 — true=73.290986
+  ✅ [B] docs/09_gaia_dr4_relevance.md 載 '58.1' (DR3→DR4 Δµas 中位)
+  ✅ [B]   └ 值在 0.5 ulp 內 — true=58.100000
+  ✅ [B] docs/10_mcp_2026_reanalysis.md 載 '71.6' (Manticore PV H0)
+  ✅ [B]   └ 值在 0.5 ulp 內 — true=71.600000
+
+[C] 已撤回／超越語句 → 指針閘
+  ✅ [C] docs/05_zero_point_and_layer_unification.md『群體相移抵消』有指針 — docs/07；O73；2026-12-05
+  ✅ [C] docs/05_zero_point_and_layer_unification.md『觀測者預算屏障』有指針 — docs/07；O73；2026-12-05
+  ✅ [C] docs/04_calibration_family_map.md『單一 NGC 4258』有指針 — 2026-12-05；Pesce；docs/07
+  ✅ [C] docs/04_calibration_family_map.md『只有一個數據點』有指針 — 2026-12-05；Pesce；docs/07
+  ✅ [C] docs/06_verification_record.md『兩層架構』有指針 — docs/07；2026-12-05
+  ✅ [C] docs/06_verification_record.md『觀測者預算屏障』有指針 — docs/07；2026-12-05；O73
+  ✅ [C] final_result.md『兩層架構』有指針 — docs/07；M-家族；2026-12-05
+  ✅ [C] 01_problem_record.md『觀測者預算屏障』有指針 — docs/07；O73；2026-12-05
+  ✅ [C] scripts/03 Q2 段標示已被 docs/07 第三輪取代
+
+[D] 四件套一致性
+  ✅ [D] README 狀態=已閉合
+  ✅ [D] README 列 docs/07 與 docs/08
+  ✅ [D] README 列 scripts/05
+  ✅ [D] README 列 docs/09 與 scripts/07
+  ✅ [D] README 列 docs/10 與 scripts/08
+  ✅ [D] final_result 提 docs/07
+  ✅ [D] final_result 提 M-家族
+  ✅ [D] final_result 提 2026-12-05 審計
+  ✅ [D] SESSION_START 有 2026-12-05 段
+  ✅ [D] 01_problem_record 時序索引含 2026-12-05
+  ✅ [D] 時序索引行數 ≥ 17 — rows=23
+
+[E] 內部鏈接／scripts 引用
+  ✅ [E] markdown 相對鏈接 0 斷
+  ✅ [E] 文檔引用 scripts/NN 全部存在
+  ✅ [E] docs/08 存在且提 data/05
+  ✅ [E] docs/09 存在且提 data/07
+  ✅ [E] docs/10 存在且提 data/08
+
+[F] 上游／下游交叉
+  ✅ [F] docs/08 記錄 O16 Gaia DR4 (2026-12-02) 事件
+  ✅ [F] docs/08 記錄 O73 上游 (67.36 投影)
+  ✅ [F] docs/08 記錄 P8 下游 handoff
+  ✅ [F] docs/09 記 DR4 開放日與 RR 行數
+  ✅ [F] docs/10 記 MCP 2026 兩篇 arXiv
+
+==============================================================================
+檢查項 88 / PASS 88 / FAIL 0
+==============================================================================

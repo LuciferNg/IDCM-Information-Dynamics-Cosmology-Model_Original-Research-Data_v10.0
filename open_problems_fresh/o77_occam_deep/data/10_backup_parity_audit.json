@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-17",
+  "n_pass": 9,
+  "n_total": 9,
+  "checks": [
+    {
+      "code": "A1",
+      "pass": true,
+      "detail": "E: 備份 12 檔；本機對應檔全部存在=True"
+    },
+    {
+      "code": "B1",
+      "pass": true,
+      "detail": "備份行遺漏總數=0（檔=∅）"
+    },
+    {
+      "code": "C_01_pro",
+      "pass": true,
+      "detail": "01_problem_record.md 完備性缺=∅"
+    },
+    {
+      "code": "C_SESSIO",
+      "pass": true,
+      "detail": "SESSION_START.md 完備性缺=∅"
+    },
+    {
+      "code": "D_01_pro",
+      "pass": true,
+      "detail": "01_problem_record.md 時序問題=0（D1 節內 / D2 未来 / D3 重排指紋）"
+    },
+    {
+      "code": "D_SESSIO",
+      "pass": true,
+      "detail": "SESSION_START.md 時序問題=0（D1 節內 / D2 未来 / D3 重排指紋）"
+    },
+    {
+      "code": "E_01_pro",
+      "pass": true,
+      "detail": "01_problem_record.md 章節次序問題=∅"
+    },
+    {
+      "code": "E_SESSIO",
+      "pass": true,
+      "detail": "SESSION_START.md 章節次序問題=∅"
+    },
+    {
+      "code": "F1",
+      "pass": true,
+      "detail": "時序索引表 9 輪；輪號遞增=True 日期遞增=True"
+    }
+  ],
+  "e_files": {
+    "01_problem_record.md": 922,
+    "SESSION_START.md": 383,
+    "data/01_occam_verification.out": 4471,
+    "data/02_docs_crosscheck.out": 10108,
+    "docs/01_problem_record.md": 813,
+    "docs/02_occam_deep_dive.md": 10411,
+    "docs/03_h1h5_integration.md": 7394,
+    "docs/04_occam_count.md": 6899,
+    "docs/05_closure_record.md": 4198,
+    "docs/06_verification_report.md": 4948,
+    "scripts/01_occam_verification.py": 8283,
+    "scripts/02_docs_crosscheck.py": 14933
+  },
+  "missing_lines": {}
+}

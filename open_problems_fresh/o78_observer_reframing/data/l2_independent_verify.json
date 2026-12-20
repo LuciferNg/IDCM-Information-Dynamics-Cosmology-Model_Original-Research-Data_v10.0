@@ -1,0 +1,269 @@
+{
+  "all_pass": true,
+  "checks": [
+    {
+      "detail": "(符號抽樣 N=4,6,8,10: Σ4sin²(πk/2N) = 2N+2)",
+      "key": "sum_identity_2N_plus_2",
+      "ok": true
+    },
+    {
+      "detail": "Σ_{k=1..88} cos(πk/88) = −1 (exact)",
+      "key": "sum_identity_cos",
+      "ok": true
+    },
+    {
+      "detail": "(50dps: 178.0)",
+      "key": "S_all_178",
+      "ok": true
+    },
+    {
+      "detail": "(50dps: 90.0)",
+      "key": "S_even_90",
+      "ok": true
+    },
+    {
+      "detail": "(50dps: 88.0)",
+      "key": "S_odd_88",
+      "ok": true
+    },
+    {
+      "detail": "(90 − 88 = 2)",
+      "key": "mu2_exact_2",
+      "ok": true
+    },
+    {
+      "detail": "(∀ 偶數 N: Σγ_even = N+2, Σγ_odd = N, 差 = 2)",
+      "key": "parity_diff_all_even_N",
+      "ok": true
+    },
+    {
+      "detail": "(exact: Σγ_even = N+2, Σγ_odd = N @ N=44,88,176；44/46 係 N=44 之值, 非 N=88)",
+      "key": "general_form_even_N_plus_2_odd_N",
+      "ok": true
+    },
+    {
+      "detail": "(4sin²(π/4) = 2)",
+      "key": "gamma_44_exact_2",
+      "ok": true
+    },
+    {
+      "detail": "μ² = 2 = γ_44 = 2",
+      "key": "mu2_equals_gamma44",
+      "ok": true
+    },
+    {
+      "detail": "(λ = 2/123)",
+      "key": "lambda_2_over_123",
+      "ok": true
+    },
+    {
+      "detail": "(μ²/(2λ) = 123/2 = 61.5)",
+      "key": "W2_61p5",
+      "ok": true
+    },
+    {
+      "detail": "(−μ⁴/4λ = -123/2 = −61.5)",
+      "key": "Vmin_minus61p5",
+      "ok": true
+    },
+    {
+      "detail": "(V''(⟨ρ⟩) = 4μ² = 8 > 0; O39 一致)",
+      "key": "Vpp_stable",
+      "ok": true
+    },
+    {
+      "detail": "(61.5 + 28.5 = 90)",
+      "key": "budget_sum_90",
+      "ok": true
+    },
+    {
+      "detail": "(61.5/28.5 = 41/19 = 2.1578947368)",
+      "key": "ratio_41_over_19",
+      "ok": true
+    },
+    {
+      "detail": "(88/90 = 44/45 = 0.9777777778)",
+      "key": "ratio_88_90",
+      "ok": true
+    },
+    {
+      "detail": "(2/178 = 1/89 = 1.1236%)",
+      "key": "parity_frac_1_over_89",
+      "ok": true
+    },
+    {
+      "detail": "(1 − 44/45 = 1/45 = 2.2222%)",
+      "key": "power_diff_1_over_45",
+      "ok": true
+    },
+    {
+      "detail": "(3 × 88 = 264)",
+      "key": "264_eq_3x88",
+      "ok": true
+    },
+    {
+      "detail": "(2 × F₁₁ = 2 × 89 = 178)",
+      "key": "178_eq_2F11",
+      "ok": true
+    },
+    {
+      "detail": "(∀n=1..44: γ_{2n} = 4sin²(2nπ/176) = 4sin²(nπ/88) = γ_n^(44))  [exact]",
+      "key": "identity_gamma_2n_eq_gamma_n_44",
+      "ok": true
+    },
+    {
+      "detail": "(∀n=1..44: γ_{2n−1} = 4sin²((n−½)π/88) 半整數插值)  [exact]",
+      "key": "identity_gamma_2n1_half_integer",
+      "ok": true
+    },
+    {
+      "detail": "(88/44 = 2 = B/2, B=4)",
+      "key": "refinement_ratio_2",
+      "ok": true
+    },
+    {
+      "detail": "(奇數模式數 = 44 = N_d)",
+      "key": "odd_mode_count_44",
+      "ok": true
+    },
+    {
+      "detail": "(C_ℓ 奇偶比 = 88/90 = 0.9777777778)",
+      "key": "cl_parity_ratio_0p97778",
+      "ok": true
+    },
+    {
+      "detail": "(SNR = √n_odd/(45σ) = 6.9779σ; n_odd=986, σ=10%, ℓ∈[30,2000])",
+      "key": "cmb_snr_formula_identity",
+      "ok": true
+    },
+    {
+      "detail": "(敏感度: σ=10%→6.98σ, 20%→3.49σ, 30%→2.33σ, 50%→1.40σ)",
+      "key": "cmb_snr_sensitivity_recorded",
+      "ok": true
+    },
+    {
+      "detail": "(ω_ring(1−π/44) = 67.4071 vs 67.36, dev +0.070%)",
+      "key": "omega_cmb_projection",
+      "ok": true
+    },
+    {
+      "detail": "(41/19 = 2.1579 vs 2.15, dev +0.367%)",
+      "key": "ratio_41_19_vs_obs",
+      "ok": true
+    },
+    {
+      "detail": "(奇偶差 = 2 對所有偶數 N 成立 ⟹ 90/88 不能作為 44 特殊性證據; H2 判決不變)",
+      "key": "parity_does_not_select_44",
+      "ok": true
+    },
+    {
+      "detail": "(相對偏差 = +2.2778%)",
+      "key": "O83_dev_2p28pct",
+      "ok": true
+    },
+    {
+      "detail": "(SNR = 3.5522σ; σ_rel = 0.6413%)",
+      "key": "O83_snr_3p55sigma",
+      "ok": true
+    },
+    {
+      "detail": "(R_obs 距 1.000 = +0.0080σ ⟹ 觀測宇稱對稱)",
+      "key": "O83_unity_compatible",
+      "ok": true
+    },
+    {
+      "detail": "(+3.55σ < 5σ ⟹ 未判死; 5σ 需 σ_stat ≤ 0.004454, 現 0.00627)",
+      "key": "O83_below_5sigma_kill",
+      "ok": true
+    }
+  ],
+  "layer": "L2",
+  "n_pass": 35,
+  "n_total": 35,
+  "values": {
+    "178_eq_2F11": 178,
+    "M_budget": 28.5,
+    "O83_below_5sigma_kill": 0.004454444444444472,
+    "O83_dev_2p28pct": 2.2778409090909233,
+    "O83_dev_pct": 2.2778409090909233,
+    "O83_offset_from_unity_sigma": 0.007974481658709013,
+    "O83_sigma_kill_threshold": 0.004454444444444472,
+    "O83_sigma_rel_pct": 0.6412500000000001,
+    "O83_snr_3p55sigma": 3.5521885521885737,
+    "O83_snr_sigma": 3.5521885521885737,
+    "O83_unity_compatible": 0.007974481658709013,
+    "S_all": 178.0,
+    "S_all_178": 178.0,
+    "S_even": 90.0,
+    "S_even_90": 90.0,
+    "S_even_general_coeff": 1,
+    "S_even_general_const": 2,
+    "S_odd": 88.0,
+    "S_odd_88": 88.0,
+    "S_odd_general_coeff": 1,
+    "V_lambda_main": 264,
+    "Vmin": -61.5,
+    "Vmin_minus61p5": -61.5,
+    "W2": 61.5,
+    "W2_61p5": 61.5,
+    "W_budget": 61.5,
+    "budget_sum_90": 90.0,
+    "cl_parity_ratio": 0.9777777777777777,
+    "cl_parity_ratio_0p97778": 0.9777777777777777,
+    "cmb_snr_assumed": 6.977919319158925,
+    "cmb_snr_assumptions": {
+      "ell_range": [
+        30,
+        2000
+      ],
+      "n_ell": 1971,
+      "n_even": 985,
+      "n_odd": 986,
+      "sigma_frac": 0.1
+    },
+    "cmb_snr_formula_identity": 6.977919319158925,
+    "cmb_snr_sensitivity": {
+      "sigma_10pct": 6.977919319158925,
+      "sigma_20pct": 3.4889596595794625,
+      "sigma_30pct": 2.325973106386309,
+      "sigma_50pct": 1.395583863831785
+    },
+    "external_O83": {
+      "R_obs": 1.00005,
+      "domain_variants_sigma": {
+        "ell_2_1412": 3.06,
+        "ell_2_2507": 3.55,
+        "ell_ge_30": 3.32
+      },
+      "ell_range": [
+        2,
+        2507
+      ],
+      "sigma_stat": 0.00627,
+      "source": "O83 handoff 2026-12-18T17:28:59 (Planck PR3 full TT)"
+    },
+    "gamma_44": 2,
+    "gamma_44_exact_2": 2,
+    "lambda": "2/123",
+    "lambda_2_over_123": "2/123",
+    "mu2": 2,
+    "mu2_exact_2": 2,
+    "parity_diff_general": 2,
+    "parity_frac": 0.011235955056179775,
+    "parity_frac_1_over_89": 0.011235955056179775,
+    "power_diff": 0.022222222222222223,
+    "power_diff_1_over_45": 0.022222222222222223,
+    "ratio_41_19": 2.1578947368421053,
+    "ratio_41_19_dev_pct": 0.3671970624235069,
+    "ratio_41_over_19": 2.1578947368421053,
+    "ratio_88_90": 0.9777777777777777,
+    "refinement_ratio_2": 2,
+    "upstream": {
+      "H0_CMB": 67.36,
+      "M7_MeV": 13.8002,
+      "Omega_L_over_m_obs": 2.15,
+      "omega_cmb_pred": 67.4071116192678,
+      "omega_ring": 72.59002746
+    }
+  }
+}

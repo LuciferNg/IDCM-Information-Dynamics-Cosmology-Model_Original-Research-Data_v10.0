@@ -1,0 +1,344 @@
+{
+  "checks": 57,
+  "pass": 57,
+  "fail": 0,
+  "l1_scripts": [
+    "11_upstream_o169_verify.py",
+    "12_pantheon_new.py",
+    "13_lensing_geometry.py",
+    "14_pk_normalization_nogo.py",
+    "15_robustness.py"
+  ],
+  "superseded": [
+    [
+      "09_final_verification.py",
+      [
+        "12_pantheon_new.py",
+        "13_lensing_geometry.py"
+      ],
+      "舊式 E 及 C_DELAY 已證偽"
+    ],
+    [
+      "10_pantheon_verify.py",
+      [
+        "12_pantheon_new.py"
+      ],
+      "同上"
+    ],
+    [
+      "07_s8_resolution.py",
+      [
+        "13_lensing_geometry.py"
+      ],
+      "線性斜率近似作廢"
+    ],
+    [
+      "01_s8_core_structure.py",
+      [
+        "14_pk_normalization_nogo.py"
+      ],
+      "K_Tree 投影因子路線，σ₈=0.086 已否證"
+    ],
+    [
+      "02_beat_spectrum.py",
+      [
+        "14_pk_normalization_nogo.py"
+      ],
+      "beat 譜路線，且 k 用 π 而非 2π（缺 2π）"
+    ],
+    [
+      "05_geometric_derivation.py",
+      [
+        "14_pk_normalization_nogo.py"
+      ],
+      "幾何 ξ(s) 路線，σ₈=0.34 方向反轉"
+    ]
+  ],
+  "details": [
+    {
+      "tag": "A1 11_upstream_o169_verify.py",
+      "pass": true,
+      "detail": "a=True b=True"
+    },
+    {
+      "tag": "A1 12_pantheon_new.py",
+      "pass": true,
+      "detail": "a=True b=True"
+    },
+    {
+      "tag": "A1 13_lensing_geometry.py",
+      "pass": true,
+      "detail": "a=True b=True"
+    },
+    {
+      "tag": "A1 14_pk_normalization_nogo.py",
+      "pass": true,
+      "detail": "a=True b=True"
+    },
+    {
+      "tag": "A1 15_robustness.py",
+      "pass": true,
+      "detail": "a=True b=True"
+    },
+    {
+      "tag": "A2 11_upstream_o169_verify.py 雙跑一致",
+      "pass": true,
+      "detail": "a1a372b01805 vs a1a372b01805"
+    },
+    {
+      "tag": "A2 12_pantheon_new.py 雙跑一致",
+      "pass": true,
+      "detail": "1f2ba451cf40 vs 1f2ba451cf40"
+    },
+    {
+      "tag": "A2 13_lensing_geometry.py 雙跑一致",
+      "pass": true,
+      "detail": "d76f7dbe0dbd vs d76f7dbe0dbd"
+    },
+    {
+      "tag": "A2 14_pk_normalization_nogo.py 雙跑一致",
+      "pass": true,
+      "detail": "5af3ee635677 vs 5af3ee635677"
+    },
+    {
+      "tag": "A2 15_robustness.py 雙跑一致",
+      "pass": true,
+      "detail": "6fb3642079dc vs 6fb3642079dc"
+    },
+    {
+      "tag": "A3 01_problem_record.md 存在",
+      "pass": true,
+      "detail": "13472 bytes"
+    },
+    {
+      "tag": "A3 SESSION_START.md 存在",
+      "pass": true,
+      "detail": "7112 bytes"
+    },
+    {
+      "tag": "A3 README.md 存在",
+      "pass": true,
+      "detail": "3059 bytes"
+    },
+    {
+      "tag": "A3 final_result.md 存在",
+      "pass": true,
+      "detail": "6103 bytes"
+    },
+    {
+      "tag": "A7 四件套狀態標記一致",
+      "pass": true,
+      "detail": "marks={'01_problem_record.md': '🟡', 'SESSION_START.md': '🟡', 'README.md': '🟡', 'final_result.md': '🟡'}"
+    },
+    {
+      "tag": "A4 dangling 引用 = 0",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "A4 未被表列之 docs = 0",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "A5 現行結論檔無 stale 總數",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "A6 11 log PASS 計數齊全",
+      "pass": true,
+      "detail": "20/20"
+    },
+    {
+      "tag": "A6 12 log↔JSON 一致",
+      "pass": true,
+      "detail": "log 7/7 vs JSON 7/7"
+    },
+    {
+      "tag": "A6 12 全 PASS",
+      "pass": true,
+      "detail": "7/7"
+    },
+    {
+      "tag": "A6 13 log PASS 計數齊全",
+      "pass": true,
+      "detail": "4/4"
+    },
+    {
+      "tag": "A6 14 log↔JSON 一致",
+      "pass": true,
+      "detail": "log 12/12 vs JSON 12/12"
+    },
+    {
+      "tag": "A6 14 全 PASS",
+      "pass": true,
+      "detail": "12/12"
+    },
+    {
+      "tag": "A6 15 log↔JSON 一致（具名例外）",
+      "pass": true,
+      "detail": "log 9/10 vs JSON 9/10｜E1 jackknife 剔除 [0,0.1) 反轉 = 真結果（低 z anchor 依賴），非缺陷"
+    },
+    {
+      "tag": "A8 final_result 引用 scripts/11 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A8 final_result 引用 scripts/12 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A8 final_result 引用 scripts/13 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A8 final_result 引用 l2 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A8 final_result 引用 l3 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A8 引用 scripts/14 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A8 引用 scripts/15 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A9 L2 fail=0",
+      "pass": true,
+      "detail": "pass=34 fail=0"
+    },
+    {
+      "tag": "A9 L3 fail=0",
+      "pass": true,
+      "detail": "pass=67 fail=0"
+    },
+    {
+      "tag": "A10 無截斷／不可 parse 之 JSON",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "A11 09_final_verification.py 檔案仍在（歷史保留）",
+      "pass": true,
+      "detail": "舊式 E 及 C_DELAY 已證偽"
+    },
+    {
+      "tag": "A11 09_final_verification.py → 取代者 12_pantheon_new.py 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A11 取代者 12_pantheon_new.py 有 L1 log",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A11 09_final_verification.py → 取代者 13_lensing_geometry.py 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A11 取代者 13_lensing_geometry.py 有 L1 log",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A11 10_pantheon_verify.py 檔案仍在（歷史保留）",
+      "pass": true,
+      "detail": "同上"
+    },
+    {
+      "tag": "A11 10_pantheon_verify.py → 取代者 12_pantheon_new.py 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A11 取代者 12_pantheon_new.py 有 L1 log",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A11 07_s8_resolution.py 檔案仍在（歷史保留）",
+      "pass": true,
+      "detail": "線性斜率近似作廢"
+    },
+    {
+      "tag": "A11 07_s8_resolution.py → 取代者 13_lensing_geometry.py 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A11 取代者 13_lensing_geometry.py 有 L1 log",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A11 01_s8_core_structure.py 檔案仍在（歷史保留）",
+      "pass": true,
+      "detail": "K_Tree 投影因子路線，σ₈=0.086 已否證"
+    },
+    {
+      "tag": "A11 01_s8_core_structure.py → 取代者 14_pk_normalization_nogo.py 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A11 取代者 14_pk_normalization_nogo.py 有 L1 log",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A11 02_beat_spectrum.py 檔案仍在（歷史保留）",
+      "pass": true,
+      "detail": "beat 譜路線，且 k 用 π 而非 2π（缺 2π）"
+    },
+    {
+      "tag": "A11 02_beat_spectrum.py → 取代者 14_pk_normalization_nogo.py 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A11 取代者 14_pk_normalization_nogo.py 有 L1 log",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A11 05_geometric_derivation.py 檔案仍在（歷史保留）",
+      "pass": true,
+      "detail": "幾何 ξ(s) 路線，σ₈=0.34 方向反轉"
+    },
+    {
+      "tag": "A11 05_geometric_derivation.py → 取代者 14_pk_normalization_nogo.py 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A11 取代者 14_pk_normalization_nogo.py 有 L1 log",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "A12 README ≤ 60 行",
+      "pass": true,
+      "detail": "57 行"
+    },
+    {
+      "tag": "A13 作廢數字僅出現於否證語境",
+      "pass": true,
+      "detail": "[]"
+    }
+  ]
+}

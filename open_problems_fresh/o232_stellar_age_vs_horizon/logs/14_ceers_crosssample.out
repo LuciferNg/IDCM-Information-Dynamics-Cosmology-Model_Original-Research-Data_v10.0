@@ -1,0 +1,19 @@
+================================================================================
+O232 / 14 — CEERS cross-sample + UNCOVER magnification metadata
+================================================================================
+CEERS rows=10323  quiescent 3<z<6 N=22  rho=-0.3461  p=0.1186
+mass bins=[{'lo': 9.5, 'hi': 10.5, 'N': 13, 'rho': -0.43956043956043955}, {'lo': 10.5, 'hi': 12, 'N': 8, 'rho': -0.09523809523809523}]
+UNCOVER mu_num_50 valid=1.000 median=1.300
+UNCOVER correct criterion N=136 rho=-0.8961
+[PASS] C1 CEERS 10,323 rows  --  10323
+[PASS] C2 CEERS quiescent N>=20  --  N=22
+[PASS] C3 CEERS rho in (-0.5,0)  --  rho=-0.3461
+[PASS] C4 CEERS p > 0.01  --  p=0.1186
+[PASS] C5 |rho_CEERS - rho_JADES44| <= 0.2  --  diff=0.0098
+[PASS] C6 CEERS 質量箱全部 <0  --  [-0.44, -0.095]
+[PASS] C7 UNCOVER mu_num_50 有效>=90% 且中位>1  --  frac=1.000, med=1.300
+
+================================================================================
+RESULT: 7/7 PASS
+================================================================================
+data/14_ceers_crosssample.json written.

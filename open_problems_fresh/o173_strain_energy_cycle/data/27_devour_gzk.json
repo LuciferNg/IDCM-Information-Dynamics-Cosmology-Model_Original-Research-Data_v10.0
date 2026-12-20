@@ -1,0 +1,21 @@
+{
+  "n_pass": 4,
+  "n_fail": 0,
+  "n_total": 4,
+  "A_t_devour": {
+    "ratio": 1.0421232848387603,
+    "dev_pct": 4.212328483876037,
+    "input_uncertainty_pct": 30.0,
+    "structure_forms_hit": 0,
+    "verdict": "period-level compatible, no identity"
+  },
+  "B_gzk": {
+    "N_total": 13200000.0,
+    "N_eff": 154.95867768595042,
+    "pred_over_iso": 42.06870641945557,
+    "obs_over_iso": 3.17,
+    "N_need_for_obs": 6824.204646290499,
+    "verdict": "GZK exacerbates tension; needs duty cycle"
+  },
+  "rederived": false
+}

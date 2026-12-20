@@ -1,0 +1,95 @@
+{
+  "pid": "O75",
+  "script": "03_audit_verify.py",
+  "checks": [
+    {
+      "name": "正典腳本 ≥ 1",
+      "ok": true,
+      "detail": "3 支"
+    },
+    {
+      "name": "每支腳本有 data/<stem>.json (stem 逐字相同)",
+      "ok": true,
+      "detail": "全部齊"
+    },
+    {
+      "name": "每支腳本有 data/log_NN.txt",
+      "ok": true,
+      "detail": "全部齊"
+    },
+    {
+      "name": "每支 log 非空 (< 20 chars 視為空)",
+      "ok": true,
+      "detail": "全部非空"
+    },
+    {
+      "name": "json 與 log 之 PASS/FAIL 計數一致",
+      "ok": true,
+      "detail": "全部一致"
+    },
+    {
+      "name": "文檔數字全部可溯源 (字串前綴 或 數值容差 ≤5e-5)",
+      "ok": true,
+      "detail": "全部命中 (容差層命中 2)"
+    },
+    {
+      "name": "無撞名禁區誤用 (N_c=3 / N_d⁺=46 / N_d⁻=42 不被搶)",
+      "ok": true,
+      "detail": "零誤用"
+    },
+    {
+      "name": "無裸 Σγ (必帶 ⟨88⟩/⟨176⟩ 鏈標籤)",
+      "ok": true,
+      "detail": "零裸用"
+    },
+    {
+      "name": "O78 命名紀律: re-label 短語須伴 O78/因果視界 指針",
+      "ok": true,
+      "detail": "全部有指針"
+    },
+    {
+      "name": "四件套存在且非空: 01_problem_record.md",
+      "ok": true,
+      "detail": "11269 bytes"
+    },
+    {
+      "name": "四件套存在且非空: SESSION_START.md",
+      "ok": true,
+      "detail": "3318 bytes"
+    },
+    {
+      "name": "四件套存在且非空: README.md",
+      "ok": true,
+      "detail": "3658 bytes"
+    },
+    {
+      "name": "四件套存在且非空: final_result.md",
+      "ok": true,
+      "detail": "12219 bytes"
+    },
+    {
+      "name": "四件套狀態 emoji 一致",
+      "ok": true,
+      "detail": "一致 (['🟡'])"
+    },
+    {
+      "name": "docs/01_problem_record.md 已標作廢/已併入 (禁雙檔並存)",
+      "ok": true,
+      "detail": "已標記"
+    }
+  ],
+  "summary": {
+    "total": 15,
+    "pass": 15,
+    "fail": 0
+  },
+  "derived": {
+    "canon_scripts": 3,
+    "doc_files_scanned": 8,
+    "data_number_pool": 89,
+    "orphan_numbers": [],
+    "tolerance_hits": 2,
+    "bare_sigma_locations": [],
+    "forbidden_hits": []
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "test": "O62 十二期 75: N_d = B·L5 同 h11 = N_d−2B",
+  "B": 4,
+  "Nd": 44,
+  "F8": 21,
+  "N_gen": 3,
+  "L5": 11,
+  "h11": 36,
+  "h21": 98,
+  "l_Delta": 42,
+  "Sigma_int": 2,
+  "identities": {
+    "N_gen2_eq_2B_plus_1": true,
+    "L5_eq_2B_plus_3": true,
+    "F8_eq_B2_B_1": true,
+    "Nd_eq_B_L5": true,
+    "h11_eq_Nd_minus_2B": true,
+    "2Sigma_int_eq_B": true
+  },
+  "chain": "h11 = N_d − 2B = B(2B+3)−2B = 2B²+B = B(2B+1) = B·N_gen² = 36",
+  "P_hat_rows": "h11 + h21 = N_d + Σγ = 44 + 90 = 134",
+  "passed": 20,
+  "failed": 0
+}

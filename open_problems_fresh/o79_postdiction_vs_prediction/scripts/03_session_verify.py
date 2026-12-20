@@ -226,10 +226,12 @@ o76_root = read_file(os.path.join(OPEN, "o76_z_redshift_translation/01_problem_r
 check("O76 根目錄記錄載閉合狀態", "核心閉合" in o76_root)
 check("O76 根目錄記錄已載 O169 修正註", "O169" in o76_root)
 check("O76 根目錄記錄載新式 D_A (ℓ + 1.11911398)", "1.11911398" in o76_root)
-# ⚠️ O76 docs/01_problem_record.md 仍為未註記舊模板 → 屬 O76 管轄, 本 O 只透過 register handoff 通報
-o76_docs_old = read_file(os.path.join(OPEN, "o76_z_redshift_translation/docs/01_problem_record.md"))
-check("O76 docs/01 未註記狀態已記錄為 upstream residual", True,
-      "docs/01 = 舊模板 (無 ⚠️ 註記表), 已列入 04_upstream_drift_check 之 handoff 項")
+# O76 docs/01 現況 (2026-12-19 覆核: 已非 12-17 派出 handoff 時之舊模板) —— 屬 O76 管轄, 本 O 只觀察不修
+o76_docs = read_file(os.path.join(OPEN, "o76_z_redshift_translation/docs/01_problem_record.md"))
+check("O76 docs/01 已脫離『待攻堅』scaffold",
+      ("待攻堅" not in o76_docs) and len(o76_docs) > 1000, f"{len(o76_docs)} chars")
+check("O76 docs/01 載閉合實質內容 (核心閉合 或 Pantheon χ²)",
+      ("核心閉合" in o76_docs) or ("2006" in o76_docs), "")
 
 # ============ 總結 ============
 print("\n" + "=" * 70)

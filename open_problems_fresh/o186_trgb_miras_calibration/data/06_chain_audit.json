@@ -1,0 +1,549 @@
+{
+ "pass": 88,
+ "fail": 0,
+ "n_pass": 88,
+ "n_fail": 0,
+ "n_total": 88,
+ "canonical": {
+  "H_trgb": "69.78605704729033",
+  "H_mira": "73.29098573817743",
+  "H_rr": "73.05732382545162",
+  "H_sh0es": "73.03863087243354",
+  "H_cand": "73.90950256598103",
+  "w_cmb": "67.4070861199072",
+  "kapphi": "0.03862712429686843",
+  "kapphi_6": "0.006437854049478072"
+ },
+ "checks": [
+  {
+   "tag": "A",
+   "name": "scripts/01_*.py 存在",
+   "ok": true,
+   "detail": "01_mechanism_verify.py"
+  },
+  {
+   "tag": "A",
+   "name": "logs/01_verify.txt 存在",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "A",
+   "name": "01 log PASS 數 = 5",
+   "ok": true,
+   "detail": "log=5"
+  },
+  {
+   "tag": "A",
+   "name": "01 log 含通過標記",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "A",
+   "name": "scripts/02_*.py 存在",
+   "ok": true,
+   "detail": "02_rr_lyrae_verify.py"
+  },
+  {
+   "tag": "A",
+   "name": "logs/02_verify.txt 存在",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "A",
+   "name": "02 log PASS 數 = 6",
+   "ok": true,
+   "detail": "log=6"
+  },
+  {
+   "tag": "A",
+   "name": "02 log 含通過標記",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "A",
+   "name": "scripts/03_*.py 存在",
+   "ok": true,
+   "detail": "03_layer_unification_verify.py"
+  },
+  {
+   "tag": "A",
+   "name": "logs/03_verify.txt 存在",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "A",
+   "name": "03 log PASS 數 = 8",
+   "ok": true,
+   "detail": "log=8"
+  },
+  {
+   "tag": "A",
+   "name": "03 log 含通過標記",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "A",
+   "name": "scripts/04_*.py 存在",
+   "ok": true,
+   "detail": "04_m_family_verify.py"
+  },
+  {
+   "tag": "A",
+   "name": "logs/04_verify.txt 存在",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "A",
+   "name": "04 log PASS 數 = 6",
+   "ok": true,
+   "detail": "log=6"
+  },
+  {
+   "tag": "A",
+   "name": "04 log 含通過標記",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "A",
+   "name": "scripts/05_*.py 存在",
+   "ok": true,
+   "detail": "05_attack_verify.py"
+  },
+  {
+   "tag": "A",
+   "name": "logs/05_verify.txt 存在",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "A",
+   "name": "05 log PASS 數 = 19",
+   "ok": true,
+   "detail": "log=19"
+  },
+  {
+   "tag": "A",
+   "name": "05 log 含通過標記",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "A",
+   "name": "scripts/07_*.py 存在",
+   "ok": true,
+   "detail": "07_gaia_dr4_check.py"
+  },
+  {
+   "tag": "A",
+   "name": "logs/07_verify.txt 存在",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "A",
+   "name": "07 log PASS 數 = 9",
+   "ok": true,
+   "detail": "log=9"
+  },
+  {
+   "tag": "A",
+   "name": "07 log 含通過標記",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "A",
+   "name": "scripts/08_*.py 存在",
+   "ok": true,
+   "detail": "08_mcp_2026_update.py"
+  },
+  {
+   "tag": "A",
+   "name": "logs/08_verify.txt 存在",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "A",
+   "name": "08 log PASS 數 = 8",
+   "ok": true,
+   "detail": "log=8"
+  },
+  {
+   "tag": "A",
+   "name": "08 log 含通過標記",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "A",
+   "name": "data/05_attack_verify.json 存在",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "A",
+   "name": "JSON 具頂層 pass/fail/n_pass/n_fail/n_total",
+   "ok": true,
+   "detail": "pass=19/19"
+  },
+  {
+   "tag": "B",
+   "name": "docs/02_mechanism_derivation.md 載 '69.78' (TRGB H0 (截斷, 附註))",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "B",
+   "name": "  └ 值在 0.5 ulp 內",
+   "ok": true,
+   "detail": "true=69.786057"
+  },
+  {
+   "tag": "B",
+   "name": "docs/02_mechanism_derivation.md 載 '73.29' (Miras H0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "B",
+   "name": "  └ 值在 0.5 ulp 內",
+   "ok": true,
+   "detail": "true=73.290986"
+  },
+  {
+   "tag": "B",
+   "name": "docs/03_rr_lyrae_operator.md 載 '73.06' (RR H0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "B",
+   "name": "  └ 值在 0.5 ulp 內",
+   "ok": true,
+   "detail": "true=73.057324"
+  },
+  {
+   "tag": "B",
+   "name": "docs/03_rr_lyrae_operator.md 載 '0.006438' (RR coupling)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "B",
+   "name": "  └ 值在 0.5 ulp 內",
+   "ok": true,
+   "detail": "true=0.006438"
+  },
+  {
+   "tag": "B",
+   "name": "docs/04_calibration_family_map.md 載 '73.04' (SH0ES H0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "B",
+   "name": "  └ 值在 0.5 ulp 內",
+   "ok": true,
+   "detail": "true=73.038631"
+  },
+  {
+   "tag": "B",
+   "name": "docs/04_calibration_family_map.md 載 '72.59' (geometry)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "B",
+   "name": "  └ 值在 0.5 ulp 內",
+   "ok": true,
+   "detail": "true=72.590000"
+  },
+  {
+   "tag": "B",
+   "name": "docs/05_zero_point_and_layer_unification.md 載 '73.04' (SH0ES H0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "B",
+   "name": "  └ 值在 0.5 ulp 內",
+   "ok": true,
+   "detail": "true=73.038631"
+  },
+  {
+   "tag": "B",
+   "name": "docs/07_attack_session_20261010.md 載 '73.9095' (Maser candidate)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "B",
+   "name": "  └ 值在 0.5 ulp 內",
+   "ok": true,
+   "detail": "true=73.909503"
+  },
+  {
+   "tag": "B",
+   "name": "docs/07_attack_session_20261010.md 載 '67.4071' (Planck projection)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "B",
+   "name": "  └ 值在 0.5 ulp 內",
+   "ok": true,
+   "detail": "true=67.407086"
+  },
+  {
+   "tag": "B",
+   "name": "docs/08_audit_20261205.md 載 '0.038627124' (κφ⁻¹)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "B",
+   "name": "  └ 值在 0.5 ulp 內",
+   "ok": true,
+   "detail": "true=0.038627"
+  },
+  {
+   "tag": "B",
+   "name": "README.md 載 '69.79' (TRGB H0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "B",
+   "name": "  └ 值在 0.5 ulp 內",
+   "ok": true,
+   "detail": "true=69.786057"
+  },
+  {
+   "tag": "B",
+   "name": "final_result.md 載 '73.29' (Miras H0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "B",
+   "name": "  └ 值在 0.5 ulp 內",
+   "ok": true,
+   "detail": "true=73.290986"
+  },
+  {
+   "tag": "B",
+   "name": "docs/09_gaia_dr4_relevance.md 載 '58.1' (DR3→DR4 Δµas 中位)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "B",
+   "name": "  └ 值在 0.5 ulp 內",
+   "ok": true,
+   "detail": "true=58.100000"
+  },
+  {
+   "tag": "B",
+   "name": "docs/10_mcp_2026_reanalysis.md 載 '71.6' (Manticore PV H0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "B",
+   "name": "  └ 值在 0.5 ulp 內",
+   "ok": true,
+   "detail": "true=71.600000"
+  },
+  {
+   "tag": "C",
+   "name": "docs/05_zero_point_and_layer_unification.md『群體相移抵消』有指針",
+   "ok": true,
+   "detail": "docs/07；O73；2026-12-05"
+  },
+  {
+   "tag": "C",
+   "name": "docs/05_zero_point_and_layer_unification.md『觀測者預算屏障』有指針",
+   "ok": true,
+   "detail": "docs/07；O73；2026-12-05"
+  },
+  {
+   "tag": "C",
+   "name": "docs/04_calibration_family_map.md『單一 NGC 4258』有指針",
+   "ok": true,
+   "detail": "2026-12-05；Pesce；docs/07"
+  },
+  {
+   "tag": "C",
+   "name": "docs/04_calibration_family_map.md『只有一個數據點』有指針",
+   "ok": true,
+   "detail": "2026-12-05；Pesce；docs/07"
+  },
+  {
+   "tag": "C",
+   "name": "docs/06_verification_record.md『兩層架構』有指針",
+   "ok": true,
+   "detail": "docs/07；2026-12-05"
+  },
+  {
+   "tag": "C",
+   "name": "docs/06_verification_record.md『觀測者預算屏障』有指針",
+   "ok": true,
+   "detail": "docs/07；2026-12-05；O73"
+  },
+  {
+   "tag": "C",
+   "name": "final_result.md『兩層架構』有指針",
+   "ok": true,
+   "detail": "docs/07；M-家族；2026-12-05"
+  },
+  {
+   "tag": "C",
+   "name": "01_problem_record.md『觀測者預算屏障』有指針",
+   "ok": true,
+   "detail": "docs/07；O73；2026-12-05"
+  },
+  {
+   "tag": "C",
+   "name": "scripts/03 Q2 段標示已被 docs/07 第三輪取代",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "D",
+   "name": "README 狀態=已閉合",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "D",
+   "name": "README 列 docs/07 與 docs/08",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "D",
+   "name": "README 列 scripts/05",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "D",
+   "name": "README 列 docs/09 與 scripts/07",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "D",
+   "name": "README 列 docs/10 與 scripts/08",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "D",
+   "name": "final_result 提 docs/07",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "D",
+   "name": "final_result 提 M-家族",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "D",
+   "name": "final_result 提 2026-12-05 審計",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "D",
+   "name": "SESSION_START 有 2026-12-05 段",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "D",
+   "name": "01_problem_record 時序索引含 2026-12-05",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "D",
+   "name": "時序索引行數 ≥ 17",
+   "ok": true,
+   "detail": "rows=23"
+  },
+  {
+   "tag": "E",
+   "name": "markdown 相對鏈接 0 斷",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "E",
+   "name": "文檔引用 scripts/NN 全部存在",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "E",
+   "name": "docs/08 存在且提 data/05",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "E",
+   "name": "docs/09 存在且提 data/07",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "E",
+   "name": "docs/10 存在且提 data/08",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "F",
+   "name": "docs/08 記錄 O16 Gaia DR4 (2026-12-02) 事件",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "F",
+   "name": "docs/08 記錄 O73 上游 (67.36 投影)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "F",
+   "name": "docs/08 記錄 P8 下游 handoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "F",
+   "name": "docs/09 記 DR4 開放日與 RR 行數",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "F",
+   "name": "docs/10 記 MCP 2026 兩篇 arXiv",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "script": "scripts/06_chain_audit.py",
+ "generated": "2026-12-05"
+}

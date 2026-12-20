@@ -1,0 +1,25 @@
+{
+  "script": "17_audit_verify.py",
+  "own_checks": {
+    "script": "17_audit_verify",
+    "n_pass": 12,
+    "n_total": 12,
+    "n_fail": 0
+  },
+  "A1_canon_count": 18,
+  "A2_manifest_missing": [],
+  "A3_no_product": [],
+  "A4_unreferenced": [],
+  "A5_bad_log": [],
+  "A6_dangling": [],
+  "A7_missing_watermark": [],
+  "A8_unreachable_docs": [],
+  "A9_bad_constants": [],
+  "A10_deltas": [
+    2.0364600286943732e-19,
+    2.0971260502622196e-19
+  ],
+  "A11_fffd": [],
+  "A12_fence": [],
+  "result_line": "12/12 PASS | 0 FAIL"
+}

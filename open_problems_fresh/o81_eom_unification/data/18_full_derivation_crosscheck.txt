@@ -146,7 +146,7 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
   ✅ docs/01_problem_record.md 存在且非空
-     18462 chars
+     21954 chars
   ✅ docs/01_derivation_record.md 存在且非空
      12305 chars
   ✅ docs/02_analysis_report.md 存在且非空
@@ -156,9 +156,9 @@
   ✅ docs/04_open_problem_attack_20260920.md 存在且非空
      19169 chars
   ✅ SESSION_START.md 存在且非空
-     5911 chars
+     5915 chars
   ✅ final_result.md 存在且非空
-     4731 chars
+     5226 chars
   ✅ docs/01_problem_record.md: 關鍵數值齊全 (8 項)
   ✅ docs/04_open_problem_attack_20260920.md: 關鍵數值齊全 (5 項)
   ✅ SESSION_START.md: 關鍵數值齊全 (2 項)
@@ -180,7 +180,7 @@
      (帶更正標記者已排除)
 
   ✅ docs/01_problem_record.md: 代碼圍欄平衡
-     18 個 fence
+     30 個 fence
   ✅ docs/01_derivation_record.md: 代碼圍欄平衡
      26 個 fence
   ✅ docs/02_analysis_report.md: 代碼圍欄平衡
@@ -234,11 +234,11 @@
     [docs/01_problem_record.md] 🔴)
     [docs/01_problem_record.md] 🔴 待攻堅 | 🟢 |
     [docs/01_problem_record.md] 🔴) — 即 08-26 session 之更新未落到此兩檔 | — | 🔴 | 本輪補上 |
-    [docs/01_problem_record.md] 🔴 → ✅ | ✅ 見 §十一 |
+    [docs/01_problem_record.md] 🔴 → ✅ | ✅ 見 §十一/§十二 |
     [docs/01_problem_record.md] 🔴 14/44 模式超臨界 ⟹ 一般 θ 下理論無下界 (K_Chain 無 φ⁴); 均勻族 V_eff 向邊界下降 (19.498 < 26.940) ⟹ θ=0 或僅局部極小; 非微擾求和未閉合。🟡 候選 `κ =
-    共 21 處 🔴 標記
+    共 22 處 🔴 標記
   ✅ 未閉合項均有標記 (無隱藏)
-     21 處
+     22 處
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   §I. final_result.md — RESULT_TEMPLATE.md 合規核對
@@ -268,19 +268,10 @@
   ✅ 授權檔案存在: o180_winding_fieldtheory_translation/SESSION_START.md
   ✅ 授權檔案存在: o82_mass_generation/SESSION_START.md
   ✅ 授權檔案存在: o97_phi_cosmic_origin/SESSION_START.md
-  近 3 小時內被改之 o81 以外檔案 (97):
-    o60_galaxy_mergers/docs/06_handoff_O57_vpos_projection.md
-    o60_galaxy_mergers/docs/05_audit_verify.md
-    o60_galaxy_mergers/docs/03_merger_mass_ladder.md
-    o60_galaxy_mergers/docs/02_m31_rar_verification.md
-    o60_galaxy_mergers/final_result.md
-    o60_galaxy_mergers/SESSION_START.md
-    o60_galaxy_mergers/01_problem_record.md
-    o60_galaxy_mergers/README.md
-    o62_lambda_first_principles/docs/03_target2_glsm_729.md
-    o62_lambda_first_principles/docs/08_phase12_h11_first_principles.md
-    o62_lambda_first_principles/docs/MANIFEST.md
-    o62_lambda_first_principles/docs/07_phase11_glsm_closure.md
+  近 3 小時內被改之 o81 以外檔案 (3):
+    o84_vacuum_energy_unified/docs/02_verification_log.md
+    o84_vacuum_energy_unified/docs/01_renormalization_scheme.md
+    o84_vacuum_energy_unified/SESSION_START.md
   🏷️  [跨文檔寫入審計]
      本 session 只寫入 o81 + 8 個授權 SESSION_START; 其餘近期改動屬並行 session
 

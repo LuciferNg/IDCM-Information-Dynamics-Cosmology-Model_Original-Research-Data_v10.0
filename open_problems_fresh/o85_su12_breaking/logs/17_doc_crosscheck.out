@@ -18,7 +18,7 @@ O85-17 Layer-3 doc crosscheck + 檔案集完整性（唯讀）
 ③ 檔案集對稱
 ==============================================================================
   ✅ [D4] ★ scripts 數 = 27（01-20 + 21 S(m) + 22 Λ + 23 X/Y B−L + 24 channel + 25 Layer-2b + 26 Layer-2c + 27 漂移掃描）   — 實際 ['01_breaking_path_classification.py', '02_q6_global_vs_gauge.py', '03_breaking_chain.py', '04_mass_spectrum.py', '05_fermion_reps.py', '06_scale.py', '07_y_combination.py', '08_vl_mass.py', '09_u1_scale_ladder.py', '10_vl_assignment.py', '11_rep_consistency.py', '12_yi_assignment.py', '13_yi_observational.py', '14_singlet_mode.py', '15_uniqueness.py', '16_audit_independent.py', '17_doc_crosscheck.py', '18_vl_scale.py', '19_singlet_mode_interpretation.py', '20_vl_yukawa_o86.py', '21_sm_geometric_overlap.py', '22_lambda_identity.py', '23_xy_bl_charge.py', '24_channel_split_identifiability.py', '25_audit_new_round.py', '26_audit_docs16_19.py', '27_number_drift_scan.py']
-  ✅ [D5] ★ docs 數 = 25（01-25）
+  ✅ [D5] ★ docs 推導檔 = 25（01-25；另 1 作廢 placeholder 不計）   — 實際全部 26 份，其中作廢 ['01_problem_record.md']
   ✅ [D6] ★ logs/ 有正典 log（每 script 一支 .out）   — 實際 27 .out
   ✅ [D7] ★ scripts 宣告輸出 ↔ data 檔案: 缺 0 個   — 全部存在
 

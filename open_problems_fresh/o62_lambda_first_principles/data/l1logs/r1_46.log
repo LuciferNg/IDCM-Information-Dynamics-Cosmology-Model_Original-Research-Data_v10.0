@@ -1,0 +1,37 @@
+/home/wsl/.local/lib/python3.13/site-packages/cytools/config.py:151: UserWarning: 
+**************************************************************
+Warning: You have enabled experimental features of CYTools.
+Some of these features may be broken or not fully tested,
+and they may undergo significant changes in future versions.
+**************************************************************
+
+  warnings.warn(
+========================================================================
+O62 九期 46: Dual Polytope (cytools)
+========================================================================
+[1] Δ
+  vertices: 6
+  lattice points: 48
+  interior points: 1
+  facets: 7
+  dimension: 4
+
+[2] Δ* (dual)
+  Δ* vertices: 7
+  Δ* lattice points: 85
+  Δ* interior points: 1
+  Δ* facets: 6
+  Δ* is reflexive: True
+
+[3] Batyrev mirror
+  l(Δ*) = interior points of Δ* = 1
+  h12 = l(Δ*) − 5 − Σ_int(Γ*)
+  如果 Σ_int(Γ*) = 0: h12 = -4
+  目標: 98
+
+========================================================================
+九期 46 總結:
+========================================================================
+
+Passed: 0, Failed: 0
+🎉 九期 46 完成!

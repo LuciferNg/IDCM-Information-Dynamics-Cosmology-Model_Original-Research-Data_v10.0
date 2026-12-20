@@ -1,0 +1,71 @@
+{
+  "script": "11_r6_sample_splits.py",
+  "source": "de la Vega+2025 JADES (data/raw/dlv.txt)",
+  "N": 2282,
+  "baseline_rho": -0.8044752824656951,
+  "splits": {
+    "phot": {
+      "N": 1895,
+      "rho": -0.7819612714579434,
+      "perm_p": 0.0,
+      "z_min": 0.18,
+      "z_max": 11.31
+    },
+    "spec": {
+      "N": 368,
+      "rho": -0.807798848631775,
+      "perm_p": 0.0,
+      "z_min": 0.0,
+      "z_max": 6.398
+    },
+    "gds": {
+      "N": 1142,
+      "rho": -0.8117961770524389,
+      "perm_p": 0.0,
+      "z_min": 0.18,
+      "z_max": 11.31
+    },
+    "gdn": {
+      "N": 1140,
+      "rho": -0.7957838087789104,
+      "perm_p": 0.0,
+      "z_min": 0.0,
+      "z_max": 7.15
+    }
+  },
+  "checks": [
+    {
+      "name": "C1 N=2,282",
+      "pass": true,
+      "detail": "N=2282"
+    },
+    {
+      "name": "C2 phot N>=1000 且 rho<-0.5 且 p<1e-4",
+      "pass": true,
+      "detail": "N=1895, rho=-0.7820, p=0.0e+00"
+    },
+    {
+      "name": "C3 spec N>=300 且 rho<-0.5 且 p<1e-4",
+      "pass": true,
+      "detail": "N=368, rho=-0.8078, p=0.0e+00"
+    },
+    {
+      "name": "C4 GDS N>=1000 且 rho<-0.5 且 p<1e-4",
+      "pass": true,
+      "detail": "N=1142, rho=-0.8118, p=0.0e+00"
+    },
+    {
+      "name": "C5 GDN N>=1000 且 rho<-0.5 且 p<1e-4",
+      "pass": true,
+      "detail": "N=1140, rho=-0.7958, p=0.0e+00"
+    },
+    {
+      "name": "C6 四切分與 baseline 最大差 <= 0.10",
+      "pass": true,
+      "detail": "max_diff=0.0225"
+    }
+  ],
+  "n_pass": 6,
+  "n_fail": 0,
+  "n_total": 6
+}

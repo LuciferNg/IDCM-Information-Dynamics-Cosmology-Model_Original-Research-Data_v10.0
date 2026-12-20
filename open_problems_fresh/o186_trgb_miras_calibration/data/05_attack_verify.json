@@ -1,0 +1,236 @@
+{
+ "mc_null_structure_pool": {
+  "N": 10000000,
+  "hits": 43243,
+  "rate": 0.0043243,
+  "pool_size": 68,
+  "tolerance_rel": 0.0417,
+  "seed": 20261010
+ },
+ "ratio_100_over_96": "1.0416666666666666667",
+ "maser": {
+  "best": 75.1675,
+  "lo68": 72.2175,
+  "hi68": 78.305,
+  "lnL_geom_72.59": -46.47451801298214,
+  "lnL_cand_73.9095": -46.183981439039414,
+  "two_dlnL": 0.5810731478854478,
+  "jackknife": {
+   "UGC 3789": 76.96000000000001,
+   "NGC 6264": 75.1275,
+   "NGC 6323": 75.3825,
+   "NGC 5765b": 74.405,
+   "CGCG 074-064": 73.6225,
+   "NGC 4258": 75.045
+  },
+  "N_for_sigma": {
+   "2.0": 13.499999999999998,
+   "1.0": 53.99999999999999,
+   "0.66": 123.96694214876031,
+   "0.5": 215.99999999999997
+  },
+  "galaxies": [
+   {
+    "name": "UGC 3789",
+    "D": 51.5,
+    "v": 3319.9,
+    "v_over_D": 64.46407766990292
+   },
+   {
+    "name": "NGC 6264",
+    "D": 132.1,
+    "v": 10192.6,
+    "v_over_D": 77.15821347464043
+   },
+   {
+    "name": "NGC 6323",
+    "D": 109.4,
+    "v": 7801.5,
+    "v_over_D": 71.31170018281536
+   },
+   {
+    "name": "NGC 5765b",
+    "D": 112.2,
+    "v": 8525.7,
+    "v_over_D": 75.98663101604278
+   },
+   {
+    "name": "CGCG 074-064",
+    "D": 87.6,
+    "v": 7172.2,
+    "v_over_D": 81.8744292237443
+   },
+   {
+    "name": "NGC 4258",
+    "D": 7.58,
+    "v": 679.3,
+    "v_over_D": 89.6174142480211
+   }
+  ]
+ },
+ "cepheid_mc": {
+  "runs": 200000,
+  "mean_over_kapphi": -0.0008355583501913712,
+  "sigma_MC": 0.03481333882054406,
+  "sigma_closed_form": 0.03479083031697146,
+  "ratio_MC_over_closed": 1.0006469665531847,
+  "sigma_over_kapphi": 0.9012666475761034
+ },
+ "r6": {
+  "dalpha_mag": 0.004,
+  "sigma_mag": 0.021,
+  "rel_H0": 0.0018420680743952366,
+  "rel_H0_pct": 0.18420680743952367,
+  "dH0_at_73.06": 0.13458149351531598,
+  "sigma_rel_H0_pct": 0.9670857390574994
+ },
+ "family_closure": {
+  "1": {
+   "structure": "He-flash 單點",
+   "object": "TRGB",
+   "member": true
+  },
+  "2": {
+   "structure": "B/2 分支",
+   "object": "無天體",
+   "member": false
+  },
+  "3": {
+   "structure": "N_gen",
+   "object": "無天體",
+   "member": false
+  },
+  "4": {
+   "structure": "B MERA 分支",
+   "object": "Miras",
+   "member": true
+  },
+  "5": {
+   "structure": "F₅",
+   "object": "無天體",
+   "member": false
+  },
+  "6": {
+   "structure": "L₄−1=2×3",
+   "object": "RR Lyrae",
+   "member": true
+  },
+  "7": {
+   "structure": "L₄ 真空鎖定",
+   "object": "不貢獻",
+   "member": false
+  },
+  "8": {
+   "structure": "2B",
+   "object": "無天體",
+   "member": false
+  },
+  "9": {
+   "structure": "—",
+   "object": "無天體",
+   "member": false
+  },
+  "10": {
+   "structure": "L₅−L₁ 鏈深度",
+   "object": "SH0ES(L2)",
+   "member": false
+  },
+  "11": {
+   "structure": "L₅",
+   "object": "無天體",
+   "member": false
+  },
+  "12": {
+   "structure": "B·N_gen",
+   "object": "無天體",
+   "member": false
+  }
+ },
+ "fibo": {
+  "F8": "21.0",
+  "F9": "34.0",
+  "F10": "55.0",
+  "F10_minus_F8": "34.0"
+ },
+ "planck": {
+  "omega_cmb": "67.407086119907202473",
+  "dev_pct": "0.06990219701",
+  "z_sigma": "0.08719651835"
+ },
+ "m_family_id": {
+  "kappa": "0.0625",
+  "n_checked": [
+   1,
+   4,
+   6
+  ],
+  "M_values": {
+   "TRGB": 16,
+   "Miras": 64,
+   "RR": 96,
+   "SH0ES": 100,
+   "Maser_candidate": 34
+  }
+ },
+ "precision_variant": {
+  "omega_ring_O73_implied": "72.590027870006616673",
+  "omega_rel_diff": "3.8393727e-7",
+  "values": {
+   "TRGB": {
+    "base": "69.786057047290320811",
+    "alt": "69.786083840758727747",
+    "delta": "2.6793468e-5",
+    "rel": "3.83937e-7",
+    "same_3dp": true,
+    "same_4dp": true
+   },
+   "Miras": {
+    "base": "73.290985738177419797",
+    "alt": "73.291013877318588905",
+    "delta": "2.8139141e-5",
+    "rel": "3.83937e-7",
+    "same_3dp": true,
+    "same_4dp": true
+   },
+   "RR": {
+    "base": "73.057323825451613198",
+    "alt": "73.057351874881264828",
+    "delta": "2.804943e-5",
+    "rel": "3.83937e-7",
+    "same_3dp": true,
+    "same_4dp": false
+   },
+   "SH0ES": {
+    "base": "73.03863087243354867",
+    "alt": "73.038658914686278901",
+    "delta": "2.8042253e-5",
+    "rel": "3.83937e-7",
+    "same_3dp": true,
+    "same_4dp": false
+   },
+   "Maser_candidate": {
+    "base": "73.909502565981025501",
+    "alt": "73.909530942593858521",
+    "delta": "2.8376613e-5",
+    "rel": "3.83937e-7",
+    "same_3dp": true,
+    "same_4dp": true
+   },
+   "Planck": {
+    "base": "67.407086119907202473",
+    "alt": "67.407112",
+    "delta": "2.5880093e-5",
+    "rel": "3.83937e-7",
+    "same_3dp": true,
+    "same_4dp": true
+   }
+  }
+ },
+ "pass": 19,
+ "fail": 0,
+ "n_pass": 19,
+ "n_fail": 0,
+ "n_total": 19,
+ "script": "scripts/05_attack_verify.py",
+ "generated": "2026-12-05"
+}

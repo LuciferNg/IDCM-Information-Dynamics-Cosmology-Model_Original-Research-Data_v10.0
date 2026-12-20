@@ -1,0 +1,140 @@
+{
+  "all_pass": true,
+  "checks": [
+    {
+      "detail": "(8 支)",
+      "key": "A 推導支齊 01–08",
+      "ok": true
+    },
+    {
+      "detail": "(['l2_independent_verify.py', 'l3_doc_crosscheck.py'])",
+      "key": "A 審計支齊 l2/l3",
+      "ok": true
+    },
+    {
+      "detail": "(['00_snapshot.sh', 'run_chain.sh'])",
+      "key": "A 驅動支存在",
+      "ok": true
+    },
+    {
+      "detail": "(8 份; 缺 [])",
+      "key": "A 文檔齊 (required ⊆ 實際)",
+      "ok": true
+    },
+    {
+      "detail": "(缺: [])",
+      "key": "A 每支推導支有 data/log_NN.txt",
+      "ok": true
+    },
+    {
+      "detail": "(35/35)",
+      "key": "B L2 存在且全綠",
+      "ok": true
+    },
+    {
+      "detail": "(49/49)",
+      "key": "B L3 存在且全綠",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "C 01_problem_record.md 存在",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "C SESSION_START.md 存在",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "C final_result.md 存在",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "C README.md 存在",
+      "ok": true
+    },
+    {
+      "detail": "({'01_problem_record.md': '🟢', 'SESSION_START.md': '🟢', 'final_result.md': '🟢', 'README.md': '🟢'})",
+      "key": "C 四件套狀態標記一致",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "C docs/01 已標作廢並指回根版",
+      "ok": true
+    },
+    {
+      "detail": "(缺: [])",
+      "key": "D 用「世界/觀察者」者必載「因果視界」",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "D 根記錄載命名史",
+      "ok": true
+    },
+    {
+      "detail": "(JSON 35/35; doc 有 [('31', '31'), ('35', '35'), ('44', '88'), ('49', '49')])",
+      "key": "E doc 所引 L2 水位 == 現算",
+      "ok": true
+    },
+    {
+      "detail": "(JSON 49/49; doc 有 [('37', '40'), ('42', '42'), ('49', '49')])",
+      "key": "E doc 所引 L3 水位 == 現算",
+      "ok": true
+    },
+    {
+      "detail": "(缺: [])",
+      "key": "F 每支推導支有文檔記錄",
+      "ok": true
+    },
+    {
+      "detail": "(缺: [])",
+      "key": "F 每支審計支有文檔記錄",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "G 禁區節存在",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "G 開放項/未確立節存在",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "G 推導時序索引節存在 (FORMAT §四 六)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "G CMB SNR 附 σ 假設與敏感度",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "G 「觀察者」已標為後期 re-label",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "G H2 平凡性未被推翻",
+      "ok": true
+    }
+  ],
+  "derived": {
+    "canon_scripts": 8,
+    "docs": 8,
+    "helper_scripts": 2,
+    "l2": "35/35",
+    "l3": "49/49"
+  },
+  "layer": "A",
+  "n_pass": 25,
+  "n_total": 25
+}

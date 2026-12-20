@@ -1,0 +1,328 @@
+{
+  "test": "O62 L2 independent verify",
+  "derived": {
+    "kappa_nnz": 1341,
+    "SumKappa": -8,
+    "kappa_sym_err": 0,
+    "AbsKappa": 7454,
+    "kappa_diag": [
+      -360,
+      4,
+      2,
+      0,
+      8,
+      8,
+      3,
+      0,
+      -232,
+      8,
+      6,
+      6,
+      -5,
+      3,
+      0,
+      8,
+      7,
+      -5,
+      8,
+      7,
+      7,
+      7,
+      6,
+      6,
+      8,
+      8,
+      5,
+      8,
+      8,
+      8,
+      7,
+      7,
+      4,
+      40,
+      7,
+      8
+    ],
+    "SumKappaDiag": -380,
+    "kappa_000": -360,
+    "kappa_888": -232,
+    "SumGamma_44site": 90.0,
+    "SumGamma_44site_exact": "90.0",
+    "SumGamma_36site": 58.70365178800324,
+    "SumGamma_36site_exact": "58.703651788003242189",
+    "SumGamma_odd": 88.0,
+    "SumGamma_even": 90.0,
+    "SumGamma_total": 178.0,
+    "SumGamma_odd_exact": "88.0",
+    "SumGamma_even_exact": "90.0",
+    "N_gen_sq_264": 264.0,
+    "F_gamma": "264.082129232580244854110185433744352654205847",
+    "F_gamma_float": 264.08212923258026,
+    "rem": "0.0821292325802448541101854337443526542058467051",
+    "rem_float": 0.08212923258024485,
+    "inv_rem": "12.175932595290526613",
+    "chi": -124,
+    "two_sumKC": 264,
+    "F8": 21,
+    "B": 4,
+    "Nd": 44,
+    "correction_19": 19,
+    "V_Lambda": "283.0821292325802448541101854337443526542",
+    "V_Lambda_float": 283.08212923258026,
+    "V_obs": 283.0752,
+    "dev_VLambda": 2.4478416266224854e-05,
+    "dev_VLambda_pct": 0.0024478416266224853,
+    "rho_ratio": 1.0000244784162662,
+    "rho_ratio_exp": 0.9930947191974209,
+    "rho_exp_dev_pct": -0.6905280802579105,
+    "nineteen_from_SumKdiag": 19.0,
+    "n_simplices": 144,
+    "n_points": 48,
+    "sr_raw": 484,
+    "sr_unique": 475,
+    "n_cosimplex": 904,
+    "n_cosimplex_nonzero": 350,
+    "n_cosimplex_zero": 554,
+    "n_active37": 37,
+    "n_inactive11": 11,
+    "star_p0": 144,
+    "star_p32": 30,
+    "star_p33": 18,
+    "nonzero_by_pattern": {
+      "1": 33,
+      "2": 198,
+      "3": 119
+    },
+    "zero_by_pattern": {
+      "1": 3,
+      "2": 220,
+      "3": 331
+    },
+    "cosimplex_violations": 0,
+    "iii_zero_idx": [
+      3,
+      7,
+      14
+    ],
+    "no_edge37": 450,
+    "anomaly_n": 25,
+    "sage_eq_noedge_plus_anomaly": true,
+    "p8": [
+      1.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "p36": [
+      -1.0,
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "p36_is_neg_p8": true,
+    "M_points": 48,
+    "N_points": 85,
+    "h11": 36,
+    "h12": 98,
+    "h11_dual": 98,
+    "h12_dual": 36,
+    "mirror_swap": true,
+    "G_pos_strict": 15,
+    "G_neg_strict": 17,
+    "G_zero_strict": 4,
+    "G_pos_tol0": 17,
+    "G_min_eig": -0.29597996262223014,
+    "kerY": 4,
+    "knnz_3distinct": 714,
+    "knnz_3distinct_domain": 42840,
+    "projection_operator_exists": false,
+    "glsm_r": 32,
+    "glsm_N": 37,
+    "glsm_rank": 32,
+    "glsm_kernel": 5,
+    "glsm_vacdim": 5,
+    "frozen24": 24,
+    "h11_from_B": 36,
+    "lDelta": 42,
+    "Sigma_int": 2,
+    "F8_repunit": 21,
+    "Ngen2_from_B": 9,
+    "L5_from_B": 11,
+    "Nd_from_B_L5": 44,
+    "h11_from_Nd_minus_2B": 36,
+    "P_hat_rows": 134
+  },
+  "identities": {
+    "κ 對稱": {
+      "a": "0",
+      "b": "0",
+      "ok": true,
+      "kind": "independent"
+    },
+    "Σγ_odd = 88 (88-site)": {
+      "a": "88.0",
+      "b": "88",
+      "ok": true,
+      "kind": "independent"
+    },
+    "Σγ_even = 90 (88-site)": {
+      "a": "90.0",
+      "b": "90",
+      "ok": true,
+      "kind": "independent"
+    },
+    "Σγ_total = 178 = 2F₁₁": {
+      "a": "178.0",
+      "b": "178",
+      "ok": true,
+      "kind": "independent"
+    },
+    "Σγ_44site = 90": {
+      "a": "90.0",
+      "b": "90",
+      "ok": true,
+      "kind": "independent"
+    },
+    "3×Σγ_odd = 264": {
+      "a": "264.0",
+      "b": "264",
+      "ok": true,
+      "kind": "independent"
+    },
+    "F(γ) 兩路徑 (ijk vs kij)": {
+      "a": "264.082129232580244854110185433744352654205846705068708534982",
+      "b": "264.082129232580244854110185433744352654205846705068708534982",
+      "ok": true,
+      "kind": "independent"
+    },
+    "264 = −2(Σκ+χ)": {
+      "a": "264",
+      "b": "264",
+      "ok": true,
+      "kind": "independent"
+    },
+    "Σκ = −2B = −8": {
+      "a": "-8",
+      "b": "-8",
+      "ok": true,
+      "kind": "independent"
+    },
+    "Σκ+χ = −3N_d = −132": {
+      "a": "-132",
+      "b": "-132",
+      "ok": true,
+      "kind": "independent"
+    },
+    "19 = |Σκ_diag|/20 (路徑B)": {
+      "a": "19.0",
+      "b": "19",
+      "ok": true,
+      "kind": "independent"
+    },
+    "19 = N_d−25 (路徑A)": {
+      "a": "19",
+      "b": "19",
+      "ok": true,
+      "kind": "independent"
+    },
+    "450 + 25 = 475": {
+      "a": "475",
+      "b": "475",
+      "ok": true,
+      "kind": "independent"
+    },
+    "G: 正+負+零 = 36": {
+      "a": "36",
+      "b": "36",
+      "ok": true,
+      "kind": "independent"
+    },
+    "零模 = ker(Y) = B": {
+      "a": "4",
+      "b": "4",
+      "ok": true,
+      "kind": "independent"
+    },
+    "r = 2B²": {
+      "a": "32",
+      "b": "32",
+      "ok": true,
+      "kind": "independent"
+    },
+    "kernel = F₅ = B+1": {
+      "a": "5",
+      "b": "5",
+      "ok": true,
+      "kind": "independent"
+    },
+    "h11 = 2B²+B = B(2B+1)": {
+      "a": "36",
+      "b": "36",
+      "ok": true,
+      "kind": "independent"
+    },
+    "凍結 24 = N − kernel − 2B": {
+      "a": "24",
+      "b": "24",
+      "ok": true,
+      "kind": "independent"
+    },
+    "CY: 所有 U(1) Σcharge = 0": {
+      "a": "0.0",
+      "b": "0.0",
+      "ok": true,
+      "kind": "independent"
+    },
+    "F₈ = B²+B+1 = 21": {
+      "a": "21",
+      "b": "21",
+      "ok": true,
+      "kind": "independent"
+    },
+    "N_gen² = 2B+1 = 9": {
+      "a": "9",
+      "b": "9",
+      "ok": true,
+      "kind": "independent"
+    },
+    "L₅ = 2B+3 = 11": {
+      "a": "11",
+      "b": "11",
+      "ok": true,
+      "kind": "independent"
+    },
+    "N_d = B·L₅ = 44": {
+      "a": "44",
+      "b": "44",
+      "ok": true,
+      "kind": "independent"
+    },
+    "h11 = N_d − 2B": {
+      "a": "36",
+      "b": "36",
+      "ok": true,
+      "kind": "independent"
+    },
+    "N_d = l(Δ) + Σ_int": {
+      "a": "44",
+      "b": "44",
+      "ok": true,
+      "kind": "independent"
+    },
+    "2Σ_int = B": {
+      "a": "4",
+      "b": "4",
+      "ok": true,
+      "kind": "independent"
+    },
+    "h11 + h21 = N_d + Σγ": {
+      "a": "134",
+      "b": "134",
+      "ok": true,
+      "kind": "independent"
+    }
+  },
+  "n_ident": 28,
+  "n_ident_pass": 28,
+  "failed": []
+}

@@ -1,0 +1,169 @@
+{
+  "pid": "O75",
+  "script": "01_verify_candidate_numbers.py",
+  "engine": "mpmath 1.3.0 dps=60 + sympy 1.13.1",
+  "checks": [
+    {
+      "name": "φ⁴−1 = 3φ+1 (恆等式)",
+      "ok": true,
+      "detail": "φ⁴−1 = 5.8541019662496845446"
+    },
+    {
+      "name": "φ² = φ+1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "φ⁻¹ = φ−1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B = φ³−φ⁻³ = 4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "N_d = B·L₅ = 44",
+      "ok": true,
+      "detail": "4×11 = 44"
+    },
+    {
+      "name": "N_d + B² = Π₆₀ = 60",
+      "ok": true,
+      "detail": "44+16 = 60"
+    },
+    {
+      "name": "61.5 = N_d·L₁₀/N⟨88⟩ = 44×123/88",
+      "ok": true,
+      "detail": "w2 = 123/2 = 61.5"
+    },
+    {
+      "name": "f_unprojected(文檔 0.683282) = 4/(φ⁴−1)",
+      "ok": true,
+      "detail": "現算 0.683281573 vs 文檔 0.683282"
+    },
+    {
+      "name": "4/(φ⁴−1) 同 61.5/90 差異 < 1e-4 (可接受為同一結構量嘅兩個近似)",
+      "ok": true,
+      "detail": "dev = 0.00757526% — 文檔必須標明用邊條式"
+    },
+    {
+      "name": "f_matter(文檔 0.316718) = 1−4/(φ⁴−1)",
+      "ok": true,
+      "detail": "現算 0.316718427"
+    },
+    {
+      "name": "f_baryon(文檔 0.042229) = 2φ⁻¹/(5(φ⁴−1))",
+      "ok": true,
+      "detail": "現算 0.0422291236"
+    },
+    {
+      "name": "f_dm(文檔 0.274489) = (13/2)f_baryon",
+      "ok": true,
+      "detail": "現算 0.2744893034"
+    },
+    {
+      "name": "f_baryon + f_dm = f_matter",
+      "ok": true,
+      "detail": "0.316718427000252 vs 0.316718427000252"
+    },
+    {
+      "name": "f_baryon/f_matter = 2/15 = 2/(3F₅)",
+      "ok": true,
+      "detail": "現算 0.133333333333333"
+    },
+    {
+      "name": "f_dm/f_baryon = 13/2 = F₇/L₀",
+      "ok": true,
+      "detail": "現算 6.5"
+    },
+    {
+      "name": "f_unprojected/f_matter = 4φ/3",
+      "ok": true,
+      "detail": "現算 2.15737865166653"
+    },
+    {
+      "name": "f_unprojected/f_matter = 4φ/3 文檔值 2.157379 (舊值 2.15734 截斷錯已修正)",
+      "ok": true,
+      "detail": "2.157378652"
+    },
+    {
+      "name": "r_bm 文檔值 0.13333",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R_world 文檔值 4129.94 Mpc",
+      "ok": true,
+      "detail": "4129.941562"
+    },
+    {
+      "name": "T_ring × ω_ring = 2π (角頻率身份)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "T_ring 文檔值 84.63 Gyr",
+      "ok": true,
+      "detail": "84.634932"
+    },
+    {
+      "name": "λ_sync 文檔值 294.88 Mpc",
+      "ok": true,
+      "detail": "294.87714"
+    },
+    {
+      "name": "λ_sync/R_world = π/44 (恆等)",
+      "ok": true,
+      "detail": "0.0713998330361317 vs π/44 = 0.0713998330361317"
+    },
+    {
+      "name": "ω_cmb 文檔值 67.407",
+      "ok": true,
+      "detail": "67.407086"
+    },
+    {
+      "name": "Planck 67.36 dev < 0.1%",
+      "ok": true,
+      "detail": "dev = 0.0699022%"
+    },
+    {
+      "name": "c/N_d^∂ = c/45 = 6662.05 km/s",
+      "ok": true,
+      "detail": "6662.054622 km/s"
+    },
+    {
+      "name": "2π/N_d^∂ = 8.0000°",
+      "ok": true,
+      "detail": "8.0°"
+    }
+  ],
+  "summary": {
+    "total": 27,
+    "pass": 27,
+    "fail": 0
+  },
+  "values": {
+    "f_unprojected": "0.6832815729997476356910084",
+    "f_unprojected_from_90": "0.6833333333333333333333333",
+    "f_matter": "0.3167184270002523643089916",
+    "f_baryon": "0.04222912360003364857453221",
+    "f_dm": "0.2744893034002187157344594",
+    "r_bm": "2/15",
+    "r_dmb": "13/2",
+    "r_um": "4φ/3",
+    "r_um_value": "2.1573786516665264643",
+    "omega_ring": "72.59",
+    "R_world_Mpc": "4129.94156219865",
+    "T_ring_Gyr": "84.6349320810153",
+    "L_ring_Mpc": "25949.1881431169",
+    "lambda_sync_Mpc": "294.877137989964",
+    "omega_cmb": "67.4070861199072",
+    "proj_factor_1_minus_pi_over_44": "0.92860016696386833549",
+    "dev_phi_algebra_vs_gamma_path_percent": "0.0075752567654443038184",
+    "v_drift_kms": "6662.05462222",
+    "slip_deg_per_T_ring": "8.0",
+    "w2_61p5_check": 61.5
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "O107-11",
+  "name": "O85 保秩定理獨立重驗 — 6 vs 7",
+  "verdict": "O107 原結論 6 extra U(1) FALSIFIED; 正確數目 7 = L₄",
+  "key_results": {
+    "levi_rank_theorem": "全 77 個 SU(12) 分割 rank ≡ 11",
+    "tensor_rank": 5,
+    "tensor_feasible": false,
+    "tensor_143_singlets": 0,
+    "parabolic_partition": [
+      3,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "parabolic_rank": 11,
+    "parabolic_dim": 19,
+    "parabolic_breaking": 124,
+    "parabolic_143_singlets": 8,
+    "rank_sm": 4,
+    "n_broken_u1": 7,
+    "seven_is": "L₄",
+    "old_count_6": 6,
+    "old_count_valid": false
+  },
+  "passed": 32,
+  "failed": 0,
+  "timestamp": "2026-12-05"
+}

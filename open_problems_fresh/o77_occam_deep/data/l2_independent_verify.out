@@ -1,0 +1,40 @@
+==============================================================================
+O77 L2 — 獨立重算 (零 import L1 / 零讀 docs)
+==============================================================================
+INPUT keys      : 23
+DERIVE keys     : 50
+IDENT           : 8/8 (精確)
+
+關鍵重算值:
+  ODM_over_Ob                            16/3
+  Ob_over_Om                             3/19
+  dev_ODM_over_Ob_pct                    -0.5777777777777717
+  dev_Ob_over_Om_pct                     0.4893772204314824
+  dev_old_ODM_over_Ob_13_2_pct           21.17083333333335
+  dev_old_Ob_over_Om_2_15_pct            -15.142303680524522
+  circular_gap_Ob_over_Om_pct            15.17579661402604
+  circular_gap_ODM_over_Ob_pct           21.226038458501172
+  H0_cmb_projection                      67.4071116192678
+  dev_H0_cmb_pct                         0.06994005235717843
+  dev_BBN_lock_cur_vs_H0cmb_pct          -0.7701140232797122
+  rms_eps5_over_8                        1.1007073211605737e-05
+  dev_rms_vs_fullspectrum_pct            -72.91897280748907
+  coldspot_eps_phi_muK                   149.99778948383602
+  dev_coldspot_eps_phi_pct               11.77182524876008
+  peak_rms_pct                           0.8313102993690731
+  tau_struct                             0.05410473852295148
+  dev_tau_pct                            -0.5427600681038912
+  occam_idcm_strict                      9.5
+  occam_idcm_loose                       3.8
+  n_substituted                          4
+
+  ✅ IDENT 44 = B×L₅ = 4×11                   |Δ|=0.000e+00
+  ✅ IDENT Ω_b+Ω_DM+Ω_Λ = 1                   |Δ|=0.000e+00
+  ✅ IDENT Ω_b/Ω_m 兩路徑                        |Δ|=0.000e+00
+  ✅ IDENT Ω_DM/Ω_b 兩路徑                       |Δ|=0.000e+00
+  ✅ IDENT ε = φ⁻¹/4 兩路徑                      |Δ|=0.000e+00
+  ✅ IDENT ε⁵/8 自洽                            |Δ|=0.000e+00
+  ✅ IDENT 4^(−1/2) = 1/2 (ℓ=1/2 點)           |Δ|=0.000e+00
+  ✅ IDENT ω_cmb = ω_ring(1−π/44): 兩路徑        |Δ|=0.000e+00
+
+寫出: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o77_occam_deep/data/l2_independent_verify.json

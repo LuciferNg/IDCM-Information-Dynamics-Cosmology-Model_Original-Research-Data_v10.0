@@ -1,0 +1,72 @@
+/home/wsl/.local/lib/python3.13/site-packages/cytools/config.py:151: UserWarning: 
+**************************************************************
+Warning: You have enabled experimental features of CYTools.
+Some of these features may be broken or not fully tested,
+and they may undergo significant changes in future versions.
+**************************************************************
+
+  warnings.warn(
+========================================================================
+O62 九期 42: SR pairs 深入
+========================================================================
+[1] active: 37 (0-36?), inactive: [37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
+
+[2] Active-only 冇共同 simplex pairs
+  active-only 冇共同 simplex pairs: 450
+  sage ∩ active-only: 450
+  sage − active-only: 25
+  active-only − sage: 0
+
+[3] 25 個 anomaly (sage 有但我冇)
+  (1,3): 共同 simplex 7 個, 例: [0, 1, 3, 7, 8]
+  (1,6): 共同 simplex 5 個, 例: [0, 1, 6, 7, 34]
+  (1,17): 共同 simplex 5 個, 例: [0, 1, 3, 8, 17]
+  (2,6): 共同 simplex 5 個, 例: [0, 2, 6, 7, 15]
+  (3,8): 共同 simplex 4 個, 例: [0, 1, 3, 7, 8]
+  (6,15): 共同 simplex 5 個, 例: [0, 2, 6, 7, 15]
+  (6,16): 共同 simplex 5 個, 例: [0, 2, 6, 7, 16]
+  (6,17): 共同 simplex 4 個, 例: [0, 6, 16, 17, 19]
+  (6,18): 共同 simplex 4 個, 例: [0, 6, 7, 15, 18]
+  (6,19): 共同 simplex 4 個, 例: [0, 6, 7, 16, 19]
+  (10,12): 共同 simplex 6 個, 例: [0, 3, 5, 10, 12]
+  (12,14): 共同 simplex 7 個, 例: [0, 3, 10, 12, 14]
+  (12,24): 共同 simplex 4 個, 例: [0, 11, 12, 13, 24]
+  (12,25): 共同 simplex 4 個, 例: [0, 10, 11, 12, 25]
+  (12,27): 共同 simplex 4 個, 例: [0, 12, 13, 26, 27]
+  (12,28): 共同 simplex 3 個, 例: [0, 12, 13, 14, 28]
+  (13,14): 共同 simplex 5 個, 例: [0, 12, 13, 14, 25]
+  (14,27): 共同 simplex 4 個, 例: [0, 13, 14, 26, 27]
+  (14,29): 共同 simplex 5 個, 例: [0, 14, 26, 27, 29]
+  (14,30): 共同 simplex 4 個, 例: [0, 12, 14, 28, 30]
+  (15,30): 共同 simplex 3 個, 例: [0, 2, 6, 15, 30]
+  (27,28): 共同 simplex 4 個, 例: [0, 2, 13, 27, 28]
+  (28,29): 共同 simplex 4 個, 例: [0, 2, 27, 28, 29]
+  (29,30): 共同 simplex 4 個, 例: [0, 2, 27, 29, 30]
+  (30,31): 共同 simplex 4 個, 例: [0, 2, 28, 30, 31]
+
+[4] 重新定義: SR = 冇共同 3D cone (4點 face)
+  3D cones (4點): 432
+  冇共同 cone pairs: 912
+  sage ∩ cone-def: 450
+  sage − cone-def: 25
+  cone-def − sage: 462
+
+[5] cytools 計 intersection
+  cytools simplices: 144
+  sage simplex = cytools? False
+  sage 有 cyt 冇: 4
+  cyt 有 sage 冇: 4
+
+========================================================================
+九期 42 總結:
+========================================================================
+
+  active-only 冇共同 simplex: 450
+  sage 484 = 450 ∩ + 25 其他
+
+  anomaly 25 個: 有共同 4-simplex 但可能冇共同 3-cone?
+  cone 定義: 912 pairs
+
+
+Passed: 0, Failed: 0
+🎉 九期 42 完成!

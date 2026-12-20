@@ -1,0 +1,111 @@
+{
+  "query_target": "HD 140283 (HIP 76976)",
+  "source_file": "/tmp/hd_dr3.json",
+  "response": {
+    "metadata": [
+      {
+        "name": "source_id",
+        "datatype": "long",
+        "xtype": null,
+        "arraysize": null,
+        "description": "Unique source identifier (unique within a particular Data Release)",
+        "unit": null,
+        "ucd": "meta.id",
+        "utype": null
+      },
+      {
+        "name": "ra",
+        "datatype": "double",
+        "xtype": null,
+        "arraysize": null,
+        "description": "Right ascension",
+        "unit": "deg",
+        "ucd": "pos.eq.ra;meta.main",
+        "utype": "stc:AstroCoords.Position3D.Value3.C1"
+      },
+      {
+        "name": "dec",
+        "datatype": "double",
+        "xtype": null,
+        "arraysize": null,
+        "description": "Declination",
+        "unit": "deg",
+        "ucd": "pos.eq.dec;meta.main",
+        "utype": "stc:AstroCoords.Position3D.Value3.C2"
+      },
+      {
+        "name": "parallax",
+        "datatype": "double",
+        "xtype": null,
+        "arraysize": null,
+        "description": "Parallax",
+        "unit": "mas",
+        "ucd": "pos.parallax.trig",
+        "utype": null
+      },
+      {
+        "name": "parallax_error",
+        "datatype": "float",
+        "xtype": null,
+        "arraysize": null,
+        "description": "Standard error of parallax",
+        "unit": "mas",
+        "ucd": "stat.error;pos.parallax.trig",
+        "utype": null
+      },
+      {
+        "name": "parallax_over_error",
+        "datatype": "float",
+        "xtype": null,
+        "arraysize": null,
+        "description": "Parallax divided by its standard error",
+        "unit": null,
+        "ucd": "stat.snr;pos.parallax.trig",
+        "utype": null
+      },
+      {
+        "name": "phot_g_mean_mag",
+        "datatype": "float",
+        "xtype": null,
+        "arraysize": null,
+        "description": "G-band mean magnitude",
+        "unit": "mag",
+        "ucd": "phot.mag;em.opt",
+        "utype": null
+      },
+      {
+        "name": "bp_rp",
+        "datatype": "float",
+        "xtype": null,
+        "arraysize": null,
+        "description": "BP - RP colour",
+        "unit": "mag",
+        "ucd": "phot.color;em.opt.B;em.opt.R",
+        "utype": null
+      },
+      {
+        "name": "radial_velocity",
+        "datatype": "float",
+        "xtype": null,
+        "arraysize": null,
+        "description": "Radial velocity",
+        "unit": "km.s**-1",
+        "ucd": "spect.dopplerVeloc.opt;em.opt.I",
+        "utype": "stc:AstroCoords.Velocity3D.Value3.C3"
+      }
+    ],
+    "data": [
+      [
+        6268770373590148224,
+        235.75785685172764,
+        -10.934848057403192,
+        16.26724221803098,
+        0.026034331,
+        624.8381,
+        7.0359693,
+        0.7588825,
+        -170.36223
+      ]
+    ]
+  }
+}

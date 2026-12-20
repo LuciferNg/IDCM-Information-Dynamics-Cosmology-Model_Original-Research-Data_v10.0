@@ -1,5 +1,17 @@
-# O78 — SESSION START
+# O78 SESSION_START — 觀察者 re-framing（44 因果視界 / 88 波相位對偶）
 
+<!-- registry
+pid:     O78
+title:   觀察者 re-framing（44 因果視界 / 88 波相位對偶）
+state:   closed
+verdict: closed
+flags:   -
+owner:   O78
+created: 2026-08-25
+updated: 2026-12-19
+prereq:  O34, O39, O41, O62, O72
+source:  O72 docs/19_unfinished_inventory.md A3 ／ docs/12 H8
+-->
 > **Session**: 2026-08-25（由 O72 移交）｜收尾輪 2026-12-17
 > **狀態**: 🟢 **已閉合** — H8 re-framing 完成；命名已恢復原意（44=因果視界，88=波相位對偶）
 > **權威記錄**: [`01_problem_record.md`](01_problem_record.md)
@@ -8,41 +20,38 @@
 
 ---
 
-## 定位
+
+## 一、接手起點
+
 
 「90/88 世界 vs 觀察者」係咪形而上學？→ 由 O72 未完成工作（H8 / Q5）移交。
 
-## 交接點
+
 
 ```
 來源: O72 docs/19_unfinished_inventory.md (A3) ＋ docs/12 H8
 狀態: 🟢 已閉合 (2026-08-25 攻堅 / 08-26 命名恢復 / 12-17 收尾審計)
 ```
 
-## 一句話狀態
+
 
 奇偶分裂**唔係**形而上學：原命名為 **44 = 因果視界**（causal horizon, R_H = c/H₀）、
 **88 = 因果視界 × 波相位對偶**（v9 發現因果視界具波屬性、引入相位後產生）；
 奇偶差 **μ² = 2** 即 O39 SSB 質量項（無奇偶差 ⟹ 無 SSB ⟹ 無質量）。
 數值平凡（∀ 偶數 N 差皆 2），功能非平凡。
 
-## 起手三件事（新 session 必做）
+
+## 二、先做嘅第一步
+
 
 1. `bash scripts/run_chain.sh` — L1 逐支 → L2 → L3 → AUDIT；全綠先信水位。
    **★ 若 L3 C1/C2/D 或 A 層 C 組紅 ⟹ 先懷疑四件套被外部回滾（見下節污染記錄）**。
 2. 讀 `01_problem_record.md` §五（開放項台帳）＋ §六（禁區）—— 禁區內路線不得重推。
 3. 若動任何數值 → 先改 `l2_independent_verify.py`，令 L2 紅，再改文檔令 L3 綠（期望值只來自 L2）。
 
-## 水位（派生量，由 `data/*.json` 現算，禁寫死）
 
-| 層 | 支 | 產物 | 水位 |
-|:--|:---|:-----|:-----|
-| L1 | `scripts/01`–`08`（推導支，stdout-only） | `data/log_NN.txt` | 8/8 支 OK |
-| L2 | `scripts/l2_independent_verify.py` | `data/l2_independent_verify.json` | **L2 31/31** |
-| L3 | `scripts/l3_doc_crosscheck.py` | `data/l3_doc_crosscheck.json` | **L3 43/43** |
-| A | `scripts/99_final_audit.py` | `data/99_final_audit.json` | 見 JSON `n_pass/n_total` |
+## 三、已知陷阱
 
-## 本輪（12-17）審計揪出並已修復之漂移
 
 ```
 ① docs 宣稱 CMB parity SNR「~4.9σ」→ 誤用 n_ℓ=1000 而宣稱 ℓ∈[30,2000]（實 1971）
@@ -60,7 +69,7 @@
 ⑪ m_7 出處誤引 O54 → 應為 O36/O34；絕對值依賴未定 M₀ ⟹ 只可用比值
 ```
 
-## ★ 污染事故記錄（外部回滾，2026-12-17 14:1x 偵測）
+
 
 ```
 事件: 本檔 與 docs/01_problem_record.md 於 13:50:36.1988618870 被【同一奈秒單次寫入】
@@ -105,7 +114,46 @@
 
 ```
 
-## 相關資源
+
+### 2026-12-19（第二輪）O83 實測回執 → CMB parity 改判 🟡
+
+```
+入站: O83 12-18 兩條 handoff（Planck PR3 full TT 本地譜）
+實測: R = Σ_odd/Σ_even = 1.00005 ± 0.00627 (ℓ=2..2507)
+預言: 44/45 = 0.97778  ⟹ 偏離 +2.278% = **+3.552σ**（O78 獨立實算一致）
+R vs 1.000: +0.008σ ⟹ 觀測宇稱對稱，與「奇 ℓ 少 2.22%」方向相反
+判死門檻: 需 σ_stat ≤ 0.004454（現 0.00627）⟹ 未達 ⟹ 🟡 張力
+★ 弱環 A1: k 宇稱 ↔ ℓ 宇稱對映【從未推導】⟹ 預言降為條件式
+✗ 禁止救援手段: 換 ℓ 域（三域結果一致）、微調 44/45（exact 代數）
+判詞變更: 觀測對應「5 🟢」→「4 🟢 + 1 🟡」
+```
+
+### 2026-12-19 FORMAT 合約化 + 備份對比（本輪）
+
+```
+· 兩檔重組至 _templates/FORMAT.md §四（root 七節、本檔五節）＋ §二 registry 機器塊
+· 內容零刪：before/after 逐行核，遺失 0 行；缺行一律以「附錄 A 建檔原文」逐字補回
+· E:\IDCM Backup（2026-12-05）比對結論：
+    root 305 B / SESSION_START 407 B / docs/01 889 B → 已全數逐字補回
+    doc/02、doc/06 為純前綴合規（append-only 無損）
+    scripts 01/02/03/05/06/08 與備份 **逐 byte 相同**（推導層零漂移）
+    ⚠️ E: 備份之 SESSION_START/docs01 為 12-05 21:02 污染態，不可作救援源
+· 時序核：§六 日期單調不減（08-25→12-19），零回溯污染
+```
+
+## 四、關鍵數字
+
+
+| 層 | 支 | 產物 | 水位 |
+|:--|:---|:-----|:-----|
+| L1 | `scripts/01`–`08`（推導支，stdout-only） | `data/log_NN.txt` | 8/8 支 OK |
+| L2 | `scripts/l2_independent_verify.py` | `data/l2_independent_verify.json` | **L2 35/35** |
+| L3 | `scripts/l3_doc_crosscheck.py` | `data/l3_doc_crosscheck.json` | **L3 49/49** |
+| A | `scripts/99_final_audit.py` | `data/99_final_audit.json` | 見 JSON `n_pass/n_total` |
+
+
+## 五、交接 / 依賴
+
 
 ```
 - O72 docs/19_unfinished_inventory.md — 移交清單（A3 已標閉合）
@@ -115,7 +163,7 @@
 - O75 docs/05_o78_causal_horizon_rename.md — 命名納入 + N-6 待裁項
 ```
 
-## 交接（register）
+
 
 - **Register 狀態**: `O78 closed, verdict=closed`（2026-12-17 收尾輪）
 - 入站 handoff：**1** 條（O75 回執，2026-12-17 13:36）—— 已處理並回覆：
@@ -126,3 +174,35 @@
   `O75` ×2（R3 命名統一 + 回執更正）· `O72`（H8 閉合回報 + 收尾三處）
 - 殘留逐項定性：見 [`docs/08_residual_and_open.md`](docs/08_residual_and_open.md)
 - **本輪零 git 命令**（用戶硬規則）；全部改動已在碟、未提交，待一次過 commit。
+## 附錄 A：建檔原文（407 B scaffold，mtime 2026-12-05 21:02；append-only 保留）
+
+> 來源：`E:\IDCM Backup\…\o78_observer_reframing\SESSION_START.md`
+> （與 `.git` HEAD blob `288a033882fe81ba` 同一版本 —— 即 13:50:36 回滾事故所用之內容）。
+> 2026-12-17 重建時整段被替換，現按「歷史完整性」補回原文，一字不改。
+
+```markdown
+# O78 — SESSION START
+
+> **Session**: 2026-08-25 (由 O72 移交)
+> **狀態**: 🔴 已註冊 — 待攻堅
+
+---
+
+## 定位
+
+觀察者 re-framing (90/88 形而上學?) — 由 O72 未完成工作移交。
+
+## 交接點
+
+```
+來源: O72 docs/19_unfinished_inventory.md
+狀態: 🔴 未開始
+```
+
+## 相關資源
+
+```
+- O72 docs/19_unfinished_inventory.md — 移交清單
+- O72 docs/01-18 — 背景
+```
+```

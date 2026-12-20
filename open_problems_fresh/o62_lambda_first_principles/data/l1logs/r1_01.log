@@ -1,0 +1,163 @@
+========================================================================
+O62 一期 01: 真 κ prepotential 掃描
+========================================================================
+
+[1] 真 κ (CYTools intersection)
+  κ shape: (36, 36, 36), 非零: 1341
+  κ range: [-360.0, 180.0]
+
+[2] Prepotential 工具
+
+[3] 自然 Kähler 參數方案掃描
+  V_obs = 283.0752, V₁₀+44γ₆ = 282.9706
+  gamma_n (γ1..γ36)      F=    264.0821 |∂F|=  211.0871 Σ∂F=   -5.4394 Yker=4 Mrank=32
+  gamma_36..1 (反向)       F=   -190.1285 |∂F|=  199.0511 Σ∂F=  -21.8868 Yker=4 Mrank=32
+  phi^(-i)               F=     -3.7772 |∂F|=  102.6756 Σ∂F=   -0.3369 Yker=4 Mrank=32
+  phi^(i-1)              F=17495011156765255401472.0000 |∂F|=2700951326273597.0000 Σ∂F=-311840204629.5000 Yker=0 Mrank=33
+  phi^(35-i)             F=-33179958386432579469312.0000 |∂F|=43712132736618552.0000 Σ∂F=-143424677124854.1562 Yker=0 Mrank=35
+  phi^(-i-1)             F=     -0.8917 |∂F|=   39.2186 Σ∂F=   -0.1287 Yker=4 Mrank=32
+  1/(i+1)                F=    -11.9023 |∂F|=   99.9315 Σ∂F=   -0.2759 Yker=4 Mrank=32
+  1/(i+1)^2              F=    -35.5794 |∂F|=  158.8472 Σ∂F=   -0.0472 Yker=4 Mrank=32
+  Lucas L_(i+2)          F=313935239221122948923392.0000 |∂F|=18512595884511236.0000 Σ∂F=-2137376672208.0000 Yker=0 Mrank=34
+  Fib F_(i+2)            F=118945490220766522769408.0000 |∂F|=9693321020536180.0000 Σ∂F=-1119147507368.0000 Yker=0 Mrank=34
+  t=i+1                  F= 134269.5000 |∂F|=16444.9777 Σ∂F= -696.0000 Yker=4 Mrank=32
+  t=1 (uniform)          F=     -1.3333 |∂F|=    2.1213 Σ∂F=   -4.0000 Yker=34 Mrank=2
+  2^(-i)                 F=    -15.3527 |∂F|=  122.2514 Σ∂F=   -0.1875 Yker=4 Mrank=32
+  sin(π(i+1)/44)         F=     -4.6309 |∂F|=   34.4173 Σ∂F=   -0.5165 Yker=4 Mrank=32
+  gamma^2                F=  17493.8534 |∂F|= 3436.0261 Σ∂F=  -43.9028 Yker=4 Mrank=32
+  sqrt(gamma)            F=     12.3512 |∂F|=   52.7623 Σ∂F=   -2.4078 Yker=4 Mrank=32
+
+[4] Yukawa kernel 分析 (kernel = 通量零模 N)
+  O61: kernel(A) = 4 係 t 無關 (Σκ_ijk v_k = 0)
+  但 kernel(Y(t)) 依賴 t:
+    gamma_n (γ1..γ36): kernel(Y) = 4, F = 264.0821
+    gamma_36..1 (反向): kernel(Y) = 4, F = -190.1285
+    phi^(-i): kernel(Y) = 4, F = -3.7772
+    phi^(-i-1): kernel(Y) = 4, F = -0.8917
+    1/(i+1): kernel(Y) = 4, F = -11.9023
+    1/(i+1)^2: kernel(Y) = 4, F = -35.5794
+    t=i+1: kernel(Y) = 4, F = 134269.5000
+    t=1 (uniform): kernel(Y) = 34, F = -1.3333
+    2^(-i): kernel(Y) = 4, F = -15.3527
+    sin(π(i+1)/44): kernel(Y) = 4, F = -4.6309
+    gamma^2: kernel(Y) = 4, F = 17493.8534
+    sqrt(gamma): kernel(Y) = 4, F = 12.3512
+
+[5] F(t) vs V_Λ 目標
+  V₁₀ = 275.0182, V₁₀+44γ₆ = 282.9706, V_obs = 283.0752
+  搜索: F(t) ≈ 275/283? (1-6 個數量級內)
+    gamma_n (γ1..γ36)      F=    264.082129  F/V_target=  9.33e-01  ln|F|=    5.5763
+    gamma_36..1 (反向)       F=   -190.128487  F/V_target=  6.72e-01  ln|F|=    5.2477
+    1/(i+1)^2              F=    -35.579420  F/V_target=  1.26e-01  ln|F|=    3.5718
+    2^(-i)                 F=    -15.352691  F/V_target=  5.43e-02  ln|F|=    2.7313
+    sqrt(gamma)            F=     12.351201  F/V_target=  4.36e-02  ln|F|=    2.5138
+    1/(i+1)                F=    -11.902335  F/V_target=  4.21e-02  ln|F|=    2.4767
+    sin(π(i+1)/44)         F=     -4.630877  F/V_target=  1.64e-02  ln|F|=    1.5327
+    gamma^2                F=  17493.853360  F/V_target=  6.18e+01  ln|F|=    9.7696
+    phi^(-i)               F=     -3.777232  F/V_target=  1.33e-02  ln|F|=    1.3290
+    t=1 (uniform)          F=     -1.333333  F/V_target=  4.71e-03  ln|F|=    0.2877
+    phi^(-i-1)             F=     -0.891683  F/V_target=  3.15e-03  ln|F|=   -0.1146
+    t=i+1                  F= 134269.500000  F/V_target=  4.74e+02  ln|F|=   11.8076
+    phi^(i-1)              F=17495011156765255401472.000000  F/V_target=  6.18e+19  ln|F|=   51.2162
+    phi^(35-i)             F=-33179958386432579469312.000000  F/V_target=  1.17e+20  ln|F|=   51.8562
+    Fib F_(i+2)            F=118945490220766522769408.000000  F/V_target=  4.20e+20  ln|F|=   53.1330
+    Lucas L_(i+2)          F=313935239221122948923392.000000  F/V_target=  1.11e+21  ln|F|=   54.1035
+
+[6] 穩定點求解: Y(t)·N = 0
+  gamma_n (γ1..γ36): 零模 sum|N| = 8 (66? False, 90? False, 44? False)
+  gamma_n (γ1..γ36): 零模 sum|N| = 4 (66? False, 90? False, 44? False)
+  gamma_n (γ1..γ36): 零模 sum|N| = 8 (66? False, 90? False, 44? False)
+  gamma_n (γ1..γ36): 零模 sum|N| = 9 (66? False, 90? False, 44? False)
+  gamma_36..1 (反向): 零模 sum|N| = 12 (66? False, 90? False, 44? False)
+  gamma_36..1 (反向): 零模 sum|N| = 4 (66? False, 90? False, 44? False)
+  gamma_36..1 (反向): 零模 sum|N| = 6 (66? False, 90? False, 44? False)
+  gamma_36..1 (反向): 零模 sum|N| = 13 (66? False, 90? False, 44? False)
+  phi^(-i): 零模 sum|N| = 10 (66? False, 90? False, 44? False)
+  phi^(-i): 零模 sum|N| = 10 (66? False, 90? False, 44? False)
+  phi^(-i): 零模 sum|N| = 12 (66? False, 90? False, 44? False)
+  phi^(-i): 零模 sum|N| = 4 (66? False, 90? False, 44? False)
+  phi^(-i-1): 零模 sum|N| = 4 (66? False, 90? False, 44? False)
+  phi^(-i-1): 零模 sum|N| = 9 (66? False, 90? False, 44? False)
+  phi^(-i-1): 零模 sum|N| = 9 (66? False, 90? False, 44? False)
+  phi^(-i-1): 零模 sum|N| = 6 (66? False, 90? False, 44? False)
+  1/(i+1): 零模 sum|N| = 4 (66? False, 90? False, 44? False)
+  1/(i+1): 零模 sum|N| = 8 (66? False, 90? False, 44? False)
+  1/(i+1): 零模 sum|N| = 6 (66? False, 90? False, 44? False)
+  1/(i+1): 零模 sum|N| = 10 (66? False, 90? False, 44? False)
+  1/(i+1)^2: 零模 sum|N| = 7 (66? False, 90? False, 44? False)
+  1/(i+1)^2: 零模 sum|N| = 4 (66? False, 90? False, 44? False)
+  1/(i+1)^2: 零模 sum|N| = 14 (66? False, 90? False, 44? False)
+  1/(i+1)^2: 零模 sum|N| = 9 (66? False, 90? False, 44? False)
+  t=i+1: 零模 sum|N| = 7 (66? False, 90? False, 44? False)
+  t=i+1: 零模 sum|N| = 8 (66? False, 90? False, 44? False)
+  t=i+1: 零模 sum|N| = 8 (66? False, 90? False, 44? False)
+  t=i+1: 零模 sum|N| = 4 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 5 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 5 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 4 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 3 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 3 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 2 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 3 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 2 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 5 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 2 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 3 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 1 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 1 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 1 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 1 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 1 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 1 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 1 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 1 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 1 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 1 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 1 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 1 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 1 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 1 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 4 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 4 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 1 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 3 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 5 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 5 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 3 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 2 (66? False, 90? False, 44? False)
+  t=1 (uniform): 零模 sum|N| = 2 (66? False, 90? False, 44? False)
+  2^(-i): 零模 sum|N| = 4 (66? False, 90? False, 44? False)
+  2^(-i): 零模 sum|N| = 9 (66? False, 90? False, 44? False)
+  2^(-i): 零模 sum|N| = 12 (66? False, 90? False, 44? False)
+  2^(-i): 零模 sum|N| = 7 (66? False, 90? False, 44? False)
+  sin(π(i+1)/44): 零模 sum|N| = 8 (66? False, 90? False, 44? False)
+  sin(π(i+1)/44): 零模 sum|N| = 8 (66? False, 90? False, 44? False)
+  sin(π(i+1)/44): 零模 sum|N| = 7 (66? False, 90? False, 44? False)
+  sin(π(i+1)/44): 零模 sum|N| = 4 (66? False, 90? False, 44? False)
+  gamma^2: 零模 sum|N| = 14 (66? False, 90? False, 44? False)
+  gamma^2: 零模 sum|N| = 4 (66? False, 90? False, 44? False)
+  gamma^2: 零模 sum|N| = 13 (66? False, 90? False, 44? False)
+  gamma^2: 零模 sum|N| = 16 (66? False, 90? False, 44? False)
+  sqrt(gamma): 零模 sum|N| = 17 (66? False, 90? False, 44? False)
+  sqrt(gamma): 零模 sum|N| = 4 (66? False, 90? False, 44? False)
+  sqrt(gamma): 零模 sum|N| = 12 (66? False, 90? False, 44? False)
+  sqrt(gamma): 零模 sum|N| = 13 (66? False, 90? False, 44? False)
+
+========================================================================
+一期 01 總結:
+========================================================================
+
+  κ prepotential 掃描完成:
+  - 16 個自然 t 方案
+  - 每個 F(t), ∂F, Y(t) kernel, 質量矩陣 rank 已記錄
+
+  關鍵發現:
+  - kernel(Y(t)) 依賴 t (同 O61 誠實修正一致)
+  - F(t) 數量級: 邊啲 t 方案嘅 F 接近 V_Λ ≈ 283?
+  - 零模 N 嘅整數化 sum|N| 對齊 66/90?
+
+  → 下一步 (一期 02): P̂ 奇異值譜真空能 + 二期 GVW 鎖定
+
+
+Passed: 0, Failed: 0
+🎉 一期 01 完成!

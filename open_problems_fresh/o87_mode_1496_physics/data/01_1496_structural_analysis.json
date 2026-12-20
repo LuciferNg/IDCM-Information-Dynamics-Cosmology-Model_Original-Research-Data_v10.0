@@ -1,0 +1,162 @@
+{
+  "test": "O87 01: 1496 完整結構分析",
+  "n_pass": 29,
+  "n_total": 29,
+  "checks": [
+    {
+      "tag": "dim = N_d × K_TREE_FULL = 1496",
+      "pass": true,
+      "detail": "1496"
+    },
+    {
+      "tag": "1496 = 44 × 34",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 = 2³ × 11 × 17 (質因數)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 = 88 × 17",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 = 8 × 187",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 = 4 × 374",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 = 22 × 68",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 ÷ 44 = 34",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 ÷ 34 = 44",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 ÷ 88 = 17",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 ÷ 11 = 136",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 ÷ 8 = 187",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 ÷ 17 = 88",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 mod 90 = 56",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 mod 946 = 550",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 mod 264 = 176",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 − 946 = 550 = 10×F₁₀",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 + 264 = 1760 = 40×44 = 20×88",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 ÷ 264 = 17/3 精確",
+      "pass": true,
+      "detail": "5.6666666667"
+    },
+    {
+      "tag": "34 = F₉ (Fibonacci)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "33 = h11 − N_gen = 36 − 3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "34 = 33 + 1 (K_Tree 級 + 根)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "34 = N_gen × L₅ + 1 = 3×11+1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "符號空間 = 1496 × 1936 = 2,896,256",
+      "pass": true,
+      "detail": "2896256"
+    },
+    {
+      "tag": "8×8 陣列 64×1496 = 95,744",
+      "pass": true,
+      "detail": "95744"
+    },
+    {
+      "tag": "16×16 陣列 256×1496 = 382,976",
+      "pass": true,
+      "detail": "382976"
+    },
+    {
+      "tag": "SM dof ~100 ≪ 1496 ⟹ 非粒子譜",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "通量子 66/90 ≪ 1496 ⟹ 非質量矩陣",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "44×34 = 1496 ⟹ 係張量積維度",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "dim_1496": 1496,
+  "K_TREE_FULL": 34,
+  "sym_space": 2896256,
+  "channels_8x8": 95744,
+  "channels_16x16": 382976,
+  "factors": {
+    "44x34": 1496,
+    "88x17": 1496,
+    "2^3*11*17": 1496
+  }
+}

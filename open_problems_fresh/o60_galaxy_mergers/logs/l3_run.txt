@@ -1,0 +1,66 @@
+==============================================================================
+O60 L3 文檔交叉核對（期望值只來自 L2）
+==============================================================================
+✅ 01_problem_record.md               [τ               ] got=13.4701      exp=13.4701      dev=2.77e-06
+✅ 01_problem_record.md               [T_sync          ] got=84.6349      exp=84.6349      dev=7.90e-10
+✅ 01_problem_record.md               [質量比             ] got=0.24         exp=0.241667     dev=6.90e-03 (anchor×2)
+✅ 01_problem_record.md               [T_orbit/T_sync  ] got=0.51         exp=0.51408      dev=7.94e-03 (anchor×4)
+✅ 01_problem_record.md               [t_iso 偏差%       ] got=7.5          exp=7.49764      dev=3.14e-04
+✅ 01_problem_record.md               [LKH→GSE 步數      ] got=1.87         exp=1.87157      dev=8.38e-04
+✅ SESSION_START.md                   [T_orbit/T_sync  ] got=0.51         exp=0.51408      dev=7.94e-03
+✅ SESSION_START.md                   [M31 內圈 χ²/dof   ] got=1            exp=1.04054      dev=3.90e-02
+✅ SESSION_START.md                   [質量比             ] got=0.24         exp=0.241667     dev=6.90e-03 (anchor×2)
+✅ 02_m31_rar_verification.md         [χ²/dof best-fit ] got=1.041        exp=1.04054      dev=4.44e-04
+✅ 02_m31_rar_verification.md         [V25             ] got=219.9        exp=219.948      dev=2.19e-04
+✅ 02_m31_rar_verification.md         [V125            ] got=205.4        exp=205.376      dev=1.15e-04
+✅ 02_m31_rar_verification.md         [IDCM 跌幅%        ] got=6.6          exp=6.62511      dev=3.79e-03
+✅ 02_m31_rar_verification.md         [觀測跌幅%           ] got=23.14        exp=23.1439      dev=1.70e-04
+✅ 03_merger_mass_ladder.md           [M_d3            ] got=4.53e+12     exp=4.52805e+12  dev=4.32e-04
+✅ 03_merger_mass_ladder.md           [M_d4            ] got=7.08e+10     exp=7.07507e+10  dev=6.97e-04
+✅ 03_merger_mass_ladder.md           [M_d5            ] got=1.11e+09     exp=1.10548e+09  dev=4.09e-03
+✅ 03_merger_mass_ladder.md           [LKH M_tot       ] got=1.45e+10     exp=1.45e+10     dev=0.00e+00
+✅ 03_merger_mass_ladder.md           [Sgr M_tot       ] got=1.16e+10     exp=1.16e+10     dev=0.00e+00
+✅ 03_merger_mass_ladder.md           [LKH d 級         ] got=4.38         exp=4.38112      dev=2.55e-04
+✅ 03_merger_mass_ladder.md           [勘誤證據 M_tot      ] got=1.45e+10     exp=1.45e+10     dev=0.00e+00
+✅ 03_merger_mass_ladder.md           [勘誤證據 d          ] got=4.38         exp=4.38112      dev=2.55e-04
+✅ 04_three_directions.md             [T_7             ] got=12.215       exp=12.2149      dev=1.05e-05
+✅ 04_three_directions.md             [T_8             ] got=10.722       exp=10.7223      dev=2.67e-05
+✅ 04_three_directions.md             [T_15            ] got=5.92         exp=5.92004      dev=6.13e-06
+✅ 04_three_directions.md             [T_11            ] got=7.894        exp=7.89378      dev=2.84e-05
+✅ 04_three_directions.md             [p_strong        ] got=0.00028      exp=0.000281467  dev=5.21e-03
+✅ 04_three_directions.md             [VPOS vs M31     ] got=64.3         exp=64.256       dev=6.85e-04
+✅ 04_three_directions.md             [VPOS 盤傾角        ] got=13.5         exp=13.5         dev=0.00e+00
+✅ 04_three_directions.md             [M31 距 VPOS      ] got=25.7         exp=25.744       dev=1.71e-03
+✅ README.md                          [τ               ] got=13.4701      exp=13.4701      dev=2.77e-06
+✅ README.md                          [T_sync          ] got=84.6349      exp=84.6349      dev=7.90e-10
+✅ README.md                          [T_7             ] got=12.215       exp=12.2149      dev=1.05e-05
+✅ README.md                          [T_8             ] got=10.722       exp=10.7223      dev=2.67e-05
+✅ README.md                          [T_15            ] got=5.92         exp=5.92004      dev=6.13e-06
+✅ README.md                          [M_d3            ] got=4.53e+12     exp=4.52805e+12  dev=4.32e-04
+✅ README.md                          [M_d4            ] got=7.08e+10     exp=7.07507e+10  dev=6.97e-04
+✅ README.md                          [M_d5            ] got=1.11e+09     exp=1.10548e+09  dev=4.09e-03
+✅ README.md                          [LKH M_tot       ] got=1.45e+10     exp=1.45e+10     dev=0.00e+00
+✅ README.md                          [LKH d           ] got=4.38         exp=4.38112      dev=2.55e-04
+✅ README.md                          [質量比             ] got=0.24         exp=0.241667     dev=6.90e-03
+✅ README.md                          [χ²/dof          ] got=1.041        exp=1.04054      dev=4.44e-04
+✅ README.md                          [T_orbit/T_sync  ] got=0.514        exp=0.51408      dev=1.56e-04
+✅ final_result.md                    [M_d3            ] got=4.53e+12     exp=4.52805e+12  dev=4.32e-04
+✅ final_result.md                    [f_peak          ] got=0.034483     exp=0.0344828    dev=7.00e-06
+✅ final_result.md                    [LKH M_tot       ] got=1.45e+10     exp=1.45e+10     dev=0.00e+00
+✅ final_result.md                    [Sgr M_tot       ] got=1.16e+10     exp=1.16e+10     dev=0.00e+00
+✅ final_result.md                    [質量比             ] got=0.2417       exp=0.241667     dev=1.38e-04
+✅ final_result.md                    [T_sync          ] got=84.6349      exp=84.6349      dev=7.90e-10
+✅ final_result.md                    [T_7             ] got=12.215       exp=12.2149      dev=1.05e-05
+✅ final_result.md                    [T_8             ] got=10.722       exp=10.7223      dev=2.67e-05
+✅ final_result.md                    [T_15            ] got=5.92         exp=5.92004      dev=6.13e-06
+✅ final_result.md                    [軌道週期            ] got=43.5         exp=43.5091      dev=2.10e-04
+✅ final_result.md                    [χ²/dof          ] got=1.041        exp=1.04054      dev=4.44e-04
+✅ final_result.md                    [d_obs           ] got=1.499        exp=1.49947      dev=3.16e-04
+✅ final_result.md                    [d_med           ] got=3.09         exp=3.08969      dev=1.01e-04
+✅ final_result.md                    [q_obs           ] got=6.35         exp=6.351        dev=1.57e-04
+✅ final_result.md                    [p_strong        ] got=0.000281     exp=0.000281467  dev=1.66e-03
+✅ final_result.md                    [VPOS vs M31     ] got=64.26        exp=64.256       dev=6.26e-05
+✅ final_result.md                    [M31 距 VPOS      ] got=25.74        exp=25.744       dev=1.56e-04
+✅ final_result.md                    [v_rel/v_esc     ] got=0.71         exp=0.70621      dev=5.37e-03
+
+L3 = 61/61 PASS

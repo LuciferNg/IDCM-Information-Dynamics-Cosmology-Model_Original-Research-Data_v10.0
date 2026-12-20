@@ -1,0 +1,80 @@
+========================================================================
+O87 06 — 複合譜消費者地圖
+========================================================================
+
+[1] 命中：30 檔 / 42 行
+  🔴C main_problems/p10_ktree_structure/README.md  (1 行, 消費型 1)
+        L6: λ_{n,m} = γ_n·μ_m（1496 維）全部由 x²+x−1=0 → φ 幾何閉合唯一強迫，零自由參數。
+     main_problems/p10_ktree_structure/docs/00_record.md  (2 行, 消費型 0)
+     main_problems/p10_ktree_structure/docs/04_verification_record.md  (2 行, 消費型 0)
+  🔴C main_problems/p10_ktree_structure/final_result.md  (2 行, 消費型 1)
+        L6: K_Chain 44 與 K_Tree 33 及其複合光譜 λ_{n,m} = γ_n·μ_m (1496 維) 全部由 x²+x−1=0 → φ 幾何閉合唯一強迫，零自由參數；四部曲結構證明 (44/33/CY₃/密度) 全部驗證通過。
+     main_problems/p10_ktree_structure/scripts/00_master_verification.py  (2 行, 消費型 0)
+     main_problems/p10_ktree_structure/scripts/01_ktree_definition.py  (1 行, 消費型 0)
+     main_problems/p10_ktree_structure/scripts/02_ktree_33levels.py  (1 行, 消費型 0)
+     main_problems/p14_global_routing_table/docs/06_crystal_comm_derivation.md  (1 行, 消費型 0)
+  🔴C main_problems/p14_global_routing_table/docs/07_o1_no_carrier_comm.md  (1 行, 消費型 1)
+        L74: λ_{n,m} = γ_n · μ_m,  γ_n = 4sin²(πn/88),  μ_m = φ^{L-m}
+     main_problems/p14_global_routing_table/scripts/27_crystal_phonon_isomorphism.py  (2 行, 消費型 0)
+     main_problems/p14_global_routing_table/scripts/28_crystal_matrix_antenna.py  (3 行, 消費型 0)
+  🔴C open_problems_fresh/o123_neutrino_delta_cp/scripts/02_tensor_phase_nogo.py  (1 行, 消費型 1)
+        L9: U1. 張量積譜 λ_{n,m} = γ_n·μ_m 全實 ⟹ 無內在相位 (數值驗證)
+     open_problems_fresh/o163_dm_identity/docs/29_kchain_coupling.md  (1 行, 消費型 0)
+     open_problems_fresh/o188_lattice_quantum_gravity/01_problem_record.md  (1 行, 消費型 0)
+     open_problems_fresh/o188_lattice_quantum_gravity/docs/09_l1a_tensor_spectrum.md  (2 行, 消費型 0)
+     open_problems_fresh/o204_wfield_constitution/scripts/02_constitution.py  (2 行, 消費型 0)
+     open_problems_fresh/o221_low_energy_continuum/docs/02_gr_qm_reduction.md  (1 行, 消費型 0)
+  🔴C open_problems_fresh/o72_kchain_ktree_reality/01_problem_record.md  (1 行, 消費型 1)
+        L59: 附帶辨識：O188 值域 [5.4e51, 3.3e61] = 乘積譜 γ_n·μ_m（B 版），
+     open_problems_fresh/o72_kchain_ktree_reality/docs/01_definition.md  (1 行, 消費型 0)
+     open_problems_fresh/o72_kchain_ktree_reality/docs/02_lcdm_challenges.md  (1 行, 消費型 0)
+     open_problems_fresh/o72_kchain_ktree_reality/docs/03_answers.md  (1 行, 消費型 0)
+     open_problems_fresh/o72_kchain_ktree_reality/docs/04_occam_table.md  (1 行, 消費型 0)
+     open_problems_fresh/o72_kchain_ktree_reality/docs/05_translation_dictionary.md  (1 行, 消費型 0)
+     open_problems_fresh/o72_kchain_ktree_reality/docs/09_translation_v2.md  (1 行, 消費型 0)
+     open_problems_fresh/o72_kchain_ktree_reality/docs/16_H5_verdict.md  (1 行, 消費型 0)
+     open_problems_fresh/o72_kchain_ktree_reality/docs/20_residual_open_problems.md  (1 行, 消費型 0)
+     open_problems_fresh/o72_kchain_ktree_reality/scripts/02_definition_verify.py  (1 行, 消費型 0)
+     open_problems_fresh/o72_kchain_ktree_reality/scripts/17_H5_1496.py  (1 行, 消費型 0)
+  🔴C open_problems_fresh/o72_kchain_ktree_reality/scripts/23_o87_mu_adjudication.py  (4 行, 消費型 2)
+        L20: span = span(γ) + span(μ) ⟹ 係【乘積譜 γ_n·μ_m（B 版）】，
+        L136: C7    ⟹ O188 值域 [5.4e51, 3.3e61] 係**乘積譜 γ_n·μ_m（B 版）**，
+     open_problems_fresh/o77_occam_deep/docs/03_h1h5_integration.md  (1 行, 消費型 0)
+
+[2] 分類：消費型 C = 6 檔 / 7 行；純定義型 D = 21 檔
+  ✅ 2a 掃描覆蓋 ≥ 20 檔（對照組非空） 30 檔
+  ✅ 2b 存在消費型檔 ⟹ 05 之 Q3 假設被否證（誠實記錄） C=6 檔
+  ✅ 2c 消費型亦可分類出處（非全體一致） C 6 / 總 30
+
+[3] 關鍵消費者逐條核
+  ✅ open_problems_fresh/o123_neutrino_delta_cp/scripts/02_tensor_phase_nogo.py
+      → U1 張量積譜全實 ⟹ 無內在相位（CP 相位 no-go）；cls=C
+  ✅ 3 open_problems_fresh 存在且被掃到 cls=C
+  ✅ open_problems_fresh/o72_kchain_ktree_reality/docs/01_definition.md
+      → λ_{n,m} = γ_n·μ_m 之自足定義（上游定義源）；cls=D
+  ✅ 3 open_problems_fresh 存在且被掃到 cls=D
+  ✅ open_problems_fresh/o188_lattice_quantum_gravity/docs/09_l1a_tensor_spectrum.md
+      → 全張量積譜掃描 vs 面積譜（R2 空白填補）；cls=M
+  ✅ 3 open_problems_fresh 存在且被掃到 cls=M
+    O123 源碼內 PASS 字串: 無；data json: 0 個
+  ✅ 3c O123 之消費係真代碼（含 kron 張量積運算），非散文 kron=True
+  ✅ 3d O123 之消費【無】機讀佐證（源碼無 PASS、data 0 個 json）⟹ 記錄為 finding landed=False
+
+========================================================================
+判決（R2 重寫）
+========================================================================
+
+  05 之 Q3 原假設：「本 O 以外零檔消費 λ_{n,m} 乘積」→ **否證**（6 檔消費型）。
+  逐條查證後：
+    · 消費型 C = 6 檔 / 7 行 —— 乘積**確實**被用作推導前提
+    · 關鍵消費者: O123 U1（張量積譜全實 ⟹ 無內在相位）—— 係一個真 no-go 推導
+    · 純定義型 D = 21 檔 —— 只寫定義、無消費
+
+  ⟹ R2 結論改寫（三層）：
+    (i) 譜本身：1496 個 λ_{n,m} 全互異、對偶無碰撞 ⟹ **無退化**（05 Q1/Q2 成立）
+    (ii) 消費層：複合譜**有**消費者（至少 O123 之 CP 相位 no-go）⟹
+         「張量積從未被使用」**錯**；1496 之乘積譜至少支撐一個真結論
+    (iii) 主判詞不變：1496（= 個數）仍非物理實體；被消費嘅係**逐個 eigenvalue**，
+         唔係「1496 呢個數」。O123 用的是「譜全實」這個性質，與 1496 無關。
+
+判：消費者地圖 ⟹ 8/8 PASS

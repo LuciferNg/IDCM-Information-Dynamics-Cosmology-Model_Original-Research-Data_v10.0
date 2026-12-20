@@ -1,0 +1,306 @@
+{
+  "date": "2026-12-17",
+  "purpose": "上游漂移審計 + 下游影響量化",
+  "mpmath": true,
+  "mendeleev": {
+    "chi2_old_6gal": 265.5944,
+    "chi2_new_6gal": 709.3036,
+    "chi2_old_5gal_excl_4258": 5.0007,
+    "chi2_new_5gal_excl_4258": 21.7794,
+    "chi2_dof_old_5gal": 1.0001,
+    "chi2_dof_new_5gal": 4.3559,
+    "rows_old": [
+      {
+        "gal": "UGC 3789",
+        "z": 0.011074,
+        "D_obs": 51.5,
+        "D_pred_old": 45.678,
+        "sigma_old": -1.37
+      },
+      {
+        "gal": "NGC 6264",
+        "z": 0.033999,
+        "D_obs": 132.1,
+        "D_pred_old": 139.844,
+        "sigma_old": 0.408
+      },
+      {
+        "gal": "NGC 6323",
+        "z": 0.026023,
+        "D_obs": 109.4,
+        "D_pred_old": 107.147,
+        "sigma_old": -0.079
+      },
+      {
+        "gal": "NGC 5765b",
+        "z": 0.028439,
+        "D_obs": 112.2,
+        "D_pred_old": 117.058,
+        "sigma_old": 0.925
+      },
+      {
+        "gal": "CGCG 074-064",
+        "z": 0.023924,
+        "D_obs": 87.6,
+        "D_pred_old": 98.53,
+        "sigma_old": 1.448
+      },
+      {
+        "gal": "NGC 4258",
+        "z": 0.002266,
+        "D_obs": 7.58,
+        "D_pred_old": 9.356,
+        "sigma_old": 16.143
+      }
+    ],
+    "rows_new": [
+      {
+        "gal": "UGC 3789",
+        "z": 0.011074,
+        "D_obs": 51.5,
+        "D_pred_new": 50.981,
+        "sigma_new": -0.122
+      },
+      {
+        "gal": "NGC 6264",
+        "z": 0.033999,
+        "D_obs": 132.1,
+        "D_pred_new": 155.247,
+        "sigma_new": 1.218
+      },
+      {
+        "gal": "NGC 6323",
+        "z": 0.026023,
+        "D_obs": 109.4,
+        "D_pred_new": 119.166,
+        "sigma_new": 0.343
+      },
+      {
+        "gal": "NGC 5765b",
+        "z": 0.028439,
+        "D_obs": 112.2,
+        "D_pred_new": 130.115,
+        "sigma_new": 3.412
+      },
+      {
+        "gal": "CGCG 074-064",
+        "z": 0.023924,
+        "D_obs": 87.6,
+        "D_pred_new": 109.635,
+        "sigma_new": 2.919
+      },
+      {
+        "gal": "NGC 4258",
+        "z": 0.002266,
+        "D_obs": 7.58,
+        "D_pred_new": 10.464,
+        "sigma_new": 26.221
+      }
+    ],
+    "verdict": "A1/B1 之 χ²(5)=1.00/dof 係舊(已證偽)伸長律產物; 新律值見上, 須由 O11 重述"
+  },
+  "pass": 40,
+  "fail": 0,
+  "gates": [
+    {
+      "name": "mpmath 可用 (dps=50)",
+      "ok": true,
+      "detail": "精確算術要求"
+    },
+    {
+      "name": "舊律 6 星系 χ² 重現 O11 記錄量級 (265.6)",
+      "ok": true,
+      "detail": "重算 265.59 vs O11 記錄 265.6"
+    },
+    {
+      "name": "舊律 5 星系 χ² 重現 O73 09-15 引用值 (χ²(5)=5.02)",
+      "ok": true,
+      "detail": "重算 5.001 vs O73 引用 5.02 → 一致"
+    },
+    {
+      "name": "A1/B1 之 χ²(5)=1.00/dof 係【舊律】產物 (須以新律重述)",
+      "ok": true,
+      "detail": "舊律 1.00/dof vs 新律 4.36/dof"
+    },
+    {
+      "name": "B1 上游: O73 P1 已重述為距離層預言",
+      "ok": true,
+      "detail": "O73 docs/11 2026-09-15 更新"
+    },
+    {
+      "name": "B1 上游: O11 P1 亦已重述",
+      "ok": true,
+      "detail": "O11 2026-09-15 註"
+    },
+    {
+      "name": "B2 上游: O73 P2 記 M25 v_pec=262 km/s 與 +130 差 ~2×",
+      "ok": true,
+      "detail": "O73 docs/11 2026-09-15 更新 → 🟡 需核對定義"
+    },
+    {
+      "name": "B3 上游: O73 P3 註明 H₀ 屬 ΛCDM 翻譯層",
+      "ok": true,
+      "detail": "O73 2026-09-23 加註"
+    },
+    {
+      "name": "B4 上游: O73 P5 記 '4.76σ' 係 decimal 錯位",
+      "ok": true,
+      "detail": "O73 2026-09-17 (O167 docs/02)"
+    },
+    {
+      "name": "B4 上游: O73 P5 修正後 Planck 0.48σ",
+      "ok": true,
+      "detail": "修正後值"
+    },
+    {
+      "name": "B4 上游: O73 P5 四實驗加權 dev 0.0012%",
+      "ok": true,
+      "detail": "100θ*=1.04124 vs 1.04125"
+    },
+    {
+      "name": "B5 上游: O71 '生死測試' 標為循環論證撤銷",
+      "ok": true,
+      "detail": "O71 2026-10-11 附註"
+    },
+    {
+      "name": "B5 上游: O71 載 P6 handoff 後 ±3% 值 0.0973116",
+      "ok": true,
+      "detail": "O71 2026-10-24 append-only 附註"
+    },
+    {
+      "name": "B5 上游: O71 register/文件狀態為已驗證 (非生死待判)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B6 上游: O76 docs/02 判定 D_L/D_A=(1+z)^{0.857} 為【方向錯誤】",
+      "ok": true,
+      "detail": "O76 docs/02 §8 影響評估 #9"
+    },
+    {
+      "name": "B6 上游: O76 新判 D_L = (1+z)·D_A (α=0)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B7 上游: O76 判 time dilation 不受影響",
+      "ok": true,
+      "detail": "O76 docs/02 §8 #8"
+    },
+    {
+      "name": "C8 上游: O76 判 Nyquist 0.9990 → 0.9632 降級",
+      "ok": true,
+      "detail": "O76 docs/02 §5"
+    },
+    {
+      "name": "C8 上游: O76 明言舊 0.9990 係 δ 補丁調出、非獨立檢驗",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C2/C7 上游: O73 P7 已重構 (Ω_b=1/20, BBN 鎖 H₀)",
+      "ok": true,
+      "detail": "O73 2026-09-23 scripts/27+28"
+    },
+    {
+      "name": "O169 記錄存在並載證偽判詞",
+      "ok": true,
+      "detail": "O169 register=closed/closed"
+    },
+    {
+      "name": "O169 新律常數 1.11911398 載於上游",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "O79 closure record 存在",
+      "ok": true,
+      "detail": "16853 chars"
+    },
+    {
+      "name": "O79 已載 §十三 上游漂移更正節",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "O79 §十三 含 A1 更正列",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "O79 §十三 含 B1 更正列",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "O79 §十三 含 B2 更正列",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "O79 §十三 含 B3 更正列",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "O79 §十三 含 B4 更正列",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "O79 §十三 含 B5 更正列",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "O79 §十三 含 B6 更正列",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "O79 §十三 含 B7 更正列",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "O79 §十三 含 C2 更正列",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "O79 §十三 含 C7 更正列",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "O79 §十三 含 C8 更正列",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "O79 更正節載 Mendeleev 重算 (舊律 vs 新律)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "O79 更正節載重算後 χ² 值 (5.001 → 21.779 / 1.000 → 4.356)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "O79 更正節載分類重算 (38% / 71%)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "O79 更正節指向 register handoff (O11/O76)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "O79 原文保留 (B6 舊句仍在, 未被改寫)",
+      "ok": true,
+      "detail": "append-only 紀律: 原文一字不動"
+    }
+  ]
+}

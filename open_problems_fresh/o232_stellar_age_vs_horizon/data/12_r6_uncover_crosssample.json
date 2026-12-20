@@ -1,0 +1,69 @@
+{
+  "script": "12_r6_uncover_crosssample.py",
+  "source": "UNCOVER DR4 SPS catalog (Prospector; Abell 2744)",
+  "url": "https://jwst-uncover.github.io/DR4.html",
+  "file_id": "1AE1g_5m9PYnu2LtDEAgXOgxkguImy7jv",
+  "raw_sha256": "7008e1d1b30c9f9a6f8f5ecdab98d0addc77ed597830ef40eb72a093cbd3d1ce",
+  "raw_bytes": 65905920,
+  "N_total": 74020,
+  "N_selected": 115,
+  "selection": "log10(ssfr100_50)<-10.5, mstar_50>8, 0.5<z_50<8",
+  "rho": -0.8569004971198612,
+  "perm_p": 0.0,
+  "mass_bins": [
+    {
+      "lo": 8.0,
+      "hi": 9.0,
+      "N": 25,
+      "rho": -0.6346153846153846
+    },
+    {
+      "lo": 9.0,
+      "hi": 10.0,
+      "N": 10,
+      "rho": -0.7333333333333333
+    },
+    {
+      "lo": 10.0,
+      "hi": 11.5,
+      "N": 80,
+      "rho": -0.9767463666197843
+    }
+  ],
+  "jades_rho": -0.8045,
+  "checks": [
+    {
+      "name": "C1 N>=100",
+      "pass": true,
+      "detail": "N=115"
+    },
+    {
+      "name": "C2 rho < -0.5",
+      "pass": true,
+      "detail": "rho=-0.8569"
+    },
+    {
+      "name": "C3 置換 p < 1e-4",
+      "pass": true,
+      "detail": "p=0.00e+00"
+    },
+    {
+      "name": "C4 質量箱全部 rho < -0.3",
+      "pass": true,
+      "detail": "[-0.635, -0.733, -0.977]"
+    },
+    {
+      "name": "C5 與 JADES 差 <= 0.35",
+      "pass": true,
+      "detail": "diff=0.0524"
+    },
+    {
+      "name": "C6 最細 z > 0.5",
+      "pass": true,
+      "detail": "zmin=0.501"
+    }
+  ],
+  "n_pass": 6,
+  "n_fail": 0,
+  "n_total": 6
+}

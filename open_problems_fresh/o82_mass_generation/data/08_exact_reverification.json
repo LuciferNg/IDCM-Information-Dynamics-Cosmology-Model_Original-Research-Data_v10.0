@@ -1,0 +1,322 @@
+{
+ "S1": {
+  "s44": "90",
+  "s_even": "90",
+  "s_odd": "88",
+  "cos44": "-1"
+ },
+ "S2": {
+  "Wsq": "123/2",
+  "Vmin": "-123/2",
+  "lam": "2/123",
+  "c_solve": [
+   "-sqrt(M_0)",
+   "sqrt(M_0)"
+  ]
+ },
+ "S3": {
+  "M0": "27.900915",
+  "m7": "13.8001553018212",
+  "m1": "1.99169754518603",
+  "sin_ratio": "0.144324284881286",
+  "m_e": "0.511836002561216",
+  "m_mu": "105.798911558742",
+  "m_tau": "1770.83485876328",
+  "dev_e_pct": "0.1638071",
+  "dev_mu_pct": "0.1330098613",
+  "dev_tau_pct": "-0.3390892494",
+  "a_scale": "3.55779473543",
+  "E_nyq": "55.80183"
+ },
+ "S4": {
+  "L": {
+   "0": 1,
+   "1": 1,
+   "2": 3,
+   "3": 4,
+   "4": 7,
+   "5": 11,
+   "6": 18,
+   "7": 29,
+   "8": 47,
+   "9": 76,
+   "10": 123,
+   "11": 199
+  },
+  "F": {
+   "0": 0,
+   "1": 1,
+   "2": 1,
+   "3": 2,
+   "4": 3,
+   "5": 5,
+   "6": 8,
+   "7": 13,
+   "8": 21,
+   "9": 34,
+   "10": 55,
+   "11": 89
+  },
+  "hits_15_5": [
+   "(F3+L7)÷2",
+   "(F7+L6)÷2",
+   "(F9−F4)÷2",
+   "(F9−L2)÷2",
+   "(F9−dimC)÷2",
+   "(L6+F7)÷2",
+   "(L7+F3)÷2",
+   "(N_d−F7)÷2"
+  ]
+ },
+ "S5": {
+  "V1_g": [
+   "1",
+   "1",
+   "1",
+   "1"
+  ],
+  "V2_g": [
+   "4*sin(pi/88)**2",
+   "4*sin(7*pi/88)**2",
+   "4*sin(5*pi/22)**2",
+   "4"
+  ],
+  "V3_g": [
+   "sqrt(2 - 2*cos(pi/44))",
+   "sqrt(2 - 2*cos(7*pi/44))",
+   "sqrt(2 - 2*sin(pi/22))",
+   "2"
+  ],
+  "omega": [
+   "2*sin(pi/88)",
+   "2*sin(7*pi/88)",
+   "2*sin(5*pi/22)",
+   "2"
+  ],
+  "I3": {
+   "1": "352/(3*pi)",
+   "2": "0",
+   "3": "352/(9*pi)",
+   "4": "0",
+   "5": "352/(15*pi)",
+   "6": "0",
+   "7": "352/(21*pi)",
+   "8": "0"
+  },
+  "verdict": "V1 模式無關 / V2 ∝ω² / V3 ∝ω 恰等 / O36 理由式不成立"
+ },
+ "S6": {
+  "legacy": {
+   "01": {
+    "check_calls": 0,
+    "literal_true": 0
+   },
+   "02": {
+    "check_calls": 11,
+    "literal_true": 0
+   },
+   "03": {
+    "check_calls": 13,
+    "literal_true": 12
+   },
+   "04": {
+    "check_calls": 13,
+    "literal_true": 12
+   },
+   "05": {
+    "check_calls": 16,
+    "literal_true": 16
+   },
+   "06": {
+    "check_calls": 12,
+    "literal_true": 11
+   },
+   "07": {
+    "check_calls": 27,
+    "literal_true": 3
+   }
+  },
+  "literal_true_total": 54,
+  "call_sites_total": 92
+ },
+ "summary": {
+  "npass": 29,
+  "ntotal": 29,
+  "checks": [
+   {
+    "check": "S1a 44-site 譜和 Σγ = 90（精確）",
+    "ok": true,
+    "detail": "sympy=90",
+    "tag": null
+   },
+   {
+    "check": "S1b 88-site dual 偶支 Σγ_even = 90（精確）",
+    "ok": true,
+    "detail": "sympy=90",
+    "tag": null
+   },
+   {
+    "check": "S1c 88-site dual 奇支 Σγ_odd = 88（精確）",
+    "ok": true,
+    "detail": "sympy=88",
+    "tag": null
+   },
+   {
+    "check": "S1d Σ_{j=1..44} cos(πj/44) = −1（精確輔助式）",
+    "ok": true,
+    "detail": "sympy=-1",
+    "tag": null
+   },
+   {
+    "check": "S1e μ² ≡ Σγ_even − Σγ_odd = 2（精確）",
+    "ok": true,
+    "detail": "90−88=2",
+    "tag": null
+   },
+   {
+    "check": "S2a g_n=κω_n ⟹ ΔE_n = −κ²ω_n（代數，恰等）",
+    "ok": true,
+    "detail": "ΔE=-kappa**2*omega_n",
+    "tag": null
+   },
+   {
+    "check": "S2b pole=m_n ⟹ c²=M₀ ⟹ c=±√M₀（唯一，正根由 κ>0 選定）",
+    "ok": true,
+    "detail": "solve=[-sqrt(M_0), sqrt(M_0)]",
+    "tag": null
+   },
+   {
+    "check": "S2c ⟨W⟩² = μ²/(2λ) = 123/2 = 61.5（精確有理）",
+    "ok": true,
+    "detail": "123/2",
+    "tag": null
+   },
+   {
+    "check": "S2d V_min = −μ⁴/(4λ) = −123/2 = −61.5（精確有理）",
+    "ok": true,
+    "detail": "-123/2",
+    "tag": null
+   },
+   {
+    "check": "S2e λ = 2/123 = 2 ÷ [3(N_d−dim_ℂ)]，N_d=44, dim_ℂ=3",
+    "ok": true,
+    "detail": "3·41=123",
+    "tag": null
+   },
+   {
+    "check": "S3a m₇ = M₀·2sin(7π/88) = 13.8002 MeV（文檔值）",
+    "ok": true,
+    "detail": "13.8001553018",
+    "tag": null
+   },
+   {
+    "check": "S3b m₁ = M₀·2sin(π/88) = 1.9917 MeV（文檔值）",
+    "ok": true,
+    "detail": "1.99169754519",
+    "tag": null
+   },
+   {
+    "check": "S3c sin(π/88)÷sin(7π/88) = 0.144324（文檔值）",
+    "ok": true,
+    "detail": "0.144324284881",
+    "tag": null
+   },
+   {
+    "check": "S3d m_e ÷ PDG 偏差 = +0.16%（文檔值）",
+    "ok": true,
+    "detail": "0.5118360026 MeV, dev 0.16380710003734074395352402034183791941917363207497%",
+    "tag": null
+   },
+   {
+    "check": "S3e m_μ ÷ PDG 偏差 = +0.13%（文檔值）",
+    "ok": true,
+    "detail": "105.7989116 MeV, dev 0.13300986133516996527077629833986634652595544292383%",
+    "tag": null
+   },
+   {
+    "check": "S3f m_τ ÷ PDG 偏差 = −0.34%（文檔值，負號已記）",
+    "ok": true,
+    "detail": "1770.834859 MeV, dev -0.33908924939072212200813754752478150086548643496774%",
+    "tag": null
+   },
+   {
+    "check": "S3g a = M₀÷√61.5 = 3.5578 MeV（文檔值）",
+    "ok": true,
+    "detail": "3.557794735",
+    "tag": null
+   },
+   {
+    "check": "S3h Nyquist E = M₀·ω₄₄ = 2M₀ = 55.80183 MeV（文檔 55.80）",
+    "ok": true,
+    "detail": "55.80183",
+    "tag": null
+   },
+   {
+    "check": "S3i 三合一 A_n = √γ_n = ω_n（n=1..44 逐點 50 dps）",
+    "ok": true,
+    "detail": "44/44",
+    "tag": null
+   },
+   {
+    "check": "S4a L₆ = 18 且 F₅ = 5 ⟹ L₆/F₅ = 18/5 = 3.6（m_e 因子）",
+    "ok": true,
+    "detail": "L₆=18, F₅=5",
+    "tag": null
+   },
+   {
+    "check": "S4b N_d − L₄ = 44 − 7 = 37（m_τ 因子）",
+    "ok": true,
+    "detail": "L₄=7",
+    "tag": null
+   },
+   {
+    "check": "S4c m_μ 因子 15.5 = 31/2 之結構身份不唯一（池內 ≥2 個互不相容寫法 ⟹ 非結構強逼）",
+    "ok": true,
+    "detail": "命中 8 個: ['(F3+L7)÷2', '(F7+L6)÷2', '(F9−F4)÷2', '(F9−L2)÷2', '(F9−dimC)÷2', '(L6+F7)÷2', '(L7+F3)÷2', '(N_d−F7)÷2']",
+    "tag": null
+   },
+   {
+    "check": "S5a V1 = W·|φ|²（uniform W）⟹ g_k 與 k 無關（質量譜唔可能出 sin(nπ/88)）",
+    "ok": true,
+    "detail": "g_k=1 對 k=1,7,20,44 全部相同",
+    "tag": null
+   },
+   {
+    "check": "S5b V2 = W·|∂φ|² ⟹ g_k = γ_k = ω_k²（差一次方，代 ΔE=−g²/ω 得 ∝ω³）",
+    "ok": true,
+    "detail": "g_k=[4*sin(pi/88)**2, 4*sin(7*pi/88)**2, 4*sin(5*pi/22)**2, 4]",
+    "tag": null
+   },
+   {
+    "check": "S5c V3 = W·(φ ∂φ) ⟹ |g_k| = 2sin(πk/88) = ω_k 恰等（唯一一導數頂點）",
+    "ok": true,
+    "detail": "|g_k|²=[sqrt(2 - 2*cos(pi/44)), sqrt(2 - 2*cos(7*pi/44)), sqrt(2 - 2*sin(pi/22)), 2]",
+    "tag": null
+   },
+   {
+    "check": "S5d O36 理由式 ∫₀^L sin³(nπx/L)dx：偶 n 恰為 0、奇 n ∝ 1/n（非 ∝ sin(nπ/88)）",
+    "ok": true,
+    "detail": "n=1: 352/(3*pi), n=2: 0, n=3: 352/(9*pi), 3·I(3)=I(1)",
+    "tag": null
+   },
+   {
+    "check": "S6a 01–07 字面 True 靜態總數 = 54（收尾前狀態；執行期 check 數 = 109）",
+    "ok": true,
+    "detail": "AST 現算 = 54",
+    "tag": null
+   },
+   {
+    "check": "S6b 01–07 check() 呼叫點靜態數 = 92（迴圈展開後執行期 = 109）",
+    "ok": true,
+    "detail": "AST 現算 = 92",
+    "tag": null
+   },
+   {
+    "check": "S6c 本支（08）零字面 True（新閘不得沿用舊型）",
+    "ok": true,
+    "detail": "自核",
+    "tag": null
+   }
+  ]
+ }
+}

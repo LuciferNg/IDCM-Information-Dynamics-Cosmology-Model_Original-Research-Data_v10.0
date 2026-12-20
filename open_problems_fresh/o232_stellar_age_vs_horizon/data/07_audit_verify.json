@@ -1,0 +1,609 @@
+{
+  "script": "07_audit_verify.py",
+  "scope": "O232 full-chain audit (scripts 01-06, docs 01-07, four-piece, MANIFEST, register)",
+  "n_pass": 120,
+  "n_fail": 0,
+  "n_total": 120,
+  "checks": [
+    {
+      "name": "A1 scripts/01 存在",
+      "pass": true,
+      "detail": "01_idcm_age_ladder"
+    },
+    {
+      "name": "A1 scripts/02 存在",
+      "pass": true,
+      "detail": "02_stellar_age_tail_test"
+    },
+    {
+      "name": "A1 scripts/03 存在",
+      "pass": true,
+      "detail": "03_ceiling_criterion"
+    },
+    {
+      "name": "A1 scripts/04 存在",
+      "pass": true,
+      "detail": "04_jades_age_ceiling"
+    },
+    {
+      "name": "A1 scripts/05 存在",
+      "pass": true,
+      "detail": "05_r3_r4_definition_ladder"
+    },
+    {
+      "name": "A1 scripts/06 存在",
+      "pass": true,
+      "detail": "06_stellar_age_ceiling_candidates"
+    },
+    {
+      "name": "A1 scripts/07 存在",
+      "pass": true,
+      "detail": "08_r6_age_z_null"
+    },
+    {
+      "name": "A1 scripts/08 存在",
+      "pass": true,
+      "detail": "09_r6_mass_binned"
+    },
+    {
+      "name": "A1 scripts/09 存在",
+      "pass": true,
+      "detail": "10_r6_selection_proxies"
+    },
+    {
+      "name": "A1 scripts/10 存在",
+      "pass": true,
+      "detail": "11_r6_sample_splits"
+    },
+    {
+      "name": "A1 scripts/11 存在",
+      "pass": true,
+      "detail": "12_r6_uncover_crosssample"
+    },
+    {
+      "name": "A1 scripts/12 存在",
+      "pass": true,
+      "detail": "13_quiescent_redefinition"
+    },
+    {
+      "name": "A1 scripts/13 存在",
+      "pass": true,
+      "detail": "14_ceers_crosssample"
+    },
+    {
+      "name": "A1 scripts/14 存在",
+      "pass": true,
+      "detail": "15_r6_highz_meta"
+    },
+    {
+      "name": "A1 scripts/07_audit_verify.py 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A2 01_idcm_age_ladder: log+json 存在",
+      "pass": true,
+      "detail": "log=True json=True"
+    },
+    {
+      "name": "A2 02_stellar_age_tail_test: log+json 存在",
+      "pass": true,
+      "detail": "log=True json=True"
+    },
+    {
+      "name": "A2 03_ceiling_criterion: log+json 存在",
+      "pass": true,
+      "detail": "log=True json=True"
+    },
+    {
+      "name": "A2 04_jades_age_ceiling: log+json 存在",
+      "pass": true,
+      "detail": "log=True json=True"
+    },
+    {
+      "name": "A2 05_r3_r4_definition_ladder: log+json 存在",
+      "pass": true,
+      "detail": "log=True json=True"
+    },
+    {
+      "name": "A2 06_stellar_age_ceiling_candidates: log+json 存在",
+      "pass": true,
+      "detail": "log=True json=True"
+    },
+    {
+      "name": "A2 08_r6_age_z_null: log+json 存在",
+      "pass": true,
+      "detail": "log=True json=True"
+    },
+    {
+      "name": "A2 09_r6_mass_binned: log+json 存在",
+      "pass": true,
+      "detail": "log=True json=True"
+    },
+    {
+      "name": "A2 10_r6_selection_proxies: log+json 存在",
+      "pass": true,
+      "detail": "log=True json=True"
+    },
+    {
+      "name": "A2 11_r6_sample_splits: log+json 存在",
+      "pass": true,
+      "detail": "log=True json=True"
+    },
+    {
+      "name": "A2 12_r6_uncover_crosssample: log+json 存在",
+      "pass": true,
+      "detail": "log=True json=True"
+    },
+    {
+      "name": "A2 13_quiescent_redefinition: log+json 存在",
+      "pass": true,
+      "detail": "log=True json=True"
+    },
+    {
+      "name": "A2 14_ceers_crosssample: log+json 存在",
+      "pass": true,
+      "detail": "log=True json=True"
+    },
+    {
+      "name": "A2 15_r6_highz_meta: log+json 存在",
+      "pass": true,
+      "detail": "log=True json=True"
+    },
+    {
+      "name": "A3 docs 01–07 連續",
+      "pass": true,
+      "detail": "docs=[1, 2, 3, 4, 5, 6, 7]"
+    },
+    {
+      "name": "A4 01_idcm_age_ladder: log 有判決/RESULT",
+      "pass": true,
+      "detail": "marker found"
+    },
+    {
+      "name": "A4 02_stellar_age_tail_test: log 有判決/RESULT",
+      "pass": true,
+      "detail": "marker found"
+    },
+    {
+      "name": "A4 03_ceiling_criterion: log 有判決/RESULT",
+      "pass": true,
+      "detail": "marker found"
+    },
+    {
+      "name": "A4 04_jades_age_ceiling: log 有判決/RESULT",
+      "pass": true,
+      "detail": "marker found"
+    },
+    {
+      "name": "A4 05_r3_r4_definition_ladder: log 有判決/RESULT",
+      "pass": true,
+      "detail": "marker found"
+    },
+    {
+      "name": "A4 06_stellar_age_ceiling_candidates: log 有判決/RESULT",
+      "pass": true,
+      "detail": "marker found"
+    },
+    {
+      "name": "A4 08_r6_age_z_null: log 有判決/RESULT",
+      "pass": true,
+      "detail": "marker found"
+    },
+    {
+      "name": "A4 09_r6_mass_binned: log 有判決/RESULT",
+      "pass": true,
+      "detail": "marker found"
+    },
+    {
+      "name": "A4 10_r6_selection_proxies: log 有判決/RESULT",
+      "pass": true,
+      "detail": "marker found"
+    },
+    {
+      "name": "A4 11_r6_sample_splits: log 有判決/RESULT",
+      "pass": true,
+      "detail": "marker found"
+    },
+    {
+      "name": "A4 12_r6_uncover_crosssample: log 有判決/RESULT",
+      "pass": true,
+      "detail": "marker found"
+    },
+    {
+      "name": "A4 13_quiescent_redefinition: log 有判決/RESULT",
+      "pass": true,
+      "detail": "marker found"
+    },
+    {
+      "name": "A4 14_ceers_crosssample: log 有判決/RESULT",
+      "pass": true,
+      "detail": "marker found"
+    },
+    {
+      "name": "A4 15_r6_highz_meta: log 有判決/RESULT",
+      "pass": true,
+      "detail": "marker found"
+    },
+    {
+      "name": "A5 無 ghost path / /tmp 依賴",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A6 無 check(..., True) 空洞",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "B1 01_idcm_age_ladder exit 0",
+      "pass": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "B2 01_idcm_age_ladder stdout byte-identical",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B1 02_stellar_age_tail_test exit 0",
+      "pass": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "B2 02_stellar_age_tail_test stdout byte-identical",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B1 03_ceiling_criterion exit 0",
+      "pass": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "B2 03_ceiling_criterion stdout byte-identical",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B1 04_jades_age_ceiling exit 0",
+      "pass": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "B2 04_jades_age_ceiling stdout byte-identical",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B1 05_r3_r4_definition_ladder exit 0",
+      "pass": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "B2 05_r3_r4_definition_ladder stdout byte-identical",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B1 06_stellar_age_ceiling_candidates exit 0",
+      "pass": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "B2 06_stellar_age_ceiling_candidates stdout byte-identical",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B1 08_r6_age_z_null exit 0",
+      "pass": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "B2 08_r6_age_z_null stdout byte-identical",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B1 09_r6_mass_binned exit 0",
+      "pass": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "B2 09_r6_mass_binned stdout byte-identical",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B1 10_r6_selection_proxies exit 0",
+      "pass": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "B2 10_r6_selection_proxies stdout byte-identical",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B1 11_r6_sample_splits exit 0",
+      "pass": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "B2 11_r6_sample_splits stdout byte-identical",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B1 12_r6_uncover_crosssample exit 0",
+      "pass": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "B2 12_r6_uncover_crosssample stdout byte-identical",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B1 13_quiescent_redefinition exit 0",
+      "pass": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "B2 13_quiescent_redefinition stdout byte-identical",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B1 14_ceers_crosssample exit 0",
+      "pass": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "B2 14_ceers_crosssample stdout byte-identical",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B1 15_r6_highz_meta exit 0",
+      "pass": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "B2 15_r6_highz_meta stdout byte-identical",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B3 01_idcm_age_ladder JSON 兩跑冪等",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B3 02_stellar_age_tail_test JSON 兩跑冪等",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B3 03_ceiling_criterion JSON 兩跑冪等",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B3 04_jades_age_ceiling JSON 兩跑冪等",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B3 05_r3_r4_definition_ladder JSON 兩跑冪等",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B3 06_stellar_age_ceiling_candidates JSON 兩跑冪等",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B3 08_r6_age_z_null JSON 兩跑冪等",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B3 09_r6_mass_binned JSON 兩跑冪等",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B3 10_r6_selection_proxies JSON 兩跑冪等",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B3 11_r6_sample_splits JSON 兩跑冪等",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B3 12_r6_uncover_crosssample JSON 兩跑冪等",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B3 13_quiescent_redefinition JSON 兩跑冪等",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B3 14_ceers_crosssample JSON 兩跑冪等",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "B3 15_r6_highz_meta JSON 兩跑冪等",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "C1 τ = R_world/c（獨立）",
+      "pass": true,
+      "detail": "ind=13.4700627055 data=13.4700627055"
+    },
+    {
+      "name": "C2 τ = 977.79222168/ω_ring",
+      "pass": true,
+      "detail": "13.4700627055 vs 13.4700627055"
+    },
+    {
+      "name": "C3 A_U = 積分（Planck 67.4/0.315）",
+      "pass": true,
+      "detail": "ind=13.7961859187 data=13.7961859187"
+    },
+    {
+      "name": "C4 13.8/τ = 1.0244941",
+      "pass": true,
+      "detail": "1.02449411719"
+    },
+    {
+      "name": "C5 A★−τ 與 σ 距離",
+      "pass": true,
+      "detail": "Δ=0.25993729 nsig=1.57538"
+    },
+    {
+      "name": "C6 t_age(10)/t_age(17) 獨立積分",
+      "pass": true,
+      "detail": "t10=0.4721588278 t17=0.2255852017"
+    },
+    {
+      "name": "C7 JADES 0/2,282 且包絡單調（原始檔重算）",
+      "pass": true,
+      "detail": "N=2282 viol=0 env=['5.91', '4.83', '2.37', '1.65', '0.89', '0.71', '0.40']"
+    },
+    {
+      "name": "C8 Q3 穩健超齡 0/7",
+      "pass": true,
+      "detail": "robust=0/7"
+    },
+    {
+      "name": "D1 docs/02 的 2/4 均有更正指針（現行 3/4）",
+      "pass": true,
+      "detail": "bad_lines=[]"
+    },
+    {
+      "name": "D2 01_problem_record 的 2/4 均有更正指針",
+      "pass": true,
+      "detail": "bad_lines=[]"
+    },
+    {
+      "name": "D3 01_problem_record 狀態行 closed+🟢",
+      "pass": true,
+      "detail": "closed=True green=True"
+    },
+    {
+      "name": "D3 SESSION_START 狀態行 closed+🟢",
+      "pass": true,
+      "detail": "closed=True green=True"
+    },
+    {
+      "name": "D3 README 狀態行 closed+🟢",
+      "pass": true,
+      "detail": "closed=True green=True"
+    },
+    {
+      "name": "D3 final_result 狀態行 closed+🟢",
+      "pass": true,
+      "detail": "closed=True green=True"
+    },
+    {
+      "name": "D4 SESSION_START 含 O213 裁決＋原設問題節",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "D5 final_result 含 3/4 與正交裁決",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "D9 「未閉合」原文有就近更正指針",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "D10 R5 🔄 原文有就近裁定指針",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "D11 docs/03 有 mwa50 更正值＋mwa16 說明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "D12 01 有 mwa50 更正值＋ρ 更正",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "D6 全部 docs 被 01_problem_record/README 引用",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "D7 全部 data json 被文檔具名引用",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "D8 文檔 ≥4dp 數字可追溯（忠實捨入）",
+      "pass": true,
+      "detail": "tokens=255 untraced=0 :: "
+    },
+    {
+      "name": "E1 全部 scripts/docs/data/logs 引用存在",
+      "pass": true,
+      "detail": "refs=39 missing=[]"
+    },
+    {
+      "name": "F1 四件套 01_problem_record.md 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F1 四件套 SESSION_START.md 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F1 四件套 README.md 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F1 四件套 final_result.md 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F2 MANIFEST 覆蓋＋sha",
+      "pass": true,
+      "detail": "disk=62 listed=62 missing=[] sha_bad=[]"
+    },
+    {
+      "name": "F3 register: O232 state=closed",
+      "pass": true,
+      "detail": "last_state=closed reg=/home/wsl/Projects/IDCM-Original/problem_register/register.jsonl"
+    },
+    {
+      "name": "F4 register: O232 待承接 handoff = 0",
+      "pass": true,
+      "detail": "incoming=0"
+    },
+    {
+      "name": "G1 表格 pipe 完整性",
+      "pass": true,
+      "detail": "[]"
+    }
+  ]
+}

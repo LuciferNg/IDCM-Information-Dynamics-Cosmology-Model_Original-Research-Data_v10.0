@@ -1,0 +1,114 @@
+{
+  "checks": [
+    {
+      "id": "A1",
+      "name": "每支 L1 有 data/NN_*.json",
+      "ok": true,
+      "detail": "5/5"
+    },
+    {
+      "id": "A2",
+      "name": "L1 雙跑 byte-identical",
+      "ok": true,
+      "detail": "5/5 IDENTICAL"
+    },
+    {
+      "id": "A3",
+      "name": "docs ≥3dp token 全部可溯源",
+      "ok": true,
+      "detail": "掃 48 token, 孤兒 0"
+    },
+    {
+      "id": "A4",
+      "name": "活文檔 head = 🟡 且 SESSION_START 有 🟡 指針塊",
+      "ok": true,
+      "detail": "states={'01_problem_record.md': '🟡', 'SESSION_START.md': '🟢', 'README.md': '🟡', 'final_result.md': '🟡'} ; SESSION_START 指針塊=True"
+    },
+    {
+      "id": "A5",
+      "name": "README↔docs 雙向無缺口",
+      "ok": true,
+      "detail": "dangling=[] unlisted=[]"
+    },
+    {
+      "id": "A6",
+      "name": "log 與 json 計數一致",
+      "ok": true,
+      "detail": "全部一致"
+    },
+    {
+      "id": "A7",
+      "name": "無恆真閘 (陳述行已具名豁免)",
+      "ok": true,
+      "detail": "無"
+    },
+    {
+      "id": "A8",
+      "name": "docs 宣稱 L2 = 實際 28/28",
+      "ok": true,
+      "detail": "一致"
+    },
+    {
+      "id": "A9",
+      "name": "本目錄引用無斷鏈",
+      "ok": true,
+      "detail": "無"
+    },
+    {
+      "id": "A10",
+      "name": "全部 data/*.json 可解析",
+      "ok": true,
+      "detail": "9 檔全綠"
+    },
+    {
+      "id": "A11",
+      "name": "README splitlines ≤ 60",
+      "ok": true,
+      "detail": "59 行"
+    },
+    {
+      "id": "A12",
+      "name": "final_result 無歷史敘事字樣",
+      "ok": true,
+      "detail": "無"
+    },
+    {
+      "id": "A13",
+      "name": "7 否證 / 48 保留 已傳播三處",
+      "ok": true,
+      "detail": "三處齊"
+    },
+    {
+      "id": "A14",
+      "name": "L1 glob 不含 l2_/l3_/audit",
+      "ok": true,
+      "detail": "L1 = 5 支, 全為 NN_ 前綴; audit 自身 stem=audit_verify 不入 glob"
+    },
+    {
+      "id": "A15",
+      "name": "無現行 4.76σ claim (歷史註記已具名豁免)",
+      "ok": true,
+      "detail": "無"
+    },
+    {
+      "id": "A16",
+      "name": "四件套採用 R_world = 4129.94 (O73 5sf 正典)",
+      "ok": true,
+      "detail": "採用檔: ['README.md', 'final_result.md'] (O171 精化值 4129.99, dev 0.0011%, 不影響 5sf claim)"
+    }
+  ],
+  "n_pass": 16,
+  "n_total": 16,
+  "l1_scripts": [
+    "01_mechanism_candidates.py",
+    "02_theta_site_pivot.py",
+    "03_qft_decoupling.py",
+    "04_7over48_su12_derivation.py",
+    "05_expressibility_null_test.py"
+  ],
+  "l1_identical": true,
+  "l2": "28/28",
+  "pool_tokens": 129,
+  "doc_tokens_scanned": 48,
+  "orphans": []
+}

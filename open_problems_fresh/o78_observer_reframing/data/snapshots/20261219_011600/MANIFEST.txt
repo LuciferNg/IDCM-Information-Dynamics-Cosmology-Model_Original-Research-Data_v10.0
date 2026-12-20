@@ -1,0 +1,17 @@
+# O78 四件套快照 20261219_011600
+# 產生: scripts/00_snapshot.sh (run_chain.sh 自動呼叫)
+# 用途: 外部回滾/誤寫時之還原點 (diff 用)
+#
+# sha256                                                            bytes  path
+44cd9cbeb24c1db671da32f196d410ba4141ba1271c270f7f27b0e8e4fdb9e4e    15617  01_problem_record.md
+c68e017820b748b074a368be33e09d124f2a89799f91e86abfc264abf760ae1c     9424  SESSION_START.md
+321ec93dad64fa517a7e150e59e70078e0da2f355060dfa4449127ebde8d1eb3     5067  final_result.md
+fea02389780450e43489956ab69fb3f46ce4b98129a7168979eed8dd1e834b7b     4000  README.md
+ba273e1733398e2d3006029e0229f8b397c3cca10a7b8936590f81607c441bee     2780  docs/01_problem_record.md
+2a3a8e9bf2a7de1dde839040dcad8be411c004211f9e9d55b6831f0bb28797b3     6448  docs/02_pure_math_reframing.md
+8416703ab3080c2d321adf61092efe531a38d01ae583a1b0d9dd332f1c15241a     5067  docs/03_interpolation_modes.md
+de1ef834fd7f324b77e8d712f7a390558b5cf603382ad350e12a9bb9843ca0e6     7230  docs/04_physical_role.md
+614fee5d3088a05db5ccdf86560eff060ee53a23beb4e5bdc3a2abc354494e9d     5245  docs/05_ssh_analogy.md
+64e7f1a1c9008e0e7eb09243de93ff1ff29a8263699b3752c1f97dc79f7950a8     7909  docs/06_verdict.md
+56131eb1d459163b9b880215994011ed17e112348e8f5910d6cf489d5f72b3b6    12006  docs/07_closure_record.md
+514f1517f8ac6b8f9e9f80c491cbae7028c576ef3cf7984f3ad96d5f6b9a92ff     6956  docs/08_residual_and_open.md

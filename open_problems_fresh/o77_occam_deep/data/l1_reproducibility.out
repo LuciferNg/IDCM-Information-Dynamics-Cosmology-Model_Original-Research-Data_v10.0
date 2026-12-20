@@ -1,0 +1,11 @@
+==============================================================================
+O77 L1 — 決定性 (每支兩跑, stdout sha256 比對)
+==============================================================================
+候選: 8 ｜ 排除: ['04_l1_reproducibility.py', '06_audit_verify.py', '09_four_piece_pollution_audit.py', '10_backup_parity_audit.py'] ｜ 實跑: 4
+
+  ✅ 01_occam_verification.py               rc=0/0  sha=def12a58b11d.. == def12a58b11d..
+  ✅ 02_docs_crosscheck.py                  rc=0/0  sha=3c1e09e7ec0e.. == 3c1e09e7ec0e..
+  ✅ 03_recanonical_recompute.py            rc=0/0  sha=63807b82c0eb.. == 63807b82c0eb..
+  ✅ 08_wq_residual_attack.py               rc=0/0  sha=82f138acbe92.. == 82f138acbe92..
+
+L1: 4/4 兩跑 byte-identical (剝除耗時行後)

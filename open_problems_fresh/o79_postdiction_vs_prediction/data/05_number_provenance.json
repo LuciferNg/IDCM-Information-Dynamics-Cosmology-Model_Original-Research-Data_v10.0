@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-17",
+  "pool_size": 299,
+  "tier2_whitelist_size": 29,
+  "orphans": [],
+  "gate_counts": {
+    "01_prediction_audit.json": 33,
+    "02_time_dilation_conflict.json": 13,
+    "04_upstream_drift_check.json": 40,
+    "03_session_verify.json": 68
+  },
+  "gate_total": 154,
+  "pass": 25,
+  "fail": 0,
+  "gates": [
+    {
+      "name": "四件套 + closure record 無未溯源 4+ 位小數",
+      "ok": true,
+      "detail": "孤兒 0 個 (全部有 Tier-1 產者或 Tier-2 上游出處)"
+    },
+    {
+      "name": "data/04 chi2_old_5gal_excl_4258 = 5.001",
+      "ok": true,
+      "detail": "實得 5.0007"
+    },
+    {
+      "name": "data/04 chi2_new_5gal_excl_4258 = 21.779",
+      "ok": true,
+      "detail": "實得 21.7794"
+    },
+    {
+      "name": "data/04 chi2_dof_old_5gal = 1.0",
+      "ok": true,
+      "detail": "實得 1.0001"
+    },
+    {
+      "name": "data/04 chi2_dof_new_5gal = 4.356",
+      "ok": true,
+      "detail": "實得 4.3559"
+    },
+    {
+      "name": "data/04 chi2_old_6gal = 265.594",
+      "ok": true,
+      "detail": "實得 265.5944"
+    },
+    {
+      "name": "data/04 chi2_new_6gal = 709.304",
+      "ok": true,
+      "detail": "實得 709.3036"
+    },
+    {
+      "name": "closure record 引 5.001 與 data/04 一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "closure record 引 21.779 與 data/04 一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "closure record 引 4.356 與 data/04 一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "closure record 引 265.594 與 data/04 一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "closure record 引 709.304 與 data/04 一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "data/01 分類 A=4 B=7 C=8 D=2 (原始 21 項分類)",
+      "ok": true,
+      "detail": "{'A': 4, 'B': 7, 'C': 8, 'D': 2, 'total': 21}"
+    },
+    {
+      "name": "data/01 與 closure record 原始表一致 (A1-A4/B1-B7/C1-C8/D1-D2 各 4/7/8/2)",
+      "ok": true,
+      "detail": "21 個 emoji 標記齊"
+    },
+    {
+      "name": "38% = 8/21 自洽",
+      "ok": true,
+      "detail": "38.10%"
+    },
+    {
+      "name": "71% = 15/21 自洽",
+      "ok": true,
+      "detail": "71.43%"
+    },
+    {
+      "name": "closure record 引 38%/71% 且與算術相符",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "四支 gate 數皆為正整數且無 FAIL",
+      "ok": true,
+      "detail": "{'01_prediction_audit.json': 33, '02_time_dilation_conflict.json': 13, '04_upstream_drift_check.json': 40, '03_session_verify.json': 68}"
+    },
+    {
+      "name": "README 所報水位 = 現算 gate 總數 (154 vs 154)",
+      "ok": true,
+      "detail": "README=154, 現算=154"
+    },
+    {
+      "name": "01_problem_record.md 所報水位與現算 (154) 一致",
+      "ok": true,
+      "detail": "該檔所見 N/M: [('11', '21'), ('13', '13'), ('15', '21'), ('154', '154'), ('33', '33'), ('40', '40')]"
+    },
+    {
+      "name": "SESSION_START.md 所報水位與現算 (154) 一致",
+      "ok": true,
+      "detail": "該檔所見 N/M: [('05', '06'), ('13', '13'), ('15', '21'), ('154', '154'), ('33', '33'), ('4', '4')]"
+    },
+    {
+      "name": "現行權威路徑全存在 (O11/O71 根/O73 docs11+13/O76 根+docs02/O72 docs06/O42/O169)",
+      "ok": true,
+      "detail": "9/9"
+    },
+    {
+      "name": "舊路徑已失效且文檔已加更正指標 (o71 docs/ 不存在)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "舊檔名已失效且文檔已加更正指標 (O73 docs/03 不存在)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "本 O 文檔無 v11 內容引用 (main_problems/m* 或 v11.0/M#)",
+      "ok": true,
+      "detail": "0 命中"
+    }
+  ]
+}

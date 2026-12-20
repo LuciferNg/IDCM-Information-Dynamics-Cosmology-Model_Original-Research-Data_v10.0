@@ -1,0 +1,91 @@
+
+==============================================================================
+§0 讀 L2
+==============================================================================
+[PASS] E1 L2 _derived 非空  |  65 keys
+
+==============================================================================
+§1 逐 claim 交叉核（唯讀）
+==============================================================================
+[PASS] C.01_mass_pipeline_r.H0_cmb 67.407112  |  L2 67.4071 ↔ doc 67.4071（rel 0.0e+00）
+[PASS] C.02_beat_space_form.tick 9.617789e8 yr  |  L2 9.61779e+08 ↔ doc 9.61779e+08（rel 3.8e-08）
+[PASS] C.02_beat_space_form.λ_sync 294.881 Mpc  |  L2 294.883 ↔ doc 294.881（rel 5.9e-06）
+[PASS] C.03_damping_hypothe.γ₁=0.005096  |  L2 0.00509577 ↔ doc 0.005096（rel 4.5e-05）
+[PASS] C.03_damping_hypothe.tick 9.617789e8  |  L2 9.61779e+08 ↔ doc 9.61779e+08（rel 3.8e-08）
+[PASS] C.03_damping_hypothe.p 門檻 8.6517  |  L2 8.65167 ↔ doc 8.6517（rel 3.2e-06）
+[PASS] C.04_fproj_generatio.M₀=27.9009 MeV  |  L2 27.9009 ↔ doc 27.9009（rel 0.0e+00）
+[PASS] C.04_fproj_generatio.C_f(e)=3.5941  |  L2 3.59411 ↔ doc 3.5941（rel 4.0e-06）
+[PASS] C.04_fproj_generatio.C_f(u)=3.8029  |  L2 3.80294 ↔ doc 3.8029（rel 1.0e-05）
+[PASS] C.04_fproj_generatio.C_f(d)=3.6620  |  L2 3.66204 ↔ doc 3.662（rel 1.1e-05）
+[PASS] C.04_fproj_generatio.C_f(s)=41.3208  |  L2 41.3208 ↔ doc 41.3208（rel 9.6e-07）
+[PASS] C.04_fproj_generatio.C_f(μ)=30.0309  |  L2 30.0309 ↔ doc 30.0309（rel 8.9e-07）
+[PASS] C.04_fproj_generatio.C_f(c)=186.0606  |  L2 186.061 ↔ doc 186.061（rel 8.2e-08）
+[PASS] C.04_fproj_generatio.C_f(τ)=159.6437  |  L2 159.644 ↔ doc 159.644（rel 2.4e-07）
+[PASS] C.04_fproj_generatio.C_f(b)=255.7518  |  L2 255.752 ↔ doc 255.752（rel 1.3e-07）
+[PASS] C.05_beat_operator_a.m₁=1.991696 MeV  |  L2 1.9917 ↔ doc 1.9917（rel 2.4e-07）
+[PASS] C.05_beat_operator_a.m₄₄=55.801800 MeV  |  L2 55.8018 ↔ doc 55.8018（rel 0.0e+00）
+[PASS] C.06_ep_corollary.md.δM₀ 0.000500  |  L2 0.0005 ↔ doc 0.0005（rel 0.0e+00）
+[PASS] C.06_ep_corollary.md.δM₀ 0.004988  |  L2 0.00498756 ↔ doc 0.004988（rel 8.8e-05）
+[PASS] C.06_ep_corollary.md.ω_ring 2.3522e-18  |  L2 2.35244e-18 ↔ doc 2.3522e-18（rel 1.0e-04）
+[PASS] C.06_ep_corollary.md.E_P 1.9561e9 J  |  L2 1.95608e+09 ↔ doc 1.9561e+09（rel 9.5e-06）
+[PASS] C.10_u2_closeout_ana.C_f 商值 3.5941  |  L2 3.59411 ↔ doc 3.5941（rel 4.0e-06）
+[PASS] C.10_u2_closeout_ana.C_f 商值 3.8029  |  L2 3.80294 ↔ doc 3.8029（rel 1.0e-05）
+[PASS] C.12_h0_projection_i.1−π/44 = 0.928600  |  L2 0.9286 ↔ doc 0.9286（rel 1.8e-07）
+[PASS] C.12_h0_projection_i.1−b₁ = 0.928615  |  L2 0.928615 ↔ doc 0.928615（rel 3.6e-07）
+[PASS] C.12_h0_projection_i.dev 0.0016%（2 sig）  |  L2 0.00163312 ↔ doc 0.0016（rel 2.0e-02）
+[PASS] C.12_h0_projection_i.ln4 = 1.386294  |  L2 1.38629 ↔ doc 1.38629（rel 2.6e-07）
+[PASS] C.12_h0_projection_i.19/18 = 1.055556  |  L2 1.05556 ↔ doc 1.05556（rel 4.2e-07）
+[PASS] C.12_h0_projection_i.N2 = 0.019742  |  L2 0.0197419 ↔ doc 0.019742（rel 7.3e-06）
+[PASS] C.12_h0_projection_i.h_o170 = 0.7116  |  L2 0.71152 ↔ doc 0.7116（rel 1.1e-04）
+[PASS] C.13_sin_pi_ell_mech.0.7116 裁定引用  |  L2 0.71152 ↔ doc 0.7116（rel 1.1e-04）
+[PASS] C.14_u3_u5_attack.md.γ₁ 0.0051（2 sig）  |  L2 0.00509577 ↔ doc 0.0051（rel 8.3e-04）
+[PASS] C.14_u3_u5_attack.md.γ₇ 0.2446  |  L2 0.244642 ↔ doc 0.2446（rel 1.7e-04）
+[PASS] C.16_u2_quotient_ope.corr +0.9464  |  L2 0.94639 ↔ doc 0.9464（rel 1.0e-05）
+[PASS] C.16_u2_quotient_ope.斜率 1.0634  |  L2 1.06342 ↔ doc 1.0634（rel 2.1e-05）
+[PASS] C.16_u2_quotient_ope.截距 5.9793  |  L2 5.9793 ↔ doc 5.9793（rel 1.5e-07）
+[PASS] C.17_u5_measurement_.M₀ 27.9009  |  L2 27.9009 ↔ doc 27.9009（rel 0.0e+00）
+[PASS] C.17_u5_measurement_.m_e 計算 0.511836  |  L2 0.511836 ↔ doc 0.511836（rel 5.3e-07）
+[PASS] C.17_u5_measurement_.PDG 0.510999  |  L2 0.510999 ↔ doc 0.510999（rel 9.8e-08）
+[PASS] C.18_handoff_correct.P=0.8593  |  L2 0.85935 ↔ doc 0.8593（rel 5.8e-05）
+[PASS] C.18_handoff_correct.P=0.9837  |  L2 0.9824 ↔ doc 0.9837（rel 1.3e-03）
+[PASS] C.18_handoff_correct.P=0.0113  |  L2 0.01245 ↔ doc 0.0113（rel 9.2e-02）
+[PASS] C.18_handoff_correct.P=0.0806  |  L2 0.08435 ↔ doc 0.0806（rel 4.4e-02）
+[PASS] C.18_handoff_correct.0.0033（2 sig）  |  L2 0.00333333 ↔ doc 0.0033（rel 1.0e-02）
+[PASS] C.18_handoff_correct.γ₁=0.0051  |  L2 0.00509577 ↔ doc 0.0051（rel 8.3e-04）
+
+==============================================================================
+§2 逐檔命中率
+==============================================================================
+    docs/01_mass_pipeline_roadmap.md                     1/1
+[PASS] F.docs/01_mass_pipeline_roadmap.md 全命中（1/1）
+    docs/02_beat_space_formalization.md                  2/2
+[PASS] F.docs/02_beat_space_formalization.md 全命中（2/2）
+    docs/03_damping_hypothesis_closeout.md               3/3
+[PASS] F.docs/03_damping_hypothesis_closeout.md 全命中（3/3）
+    docs/04_fproj_generation_attack.md                   9/9
+[PASS] F.docs/04_fproj_generation_attack.md 全命中（9/9）
+    docs/05_beat_operator_align.md                       2/2
+[PASS] F.docs/05_beat_operator_align.md 全命中（2/2）
+    docs/06_ep_corollary.md                              4/4
+[PASS] F.docs/06_ep_corollary.md 全命中（4/4）
+    docs/10_u2_closeout_analysis.md                      2/2
+[PASS] F.docs/10_u2_closeout_analysis.md 全命中（2/2）
+    docs/12_h0_projection_identity.md                    7/7
+[PASS] F.docs/12_h0_projection_identity.md 全命中（7/7）
+    docs/13_sin_pi_ell_mechanism.md                      1/1
+[PASS] F.docs/13_sin_pi_ell_mechanism.md 全命中（1/1）
+    docs/14_u3_u5_attack.md                              2/2
+[PASS] F.docs/14_u3_u5_attack.md 全命中（2/2）
+    docs/16_u2_quotient_operator.md                      3/3
+[PASS] F.docs/16_u2_quotient_operator.md 全命中（3/3）
+    docs/17_u5_measurement_closeout.md                   3/3
+[PASS] F.docs/17_u5_measurement_closeout.md 全命中（3/3）
+    docs/18_handoff_correction_o48_candidates.md         6/6
+[PASS] F.docs/18_handoff_correction_o48_candidates.md 全命中（6/6）
+
+==============================================================================
+§3 匯總
+==============================================================================
+檢查項 = 59，FAIL = 0
+
+寫出: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o237_mass_roadmap_kchain_to_perception/data/l3_doc_crosscheck.json

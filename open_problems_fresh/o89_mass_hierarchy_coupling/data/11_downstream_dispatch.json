@@ -1,0 +1,55 @@
+{
+  "purpose": "O89 下游影響派送記錄（一次性；腳本已移出 scripts/ 以免污染清單與水位）",
+  "register_ref": "open_problems_fresh/o89_mass_hierarchy_coupling/docs/03_upstream_downgrade.md",
+  "sent": [
+    {
+      "target_pid": "O142",
+      "note": "🔴 高影響：你方 α⁻¹(0) = Σγ + α_GUT⁻¹ = 90 + 47 = 137 之『47』已作廢。O85 於 2026-10-05 由零重建破缺鏈，tensor 嵌入 12=(4,3) 首步被保秩定理否證（rank(SU(4)xSU(3))=5 ≠ 11，全 77 分組窮舉）；SU(12) 亦判非規範統一群（g3/g2=1.88191，所需嵌入 index 0.28236 非整數）⟹ α_GUT⁻¹ 無第一性原理來源，47 係為令 α₃⁻¹ 落在 8.44 而解出之擬合值（本 O docs/03 F3）。你方 final_result §『α⁻¹(0)=137 EXACT』之結構依據需自行重驗或改標為數值候選。你方 docs/07 §2.3 之『O89 RG + VL split 8.426 (0.66%)』同屬作廢。本 O 不越界改你方檔案。"
+    },
+    {
+      "target_pid": "O88",
+      "note": "🔴 高影響：你方 final_result 明列『輸入（零參數）：M_GUT = M_Pl·γ₁ = 6.2214e16 GeV（O89）、α_GUT⁻¹ = 47（O89）』，並記『規範耦合統一 @ M_GUT → 已由 O89 閉合（46/46）』。此兩項均作廢。另你方 docs/06 記『結構輸入 O85 破缺鏈（SU(12) → SU(4)×SU(3)）』——該 tensor 鏈已被 O85 保秩定理否證（O85 docs/01 §二），現行首步為 parabolic 12=(3,1)+(1,2)+7×1。O85 docs/04 §六 亦明示『階段 5 費米子表示唔引 O88 Pati-Salam 舊值』。請自行重驗你方以 O89/O85-舊值 為輸入之結論。"
+    },
+    {
+      "target_pid": "O108",
+      "note": "🔴 高影響：你方 docs/02 §3.4『O89 VL 標度』直接採用 M_VL_c ≈ 1.26e14 GeV、M_VL_s ≈ 2.52e13 GeV 作為 Colored/Singlet VL 質量。該兩值係本 O 以 5.0084× 分裂因子吸收 α₃⁻¹ +22.3% 偏差之擬合產物（本 O docs/03 F4），且其母前提（SU(12) 規範統一）已否證。請自行重驗 VL 標度來源；O85 docs/16 現行下限為 m_VL(m) > λ_m·M_Pl/87（λ₁ 級 > 7.15e14 GeV），與你方 2.52e13 相差 ~28×。"
+    },
+    {
+      "target_pid": "O96",
+      "note": "🔴 高影響：你方 docs/03 §五『質量層級 (O89 繼承)』之 P4i/P4j/P4k 三項：M_GUT=6.22e16、M_PS=3.17e14、M_R=1.62e12 GeV。三個**數值**無誤（本 O l2 復現），但『佢哋係 M_GUT/M_PS/M_R』之指派已否證 —— O85 2026-10-05 由零重建，現行為 7 級 λ_m 階梯（首步比 8.969 擴張 vs 本 O γ₁ⁿ 每步 0.00510 收縮，21 組合無一對應）。若你方 Higgs 穩定性分析以三階階梯為邊界條件，結論需重算。"
+    },
+    {
+      "target_pid": "O124",
+      "note": "🟡 中影響：你方 docs/03『三路徑收斂：O89 RG 8.426 (0.66%)』與 docs/02 表 A5 之『α_GUT⁻¹ = 47（O89）』。8.426 係本 O 以 VL 分裂擬合得出之 α₃⁻¹(M_Z)，非獨立路徑（本 O docs/03 F4）；α_GUT⁻¹=47 亦係擬合（F3）。故『三路徑』實為兩路徑。你方其餘兩路（譜跡 8.4708、SM 8.4818）不受影響。"
+    },
+    {
+      "target_pid": "O107",
+      "note": "🟡 中影響：你方 docs/02 §『6 = Δ = gauge coupling matching constant (O89)』——Δ=6 係後驗凑數（5 條算術式事後搜尋，本 O docs/03 F3），非結構常數。另你方前置記『O85 (tensor embedding)』，該 tensor 嵌入已被保秩定理否證。你方 2026-12-05 已就『6 U(1)』向 O90 發過污染通報；此條補上 Δ=6 部分。"
+    },
+    {
+      "target_pid": "O90",
+      "note": "🟡 補充（承本 O 前一手『6 U(1) 重驗』）：你方 docs/01 §『同 O89 Δ=6 嘅關係 → extra U(1) count = gauge coupling matching constant』與『✅ 同 O89 Δ=6 一致』。Δ=6 本身係後驗凑數（本 O docs/03 F3），且 tensor 嵌入（其 rank 差 11−5=6 為『6』之來源）已被 O85 保秩定理否證。故『6』之結構來源兩重失效。"
+    },
+    {
+      "target_pid": "O109",
+      "note": "🟡 中影響（量級級）：你方 docs/01 §4『M_R ~ 1e14 GeV (matches O89 VL scale) → seesaw, m_ν ~ 0.05 eV』。O89 之 1e14 級 VL 標度係擬合產物（docs/03 F4），而其母前提 SU(12) 規範統一已否證。O85 現行 VL 下限為 > 7.15e14 GeV（λ₁ 級）至 > 1.12e17 GeV（λ₁₃ 級），與你方所用 1e14 相差 ≥7×，seesaw 標度需重判。"
+    },
+    {
+      "target_pid": "O114",
+      "note": "🟡 中影響：你方 docs/01 前置列『O89 (gauge coupling, 46/46 PASS)』，且 §『O89 | γ₁ cascade | 分級破缺嘅耦合常數』。46/46 含假 PASS（恆真閘 + 失敗亦 PASS 閘，本 O docs/03 F2）；γ₁ cascade 與上游現行 7 級 λ_m 階梯不同構。若你方 SM phenomenology 以分級破缺耦合為輸入，需重驗。"
+    },
+    {
+      "target_pid": "O115",
+      "note": "🟡 狀態表過時：你方 docs/01 §58『O89 | Mass Hierarchy + Gauge 耦合 | 🟡 α₂ 4.6% | 🟢 第二輪全閉合 46/46 | ⚠️(表過時)』與 SESSION_START §41『SU(12) GUT | 🟢 46/46 PASS, α₃ 0.17% | O89』。現行狀態 = 🔴 否證（前提否證），46/46 已剝奪證據地位。你方自己已標『表過時』，此為正式更新依據。"
+    },
+    {
+      "target_pid": "O72",
+      "note": "🟡 狀態過時：你方 docs/01 §68『✅ O89: Mass Hierarchy + Gauge Coupling (46/46 PASS)』。現行為 🔴 否證，46/46 含假 PASS 不作證據。若該節屬 chain 完整性清單，請更新判詞。"
+    },
+    {
+      "target_pid": "O139",
+      "note": "🟡 引用需分類：你方 final_result §24 與 docs/07 §94 引『O89（N_gen = B−1）』。此條並非本 O 之推導 —— N_gen=B−1 屬上游輸入（O85 docs/01 §三 記為 O229 輸入）。本 O 46/46 不含此項，亦不作其依據。若你方需要該結構關係之出處，應引 O229 / O85，唔應引 O89。"
+    }
+  ],
+  "note": "依用戶指令「超越本主題範圍只可用 Problem_Register Handoff，不可擅自處理」；未改任何他 O 檔案。"
+}

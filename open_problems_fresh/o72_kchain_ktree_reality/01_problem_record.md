@@ -166,6 +166,33 @@ B 版 μ_m = φ^(291.5−m)（291.5 = N_d·L = 583/2）係 A 版 × φ^284.875 =
 教訓（已寫入該檔檔頭）：一次性 dispatcher 跑完即移出 scripts/；任何跨目錄寫入前必須先確認目標非他人活檔。
 ```
 
+**【追加 2026-12-17 — 永久停寫加固（用戶指示「確保執行此腳本時不能覆寫任何檔案」）】**
+
+```
+處置升級：argv 硬閘（逃生旗標）不足以保證 ⟹ 改為【物理零寫入能力】
+
+  ① 全檔零寫入呼叫：所有 open(...,"w") / os.makedirs / os.replace 已刪除
+  ② _install_write_blocker() 於 import 後第一件事執行，monkeypatch：
+       builtins.open、io.open        → 寫模式（w/a/x/+）一律 raise WriteBlocked
+       os.remove/unlink/rename/replace/rmdir/mkdir/makedirs/removedirs/truncate
+       shutil.copy/copy2/copyfile/copytree/move/rmtree
+       pathlib.Path.write_text/write_bytes/touch/unlink/mkdir/rename/replace/symlink_to/hardlink_to
+     ⟹ 即使日後有人把寫入 code 貼回本檔，執行時亦不可能落地
+  ③ 任何 argv 皆不能解鎖（舊逃生旗標 --i-know-this-overwrites-other-records 已無效）
+  ④ 保留 SERIES 清單作 provenance；--inventory 只做唯讀現況列印
+  ⑤ 原檔完整存檔：20_batch_create_series.py.bak.20261217
+       sha256 = bba7f5a28020e5bd212f3eb8ef819a7ceab5eff71d29f0b6c35183e04ba3a23c
+     新檔       sha256 = 20408f0efe7582b8087ecf78a15a85afb56ed5486a885a4f97a1569cd651af8a
+                （2026-12-17 定稿；中途 setattr 改寫前之暫態值 2a3ebf92… 已作廢）
+
+實證（非聲明）：
+  · 無參數 → exit 1；舊逃生旗標 → exit 1；--inventory → exit 0
+  · 三次執行前後，o76–o87 全樹 761 檔 sha256 逐檔比對 ⟹ 完全一致（零覆寫）
+  · 封鎖層直接攻擊測試 11/11 全攔：open w/a/x/r+、io.open w、os.remove、os.rename、
+    os.makedirs、pathlib write_text、pathlib touch、shutil.move
+  · 同目錄 21_gap_analysis.py 靜態核：零寫入呼叫（純讀，無需加固）
+```
+
 ---
 
 ## 三、檔案與水位

@@ -1,0 +1,68 @@
+    register = /home/wsl/Projects/IDCM-Original/problem_register/register.jsonl
+========================================================================
+O87 08 — 入站 handoff 承接核實
+========================================================================
+
+[H0] 從 register 讀入站事件（唔信轉述）
+    入站事件數 = 3
+      2026-12-17T05:56:51  O77 → O87  kind=handed_off
+      2026-12-17T13:10:36  O62 → O87  kind=handed_off
+      2026-12-17T14:03:29  O77 → O87  kind=handed_off
+  ✅ H0a 入站事件 = 3（舊閘 `= 2`；2026-12-17T14:03:29 O77 第 3 宗）且 docs/01 已逐條記錄 3 宗 / 文檔記錄 3 條
+  ✅ H0b 全部 kind = handed_off（回執） 
+  ✅ H0c 來源 = O62 + O77×2（舊閘 `== ['O62','O77']`） ['O62', 'O77', 'O77']
+  ✅ H0d 回執無新要求（前文否定詞已排除） []
+
+[E1/E2] O62 更正落地核實
+  ✅ E1a O62 docs/03 存在 03_target2_glsm_729.md
+  ✅ E1b 有 append-only ⚠️ 更正塊 
+  ✅ E1c 更正內容指明 point 32 → 30 
+  ✅ E1d 已引用 O87 判詞（索引 artifact） 
+    producer star[32] = 30, star[33] = 18, star[17] = 30
+  ✅ E2a producer star[32] = 30（O62 所述實值） 30
+  ✅ E2b producer star[33] = 18（18 屬 point 33，非 32） 18
+  ✅ E2c producer star[17] = 30（O87 原引值仍正確） 30
+
+[E3/E4] O58 獨立旁證（predating record，非本輪所寫）
+  ✅ E3 O58 明載 star size 係 triangulation-dependent (NOT universal) 逐字命中
+  ✅ E4a O58 withdrawn 列含 index artifact 先例 
+    O58 withdrawn = ['star=8 ↔ negative K (canonical coincidence only)', '(-1,-1,0,0) ↔ -360 (actual +8)', 'Z₂ mirror pair 29/45 (index artifact)']
+  ✅ E4b withdrawn 為非空清單且含 Z₂ mirror pair 項 3 條
+  ✅ E4c ⟹ O87「索引／star 不可作結構常數」有 predating 獨立支持 
+
+[E5–E7] 上游新恆等式：h11 = B·N_gen² = 2B² + B
+    B·N_gen² = 4×3² = 36
+    2B² + B  = 2×4²+4 = 36
+    L₅ = B·N_gen − 1 = 11
+    K_TREE = h11 − N_gen = 33；K_FULL = 34；dim = 1496
+  ✅ E5a B·N_gen² = 36 = h11 36
+  ✅ E5b 2B² + B = 36 = h11 36
+  ✅ E5c 兩式同值 ⟹ h11 有索引無關之結構身份 
+  ✅ E6a L₅ = B·N_gen − 1 = 11 11
+  ✅ E6b 與 Lucas L₅ = 11 一致 Lucas L₅ = 11
+  ✅ E7a K_TREE = h11 − N_gen = 33 33
+  ✅ E7b 34 = N_gen·L₅ + 1（純 B, N_gen 表達，無點索引） 3×11+1 = 34
+  ✅ E7c dim = N_d × 34 = 1496（鏈全程無索引輸入） 1496
+
+========================================================================
+判決（第 3 輪）
+========================================================================
+
+  H1 O77 回執：三處狀態已改 🟢、判詞對齊、數值零改動、明言不需 O87 動作
+     ⟹ 承接完成，零動作；O77 之「1496 冇粒子譜」與本 O「粒子譜 🔴 否證」一致
+  H2 O62 回執：HF1 star 列表已更正（point 32 → **30**，18 屬 point 33）
+     ⟹ 已回讀 producer 核實 E2a/E2b，非只信轉述
+     ⟹ ★ 並提供 **predating 獨立旁證**（O58 `star_k_relation.json`）：
+        「star size is triangulation-dependent (NOT universal)」＋ withdrawn 列已有
+        「index artifact」先例 ⟹ 本 O 第 1 輪 §三 之「17 = 索引 artifact」判決
+        **獲第三方記錄獨立支持**，非本 O 單方結論
+     ⟹ 另立 h11 = B·N_gen² = 2B² + B = 36（索引無關）
+        連帶 L₅ = B·N_gen − 1 = 11、34 = N_gen·L₅ + 1
+        ⟹ 1496 = N_d × 34 之 **34 臂**現有全程無點索引之推導鏈
+        （原本最弱環節「34 = h11 − N_gen + 1，h11 從何來」已由 B、N_gen 閉合）
+
+  ⟹ 對主判詞：**強化，不改變**。1496 仍係張量積維度；
+     17 仍係索引 artifact（現有 O58 旁證）；
+     新增可寫入 §二 推導鏈：h11 = B·N_gen² = 2B² + B。
+
+判：入站回執核實 ⟹ 23/23 PASS

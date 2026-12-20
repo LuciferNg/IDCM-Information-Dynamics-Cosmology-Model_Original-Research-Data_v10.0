@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-17",
+  "n_pass": 10,
+  "n_total": 10,
+  "checks": [
+    {
+      "code": "A1",
+      "pass": true,
+      "detail": "四件套齊=4/4 "
+    },
+    {
+      "code": "A3",
+      "pass": true,
+      "detail": "docs/01_problem_record.md = 1736 B (scaffold 813 B / 帶作廢指針 1736 B)；含作廢指針=True"
+    },
+    {
+      "code": "A2",
+      "pass": true,
+      "detail": "register=partial(🟡) ｜ 活檔 head: README=🟡 final=🟡 ｜ 歷史檔補正塊宣告現行=True"
+    },
+    {
+      "code": "B1",
+      "pass": true,
+      "detail": "水位引用全部對齊真相源；偏差=∅"
+    },
+    {
+      "code": "C1",
+      "pass": true,
+      "detail": "非豁免區 stale 值=∅"
+    },
+    {
+      "code": "D1",
+      "pass": true,
+      "detail": "重複指紋=∅"
+    },
+    {
+      "code": "E1",
+      "pass": true,
+      "detail": "替換指紋=∅"
+    },
+    {
+      "code": "F1",
+      "pass": true,
+      "detail": "殘留物=∅"
+    },
+    {
+      "code": "G1",
+      "pass": true,
+      "detail": "最新上游變更=docs/05_closure_record.md @01:12:41 ｜ 四件套最新=01_problem_record.md @01:17:43 ｜ 未吸收=∅"
+    },
+    {
+      "code": "G2",
+      "pass": true,
+      "detail": "回滾指紋掃描 E: 12 檔；發現=∅"
+    }
+  ],
+  "truth_source": {
+    "L1": "4/4",
+    "L2": "50 keys",
+    "IDENT": "8/8",
+    "L3": "15/15",
+    "AUD": "12/12",
+    "WQ": "4/4"
+  },
+  "states": {
+    "01_problem_record.md": "🟡",
+    "SESSION_START.md": "🔴",
+    "README.md": "🟡",
+    "final_result.md": "🟡"
+  },
+  "register_state": "partial"
+}

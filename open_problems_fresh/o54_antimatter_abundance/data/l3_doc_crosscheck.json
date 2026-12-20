@@ -1,0 +1,129 @@
+{
+  "f_proj = 0.7719": {
+    "pass": true,
+    "detail": "docs/01_summary.md: '0.7719' (Δ=7.77e-05)"
+  },
+  "E_proj = 28.5": {
+    "pass": true,
+    "detail": "docs/01_summary.md: '28.5' (Δ=0.00e+00)"
+  },
+  "E_sync = 61.5": {
+    "pass": true,
+    "detail": "docs/01_summary.md: '61.5' (Δ=0.00e+00)"
+  },
+  "Σγ = 90": {
+    "pass": true,
+    "detail": "docs/01_summary.md: '90' (Δ=0.00e+00)"
+  },
+  "Σγ_even = 90": {
+    "pass": true,
+    "detail": "docs/01_summary.md: '90' (Δ=0.00e+00)"
+  },
+  "Σγ_odd = 88": {
+    "pass": true,
+    "detail": "docs/01_summary.md: '88' (Δ=0.00e+00)"
+  },
+  "J_CP = 3.2267e-5": {
+    "pass": true,
+    "detail": "docs/03_antimatter_definition.md: '3.2267e-5' (Δ=1.41e-05)"
+  },
+  "Σγ = 90 (定義)": {
+    "pass": true,
+    "detail": "docs/03_antimatter_definition.md: '90' (Δ=0.00e+00)"
+  },
+  "C_W = 0.0400": {
+    "pass": true,
+    "detail": "docs/04_positron_cr_connection.md: '0.0400' (Δ=8.20e-04)"
+  },
+  "γ_W = 0.258": {
+    "pass": true,
+    "detail": "docs/04_positron_cr_connection.md: '0.258' (Δ=4.71e-04)"
+  },
+  "E_res = 47.6 MeV": {
+    "pass": true,
+    "detail": "docs/04_positron_cr_connection.md: '47.6' (Δ=9.78e-04)"
+  },
+  "m_e = 0.5118": {
+    "pass": true,
+    "detail": "docs/05_lepton_mass_hierarchy.md: '0.5118' (Δ=6.98e-05)"
+  },
+  "m_μ = 105.79": {
+    "pass": true,
+    "detail": "docs/05_lepton_mass_hierarchy.md: '105.79' (Δ=8.37e-05)"
+  },
+  "m_τ = 1770.8": {
+    "pass": true,
+    "detail": "docs/05_lepton_mass_hierarchy.md: '1770.8' (Δ=1.91e-05)"
+  },
+  "m_e 偏差 0.16%": {
+    "pass": true,
+    "detail": "docs/05_lepton_mass_hierarchy.md: '0.16' (Δ=3.75e-03)"
+  },
+  "m_μ 偏差 0.13%": {
+    "pass": true,
+    "detail": "docs/05_lepton_mass_hierarchy.md: '0.13' (Δ=3.31e-03)"
+  },
+  "m_τ 偏差 0.34%": {
+    "pass": true,
+    "detail": "docs/05_lepton_mass_hierarchy.md: '0.34' (Δ=8.57e-04)"
+  },
+  "Σ(3c)² = 36 = h11": {
+    "pass": true,
+    "detail": "docs/06_o53_a1_a2_closure.md: '36' (Δ=0.00e+00)"
+  },
+  "det = 18 = h11/2": {
+    "pass": true,
+    "detail": "docs/06_o53_a1_a2_closure.md: '18' (Δ=0.00e+00)"
+  },
+  "[PR] m_e = 0.5118": {
+    "pass": true,
+    "detail": "01_problem_record.md: '0.5118' (Δ=6.98e-05)"
+  },
+  "[PR] m_μ = 105.79": {
+    "pass": true,
+    "detail": "01_problem_record.md: '105.79' (Δ=8.37e-05)"
+  },
+  "[PR] m_τ = 1770.8": {
+    "pass": true,
+    "detail": "01_problem_record.md: '1770.8' (Δ=1.91e-05)"
+  },
+  "[PR] E_res = 47.6": {
+    "pass": true,
+    "detail": "01_problem_record.md: '47.6' (Δ=9.78e-04)"
+  },
+  "[PR] γ_W = 0.258": {
+    "pass": true,
+    "detail": "01_problem_record.md: '0.258' (Δ=4.71e-04)"
+  },
+  "[PR] F_proj = 17": {
+    "pass": true,
+    "detail": "01_problem_record.md: '17' (Δ=0.00e+00)"
+  },
+  "[SS] m_e = 0.5118": {
+    "pass": true,
+    "detail": "SESSION_START.md: '0.5118' (Δ=6.98e-05)"
+  },
+  "[SS] m_μ = 105.79": {
+    "pass": true,
+    "detail": "SESSION_START.md: '105.79' (Δ=8.37e-05)"
+  },
+  "[SS] m_τ = 1770.8": {
+    "pass": true,
+    "detail": "SESSION_START.md: '1770.8' (Δ=1.91e-05)"
+  },
+  "[SS] E_res = 47.6": {
+    "pass": true,
+    "detail": "SESSION_START.md: '47.6' (Δ=9.78e-04)"
+  },
+  "負控制 6/6 正確 FAIL": {
+    "pass": true,
+    "detail": "6/6"
+  },
+  "_summary": {
+    "checks": 30,
+    "fail": 0,
+    "claims": 29
+  },
+  "pass": 30,
+  "fail": 0
+}

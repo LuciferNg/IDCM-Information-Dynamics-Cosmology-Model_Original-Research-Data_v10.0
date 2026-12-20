@@ -1,0 +1,246 @@
+{
+  "pid": "O75",
+  "script": "04_verify_o78_rename.py",
+  "source_handoff": "O78 -> O75 (register 2026-12-17T13:32:44, ref o78_observer_reframing/docs/06_verdict.md)",
+  "engine": "mpmath 1.3.0 dps=60",
+  "checks": [
+    {
+      "name": "44 = N_d (因果視界尺度) 數值不變",
+      "ok": true,
+      "detail": "O78 恢復原名 ⟹ 值仍 44"
+    },
+    {
+      "name": "88 = 2N_d (相位對偶鏈) 數值不變",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "42 = N_d − μ² (因果視界負側)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "46 = N_d + μ² (因果視界正側)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "42 + 44 + 46 = 132 = N_d(B−1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "42 + 46 = 88 = N⟨88⟩ (端點和)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Σγ⟨88⟩ = 90",
+      "ok": true,
+      "detail": "90.0"
+    },
+    {
+      "name": "Σγ⟨88⟩_odd = 44 = N_d",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Σγ⟨88⟩_even = 46 = N_d⁺",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "μ² = Σγ⟨88⟩_even − Σγ⟨88⟩_odd = 2 (SSB 質量項)",
+      "ok": true,
+      "detail": "O78 判詞「奇偶差 = 2」✅"
+    },
+    {
+      "name": "N=44: Σγ⟨44⟩ = N+2",
+      "ok": true,
+      "detail": "46.0"
+    },
+    {
+      "name": "N=44: odd = N/2",
+      "ok": true,
+      "detail": "22.0"
+    },
+    {
+      "name": "N=44: even = N/2+2",
+      "ok": true,
+      "detail": "24.0"
+    },
+    {
+      "name": "N=44: 奇偶差 = μ² = 2 (N 無關)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "N=88: Σγ⟨88⟩ = N+2",
+      "ok": true,
+      "detail": "90.0"
+    },
+    {
+      "name": "N=88: odd = N/2",
+      "ok": true,
+      "detail": "44.0"
+    },
+    {
+      "name": "N=88: even = N/2+2",
+      "ok": true,
+      "detail": "46.0"
+    },
+    {
+      "name": "N=88: 奇偶差 = μ² = 2 (N 無關)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "N=176: Σγ⟨176⟩ = N+2",
+      "ok": true,
+      "detail": "178.0"
+    },
+    {
+      "name": "N=176: odd = N/2",
+      "ok": true,
+      "detail": "88.0"
+    },
+    {
+      "name": "N=176: even = N/2+2",
+      "ok": true,
+      "detail": "90.0"
+    },
+    {
+      "name": "N=176: 奇偶差 = μ² = 2 (N 無關)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "N=220: Σγ⟨220⟩ = N+2",
+      "ok": true,
+      "detail": "222.0"
+    },
+    {
+      "name": "N=220: odd = N/2",
+      "ok": true,
+      "detail": "110.0"
+    },
+    {
+      "name": "N=220: even = N/2+2",
+      "ok": true,
+      "detail": "112.0"
+    },
+    {
+      "name": "N=220: 奇偶差 = μ² = 2 (N 無關)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "N=352: Σγ⟨352⟩ = N+2",
+      "ok": true,
+      "detail": "354.0"
+    },
+    {
+      "name": "N=352: odd = N/2",
+      "ok": true,
+      "detail": "176.0"
+    },
+    {
+      "name": "N=352: even = N/2+2",
+      "ok": true,
+      "detail": "178.0"
+    },
+    {
+      "name": "N=352: 奇偶差 = μ² = 2 (N 無關)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "N=440: Σγ⟨440⟩ = N+2",
+      "ok": true,
+      "detail": "442.0"
+    },
+    {
+      "name": "N=440: odd = N/2",
+      "ok": true,
+      "detail": "220.0"
+    },
+    {
+      "name": "N=440: even = N/2+2",
+      "ok": true,
+      "detail": "222.0"
+    },
+    {
+      "name": "N=440: 奇偶差 = μ² = 2 (N 無關)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "因果視界半徑 = c/ω_ring = 4129.94 Mpc (O73 R_world 同值)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "π/44 數值不變 (語義澄清不影響數值)",
+      "ok": true,
+      "detail": "純語義更正"
+    }
+  ],
+  "summary": {
+    "total": 36,
+    "pass": 36,
+    "fail": 0
+  },
+  "rename_map": {
+    "44": {
+      "old_relabel": "世界維度",
+      "restored": "因果視界因果視界尺度 (causal horizon)"
+    },
+    "88": {
+      "old_relabel": "觀察者",
+      "restored": "因果視界 × 波相位對偶 (phase-dual)"
+    },
+    "42": {
+      "old_relabel": "觀察者側維度",
+      "restored": "因果視界負側 (N_d − μ²)"
+    },
+    "46": {
+      "old_relabel": "世界自我維度",
+      "restored": "因果視界正側 (N_d + μ²)"
+    }
+  },
+  "h2_scan": {
+    "44": {
+      "sum": "46.0",
+      "odd": "22.0",
+      "even": "24.0"
+    },
+    "88": {
+      "sum": "90.0",
+      "odd": "44.0",
+      "even": "46.0"
+    },
+    "176": {
+      "sum": "178.0",
+      "odd": "88.0",
+      "even": "90.0"
+    },
+    "220": {
+      "sum": "222.0",
+      "odd": "110.0",
+      "even": "112.0"
+    },
+    "352": {
+      "sum": "354.0",
+      "odd": "176.0",
+      "even": "178.0"
+    },
+    "440": {
+      "sum": "442.0",
+      "odd": "220.0",
+      "even": "222.0"
+    }
+  },
+  "o78_expression_correction": "O78 「N/2, N/2+1」→ 實算 (N/2, N/2+2); 奇偶差 = 2 結論正確",
+  "causal_horizon_radius_Mpc": "4129.94156219865",
+  "pi_over_44": "0.071399833036131664511"
+}

@@ -1,0 +1,159 @@
+{
+  "checks": [
+    {
+      "tag": "Lucas 遞推 L_(n+1)-L_n = L_(n-1) 恆成立",
+      "ok": true,
+      "detail": "⟹ L4 = L5 - L3 係恆等式, 對任何 n 皆然 ⟹ 唔可能係 SU(12) 特有結構"
+    },
+    {
+      "tag": "L_n = L_(n+1) - B 只對單一 n 成立",
+      "ok": true,
+      "detail": "命中 n 數 = 1/8 ⟹ 只 n=4 成立 (= B 恰為 L3 之直接後果, 非結構選擇)"
+    },
+    {
+      "tag": "7 多重數 ≫ 平均 ⟹ 7 高度可表達 (零鑑別力)",
+      "ok": true,
+      "detail": "mult(7)=19, E_rand=2.91, 比=6.54×"
+    },
+    {
+      "tag": "48 多重數 vs 平均 (對照)",
+      "ok": true,
+      "detail": "mult(48)=10, 比=3.44× (只作記錄, 非判據)"
+    },
+    {
+      "tag": "7 嘅 ≤2 項自動寫法 ≥ 5",
+      "ok": true,
+      "detail": "實際 = 19"
+    },
+    {
+      "tag": "「rank_su12-B」只係 7 嘅眾多寫法之一",
+      "ok": true,
+      "detail": "命中 = True"
+    },
+    {
+      "tag": "48 有獨立 enumeration 來源 (O88 fermion count) [陳述·非計算]",
+      "ok": true,
+      "detail": "3×16=48 由 SM 表示論逐個數出, 非組合湊出"
+    },
+    {
+      "tag": "7 無獨立 enumeration 來源 [陳述·非計算]",
+      "ok": true,
+      "detail": "O73 docs/07 §5 自標「機制詮釋 (點解 24/7) 🔴 開放」"
+    }
+  ],
+  "n_pass": 8,
+  "n_total": 8,
+  "lucas": [
+    2,
+    1,
+    3,
+    4,
+    7,
+    11,
+    18,
+    29,
+    47,
+    76,
+    123
+  ],
+  "lucas_recurrence_ok": true,
+  "L_n_minus_nextB": [
+    {
+      "n": 1,
+      "L_n": 1,
+      "L_np1_minus_B": -1,
+      "equal": false
+    },
+    {
+      "n": 2,
+      "L_n": 3,
+      "L_np1_minus_B": 0,
+      "equal": false
+    },
+    {
+      "n": 3,
+      "L_n": 4,
+      "L_np1_minus_B": 3,
+      "equal": false
+    },
+    {
+      "n": 4,
+      "L_n": 7,
+      "L_np1_minus_B": 7,
+      "equal": true
+    },
+    {
+      "n": 5,
+      "L_n": 11,
+      "L_np1_minus_B": 14,
+      "equal": false
+    },
+    {
+      "n": 6,
+      "L_n": 18,
+      "L_np1_minus_B": 25,
+      "equal": false
+    },
+    {
+      "n": 7,
+      "L_n": 29,
+      "L_np1_minus_B": 43,
+      "equal": false
+    },
+    {
+      "n": 8,
+      "L_n": 47,
+      "L_np1_minus_B": 72,
+      "equal": false
+    }
+  ],
+  "n_eq_only_n4": 1,
+  "n_expr_two_term": 2465,
+  "n_distinct_values": 848,
+  "E_rand_per_value": 2.9068396226415096,
+  "multiplicity": {
+    "7": 19,
+    "48": 10
+  },
+  "ratio_vs_rand": {
+    "7": 6.53630831643002,
+    "48": 3.440162271805274
+  },
+  "forms_7_auto": [
+    "B+L2",
+    "B+N_gen",
+    "F6-L1",
+    "F8/L2",
+    "F8/N_gen",
+    "L1*L4",
+    "L2+L3",
+    "L3+N_gen",
+    "L4",
+    "L4/L1",
+    "L5-B",
+    "L5-L3",
+    "L6-L5",
+    "L6-rank_su12",
+    "dim12-F5",
+    "h11-L7",
+    "rank_su12-B",
+    "rank_su12-L3",
+    "two_B-L1"
+  ],
+  "forms_48_auto": [
+    "B*dim12",
+    "B+Nd",
+    "B_sq*L2",
+    "B_sq*N_gen",
+    "F10-L4",
+    "L1+L8",
+    "L3*dim12",
+    "L3+Nd",
+    "dim12+h11",
+    "dim66-L6"
+  ],
+  "verdict": {
+    "7": "🔴 否證: 「7 = rank(SU(12)) − B」係 Lucas 遞推恆等式 (L4 = L5 − L3, B = L3), 零推導內容",
+    "48": "🟢 保留: 48 = B²N_gen = SM fermion 自由度 (O88), 有獨立 enumeration 來源"
+  }
+}

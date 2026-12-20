@@ -1,0 +1,90 @@
+{
+ "n_pass": 16,
+ "n_total": 16,
+ "l1": 20,
+ "l2_keys": 85,
+ "l3_pass": 61,
+ "l3_total": 61,
+ "results": [
+  {
+   "code": "A1",
+   "ok": true,
+   "detail": "L1 20/20 支」（雙跑 identical ＋ exit 0）"
+  },
+  {
+   "code": "A2",
+   "ok": true,
+   "detail": "L2 JSON 完整，keys = 85"
+  },
+  {
+   "code": "A3",
+   "ok": true,
+   "detail": "L3 = 61/61 PASS"
+  },
+  {
+   "code": "A4",
+   "ok": true,
+   "detail": "四件套 4/4 存在"
+  },
+  {
+   "code": "A5",
+   "ok": true,
+   "detail": "四件套狀態行同步（🟡）"
+  },
+  {
+   "code": "A6",
+   "ok": true,
+   "detail": "四件套水位 (L1 20/20｜L2 85 keys｜L3 61/61｜audit 16/16)"
+  },
+  {
+   "code": "A7",
+   "ok": true,
+   "detail": "README→docs 引用 5 條，dangling = 0"
+  },
+  {
+   "code": "A8",
+   "ok": true,
+   "detail": "docs 未被 README 表列 = 0/5"
+  },
+  {
+   "code": "A9",
+   "ok": true,
+   "detail": "data/*.json 3 檔全部可解析"
+  },
+  {
+   "code": "A10",
+   "ok": true,
+   "detail": "L1 20 支均有 _a/_b log；驗證層 3 支不計入 L1"
+  },
+  {
+   "code": "A11",
+   "ok": true,
+   "detail": "README 行數 = 44（上限 59）"
+  },
+  {
+   "code": "A12",
+   "ok": true,
+   "detail": "final_result 零歷史（禁項全無）"
+  },
+  {
+   "code": "A13",
+   "ok": true,
+   "detail": "四件套無幽靈交接標記"
+  },
+  {
+   "code": "A14",
+   "ok": true,
+   "detail": "register: O60 state = closed，自身事件 3 條，入站 handoff = 0 條，出站 = 1 條→O57"
+  },
+  {
+   "code": "A15",
+   "ok": true,
+   "detail": "引用斷鏈 = 0（跨記錄豁免 13 條）"
+  },
+  {
+   "code": "A16",
+   "ok": true,
+   "detail": "prepatch 備份 4 檔（append-only 未污染證據）"
+  }
+ ]
+}

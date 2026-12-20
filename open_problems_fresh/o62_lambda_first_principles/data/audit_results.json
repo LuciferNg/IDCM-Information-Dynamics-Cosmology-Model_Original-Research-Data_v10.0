@@ -1,0 +1,95 @@
+{
+  "test": "O62 audit",
+  "n_pass": 15,
+  "n_total": 15,
+  "gates": [
+    {
+      "gate": "A1 每支有 JSON 或具名豁免",
+      "ok": true,
+      "detail": "74 支齊 (豁免 5)"
+    },
+    {
+      "gate": "A2 全部 data JSON 可 parse",
+      "ok": true,
+      "detail": "72 個全通"
+    },
+    {
+      "gate": "A3a 四件套全部存在",
+      "ok": true,
+      "detail": "01_problem_record.md=✓, SESSION_START.md=✓, README.md=✓, final_result.md=✓"
+    },
+    {
+      "gate": "A3b 四份有機讀狀態行",
+      "ok": true,
+      "detail": "{'01_problem_record.md': '🟢', 'SESSION_START.md': '🔴', 'README.md': '🟢', 'final_result.md': '🟢'}"
+    },
+    {
+      "gate": "A3c 歷史檔有指針塊",
+      "ok": true,
+      "detail": "01_problem_record/SESSION_START 皆有 Handoff 指針節"
+    },
+    {
+      "gate": "A4 stale 值有指針覆蓋",
+      "ok": true,
+      "detail": "0 真 stale (豁免 6 處帶 ⚠️更正/append-only 指針)"
+    },
+    {
+      "gate": "A5 無斷鏈",
+      "ok": true,
+      "detail": "0 斷鏈 (外部引用 11 條判外部)"
+    },
+    {
+      "gate": "A6 L1 log 與 data 計數一致",
+      "ok": true,
+      "detail": "全部一致"
+    },
+    {
+      "gate": "A7 L2+L3 全 PASS",
+      "ok": true,
+      "detail": "L2 28/28 keys=91｜L3 36/36"
+    },
+    {
+      "gate": "A8 水位宣稱 = 實際",
+      "ok": true,
+      "detail": "scripts 宣稱77/實際77✓; docs 宣稱9/實際9✓; data 宣稱71/實際71✓"
+    },
+    {
+      "gate": "A9 MANIFEST 覆蓋全部 L1",
+      "ok": true,
+      "detail": "74/74"
+    },
+    {
+      "gate": "A10a README ≤60 行",
+      "ok": true,
+      "detail": "49 行"
+    },
+    {
+      "gate": "A10b README 列出全部 docs",
+      "ok": true,
+      "detail": "9/9"
+    },
+    {
+      "gate": "A11 無單字母+數字內部碼",
+      "ok": true,
+      "detail": "0 違規"
+    },
+    {
+      "gate": "A12 L1 雙跑一致",
+      "ok": true,
+      "detail": "62 支 identical; RT-EXCL 12 支"
+    }
+  ],
+  "counts": {
+    "l1": 74,
+    "docs": 9,
+    "data_json": 72
+  },
+  "l2": {
+    "pass": 28,
+    "total": 28
+  },
+  "l3": {
+    "pass": 36,
+    "total": 36
+  }
+}

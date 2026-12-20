@@ -1,0 +1,70 @@
+{
+  "checks": [
+    {
+      "tag": "48 = B²N_gen = 4²×3",
+      "ok": true,
+      "detail": "= 16×3"
+    },
+    {
+      "tag": "48 = 3 代 × 16 Weyl (SM fermion dof, O88)",
+      "ok": true,
+      "detail": "6+3+3+2+1+1 = 16/gen"
+    },
+    {
+      "tag": "24 = 2·B·N_gen = 2×su(12) fundamental",
+      "ok": true,
+      "detail": "= 2×12"
+    },
+    {
+      "tag": "2112 = 88 × 24 = 2N_d × 2BN_gen",
+      "ok": true,
+      "detail": "= 2112"
+    },
+    {
+      "tag": "θ* = π·L₄/(4·B·N_gen·N_d) 代數恆等",
+      "ok": true,
+      "detail": "4B N_gen N_d = 2112"
+    },
+    {
+      "tag": "θ*/θ_site = L₄/(B²N_gen) = 7/48",
+      "ok": true,
+      "detail": "7/48"
+    },
+    {
+      "tag": "Lucas 遞推 L_{n+1}−L_n = L_{n−1} 恆成立 ⟹ L₄=L₅−L₃",
+      "ok": true,
+      "detail": "對任何 n 皆然 ⟹ 非 SU(12) 特有"
+    },
+    {
+      "tag": "B = L₃ = 4 (7 = 11−4 之真正來源係 B=L₃)",
+      "ok": true,
+      "detail": "L5−B = 7, L4 = 7"
+    },
+    {
+      "tag": "★ 判詞: 「7 = rank(SU(12))−B」零推導內容 (per scripts/05)",
+      "ok": true,
+      "detail": "mult(7)=19 vs 平均 2.91 ⟹ 6.54×, 組合密度閘 FAIL"
+    }
+  ],
+  "n_pass": 9,
+  "n_total": 9,
+  "L4": 7,
+  "L5": 11,
+  "B": 4,
+  "N_gen": 3,
+  "N_d": 44,
+  "rank_su12": 11,
+  "B_sq_times_Ngen": 48,
+  "two_B_Ngen": 24,
+  "theta_site_rad": 0.07139983303613166,
+  "theta_star_rad": 0.010412475651102534,
+  "ratio_7_48": 0.14583333333333334,
+  "D_A_Mpc": 14159.794285714286,
+  "identity_7_over_48": "L4 / (B^2 * N_gen)",
+  "identity_theta_star": "pi * L4 / (4 * B * N_gen * N_d) = 7*pi/2112",
+  "verdict_7": "REFUTED — L4 = L5 - L3 is Lucas recurrence (B=L3), zero derivation content",
+  "verdict_48": "DERIVED — B^2*N_gen = 3*16 = SM Weyl dof (O88, independent enumeration)",
+  "downgrade_date": "2026-12-17",
+  "superseded_claim": "7/48 已由 SU(12) 群論推導",
+  "current_claim": "7/48 = L4/(B^2 N_gen): 分母 48 已推導; 分子 7 = L4 屬 O73 輸入"
+}

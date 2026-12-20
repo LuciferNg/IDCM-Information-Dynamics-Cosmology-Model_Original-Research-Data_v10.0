@@ -1,0 +1,73 @@
+/home/wsl/.local/lib/python3.13/site-packages/cytools/config.py:151: UserWarning: 
+**************************************************************
+Warning: You have enabled experimental features of CYTools.
+Some of these features may be broken or not fully tested,
+and they may undergo significant changes in future versions.
+**************************************************************
+
+  warnings.warn(
+========================================================================
+O62 十期 65: cytools SR 完整對照
+========================================================================
+[1] cytools SR generators
+  2-ary (pairs): 450
+  3-ary (triples): 34
+  總: 484
+
+[2] sage vs cytools pairs
+  sage unique: 475
+  cytools pairs (0-47): 450
+  sage active-only: 446
+  cytools pairs ∩ sage: 450
+  cytools pairs 涉 ≥36: 29
+
+[3] 25 anomaly 喺 cytools pairs?
+  喺 cytools pairs: 0
+  唔喺 cytools pairs: 25
+    唔喺 pairs 嘅: [(1, 3), (1, 6), (1, 17), (2, 6), (3, 8), (6, 15), (6, 16), (6, 17), (6, 18), (6, 19), (10, 12), (12, 14), (12, 24), (12, 25), (12, 27), (12, 28), (13, 14), (14, 27), (14, 29), (14, 30), (15, 30), (27, 28), (28, 29), (29, 30), (30, 31)]
+    (1, 3): 喺 3-ary generator? True
+    (1, 6): 喺 3-ary generator? True
+    (1, 17): 喺 3-ary generator? True
+    (2, 6): 喺 3-ary generator? True
+    (3, 8): 喺 3-ary generator? True
+    (6, 15): 喺 3-ary generator? True
+    (6, 16): 喺 3-ary generator? True
+    (6, 17): 喺 3-ary generator? True
+    (6, 18): 喺 3-ary generator? True
+    (6, 19): 喺 3-ary generator? True
+    (10, 12): 喺 3-ary generator? True
+    (12, 14): 喺 3-ary generator? True
+    (12, 24): 喺 3-ary generator? True
+    (12, 25): 喺 3-ary generator? True
+    (12, 27): 喺 3-ary generator? True
+    (12, 28): 喺 3-ary generator? True
+    (13, 14): 喺 3-ary generator? True
+    (14, 27): 喺 3-ary generator? True
+    (14, 29): 喺 3-ary generator? True
+    (14, 30): 喺 3-ary generator? True
+    (15, 30): 喺 3-ary generator? True
+    (27, 28): 喺 3-ary generator? True
+    (28, 29): 喺 3-ary generator? True
+    (29, 30): 喺 3-ary generator? True
+    (30, 31): 喺 3-ary generator? True
+
+[4] 3-ary generators vs co-simplex 消去
+  co-simplex triples: 904
+  cytools 3-ary (active): 34
+  3-ary 中 co-simplex (應 0): 0
+
+========================================================================
+十期 65 總結:
+========================================================================
+
+  cytools SR ideal: 450 pairs + 34 triples
+  sage 475 = 450 (no-edge) + 25 (anomaly)
+  
+  25 anomaly: 0 喺 cytools pairs, 25 唔喺
+  
+  → sage 同 cytools 嘅 SR 定義可能唔完全一致
+  → 3-ary generators = co-simplex 消去嘅代數根源
+
+
+Passed: 0, Failed: 0
+🎉 十期 65 完成!

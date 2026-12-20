@@ -1,0 +1,153 @@
+{
+  "test": "O87 07 μ_m 定義衝突審計",
+  "n_pass": 12,
+  "n_total": 12,
+  "rows": [
+    {
+      "tag": "1a 兩版本值域跨度相同（同為 φ^33）",
+      "pass": true,
+      "detail": "spanA=6.89659 spanB=6.89659"
+    },
+    {
+      "tag": "1b 兩版本只差一個整體平移 φ^(N_d·L − L)（比值恆定）",
+      "pass": true,
+      "detail": "μB₀/μA₀ = φ^284.875；相對誤差 1.556e-61"
+    },
+    {
+      "tag": "1c 平移 φ 指數 = (N_d−1)·L = 43×53/8 = 284.875",
+      "pass": true,
+      "detail": "φ^284.875 = 10^59.5354"
+    },
+    {
+      "tag": "2a A 版 1496 值互異",
+      "pass": true,
+      "detail": "0.00126506"
+    },
+    {
+      "tag": "2b B 版 1496 值互異（平移不改變互異性）",
+      "pass": true,
+      "detail": "0.00126506"
+    },
+    {
+      "tag": "2c 兩版最小間距相同 ⟹ 互異性與平移無關",
+      "pass": true,
+      "detail": "Δ=4.543e-62"
+    },
+    {
+      "tag": "2d ⟹ scripts/05 之「全互異」結論對兩定義皆成立（穩健）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "3a A 形式有語料支持（O72 定義源）",
+      "pass": true,
+      "detail": "22 檔"
+    },
+    {
+      "tag": "3b B 形式有語料支持（O188 消費源）",
+      "pass": true,
+      "detail": "36 檔"
+    },
+    {
+      "tag": "3c 兩種形式並存 ⟹ 符號身份衝突成立",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "4 open_problems_fresh 取證成功",
+      "pass": true,
+      "detail": "1 行"
+    },
+    {
+      "tag": "4 open_problems_fresh 取證成功",
+      "pass": true,
+      "detail": "3 行"
+    }
+  ],
+  "mu_A": {
+    "def": "phi^(L-m), L=53/8",
+    "log10_range": [
+      "-5.512049",
+      "1.3845431"
+    ]
+  },
+  "mu_B": {
+    "def": "phi^(291.5-m)",
+    "log10_range": [
+      "54.023305",
+      "60.919897"
+    ]
+  },
+  "offset_decades": "59.53535402",
+  "offset_formula": "(N_d-1)*L = 43*53/8",
+  "min_rel_gap_A": "0.0012650611632478061395",
+  "min_rel_gap_B": "0.0012650611632478061395",
+  "n_levels": 1496,
+  "corpus_A_files": [
+    "open_problems_fresh/o163_dm_identity/docs/29_kchain_coupling.md",
+    "open_problems_fresh/o72_kchain_ktree_reality/docs/01_definition.md",
+    "open_problems_fresh/o72_kchain_ktree_reality/docs/04_occam_table.md",
+    "open_problems_fresh/o72_kchain_ktree_reality/docs/05_translation_dictionary.md",
+    "open_problems_fresh/o72_kchain_ktree_reality/docs/15_H4_verdict.md",
+    "open_problems_fresh/o72_kchain_ktree_reality/docs/09_translation_v2.md",
+    "open_problems_fresh/o72_kchain_ktree_reality/docs/02_lcdm_challenges.md",
+    "open_problems_fresh/o191_number_field_law/SESSION_START.md",
+    "open_problems_fresh/o191_number_field_law/docs/01_number_field_law.md",
+    "open_problems_fresh/o190_rs1_lattice_transport/docs/01_rs1_vs_lattice_transport.md",
+    "open_problems_fresh/o72_kchain_ktree_reality/scripts/16_H4_L_pslq.py",
+    "open_problems_fresh/o72_kchain_ktree_reality/scripts/14_H3_44_index.py",
+    "open_problems_fresh/o72_kchain_ktree_reality/scripts/05_ktree_self_refutation.py",
+    "open_problems_fresh/o72_kchain_ktree_reality/scripts/18_field_theorist_audit.py",
+    "open_problems_fresh/o72_kchain_ktree_reality/scripts/02_definition_verify.py",
+    "open_problems_fresh/o72_kchain_ktree_reality/scripts/23_o87_mu_adjudication.py",
+    "open_problems_fresh/o190_rs1_lattice_transport/scripts/02_audit_docs.py",
+    "main_problems/p14_global_routing_table/docs/32_doc_by_doc_review.md",
+    "main_problems/p14_global_routing_table/docs/06_crystal_comm_derivation.md",
+    "main_problems/p14_global_routing_table/docs/07_o1_no_carrier_comm.md",
+    "main_problems/p14_global_routing_table/scripts/28_crystal_matrix_antenna.py",
+    "main_problems/p14_global_routing_table/scripts/27_crystal_phonon_isomorphism.py"
+  ],
+  "corpus_B_files": [
+    "open_problems_fresh/o247_natural_contamination_ladder/docs/03_ktree_transition_attack.md",
+    "open_problems_fresh/o221_low_energy_continuum/docs/02_gr_qm_reduction.md",
+    "open_problems_fresh/o121_black_hole_entropy/SESSION_START.md",
+    "open_problems_fresh/o121_black_hole_entropy/docs/15_g8_deepening.md",
+    "open_problems_fresh/o204_wfield_constitution/docs/05_open_problems_closure.md",
+    "open_problems_fresh/o192_lucas_dual_family/01_problem_record.md",
+    "open_problems_fresh/o192_lucas_dual_family/docs/03_session_push_closure.md",
+    "open_problems_fresh/o192_lucas_dual_family/docs/05_external_extensions.md",
+    "open_problems_fresh/o192_lucas_dual_family/docs/04_power_sum_closed_form.md",
+    "open_problems_fresh/o192_lucas_dual_family/docs/01_lucas_dual_and_budget_quantum.md",
+    "open_problems_fresh/o72_kchain_ktree_reality/final_result.md",
+    "open_problems_fresh/o72_kchain_ktree_reality/01_problem_record.md",
+    "open_problems_fresh/o191_number_field_law/final_result.md",
+    "open_problems_fresh/o191_number_field_law/01_problem_record.md",
+    "open_problems_fresh/o191_number_field_law/docs/02_number_field_law_attack.md",
+    "open_problems_fresh/o155_ktree_eigen_operator/01_problem_record.md",
+    "open_problems_fresh/o247_natural_contamination_ladder/scripts/04_ktree_transition_gate.py",
+    "open_problems_fresh/o247_natural_contamination_ladder/scripts/06_mu_ladder_gate.py",
+    "open_problems_fresh/o247_natural_contamination_ladder/scripts/11_audit_independent.py",
+    "open_problems_fresh/o121_black_hole_entropy/scripts/14_g8_deepening.py",
+    "open_problems_fresh/o204_wfield_constitution/scripts/07_open_problems_attack.py",
+    "open_problems_fresh/o10_peak_amplitudes/scripts/30_deltal2_hamiltonian.py",
+    "open_problems_fresh/o192_lucas_dual_family/scripts/06_external_extensions.py",
+    "open_problems_fresh/o192_lucas_dual_family/scripts/07_final_closure_audit.py",
+    "open_problems_fresh/o192_lucas_dual_family/scripts/01_verify_lucas_family.py",
+    "open_problems_fresh/o192_lucas_dual_family/scripts/03_session_push_closure.py",
+    "open_problems_fresh/o72_kchain_ktree_reality/scripts/23_o87_mu_adjudication.py",
+    "open_problems_fresh/o191_number_field_law/scripts/02_number_field_law_attack.py",
+    "main_problems/p10_ktree_structure/final_result.md",
+    "main_problems/p10_ktree_structure/README.md",
+    "main_problems/p10_ktree_structure/docs/06_structural_proof_FORCE_33.md",
+    "main_problems/p10_ktree_structure/docs/00_33level_structure.md",
+    "main_problems/p10_ktree_structure/docs/00_record.md",
+    "main_problems/p10_ktree_structure/docs/04_verification_record.md",
+    "main_problems/p10_ktree_structure/scripts/01_ktree_definition.py",
+    "main_problems/p10_ktree_structure/scripts/10_doc_independent_audit.py"
+  ],
+  "verdict": "mu_symbol_conflict + idling_mechanism_scale_ladder",
+  "handoff_targets": [
+    "O72",
+    "O188"
+  ]
+}

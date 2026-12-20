@@ -1,0 +1,253 @@
+{
+  "all_pass": true,
+  "checks": [
+    {
+      "detail": "(接受形式 ['Σγ_odd = 88', 'Σγ_odd=88'])",
+      "key": "A Σγ_odd = 88",
+      "ok": true
+    },
+    {
+      "detail": "(接受形式 ['Σγ_even = 90', 'Σγ_even=90'])",
+      "key": "A Σγ_even = 90",
+      "ok": true
+    },
+    {
+      "detail": "(接受形式 ['178'])",
+      "key": "A Σγ_all = 178",
+      "ok": true
+    },
+    {
+      "detail": "(接受形式 ['μ² = 2', 'μ²=2'])",
+      "key": "A μ² = 2",
+      "ok": true
+    },
+    {
+      "detail": "(接受形式 ['γ_44 = 2', 'γ_44=2'])",
+      "key": "A γ_44 = 2",
+      "ok": true
+    },
+    {
+      "detail": "(接受形式 ['2/123'])",
+      "key": "A λ = 2/123",
+      "ok": true
+    },
+    {
+      "detail": "(接受形式 ['61.5'])",
+      "key": "A ⟨W⟩² = 61.5",
+      "ok": true
+    },
+    {
+      "detail": "(接受形式 ['−61.5', '-61.5'])",
+      "key": "A V_min = −61.5",
+      "ok": true
+    },
+    {
+      "detail": "(接受形式 ['44/45'])",
+      "key": "A 88/90 = 44/45",
+      "ok": true
+    },
+    {
+      "detail": "(接受形式 ['41/19'])",
+      "key": "A 61.5/28.5 = 41/19",
+      "ok": true
+    },
+    {
+      "detail": "(接受形式 ['264'])",
+      "key": "A 264 = 3×88",
+      "ok": true
+    },
+    {
+      "detail": "(接受形式 ['0.9778', '44/45'])",
+      "key": "A C_ℓ 奇偶比 0.9778",
+      "ok": true
+    },
+    {
+      "detail": "(接受形式 ['1.12%', '1.1236'])",
+      "key": "A 奇偶差 1.12%",
+      "ok": true
+    },
+    {
+      "detail": "(接受形式 ['2.2%', '2.2222'])",
+      "key": "A 功率差 2.2%",
+      "ok": true
+    },
+    {
+      "detail": "(接受形式 ['6.98', '6.9779'])",
+      "key": "A SNR 6.98σ",
+      "ok": true
+    },
+    {
+      "detail": "(命中 0 處; 真值 61.5−28.5 = 33)",
+      "key": "B1 無「61.5−28.5=2」錯誤",
+      "ok": true
+    },
+    {
+      "detail": "(未標更正: [])",
+      "key": "B2 「4.9σ」僅出現於更正語境",
+      "ok": true
+    },
+    {
+      "detail": "(存在「觀察者 = 後來 re-label」之明確語句)",
+      "key": "B3 觀察者非現行定論用語",
+      "ok": true
+    },
+    {
+      "detail": "(未標更正: [])",
+      "key": "B4 一般式無 N/2 型誤寫 (除更正語境)",
+      "ok": true
+    },
+    {
+      "detail": "(文件載 Σγ_even = N+2 與 Σγ_odd = N)",
+      "key": "B5 正確一般式已載 (N+2 / N)",
+      "ok": true
+    },
+    {
+      "detail": "(回滾: [])",
+      "key": "B6 四件套無回滾至 scaffold (待攻堅)",
+      "ok": true
+    },
+    {
+      "detail": "(過小: [])",
+      "key": "B7 四件套體積高於回滾下限",
+      "ok": true
+    },
+    {
+      "detail": "(最新快照 20261219_224436; 共 10 個)",
+      "key": "B8 in-record autosave 快照存在 (四件套+MANIFEST)",
+      "ok": true
+    },
+    {
+      "detail": "(miss=[] pid=True state=True)",
+      "key": "B9 01_problem_record.md registry 機器塊合約",
+      "ok": true
+    },
+    {
+      "detail": "(miss=[] pid=True state=True)",
+      "key": "B9 SESSION_START.md registry 機器塊合約",
+      "ok": true
+    },
+    {
+      "detail": "(缺 []; 實有 8 節)",
+      "key": "B10 root 固定七節齊 (FORMAT §四)",
+      "ok": true
+    },
+    {
+      "detail": "(缺 []; 實有 6 節)",
+      "key": "B10 SESSION_START 固定五節齊 (FORMAT §四)",
+      "ok": true
+    },
+    {
+      "detail": "(位置 [0, 1, 2, 3, 4, 5, 6])",
+      "key": "B10 root 章節次序符合約",
+      "ok": true
+    },
+    {
+      "detail": "(14 條目日期; 首 2026-08-25 尾 2026-12-19)",
+      "key": "B11 時序索引日期單調不減 (無回溯污染)",
+      "ok": true
+    },
+    {
+      "detail": "(缺指針: [])",
+      "key": "C1 凡用「世界/觀察者」者必含「因果視界」",
+      "ok": true
+    },
+    {
+      "detail": "(docs/07 與 SESSION_START 均載原命名)",
+      "key": "C2 四件套+07 含原命名歷史",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "D 四件套 01_problem_record.md 存在",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "D 四件套 SESSION_START.md 存在",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "D 四件套 final_result.md 存在",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "D 四件套 README.md 存在",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "D 01_problem_record.md 含狀態標記",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "D SESSION_START.md 含狀態標記",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "D final_result.md 含狀態標記",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "D README.md 含狀態標記",
+      "ok": true
+    },
+    {
+      "detail": "(首行作廢標記 + 指回 ../01_problem_record.md；原文保留屬 append-only)",
+      "key": "D docs/01 標作廢並指回根版",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "E 01_pure_math_reframing.py 有文檔記錄",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "E 02_ssb_mass_term.py 有文檔記錄",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "E 03_ssh_dimerization.py 有文檔記錄",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "E 04_parity_observables.py 有文檔記錄",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "E 05_verification_audit.py 有文檔記錄",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "E 06_nyquist_identity.py 有文檔記錄",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "E 07_cmb_parity_prediction.py 有文檔記錄",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "key": "E 08_amplitude_phase_duality.py 有文檔記錄",
+      "ok": true
+    },
+    {
+      "detail": "(孤兒 0 個: [])",
+      "key": "F 無孤兒數字 (3+ 位小數)",
+      "ok": true
+    }
+  ],
+  "layer": "L3",
+  "n_pass": 49,
+  "n_total": 49
+}

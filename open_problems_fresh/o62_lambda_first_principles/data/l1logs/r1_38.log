@@ -1,0 +1,31 @@
+========================================================================
+O62 八期 38: Dual Polytope
+========================================================================
+[1] 頂點
+  Δ 頂點 (6):
+    v0: [1. 0. 0. 0.]
+    v1: [-15. -10.  -4.   0.]
+    v2: [0. 0. 1. 0.]
+    v3: [1. 2. 0. 0.]
+    v4: [-47. -30. -12.  -4.]
+    v5: [0. 0. 0. 1.]
+
+[2] Δ 嘅 facets (由頂點計算)
+  facets: 0
+  唯一 facets: 0
+
+[3] Dual polytope Δ* 頂點
+  Δ* 頂點: (0,)
+
+[4] Δ* lattice 點 (l(Δ*))
+Traceback (most recent call last):
+  File "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o62_lambda_first_principles/scripts/38_dual.py", line 101, in <module>
+    mins = np.floor(np.min(dual_vertices, axis=0) * 0) - 5  # rough
+                    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wsl/.local/lib/python3.13/site-packages/numpy/_core/fromnumeric.py", line 3261, in min
+    return _wrapreduction(a, np.minimum, 'min', axis, None, out,
+                          keepdims=keepdims, initial=initial, where=where)
+  File "/home/wsl/.local/lib/python3.13/site-packages/numpy/_core/fromnumeric.py", line 83, in _wrapreduction
+    return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: zero-size array to reduction operation minimum which has no identity

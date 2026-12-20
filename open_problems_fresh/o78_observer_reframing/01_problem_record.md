@@ -1,5 +1,17 @@
 # O78 — 觀察者 re-framing（44 因果視界 / 88 波相位對偶）
 
+<!-- registry
+pid:     O78
+title:   觀察者 re-framing（44 因果視界 / 88 波相位對偶）
+state:   closed
+verdict: closed
+flags:   -
+owner:   O78
+created: 2026-08-25
+updated: 2026-12-19
+prereq:  O34, O39, O41, O62, O72
+source:  O72 docs/19_unfinished_inventory.md A3 ／ docs/12 H8
+-->
 > **日期**: 2026-08-25（權威重寫 2026-12-17，append-only 時序見 §四）
 > **狀態**: 🟢 **已閉合** — H8 re-framing 完成；命名已恢復原意（44=因果視界，88=波相位對偶）
 > **來源**: O72 H8 移交（`o72_kchain_ktree_reality/docs/12_H_series_framework.md` H8；`docs/19` A3）
@@ -9,7 +21,9 @@
 
 ---
 
-## 一、問題
+
+## 一、問題陳述
+
 
 O72 Q5 質疑（verbatim）：
 
@@ -22,7 +36,10 @@ O72 Q5 質疑（verbatim）：
 O72 H2 已證 90/88/946/178 對任何偶數 N-ring 皆平凡 ⟹ 數字本身**不能**作為存在性證據。
 本記錄之任務：判定此結構有無**物理功能**，並恢復其原始物理語義。
 
-## 二、★ 命名史（調律者指正，2026-08-26）
+
+## 二、已確立嘅結構
+### 2.1 命名史（🟢 已確立）
+
 
 ```
 44 = 因果視界 (causal horizon, R_H = c/H₀)          ← 原始命名
@@ -34,7 +51,9 @@ v9 : 發現因果視界具波屬性 → 引入相位 → 產生 88-site 對偶�
 **後果**：本記錄之「re-framing」實為**恢復原命名**，而非剝離形而上學實體。
 恢復後場論語言完整：實標量場（44 振幅自由度）→ 複標量場（44 振幅 + 44 相位）⟹ U(1) + SSB。
 
-## 三、推導鏈（每環皆有腳本 + 文檔）
+
+### 2.2 推導鏈（🟢 每環皆有腳本 + 文檔）
+
 
 | # | 推導 | 腳本 | 文檔 | 判詞 |
 |:-:|:-----|:-----|:-----|:----:|
@@ -51,7 +70,81 @@ v9 : 發現因果視界具波屬性 → 引入相位 → 產生 88-site 對偶�
 | L3 | 文檔交叉核（期望值只來自 L2） | `l3_doc_crosscheck.py` | `data/l3_*.json` | 🟢 全綠 |
 | A | 最終審計（排除自己、派生量現算） | `99_final_audit.py` | `data/99_*.json` | 🟢 全綠 |
 
-## 四、時序索引（append-only，禁回溯改寫）
+
+## 三、未確立（🔴 開放問題）
+
+
+| # | 項目 | 狀態 | 去向 |
+|:-:|:-----|:----:|:-----|
+| 1 | 44 為什麼是因果視界尺度（H3） | 🟢 上游已閉（O95 七層 + O51 T1–T6），本記錄只引用 | — |
+| 2 | 波相位為何恰好產生 88-site（而非其他倍數） | 🔴 未解 | O51 / O95（register handoff 已發） |
+| 3 | μ²=γ_44 之機制詮釋（UV cutoff 有可觀測後果） | 🟡 同一性 exact，機制屬詮釋 | 本記錄内保留 |
+| 4 | CMB parity 定量檢定 | 🟡 **已實測：3.55σ 張力、方向相反**（O83 12-18 回執，O78 獨立核算術） | 本記錄處理（見 docs/07 §六）；A1 另立 R8 |
+| 5 | 全 corpus「觀察者」→「因果視界相位對偶」命名統一 | 🔴 涉及 O34/O41/O62 等上游 | `o75_naming_convention`（handoff 已發） |
+| 6 | SSH 二聚化 Hamiltonian 完整建構 | 🟢 已由 O81 四層次統一 Lagrangian 覆蓋 | — |
+| 7 | **全域索引 README 第 16 行仍寫「🔴 待攻堅」** → register check 報 STATUS-DRIFT（硬） | 🔴 待 README 維護者 | 不屬 O78 目錄，依硬規則未改；已 register note 存證（見 §四） |
+| 8 | **A1：k 宇稱 ↔ ℓ 宇稱對映未推導**（CMB parity 預言之唯一弱環） | 🔴 未推導 | O83 實測 R=1.00005±0.00627 與 A1 相反（3.55σ）⟹ A1 更可能錯；已回 O83 |
+
+> **Register 狀態**: `O78 closed, verdict=closed`（2026-12-17）。入站 handoff 1（O75 回執，已處理並回覆）；
+> 出站 5（O95／O83／O75 ×2／O72）。殘留逐項定性與去向見 [`docs/08_residual_and_open.md`](docs/08_residual_and_open.md)。
+
+
+## 四、攻擊路線
+### 4.1 可攻擊方向
+- R1／R2／R3／R5／R6 已 register handoff（去向見 §三 台帳），本記錄**不再攻**。
+- 本記錄內唯一保留可攻項：R4（μ² = γ_44 之機制詮釋）—— 只可深化詮釋，**不得升格為推導**。
+- 44 之唯一性（H3）屬上游 O95／O51，本記錄只引用，不重推。
+
+### 4.2 禁區（不得重推）
+
+
+```
+🔴 「90/88 分裂」作為 44 特殊性之證據 —— H2 已證 ∀ 偶數 N 差皆 = 2
+🔴 「奇偶差 = 2」作為零參數預言 —— 同上，數值平凡；只有其 SSB 功能非平凡
+🔴 CMB parity SNR 寫成單一固定值 —— 必須同時給 σ_ℓ 假設與敏感度
+   （σ=10%→6.98σ / 20%→3.49σ / 30%→2.33σ / 50%→1.40σ）
+🔴 以「世界/觀察者」作現行定論用語 —— 已改判「因果視界 / 波相位對偶」
+🔴 意識 / qualia 物理驗證 —— O34 已標記「詮釋非推導」，不得回填為已推導
+🔴 「264 = 3×Σγ_odd」寫成 F(γ) 精確相等 —— O62 精確值 264.082129，偏離 0.031%；
+   殘餘 0.0821 🔴 無閉式（PSLQ 否定、Δ∉𝒪）。只可寫「≈ V_Λ 主項（近似級）」
+🔴 「m_7 = 13.8 MeV 由 γ_7 決定」作絕對值宣稱 —— 出處為 O36/O34（非 O54）；
+   絕對值依賴未定 M₀ 標度，φ-級聯 M₀ 已由 O136 判過擬合 ⟹ 只可用比值／定性對應
+```
+
+
+## 五、驗證標準
+
+
+```bash
+bash scripts/run_chain.sh      # L1 逐支 → L2 → L3 → AUDIT
+```
+
+| 層 | 支 | 產物 | 水位 |
+|:--|:---|:-----|:-----|
+| L1 | `01`–`08`（stdout-only 推導支） | `data/log_NN.txt` | 全綠（見 `data/log_*.txt`） |
+| L2 | `l2_independent_verify.py`（exact sympy + 50 dps） | `data/l2_independent_verify.json` | 見 JSON `n_pass/n_total` |
+| L3 | `l3_doc_crosscheck.py`（期望值只來自 L2） | `data/l3_doc_crosscheck.json` | 見 JSON `n_pass/n_total` |
+| A | `99_final_audit.py`（排除自己；派生量現算） | `data/99_final_audit.json` | 見 JSON `n_pass/n_total` |
+
+### ★ 常設：四件套 autosave（2026-12-17 回滾事故後立）
+
+```bash
+bash scripts/run_chain.sh          # 內含 L0 快照，跑鏈前自動存還原點
+bash scripts/00_snapshot.sh        # 或單獨手動快照
+```
+
+- 產物：`data/snapshots/<YYYYmmdd_HHMMSS>/{四件套 + docs/*.md + MANIFEST.txt}`（含 sha256／bytes）
+- 保留最近 10 個；由 L3 `B8` 閘強制「最新快照必須含四件套 + MANIFEST」
+- **改四件套之硬性前置**：先 `~/.hermes/scripts/pre-patch-backup.sh <files…>`（v22pre 至
+  `~/.hermes/backups/`），再 `write_file`／`patch`
+- 還原點優先次序：① `data/snapshots/` 最近一次（同記錄語義）→ ② `~/.hermes/backups/` v22pre
+  → ③ conversation context（最後手段）。**.git 不可作還原依據**：本輪零 commit，
+  HEAD 只存 08-25 scaffold，反而係 13:50:36 回滾事故之來源。
+
+
+## 六、推導時序索引
+> append-only，禁回溯改寫；日期嚴格單調不增（由 L3 `B11` 閘核）。
+
 
 ```
 2026-08-25  建檔：O72 H8 移交；scaffold 只有問題描述（見 docs/01 原文）
@@ -107,66 +200,29 @@ v9 : 發現因果視界具波屬性 → 引入相位 → 產生 88-site 對偶�
               · autosave 事後檢討：~/.hermes/backups/ 1256 個備份中 o78 為 0（我漏做前置）
                 ⟹ 已補 12 檔 v22pre；並新增 in-record autosave `scripts/00_snapshot.sh`
                   （接入 run_chain L0 + L3 B8 強制存在，保留最近 10 個，附 MANIFEST sha256）
+2026-12-19  ★ FORMAT 合約化 + 備份對比 + autosave 立閘：
+              · 章節重組至 _templates/FORMAT.md §四（root 七節／SESSION_START 五節）
+                ＋兩檔補 §二 registry 機器塊；內容零刪（before/after 逐行核 0 遺失）
+              · 與 E: 備份（12-05 拍）逐檔比對：docs/02、06 純前綴合規；
+                root 缺 9 行 / SESSION_START 缺 7 行 / docs/01 缺 2 行 / docs/07 缺 1 行
+                ⟹ 全部於附錄逐字補回（E: 備份作歷史原文來源）
+              · E: 備份本身狀態：SESSION_START 407 B + docs/01 889 B 為 12-05 21:02 污染態
+                ⟹ 對該兩檔而言 E: 係污染態而非救援源；root 305 B 方為可用歷史原文
+              · 新增閘：L3 B9（registry 合約）、B10（固定章節＋次序）、B11（時序單調）
+              · 時序核：§六 12 個日期單調不減（08-25 → 12-19），逐行日期與內文一致，零回溯
+2026-12-19  ★ O83 入站實測（12-18 回執，今日處理）— CMB parity 判詞改判：
+              · R_obs = 1.00005 ± 0.00627（Planck PR3 full TT, ℓ=2..2507）
+                vs 44/45 = 0.97778 ⟹ +2.278% = **+3.552σ**（O78 獨立實算，與 O83 一致）
+              · R_obs 距 1.000 僅 0.008σ ⟹ 觀測宇稱對稱；與「奇 ℓ 少 2.22%」方向相反
+              · 未達 5σ 判死（需 σ_stat ≤ 0.004454，現 0.00627）⟹ 記 🟡 張力
+              · ★ 弱環 = A1（k 宇稱 ↔ ℓ 宇稱對映）從未推導 ⟹ 預言降為「條件式」
+                不改 ℓ 域、不改 44/45（exact）、不加參數；A1 併入 §三 台帳 R8
+              · 觀測對應由「5 個 🟢」改判「4 🟢 + 1 🟡」（docs/06、final_result 同步）
 ```
 
-## 五、開放項台帳
 
-| # | 項目 | 狀態 | 去向 |
-|:-:|:-----|:----:|:-----|
-| 1 | 44 為什麼是因果視界尺度（H3） | 🟢 上游已閉（O95 七層 + O51 T1–T6），本記錄只引用 | — |
-| 2 | 波相位為何恰好產生 88-site（而非其他倍數） | 🔴 未解 | O51 / O95（register handoff 已發） |
-| 3 | μ²=γ_44 之機制詮釋（UV cutoff 有可觀測後果） | 🟡 同一性 exact，機制屬詮釋 | 本記錄内保留 |
-| 4 | CMB parity 定量檢定（需真實 C_ℓ 奇偶分離分析） | 🟡 預言已定量化，未用真實數據 | `cmb_cl` / `o9_high_ell_peaks`（handoff 已發） |
-| 5 | 全 corpus「觀察者」→「因果視界相位對偶」命名統一 | 🔴 涉及 O34/O41/O62 等上游 | `o75_naming_convention`（handoff 已發） |
-| 6 | SSH 二聚化 Hamiltonian 完整建構 | 🟢 已由 O81 四層次統一 Lagrangian 覆蓋 | — |
+## 七、相關文件
 
-> **Register 狀態**: `O78 closed, verdict=closed`（2026-12-17）。入站 handoff 1（O75 回執，已處理並回覆）；
-> 出站 5（O95／O83／O75 ×2／O72）。殘留逐項定性與去向見 [`docs/08_residual_and_open.md`](docs/08_residual_and_open.md)。
-
-## 六、禁區（不得重推）
-
-```
-🔴 「90/88 分裂」作為 44 特殊性之證據 —— H2 已證 ∀ 偶數 N 差皆 = 2
-🔴 「奇偶差 = 2」作為零參數預言 —— 同上，數值平凡；只有其 SSB 功能非平凡
-🔴 CMB parity SNR 寫成單一固定值 —— 必須同時給 σ_ℓ 假設與敏感度
-   （σ=10%→6.98σ / 20%→3.49σ / 30%→2.33σ / 50%→1.40σ）
-🔴 以「世界/觀察者」作現行定論用語 —— 已改判「因果視界 / 波相位對偶」
-🔴 意識 / qualia 物理驗證 —— O34 已標記「詮釋非推導」，不得回填為已推導
-🔴 「264 = 3×Σγ_odd」寫成 F(γ) 精確相等 —— O62 精確值 264.082129，偏離 0.031%；
-   殘餘 0.0821 🔴 無閉式（PSLQ 否定、Δ∉𝒪）。只可寫「≈ V_Λ 主項（近似級）」
-🔴 「m_7 = 13.8 MeV 由 γ_7 決定」作絕對值宣稱 —— 出處為 O36/O34（非 O54）；
-   絕對值依賴未定 M₀ 標度，φ-級聯 M₀ 已由 O136 判過擬合 ⟹ 只可用比值／定性對應
-```
-
-## 七、驗證水位（派生量，每輪由 `data/*.json` 現算，禁寫死）
-
-```bash
-bash scripts/run_chain.sh      # L1 逐支 → L2 → L3 → AUDIT
-```
-
-| 層 | 支 | 產物 | 水位 |
-|:--|:---|:-----|:-----|
-| L1 | `01`–`08`（stdout-only 推導支） | `data/log_NN.txt` | 全綠（見 `data/log_*.txt`） |
-| L2 | `l2_independent_verify.py`（exact sympy + 50 dps） | `data/l2_independent_verify.json` | 見 JSON `n_pass/n_total` |
-| L3 | `l3_doc_crosscheck.py`（期望值只來自 L2） | `data/l3_doc_crosscheck.json` | 見 JSON `n_pass/n_total` |
-| A | `99_final_audit.py`（排除自己；派生量現算） | `data/99_final_audit.json` | 見 JSON `n_pass/n_total` |
-
-### ★ 常設：四件套 autosave（2026-12-17 回滾事故後立）
-
-```bash
-bash scripts/run_chain.sh          # 內含 L0 快照，跑鏈前自動存還原點
-bash scripts/00_snapshot.sh        # 或單獨手動快照
-```
-
-- 產物：`data/snapshots/<YYYYmmdd_HHMMSS>/{四件套 + docs/*.md + MANIFEST.txt}`（含 sha256／bytes）
-- 保留最近 10 個；由 L3 `B8` 閘強制「最新快照必須含四件套 + MANIFEST」
-- **改四件套之硬性前置**：先 `~/.hermes/scripts/pre-patch-backup.sh <files…>`（v22pre 至
-  `~/.hermes/backups/`），再 `write_file`／`patch`
-- 還原點優先次序：① `data/snapshots/` 最近一次（同記錄語義）→ ② `~/.hermes/backups/` v22pre
-  → ③ conversation context（最後手段）。**.git 不可作還原依據**：本輪零 commit，
-  HEAD 只存 08-25 scaffold，反而係 13:50:36 回滾事故之來源。
-
-## 八、檔案索引
 
 ```
 01_problem_record.md      ← 本檔（權威：推導鏈＋時序＋台帳＋禁區）
@@ -182,4 +238,24 @@ scripts/l3_doc_crosscheck.py      ← L3 文檔交叉核（期望值只來自 L2
 scripts/99_final_audit.py         ← A 層最終審計（排除自己、派生量現算）
 scripts/run_chain.sh              ← 一鍵全鏈驅動
 data/                     ← 全部產物（log / json；無手寫數值）
+```
+
+## 附錄 A：建檔原文（305 B，mtime 2026-10-15 23:34；append-only 保留）
+
+> 來源：`E:\IDCM Backup\…\o78_observer_reframing\01_problem_record.md`（與 `.git` HEAD blob
+> `4925888a5eebf284` 同一版本）。2026-12-17 重寫時整段被替換，現按「歷史完整性」補回原文，一字不改。
+
+```markdown
+# O78 — 觀察者 re-framing (90/88 形而上學?)
+
+> **創建日期**: 2026-08-25
+> **狀態**: 🟢 **已閉合**
+> **來源**: O72 H8 移交
+> **前置**: O34 (觀察者+內觀) 🟢
+
+## 關鍵結果
+
+- 90/88 已證平凡 (H2)
+- re-framing 意義下降
+- 純數學 re-framing 定係放棄？已閉合
 ```

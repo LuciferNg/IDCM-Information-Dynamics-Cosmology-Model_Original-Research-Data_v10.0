@@ -1,0 +1,58 @@
+{
+  "internal_recomputed": {
+    "nyquist_ratio_D_app_over_piR": 0.9632287082974326,
+    "D_app_at_ell_44_Mpc": 12497.501488230755,
+    "pi_R_world_Mpc": 12974.594071558433,
+    "E_at_ell_44": 3.204076482756,
+    "R_world_Mpc": 4129.94156219865
+  },
+  "external_literature": {
+    "V_Lambda_dev_pct": {
+      "value": 0.0025,
+      "source": "O62 V_Λ = 283.0821 vs 283.0752（O62 docs 記錄之偏差百分比）",
+      "doc": "docs/04_occam_table.md",
+      "role": "上游 O62 已閉合值（對照用，本 O 不重推）"
+    },
+    "n_s": {
+      "value": 0.9649,
+      "source": "Planck 2018 VI 表 2（標量譜指數）",
+      "doc": "docs/04_occam_table.md",
+      "role": "ΛCDM 參數現值（對照用）"
+    },
+    "tau": {
+      "value": 0.0544,
+      "source": "Planck 2018 VI 表 2（再游離光深度）",
+      "doc": "docs/04_occam_table.md",
+      "role": "ΛCDM 參數現值（對照用）"
+    },
+    "Omega_b_h2": {
+      "value": 0.02237,
+      "source": "Planck 2018 VI 表 2",
+      "doc": "docs/04_occam_table.md",
+      "role": "ΛCDM 參數現值（對照用）"
+    },
+    "Omega_c_h2": {
+      "value": 0.12,
+      "source": "Planck 2018 VI 表 2",
+      "doc": "docs/04_occam_table.md",
+      "role": "ΛCDM 參數現值（對照用）"
+    },
+    "H0_planck": {
+      "value": 67.36,
+      "source": "Planck 2018 VI 表 2（km/s/Mpc）",
+      "doc": "docs/04_occam_table.md",
+      "role": "ΛCDM 參數現值（對照用）"
+    },
+    "A_s": {
+      "value": 2.1e-09,
+      "source": "Planck 2018 VI（原初幅度，1e-9 量級）",
+      "doc": "docs/04_occam_table.md",
+      "role": "ΛCDM 參數現值（對照用）"
+    }
+  },
+  "policy": "外部值只作對照基準；本 O 推導值一律須由 scripts 現算",
+  "n_pass": 8,
+  "n_total": 8,
+  "pass": 8,
+  "fail": 0
+}

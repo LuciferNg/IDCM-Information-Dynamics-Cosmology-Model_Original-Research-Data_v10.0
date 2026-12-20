@@ -1,0 +1,35 @@
+{
+  "wolfenstein_A": {
+    "formula": "0.829999870268",
+    "pdg": 0.826,
+    "sigma": 0.015,
+    "dev_sigma": 0.2666580178544228,
+    "status": "covered_by_O149",
+    "doc": "docs/01 §六, §22.1"
+  },
+  "jarlskog": {
+    "J_CKM": 3.119490416657654e-05,
+    "delta_CKM_deg": 65.69588648649137,
+    "J_PMNS_42": -0.017462739979707417,
+    "J_PMNS_49": -0.01737572116177345,
+    "delta_PMNS_deg": 211.7175,
+    "sign_relation": "J_PMNS < 0 < J_CKM",
+    "compatible_with_O123": true
+  },
+  "delta_CP": {
+    "status": "category_no_go",
+    "reason": "beat geometry is real positive amplitudes; no unitary phase",
+    "requires": "complex structure / Jarlskog invariant"
+  },
+  "nu_flavor_mass": {
+    "status": "out_of_scope",
+    "reason": "mass spectrum not mixing angles",
+    "action": "reply via register to O137"
+  },
+  "items": {
+    "a_A": "covered",
+    "a_delta": "no_go_new_O",
+    "b": "out_of_scope",
+    "c": "compatible"
+  }
+}

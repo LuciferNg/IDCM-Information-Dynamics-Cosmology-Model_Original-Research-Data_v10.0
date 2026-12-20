@@ -1,0 +1,42 @@
+/home/wsl/.local/lib/python3.13/site-packages/cytools/config.py:151: UserWarning: 
+**************************************************************
+Warning: You have enabled experimental features of CYTools.
+Some of these features may be broken or not fully tested,
+and they may undergo significant changes in future versions.
+**************************************************************
+
+  warnings.warn(
+========================================================================
+O62 九期 47: Dual 深入 M:48 N:85
+========================================================================
+[1] M:48, N:85 確認
+  M = Δ 點數 = 48
+  N = Δ* 點數 = 85
+  ✅ M = 48 (48)
+  ✅ N = 85 (85)
+
+[2] Batyrev 正確公式
+  l(Δ) = interior(Δ) = 1
+  points_interior_to_facets: 11
+  points_not_interior_to_facets: 37
+
+  cytools P.h11() = 36
+  cytools P.h12() = 98
+  cytools P_dual.h11() = 98
+  cytools P_dual.h12() = 36
+  ✅ P.h11 = 36 (36)
+  ✅ P.h12 = 98 (98)
+  ✅ P_dual mirror: h11=98, h12=36 (98,36)
+
+[3] Facets 對應
+  Δ facets: 7
+  Δ* facets: 6
+  Δ facets 點數: [23, 11, 22, 10, 10, 5, 37]
+  Δ* facets 點數: [77, 5, 34, 58, 8, 13]
+
+========================================================================
+九期 47 總結:
+========================================================================
+
+Passed: 5, Failed: 0
+🎉 九期 47 完成!

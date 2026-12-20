@@ -1,0 +1,35 @@
+{
+  "rows": [
+    {
+      "ell": 0,
+      "z": 0,
+      "N_events": 44,
+      "cos_mean": 0.8961819178386621,
+      "cos_std": 0.01219415590869269
+    },
+    {
+      "ell": 1,
+      "z": 3,
+      "N_events": 176,
+      "cos_mean": 0.8666903973198756,
+      "cos_std": 0.020478859968228576
+    },
+    {
+      "ell": 2,
+      "z": 15,
+      "N_events": 704,
+      "cos_mean": 0.94748088623423,
+      "cos_std": 0.00794506828201256
+    },
+    {
+      "ell": 3,
+      "z": 63,
+      "N_events": 2816,
+      "cos_mean": 0.9482244662588366,
+      "cos_std": 0.0036756136607850026
+    }
+  ],
+  "operator": "F: frust_set -> frust_set \\ {e} ∪ {e'}, |e|=32 conserved (docs/03)",
+  "lz_map": "1+z = 4^ell (O76 closed)",
+  "conclusion": "P3 operator+theory EXIST; observational gate = need >=3 covered nodes + z binning"
+}

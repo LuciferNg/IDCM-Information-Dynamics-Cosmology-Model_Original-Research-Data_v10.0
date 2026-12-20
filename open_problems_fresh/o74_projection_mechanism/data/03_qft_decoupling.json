@@ -1,0 +1,91 @@
+{
+  "checks": [
+    {
+      "tag": "θ_site = π/44",
+      "ok": true,
+      "detail": "0.0713998330361317 rad"
+    },
+    {
+      "tag": "λ_sync/R_world = π/44 = θ_site",
+      "ok": true,
+      "detail": "λ/R − θ_site = 0.0"
+    },
+    {
+      "tag": "∫W dθ = 1 (分段積分)",
+      "ok": true,
+      "detail": "1.0"
+    },
+    {
+      "tag": "⟨W⟩_ring = 1/(2π)",
+      "ok": true,
+      "detail": "0.159154943091895"
+    },
+    {
+      "tag": "★ A×B = (1/2π)×(2π) = 1 (2π 完全抵消)",
+      "ok": true,
+      "detail": "1.0"
+    },
+    {
+      "tag": "★ Δω/ω_ring = θ_site = π/44",
+      "ok": true,
+      "detail": "0.0713998330361317"
+    },
+    {
+      "tag": "★ 無抵消反例 = θ_site/(2π) = 1/88 (≠ π/44)",
+      "ok": true,
+      "detail": "0.0113636363636364 = 1/88"
+    },
+    {
+      "tag": "ω_cmb = ω_ring(1−θ_site) 對 Planck 67.36 偏差 < 0.1%",
+      "ok": true,
+      "detail": "ω_cmb=67.40708612, dev=0.0699022%"
+    },
+    {
+      "tag": "無抵消反例 ω_ring(1−1/88) 偏差 > 5%",
+      "ok": true,
+      "detail": "dev=6.53966%"
+    },
+    {
+      "tag": "θ* = 7π/2112",
+      "ok": true,
+      "detail": "0.0104124756511025 rad"
+    },
+    {
+      "tag": "θ*/θ_site = 7/48",
+      "ok": true,
+      "detail": "0.145833333333333"
+    },
+    {
+      "tag": "7 = L₄ (O73 輸入) — 本記錄未推導其結構來源",
+      "ok": true,
+      "detail": "7 之 SU(12) 推導已被 scripts/05 否證 (Lucas 遞推恆等式, 零推導內容)"
+    },
+    {
+      "tag": "48 = B²N_gen = SM fermion dof (O88, 有獨立 enumeration)",
+      "ok": true,
+      "detail": "3 代 × 16 Weyl = 48"
+    }
+  ],
+  "n_pass": 13,
+  "n_total": 13,
+  "theta_site_rad": 0.07139983303613166,
+  "theta_site_deg": 4.090909090909091,
+  "lam_sync_Mpc": 294.8770264492416,
+  "lam_over_R": 0.07139983303613166,
+  "window_norm": 1.0,
+  "W_avg_ring": 0.15915494309189535,
+  "A_green_norm": 0.15915494309189535,
+  "B_ring_measure": 6.283185307179586,
+  "A_times_B": 1.0,
+  "delta_omega_over_omega": 0.07139983303613166,
+  "wrong_ratio_1_over_88": 0.011363636363636364,
+  "omega_ring": 72.59,
+  "omega_cmb_derived": 67.4070861199072,
+  "omega_cmb_planck": 67.36,
+  "omega_cmb_dev_pct": 0.06990219701188016,
+  "omega_cmb_wrong_dev_pct": 6.539658011228676,
+  "theta_star_rad": 0.010412475651102534,
+  "ratio_theta_star_over_site": 0.14583333333333334,
+  "numer_7_status": "L4 = O73 input, NOT derived from SU(12) (scripts/05 refuted)",
+  "denom_48_status": "B^2*N_gen = 3*16 = SM Weyl dof (O88)"
+}

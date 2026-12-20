@@ -1,0 +1,109 @@
+========================================================================
+O87 04 — 全鏈審計
+========================================================================
+
+L1 集合 = ['01_1496_structural_analysis.py', '02_verification.py', '03_17_origin_test.py', '05_composite_spectrum_audit.py', '06_consumer_map.py', '07_mu_definition_audit.py', '08_receipt_verify.py']
+SKIP（自身／append／修復工具）= ['04_audit_verify.py', '09_fourpiece_forensics.py', 'l2_independent_verify.py', 'l3_doc_crosscheck.py']
+
+[A1] 檔案就位
+  ✅ A1a scripts 共 11 支（7 L1 + L2 + L3 + 09 取證 + audit） 11: ['01_1496_structural_analysis.py', '02_verification.py', '03_17_origin_test.py', '04_audit_verify.py', '05_composite_spectrum_audit.py', '06_consumer_map.py', '07_mu_definition_audit.py', '08_receipt_verify.py', '09_fourpiece_forensics.py', 'l2_independent_verify.py', 'l3_doc_crosscheck.py']
+  ✅ A1b L1 = 7 支 ['01_1496_structural_analysis.py', '02_verification.py', '03_17_origin_test.py', '05_composite_spectrum_audit.py', '06_consumer_map.py', '07_mu_definition_audit.py', '08_receipt_verify.py']
+  ✅ A1c docs 5 份 ['01_problem_record.md', '02_analysis_report.md', '03_audit_round1.md', '04_composite_spectrum_r2.md', '05_receipts_round3.md']
+  ✅ A1d data JSON = 10（首跑，未含審計自身）或 11（含 04_audit_verify.json） 11: ['01_1496_structural_analysis.json', '02_verification.json', '03_17_origin_test.json', '04_audit_verify.json', '05_composite_spectrum_audit.json', '06_consumer_map.json', '07_mu_definition_audit.json', '08_receipt_verify.json', '09_fourpiece_forensics.json', 'l2_independent_verify.json', 'l3_doc_crosscheck.json']
+  ✅ A1e README.md 就位 
+  ✅ A1e final_result.md 就位 
+  ✅ A1e SESSION_START.md 就位 
+  ✅ A1e 01_problem_record.md 就位 
+  ✅ A1f 正典／README 覆蓋全部 scripts + docs（舊缺口：scripts 05–09、docs 03–05 只列其一） root 缺=[]
+  ✅ A1g README 重跑指令覆蓋全 11 支且 04 排最後（舊缺口：0[1-8] 漏 09、04 排中間讀陳舊 data） 未覆蓋=[]
+  ✅ A1h 每支 logs/<stem>.log 新鮮過其 script（log 落後 0 支） 落後=[]
+  ✅ A1i 正典節號唯一（§〇′ 與原文 §〇 已分離） 重複=[]
+  ✅ A1j 每支 data/<stem>.json stem 逐字對位（舊缺口：05_composite_spectrum.json 少 `_audit`） stem 不符=[]
+
+[A4] data/*.json 逐檔可 parse（捉截斷）
+  ✅ A4 全部 JSON 可 parse []
+
+[A2] L1 雙跑決定性（stdout sha256 相同 + rc=0）
+  ✅ A2 01_1496_structural_analysis.py 雙跑 identical 且 rc=0 sha=76e4204d/76e4204d rc=[0, 0]
+  ✅ A2 02_verification.py 雙跑 identical 且 rc=0 sha=9de38faf/9de38faf rc=[0, 0]
+  ✅ A2 03_17_origin_test.py 雙跑 identical 且 rc=0 sha=9f741b2c/9f741b2c rc=[0, 0]
+  ✅ A2 05_composite_spectrum_audit.py 雙跑 identical 且 rc=0 sha=6b5688f6/6b5688f6 rc=[0, 0]
+  ✅ A2 06_consumer_map.py 雙跑 identical 且 rc=0 sha=4d92d777/4d92d777 rc=[0, 0]
+  ✅ A2 07_mu_definition_audit.py 雙跑 identical 且 rc=0 sha=540a16cd/540a16cd rc=[0, 0]
+  ✅ A2 08_receipt_verify.py 雙跑 identical 且 rc=0 sha=47dcec11/47dcec11 rc=[0, 0]
+
+[A3] `N/M PASS` 行 ↔ data JSON n_pass/n_total
+  ✅ A3 01_1496_structural_analysis.py log 有 `N/M PASS` 行 [('29', '29')]
+  ✅ A3 01_1496_structural_analysis.py log 29/29 == data 29/29 log=29/29 data=29/29
+  ✅ A3 01_1496_structural_analysis.py JSON pass+fail 計數自洽 
+  ✅ A3 02_verification.py log 有 `N/M PASS` 行 [('55', '55')]
+  ✅ A3 02_verification.py log 55/55 == data 55/55 log=55/55 data=55/55
+  ✅ A3 02_verification.py JSON pass+fail 計數自洽 
+  ✅ A3 03_17_origin_test.py log 有 `N/M PASS` 行 [('21', '21')]
+  ✅ A3 03_17_origin_test.py log 21/21 == data 21/21 log=21/21 data=21/21
+  ✅ A3 03_17_origin_test.py JSON pass+fail 計數自洽 
+  ✅ A3 05_composite_spectrum_audit.py log 有 `N/M PASS` 行 [('20', '20')]
+  ✅ A3 05_composite_spectrum_audit.py log 20/20 == data 20/20 log=20/20 data=20/20
+  ✅ A3 05_composite_spectrum_audit.py JSON pass+fail 計數自洽 
+  ✅ A3 06_consumer_map.py log 有 `N/M PASS` 行 [('8', '8')]
+  ✅ A3 06_consumer_map.py log 8/8 == data 8/8 log=8/8 data=8/8
+  ✅ A3 06_consumer_map.py JSON pass+fail 計數自洽 
+  ✅ A3 07_mu_definition_audit.py log 有 `N/M PASS` 行 [('12', '12')]
+  ✅ A3 07_mu_definition_audit.py log 12/12 == data 12/12 log=12/12 data=12/12
+  ✅ A3 07_mu_definition_audit.py JSON pass+fail 計數自洽 
+  ✅ A3 08_receipt_verify.py log 有 `N/M PASS` 行 [('23', '23')]
+  ✅ A3 08_receipt_verify.py log 23/23 == data 23/23 log=23/23 data=23/23
+  ✅ A3 08_receipt_verify.py JSON pass+fail 計數自洽 
+  ✅ A3 L1 檢核總和 = 168 168
+
+[A5] L2 獨立性
+  ✅ A5a L2 冇 import L1 模組 ['fractions', 'json', 'math', 'os']
+  ✅ A5b L2 無 `docs/` 讀取 
+
+[A6] L3 期望值來源
+  ✅ A6a L3 讀 L2 JSON 
+  ✅ A6b L3 唔讀 docs 作期望值來源（只作被檢對象） 
+
+[A7] 四件套狀態
+  ✅ A7 README.md head = 🟢 '🟢 已閉合 ｜ **判詞**: 1496 = `dim(K_chain '
+  ✅ A7 final_result.md head = 🟢 '🟢 已閉合（`state: closed`）'
+  ✅ A7 01_problem_record.md 有現行狀態指針塊 
+  ✅ A7 SESSION_START.md 有現行狀態指針塊 
+
+[A8] 水位數字一致
+  ✅ A8a L2 = 25/25 25/25
+  ✅ A8b L2 IDENTITIES = 9/9 9/9
+  ✅ A8c L3 全 PASS 91/91
+  ✅ A8c2 09 四件套取證全 PASS 21/21
+  ✅ A8c3 09 之 content_gaps 為空（四件套內容已 update） gaps=None
+  ✅ A8d 水位 token '168/168' 在文檔出現（舊錨 `90/90`／`66/66`／`69/69` 已隨加支與補閘重基） 
+  ✅ A8d 水位 token '91/91' 在文檔出現（舊錨 `90/90`／`66/66`／`69/69` 已隨加支與補閘重基） 
+  ✅ A8d 水位 token '74/74' 在文檔出現（舊錨 `90/90`／`66/66`／`69/69` 已隨加支與補閘重基） 
+  ✅ A8d 水位 token '25/25' 在文檔出現（舊錨 `90/90`／`66/66`／`69/69` 已隨加支與補閘重基） 
+  ✅ A8d 水位 token '29/29' 在文檔出現（舊錨 `90/90`／`66/66`／`69/69` 已隨加支與補閘重基） 
+  ✅ A8d 水位 token '55/55' 在文檔出現（舊錨 `90/90`／`66/66`／`69/69` 已隨加支與補閘重基） 
+  ✅ A8d 水位 token '21/21' 在文檔出現（舊錨 `90/90`／`66/66`／`69/69` 已隨加支與補閘重基） 
+  ✅ A8d 水位 token '20/20' 在文檔出現（舊錨 `90/90`／`66/66`／`69/69` 已隨加支與補閘重基） 
+  ✅ A8d 水位 token '8/8' 在文檔出現（舊錨 `90/90`／`66/66`／`69/69` 已隨加支與補閘重基） 
+  ✅ A8d 水位 token '12/12' 在文檔出現（舊錨 `90/90`／`66/66`／`69/69` 已隨加支與補閘重基） 
+  ✅ A8d 水位 token '23/23' 在文檔出現（舊錨 `90/90`／`66/66`／`69/69` 已隨加支與補閘重基） 
+
+[A9] 恆真閘／佔位閘掃描
+  ✅ A9 零恆真／佔位閘（已跳過審計自身） []
+
+[A10] 禁區段存在（防重推）
+  ✅ A10 正典有 §十 禁區段 
+  ✅ A10 禁區含 17 claim 
+  ✅ A10 禁區含編號禁令 
+
+[A11] 無 ghost 路徑、無 git 命令
+  ✅ A11a 零 ghost 路徑（舊 Projects/IDCM/IDCM-v10.0；已跳過審計自身） []
+  ✅ A11b 零 git 寫入命令（用戶禁 git） []
+
+[A12] README 行數
+  ✅ A12 README ≤ 59 行 59 行
+
+========================================================================
+判：審計 ⟹ audit 74/74 PASS
+     L1 7/7 支｜L1 檢核 168/168｜L2 25/25（IDENT 9/9）｜L3 91/91｜audit 74/74
+========================================================================

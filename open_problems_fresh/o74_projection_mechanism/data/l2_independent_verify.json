@@ -1,0 +1,221 @@
+{
+  "inputs": {
+    "c_kms": "149896229/500",
+    "R_world_Mpc": "206497/50",
+    "N_d": 44,
+    "B": 4,
+    "N_gen": 3,
+    "omega_ring_canon": "7259/100",
+    "omega_cmb_planck": "1684/25"
+  },
+  "derived": {
+    "theta_site_rad": 0.07139983303613166,
+    "lam_sync_Mpc": 294.8770264492416,
+    "lam_over_R": 0.07139983303613166,
+    "omega_ring_exact_km_s_Mpc": 72.59002745802603,
+    "omega_ring_canon": 72.59,
+    "omega_ring_5sf_rounding_rel": 3.782616839547044e-07,
+    "window_norm_exact": 1.0,
+    "W_avg_ring": 0.15915494309189535,
+    "A_green_norm": 0.15915494309189535,
+    "B_ring_measure": 6.283185307179586,
+    "A_times_B": 1.0,
+    "delta_omega_A": 5.182913880092798,
+    "delta_omega_B": 5.182913880092798,
+    "wrong_ratio_theta_over_2pi": 0.011363636363636364,
+    "omega_cmb_derived": 67.4070861199072,
+    "omega_cmb_planck": 67.36,
+    "omega_cmb_dev_pct": 0.06990219701188016,
+    "omega_cmb_wrong": 71.76511363636364,
+    "omega_cmb_wrong_dev_pct": 6.539658011228676,
+    "L4": 7,
+    "L5": 11,
+    "L3": 4,
+    "theta_star_rad": 0.010412475651102534,
+    "ratio_theta_star_over_site": 0.14583333333333334,
+    "B_sq_times_Ngen": 48,
+    "D_A_Mpc": 14159.794285714286,
+    "r_s_Mpc": 147.4385132246208,
+    "n_expr": 2465,
+    "n_distinct_values": 848,
+    "E_rand_per_value": 2.9068396226415096,
+    "mult_7": 19,
+    "mult_48": 10
+  },
+  "identities": [
+    {
+      "tag": "θ_site = π/44 (由 2π/88 化簡)",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "λ_sync = 2πR/88",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "λ_sync/R = θ_site (幾何恆等)",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "ω_ring(72.59) 與 c/R_world 之差 = 5sf 捨入 (rel ≤ 5e-6)",
+      "ok": true,
+      "diff": 3.782616839547044e-07,
+      "kind": "definitional"
+    },
+    {
+      "tag": "∫W dθ = θ_site·(1/θ_site) = 1 (解析)",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "⟨W⟩_ring = 1/(2π)",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "A×B = 1",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "Δω 兩路徑 (θ_site vs λ/R) 同值",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "definitional"
+    },
+    {
+      "tag": "θ_site/(2π) = 1/88 (精確)",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "π/44 ÷ (1/88) = 2π (弧度 vs 比例之 2π 因子)",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "ω_cmb 對 Planck 偏差 < 0.1%",
+      "ok": true,
+      "diff": 0.06990219701188016,
+      "kind": "definitional"
+    },
+    {
+      "tag": "無抵消路徑偏差 > 5% (否證 1/88)",
+      "ok": true,
+      "diff": 6.539658011228676,
+      "kind": "definitional"
+    },
+    {
+      "tag": "24 = 2·B·N_gen",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "2112 = 2·N_d·24",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "Lucas 序列前 9 項 (獨立生成)",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "Lucas 遞推恆等 L_{n+1}−L_n = L_{n-1} (n=1..7)",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "B = L₃",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "L₄ = L₅ − L₃ (= 恆等式, 非 SU(12) 事實)",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "θ* = πL₄/2112 = 7π/2112",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "θ*/θ_site = 7/48",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "48 = B²N_gen",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "48 = 3×16 (SM Weyl dof, O88)",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "θ*/θ_site = L₄/(B²N_gen)",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "definitional"
+    },
+    {
+      "tag": "D_A = r_s/θ* (自洽)",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "definitional"
+    },
+    {
+      "tag": "E_rand = n_expr / n_distinct (由計數重算)",
+      "ok": true,
+      "diff": 5.711967545638945e-17,
+      "kind": "independent"
+    },
+    {
+      "tag": "E_rand > 1 (多寫法普遍)",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "7 多重數 ≥ 5 ⟹ 零鑑別力",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    },
+    {
+      "tag": "「rank_su12−B」只是 7 眾多寫法之一",
+      "ok": true,
+      "diff": 0.0,
+      "kind": "independent"
+    }
+  ],
+  "n_ident": 28,
+  "n_ident_total": 28,
+  "n_definitional": 6,
+  "n_independent": 22,
+  "pass": 28,
+  "fail": 0
+}

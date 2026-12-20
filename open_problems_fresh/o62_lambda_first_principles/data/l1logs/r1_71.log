@@ -1,0 +1,56 @@
+========================================================================
+O62 十一期 69: GLSM D-term + 自由度凍結
+========================================================================
+repo = /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat
+
+[1] Charge matrix Q: (32, 37)
+  r (U(1) 數) = 32, N (fields) = 37
+  rank(Q) = 32
+  ✅ rank = 32 (full row rank) (32)
+  kernel dim = N − rank = 37 − 32 = 5
+  ✅ kernel = 5 (5)
+
+[2] D-term 自由度計數
+  2N real dof = 74
+  − 32 gauge fixing − 32 D-term eqs = 10 real
+  → complex dim = N − r = 5
+  ✅ 真空流形 complex dim = 5 (5)
+
+[3] 同 CY Kähler moduli 對照
+  h11 = 36, h21 = 98
+  h11 − GLSM dim = 36 − 5 = 31
+  ✅ h11 − vac_dim = 31 (31)
+
+  註: 標準 toric GLSM — Kähler moduli = r (U(1) 數)。
+      此處 r = 32, h11 = 36 ⟹ 差 4 = B = 4。
+      GLSM vacuum complex dim (N−r=5) 係 matter moduli,
+      同 Kähler moduli (36) 係兩個唔同空間 — 唔可直接相減。
+
+  ✅ h11 − r = 4 = B (4)
+
+[4] 凍結自由度分析
+  37 個 |φ_i|² 變量 vs 32 條 D-term 方程
+  → free = kernel = 5
+  → 被固定 = 37 − 5 = 32
+  ✅ 32 − 8 = 24 (藍圖「凍結 24」= 32 U(1) − 8 residual)
+  ✅ 被固定 = 32 (32)
+
+[5] div0 vs div8 鏡像對沖
+  48 點 = 37 active + 11 inactive
+  ✅ 37 active = 37 fields (37 vs 37)
+  point 0  → Q col 0
+  point 8  → Q col 8
+  Q[:,0] (div0): nonzero 31, Σ = -742
+  Q[:,8] (div8): nonzero 32, Σ = 733
+  Q[:,0] = −Q[:,8]? False
+  ❌ div0 charge = −div8 charge (鏡像對沖) (False)
+  ✅ 所有 U(1) charge 總和 = 0 (CY) (max|Σ| = 0)
+
+[6] 殘餘 U(1) ↔ Kähler 參數
+  h11 = 36, r = 32 ⟹ 額外 Kähler 方向 = 4 = B
+  藍圖「殘餘 8 U(1)」= 2³ = F₆ → 與 h11−r=4 不直接對應, 標記 🟡
+  ✅ h11 − r = 4 = B (4)
+
+========================================================================
+十一期 69: Passed 10, Failed 1
+========================================================================

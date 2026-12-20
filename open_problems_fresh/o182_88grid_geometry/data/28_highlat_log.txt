@@ -1,0 +1,18 @@
+30 代表元; root-0 index = 0
+|b|>20.0 子集大小: 52–60 (root-0 = 60)
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o182_88grid_geometry/scripts/28_highlat_root_dependence.py:74: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  ms = hp.remove_dipole(hp.smoothing(m, fwhm=np.radians(fwhm), verbose=False), verbose=False)
+  4.17° SMICA     : mean 0.27034 ± 0.01644  [0.24038, 0.31580]  root0 0.27917  >11/45 93%
+  4.17° Commander : mean 0.26985 ± 0.01638  [0.24053, 0.31535]  root0 0.27849  >11/45 93%
+  4.17° SEVEM     : mean 0.26775 ± 0.01580  [0.23827, 0.31066]  root0 0.27670  >11/45 93%
+  5.0° SMICA     : mean 0.25293 ± 0.01397  [0.22890, 0.29401]  root0 0.26349  >11/45 77%
+  5.0° Commander : mean 0.25222 ± 0.01409  [0.22804, 0.29356]  root0 0.26288  >11/45 70%
+  5.0° SEVEM     : mean 0.24958 ± 0.01351  [0.22425, 0.28873]  root0 0.26084  >11/45 67%
+
+匯總 30 代表元: mean 0.26045 ± 0.01496  range [0.23351, 0.30302]
+root-0 = 0.27026  (dev vs 11/45 +10.6%; vs 30-rep mean +3.8%)
+全部代表元 dev vs 11/45: [-4.5%, +24.0%]
+高於 11/45 之代表元: 25/30
+
+已存 data/28_highlat.json
+RESULT: |b|>20 root-dependence 完成

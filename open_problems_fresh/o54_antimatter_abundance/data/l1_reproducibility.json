@@ -1,0 +1,296 @@
+{
+  "n_scripts": 29,
+  "n_fail": 0,
+  "rows": [
+    {
+      "script": "01_kchain_mode_symmetry.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "c3b74615af47d1ce",
+      "md5_2": "c3b74615af47d1ce",
+      "identical": true,
+      "stdout_lines": 81,
+      "stderr_tail": ""
+    },
+    {
+      "script": "02_projection_kernel.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "e1630a8941088a11",
+      "md5_2": "e1630a8941088a11",
+      "identical": true,
+      "stdout_lines": 79,
+      "stderr_tail": ""
+    },
+    {
+      "script": "03_cp_phase_relation.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "8165958436ad58a8",
+      "md5_2": "8165958436ad58a8",
+      "identical": true,
+      "stdout_lines": 83,
+      "stderr_tail": ""
+    },
+    {
+      "script": "04_annihilation_cosmic_rays.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "2f761256f4f0a86c",
+      "md5_2": "2f761256f4f0a86c",
+      "identical": true,
+      "stdout_lines": 82,
+      "stderr_tail": ""
+    },
+    {
+      "script": "05_local_antiprojection.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "4ea12a0351925266",
+      "md5_2": "4ea12a0351925266",
+      "identical": true,
+      "stdout_lines": 88,
+      "stderr_tail": ""
+    },
+    {
+      "script": "06_antiparticle_origin.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "ee43776a6fd177d5",
+      "md5_2": "ee43776a6fd177d5",
+      "identical": true,
+      "stdout_lines": 94,
+      "stderr_tail": ""
+    },
+    {
+      "script": "07_beat_sum_frequency.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "42de92ace7a9c985",
+      "md5_2": "42de92ace7a9c985",
+      "identical": true,
+      "stdout_lines": 94,
+      "stderr_tail": ""
+    },
+    {
+      "script": "08_wfield_second_quantization.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "1ba42a1ac032df87",
+      "md5_2": "1ba42a1ac032df87",
+      "identical": true,
+      "stdout_lines": 135,
+      "stderr_tail": ""
+    },
+    {
+      "script": "09_cy3_charge_spinor.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "51fab4b23cf11de8",
+      "md5_2": "51fab4b23cf11de8",
+      "identical": true,
+      "stdout_lines": 160,
+      "stderr_tail": ""
+    },
+    {
+      "script": "10_ckm_cp_sign.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "2dfd31516cd54687",
+      "md5_2": "2dfd31516cd54687",
+      "identical": true,
+      "stdout_lines": 105,
+      "stderr_tail": ""
+    },
+    {
+      "script": "11_verify_kchain_spectrum.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "af48bc0ae275081d",
+      "md5_2": "af48bc0ae275081d",
+      "identical": true,
+      "stdout_lines": 56,
+      "stderr_tail": ""
+    },
+    {
+      "script": "12_verify_projection_kernel.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "c15aa64c33990e7f",
+      "md5_2": "c15aa64c33990e7f",
+      "identical": true,
+      "stdout_lines": 56,
+      "stderr_tail": ""
+    },
+    {
+      "script": "13_verify_beat_identity.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "b5fb8070ac275fef",
+      "md5_2": "b5fb8070ac275fef",
+      "identical": true,
+      "stdout_lines": 50,
+      "stderr_tail": ""
+    },
+    {
+      "script": "14_verify_wfield.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "f04d5bb3825292a4",
+      "md5_2": "f04d5bb3825292a4",
+      "identical": true,
+      "stdout_lines": 52,
+      "stderr_tail": ""
+    },
+    {
+      "script": "15_verify_cy3_charge.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "235707ef153e34dd",
+      "md5_2": "235707ef153e34dd",
+      "identical": true,
+      "stdout_lines": 60,
+      "stderr_tail": ""
+    },
+    {
+      "script": "16_verify_ckm_jcp.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "fc279f30b50f3a09",
+      "md5_2": "fc279f30b50f3a09",
+      "identical": true,
+      "stdout_lines": 44,
+      "stderr_tail": ""
+    },
+    {
+      "script": "17_positron_pair_production.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "a7541819f2b6ce1d",
+      "md5_2": "a7541819f2b6ce1d",
+      "identical": true,
+      "stdout_lines": 82,
+      "stderr_tail": ""
+    },
+    {
+      "script": "18_pair_production_mapping.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "6d5fe2d59f944786",
+      "md5_2": "6d5fe2d59f944786",
+      "identical": true,
+      "stdout_lines": 93,
+      "stderr_tail": ""
+    },
+    {
+      "script": "19_charge_pairing_proof.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "ae266567d86c3e7d",
+      "md5_2": "ae266567d86c3e7d",
+      "identical": true,
+      "stdout_lines": 82,
+      "stderr_tail": ""
+    },
+    {
+      "script": "20_sign_asymmetry.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "b0267eec80c86f61",
+      "md5_2": "b0267eec80c86f61",
+      "identical": true,
+      "stdout_lines": 102,
+      "stderr_tail": ""
+    },
+    {
+      "script": "21_positron_channel_quantitative.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "f7ccbf81afd1a48c",
+      "md5_2": "f7ccbf81afd1a48c",
+      "identical": true,
+      "stdout_lines": 83,
+      "stderr_tail": ""
+    },
+    {
+      "script": "22_cy3_projection_factor.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "bb5eabdd6a57b4b9",
+      "md5_2": "bb5eabdd6a57b4b9",
+      "identical": true,
+      "stdout_lines": 65,
+      "stderr_tail": ""
+    },
+    {
+      "script": "23_90_8_pairing.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "043cdd047bff7dde",
+      "md5_2": "043cdd047bff7dde",
+      "identical": true,
+      "stdout_lines": 112,
+      "stderr_tail": ""
+    },
+    {
+      "script": "24_electron_mass.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "81952c740d69243f",
+      "md5_2": "81952c740d69243f",
+      "identical": true,
+      "stdout_lines": 54,
+      "stderr_tail": ""
+    },
+    {
+      "script": "25_lepton_mass_hierarchy.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "21bb15988fb64d48",
+      "md5_2": "21bb15988fb64d48",
+      "identical": true,
+      "stdout_lines": 53,
+      "stderr_tail": ""
+    },
+    {
+      "script": "26_positron_spectrum_fit.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "aa58190c39dffd5c",
+      "md5_2": "aa58190c39dffd5c",
+      "identical": true,
+      "stdout_lines": 77,
+      "stderr_tail": ""
+    },
+    {
+      "script": "27_cr_spectrum_connection.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "a65bb8d3438ccc01",
+      "md5_2": "a65bb8d3438ccc01",
+      "identical": true,
+      "stdout_lines": 67,
+      "stderr_tail": ""
+    },
+    {
+      "script": "28_o53_a1_a2_closure.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "453102c2cbba2b24",
+      "md5_2": "453102c2cbba2b24",
+      "identical": true,
+      "stdout_lines": 125,
+      "stderr_tail": ""
+    },
+    {
+      "script": "99_verify.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "62697fc0da8c2793",
+      "md5_2": "62697fc0da8c2793",
+      "identical": true,
+      "stdout_lines": 187,
+      "stderr_tail": ""
+    }
+  ]
+}

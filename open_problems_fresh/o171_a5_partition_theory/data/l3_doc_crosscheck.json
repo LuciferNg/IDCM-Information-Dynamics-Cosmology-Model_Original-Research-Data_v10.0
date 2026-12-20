@@ -1,0 +1,740 @@
+{
+  "E1 L2 有 _derived 且非空": {
+    "pass": true,
+    "detail": "keys = 46"
+  },
+  "C.03_verification_.R_world": {
+    "pass": true,
+    "detail": "L2 4129.99 ↔ 文檔 4129.99（rel 3.8e-13）"
+  },
+  "C.03_verification_.r_s": {
+    "pass": true,
+    "detail": "L2 147.439 ↔ 文檔 147.439（rel 2.6e-12）"
+  },
+  "C.03_verification_.r*": {
+    "pass": true,
+    "detail": "L2 144.462 ↔ 文檔 144.462（rel 1.8e-07）"
+  },
+  "C.03_verification_.c_pred": {
+    "pass": true,
+    "detail": "L2 300374 ↔ 文檔 300374（rel 6.6e-07）"
+  },
+  "C.03_verification_.Σγ=178": {
+    "pass": true,
+    "detail": "L2 178 ↔ 文檔 178（rel 0.0e+00）"
+  },
+  "C.12_r7_33_34_disc.ε_φ": {
+    "pass": true,
+    "detail": "L2 0.154508 ↔ 文檔 0.154508（rel 3.1e-12）"
+  },
+  "C.16_r7_as_amplitu.ε_φ": {
+    "pass": true,
+    "detail": "L2 0.154508 ↔ 文檔 0.154508（rel 3.1e-12）"
+  },
+  "C.16_r7_as_amplitu.ε_ring": {
+    "pass": true,
+    "detail": "L2 0.151163 ↔ 文檔 0.151163（rel 2.0e-09）"
+  },
+  "C.17_r7_epsilon_di.ε_φ": {
+    "pass": true,
+    "detail": "L2 0.154508 ↔ 文檔 0.154508（rel 1.8e-16）"
+  },
+  "C.17_r7_epsilon_di.ε_ring": {
+    "pass": true,
+    "detail": "L2 0.151163 ↔ 文檔 0.151163（rel 0.0e+00）"
+  },
+  "C.17_r7_epsilon_di.分離比": {
+    "pass": true,
+    "detail": "L2 1.02213 ↔ 文檔 1.02213（rel 2.1e-13）"
+  },
+  "C.17_r7_epsilon_di.冷斑預言": {
+    "pass": true,
+    "detail": "L2 134.446 ↔ 文檔 134.446（rel 9.3e-08）"
+  },
+  "C.17_r7_epsilon_di.A(p₁)": {
+    "pass": true,
+    "detail": "L2 0.44362 ↔ 文檔 0.44362（rel 4.4e-07）"
+  },
+  "C.21_q3_real_planc.冷斑": {
+    "pass": true,
+    "detail": "L2 134.446 ↔ 文檔 134.446（rel 8.4e-07）"
+  },
+  "C.23_r7_anchor_cha.冷斑": {
+    "pass": true,
+    "detail": "L2 134.446 ↔ 文檔 134.446（rel 8.4e-07）"
+  },
+  "C.23_r7_anchor_cha.ε_φ": {
+    "pass": true,
+    "detail": "L2 0.154508 ↔ 文檔 0.154508（rel 0.0e+00）"
+  },
+  "C.28_o202_handoff_.冷斑": {
+    "pass": true,
+    "detail": "L2 134.446 ↔ 文檔 134.446（rel 8.4e-07）"
+  },
+  "C.22_channel_split.r_s": {
+    "pass": true,
+    "detail": "L2 147.439 ↔ 文檔 147.439（rel 9.0e-08）"
+  },
+  "C.22_channel_split.r_d": {
+    "pass": true,
+    "detail": "L2 147.088 ↔ 文檔 147.088（rel 2.0e-08）"
+  },
+  "C.24_remaining_dif.421 結構頻帶": {
+    "pass": true,
+    "detail": "L2 421 ↔ 文檔 421（rel 0.0e+00）"
+  },
+  "C.25_channel_assig.r_d": {
+    "pass": true,
+    "detail": "L2 147.088 ↔ 文檔 147.088（rel 1.4e-10）"
+  },
+  "C.25_channel_assig.r*": {
+    "pass": true,
+    "detail": "L2 144.462 ↔ 文檔 144.462（rel 9.7e-10）"
+  },
+  "C.25_channel_assig.鏈乘積": {
+    "pass": true,
+    "detail": "L2 0.97981 ↔ 文檔 0.97981（rel 2.4e-08）"
+  },
+  "C.25_channel_assig.825/842": {
+    "pass": true,
+    "detail": "L2 0.97981 ↔ 文檔 0.97981（rel 2.4e-08）"
+  },
+  "C.26_channel_selec.r_s": {
+    "pass": true,
+    "detail": "L2 147.439 ↔ 文檔 147.439（rel 2.2e-08）"
+  },
+  "C.26_channel_selec.r_d": {
+    "pass": true,
+    "detail": "L2 147.088 ↔ 文檔 147.088（rel 2.0e-08）"
+  },
+  "C.27_planck_refere.r_s": {
+    "pass": true,
+    "detail": "L2 147.439 ↔ 文檔 147.439（rel 2.6e-12）"
+  },
+  "C.29_rworld_decomp.R_world": {
+    "pass": true,
+    "detail": "L2 4129.99 ↔ 文檔 4129.99（rel 3.8e-13）"
+  },
+  "C.29_rworld_decomp.r_s": {
+    "pass": true,
+    "detail": "L2 147.439 ↔ 文檔 147.439（rel 1.5e-09）"
+  },
+  "C.29_rworld_decomp.c_pred": {
+    "pass": true,
+    "detail": "L2 300374 ↔ 文檔 300374（rel 5.7e-09）"
+  },
+  "C.30_epsilon_suppo.R_world": {
+    "pass": true,
+    "detail": "L2 4129.99 ↔ 文檔 4129.99（rel 3.8e-13）"
+  },
+  "C.30_epsilon_suppo.r_d": {
+    "pass": true,
+    "detail": "L2 147.088 ↔ 文檔 147.088（rel 1.4e-10）"
+  },
+  "C.30_epsilon_suppo.r*": {
+    "pass": true,
+    "detail": "L2 144.462 ↔ 文檔 144.462（rel 9.7e-10）"
+  },
+  "C.31_fenzipai_chai.r_s": {
+    "pass": true,
+    "detail": "L2 147.439 ↔ 文檔 147.439（rel 1.5e-09）"
+  },
+  "C.31_fenzipai_chai.r*": {
+    "pass": true,
+    "detail": "L2 144.462 ↔ 文檔 144.462（rel 1.8e-07）"
+  },
+  "C.32_chain_order_a.420/421": {
+    "pass": true,
+    "detail": "L2 421 ↔ 文檔 421（rel 0.0e+00）"
+  },
+  "C.01_partition_sha.45=N_d+1": {
+    "pass": true,
+    "detail": "L2 45 ↔ 文檔 45（rel 0.0e+00）"
+  },
+  "C.02_a5_group_acti.420=|A₅|L₄": {
+    "pass": true,
+    "detail": "L2 420 ↔ 文檔 420（rel 0.0e+00）"
+  },
+  "C.04_r1_sector_sel.421=14²+15²": {
+    "pass": true,
+    "detail": "L2 421 ↔ 文檔 421（rel 0.0e+00）"
+  },
+  "C.05_r2_layer_orig.L₄=7": {
+    "pass": true,
+    "detail": "L2 7 ↔ 文檔 7（rel 0.0e+00）"
+  },
+  "C.06_r3_grid_ident.L₇²=841": {
+    "pass": true,
+    "detail": "L2 841 ↔ 文檔 841（rel 0.0e+00）"
+  },
+  "C.07_r4_89_90_demo.421": {
+    "pass": true,
+    "detail": "L2 421 ↔ 文檔 421（rel 0.0e+00）"
+  },
+  "C.09_r1b_rung_law..88": {
+    "pass": true,
+    "detail": "L2 88 ↔ 文檔 88（rel 0.0e+00）"
+  },
+  "C.10_r8_type_dicho.420=(L₇²−1)/2": {
+    "pass": true,
+    "detail": "L2 420 ↔ 文檔 420（rel 0.0e+00）"
+  },
+  "C.11_r6_sector90_m.Σγ_even=90": {
+    "pass": true,
+    "detail": "L2 90 ↔ 文檔 90（rel 0.0e+00）"
+  },
+  "C.13_r1b_exponent_.88=2N_d": {
+    "pass": true,
+    "detail": "L2 88 ↔ 文檔 88（rel 0.0e+00）"
+  },
+  "C.14_r8_operator_g.421=N(z)": {
+    "pass": true,
+    "detail": "L2 421 ↔ 文檔 421（rel 0.0e+00）"
+  },
+  "C.15_hierarchy_law.420=全積": {
+    "pass": true,
+    "detail": "L2 420 ↔ 文檔 420（rel 0.0e+00）"
+  },
+  "C.18_r7_trichotomy.d=34": {
+    "pass": true,
+    "detail": "L2 34 ↔ 文檔 34（rel 0.0e+00）"
+  },
+  "C.19_surface_type_.55=5R": {
+    "pass": true,
+    "detail": "L2 55 ↔ 文檔 55（rel 0.0e+00）"
+  },
+  "C.20_r6_identifiab.Σγ_even=90": {
+    "pass": true,
+    "detail": "L2 90 ↔ 文檔 90（rel 0.0e+00）"
+  },
+  "C.08_r5_vacuum_uni.88-site": {
+    "pass": true,
+    "detail": "L2 88 ↔ 文檔 88（rel 0.0e+00）"
+  },
+  "C.33_anchor_genera.L₇=29": {
+    "pass": true,
+    "detail": "L2 29 ↔ 文檔 29（rel 0.0e+00）"
+  },
+  "C.34_audit_verify_.r_s（審計輪）": {
+    "pass": true,
+    "detail": "L2 147.439 ↔ 文檔 147.439（rel 1.5e-09）"
+  },
+  "C.34_audit_verify_.r*（審計輪）": {
+    "pass": true,
+    "detail": "L2 144.462 ↔ 文檔 144.462（rel 9.7e-10）"
+  },
+  "C.35_assignment_fi.r_s 半格": {
+    "pass": true,
+    "detail": "L2 147.439 ↔ 文檔 147.439（rel 2.6e-12）"
+  },
+  "C.36_open_problems.44/45 → 88": {
+    "pass": true,
+    "detail": "L2 88 ↔ 文檔 88（rel 0.0e+00）"
+  },
+  "C.37_oa_attack.md.L₇² orbit = 421": {
+    "pass": true,
+    "detail": "L2 421 ↔ 文檔 421（rel 0.0e+00）"
+  },
+  "C.38_chain_spectru.Σγ=178": {
+    "pass": true,
+    "detail": "L2 178 ↔ 文檔 178（rel 0.0e+00）"
+  },
+  "C.39_incoming_hand.Σγ=178（handoff）": {
+    "pass": true,
+    "detail": "L2 178 ↔ 文檔 178（rel 0.0e+00）"
+  },
+  "F.01_partition_share 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.02_a5_group_action 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.03_verification_an 全命中（5/5）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.04_r1_sector_selec 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.05_r2_layer_origin 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.06_r3_grid_identit 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.07_r4_89_90_demoti 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.08_r5_vacuum_uniqu 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.09_r1b_rung_law.md 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.10_r8_type_dichoto 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.11_r6_sector90_mem 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.12_r7_33_34_discri 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.13_r1b_exponent_de 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.14_r8_operator_gau 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.15_hierarchy_law_d 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.16_r7_as_amplitude 全命中（2/2）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.17_r7_epsilon_disa 全命中（5/5）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.18_r7_trichotomy_n 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.19_surface_type_py 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.20_r6_identifiabil 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.21_q3_real_planck_ 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.22_channel_split_m 全命中（2/2）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.23_r7_anchor_chain 全命中（2/2）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.24_remaining_diffi 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.25_channel_assignm 全命中（4/4）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.26_channel_selecti 全命中（2/2）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.27_planck_referenc 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.28_o202_handoff_ve 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.29_rworld_decompos 全命中（3/3）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.30_epsilon_support 全命中（3/3）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.31_fenzipai_chain. 全命中（2/2）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.32_chain_order_and 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.33_anchor_generati 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.34_audit_verify_ro 全命中（2/2）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.35_assignment_firs 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.36_open_problems_i 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.37_oa_attack.md 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.38_chain_spectrum_ 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.39_incoming_handof 全命中（1/1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "D0 docs 檔數 = 39": {
+    "pass": true,
+    "detail": "(39)"
+  },
+  "D1 docs 編號 01–39 連續無缺": {
+    "pass": true,
+    "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]"
+  },
+  "D.01 非空且含 O171": {
+    "pass": true,
+    "detail": "(4769 chars)"
+  },
+  "D.02 非空且含 O171": {
+    "pass": true,
+    "detail": "(2747 chars)"
+  },
+  "D.03 非空且含 O171": {
+    "pass": true,
+    "detail": "(37605 chars)"
+  },
+  "D.04 非空且含 O171": {
+    "pass": true,
+    "detail": "(3971 chars)"
+  },
+  "D.05 非空且含 O171": {
+    "pass": true,
+    "detail": "(3256 chars)"
+  },
+  "D.06 非空且含 O171": {
+    "pass": true,
+    "detail": "(2904 chars)"
+  },
+  "D.07 非空且含 O171": {
+    "pass": true,
+    "detail": "(3261 chars)"
+  },
+  "D.08 非空且含 O171": {
+    "pass": true,
+    "detail": "(2582 chars)"
+  },
+  "D.09 非空且含 O171": {
+    "pass": true,
+    "detail": "(2963 chars)"
+  },
+  "D.10 非空且含 O171": {
+    "pass": true,
+    "detail": "(1613 chars)"
+  },
+  "D.11 非空且含 O171": {
+    "pass": true,
+    "detail": "(3564 chars)"
+  },
+  "D.12 非空且含 O171": {
+    "pass": true,
+    "detail": "(3884 chars)"
+  },
+  "D.13 非空且含 O171": {
+    "pass": true,
+    "detail": "(2661 chars)"
+  },
+  "D.14 非空且含 O171": {
+    "pass": true,
+    "detail": "(3477 chars)"
+  },
+  "D.15 非空且含 O171": {
+    "pass": true,
+    "detail": "(3143 chars)"
+  },
+  "D.16 非空且含 O171": {
+    "pass": true,
+    "detail": "(3764 chars)"
+  },
+  "D.17 非空且含 O171": {
+    "pass": true,
+    "detail": "(2411 chars)"
+  },
+  "D.18 非空且含 O171": {
+    "pass": true,
+    "detail": "(2487 chars)"
+  },
+  "D.19 非空且含 O171": {
+    "pass": true,
+    "detail": "(2696 chars)"
+  },
+  "D.20 非空且含 O171": {
+    "pass": true,
+    "detail": "(3276 chars)"
+  },
+  "D.21 非空且含 O171": {
+    "pass": true,
+    "detail": "(5890 chars)"
+  },
+  "D.22 非空且含 O171": {
+    "pass": true,
+    "detail": "(6517 chars)"
+  },
+  "D.23 非空且含 O171": {
+    "pass": true,
+    "detail": "(3084 chars)"
+  },
+  "D.24 非空且含 O171": {
+    "pass": true,
+    "detail": "(8751 chars)"
+  },
+  "D.25 非空且含 O171": {
+    "pass": true,
+    "detail": "(8646 chars)"
+  },
+  "D.26 非空且含 O171": {
+    "pass": true,
+    "detail": "(7098 chars)"
+  },
+  "D.27 非空且含 O171": {
+    "pass": true,
+    "detail": "(10674 chars)"
+  },
+  "D.28 非空且含 O171": {
+    "pass": true,
+    "detail": "(6490 chars)"
+  },
+  "D.29 非空且含 O171": {
+    "pass": true,
+    "detail": "(7894 chars)"
+  },
+  "D.30 非空且含 O171": {
+    "pass": true,
+    "detail": "(13677 chars)"
+  },
+  "D.31 非空且含 O171": {
+    "pass": true,
+    "detail": "(3311 chars)"
+  },
+  "D.32 非空且含 O171": {
+    "pass": true,
+    "detail": "(6821 chars)"
+  },
+  "D.33 非空且含 O171": {
+    "pass": true,
+    "detail": "(4686 chars)"
+  },
+  "D.34 非空且含 O171": {
+    "pass": true,
+    "detail": "(5513 chars)"
+  },
+  "D.35 非空且含 O171": {
+    "pass": true,
+    "detail": "(3714 chars)"
+  },
+  "D.36 非空且含 O171": {
+    "pass": true,
+    "detail": "(6125 chars)"
+  },
+  "D.37 非空且含 O171": {
+    "pass": true,
+    "detail": "(2997 chars)"
+  },
+  "D.38 非空且含 O171": {
+    "pass": true,
+    "detail": "(3388 chars)"
+  },
+  "D.39 非空且含 O171": {
+    "pass": true,
+    "detail": "(3904 chars)"
+  },
+  "N.R_world +1% 必須 FAIL": {
+    "pass": true,
+    "detail": "正確 FAIL"
+  },
+  "N.r_s +1% 必須 FAIL": {
+    "pass": true,
+    "detail": "正確 FAIL"
+  },
+  "N.r* +1% 必須 FAIL": {
+    "pass": true,
+    "detail": "正確 FAIL"
+  },
+  "_summary": {
+    "checks": 144,
+    "fail": 0,
+    "by_doc": {
+      "docs/03_verification_and_open_items.md": [
+        5,
+        5
+      ],
+      "docs/12_r7_33_34_discrimination.md": [
+        1,
+        1
+      ],
+      "docs/16_r7_as_amplitude_anchor.md": [
+        2,
+        2
+      ],
+      "docs/17_r7_epsilon_disambiguation.md": [
+        5,
+        5
+      ],
+      "docs/21_q3_real_planck_amplitude.md": [
+        1,
+        1
+      ],
+      "docs/23_r7_anchor_chain_retraction.md": [
+        2,
+        2
+      ],
+      "docs/28_o202_handoff_verification.md": [
+        1,
+        1
+      ],
+      "docs/22_channel_split_matrix.md": [
+        2,
+        2
+      ],
+      "docs/24_remaining_difficulty_audit.md": [
+        1,
+        1
+      ],
+      "docs/25_channel_assignment_law.md": [
+        4,
+        4
+      ],
+      "docs/26_channel_selection_rule.md": [
+        2,
+        2
+      ],
+      "docs/27_planck_reference_and_code_audit.md": [
+        1,
+        1
+      ],
+      "docs/29_rworld_decomposition.md": [
+        3,
+        3
+      ],
+      "docs/30_epsilon_support_law.md": [
+        3,
+        3
+      ],
+      "docs/31_fenzipai_chain.md": [
+        2,
+        2
+      ],
+      "docs/32_chain_order_and_l7_generator.md": [
+        1,
+        1
+      ],
+      "docs/01_partition_share_theorem.md": [
+        1,
+        1
+      ],
+      "docs/02_a5_group_action_and_88site.md": [
+        1,
+        1
+      ],
+      "docs/04_r1_sector_selection_law.md": [
+        1,
+        1
+      ],
+      "docs/05_r2_layer_origin.md": [
+        1,
+        1
+      ],
+      "docs/06_r3_grid_identity_collapse.md": [
+        1,
+        1
+      ],
+      "docs/07_r4_89_90_demotion.md": [
+        1,
+        1
+      ],
+      "docs/09_r1b_rung_law.md": [
+        1,
+        1
+      ],
+      "docs/10_r8_type_dichotomy.md": [
+        1,
+        1
+      ],
+      "docs/11_r6_sector90_membership.md": [
+        1,
+        1
+      ],
+      "docs/13_r1b_exponent_derived.md": [
+        1,
+        1
+      ],
+      "docs/14_r8_operator_gaussian_norm.md": [
+        1,
+        1
+      ],
+      "docs/15_hierarchy_law_derived.md": [
+        1,
+        1
+      ],
+      "docs/18_r7_trichotomy_normalization.md": [
+        1,
+        1
+      ],
+      "docs/19_surface_type_pythagorean.md": [
+        1,
+        1
+      ],
+      "docs/20_r6_identifiability_barrier.md": [
+        1,
+        1
+      ],
+      "docs/08_r5_vacuum_uniqueness_theorem.md": [
+        1,
+        1
+      ],
+      "docs/33_anchor_generation.md": [
+        1,
+        1
+      ],
+      "docs/34_audit_verify_round.md": [
+        2,
+        2
+      ],
+      "docs/35_assignment_first_principle.md": [
+        1,
+        1
+      ],
+      "docs/36_open_problems_inventory.md": [
+        1,
+        1
+      ],
+      "docs/37_oa_attack.md": [
+        1,
+        1
+      ],
+      "docs/38_chain_spectrum_derivation.md": [
+        1,
+        1
+      ],
+      "docs/39_incoming_handoff_processing.md": [
+        1,
+        1
+      ]
+    }
+  }
+}

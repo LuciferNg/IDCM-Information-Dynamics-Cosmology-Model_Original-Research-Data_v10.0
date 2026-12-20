@@ -1,0 +1,173 @@
+{
+ "counts": {
+  "gaia_source": 2000033276,
+  "vari_rrlyrae": 246380,
+  "vari_long_period_variable": 4437454
+ },
+ "matched": {
+  "rr_dr4": 3967,
+  "rr_dr3": 3944,
+  "lpv_dr4": 2912,
+  "lpv_dr3": 2962
+ },
+ "rr_bins": {
+  "0-0.2": {
+   "n": 57,
+   "median_rel": -0.10018,
+   "p16_rel": -0.20823,
+   "p84_rel": 0.04566,
+   "median_dmuas": -18.2
+  },
+  "0.2-0.5": {
+   "n": 129,
+   "median_rel": -0.09646,
+   "p16_rel": -0.20905,
+   "p84_rel": -0.01901,
+   "median_dmuas": -28.5
+  },
+  "0.5-1.0": {
+   "n": 15,
+   "median_rel": -0.02996,
+   "p16_rel": -0.10438,
+   "p84_rel": 0.01151,
+   "median_dmuas": -25.0
+  }
+ },
+ "lpv_bins": {
+  "0-0.2": {
+   "n": 346,
+   "median_rel": -0.12101,
+   "p16_rel": -0.30853,
+   "p84_rel": 0.14834,
+   "median_dmuas": -18.1
+  },
+  "0.2-0.5": {
+   "n": 908,
+   "median_rel": -0.17857,
+   "p16_rel": -0.39563,
+   "p84_rel": -0.03498,
+   "median_dmuas": -54.4
+  },
+  "0.5-1.0": {
+   "n": 244,
+   "median_rel": -0.08357,
+   "p16_rel": -0.2402,
+   "p84_rel": -0.00031,
+   "median_dmuas": -58.1
+  },
+  "1.0-2.0": {
+   "n": 80,
+   "median_rel": -0.0307,
+   "p16_rel": -0.09967,
+   "p84_rel": 0.00918,
+   "median_dmuas": -39.8
+  },
+  "2.0-1000000000.0": {
+   "n": 25,
+   "median_rel": -0.01382,
+   "p16_rel": -0.04537,
+   "p84_rel": 0.00142,
+   "median_dmuas": -36.8
+  }
+ },
+ "lpv_o_bins": {
+  "0-0.2": {
+   "n": 124,
+   "median_rel": 0.02032,
+   "p16_rel": -0.2335,
+   "p84_rel": 0.34545,
+   "median_dmuas": 2.6
+  },
+  "0.2-0.5": {
+   "n": 483,
+   "median_rel": -0.15537,
+   "p16_rel": -0.3843,
+   "p84_rel": 0.01075,
+   "median_dmuas": -50.7
+  },
+  "0.5-1.0": {
+   "n": 191,
+   "median_rel": -0.07421,
+   "p16_rel": -0.19719,
+   "p84_rel": 0.01291,
+   "median_dmuas": -51.6
+  },
+  "1.0-2.0": {
+   "n": 70,
+   "median_rel": -0.02909,
+   "p16_rel": -0.09708,
+   "p84_rel": 0.00935,
+   "median_dmuas": -35.6
+  },
+  "2.0-1000000000.0": {
+   "n": 22,
+   "median_rel": -0.01375,
+   "p16_rel": -0.04134,
+   "p84_rel": 0.0014,
+   "median_dmuas": -36.6
+  }
+ },
+ "generated": "2026-12-05T18:41:13+0800",
+ "queries": "TAP sync; samples TOP/DESC by source_id; SNR4>10; ruwe<1.4",
+ "checks": [
+  {
+   "tag": "A1",
+   "name": "DR4 gaia_source 行數 >1.9e9",
+   "ok": true,
+   "detail": "2000033276"
+  },
+  {
+   "tag": "A2",
+   "name": "vari_rrlyrae 行數 >2e5",
+   "ok": true,
+   "detail": "246380"
+  },
+  {
+   "tag": "A3",
+   "name": "vari_long_period_variable 存在（Miras/LPV 代理）",
+   "ok": true,
+   "detail": "4437454"
+  },
+  {
+   "tag": "B1",
+   "name": "RR 配對 >1000",
+   "ok": true,
+   "detail": "DR4=3967 DR3=3944"
+  },
+  {
+   "tag": "B2",
+   "name": "LPV 配對 >1000",
+   "ok": true,
+   "detail": "DR4=2912 DR3=2962"
+  },
+  {
+   "tag": "C1",
+   "name": "LPV p∈[0.5,1) 有負偏移（−1%~−15%）",
+   "ok": true,
+   "detail": "-0.08357"
+  },
+  {
+   "tag": "C2",
+   "name": "偏移量級為數十 µas（|Δ|>10µas）",
+   "ok": true,
+   "detail": "-58.1 µas"
+  },
+  {
+   "tag": "D1",
+   "name": "p≈1 mas 處 |ΔH₀/H₀| > 2%（超 O186 1% 判別精度）",
+   "ok": true,
+   "detail": "|Δϖ/ϖ|=0.084 → ΔH₀/H₀≈8.4%"
+  },
+  {
+   "tag": "D2",
+   "name": "DR4 無直接 H₀ 量度（變星表無 H0 欄）",
+   "ok": true,
+   "detail": "vari_rrlyrae/vari_long_period_variable 只給視差/光變，H₀ 需另行接 Hubble flow"
+  }
+ ],
+ "pass": 9,
+ "fail": 0,
+ "n_pass": 9,
+ "n_fail": 0,
+ "n_total": 9
+}

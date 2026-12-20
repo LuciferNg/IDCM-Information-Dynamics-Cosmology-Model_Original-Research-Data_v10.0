@@ -1,0 +1,187 @@
+{
+  "layer": "L2",
+  "date": "2026-12-17",
+  "note": "零 import L1；零讀 docs；所有期望值供 L3 使用",
+  "input": {
+    "Ob_h2_planck": 0.02237,
+    "Oc_h2_planck": 0.12,
+    "H0_planck": 67.36,
+    "H0_sh0es": 73.04,
+    "n_s_planck": 0.9649,
+    "tau_planck": 0.0544,
+    "eta_B_obs": 6.104e-10,
+    "coldspot_muK": 134.2,
+    "T_CMB": 2.72548,
+    "rms_fullspectrum_obs": 4.0644962e-05,
+    "O73_Ob_family": [
+      1,
+      20
+    ],
+    "O73_Odm_family": [
+      4,
+      15
+    ],
+    "O73_OL_family": [
+      41,
+      60
+    ],
+    "O73_Om_family": [
+      19,
+      60
+    ],
+    "O73_eta_B": 6.2116e-10,
+    "O73_Ob_h2": 0.0227186,
+    "O73_H0": 67.407112,
+    "O73_omega_ring": 72.59002746,
+    "O73_BBN_lock": 66.888,
+    "O202_revoked": "eps_phi^5/8 as CMB absolute amplitude",
+    "P6_sum_mnu_center": 0.0973116,
+    "P6_sum_mnu_precision_pct": 3.0,
+    "O9_peaks_obs": [
+      221,
+      527,
+      815,
+      1013,
+      1121,
+      1337,
+      1400
+    ]
+  },
+  "derive": {
+    "phi": 1.618033988749895,
+    "eps": 0.1545084971874737,
+    "kappa": "1/16",
+    "B_times_L5": 44,
+    "eps_check_phi_inv_over_4": 0.1545084971874737,
+    "Ob": "1/20",
+    "Odm": "4/15",
+    "OL": "41/60",
+    "Om": "19/60",
+    "ODM_over_Ob": "16/3",
+    "Ob_over_Om": "3/19",
+    "OL_over_Om": "41/19",
+    "family_sum_check": "1",
+    "obs_ODM_over_Ob": 5.364327223960661,
+    "obs_Ob_over_Om": 0.15712579897450307,
+    "dev_ODM_over_Ob_pct": -0.5777777777777717,
+    "dev_Ob_over_Om_pct": 0.4893772204314824,
+    "dev_old_ODM_over_Ob_13_2_pct": 21.17083333333335,
+    "dev_old_Ob_over_Om_2_15_pct": -15.142303680524522,
+    "circular_obs_Ob_over_Om": 0.13328070729396907,
+    "circular_obs_ODM_over_Ob": 6.502961383558399,
+    "circular_gap_Ob_over_Om_pct": 15.17579661402604,
+    "circular_gap_ODM_over_Ob_pct": 21.226038458501172,
+    "dev_eta_B_cur_pct": 1.7627785058977674,
+    "dev_eta_B_old_pct": -0.6880733944954037,
+    "dev_Ob_h2_pct": 1.558337058560561,
+    "H0_cmb_projection": 67.4071116192678,
+    "dev_H0_cmb_pct": 0.06994005235717843,
+    "dev_BBN_lock_cur_vs_H0cmb_pct": -0.7701140232797122,
+    "dev_BBN_lock_old_72_73_vs_wring_pct": 0.19282612901218793,
+    "rms_eps5_over_8": 1.1007073211605737e-05,
+    "dev_rms_vs_fullspectrum_pct": -72.91897280748907,
+    "dev_rms_vs_literal_1_1e_5_pct": 0.06430192368851627,
+    "coldspot_eps_phi_muK": 149.99778948383602,
+    "dev_coldspot_eps_phi_pct": 11.77182524876008,
+    "idcm_peaks": {
+      "1": 220,
+      "2": 537,
+      "3": 810,
+      "4": 1014,
+      "5": 1121,
+      "6": 1340,
+      "7": 1412
+    },
+    "peak_devs_pct": [
+      0.45454545454545453,
+      -1.86219739292365,
+      0.6172839506172839,
+      -0.09861932938856016,
+      0.0,
+      -0.22388059701492538,
+      -0.84985835694051
+    ],
+    "peak_rms_pct": 0.8313102993690731,
+    "tau_struct": 0.05410473852295148,
+    "dev_tau_pct": -0.5427600681038912,
+    "coldspot_O41_muK": 134.2,
+    "coldspot_ering_muK": 134.446,
+    "dev_coldspot_ering_pct": 0.1833084947839116,
+    "n_closed_points": 19,
+    "occam_lcdm": 0.8,
+    "occam_idcm_strict": 9.5,
+    "occam_idcm_loose": 3.8,
+    "occam_idcm_family_strict": 3.0,
+    "occam_idcm_family_loose": 1.2,
+    "n_substituted": 4
+  },
+  "identities": [
+    {
+      "tag": "44 = B×L₅ = 4×11",
+      "a": "44",
+      "b": "44",
+      "abs_diff": 0.0,
+      "pass": true,
+      "kind": "algebraic"
+    },
+    {
+      "tag": "Ω_b+Ω_DM+Ω_Λ = 1",
+      "a": "1",
+      "b": "1",
+      "abs_diff": 0.0,
+      "pass": true,
+      "kind": "algebraic"
+    },
+    {
+      "tag": "Ω_b/Ω_m 兩路徑",
+      "a": "3/19",
+      "b": "3/19",
+      "abs_diff": 0.0,
+      "pass": true,
+      "kind": "algebraic"
+    },
+    {
+      "tag": "Ω_DM/Ω_b 兩路徑",
+      "a": "16/3",
+      "b": "16/3",
+      "abs_diff": 0.0,
+      "pass": true,
+      "kind": "algebraic"
+    },
+    {
+      "tag": "ε = φ⁻¹/4 兩路徑",
+      "a": "0.1545084971874737",
+      "b": "0.1545084971874737",
+      "abs_diff": 0.0,
+      "pass": true,
+      "kind": "algebraic"
+    },
+    {
+      "tag": "ε⁵/8 自洽",
+      "a": "1.1007073211605737e-05",
+      "b": "1.1007073211605737e-05",
+      "abs_diff": 0.0,
+      "pass": true,
+      "kind": "algebraic"
+    },
+    {
+      "tag": "4^(−1/2) = 1/2 (ℓ=1/2 點)",
+      "a": "0.5",
+      "b": "0.5",
+      "abs_diff": 0.0,
+      "pass": true,
+      "kind": "algebraic"
+    },
+    {
+      "tag": "ω_cmb = ω_ring(1−π/44): 兩路徑",
+      "a": "67.4071116192678",
+      "b": "67.4071116192678",
+      "abs_diff": 0.0,
+      "pass": true,
+      "kind": "algebraic"
+    }
+  ],
+  "n_derive_keys": 50,
+  "n_ident": 8,
+  "n_ident_pass": 8
+}

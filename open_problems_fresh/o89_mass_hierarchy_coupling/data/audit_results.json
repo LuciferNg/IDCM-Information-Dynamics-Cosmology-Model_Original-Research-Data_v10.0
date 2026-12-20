@@ -1,0 +1,73 @@
+{
+  "audit": "O89 \u5168\u93c8\u5be9\u8a08",
+  "gates_total": 12,
+  "gates_pass": 12,
+  "gates": [
+    {
+      "gate": "A1",
+      "ok": true,
+      "detail": "L1 10 \u652f\uff5c10 \u652f\u5168 same+rc0"
+    },
+    {
+      "gate": "A2",
+      "ok": true,
+      "detail": "14 \u500b JSON \u5168\u90e8\u53ef load"
+    },
+    {
+      "gate": "A3",
+      "ok": true,
+      "detail": "\u6383 60 \u500b 4+ \u4f4d\u5c0f\u6578 token\uff1b\u672a\u8ffd\u6eaf=0"
+    },
+    {
+      "gate": "A4",
+      "ok": true,
+      "detail": "{'docs/01_problem_record.md': '\ud83d\udd34(\u6b77\u53f2)+\u964d\u7d1a\u584a=True/\ud83d\udd34=True', 'SESSION_START.md': '\ud83d\udfe2(\u6b77\u53f2)+\u964d\u7d1a\u584a=True/\ud83d\udd34=True', 'README.md': '\ud83d\udd34', 'final_result.md': '\ud83d\udd34'}"
+    },
+    {
+      "gate": "A5",
+      "ok": true,
+      "detail": "\u672a\u6a19\u8a18\u4e14\u7121\u6307\u91dd stale = 0"
+    },
+    {
+      "gate": "A6",
+      "ok": true,
+      "detail": "\u6838 9 \u5c0d"
+    },
+    {
+      "gate": "A7",
+      "ok": true,
+      "detail": "\u771f\u65b7\u93c8=0\uff5c\u5916\u90e8\u5f15\u7528=1"
+    },
+    {
+      "gate": "A8",
+      "ok": true,
+      "detail": "scripts=13(L1 10)\uff5cdocs=4\uff5cdata=14"
+    },
+    {
+      "gate": "A9",
+      "ok": true,
+      "detail": "L2 IDENT 9/9 keys=39\uff5cL3 36/36"
+    },
+    {
+      "gate": "A10",
+      "ok": true,
+      "detail": "dangling=[]\uff5c\u672a\u88ab README \u8868\u5217=[]"
+    },
+    {
+      "gate": "A11",
+      "ok": true,
+      "detail": "\u9055\u53cd=0"
+    },
+    {
+      "gate": "A12",
+      "ok": true,
+      "detail": "99_verify check() \u5171 45 \u689d\uff1b\u5df2\u8b58\u5225\u5047 PASS \u578b 2: ['\u03b1_GUT\u207b\u00b9 > 0\uff08\u6046\u771f\uff09', '\u03b1\u2083\u207b\u00b9 \u9700 threshold \u0394=57.2%\uff08\u5931\u6557\u4ea6 PASS\uff09']\uff5cdocs/03 F2 \u5df2\u5206\u985e = True"
+    }
+  ],
+  "counts": {
+    "scripts_all": 13,
+    "L1": 10,
+    "docs": 4,
+    "data": 14
+  }
+}

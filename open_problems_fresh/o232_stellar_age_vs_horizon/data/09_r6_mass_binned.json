@@ -1,0 +1,90 @@
+{
+  "script": "09_r6_mass_binned.py",
+  "source": "de la Vega+2025 JADES (data/raw/dlv.txt)",
+  "N": 2282,
+  "bins": [
+    {
+      "logM_lo": 7.5,
+      "logM_hi": 8.5,
+      "N": 704,
+      "z_min": 0.136,
+      "z_max": 6.52,
+      "z_span": 6.3839999999999995,
+      "rho": -0.5681365232177102,
+      "perm_p": 0.0,
+      "median_z": 4.36,
+      "median_age": 0.058
+    },
+    {
+      "logM_lo": 8.5,
+      "logM_hi": 9.5,
+      "N": 510,
+      "z_min": 0.0,
+      "z_max": 9.26,
+      "z_span": 9.26,
+      "rho": -0.547807746507382,
+      "perm_p": 0.0,
+      "median_z": 3.69,
+      "median_age": 0.2415
+    },
+    {
+      "logM_lo": 9.5,
+      "logM_hi": 10.5,
+      "N": 602,
+      "z_min": 0.0,
+      "z_max": 11.31,
+      "z_span": 11.31,
+      "rho": -0.6855287742799647,
+      "perm_p": 0.0,
+      "median_z": 2.601,
+      "median_age": 0.6755
+    },
+    {
+      "logM_lo": 10.5,
+      "logM_hi": 12.0,
+      "N": 350,
+      "z_min": 0.0,
+      "z_max": 9.8446,
+      "z_span": 9.8446,
+      "rho": -0.7585776210418044,
+      "perm_p": 0.0,
+      "median_z": 1.7841,
+      "median_age": 1.5314999999999999
+    }
+  ],
+  "checks": [
+    {
+      "name": "C1 N=2,282",
+      "pass": true,
+      "detail": "N=2282"
+    },
+    {
+      "name": "C2 四箱每箱 N≥100",
+      "pass": true,
+      "detail": "[704, 510, 602, 350]"
+    },
+    {
+      "name": "C3 四箱全部 rho < -0.4",
+      "pass": true,
+      "detail": "[-0.5681, -0.5478, -0.6855, -0.7586]"
+    },
+    {
+      "name": "C4 四箱全部置換 p < 1e-3",
+      "pass": true,
+      "detail": "['0.0e+00', '0.0e+00', '0.0e+00', '0.0e+00']"
+    },
+    {
+      "name": "C5 四箱 z 跨度 ≥ 3",
+      "pass": true,
+      "detail": "[6.38, 9.26, 11.31, 9.84]"
+    },
+    {
+      "name": "C6 rho 符號一致（全負）",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "n_pass": 6,
+  "n_fail": 0,
+  "n_total": 6
+}

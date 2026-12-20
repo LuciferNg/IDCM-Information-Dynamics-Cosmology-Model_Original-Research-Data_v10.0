@@ -1,0 +1,79 @@
+{
+  "dispatch_round": "2026-12-17 O74 closeout",
+  "source_pid": "O74",
+  "source_ref": "open_problems_fresh/o74_projection_mechanism/docs/03_audit_findings.md",
+  "dead_claim": "7/48 之 SU(12) 推導 / 7 = rank(SU(12)) − B",
+  "alive_claim": "2π 因子抵消 (θ_site = π/44, ω_cmb = 71.59→67.40708612 dev 0.0699022%)",
+  "numeric_impact": "ZERO — θ* = 7π/2112, D_A = 24R/7, 48 = B²N_gen 全部不變；變動只在『7 之結構歸屬』",
+  "dispatches": [
+    {
+      "target_pid": "O73",
+      "level": "🔴 消費",
+      "hit_lines": [
+        "docs/14_open_problem_status.md:35 「scripts/04: θ*/θ_site = 7/48 = (L₅−B)/(B²N_gen) (V11–V19)」",
+        "docs/05_h3_cmb_projection.md:12",
+        "docs/01_problem_record.md:216 「20/20 PASS」",
+        "01_problem_record.md:29 「O74-A 閉合 (08-26, scripts/03-04, 20/20 PASS)」"
+      ],
+      "ask": "V11–V19 由「閉合證據」降為「代數重寫」；V1–V9 (2π) 保留 🟢。docs/07 §5「點解 24/7」仍屬 O73 開放。"
+    },
+    {
+      "target_pid": "O167",
+      "level": "🔴 消費",
+      "hit_lines": [
+        "data/01_cmb_h0_data.md:56 「F6 | θ* = 7π/2112 | O74 script 04 SU(12) 推導 (25/25)」",
+        "docs/02_theta_star_cross.md:42 「θ* 結構鏈 (O74 script 04 重驗)」",
+        "docs/02_theta_star_cross.md:67"
+      ],
+      "ask": "θ* 歸屬改為 O73 D_A = 24R/7；θ* 數值 0.01041248 不變。"
+    },
+    {
+      "target_pid": "O145",
+      "level": "🔴 消費",
+      "hit_lines": [
+        "docs/04_77_borel_143_closure.md:29 「L₄ = rank−B = 11−4 (O74)」",
+        "docs/01_problem_record.md:6, :27, :103",
+        "SESSION_START.md:36 「O74 (7=L₄=rank−B)」"
+      ],
+      "ask": "「(O74)」改為「(恆等式；rank 出處 O59)」；77 = L₄×L₅ 乘積分解不受影響。"
+    },
+    {
+      "target_pid": "O143",
+      "level": "🟡 狀態引用",
+      "hit_lines": ["01_problem_record.md:6 前置欄「O74 (投影幾何相位相移 🟢)」"],
+      "ask": "前置欄狀態 🟢 → 🟡（O74 部分閉合）。"
+    },
+    {
+      "target_pid": "O105",
+      "level": "🟡 狀態引用",
+      "hit_lines": ["docs/01_problem_record.md:6 前置欄「O74-A (48 SM dof)」"],
+      "ask": "48 = B²N_gen 仍 🟢 有效；建議標「🟡 部分閉合; 48 部分 🟢」。"
+    },
+    {
+      "target_pid": "O77",
+      "level": "🟡 狀態引用（回執）",
+      "hit_lines": ["docs/03_h1h5_integration.md:52 「🔴 剩餘: 機制詮釋 → 移交 O74」"],
+      "ask": "改為 🟢 已閉合 (O74 scripts/03)。"
+    },
+    {
+      "target_pid": "O171",
+      "level": "🟡 回執（無需改動）",
+      "hit_lines": ["docs/29_rworld_decomposition.md:246 「機制層 🟢 O74-A: (1/2π)×2π = 1 抵消」"],
+      "ask": "現行文字仍有效，只作狀態通知。"
+    }
+  ],
+  "not_dispatched_but_stale": [
+    {
+      "file": "open_problems_fresh/README.md:10",
+      "current": "🟢 O74-A 已閉合 — 2π 因子難題 + 7/48 SU(12) 推導",
+      "needed": "🟡 O74-A 部分閉合 — 2π 因子難題 🟢 已推導；7/48 之 SU(12) 推導 🔴 否證（Lucas 恆等式），48 = B²N_gen 保留",
+      "why_not_edited": "用戶硬規則 2026-12-17：禁止編輯本主題以外任何檔案；該檔為 O 系列共用索引，屬共用基建。"
+    },
+    {
+      "file": "README.md:351 (repo root)",
+      "current": "| O74 | 投影幾何與相位相移機制 | — | 全部閉合 |",
+      "needed": "| O74 | 投影幾何與相位相移機制 | — | 部分閉合 (2π 🟢；7/48 分子 🔴) |",
+      "why_not_edited": "同上"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "A1 88-site 譜基數 = 88 點（m=0..87）": {
+    "pass": true,
+    "detail": "88"
+  },
+  "A2 max(ω_n) = ω_44 = 2": {
+    "pass": true,
+    "detail": "2.0"
+  },
+  "A3 E_pair = 2·max(ω) = 4（ħ=1）": {
+    "pass": true,
+    "detail": ""
+  },
+  "B1 closure 基數 = 87（43×2 + 1）": {
+    "pass": true,
+    "detail": "87"
+  },
+  "B2 closure 不含 0": {
+    "pass": true,
+    "detail": ""
+  },
+  "B3 物理譜 ω_n ≥ 0 全 44 點": {
+    "pass": true,
+    "detail": ""
+  },
+  "B4 γ_n ≥ 0 全 44 點（譜半正定）": {
+    "pass": true,
+    "detail": "min γ = 0.0050957708"
+  },
+  "C1 −ω_n < 0 ⟹ 唔屬物理譜（譜半正定）": {
+    "pass": true,
+    "detail": "−ω_n 為負 ⟹ 非物理譜成員"
+  },
+  "C2 反粒子對稱基礎 = γ_n = γ_{88−n}（譜內鏡像）": {
+    "pass": true,
+    "detail": ""
+  },
+  "C3 O54 側: 反粒子 = U(1) 荷自由度（CY₃ h21=98）": {
+    "pass": true,
+    "detail": "見 scripts/06 + docs/03 §1.3"
+  },
+  "D1 ω_n −(−ω_n) = 2ω_n（代數恆等，成立）": {
+    "pass": true,
+    "detail": ""
+  },
+  "D2 但 −ω_n 非物理譜 ⟹ 此式非荷守恆之物理機制": {
+    "pass": true,
+    "detail": "O54 側荷守恆機制 = U(1) 相位 θ→−θ（C 算子），見 scripts/06 §4"
+  },
+  "_summary": {
+    "checks": 12,
+    "fail": 0,
+    "verdict_A_Epair": "一致",
+    "verdict_B_closure": "一致（87 值缺 0）",
+    "verdict_C_pm_omega": "🔴 handoff 表述已被 P9 同日審計推翻",
+    "verdict_D_charge": "🔴 handoff 機制表述不成立（−ω 非物理譜）",
+    "o54_canonical": "反粒子 = CY₃ 複結構 U(1) 荷；譜半正定；E_pair=2ħ·max(ω) 經和頻通道"
+  },
+  "pass": 12,
+  "fail": 0
+}

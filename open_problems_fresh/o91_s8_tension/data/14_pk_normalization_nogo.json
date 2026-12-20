@@ -1,0 +1,33 @@
+{
+  "gap_wavelength_ratio": 8.516827971590908,
+  "ktree_layers_needed": 1.545158104794327,
+  "N_search": 83,
+  "hits_WL": [
+    [
+      "sqrt(Σγ_odd/Σγ_even = 44/46·φ^-1)",
+      0.7688712153285289
+    ]
+  ],
+  "hits_Planck": [
+    [
+      "sqrt(⟨W⟩²/Σγ = 61.5/90·φ^+0)",
+      0.8266397845091497
+    ],
+    [
+      "sqrt(Ω_Λ = 4/(φ⁴−1)·φ^+0)",
+      0.8266084762447985
+    ],
+    [
+      "sqrt(41/60·φ^+0)",
+      0.8266397845091497
+    ]
+  ],
+  "expected_random_WL": 1.8063484653704929,
+  "expected_random_Planck": 1.7000926732898756,
+  "P1_shape_reachable": true,
+  "P2_unique_normalization": false,
+  "verdict": "🔴 No-Go 落在【絕對歸一化】，非【sub-grid 網格】",
+  "pass": 12,
+  "fail": 0,
+  "total": 12
+}

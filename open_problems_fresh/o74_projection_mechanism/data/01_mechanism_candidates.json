@@ -1,0 +1,78 @@
+{
+  "checks": [
+    {
+      "tag": "ω_ring = c/R_world (世界環角頻率)",
+      "ok": true,
+      "detail": "ω_ring=72.59, c/R=72.590027"
+    },
+    {
+      "tag": "λ_sync = 2πR/88 = πR/44",
+      "ok": true,
+      "detail": "λ/R=0.0713998330361"
+    },
+    {
+      "tag": "θ_site = 2π/88 = π/44",
+      "ok": true,
+      "detail": "0.0713998330361 rad"
+    },
+    {
+      "tag": "機制 C = D 代數同式 (exact)",
+      "ok": true,
+      "detail": "C-D=0.00e+00"
+    },
+    {
+      "tag": "機制 E 與 C 差 = ω_ring 5sf 捨入 (rel ≤ 1e-6)",
+      "ok": true,
+      "detail": "rel=3.783e-07 (= |72.59 − c/R_world|/ω_ring = 3.783e-07)"
+    },
+    {
+      "tag": "候選 A (1-1/88) 偏離 >5%",
+      "ok": true,
+      "detail": "dev=6.5397%"
+    },
+    {
+      "tag": "候選 B (有效半徑) 偏離 >5%",
+      "ok": true,
+      "detail": "dev=16.0503%"
+    },
+    {
+      "tag": "候選 C 偏離 <0.1%",
+      "ok": true,
+      "detail": "dev=0.069902%"
+    }
+  ],
+  "n_pass": 8,
+  "n_total": 8,
+  "omega_ring": 72.59,
+  "R_world_Mpc": 4129.94,
+  "c_kms": 299792.458,
+  "lam_sync_Mpc": 294.8770264492416,
+  "theta_site_rad": 0.07139983303613166,
+  "theta_site_deg": 4.090909090909091,
+  "target_planck_omega_cmb": 67.36,
+  "candidates": {
+    "A. 相位凍結 (1-1/88)": {
+      "value": 71.76511363636364,
+      "dev_pct": 6.539658011228676
+    },
+    "B. 有效半徑 c/(R-λ_sync)": {
+      "value": 78.17145639265267,
+      "dev_pct": 16.050261865577006
+    },
+    "C. 頻率分裂 (1-λ_sync/R)": {
+      "value": 67.4070861199072,
+      "dev_pct": 0.06990219701188016
+    },
+    "D. 單 site 角 (1-2π/88)": {
+      "value": 67.4070861199072,
+      "dev_pct": 0.06990219701188016
+    },
+    "E. 半徑投影 c·(R-λ_sync)/R²": {
+      "value": 67.40711161743475,
+      "dev_pct": 0.06994004963591657
+    }
+  },
+  "winner": "C/D/E (= 1 - θ_site)",
+  "gap_C_vs_E_rel": 3.78261826953473e-07,
+  "note_omega_ring": "本表 A–D 用 ω_ring=72.59 (5sf 正典); E 用 c/R_world 精確鏈 ⟹ 差 3.77e-7, 純捨入非結構"
+}

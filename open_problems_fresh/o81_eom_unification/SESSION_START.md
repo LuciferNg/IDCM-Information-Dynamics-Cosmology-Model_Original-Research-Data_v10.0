@@ -73,7 +73,7 @@ EOM 統一 (free 定 sine-Gordon?) — 由 O72 未完成工作移交。
 ## 文檔
 
 ```
-- docs/01_problem_record.md            ← 問題記錄 + 推導時序索引 (26 事件, 序 0–25) + §十/§十一 註記
+- docs/01_problem_record.md            ← 問題記錄 + 推導時序索引 (26 事件, 序 0–25) + §十/§十一/§十二 註記
 - docs/01_derivation_record.md         ← 推導記錄 (2026-08-25/26 + dated 註記)
 - docs/02_analysis_report.md           ← 分析報告 (2026-08-25 + dated 註記)
 - docs/03_doc_crosscheck_20260919.md   ← 文檔核對報告 (2026-09-19)

@@ -1,0 +1,44 @@
+/home/wsl/.local/lib/python3.13/site-packages/cytools/config.py:151: UserWarning: 
+**************************************************************
+Warning: You have enabled experimental features of CYTools.
+Some of these features may be broken or not fully tested,
+and they may undergo significant changes in future versions.
+**************************************************************
+
+  warnings.warn(
+========================================================================
+O62 九期 55: 最終 Audit
+========================================================================
+[項目 4] SR pairs
+  ✅ active no_edge = 450 (450)
+  ✅ sage ∩ active = 450 (450)
+  ✅ active − sage = 0 (0)
+  ✅ sage unique 475 = 450 + 25 (475)
+  ✅ 484 raw = 475 unique + 9 dup (484/475)
+
+[項目 2] Dual
+  ✅ M = 48 (48)
+  ✅ N = 85 (85)
+  ✅ h11 = 36 (36)
+  ✅ h12 = 98 (98)
+  ✅ mirror h11* = 98 (98)
+  ✅ mirror h12* = 36 (36)
+  ✅ reflexive 
+
+[項目 1] Chow 消去
+  ✅ 904 co-simplex (904)
+  ✅ 7532 非 co-simplex (7532)
+  ✅ 非 co-simplex 全零 (0)
+  ✅ 554 + 350 (554/350)
+
+[項目 3] 48/85 專屬
+  ✅ 48/85 只 1 個 (1)
+  ✅ 6 頂點 2 個 (2)
+  ✅ 48+85 = 133 (48+85=133)
+
+========================================================================
+九期 55 最終 Audit: Passed 19, Failed 0
+========================================================================
+
+Passed: 19, Failed: 0
+🎉 九期 55 完成 — 四項目全部驗證一致!

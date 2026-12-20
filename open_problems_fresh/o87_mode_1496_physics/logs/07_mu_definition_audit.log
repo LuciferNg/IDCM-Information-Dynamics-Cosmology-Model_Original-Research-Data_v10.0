@@ -1,0 +1,72 @@
+========================================================================
+O87 07 — μ_m 定義衝突審計
+========================================================================
+
+[1] 值域（φ 階梯，m = 0..33）
+    A  μ_m = φ^(L−m),  L = 53/8        : 10^-5.512 … 10^1.3845
+    B  μ_m = φ^(N_d·L−m) = φ^(291.5−m) : 10^54.023 … 10^60.92
+  ✅ 1a 兩版本值域跨度相同（同為 φ^33） spanA=6.89659 spanB=6.89659
+  ✅ 1b 兩版本只差一個整體平移 φ^(N_d·L − L)（比值恆定） μB₀/μA₀ = φ^284.875；相對誤差 1.556e-61
+    平移 = φ^(284.875) = 10^59.5354 個數量級
+  ✅ 1c 平移 φ 指數 = (N_d−1)·L = 43×53/8 = 284.875 φ^284.875 = 10^59.5354
+
+[2] 1496 個乘積互異性（兩版本分別檢）
+    A: 1496 值, 最小相對間距 = 0.0012650612
+    B: 1496 值, 最小相對間距 = 0.0012650612
+  ✅ 2a A 版 1496 值互異 0.00126506
+  ✅ 2b B 版 1496 值互異（平移不改變互異性） 0.00126506
+  ✅ 2c 兩版最小間距相同 ⟹ 互異性與平移無關 Δ=4.543e-62
+  ✅ 2d ⟹ scripts/05 之「全互異」結論對兩定義皆成立（穩健） 
+
+[3] 語料用邊個定義（唯讀掃描）
+    A_φ^(L−m)               22 檔
+        · open_problems_fresh/o163_dm_identity/docs/29_kchain_coupling.md
+        · open_problems_fresh/o72_kchain_ktree_reality/docs/01_definition.md
+        · open_problems_fresh/o72_kchain_ktree_reality/docs/04_occam_table.md
+        · open_problems_fresh/o72_kchain_ktree_reality/docs/05_translation_dictionary.md
+        · open_problems_fresh/o72_kchain_ktree_reality/docs/15_H4_verdict.md
+        · open_problems_fresh/o72_kchain_ktree_reality/docs/09_translation_v2.md
+    B_φ^(291.5−m)           36 檔
+        · open_problems_fresh/o247_natural_contamination_ladder/docs/03_ktree_transition_attack.md
+        · open_problems_fresh/o221_low_energy_continuum/docs/02_gr_qm_reduction.md
+        · open_problems_fresh/o121_black_hole_entropy/SESSION_START.md
+        · open_problems_fresh/o121_black_hole_entropy/docs/15_g8_deepening.md
+        · open_problems_fresh/o204_wfield_constitution/docs/05_open_problems_closure.md
+        · open_problems_fresh/o192_lucas_dual_family/01_problem_record.md
+  ✅ 3a A 形式有語料支持（O72 定義源） 22 檔
+  ✅ 3b B 形式有語料支持（O188 消費源） 36 檔
+  ✅ 3c 兩種形式並存 ⟹ 符號身份衝突成立 
+
+[4] 原文證據（唯讀）
+    open_problems_fresh/o72_kchain_ktree_reality/docs/01_definition.md
+        L85: μ_m = φ^{L−m},   m = 0, 1, ..., 33
+  ✅ 4 open_problems_fresh 取證成功 1 行
+    open_problems_fresh/o188_lattice_quantum_gravity/docs/09_l1a_tensor_spectrum.md
+        L12: 結果：原始乘積 0 命中（值域 [5.4e51, 3.3e61] vs 面積譜 [0.87, 40]，**唔可比較**）；歸一化後**唯一命中 (n=22, j=1)**；**N 敏感性**：crossing (n=N/4, j=1) 對**所有 N%4=0 
+        L18: | J1 | 原始 γ_n·μ_m（1496 值，跨 10 數量級）vs √(j(j+1)) | ✅ 0 命中（值域唔匹配，honest） |
+        L26: - **K_tree 尺度階梯（φ 冪）唔係單位標定**：原始張量積譜跨 ~60 數量級，同 O(1) 面積譜唔可比 → 「張量積譜 ↔ 表示空間」嘅直接比較**根本唔成立**（呢個係比 R2 更精確嘅釐清）。
+  ✅ 4 open_problems_fresh 取證成功 3 行
+
+========================================================================
+判決（R2 機制 + 符號衝突）
+========================================================================
+
+  ★ 符號衝突：μ_m 在語料有兩定義
+    A   μ_m = φ^(L−m)          L = 53/8        → 值域 10^-5.512 … 10^1.385
+    B   μ_m = φ^(291.5−m)                       → 值域 10^54.02 … 10^60.92
+    兩者相差 (N_d−1)·L = 284.875 個數量級（整體平移）
+    ⟹ 1496 個乘積**皆互異**（兩定義下均成立），但**值域完全不同**。
+
+  ★ R2 機制（尺度階梯 vs 譜）：乘積譜跨度 = φ^33 ≈ 10^6.8966 個數量級。
+    任何物理譜（能級比 O(1)、面積譜 O(1)）都與之不可比 ⟹
+    **空轉機制 = μ_m 係「尺度階梯」，唔係「譜」**；乘法把 33 級尺度乘入能量。
+    O188 docs/09 J1 之「原始乘積 0 命中、值域唔匹配」正是此機制的獨立實測。
+
+  ★ 主判詞強化（非改變）：1496 = 模式數 × 尺度數 ⟹ **維度計數，非能級計數**。
+    物理住喺逐個 eigenvalue 之關係（比值、差頻、和），唔喺乘積本身；
+    O123 U1 用「譜全實」得 no-go、O188 J1 用「值域不可比」得 0 命中 —— 兩者都係**否定性**結論。
+
+  ⟹ 處置：符號衝突屬 O72（A 定義源）與 O188（B 消費源）之跨記錄問題，
+     本 O 只可 register handoff，不改對方檔。
+
+判：μ_m 定義審計 ⟹ 12/12 PASS

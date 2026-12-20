@@ -87,6 +87,10 @@ Occam 對照深化 — 由 O72 未完成工作移交。
 ⑥ P6   → O77  文件級 (docs/13, 10-24)      → 已發 register note 回執
 ⑦ O169 → O77  文件級 (§2 原文, 09-15)      → ★ 已核：指示不執行（見 §3）
 ⑧ O77  → O41  handed_off (WQ3 多重性 null test 結果) → 已送
+⑨ O87 → O77  handed_off  14:49:05  【已回應】批次污染取證通報
+   內容: 13:50:36 一次批次寫入回滾 O76–O87 共 12 個 O；本 O docs/01 受害（1736→813 B）
+   處置: 接受其逐 byte 還原（fp a6831914b22c4227）；並實作其建議兩條閘
+         scripts/09 A3（docs/01 非 scaffold）+ G2（回滾指紋 vs E: 備份）
 ```
 
 ### 未閉合殘留（詳 01_problem_record §九 / docs/08）
@@ -109,15 +113,21 @@ WQ10 系列 README 🟡     → 系列級 (本 O 禁改範圍外檔案)
 ### 驗證五數（2026-12-17 第四輪）
 
 ```
-L1 4/4 identical ｜ L2 50 keys + IDENT 8/8 ｜ L3 15/15 ｜ AUD A1–A12 12/12 ｜ 四件套 A–G 8/8
+L1 4/4 identical ｜ L2 50 keys + IDENT 8/8 ｜ L3 15/15 ｜ AUD A1–A12 12/12
+四件套 A1–G2 10/10 ｜ 備份對等 + 完備性/時序/次序 9/9（scripts/10，對 E: 2026-12-05）
 ```
 
 ---
 
 ## §2 收到之外來交付：O169 修正點（2026-09-15）— 原文照錄
 
-> 本節係 2026-12-17 13:52:02 由外部寫入本檔之內容，**一字不改**保留（append-only）。
-> 來源：O169（無 register 事件，屬文件級 handoff）。**裁決見 §3 —— 指示不執行。**
+> 本節係 2026-12-17 13:50:36 批次寫入事件中進入本檔之內容，**一字不改**保留（append-only）。
+>
+> **來源已核實（2026-12-17）**：本塊係 O169 之**廣播式修正**，同一文字同時見於
+> `o166_tcmb_absolute_value`、`o116_dm_abundance`、`o168_g_last_input`、`o14_omega_b_direct`、
+> `o169_da_spectral_first_principles` 之 SESSION_START（另 `o169/docs/04`）。
+> O77 因 `6.503` 被點名而相關 ⟹ 內容有效、非誤置。
+> **裁決見 §3 —— 指示不執行。**
 
 **修正點**（上游 O169）：
 
@@ -178,16 +188,29 @@ O169 只看到「6.503 係 v9.0 輸出」，未看到「6.503 嘅來源就係被
 ## §4 檔案事故記錄（append-only）
 
 ```
-2026-12-17 13:52:02  本檔被外部寫入覆蓋:
-  原 §1「狀態快照補正」整段（4490 B / 106 行）→ 被替換為 O169 修正點塊（1807 B / 47 行）
+2026-12-17 13:50:36  批次寫入事件（非本 O 專屬）
+  O87 取證：一次批次寫入把 O76–O87 共 12 個 O 之
+            SESSION_START.md / 01_problem_record.md / docs/01_problem_record.md
+            回滾到 2026-08-25 scaffold 狀態。
 
-處置: ① 自 autosave 備份還原現行狀態段（存於覆蓋前 2 秒）:
-        ~/.hermes/backups/autosave/89576903/SESSION_START.md.4490B.fp5aff35b42256588b.20261217_135036
-      ② O169 原文另立為 §2（不刪、不改）
-      ③ 裁決另立為 §3
-      ④ 本節留痕
+本 O 受害兩檔:
+  ① SESSION_START.md         4490 B / 106 行  →  1807 B / 47 行
+     原有 §1「狀態快照補正」整段消失，換入 O169 廣播修正塊（見 §2）
+     處置: 自 autosave 還原現行狀態段（存於覆蓋前 2 秒）:
+           ~/.hermes/backups/autosave/89576903/SESSION_START.md.4490B.fp5aff35b42256588b.20261217_135036
+           O169 原文另立 §2（不刪不改）→ 裁決 §3 → 本節留痕
+  ② docs/01_problem_record.md 1736 B  →  813 B（「本檔已作廢」指針整塊消失）
+     處置: O87 已於 14:44:23 自 autosave 逐 byte 還原
+           (fp a6831914b22c4227, 1736 B；被回滾版留
+            ~/.hermes/backups/docs__01_problem_record.md.v22pre.20261217_144423-2)
+     本 O 核實: 現檔 1736 B、含「已作廢」指針 ✅
 
-偵測閘: scripts/09_four_piece_pollution_audit.py（A–G 8/8；已接入 run_chain，須於 06 之後跑）
-        檢查項: 四件套存在性／狀態一致／水位 vs data JSON／stale 值／重複指紋／
-                替換污染指紋／殘留物／更新度
+★ 閘盲點與修補（O87 通報指出，本 O 已實作）:
+  09 原 A2 只查四件套 4/4，**唔查 docs/01**（第 5 個重複實體）⟹ 回滾時仍 8/8 全綠
+  09 原 G1 只比 mtime，**回滾後 mtime 反而變舊** ⟹ 睇唔出回滾
+  ⟹ 新增 A3（docs/01 存在 + 非 scaffold + 含作廢指針）
+  ⟹ 新增 G2（回滾指紋：append-only 檔唔可以比 E: 備份細）
+
+偵測閘: scripts/09_four_piece_pollution_audit.py（A–G + A3/G2 = 10 項）
+        scripts/10_backup_parity_audit.py（與 E: 2026-12-05 備份逐檔 token 覆蓋率 + 時序/章節次序）
 ```

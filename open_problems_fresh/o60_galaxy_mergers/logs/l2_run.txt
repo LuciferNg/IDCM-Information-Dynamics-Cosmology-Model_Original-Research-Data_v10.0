@@ -1,0 +1,20 @@
+========================================================================
+O60 L2 獨立重算
+========================================================================
+  τ              = 13.4701 Gyr
+  T_sync         = 84.6349 Gyr
+  step           = 0.9618 Gyr   (τ/step = 14.0056)
+  T7/T8/T15      = 12.2149 / 10.7223 / 5.9200 Gyr
+  事件匹配: LKH→n=7(0.69%), GSE→n=8(2.12%), Sgr→n=15(1.33%), tiso→n=6(1.86%), M31disk→n=15(1.33%), M31merger→n=11(1.33%)
+  強命中         = 4/6 (p = 2.81e-04)
+  Null 平均偏差   = 3.090%  (真實 1.499%, percentile 6.35%)
+  質量階梯 d=3/4/5 = 4.528e+12 / 7.075e+10 / 1.105e+09
+  LKH M_tot      = 1.450e+10  d = 4.38  ratio = 0.2417
+  M31 內圈 χ²/dof = 1.041
+  M31 外圈 IDCM 跌 = 6.63%  觀測跌 = 23.14%
+  軌道週期        = 43.51 Gyr  (T_orbit/T_sync = 0.5141)
+  VPOS vs M31     = 64.26°  vs 盤 = 103.50°
+  t_iso/τ 偏差    = 7.50%
+
+keys = 85　→ /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o60_galaxy_mergers/data/l2_independent_verify.json
+L2 OK

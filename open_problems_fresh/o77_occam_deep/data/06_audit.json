@@ -1,0 +1,68 @@
+{
+  "layer": "audit",
+  "date": "2026-12-17",
+  "n_pass": 12,
+  "n_total": 12,
+  "checks": [
+    {
+      "code": "A1",
+      "pass": true,
+      "detail": "腳本 10 支 ｜ 未入 MANIFEST=∅ ｜ 缺產物=∅ ｜ data 檔 18"
+    },
+    {
+      "code": "A2",
+      "pass": true,
+      "detail": "L1 兩跑 identical 4/4 (期望 =4 = ['01_occam_verification.py', '02_docs_crosscheck.py', '03_recanonical_recompute.py', '08_wq_residual_attack.py'])"
+    },
+    {
+      "code": "A3",
+      "pass": true,
+      "detail": "L2 DERIVE 50 keys ｜ IDENT 8/8 (零 import L1、零讀 docs)"
+    },
+    {
+      "code": "A4",
+      "pass": true,
+      "detail": "L3 15/15 PASS ｜ FAIL=0 ｜ anchor-miss=0"
+    },
+    {
+      "code": "A5",
+      "pass": true,
+      "detail": "四件套: README.md=🟡 ｜ final_result.md=🟡 ｜ 01_problem_record.md[塊+現行]=ok ｜ SESSION_START.md[塊+現行]=ok"
+    },
+    {
+      "code": "A6",
+      "pass": true,
+      "detail": "上游引用 18 條 ｜ 斷鏈=∅"
+    },
+    {
+      "code": "A7",
+      "pass": true,
+      "detail": "禁區數字復活=∅ (否證/降級段豁免)"
+    },
+    {
+      "code": "A8",
+      "pass": true,
+      "detail": "水位 scripts=10 docs=8 data=18 ｜ 01_problem_record 宣稱 IDENT 已對齊=True"
+    },
+    {
+      "code": "A9",
+      "pass": true,
+      "detail": "register O77 待承接=0 (期望 0)"
+    },
+    {
+      "code": "A10",
+      "pass": true,
+      "detail": "docs 內部懸空=∅ ｜ 上游引用豁免 8 條 (須非零)"
+    },
+    {
+      "code": "A11",
+      "pass": true,
+      "detail": "final_result 歷史殘留=∅ ｜ 否證段存在=True"
+    },
+    {
+      "code": "A12",
+      "pass": true,
+      "detail": "README 56 行 (上限 60)"
+    }
+  ]
+}

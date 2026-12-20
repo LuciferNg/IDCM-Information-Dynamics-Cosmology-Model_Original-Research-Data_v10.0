@@ -1,0 +1,47 @@
+
+==============================================================================
+§0 L2 權威值（期望值唯一來源）
+==============================================================================
+
+==============================================================================
+§1 逐 claim 核對
+==============================================================================
+[PASS] f_proj = 0.7719  |  docs/01_summary.md: '0.7719' (Δ=7.77e-05)
+[PASS] E_proj = 28.5  |  docs/01_summary.md: '28.5' (Δ=0.00e+00)
+[PASS] E_sync = 61.5  |  docs/01_summary.md: '61.5' (Δ=0.00e+00)
+[PASS] Σγ = 90  |  docs/01_summary.md: '90' (Δ=0.00e+00)
+[PASS] Σγ_even = 90  |  docs/01_summary.md: '90' (Δ=0.00e+00)
+[PASS] Σγ_odd = 88  |  docs/01_summary.md: '88' (Δ=0.00e+00)
+[PASS] J_CP = 3.2267e-5  |  docs/03_antimatter_definition.md: '3.2267e-5' (Δ=1.41e-05)
+[PASS] Σγ = 90 (定義)  |  docs/03_antimatter_definition.md: '90' (Δ=0.00e+00)
+[PASS] C_W = 0.0400  |  docs/04_positron_cr_connection.md: '0.0400' (Δ=8.20e-04)
+[PASS] γ_W = 0.258  |  docs/04_positron_cr_connection.md: '0.258' (Δ=4.71e-04)
+[PASS] E_res = 47.6 MeV  |  docs/04_positron_cr_connection.md: '47.6' (Δ=9.78e-04)
+[PASS] m_e = 0.5118  |  docs/05_lepton_mass_hierarchy.md: '0.5118' (Δ=6.98e-05)
+[PASS] m_μ = 105.79  |  docs/05_lepton_mass_hierarchy.md: '105.79' (Δ=8.37e-05)
+[PASS] m_τ = 1770.8  |  docs/05_lepton_mass_hierarchy.md: '1770.8' (Δ=1.91e-05)
+[PASS] m_e 偏差 0.16%  |  docs/05_lepton_mass_hierarchy.md: '0.16' (Δ=3.75e-03)
+[PASS] m_μ 偏差 0.13%  |  docs/05_lepton_mass_hierarchy.md: '0.13' (Δ=3.31e-03)
+[PASS] m_τ 偏差 0.34%  |  docs/05_lepton_mass_hierarchy.md: '0.34' (Δ=8.57e-04)
+[PASS] Σ(3c)² = 36 = h11  |  docs/06_o53_a1_a2_closure.md: '36' (Δ=0.00e+00)
+[PASS] det = 18 = h11/2  |  docs/06_o53_a1_a2_closure.md: '18' (Δ=0.00e+00)
+[PASS] [PR] m_e = 0.5118  |  01_problem_record.md: '0.5118' (Δ=6.98e-05)
+[PASS] [PR] m_μ = 105.79  |  01_problem_record.md: '105.79' (Δ=8.37e-05)
+[PASS] [PR] m_τ = 1770.8  |  01_problem_record.md: '1770.8' (Δ=1.91e-05)
+[PASS] [PR] E_res = 47.6  |  01_problem_record.md: '47.6' (Δ=9.78e-04)
+[PASS] [PR] γ_W = 0.258  |  01_problem_record.md: '0.258' (Δ=4.71e-04)
+[PASS] [PR] F_proj = 17  |  01_problem_record.md: '17' (Δ=0.00e+00)
+[PASS] [SS] m_e = 0.5118  |  SESSION_START.md: '0.5118' (Δ=6.98e-05)
+[PASS] [SS] m_μ = 105.79  |  SESSION_START.md: '105.79' (Δ=8.37e-05)
+[PASS] [SS] m_τ = 1770.8  |  SESSION_START.md: '1770.8' (Δ=1.91e-05)
+[PASS] [SS] E_res = 47.6  |  SESSION_START.md: '47.6' (Δ=9.78e-04)
+
+==============================================================================
+§2 負控制（期望值 +5% 必須 FAIL）
+==============================================================================
+[PASS] 負控制 6/6 正確 FAIL  |  6/6
+
+==============================================================================
+§3 匯總
+==============================================================================
+30/30 PASS（L3）

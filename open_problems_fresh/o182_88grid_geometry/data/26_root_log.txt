@@ -1,0 +1,28 @@
+G: 120 邊, 度 [4]
+60 BFS 根 → 30 個相異 88-邊集
+中點陣列 (30, 88, 2)
+root-0 代表元 vs g88_nodes.txt: max dev = 0.000059°
+  SMICA: as-is=+1.0000 reorder=-0.0154 → as-is
+  Commander: as-is=+0.8210 reorder=+0.0046 → as-is
+  SEVEM: as-is=+0.7027 reorder=-0.0198 → as-is
+
+=== 4.17° ===
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o182_88grid_geometry/scripts/26_g88_root_dependence.py:103: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  ms = hp.remove_dipole(hp.smoothing(m, fwhm=np.radians(fwhm), verbose=False), verbose=False)
+  SMICA     : mean 0.27599 ± 0.01728  range [0.24901, 0.31454]  root0 0.29771  >11/45 100.0%  within1% of 11/45 0.0%
+  Commander : mean 0.26765 ± 0.01692  range [0.23833, 0.30651]  root0 0.29259  >11/45 93.3%  within1% of 11/45 0.0%
+  SEVEM     : mean 0.27074 ± 0.01734  range [0.24048, 0.30562]  root0 0.28759  >11/45 86.7%  within1% of 11/45 6.7%
+
+=== 5.0° ===
+  SMICA     : mean 0.26197 ± 0.01568  range [0.23778, 0.29733]  root0 0.28297  >11/45 86.7%  within1% of 11/45 3.3%
+  Commander : mean 0.25370 ± 0.01525  range [0.22907, 0.28944]  root0 0.27837  >11/45 63.3%  within1% of 11/45 10.0%
+  SEVEM     : mean 0.25618 ± 0.01537  range [0.22738, 0.28696]  root0 0.27185  >11/45 76.7%  within1% of 11/45 10.0%
+
+=== 匯總: 每代表元跨圖跨平滑平均 M1 ===
+  30 代表元: mean 0.26437 ± 0.01601  range [0.23782, 0.30007]
+  root-0: 0.28518   dev vs 11/45: +16.7%
+  全部代表元 dev vs 11/45: min -2.7%  max +22.8%
+  命中 11/45 嘅代表元數 (|dev|<1%): 1/30
+
+已存 data/26_root_dependence.json
+RESULT: G88 root-dependence 完成

@@ -10,7 +10,8 @@
 >   05_path_integral_correlator.py: 9/9 PASS ✅
 >   06_gauge_boundary.py: 4/4 PASS ✅
 >   07_final_audit.py: 20/20 PASS ✅ (mpmath 50-digit)
-> 總計: **85/85 PASS** ✅
+>   08_record_verify.py: 33/33 PASS ✅ (記錄文檔核對, 2026-08-26 追加)
+> 總計: **85/85 PASS (01-07) + 33/33 (08 記錄核對)** ✅
 > 前置: O36 (質量生成 = 二階自能), O37 (W-field Lagrangian 骨架), O38 (κ² = M₀), O39 (⟨W⟩ SSB 勢), O62 (V_Λ = 283.0821), O72 (docs/17-18 場論學家審計)
 
 ---
@@ -272,8 +273,8 @@ mpmath 50-digit 獨立重算確認所有關鍵數字:
 
 ```
 o80_wfield_lagrangian/
-├── 01_problem_record.md          ← 🟢 已更新
-├── SESSION_START.md              ← 🟢 已更新
+├── 01_problem_record.md          ← 🟢 已閉合 (675 B 摘要, root)
+├── SESSION_START.md              ← 🟢 已閉合 (閉合記錄 append)
 ├── scripts/
 │   ├── 01_field_identity_unification.py (8/8 PASS, 場身份)
 │   ├── 02_full_lagrangian.py            (13/13 PASS, 完整 Lagrangian)
@@ -281,8 +282,12 @@ o80_wfield_lagrangian/
 │   ├── 04_hamiltonian_vacuum.py         (14/14 PASS, Hamiltonian+真空能)
 │   ├── 05_path_integral_correlator.py   (9/9 PASS, Z[J]+propagator)
 │   ├── 06_gauge_boundary.py             (4/4 PASS, gauge 邊界)
-│   └── 07_final_audit.py                (20/20 PASS, 最終 Audit)
-├── data/                          (script 結果)
+│   ├── 07_final_audit.py                (20/20 PASS, 最終 Audit)
+│   └── 08_record_verify.py              (33/33 PASS, 記錄文檔核對)
+├── data/                          (script 結果; ⚠️ 空 — 輸出只到 stdout)
 └── docs/
-    └── 01_derivation_record.md   ← 本文件
+    ├── 01_derivation_record.md   ← 本文件
+    └── 01_problem_record.md      ← 🟢 已閉合 (完整記錄 + 時序索引 + 附註更正)
 ```
+
+> **附註 (2026-12-19)**：`docs/01_problem_record.md` 與 `SESSION_START.md` 曾於 2026-12-05 21:02:32 被批量 revert 成註冊期 stub，2026-12-17 13:50 再被外部重寫；E: 備份與 git HEAD 均凍結於該降解態（非救援源）。已依本文件 + root 摘要 + README + register 重建並還原，原文保留於 §一–§五。詳見 `docs/01_problem_record.md` §十一 附註 A。

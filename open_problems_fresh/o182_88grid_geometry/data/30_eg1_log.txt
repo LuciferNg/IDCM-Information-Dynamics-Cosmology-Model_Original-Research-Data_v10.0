@@ -1,0 +1,48 @@
+T=60 P=60 U=120 88=88 reps=30
+SMICA: as-is
+Commander: as-is
+SEVEM: as-is
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o182_88grid_geometry/scripts/30_eg1_stats_null.py:89: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  cls_store[name] = hp.anafast(hp.remove_dipole(m, verbose=False), lmax=LMAX_NULL)
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o182_88grid_geometry/scripts/30_eg1_stats_null.py:91: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  ms = hp.remove_dipole(hp.smoothing(m, fwhm=np.radians(fwhm), verbose=False), verbose=False)
+  4.17° SMICA      T=0.26920 P=0.27894 U=0.27607 A(30rep)=0.27599 R88=0.29771   ← 管道檢查: R88 應 = 0.29771, 實得 0.29771
+  5.0° SMICA      T=0.25206 P=0.26800 U=0.26185 A(30rep)=0.26197 R88=0.28297
+  4.17° Commander  T=0.27056 P=0.26047 U=0.26856 A(30rep)=0.26765 R88=0.29259
+  5.0° Commander  T=0.25452 P=0.24831 U=0.25442 A(30rep)=0.25370 R88=0.27837
+  4.17° SEVEM      T=0.26334 P=0.27237 U=0.27086 A(30rep)=0.27074 R88=0.28759
+  5.0° SEVEM      T=0.24731 P=0.26159 U=0.25580 A(30rep)=0.25618 R88=0.27185
+
+GRF null: nside=256, lmax=500, 2000 realizations/map
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o182_88grid_geometry/scripts/30_eg1_stats_null.py:112: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  g = hp.synfast(cls, nside=NSIDE_NULL, new=True, verbose=False)
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o182_88grid_geometry/scripts/30_eg1_stats_null.py:113: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  g = hp.remove_dipole(g, verbose=False)
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o182_88grid_geometry/scripts/30_eg1_stats_null.py:115: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  gs = hp.smoothing(g, fwhm=np.radians(fwhm), verbose=False)
+  SMICA 完成
+  Commander 完成
+  SEVEM 完成
+
+=== 結果表: 觀測 vs GRF null (z) ===
+4.17° SMICA      EG1-T: obs 0.26920  null 0.26044±0.02909  z = +0.30σ
+4.17° SMICA      EG1-P: obs 0.27894  null 0.26175±0.02709  z = +0.63σ
+4.17° SMICA      EG1-U: obs 0.27607  null 0.26195±0.02089  z = +0.68σ
+4.17° Commander  EG1-T: obs 0.27056  null 0.26624±0.02948  z = +0.15σ
+4.17° Commander  EG1-P: obs 0.26047  null 0.26770±0.02859  z = -0.25σ
+4.17° Commander  EG1-U: obs 0.26856  null 0.26791±0.02142  z = +0.03σ
+4.17° SEVEM      EG1-T: obs 0.26334  null 0.27961±0.02960  z = -0.55σ
+4.17° SEVEM      EG1-P: obs 0.27237  null 0.28035±0.02822  z = -0.28σ
+4.17° SEVEM      EG1-U: obs 0.27086  null 0.28108±0.02104  z = -0.49σ
+5.0° SMICA      EG1-T: obs 0.25206  null 0.24812±0.02830  z = +0.14σ
+5.0° SMICA      EG1-P: obs 0.26800  null 0.24961±0.02621  z = +0.70σ
+5.0° SMICA      EG1-U: obs 0.26185  null 0.24967±0.02042  z = +0.60σ
+5.0° Commander  EG1-T: obs 0.25452  null 0.25277±0.02871  z = +0.06σ
+5.0° Commander  EG1-P: obs 0.24831  null 0.25409±0.02736  z = -0.21σ
+5.0° Commander  EG1-U: obs 0.25442  null 0.25432±0.02087  z = +0.00σ
+5.0° SEVEM      EG1-T: obs 0.24731  null 0.26422±0.02839  z = -0.60σ
+5.0° SEVEM      EG1-P: obs 0.26159  null 0.26497±0.02672  z = -0.13σ
+5.0° SEVEM      EG1-U: obs 0.25580  null 0.26561±0.02026  z = -0.48σ
+
+已存 data/30_eg1_stats.json
+RESULT: EG1 stats + GRF null 完成

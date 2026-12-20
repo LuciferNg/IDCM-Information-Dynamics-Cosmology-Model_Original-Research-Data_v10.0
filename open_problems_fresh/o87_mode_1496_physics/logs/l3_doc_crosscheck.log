@@ -1,0 +1,121 @@
+    [凍結檔] ['prx'] ← 檔頭已標作廢併入，其後掃描跳過
+========================================================================
+O87 L3 — 文檔交叉核對
+========================================================================
+
+[0] 四件套 + 審計檔就位
+  ✅ 0:pr 存在 01_problem_record.md
+  ✅ 0:prx 存在 且檔頭已標作廢併入正典（舊閘：只查存在） 01_problem_record.md
+  ✅ 0:ar 存在 02_analysis_report.md
+  ✅ 0:au 存在 03_audit_round1.md
+  ✅ 0:r2 存在 04_composite_spectrum_r2.md
+  ✅ 0:rc 存在 05_receipts_round3.md
+  ✅ 0:rd 存在 README.md
+  ✅ 0:fr 存在 final_result.md
+  ✅ 0:ss 存在 SESSION_START.md
+  ✅ 0:stub 存在 01_problem_record.md
+  ✅ 0:docs/03_audit_round1.md 就位 
+
+[1] claim 數值（期望值 ← L2 DERIVED）
+  ✅ 1:pr 含 'dim(K_chain ⊗ K_tree) = 44 × 34 = 1496' L2 dim_1496=1496
+  ✅ 1:pr 含 'K_TREE_FULL = 34' L2 K_TREE_FULL=34
+  ✅ 1:ar 含 '1496 = 44 × 34' L2 dim_44x34=1496
+  ✅ 1:ar 含 '1496 = 88 × 17' L2 dim_88x17=1496
+  ✅ 1:fr 含 '1496 = 44 × 34' L2 dim_1496=1496
+  ✅ 1:rd 含 'dim = 44 × 34 = 1496' L2 dim_1496=1496
+  ✅ 1:pr 含 '2896256' L2 sym_space=2896256
+  ✅ 1:pr 含 '95744' L2 channels_8x8=95744
+  ✅ 1:pr 含 '382976' L2 channels_16x16=382976
+  ✅ 1:pr 含 '550' L2 dim_minus_beat=550
+  ✅ 1:pr 含 '1760' L2 dim_plus_264=1760
+  ✅ 1:fr 含 '2896256' L2 sym_space=2896256
+  ✅ 1:fr 含 '95744' L2 channels_8x8=95744
+  ✅ 1:fr 含 '382976' L2 channels_16x16=382976
+  ✅ 1:pr 含 17/3 L2 dim_over_264=17/3
+  ✅ 1:fr 含 17/3 L2 dim_over_264=17/3
+  ✅ 1:pr 含 p = 0.14583 L2 p_index_hit=7/48
+  ✅ 1:pr 含 λ_loc = 41 L2 lambda_loc=41
+  ✅ 1:pr 含 1/4 擾動保持 L2 n_pert_keep17=1/4
+
+[1b] R2 claim 數值（期望值 ← data/05/,06/,07/）
+  ✅ 1b:docs/04 含 1496 全互異結論 n_levels=1496
+  ✅ 1b:docs/04 含最小相對間距（3 位有效） gap=0.00126506
+  ✅ 1b:docs/04 含對偶無碰撞判據（√5 ∉ ℚ(ζ₈₈)） 代數判死
+  ✅ 1b:docs/04 含交叉最近距離 0.618 duality_cross=0.61803398
+  ✅ 1b:docs/04 記錄 H0 凍結與否證 H0_status=REFUTED（見 scripts/06 逐條查證）
+  ✅ 1b:docs/04 含消費型檔數 C_files=6
+  ✅ 1b:docs/04 含 μ_m 兩版值域（54.023 / 60.92） B_range=54.0233
+  ✅ 1b:docs/04 含平移 10^59.535 offset=59.53535
+
+[1c] 第 3 輪 claim 數值（期望值 ← data/08）
+  ✅ 1c:docs/05 含入站 2 條（O77／O62） inbound=3
+  ✅ 1c:docs/05 含 h11 = 36 之兩式 h11=36
+  ✅ 1c:docs/05 含 L₅ = 11 L5=11
+  ✅ 1c:docs/05 含 34 = N_gen·L₅+1 串接 dim=1496
+  ✅ 1c:docs/05 引 O58 逐字（triangulation-dependent） verbatim=True
+  ✅ 1c:docs/05 記錄 O58 index artifact 先例 precedent=True
+  ✅ 1c:docs/05 宣稱零新要求 no_new_request=True
+
+[2] L1／L2 水位字串跨檔一致
+  ✅ 2:水位 29/29 至少兩份 doc 一致 命中 ['pr', 'au', 'rd', 'fr', 'stub']
+  ✅ 2:水位 55/55 至少兩份 doc 一致 命中 ['pr', 'au', 'rd', 'fr', 'stub']
+  ✅ 2:水位 21/21 至少兩份 doc 一致 命中 ['pr', 'au', 'rd', 'fr', 'stub']
+  ✅ 2:水位 20/20 至少兩份 doc 一致 命中 ['pr', 'au', 'rd', 'fr', 'stub', 'r2']
+  ✅ 2:水位 8/8 至少兩份 doc 一致 命中 ['pr', 'au', 'rd', 'fr', 'stub', 'r2']
+  ✅ 2:水位 12/12 至少兩份 doc 一致 命中 ['pr', 'au', 'rd', 'fr', 'stub', 'r2']
+  ✅ 2:水位 23/23 至少兩份 doc 一致 命中 ['pr', 'rd', 'fr', 'stub', 'rc']
+  ✅ 2:水位 168/168 至少兩份 doc 一致 命中 ['pr', 'rd', 'fr', 'stub']
+  ✅ 2:水位 25/25 至少兩份 doc 一致 命中 ['pr', 'au', 'rd', 'fr', 'stub']
+
+[G1] 反向覆蓋（L2 key → doc 提及）
+  ✅ G1 dim_1496=1496 有 doc 提及 
+  ✅ G1 K_TREE_FULL=34 有 doc 提及 
+  ✅ G1 sym_space=2896256 有 doc 提及 
+  ✅ G1 channels_8x8=95744 有 doc 提及 
+  ✅ G1 channels_16x16=382976 有 doc 提及 
+  ✅ G1 dim_minus_beat=550 有 doc 提及 
+  ✅ G1 dim_plus_264=1760 有 doc 提及 
+  ✅ G1 p_index_hit=7/48 有 doc 提及 
+  ✅ G1 lambda_loc=41 有 doc 提及 
+
+[G2] 已修正錯誤值不得殘留
+  ✅ G2 錯誤值 '383,000' 零未標殘留 未標=[]
+  ✅ G2 錯誤值 '383000' 零未標殘留 未標=[]
+  ✅ G2 錯誤值 '2,895,456' 零未標殘留 未標=[]
+  ✅ G2 錯誤值 '2895456' 零未標殘留 未標=[]
+    （豁免 2 行：屬更正表／自查節引用舊錯誤值）
+  ✅ G2 pr `51/51` 已標當時值 2 行
+  ✅ G2 au `51/51` 已標當時值 1 行
+  ✅ G2 rd 無裸 51/51 
+  ✅ G2 fr 無裸 51/51 
+  ✅ G2 stub `51/51` 已標當時值 2 行
+
+[G3] 被撤回 claim 必須有更正指針
+  ✅ G3 pr 含撤回 claim (3 種) 但有指針 字串=['CY₃_point_17', '動態點 17', '88×17']
+  ✅ G3 ar 含撤回 claim (3 種) 但有指針 字串=['CY₃_point_17', '動態點 17', '88×17']
+  ✅ G3 au 無撤回 claim 字串 
+  ✅ G3 r2 無撤回 claim 字串 
+  ✅ G3 rc 無撤回 claim 字串 
+  ✅ G3 rd 含撤回 claim (1 種) 但有指針 字串=['88×17']
+  ✅ G3 fr 含撤回 claim (1 種) 但有指針 字串=['88×17']
+  ✅ G3 ss 無撤回 claim 字串 
+  ✅ G3 stub 含撤回 claim (3 種) 但有指針 字串=['CY₃_point_17', '動態點 17', '88×17']
+
+[G4] 四件套狀態一致
+  ✅ G4 rd（活文檔）head 狀態 = 🟢 head='🟢 已閉合 ｜ **判詞**: 1496 = `dim(K_chain ⊗ K_'
+  ✅ G4 fr（活文檔）head 狀態 = 🟢 head='🟢 已閉合（`state: closed`）'
+  ✅ G4 pr（歷史／活檔）有現行狀態指針塊 block=True
+  ✅ G4 ss（歷史／活檔）有現行狀態指針塊 block=True
+
+[G5] 引用存在性（真斷鏈 / 跨記錄引用 分兩欄）
+  ✅ G5 真斷鏈 = 0（本目錄 docs/scripts/data 引用全部實存） 真斷鏈=[]
+  ✅ G5 跨記錄引用已分類（非零 = 謂詞方向正確） 外部引用 41 條: ['data/09_four_piece_audit.json', 'data/34_structure.json', 'data/star_k_relation.json', 'docs/01_derivation_record.md', 'docs/03_audit_report.md']
+    外部（跨記錄）引用 = 41 條；真斷鏈 = 0 條
+  ✅ G5 docs/ 每份 .md 已被 README 或 docs/01 列表 未列=[]
+  ✅ G5 scripts/ 11 支且與文檔一致 11 支: ['01_1496_structural_analysis.py', '02_verification.py', '03_17_origin_test.py', '04_audit_verify.py', '05_composite_spectrum_audit.py', '06_consumer_map.py', '07_mu_definition_audit.py', '08_receipt_verify.py', '09_fourpiece_forensics.py', 'l2_independent_verify.py', 'l3_doc_crosscheck.py']
+  ✅ G5 data/ JSON 全部為合法 json 11 檔
+  ✅ G5 data/*.json 逐檔可 parse（捉截斷） []
+
+========================================================================
+判：L3 文檔交叉核對 ⟹ 91/91 PASS
+========================================================================

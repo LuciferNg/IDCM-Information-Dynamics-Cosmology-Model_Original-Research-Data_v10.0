@@ -1,0 +1,510 @@
+{
+  "map": {
+    "nside": 8192,
+    "npix": 805306368,
+    "area_deg2": 2108.514743011891,
+    "coverage_pixels": 41160690
+  },
+  "nodes_covered": 2,
+  "nodes_full": 2,
+  "nodes_partial": 0,
+  "rows": [
+    {
+      "node": 0,
+      "ra": 48.2999,
+      "dec": -20.4373,
+      "pix": 543248684,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 1,
+      "ra": 344.2961,
+      "dec": 14.2046,
+      "pix": 303839850,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 2,
+      "ra": 333.4767,
+      "dec": 38.5618,
+      "pix": 151664273,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 3,
+      "ra": 266.71,
+      "dec": 35.7365,
+      "pix": 167517908,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 4,
+      "ra": 136.9181,
+      "dec": 68.9456,
+      "pix": 26877357,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 5,
+      "ra": 235.4039,
+      "dec": 48.2644,
+      "pix": 102192208,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 6,
+      "ra": 119.2559,
+      "dec": 44.3981,
+      "pix": 120927103,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 7,
+      "ra": 191.0009,
+      "dec": 11.4669,
+      "pix": 322601961,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 8,
+      "ra": 144.2187,
+      "dec": -2.6701,
+      "pix": 421425991,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 9,
+      "ra": 75.2682,
+      "dec": -15.212,
+      "pix": 508320451,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 10,
+      "ra": 164.2961,
+      "dec": 14.2046,
+      "pix": 303823466,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 11,
+      "ra": 126.2914,
+      "dec": -22.2082,
+      "pix": 554822887,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 12,
+      "ra": 86.71,
+      "dec": 35.7365,
+      "pix": 167501524,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 13,
+      "ra": 133.2504,
+      "dec": -74.1607,
+      "pix": 790014481,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 14,
+      "ra": 355.4398,
+      "dec": -54.1325,
+      "pix": 728958330,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 15,
+      "ra": 11.0009,
+      "dec": 11.4669,
+      "pix": 322585577,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 16,
+      "ra": 101.6757,
+      "dec": -10.7787,
+      "pix": 477946918,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 17,
+      "ra": 43.0819,
+      "dec": -68.9456,
+      "pix": 778421678,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 18,
+      "ra": 333.1372,
+      "dec": -33.2288,
+      "pix": 623294067,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 19,
+      "ra": 55.4039,
+      "dec": 48.2644,
+      "pix": 102177912,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 20,
+      "ra": 35.7813,
+      "dec": 2.6701,
+      "pix": 383863993,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 21,
+      "ra": 281.6757,
+      "dec": -10.7787,
+      "pix": 477963302,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 22,
+      "ra": 306.2914,
+      "dec": -22.2082,
+      "pix": 554839271,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 23,
+      "ra": 299.2559,
+      "dec": 44.3981,
+      "pix": 120942655,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 24,
+      "ra": 46.7496,
+      "dec": 74.1607,
+      "pix": 15286356,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 25,
+      "ra": 348.9991,
+      "dec": -11.4669,
+      "pix": 482720791,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 26,
+      "ra": 284.7318,
+      "dec": 15.212,
+      "pix": 296985917,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 27,
+      "ra": 53.7086,
+      "dec": 22.2082,
+      "pix": 250467096,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 28,
+      "ra": 4.5602,
+      "dec": 54.1325,
+      "pix": 76348037,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 29,
+      "ra": 228.2999,
+      "dec": -20.4373,
+      "pix": 543265068,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 30,
+      "ra": 255.2682,
+      "dec": -15.212,
+      "pix": 508336835,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 31,
+      "ra": 206.8628,
+      "dec": 33.2288,
+      "pix": 182028685,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 32,
+      "ra": 131.7001,
+      "dec": 20.4373,
+      "pix": 262041300,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 33,
+      "ra": 78.3243,
+      "dec": 10.7787,
+      "pix": 327343065,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 34,
+      "ra": 226.7496,
+      "dec": 74.1607,
+      "pix": 15291886,
+      "cov_frac": 1.0,
+      "covered": true
+    },
+    {
+      "node": 35,
+      "ra": 215.7813,
+      "dec": 2.6701,
+      "pix": 383880377,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 36,
+      "ra": 26.8628,
+      "dec": 33.2288,
+      "pix": 182012301,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 37,
+      "ra": 175.4398,
+      "dec": -54.1325,
+      "pix": 728945972,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 38,
+      "ra": 206.5233,
+      "dec": -38.5618,
+      "pix": 653658478,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 39,
+      "ra": 195.7039,
+      "dec": -14.2046,
+      "pix": 501482901,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 40,
+      "ra": 124.5961,
+      "dec": -48.2644,
+      "pix": 703114159,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 41,
+      "ra": 26.5233,
+      "dec": -38.5618,
+      "pix": 653642094,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 42,
+      "ra": 153.4767,
+      "dec": 38.5618,
+      "pix": 151647889,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 43,
+      "ra": 153.1372,
+      "dec": -33.2288,
+      "pix": 623277683,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 44,
+      "ra": 316.9181,
+      "dec": 68.9456,
+      "pix": 26884689,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 45,
+      "ra": 273.29,
+      "dec": -35.7365,
+      "pix": 637804843,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 46,
+      "ra": 240.7441,
+      "dec": -44.3981,
+      "pix": 684379264,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 47,
+      "ra": 223.0819,
+      "dec": -68.9456,
+      "pix": 778429010,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 48,
+      "ra": 324.2187,
+      "dec": -2.6701,
+      "pix": 421442375,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 49,
+      "ra": 104.7318,
+      "dec": 15.212,
+      "pix": 296969533,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 50,
+      "ra": 60.7441,
+      "dec": -44.3981,
+      "pix": 684363712,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 51,
+      "ra": 304.5961,
+      "dec": -48.2644,
+      "pix": 703128455,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 52,
+      "ra": 184.5602,
+      "dec": 54.1325,
+      "pix": 76360395,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 53,
+      "ra": 313.2504,
+      "dec": -74.1607,
+      "pix": 790020011,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 54,
+      "ra": 258.3243,
+      "dec": 10.7787,
+      "pix": 327359449,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 55,
+      "ra": 15.7039,
+      "dec": -14.2046,
+      "pix": 501466517,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 56,
+      "ra": 311.7001,
+      "dec": 20.4373,
+      "pix": 262057684,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 57,
+      "ra": 233.7086,
+      "dec": 22.2082,
+      "pix": 250483480,
+      "cov_frac": 0.0,
+      "covered": false
+    },
+    {
+      "node": 58,
+      "ra": 93.29,
+      "dec": -35.7365,
+      "pix": 637788459,
+      "cov_frac": 1.0,
+      "covered": true
+    },
+    {
+      "node": 59,
+      "ra": 168.9991,
+      "dec": -11.4669,
+      "pix": 482704407,
+      "cov_frac": 0.0,
+      "covered": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "coverage map 讀取成功",
+      "pass": true,
+      "detail": "nside=8192"
+    },
+    {
+      "name": "coverage 面積 ~1900 deg²",
+      "pass": true,
+      "detail": "2108.5 deg²"
+    },
+    {
+      "name": "有 A₅ 節點被覆蓋",
+      "pass": true,
+      "detail": "2/60"
+    }
+  ]
+}

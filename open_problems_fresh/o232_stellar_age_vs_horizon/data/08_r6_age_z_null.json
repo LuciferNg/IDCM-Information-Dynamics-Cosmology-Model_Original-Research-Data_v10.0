@@ -1,0 +1,103 @@
+{
+  "script": "08_r6_age_z_null.py",
+  "source": "de la Vega+2025 JADES (data/raw/dlv.txt)",
+  "N": 2282,
+  "spearman_rho": -0.8044752824656951,
+  "spearman_perm_p": 0.0,
+  "partial_rho_mass": -0.7052866353386558,
+  "bin_maxima": [
+    5.912,
+    4.828,
+    2.367,
+    1.652,
+    0.89,
+    0.71,
+    0.396
+  ],
+  "monotone": true,
+  "monotone_perm_p": 0.00076,
+  "mwa84_violators": [
+    {
+      "z": 1.9663,
+      "mwa50": 1.506,
+      "mwa84": 4.08,
+      "t_age": 3.3277959326779842,
+      "mstar": 5.002,
+      "ssfr": 4.0087
+    },
+    {
+      "z": 2.2885,
+      "mwa50": 1.312,
+      "mwa84": 3.621,
+      "t_age": 2.860921344756649,
+      "mstar": 9.839,
+      "ssfr": 2.7787
+    },
+    {
+      "z": 2.2935,
+      "mwa50": 1.236,
+      "mwa84": 3.219,
+      "t_age": 2.854535440064339,
+      "mstar": 9.389,
+      "ssfr": 2.5068
+    },
+    {
+      "z": 1.2157,
+      "mwa50": 1.807,
+      "mwa84": 5.669,
+      "t_age": 5.064730461732704,
+      "mstar": 4.991,
+      "ssfr": 3.2828
+    },
+    {
+      "z": 2.0021,
+      "mwa50": 1.46,
+      "mwa84": 4.531,
+      "t_age": 3.2699615703283045,
+      "mstar": 5.291,
+      "ssfr": 5.2997
+    }
+  ],
+  "violator_fraction": 0.0021910604732690623,
+  "all_violators_m50_below_tage": true,
+  "checks": [
+    {
+      "name": "C1 N=2,282 且 z 覆蓋 0–11",
+      "pass": true,
+      "detail": "N=2282, zmax=11.31"
+    },
+    {
+      "name": "C2 Spearman rho < -0.5",
+      "pass": true,
+      "detail": "rho=-0.8045"
+    },
+    {
+      "name": "C3 置換 p < 1e-4",
+      "pass": true,
+      "detail": "p=0.00e+00"
+    },
+    {
+      "name": "C4 控質量 partial rho < -0.5",
+      "pass": true,
+      "detail": "partial=-0.7053"
+    },
+    {
+      "name": "C5 7 箱上包絡單調下降",
+      "pass": true,
+      "detail": "[5.912, 4.828, 2.367, 1.652, 0.89, 0.71, 0.396]"
+    },
+    {
+      "name": "C6 置換 p(monotone) < 5e-3",
+      "pass": true,
+      "detail": "p=7.60e-04"
+    },
+    {
+      "name": "C7 mwa84 違反者全部 mwa50 < t_age",
+      "pass": true,
+      "detail": "n_viol=5"
+    }
+  ],
+  "n_pass": 7,
+  "n_fail": 0,
+  "n_total": 7
+}

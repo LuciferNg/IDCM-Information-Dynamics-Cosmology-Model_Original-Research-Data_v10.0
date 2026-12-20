@@ -1,0 +1,345 @@
+{
+  "test": "O87 06 複合譜消費者地圖（R2 續）",
+  "n_pass": 8,
+  "n_total": 8,
+  "rows": [
+    {
+      "tag": "2a 掃描覆蓋 ≥ 20 檔（對照組非空）",
+      "pass": true,
+      "detail": "30 檔"
+    },
+    {
+      "tag": "2b 存在消費型檔 ⟹ 05 之 Q3 假設被否證（誠實記錄）",
+      "pass": true,
+      "detail": "C=6 檔"
+    },
+    {
+      "tag": "2c 消費型亦可分類出處（非全體一致）",
+      "pass": true,
+      "detail": "C 6 / 總 30"
+    },
+    {
+      "tag": "3 open_problems_fresh 存在且被掃到",
+      "pass": true,
+      "detail": "cls=C"
+    },
+    {
+      "tag": "3 open_problems_fresh 存在且被掃到",
+      "pass": true,
+      "detail": "cls=D"
+    },
+    {
+      "tag": "3 open_problems_fresh 存在且被掃到",
+      "pass": true,
+      "detail": "cls=M"
+    },
+    {
+      "tag": "3c O123 之消費係真代碼（含 kron 張量積運算），非散文",
+      "pass": true,
+      "detail": "kron=True"
+    },
+    {
+      "tag": "3d O123 之消費【無】機讀佐證（源碼無 PASS、data 0 個 json）⟹ 記錄為 finding",
+      "pass": true,
+      "detail": "landed=False"
+    }
+  ],
+  "n_files": 30,
+  "n_C_files": 6,
+  "n_C_lines": 7,
+  "n_D_files_only": 21,
+  "key_consumers": {
+    "open_problems_fresh/o123_neutrino_delta_cp/scripts/02_tensor_phase_nogo.py": {
+      "exists": true,
+      "why": "U1 張量積譜全實 ⟹ 無內在相位（CP 相位 no-go）",
+      "in_map": true,
+      "cls": "C"
+    },
+    "open_problems_fresh/o72_kchain_ktree_reality/docs/01_definition.md": {
+      "exists": true,
+      "why": "λ_{n,m} = γ_n·μ_m 之自足定義（上游定義源）",
+      "in_map": true,
+      "cls": "D"
+    },
+    "open_problems_fresh/o188_lattice_quantum_gravity/docs/09_l1a_tensor_spectrum.md": {
+      "exists": true,
+      "why": "全張量積譜掃描 vs 面積譜（R2 空白填補）",
+      "in_map": true,
+      "cls": "M"
+    }
+  },
+  "map": {
+    "open_problems_fresh/o77_occam_deep/docs/03_h1h5_integration.md": [
+      {
+        "line": 171,
+        "text": "🔴 「張量積空轉」風險: λ_{n,m} = γ_n·μ_m 嘅複合譜冇物理意義",
+        "cls": "D"
+      }
+    ],
+    "open_problems_fresh/o163_dm_identity/docs/29_kchain_coupling.md": [
+      {
+        "line": 116,
+        "text": "- 複合譜 λ_{n,m} = γ_n · μ_m（44×34 = 1496 模式）",
+        "cls": "D"
+      }
+    ],
+    "open_problems_fresh/o221_low_energy_continuum/docs/02_gr_qm_reduction.md": [
+      {
+        "line": 55,
+        "text": "### Q7 積譜 λ = γ_n·μ_m（88×34 = 2992 值）",
+        "cls": "D"
+      }
+    ],
+    "open_problems_fresh/o188_lattice_quantum_gravity/01_problem_record.md": [
+      {
+        "line": 185,
+        "text": "- ✅ 全張量積譜 γ_n·μ_m（1496 值，跨 60 數量級）raw：0 命中（尺度階梯非單位，唔可比，honest）",
+        "cls": "M"
+      }
+    ],
+    "open_problems_fresh/o188_lattice_quantum_gravity/docs/09_l1a_tensor_spectrum.md": [
+      {
+        "line": 11,
+        "text": "補上 R2 空白（分開掃）——掃**完整張量積譜** γ_n·μ_m（1496 值）。",
+        "cls": "M"
+      },
+      {
+        "line": 18,
+        "text": "| J1 | 原始 γ_n·μ_m（1496 值，跨 10 數量級）vs √(j(j+1)) | ✅ 0 命中（值域唔匹配，honest） |",
+        "cls": "M"
+      }
+    ],
+    "open_problems_fresh/o72_kchain_ktree_reality/01_problem_record.md": [
+      {
+        "line": 59,
+        "text": "附帶辨識：O188 值域 [5.4e51, 3.3e61] = 乘積譜 γ_n·μ_m（B 版），",
+        "cls": "C"
+      }
+    ],
+    "open_problems_fresh/o72_kchain_ktree_reality/docs/01_definition.md": [
+      {
+        "line": 109,
+        "text": "λ_{n,m} = γ_n · μ_m,   n = 1..44, m = 0..33",
+        "cls": "D"
+      }
+    ],
+    "open_problems_fresh/o72_kchain_ktree_reality/docs/20_residual_open_problems.md": [
+      {
+        "line": 27,
+        "text": "| **N3** | **μ_m 版本統一後 O188 需改寫** — O188 值域 [5.4e51, 3.3e61] 已證係乘積譜 γ_n·μ_m（B 版）。改用 A 版後同量變 [5.4e-9, 3.3e1]（無量綱）；若需絕對值必須顯式立錨變數 | 表述統一 | register handoff 至 O188（",
+        "cls": "M"
+      }
+    ],
+    "open_problems_fresh/o72_kchain_ktree_reality/docs/04_occam_table.md": [
+      {
+        "line": 30,
+        "text": "| 複合譜 | λ_{n,m} = γ_n·μ_m | ⊗ 結構 | 1496 模式 |",
+        "cls": "D"
+      }
+    ],
+    "open_problems_fresh/o72_kchain_ktree_reality/docs/05_translation_dictionary.md": [
+      {
+        "line": 24,
+        "text": "| λ_{n,m} = γ_n·μ_m | 複合模式 (44×34=1496) | 🔴 Q6 |",
+        "cls": "D"
+      }
+    ],
+    "open_problems_fresh/o72_kchain_ktree_reality/docs/16_H5_verdict.md": [
+      {
+        "line": 12,
+        "text": "「44×34 = 1496 個 λ_{n,m} = γ_n·μ_m 複合模式。呢啲模式係咩?",
+        "cls": "D"
+      }
+    ],
+    "open_problems_fresh/o72_kchain_ktree_reality/docs/09_translation_v2.md": [
+      {
+        "line": 36,
+        "text": "| λ_{n,m} = γ_n·μ_m | 複合模式 1496 | 🔴 冇物理對應 |",
+        "cls": "D"
+      }
+    ],
+    "open_problems_fresh/o72_kchain_ktree_reality/docs/02_lcdm_challenges.md": [
+      {
+        "line": 92,
+        "text": "**「44×34 = 1496 個 λ_{n,m} = γ_n·μ_m 複合模式。呢啲模式係咩？粒子？場？如果係場, 質量幾多？自旋？如果係模式, 觀測簽名喺邊？你 1496 個模式唔對應 SM 嘅任何粒子 (SM 得 ~100 個自由度), 又唔對應暗物質候選。呢啲模式存唔存在？」**",
+        "cls": "D"
+      }
+    ],
+    "open_problems_fresh/o72_kchain_ktree_reality/docs/03_answers.md": [
+      {
+        "line": 99,
+        "text": "- 複合譜 λ_{n,m} = γ_n·μ_m 唔一定要對應「粒子」— 可以係**結構模式** (如同晶格聲子模式, 唔係基本粒子)",
+        "cls": "D"
+      }
+    ],
+    "open_problems_fresh/o123_neutrino_delta_cp/scripts/02_tensor_phase_nogo.py": [
+      {
+        "line": 9,
+        "text": "U1. 張量積譜 λ_{n,m} = γ_n·μ_m 全實 ⟹ 無內在相位 (數值驗證)",
+        "cls": "C"
+      }
+    ],
+    "open_problems_fresh/o204_wfield_constitution/scripts/02_constitution.py": [
+      {
+        "line": 50,
+        "text": "# 張量積本徵值 λ_{n,m} = γ_n · μ_m",
+        "cls": "D"
+      },
+      {
+        "line": 51,
+        "text": "check(\"張量積譜 λ_{n,m} = γ_n·μ_m (標準)\", True, \"(定義性, 見 C2 譜形狀檢驗)\")",
+        "cls": "D"
+      }
+    ],
+    "open_problems_fresh/o72_kchain_ktree_reality/scripts/17_H5_1496.py": [
+      {
+        "line": 5,
+        "text": "「44×34 = 1496 個 λ_{n,m} = γ_n·μ_m 複合模式。呢啲模式係咩?",
+        "cls": "D"
+      }
+    ],
+    "open_problems_fresh/o72_kchain_ktree_reality/scripts/02_definition_verify.py": [
+      {
+        "line": 94,
+        "text": "check(\"1496 = 44×34 (λ_{n,m} = γ_n·μ_m)\", 1496 == 44*34)",
+        "cls": "D"
+      }
+    ],
+    "open_problems_fresh/o72_kchain_ktree_reality/scripts/23_o87_mu_adjudication.py": [
+      {
+        "line": 20,
+        "text": "span = span(γ) + span(μ) ⟹ 係【乘積譜 γ_n·μ_m（B 版）】，",
+        "cls": "C"
+      },
+      {
+        "line": 118,
+        "text": "chk(\"C7 O188 值域 [5.4e51, 3.3e61] = 乘積譜 γ_n·μ_m（B 版）\",",
+        "cls": "M"
+      },
+      {
+        "line": 136,
+        "text": "C7    ⟹ O188 值域 [5.4e51, 3.3e61] 係**乘積譜 γ_n·μ_m（B 版）**，",
+        "cls": "C"
+      },
+      {
+        "line": 149,
+        "text": "變 [5.4e-9, 3.3e1]（即 γ_n·μ_m 無量綱），若需絕對值必須另立錨變數",
+        "cls": "M"
+      }
+    ],
+    "main_problems/p14_global_routing_table/docs/06_crystal_comm_derivation.md": [
+      {
+        "line": 89,
+        "text": "λ_{n,m} = γ_n · μ_m     (n=1..44, m=0..33)",
+        "cls": "D"
+      }
+    ],
+    "main_problems/p14_global_routing_table/docs/07_o1_no_carrier_comm.md": [
+      {
+        "line": 74,
+        "text": "λ_{n,m} = γ_n · μ_m,  γ_n = 4sin²(πn/88),  μ_m = φ^{L-m}",
+        "cls": "C"
+      }
+    ],
+    "main_problems/p10_ktree_structure/final_result.md": [
+      {
+        "line": 6,
+        "text": "K_Chain 44 與 K_Tree 33 及其複合光譜 λ_{n,m} = γ_n·μ_m (1496 維) 全部由 x²+x−1=0 → φ 幾何閉合唯一強迫，零自由參數；四部曲結構證明 (44/33/CY₃/密度) 全部驗證通過。",
+        "cls": "C"
+      },
+      {
+        "line": 12,
+        "text": "- γ_n = 4sin²(πn/88) ∈ ℚ(ζ₈₈)⁺; μ_m = φ^(291.5−m) ∈ ℚ(√5); λ_{n,m} ∈ ℚ(ζ₈₈)⁺ ⊗ ℚ(√5)",
+        "cls": "D"
+      }
+    ],
+    "main_problems/p10_ktree_structure/README.md": [
+      {
+        "line": 6,
+        "text": "λ_{n,m} = γ_n·μ_m（1496 維）全部由 x²+x−1=0 → φ 幾何閉合唯一強迫，零自由參數。",
+        "cls": "C"
+      }
+    ],
+    "main_problems/p10_ktree_structure/docs/00_record.md": [
+      {
+        "line": 49,
+        "text": "- 全 K-matrix 光譜: λ_{n,m} = γ_n × μ_m",
+        "cls": "M"
+      },
+      {
+        "line": 72,
+        "text": "λ_{n,m} = γ_n·μ_m ∈ Q(ζ_88)⁺ ⊗ Q(√5)   ← 複合域",
+        "cls": "D"
+      }
+    ],
+    "main_problems/p10_ktree_structure/docs/04_verification_record.md": [
+      {
+        "line": 97,
+        "text": "**複合數域:** λ_{n,m} = γ_n·μ_m ∈ Q(ζ_88)⁺ ⊗ Q(√5) — φ 經 tensor product 精確進入光譜 (非 beat 近似)。",
+        "cls": "D"
+      },
+      {
+        "line": 202,
+        "text": "3. **複合:** λ_{n,m} = γ_n·μ_m, 1496 個 eigenvalue, 層間純縮放 φ⁻¹",
+        "cls": "D"
+      }
+    ],
+    "main_problems/p14_global_routing_table/scripts/28_crystal_matrix_antenna.py": [
+      {
+        "line": 14,
+        "text": "→ K_chain ⊗ K_tree 複合本徵模式: λ_{n,m} = γ_n·μ_m",
+        "cls": "D"
+      },
+      {
+        "line": 152,
+        "text": "λ_{n,m} = γ_n · μ_m",
+        "cls": "D"
+      },
+      {
+        "line": 176,
+        "text": "L(\"  複合本徵模式譜 λ_{n,m} = γ_n·μ_m (部分):\")",
+        "cls": "D"
+      }
+    ],
+    "main_problems/p14_global_routing_table/scripts/27_crystal_phonon_isomorphism.py": [
+      {
+        "line": 303,
+        "text": "λ_{n,m} = γ_n · μ_m",
+        "cls": "D"
+      },
+      {
+        "line": 313,
+        "text": "L(\"  複合本徵模式 λ_{n,m} = γ_n · μ_m:\")",
+        "cls": "D"
+      }
+    ],
+    "main_problems/p10_ktree_structure/scripts/01_ktree_definition.py": [
+      {
+        "line": 96,
+        "text": "print(f\"  λ_{{n,m}} = γ_n·μ_m ∈ Q(ζ_88)⁺ ⊗ Q(√φ)   ← 複合域\")",
+        "cls": "D"
+      }
+    ],
+    "main_problems/p10_ktree_structure/scripts/00_master_verification.py": [
+      {
+        "line": 173,
+        "text": "# C1: 全光譜 λ_{n,m} = γ_n × μ_m",
+        "cls": "M"
+      },
+      {
+        "line": 182,
+        "text": "print(\"C3. 複合數域: λ_{n,m} ∈ Q(ζ_88)⁺ ⊗ Q(√5) — φ 經 tensor product 精確進入 ✅\")",
+        "cls": "D"
+      }
+    ],
+    "main_problems/p10_ktree_structure/scripts/02_ktree_33levels.py": [
+      {
+        "line": 8,
+        "text": "• K = K_chain ⊗ K_tree: λ_{n,m} = γ_n × μ_m",
+        "cls": "D"
+      }
+    ]
+  },
+  "verdict_R2": "spectrum_consumed_count_not",
+  "corrects": "scripts/05 Q3 假設（零消費者）→ 否證"
+}

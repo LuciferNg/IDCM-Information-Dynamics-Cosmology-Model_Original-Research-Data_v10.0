@@ -1,0 +1,64 @@
+{
+  "E1 L2 _derived 非空": {
+    "pass": true,
+    "detail": "['C_contrast', 'E_GZK_eV', 'E_max_eV', 'L4L5_m_mu2', 'M4_M0', 'dbdl']"
+  },
+  "C.final_result.md.E_GZK 4.891e19": {
+    "pass": true,
+    "detail": "L2 4.89103e+19 ↔ doc 4.891e+19 (rel 6.0e-06)"
+  },
+  "C.final_result.md.E_max 3.166e20": {
+    "pass": true,
+    "detail": "L2 3.16554e+20 ↔ doc 3.166e+20 (rel 1.5e-04)"
+  },
+  "C.01_problem_record.md.GZK 偏差 2.18%": {
+    "pass": true,
+    "detail": "L2 2.17941 ↔ doc 2.18 (rel 2.7e-04)"
+  },
+  "C.01_problem_record.md.E_max 偏差 1.08%": {
+    "pass": true,
+    "detail": "L2 1.07685 ↔ doc 1.08 (rel 2.9e-03)"
+  },
+  "C.01_problem_record.md.驗證數 45/45": {
+    "pass": true,
+    "detail": "L2 45 ↔ doc 45 (rel 0.0e+00)"
+  },
+  "F.final_result.md": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.01_problem_record.md": {
+    "pass": true,
+    "detail": ""
+  },
+  "N.E_GZK 4.891e19 負控制": {
+    "pass": true,
+    "detail": "如預期 FAIL"
+  },
+  "N.E_max 3.166e20 負控制": {
+    "pass": true,
+    "detail": "如預期 FAIL"
+  },
+  "N.GZK 偏差 2.18% 負控制": {
+    "pass": true,
+    "detail": "如預期 FAIL"
+  },
+  "N.E_max 偏差 1.08% 負控制": {
+    "pass": true,
+    "detail": "如預期 FAIL"
+  },
+  "_summary": {
+    "checks": 12,
+    "fail": 0,
+    "by_doc": {
+      "final_result.md": [
+        2,
+        2
+      ],
+      "01_problem_record.md": [
+        3,
+        3
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+========================================================================
+O62 一期 05: P̂ → t* 機制
+========================================================================
+
+[1] 重建 P̂ (o57 版本)
+  ⚠️ P_fixed_v2.npy 未搵到 — 用 src/projection_operator.py 重建
+Traceback (most recent call last):
+  File "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o62_lambda_first_principles/scripts/05_projection_tstar.py", line 52, in <module>
+    from projection_operator import CY3ProjectionOperator
+ModuleNotFoundError: No module named 'projection_operator'

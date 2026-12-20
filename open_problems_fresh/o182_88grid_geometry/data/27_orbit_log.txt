@@ -1,0 +1,13 @@
+|I| = 60  (期望 60)
+det 全為 +1: True
+正交: True
+v0 之像覆蓋: 60/60 個頂點恰命中一次 ⟹ regular action ✓
+相異 88-邊集: 30  (root 對應: [0, 1, 2, 3, 4]…)
+
+I 作用於代表元 0 之 orbit 大小 = 30  (全部 30 個: True)
+orbit == 全部 BFS 代表元集: True
+⟹ 30 個代表元 = 單一 I-orbit（無內在選定原則）
+Stab(E_root0) 在 I 中之階 = 2  (|I|/|Stab| = 60/2 = 30 = orbit 大小 ✓)
+
+已存 data/27_group_orbit.json
+RESULT: 30 reps = single I-orbit

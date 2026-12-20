@@ -1,0 +1,73 @@
+
+=== scripts/01 ===
+  ✅ 'F(γ)' → docs/01, SESSION_START
+  ✅ '264.08' → docs/01, SESSION_START
+  ✅ 'Y(γ) kernel' → docs/01, SESSION_START
+  ✅ 'M_rank' → docs/01
+  ✅ '32' → docs/01, SESSION_START
+
+=== scripts/02 ===
+  ✅ '264.082129' → docs/01, SESSION_START
+  ✅ '283.082' → docs/01, SESSION_START
+  ✅ '0.00245' → docs/01, SESSION_START
+  ✅ '44−F₈−B' → SESSION_START
+  ✅ '19' → docs/01, SESSION_START
+
+=== scripts/03 ===
+  ✅ 'random t' → docs/01, SESSION_START
+  ✅ '0.0000' → docs/01, SESSION_START
+  ✅ 'stat' → docs/01, SESSION_START
+  ✅ '283.0821' → docs/01, SESSION_START
+
+=== scripts/04 ===
+  ✅ '264.0821' → docs/01, SESSION_START
+  ✅ '283.0821' → docs/01, SESSION_START
+  ✅ '0.00245' → docs/01, SESSION_START
+  ✅ '8/8' → docs/01, SESSION_START
+  ✅ '第一性原理' → docs/01, SESSION_START
+
+=== scripts/05 ===
+  ✅ 'P̂' → docs/01, SESSION_START
+  ✅ 'row-norm' → docs/01, SESSION_START
+  ✅ 'corr' → docs/01, SESSION_START
+  ✅ '-0.9947' → docs/01
+  ✅ 'support' → docs/01, SESSION_START
+
+=== scripts/06 ===
+  ✅ '-0.9947' → docs/01
+  ✅ 'a = -0.478' → docs/01
+  ✅ '熵' → docs/01, SESSION_START
+  ✅ '30.79' → docs/01
+  ✅ '18.03' → docs/01
+
+=== scripts/07 ===
+  ✅ 'kernel(A)' → docs/01, SESSION_START
+  ✅ 'W ≡ 0' → docs/01
+  ✅ 'flat' → docs/01, SESSION_START
+  ✅ 'GVW' → docs/01, SESSION_START
+  ✅ '通量' → docs/01, SESSION_START
+
+=== scripts/08 ===
+  ✅ 'F_diag' → docs/01
+  ✅ '728.48' → docs/01
+  ✅ 'block' → docs/01, SESSION_START
+  ✅ '3×12' → docs/01, SESSION_START
+
+=== scripts/09 ===
+  ✅ '264' → docs/01, SESSION_START
+  ✅ '3×88' → docs/01, SESSION_START
+  ✅ 'Σγ_even' → docs/01, SESSION_START
+  ✅ '88' → docs/01, SESSION_START
+  ✅ '對偶鏈' → docs/01, SESSION_START
+
+=== scripts/10 ===
+  ✅ '283.082129' → docs/01, SESSION_START
+  ✅ '0.00245' → docs/01, SESSION_START
+  ✅ '0/10000' → docs/01, SESSION_START
+  ✅ '0/500' → docs/01, SESSION_START
+  ✅ '唯一命中' → docs/01, SESSION_START
+
+============================================================
+AUDIT 02: Passed 48, Failed 0
+============================================================
+🎉 全部發現 traceable!

@@ -1,0 +1,616 @@
+{
+  "n_scripts": 61,
+  "n_fail": 0,
+  "rows": [
+    {
+      "script": "00_seed_n_over_n1_family.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "9047f0916b120edc",
+      "md5_2": "9047f0916b120edc",
+      "identical": true,
+      "stdout_lines": 48,
+      "stderr_tail": ""
+    },
+    {
+      "script": "01_family_inventory.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "537b66e53514ced8",
+      "md5_2": "537b66e53514ced8",
+      "identical": true,
+      "stdout_lines": 75,
+      "stderr_tail": ""
+    },
+    {
+      "script": "02_a5_action_88.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "e13b68bb7a2266af",
+      "md5_2": "e13b68bb7a2266af",
+      "identical": true,
+      "stdout_lines": 57,
+      "stderr_tail": ""
+    },
+    {
+      "script": "03_mechanism_vacuum_share.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "4acadaffd5e5a88b",
+      "md5_2": "4acadaffd5e5a88b",
+      "identical": true,
+      "stdout_lines": 77,
+      "stderr_tail": ""
+    },
+    {
+      "script": "04_partition_algebra.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "7c2fa6462f395e08",
+      "md5_2": "7c2fa6462f395e08",
+      "identical": true,
+      "stdout_lines": 60,
+      "stderr_tail": ""
+    },
+    {
+      "script": "05_falsification.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "a9e636ce49952326",
+      "md5_2": "a9e636ce49952326",
+      "identical": true,
+      "stdout_lines": 64,
+      "stderr_tail": ""
+    },
+    {
+      "script": "06_r1_sector_selection.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "bfca67a07cccf5ce",
+      "md5_2": "bfca67a07cccf5ce",
+      "identical": true,
+      "stdout_lines": 102,
+      "stderr_tail": ""
+    },
+    {
+      "script": "07_r2_layer_origin.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "0c765b03b9b0055f",
+      "md5_2": "0c765b03b9b0055f",
+      "identical": true,
+      "stdout_lines": 92,
+      "stderr_tail": ""
+    },
+    {
+      "script": "08_r3_grid_identity.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "d48860ccc0989581",
+      "md5_2": "d48860ccc0989581",
+      "identical": true,
+      "stdout_lines": 65,
+      "stderr_tail": ""
+    },
+    {
+      "script": "09_r4_89_90_exact.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "fa7b136adde2857e",
+      "md5_2": "fa7b136adde2857e",
+      "identical": true,
+      "stdout_lines": 81,
+      "stderr_tail": ""
+    },
+    {
+      "script": "10_r5_vacuum_uniqueness.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "583c87504aca9a4f",
+      "md5_2": "583c87504aca9a4f",
+      "identical": true,
+      "stdout_lines": 62,
+      "stderr_tail": ""
+    },
+    {
+      "script": "11_r_audit_independent.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "1918f5eca1200c28",
+      "md5_2": "1918f5eca1200c28",
+      "identical": true,
+      "stdout_lines": 87,
+      "stderr_tail": ""
+    },
+    {
+      "script": "12_r1b_rung_law.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "3a3ad5aa5091bade",
+      "md5_2": "3a3ad5aa5091bade",
+      "identical": true,
+      "stdout_lines": 99,
+      "stderr_tail": ""
+    },
+    {
+      "script": "13_r6_sector90_membership.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "3ffe03f7197d7efc",
+      "md5_2": "3ffe03f7197d7efc",
+      "identical": true,
+      "stdout_lines": 81,
+      "stderr_tail": ""
+    },
+    {
+      "script": "14_r7_peak_discrimination.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "3936e9f9039be3d1",
+      "md5_2": "3936e9f9039be3d1",
+      "identical": true,
+      "stdout_lines": 99,
+      "stderr_tail": ""
+    },
+    {
+      "script": "15_audit_r1b_r6_r7.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "0949371de56d70ed",
+      "md5_2": "0949371de56d70ed",
+      "identical": true,
+      "stdout_lines": 99,
+      "stderr_tail": ""
+    },
+    {
+      "script": "16_r1b_exponent_derived.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "24278f6a69b49aa4",
+      "md5_2": "24278f6a69b49aa4",
+      "identical": true,
+      "stdout_lines": 75,
+      "stderr_tail": ""
+    },
+    {
+      "script": "17_r1b_exponent_audit.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "c52ef33c2a07916d",
+      "md5_2": "c52ef33c2a07916d",
+      "identical": true,
+      "stdout_lines": 63,
+      "stderr_tail": ""
+    },
+    {
+      "script": "18_gaussian_norm_operator.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "cc43662b24b0eef6",
+      "md5_2": "cc43662b24b0eef6",
+      "identical": true,
+      "stdout_lines": 77,
+      "stderr_tail": ""
+    },
+    {
+      "script": "19_gaussian_norm_audit.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "f1117c42a4650237",
+      "md5_2": "f1117c42a4650237",
+      "identical": true,
+      "stdout_lines": 66,
+      "stderr_tail": ""
+    },
+    {
+      "script": "20_hierarchy_law_derived.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "39b8a6218b27003d",
+      "md5_2": "39b8a6218b27003d",
+      "identical": true,
+      "stdout_lines": 89,
+      "stderr_tail": ""
+    },
+    {
+      "script": "21_hierarchy_law_audit.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "c162091fd0689ac3",
+      "md5_2": "c162091fd0689ac3",
+      "identical": true,
+      "stdout_lines": 66,
+      "stderr_tail": ""
+    },
+    {
+      "script": "22_amplitude_anchor.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "46502f2138c7a685",
+      "md5_2": "46502f2138c7a685",
+      "identical": true,
+      "stdout_lines": 76,
+      "stderr_tail": ""
+    },
+    {
+      "script": "23_amplitude_anchor_audit.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "37db26f9f5fab390",
+      "md5_2": "37db26f9f5fab390",
+      "identical": true,
+      "stdout_lines": 54,
+      "stderr_tail": ""
+    },
+    {
+      "script": "24_doc_claim_audit.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "5e646f4e66f26887",
+      "md5_2": "5e646f4e66f26887",
+      "identical": true,
+      "stdout_lines": 370,
+      "stderr_tail": ""
+    },
+    {
+      "script": "25_r7_epsilon_disambiguation.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "8799b9e51716640e",
+      "md5_2": "8799b9e51716640e",
+      "identical": true,
+      "stdout_lines": 71,
+      "stderr_tail": ""
+    },
+    {
+      "script": "26_r7_trichotomy_normalization.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "752498c60182bc82",
+      "md5_2": "752498c60182bc82",
+      "identical": true,
+      "stdout_lines": 73,
+      "stderr_tail": ""
+    },
+    {
+      "script": "27_surface_type_pythagorean.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "aad7011634910707",
+      "md5_2": "aad7011634910707",
+      "identical": true,
+      "stdout_lines": 71,
+      "stderr_tail": ""
+    },
+    {
+      "script": "28_r6_identifiability_barrier.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "f3d102caabc069a2",
+      "md5_2": "f3d102caabc069a2",
+      "identical": true,
+      "stdout_lines": 81,
+      "stderr_tail": ""
+    },
+    {
+      "script": "29_round6_audit.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "037ed1f230b0215c",
+      "md5_2": "037ed1f230b0215c",
+      "identical": true,
+      "stdout_lines": 84,
+      "stderr_tail": ""
+    },
+    {
+      "script": "30_amplitude_real_planck.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "5c0bde34875484b4",
+      "md5_2": "5c0bde34875484b4",
+      "identical": true,
+      "stdout_lines": 110,
+      "stderr_tail": ""
+    },
+    {
+      "script": "31_channel_split_matrix.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "f92b691ed963b79e",
+      "md5_2": "f92b691ed963b79e",
+      "identical": true,
+      "stdout_lines": 63,
+      "stderr_tail": ""
+    },
+    {
+      "script": "32_r7_anchor_chain.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "c5d989463304b208",
+      "md5_2": "c5d989463304b208",
+      "identical": true,
+      "stdout_lines": 77,
+      "stderr_tail": ""
+    },
+    {
+      "script": "33_round7_audit.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "b7b4cf2ec825f107",
+      "md5_2": "b7b4cf2ec825f107",
+      "identical": true,
+      "stdout_lines": 98,
+      "stderr_tail": ""
+    },
+    {
+      "script": "34_remaining_difficulty_audit.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "250af978c19b64b0",
+      "md5_2": "250af978c19b64b0",
+      "identical": true,
+      "stdout_lines": 122,
+      "stderr_tail": ""
+    },
+    {
+      "script": "35_round8_audit.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "1ad88bfbb38d38ee",
+      "md5_2": "1ad88bfbb38d38ee",
+      "identical": true,
+      "stdout_lines": 64,
+      "stderr_tail": ""
+    },
+    {
+      "script": "36_channel_assignment_law.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "8aa153193f803114",
+      "md5_2": "8aa153193f803114",
+      "identical": true,
+      "stdout_lines": 189,
+      "stderr_tail": ""
+    },
+    {
+      "script": "37_round9_audit.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "663b46fbb6aceff5",
+      "md5_2": "663b46fbb6aceff5",
+      "identical": true,
+      "stdout_lines": 89,
+      "stderr_tail": ""
+    },
+    {
+      "script": "38_channel_selection_rule.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "b48a263cd0aab374",
+      "md5_2": "b48a263cd0aab374",
+      "identical": true,
+      "stdout_lines": 184,
+      "stderr_tail": ""
+    },
+    {
+      "script": "39_planck_reference_audit.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "bab120f82b202311",
+      "md5_2": "bab120f82b202311",
+      "identical": true,
+      "stdout_lines": 185,
+      "stderr_tail": ""
+    },
+    {
+      "script": "40_round10_audit.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "b397c6a8670d1886",
+      "md5_2": "b397c6a8670d1886",
+      "identical": true,
+      "stdout_lines": 137,
+      "stderr_tail": ""
+    },
+    {
+      "script": "41_o202_handoff_verification.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "f730a1069ed9c8ad",
+      "md5_2": "f730a1069ed9c8ad",
+      "identical": true,
+      "stdout_lines": 141,
+      "stderr_tail": ""
+    },
+    {
+      "script": "42_epsilon_selection_rule.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "b57eda2e1ea11d8e",
+      "md5_2": "b57eda2e1ea11d8e",
+      "identical": true,
+      "stdout_lines": 134,
+      "stderr_tail": ""
+    },
+    {
+      "script": "43_residual_and_first_principle.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "6b5a0005ca88635b",
+      "md5_2": "6b5a0005ca88635b",
+      "identical": true,
+      "stdout_lines": 117,
+      "stderr_tail": ""
+    },
+    {
+      "script": "44_rworld_decomposition.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "167ab7df1f18507d",
+      "md5_2": "167ab7df1f18507d",
+      "identical": true,
+      "stdout_lines": 99,
+      "stderr_tail": ""
+    },
+    {
+      "script": "45_rworld_deep.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "1344671fd05c3e57",
+      "md5_2": "1344671fd05c3e57",
+      "identical": true,
+      "stdout_lines": 99,
+      "stderr_tail": ""
+    },
+    {
+      "script": "46_rworld_rd_lock.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "9008c35630c900fa",
+      "md5_2": "9008c35630c900fa",
+      "identical": true,
+      "stdout_lines": 71,
+      "stderr_tail": ""
+    },
+    {
+      "script": "47_rworld_three_lock.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "222fe1da6312b207",
+      "md5_2": "222fe1da6312b207",
+      "identical": true,
+      "stdout_lines": 59,
+      "stderr_tail": ""
+    },
+    {
+      "script": "48_rworld_pure_structural.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "cc1af06c4019a7b2",
+      "md5_2": "cc1af06c4019a7b2",
+      "identical": true,
+      "stdout_lines": 78,
+      "stderr_tail": ""
+    },
+    {
+      "script": "49_o203_crosscheck.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "fd2897ba02e643d9",
+      "md5_2": "fd2897ba02e643d9",
+      "identical": true,
+      "stdout_lines": 56,
+      "stderr_tail": ""
+    },
+    {
+      "script": "50_c_derivation.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "26b06dde6870752c",
+      "md5_2": "26b06dde6870752c",
+      "identical": true,
+      "stdout_lines": 66,
+      "stderr_tail": ""
+    },
+    {
+      "script": "51_rworld_positive_audit.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "6b5af33066291aed",
+      "md5_2": "6b5af33066291aed",
+      "identical": true,
+      "stdout_lines": 62,
+      "stderr_tail": ""
+    },
+    {
+      "script": "52_round11_audit.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "786ce9b2472ee33d",
+      "md5_2": "786ce9b2472ee33d",
+      "identical": true,
+      "stdout_lines": 125,
+      "stderr_tail": ""
+    },
+    {
+      "script": "53_o73_closure_crossref.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "6895343f620793e8",
+      "md5_2": "6895343f620793e8",
+      "identical": true,
+      "stdout_lines": 93,
+      "stderr_tail": ""
+    },
+    {
+      "script": "54_closeout_audit.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "e043ec760c8a15f3",
+      "md5_2": "e043ec760c8a15f3",
+      "identical": true,
+      "stdout_lines": 127,
+      "stderr_tail": ""
+    },
+    {
+      "script": "55_fenzipai_chain.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "dcff97d747191e74",
+      "md5_2": "dcff97d747191e74",
+      "identical": true,
+      "stdout_lines": 117,
+      "stderr_tail": ""
+    },
+    {
+      "script": "56_chain_order.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "cc10993e0af5a204",
+      "md5_2": "cc10993e0af5a204",
+      "identical": true,
+      "stdout_lines": 122,
+      "stderr_tail": ""
+    },
+    {
+      "script": "57_anchor_generation.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "d97dd869baf3a7e6",
+      "md5_2": "d97dd869baf3a7e6",
+      "identical": true,
+      "stdout_lines": 133,
+      "stderr_tail": ""
+    },
+    {
+      "script": "58_assignment_first_principle.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "37fa2f6aa12aa940",
+      "md5_2": "37fa2f6aa12aa940",
+      "identical": true,
+      "stdout_lines": 82,
+      "stderr_tail": ""
+    },
+    {
+      "script": "59_oa_attack.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "3c6ee40596498037",
+      "md5_2": "3c6ee40596498037",
+      "identical": true,
+      "stdout_lines": 84,
+      "stderr_tail": ""
+    },
+    {
+      "script": "60_chain_spectrum_derivation.py",
+      "rc1": 0,
+      "rc2": 0,
+      "md5_1": "e9ba15ded0c56c05",
+      "md5_2": "e9ba15ded0c56c05",
+      "identical": true,
+      "stdout_lines": 60,
+      "stderr_tail": ""
+    }
+  ]
+}

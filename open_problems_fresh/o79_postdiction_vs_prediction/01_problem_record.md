@@ -49,6 +49,10 @@
 | 6 | 2026-12-17 | 收尾審計：路徑遷移修正 (ghost→正典)、mtime 時序改內容日期、O73 docs/03→13 改名 | `scripts/01`, `scripts/03` |
 | 7 | 2026-12-17 | ★ 上游漂移審計 + Mendeleev 雙律重算 → §十三 更正 + 5 條殘留台帳 | `scripts/04`, `docs/01_closure_record.md` §十三 |
 | 8 | 2026-12-17 | 四件套同步 (本檔 + SESSION_START + final_result + README)；`docs/01_problem_record.md` 標作廢併入本檔 | 四件套 |
+| 9 | 2026-12-17 | 數字溯源支 + 下游派送記錄建立 (4+ 位小數孤兒 0；共用索引 stale 附可貼替換文字) | `scripts/05`, `data/05`, `data/06` |
+| 10 | 2026-12-17 | register 判詞 closed→partial (A1 待上游重算)；派 handoff O79→O11、O79→O76 | `problem_register` |
+| 11 | 2026-12-17 | 四件套污染+更新審計 → 揪 4 缺陷全修 (狀態行不一致 / KT5 漏引 / 舊分類缺護欄 / final_result 版本對照違模板)；補 pre-patch 備份 7 條 | `scripts/06`, `data/07`, `~/.hermes/backups` |
+| 12 | 2026-12-19 | E: 2026-12-05 備份 (唯讀) 逐檔比對：零檔案缺漏、三份 md 逐行包含性 100%；E: `SESSION_START.md` sha256 證實 cache 追回版 byte-exact | 本節 + `SESSION_START.md` |
 
 ## 四、驗證（可重跑）
 
@@ -56,13 +60,13 @@
 cd open_problems_fresh/o79_postdiction_vs_prediction
 /usr/bin/python3 scripts/01_prediction_audit.py        # 33/33 PASS
 /usr/bin/python3 scripts/02_time_dilation_conflict.py  # 13/13 PASS
-/usr/bin/python3 scripts/03_session_verify.py          # 67/67 PASS
+/usr/bin/python3 scripts/03_session_verify.py          # 68/68 PASS
 /usr/bin/python3 scripts/04_upstream_drift_check.py    # 40/40 PASS  ← 上游漂移 + 雙律重算
 /usr/bin/python3 scripts/05_number_provenance.py       # 溯源支 (不計入水位)
 /usr/bin/python3 scripts/06_four_piece_audit.py        # 四件套污染+更新審計 (不計入水位)
 ```
 
-現行四數：**01 33/33 ｜ 02 13/13 ｜ 03 67/67 ｜ 04 40/40 = 153/153**（⑤⑥ 審計支另計）
+現行四數：**01 33/33 ｜ 02 13/13 ｜ 03 68/68 ｜ 04 40/40 = 154/154**（⑤⑥ 審計支另計）
 
 ## 五、⚠️ 現行判詞（2026-12-17 上游漂移重算後）
 

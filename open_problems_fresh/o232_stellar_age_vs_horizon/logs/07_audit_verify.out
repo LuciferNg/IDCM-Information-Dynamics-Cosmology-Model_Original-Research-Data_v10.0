@@ -1,0 +1,142 @@
+================================================================================
+O232 / 07 — audit-verify（全鏈）
+================================================================================
+
+[A] 檔案鏈
+[PASS] A1 scripts/01 存在  --  01_idcm_age_ladder
+[PASS] A1 scripts/02 存在  --  02_stellar_age_tail_test
+[PASS] A1 scripts/03 存在  --  03_ceiling_criterion
+[PASS] A1 scripts/04 存在  --  04_jades_age_ceiling
+[PASS] A1 scripts/05 存在  --  05_r3_r4_definition_ladder
+[PASS] A1 scripts/06 存在  --  06_stellar_age_ceiling_candidates
+[PASS] A1 scripts/07 存在  --  08_r6_age_z_null
+[PASS] A1 scripts/08 存在  --  09_r6_mass_binned
+[PASS] A1 scripts/09 存在  --  10_r6_selection_proxies
+[PASS] A1 scripts/10 存在  --  11_r6_sample_splits
+[PASS] A1 scripts/11 存在  --  12_r6_uncover_crosssample
+[PASS] A1 scripts/12 存在  --  13_quiescent_redefinition
+[PASS] A1 scripts/13 存在  --  14_ceers_crosssample
+[PASS] A1 scripts/14 存在  --  15_r6_highz_meta
+[PASS] A1 scripts/07_audit_verify.py 存在
+[PASS] A2 01_idcm_age_ladder: log+json 存在  --  log=True json=True
+[PASS] A2 02_stellar_age_tail_test: log+json 存在  --  log=True json=True
+[PASS] A2 03_ceiling_criterion: log+json 存在  --  log=True json=True
+[PASS] A2 04_jades_age_ceiling: log+json 存在  --  log=True json=True
+[PASS] A2 05_r3_r4_definition_ladder: log+json 存在  --  log=True json=True
+[PASS] A2 06_stellar_age_ceiling_candidates: log+json 存在  --  log=True json=True
+[PASS] A2 08_r6_age_z_null: log+json 存在  --  log=True json=True
+[PASS] A2 09_r6_mass_binned: log+json 存在  --  log=True json=True
+[PASS] A2 10_r6_selection_proxies: log+json 存在  --  log=True json=True
+[PASS] A2 11_r6_sample_splits: log+json 存在  --  log=True json=True
+[PASS] A2 12_r6_uncover_crosssample: log+json 存在  --  log=True json=True
+[PASS] A2 13_quiescent_redefinition: log+json 存在  --  log=True json=True
+[PASS] A2 14_ceers_crosssample: log+json 存在  --  log=True json=True
+[PASS] A2 15_r6_highz_meta: log+json 存在  --  log=True json=True
+[PASS] A3 docs 01–07 連續  --  docs=[1, 2, 3, 4, 5, 6, 7]
+[PASS] A4 01_idcm_age_ladder: log 有判決/RESULT  --  marker found
+[PASS] A4 02_stellar_age_tail_test: log 有判決/RESULT  --  marker found
+[PASS] A4 03_ceiling_criterion: log 有判決/RESULT  --  marker found
+[PASS] A4 04_jades_age_ceiling: log 有判決/RESULT  --  marker found
+[PASS] A4 05_r3_r4_definition_ladder: log 有判決/RESULT  --  marker found
+[PASS] A4 06_stellar_age_ceiling_candidates: log 有判決/RESULT  --  marker found
+[PASS] A4 08_r6_age_z_null: log 有判決/RESULT  --  marker found
+[PASS] A4 09_r6_mass_binned: log 有判決/RESULT  --  marker found
+[PASS] A4 10_r6_selection_proxies: log 有判決/RESULT  --  marker found
+[PASS] A4 11_r6_sample_splits: log 有判決/RESULT  --  marker found
+[PASS] A4 12_r6_uncover_crosssample: log 有判決/RESULT  --  marker found
+[PASS] A4 13_quiescent_redefinition: log 有判決/RESULT  --  marker found
+[PASS] A4 14_ceers_crosssample: log 有判決/RESULT  --  marker found
+[PASS] A4 15_r6_highz_meta: log 有判決/RESULT  --  marker found
+[PASS] A5 無 ghost path / /tmp 依賴  --  []
+[PASS] A6 無 check(..., True) 空洞  --  []
+
+[B] L1 重跑（stdout 對正典 log ＋ JSON 冪等）
+[PASS] B1 01_idcm_age_ladder exit 0  --  exit=0
+[PASS] B2 01_idcm_age_ladder stdout byte-identical  --  identical
+[PASS] B1 02_stellar_age_tail_test exit 0  --  exit=0
+[PASS] B2 02_stellar_age_tail_test stdout byte-identical  --  identical
+[PASS] B1 03_ceiling_criterion exit 0  --  exit=0
+[PASS] B2 03_ceiling_criterion stdout byte-identical  --  identical
+[PASS] B1 04_jades_age_ceiling exit 0  --  exit=0
+[PASS] B2 04_jades_age_ceiling stdout byte-identical  --  identical
+[PASS] B1 05_r3_r4_definition_ladder exit 0  --  exit=0
+[PASS] B2 05_r3_r4_definition_ladder stdout byte-identical  --  identical
+[PASS] B1 06_stellar_age_ceiling_candidates exit 0  --  exit=0
+[PASS] B2 06_stellar_age_ceiling_candidates stdout byte-identical  --  identical
+[PASS] B1 08_r6_age_z_null exit 0  --  exit=0
+[PASS] B2 08_r6_age_z_null stdout byte-identical  --  identical
+[PASS] B1 09_r6_mass_binned exit 0  --  exit=0
+[PASS] B2 09_r6_mass_binned stdout byte-identical  --  identical
+[PASS] B1 10_r6_selection_proxies exit 0  --  exit=0
+[PASS] B2 10_r6_selection_proxies stdout byte-identical  --  identical
+[PASS] B1 11_r6_sample_splits exit 0  --  exit=0
+[PASS] B2 11_r6_sample_splits stdout byte-identical  --  identical
+[PASS] B1 12_r6_uncover_crosssample exit 0  --  exit=0
+[PASS] B2 12_r6_uncover_crosssample stdout byte-identical  --  identical
+[PASS] B1 13_quiescent_redefinition exit 0  --  exit=0
+[PASS] B2 13_quiescent_redefinition stdout byte-identical  --  identical
+[PASS] B1 14_ceers_crosssample exit 0  --  exit=0
+[PASS] B2 14_ceers_crosssample stdout byte-identical  --  identical
+[PASS] B1 15_r6_highz_meta exit 0  --  exit=0
+[PASS] B2 15_r6_highz_meta stdout byte-identical  --  identical
+[PASS] B3 01_idcm_age_ladder JSON 兩跑冪等  --  identical
+[PASS] B3 02_stellar_age_tail_test JSON 兩跑冪等  --  identical
+[PASS] B3 03_ceiling_criterion JSON 兩跑冪等  --  identical
+[PASS] B3 04_jades_age_ceiling JSON 兩跑冪等  --  identical
+[PASS] B3 05_r3_r4_definition_ladder JSON 兩跑冪等  --  identical
+[PASS] B3 06_stellar_age_ceiling_candidates JSON 兩跑冪等  --  identical
+[PASS] B3 08_r6_age_z_null JSON 兩跑冪等  --  identical
+[PASS] B3 09_r6_mass_binned JSON 兩跑冪等  --  identical
+[PASS] B3 10_r6_selection_proxies JSON 兩跑冪等  --  identical
+[PASS] B3 11_r6_sample_splits JSON 兩跑冪等  --  identical
+[PASS] B3 12_r6_uncover_crosssample JSON 兩跑冪等  --  identical
+[PASS] B3 13_quiescent_redefinition JSON 兩跑冪等  --  identical
+[PASS] B3 14_ceers_crosssample JSON 兩跑冪等  --  identical
+[PASS] B3 15_r6_highz_meta JSON 兩跑冪等  --  identical
+
+[C] L2 獨立重算（不 import 原 script）
+[PASS] C1 τ = R_world/c（獨立）  --  ind=13.4700627055 data=13.4700627055
+[PASS] C2 τ = 977.79222168/ω_ring  --  13.4700627055 vs 13.4700627055
+[PASS] C3 A_U = 積分（Planck 67.4/0.315）  --  ind=13.7961859187 data=13.7961859187
+[PASS] C4 13.8/τ = 1.0244941  --  1.02449411719
+[PASS] C5 A★−τ 與 σ 距離  --  Δ=0.25993729 nsig=1.57538
+[PASS] C6 t_age(10)/t_age(17) 獨立積分  --  t10=0.4721588278 t17=0.2255852017
+[PASS] C7 JADES 0/2,282 且包絡單調（原始檔重算）  --  N=2282 viol=0 env=['5.91', '4.83', '2.37', '1.65', '0.89', '0.71', '0.40']
+[PASS] C8 Q3 穩健超齡 0/7  --  robust=0/7
+
+[D] L3 文檔漂移
+[PASS] D1 docs/02 的 2/4 均有更正指針（現行 3/4）  --  bad_lines=[]
+[PASS] D2 01_problem_record 的 2/4 均有更正指針  --  bad_lines=[]
+[PASS] D3 01_problem_record 狀態行 closed+🟢  --  closed=True green=True
+[PASS] D3 SESSION_START 狀態行 closed+🟢  --  closed=True green=True
+[PASS] D3 README 狀態行 closed+🟢  --  closed=True green=True
+[PASS] D3 final_result 狀態行 closed+🟢  --  closed=True green=True
+[PASS] D4 SESSION_START 含 O213 裁決＋原設問題節
+[PASS] D5 final_result 含 3/4 與正交裁決
+[PASS] D9 「未閉合」原文有就近更正指針  --  []
+[PASS] D10 R5 🔄 原文有就近裁定指針  --  []
+[PASS] D11 docs/03 有 mwa50 更正值＋mwa16 說明
+[PASS] D12 01 有 mwa50 更正值＋ρ 更正
+[PASS] D6 全部 docs 被 01_problem_record/README 引用  --  []
+[PASS] D7 全部 data json 被文檔具名引用  --  []
+[PASS] D8 文檔 ≥4dp 數字可追溯（忠實捨入）  --  tokens=255 untraced=0 :: 
+
+[E] L4 引用鏈
+[PASS] E1 全部 scripts/docs/data/logs 引用存在  --  refs=39 missing=[]
+
+[F] 四件套 / MANIFEST / register
+[PASS] F1 四件套 01_problem_record.md 存在
+[PASS] F1 四件套 SESSION_START.md 存在
+[PASS] F1 四件套 README.md 存在
+[PASS] F1 四件套 final_result.md 存在
+[PASS] F2 MANIFEST 覆蓋＋sha  --  disk=62 listed=62 missing=[] sha_bad=[]
+[PASS] F3 register: O232 state=closed  --  last_state=closed reg=/home/wsl/Projects/IDCM-Original/problem_register/register.jsonl
+[PASS] F4 register: O232 待承接 handoff = 0  --  incoming=0
+
+[G] markdown 表格
+[PASS] G1 表格 pipe 完整性  --  []
+
+================================================================================
+RESULT: 120/120 PASS, 0 FAIL
+================================================================================
+data/07_audit_verify.json written.

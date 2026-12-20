@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-17",
+  "pid": "O79",
+  "purpose": "下游派送記錄 — 區分已派 (register handoff) 與未派但已 stale (範圍外共用索引)",
+  "corroboration_found_during_closeout": {
+    "target": "O76",
+    "finding": "O76 已有 4 條未回應 incoming handoff，其中 O140 於 2026-12-05 兩條獨立指出同一問題：『D_L 關係可能需重導』、『量化證明 D_A／D_L 兩層未同步』。此與本 O 之 B6 判詞 (D_L/D_A=(1+z)^0.857 方向錯誤，正確 α=0 即 (1+z)^1) 相互佐證。",
+    "events_seen": [
+      "2026-10-06T23:00:14+08:00 handed_off from O86/N2",
+      "2026-12-05T03:43:10+08:00 handed_off from O140",
+      "2026-12-05T14:02:25+08:00 handed_off from O140",
+      "2026-12-17T13:58:28+08:00 handed_off from O79"
+    ],
+    "note": "本 O 只作佐證記錄；O76 之 incoming 由 O76 自行處理（非本主題範圍）。"
+  },
+  "dispatched": [
+    {
+      "target": "O11",
+      "mechanism": "register handoff",
+      "reason": "scripts/03_mendeleev_test.py 使用 O169 已證偽之伸長律 E = 1+2φ⁻¹ℓ；A1/B1 之 χ²(5)=1.00/dof 須以現行律重算",
+      "evidence": "data/04_upstream_drift_check.json (mendeleev 段)",
+      "quantified_impact": {
+        "chi2_5gal_old_law": 5.001,
+        "chi2_5gal_new_law": 21.779,
+        "chi2_dof_5gal_old": 1.0,
+        "chi2_dof_5gal_new": 4.356,
+        "chi2_6gal_old_law": 265.594,
+        "chi2_6gal_new_law": 709.304,
+        "regression_check_old_6gal_vs_O11_record": "265.59 ↔ 265.6 (一致)",
+        "regression_check_old_5gal_vs_O73_cited": "5.001 ↔ 5.02 (一致)"
+      },
+      "secondary": "NGC 4258 於舊律 +16.14σ、新律 +26.22σ — 兩律下皆大偏差，O11『排除 NGC 4258』之正當性須重論證"
+    },
+    {
+      "target": "O76",
+      "mechanism": "register handoff",
+      "reason": "docs/01_problem_record.md 仍為未註記舊模板 (38 行、狀態 🔴 待攻堅)，與同 O docs/02_o169_correction_reverification.md §2 聲稱之「檔頭 ⚠️ 表 + 各節註記 (L18-44)」不符；該註記版於 repo 遷移中遺失或從未落檔",
+      "evidence": "scripts/04 §B O76 條；O76 docs/02 §2 第 2 列",
+      "impact_on_O79": "本 O B6 (D_L/D_A=(1+z)^0.857) 與 C8 (Nyquist 0.9990) 之判詞取自該註記內容；本 O 已按 O76 docs/02 §8 更正，非阻塞"
+    }
+  ],
+  "not_dispatched_but_stale": [
+    {
+      "file": "open_problems_fresh/README.md",
+      "line": "第 17 行 (O79 列)",
+      "current": "| **O79** | **post-diction vs blind prediction** | 🟢 **已閉合 (30/30 + 11/11 PASS)** | **21 項目分類: 4 TRUE blind 已驗證 + 7 真預言等數據 + 8 post→可證偽 + 2 純 post。11/21 (52%) 事前書面預言, 90% 可證偽。O73 7 預言全部閉合前寫低 (P4/P6/P7 已驗證)。⚠️ 發現 O72 docs/06 time dilation 預言錯誤 → O76 修正 (Δt∝(1+z))。優先度 ★★** |",
+      "should_be": "| **O79** | **post-diction vs blind prediction** | 🟡 **部分閉合 (153/153 PASS)** | **21 條目預言性審計: A 3 ｜ B 5 ｜ C 7 ｜ D 2 ｜ E 1 (B6 撤銷) ｜ 待重算 1 (A1)。事前書面預言 8/21 (38%), 可證偽 15/21 (71%)。O73 七預言: P4/P5/P6/P7 已驗證或升級, P1/P3 須改距離表述, P2 定義衝突 (262 vs 130)。⚠️ O169 證偽舊伸長律 ⟹ A1 χ²(5)/dof 1.000→4.356 待 O11 重算。殘留 KT1-KT5。優先度 ★★** |",
+      "why_not_changed": "本對話框限定『禁止編輯本主題以外任何檔案』；open_problems_fresh/README.md 為 O 系列共用索引，非 O79 四件套之 README（後者為 o79_postdiction_vs_prediction/README.md，已建）。上列 should_be 為可直接貼上之替換文字。",
+      "evidence_upstream_check": "register.py check 現將本 O 列入 [SEED-DISAGREE]（資訊級，非硬漂移）: `O79 README=closed markdown=partial` —— 即共用索引仍記 closed、本 O 記錄已改 partial。SEED-DISAGREE 共 56 條（O79 之外 55 條屬既有），HARD DRIFT 維持基線 19 不變。貼上 should_be 後此條即消。"
+    }
+  ]
+}

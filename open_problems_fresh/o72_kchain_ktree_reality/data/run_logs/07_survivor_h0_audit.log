@@ -1,0 +1,72 @@
+========================================================================
+生存閉合 H₀ 依賴性審計
+========================================================================
+
+--- 1. BBN η_B = 6.062e-10 ---
+  (冇搵到)
+  /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o225_mechanism_born_forcing/data/03_r1_results.json:67:  "P_all_rows_den
+  /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o225_mechanism_born_forcing/data/03_r1_results.json:400:   "detail": "N1
+
+--- 2. V_Λ = 283.0821 (O62) ---
+  /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o62_lambda_first_principles/data/03_F_gamma_structure.json:25:    "F(γ)+
+  /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o62_lambda_first_principles/data/03_F_gamma_structure.json:26:    "F(γ)+
+  /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o62_lambda_first_principles/data/23_final_audit.json:3:  "V_Lambda": 283
+
+--- 3. CMB ℓ_m 峰值位置 ---
+  /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o9_high_ell_peaks/final_result.md:9:- ℓ_m = 44×(33−C(9−m,2)) + ((m−1)×9 
+  /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o9_high_ell_peaks/final_result.md:10:- ℓ₅ = 44×(33−F₆) + F₈ = 44×25+21 =
+  /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o202_spectral_representation/docs/02_route1_measure_candidates.md:35:ℓ_m
+  /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o72_kchain_ktree_reality/scripts/07_survivor_h0_audit.py:52:for l in gre
+
+--- 4. 冷斑 A = 134.2μK ---
+  /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o42_independent_measurement_A/data/02_multifrequency_results.json:2:  "A
+  /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o42_independent_measurement_A/data/01_smhw_results.json:6:  "A_IDCM": 13
+  /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o42_independent_measurement_A/data/04_radial_profile.json:16:      "dist
+
+--- 5. D_app(ℓ) ---
+  /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o51_kchain_origin/data/74_desi_dr2_lya.json:3:  "D_app": 5989.26,
+  /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o51_kchain_origin/final_result.md:17:- D_app(ℓ) = R_H(1 − 4^{−ℓ})(1 + 2φ
+  /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o51_kchain_origin/SESSION_START.md:14:- `01_problem_record.md:425,563-58
+
+--- 6. Ω_DM/Ω_b = 13/2 ---
+  /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o51_kchain_origin/data/59_verification.json:74:      "detail": "cos(13/2
+  /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o51_kchain_origin/scripts/59_verification.py:129:      f"cos(13/29)={cos
+  (冇搵到)
+
+========================================================================
+分析: 每個閉合嘅 H₀ 依賴
+========================================================================
+
+  1. BBN η_B: 需要查公式 (上面 grep 結果)
+  2. V_Λ: F(γ)+44−F₈−B = 264.0821+44−21−4 — γ 係 K_Chain 譜 (冇 H₀)
+     → 但 264.0821 = (1/6)κγ³ — κ 係 CY₃ 相交數 (冇 H₀) ✅
+     → V_Λ 數值 283.0821 冇 H₀? (要確認單位/定義)
+  3. CMB ℓ_m: 44×(33−C(9−m,2)) — 純整數公式, 冇 H₀ ✅
+  4. 冷斑 A: 88×61/40 = 134.2 μK — 純結構, 冇 H₀ ✅
+  5. D_app(ℓ): (44−44/4^ℓ)(R_H/44)(1+2φ⁻¹ℓ) — 有 R_H = c/H₀ ❌
+     → D_app 依賴 H₀! 但 χ²=1.00 用咗 72.59?
+  6. Ω_DM/Ω_b = 13/2: 比例, 冇 H₀ ✅
+
+========================================================================
+初步判決
+========================================================================
+
+  ✅ 冇 H₀ 依賴 (真正獨立):
+     - CMB ℓ_m 峰值位置 (純整數)
+     - 冷斑 A = 134.2 μK (純結構)
+     - Ω_DM/Ω_b = 13/2 (比例)
+     - V_Λ = 283.0821 (γ 譜 + κ, 冇 H₀ — 待確認)
+     - 質量閉合 (γ_k 譜, 冇 H₀)
+
+  ❌ 有 H₀ 依賴:
+     - D_app(ℓ) (R_H 入面)
+     - 所有 λ_sync/T_sync 系 (r_drag, hop, SYNC)
+
+  → 剔除 H₀ 後, K_Chain 仍然有: CMB ℓ_m + 冷斑 A + Ω 比例 + V_Λ
+  → 但呢啲係咪全部 44 系 re-label? 要逐個查:
+     - CMB ℓ_m = 44×(33−C(9−m,2)) — 44 係輸入! 又係 44 re-label?
+     - 冷斑 A = 88×61/40 — 88 = 2×44 輸入; 61 = L₁₀? 40 = ?
+     - V_Λ = F(γ)+44−F₈−B — 44, F₈=21, B=4 全部結構輸入
+
+
+--- EXIT=0 ---

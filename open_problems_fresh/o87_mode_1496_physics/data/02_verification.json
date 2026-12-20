@@ -1,0 +1,298 @@
+{
+  "test": "O87 02: 驗證複核",
+  "n_pass": 55,
+  "n_total": 55,
+  "n_fail": 0,
+  "checks": [
+    {
+      "tag": "1496 = 44×34",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 = 88×17",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 = 8×11×17",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 = 2³×11×17",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 質因數: 2,2,2,11,17",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 / 44 = 34",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 / 88 = 17",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 / 34 = 44",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 / 11 = 136",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 / 8 = 187",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 / 17 = 88",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 % 90 = 56",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 % 946 = 550",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 % 264 = 176",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "17 = L₆ - 1 = 18 - 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "17 = F₇ + 4 = 13 + 4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "17 = 34/2 = F₉/2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "F₉ = 34",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "17 = 44 - 27 = Nd - 3³",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "27 = 3³ = N_gen³",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "17 = 33 - 16 = K_Tree - B²",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "17 = 44 - 11 - 16 = Nd - L₅ - B²",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "17 = 16 + 1 = B² + 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "17 唔係 Fibonacci",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "17 唔係 Lucas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 - 946 = 550",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "550 = 10 × 55 = 10 × F₁₀",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "F₁₀ = 55",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 + 264 = 1760",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1760 = 20 × 88",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1760 = 40 × 44",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 / 264 = 5.666... = 17/3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 = 264 × 17/3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 = 88 × 17",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "34 = F₉ (Fibonacci)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "34 = 33 + 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "33 = h¹¹ - N_gen = 36 - 3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "34 = 3 × 11 + 1 = N_gen × L₅ + 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "L₅ = 11",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1496 × 1936 = 2,896,256",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "1936 = 44 × 44",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "64 × 1496 = 95,744",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "256 × 1496 = 382,976",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "docs/01_problem_record.md 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "docs/02_analysis_report.md 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "scripts/01_1496_structural_analysis.py 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "SM ~100 << 1496: 粒子譜不可能",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "66/90 << 1496: 質量矩陣不可能",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "44×34 = 1496: 張量積維度",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "O62 producer 數據存在 ⟹ 17 之外部依據可核",
+      "pass": true,
+      "detail": "o62_lambda_first_principles"
+    },
+    {
+      "tag": "star[17] = 30 (讀 producer, 非抄 docs)",
+      "pass": true,
+      "detail": "star17=30"
+    },
+    {
+      "tag": "|large_star| = 7",
+      "pass": true,
+      "detail": "[0, 6, 12, 14, 17, 30, 32]"
+    },
+    {
+      "tag": "17 之 CY₃ 索引命中 p=7/48 ≫ 0.05 ⟹ 判索引 artifact (非結構)",
+      "pass": true,
+      "detail": "p=0.1458"
+    },
+    {
+      "tag": "1496 = 88×17 屬算術恆等 (1496÷88 精確 = 17)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "tag": "17 = 34/2 = F₉/2 屬算術商, 零獨立自由度",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "dim_1496": 1496,
+  "sym_space": 2896256,
+  "channels_8x8": 95744,
+  "channels_16x16": 382976,
+  "star_17": 30,
+  "large_star": [
+    0,
+    6,
+    12,
+    14,
+    17,
+    30,
+    32
+  ],
+  "verdict_17": "index_artifact"
+}

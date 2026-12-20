@@ -1,0 +1,393 @@
+{
+  "date": "2026-12-17",
+  "scope": "四件套污染 + 更新狀態審計",
+  "water_line": 154,
+  "register": {
+    "state": "partial",
+    "verdict": "partial"
+  },
+  "pass": 76,
+  "fail": 0,
+  "gates": [
+    {
+      "name": "A1 01_problem_record.md 存在",
+      "ok": true,
+      "detail": "8125 bytes"
+    },
+    {
+      "name": "A2 01_problem_record.md UTF-8 合法 (無亂碼截斷)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A3 01_problem_record.md 無 NUL 位元組",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A4 01_problem_record.md 尾部非截斷",
+      "ok": true,
+      "detail": "末 24 bytes: b'\\xb7\\xae 10\\xc3\\x97 \\xe4\\xbf\\xae\\xe6\\xad\\xa3\\xe4\\xbe\\x86\\xe6\\xba\\x90\\n```'"
+    },
+    {
+      "name": "A5 01_problem_record.md 恰好一個 H1 (不含 code fence)",
+      "ok": true,
+      "detail": "H1=1"
+    },
+    {
+      "name": "A1 SESSION_START.md 存在",
+      "ok": true,
+      "detail": "5184 bytes"
+    },
+    {
+      "name": "A2 SESSION_START.md UTF-8 合法 (無亂碼截斷)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A3 SESSION_START.md 無 NUL 位元組",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A4 SESSION_START.md 尾部非截斷",
+      "ok": true,
+      "detail": "末 24 bytes: b'\\xb7\\xae 10\\xc3\\x97 \\xe4\\xbf\\xae\\xe6\\xad\\xa3\\xe4\\xbe\\x86\\xe6\\xba\\x90\\n```'"
+    },
+    {
+      "name": "A5 SESSION_START.md 恰好一個 H1 (不含 code fence)",
+      "ok": true,
+      "detail": "H1=1"
+    },
+    {
+      "name": "A1 final_result.md 存在",
+      "ok": true,
+      "detail": "3644 bytes"
+    },
+    {
+      "name": "A2 final_result.md UTF-8 合法 (無亂碼截斷)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A3 final_result.md 無 NUL 位元組",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A4 final_result.md 尾部非截斷",
+      "ok": true,
+      "detail": "末 24 bytes: b'\\xe5\\x9b\\x9e\\xe6\\xad\\xb8\\xe9\\xa9\\x97\\xe6\\xa9\\x9f\\xe5\\x8f\\x96\\xe4\\xbb\\xa3 MC\\xe3\\x80\\x82'"
+    },
+    {
+      "name": "A5 final_result.md 恰好一個 H1 (不含 code fence)",
+      "ok": true,
+      "detail": "H1=1"
+    },
+    {
+      "name": "A1 README.md 存在",
+      "ok": true,
+      "detail": "2623 bytes"
+    },
+    {
+      "name": "A2 README.md UTF-8 合法 (無亂碼截斷)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A3 README.md 無 NUL 位元組",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A4 README.md 尾部非截斷",
+      "ok": true,
+      "detail": "末 24 bytes: b'dcm-o-series-management`'"
+    },
+    {
+      "name": "A5 README.md 恰好一個 H1 (不含 code fence)",
+      "ok": true,
+      "detail": "H1=1"
+    },
+    {
+      "name": "A6 無 .bak/.tmp/.orig/.rej/.swp/~ 殘留物",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "A7 四件套+docs 無重複長行 (patch 重複套用指紋)",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B1 01_problem_record.md 無過期水位殘留 ['30/30', '11/11', '44/44', '130/130', '156/156', '18/18', '19/20']",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B1 SESSION_START.md 無過期水位殘留 ['30/30', '11/11', '44/44', '130/130', '156/156', '18/18', '19/20']",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B1 final_result.md 無過期水位殘留 ['30/30', '11/11', '44/44', '130/130', '156/156', '18/18', '19/20']",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B1 README.md 無過期水位殘留 ['30/30', '11/11', '44/44', '130/130', '156/156', '18/18', '19/20']",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B2 01_problem_record.md 無過期狀態詞",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B2 SESSION_START.md 無過期狀態詞",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B2 final_result.md 無過期狀態詞",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B2 README.md 無過期狀態詞",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B3 01_problem_record.md 過期分類有作廢標記護欄",
+      "ok": true,
+      "detail": "命中 ['4 TRUE blind', '11/21 (52%)']；護欄=有"
+    },
+    {
+      "name": "B3 SESSION_START.md 無過期分類判詞",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B3 final_result.md 無過期分類判詞",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B3 README.md 無過期分類判詞",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B4 01_problem_record.md 無佔位符/未填模板",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B4 SESSION_START.md 無佔位符/未填模板",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B4 final_result.md 無佔位符/未填模板",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B4 README.md 無佔位符/未填模板",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B5 01_problem_record.md 無外 pid 越界 (只提本 O 真實上下游)",
+      "ok": true,
+      "detail": "提及 9 個 pid 全在 allowlist"
+    },
+    {
+      "name": "B5 SESSION_START.md 無外 pid 越界 (只提本 O 真實上下游)",
+      "ok": true,
+      "detail": "提及 8 個 pid 全在 allowlist"
+    },
+    {
+      "name": "B5 final_result.md 無外 pid 越界 (只提本 O 真實上下游)",
+      "ok": true,
+      "detail": "提及 8 個 pid 全在 allowlist"
+    },
+    {
+      "name": "B5 README.md 無外 pid 越界 (只提本 O 真實上下游)",
+      "ok": true,
+      "detail": "提及 7 個 pid 全在 allowlist"
+    },
+    {
+      "name": "B5 docs/01_closure_record.md 無外 pid 越界 (只提本 O 真實上下游)",
+      "ok": true,
+      "detail": "提及 19 個 pid 全在 allowlist"
+    },
+    {
+      "name": "B6 final_result.md 無新舊分類並存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B6 README.md 無新舊分類並存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C1 register 讀到 O79 狀態",
+      "ok": true,
+      "detail": "state=partial verdict=partial"
+    },
+    {
+      "name": "C2 register = partial/partial 與四件套 🟡 部分閉合一致",
+      "ok": true,
+      "detail": "partial/partial"
+    },
+    {
+      "name": "C3 01_problem_record.md 狀態行為 🟡 部分閉合",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C3 SESSION_START.md 狀態行為 🟡 部分閉合",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C3 final_result.md 狀態行為 🟡 部分閉合",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C3 README.md 狀態行為 🟡 部分閉合",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C4 01_problem_record.md 水位 154/154 一致 (或該檔不載水位)",
+      "ok": true,
+      "detail": "所見 N/M: [('11', '10'), ('11', '21'), ('13', '13'), ('15', '21'), ('154', '154'), ('33', '33')]"
+    },
+    {
+      "name": "C4 SESSION_START.md 水位 154/154 一致 (或該檔不載水位)",
+      "ok": true,
+      "detail": "所見 N/M: [('05', '06'), ('13', '13'), ('15', '21'), ('154', '154'), ('33', '33'), ('4', '4')]"
+    },
+    {
+      "name": "C4 final_result.md 水位 154/154 一致 (或該檔不載水位)",
+      "ok": true,
+      "detail": "所見 N/M: [('15', '21'), ('3', '5'), ('7', '2'), ('8', '21')]"
+    },
+    {
+      "name": "C4 README.md 水位 154/154 一致 (或該檔不載水位)",
+      "ok": true,
+      "detail": "所見 N/M: [('13', '13'), ('15', '21'), ('154', '154'), ('33', '33'), ('40', '40'), ('68', '68')]"
+    },
+    {
+      "name": "C5 01_problem_record.md 載現行分類 (A3/B5/C7/D2/E1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C5 SESSION_START.md 載現行分類 (A3/B5/C7/D2/E1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C5 final_result.md 載現行分類 (A3/B5/C7/D2/E1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C5 README.md 載現行分類 (A3/B5/C7/D2/E1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C6 38% = 8/21",
+      "ok": true,
+      "detail": "38.10%"
+    },
+    {
+      "name": "C7 71% = 15/21",
+      "ok": true,
+      "detail": "71.43%"
+    },
+    {
+      "name": "C8 01_problem_record.md 載 38% 與 71%",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C8 SESSION_START.md 載 38% 與 71%",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C8 final_result.md 載 38% 與 71%",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C8 README.md 載 38% 與 71%",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C9 根檔殘留台帳含 KT1-KT5",
+      "ok": true,
+      "detail": "實見 KT['1', '2', '3', '4', '5']"
+    },
+    {
+      "name": "C10 README 殘留引用覆蓋 KT1-KT5 (非只 KT1-KT4)",
+      "ok": true,
+      "detail": "README 寫: ['KT1–', 'KT5', 'KT5']"
+    },
+    {
+      "name": "C11 final_result 零歷史 (無日期戳/⚠️更正/版本箭頭)",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "C12 final_result 有 🔴 否證段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C13 final_result 有 ⚪️ 未推導段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C14 README 入口 final_result.md 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C14 README 入口 docs/01_closure_record.md 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C14 README 入口 01_problem_record.md 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C14 README 入口 SESSION_START.md 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C14 README 入口 docs/01_problem_record.md 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C15 docs/01_problem_record.md 存在且標作廢",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

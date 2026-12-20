@@ -1,0 +1,50 @@
+{
+  "checks": [
+    {
+      "tag": "θ_site = 2π/88 = π/44",
+      "ok": true,
+      "detail": "0.0713998330361 rad"
+    },
+    {
+      "tag": "θ* = 7π/2112",
+      "ok": true,
+      "detail": "0.0104124756511 rad"
+    },
+    {
+      "tag": "θ*/θ_site = 7/48",
+      "ok": true,
+      "detail": "ratio=0.145833333333, 7/48=0.145833333333"
+    },
+    {
+      "tag": "ω_cmb = ω_ring(1-π/44)",
+      "ok": true,
+      "detail": "67.407086"
+    },
+    {
+      "tag": "Δω = ω_ring·θ_site",
+      "ok": true,
+      "detail": "5.18291"
+    },
+    {
+      "tag": "2112 = 88 × 24 = 2N_d × 2BN_gen",
+      "ok": true,
+      "detail": "88×24=2112; 88=2N_d, 24=2BN_gen"
+    },
+    {
+      "tag": "48 = B²N_gen = 4²×3",
+      "ok": true,
+      "detail": "= 16×3"
+    }
+  ],
+  "n_pass": 7,
+  "n_total": 7,
+  "theta_site_rad": 0.07139983303613166,
+  "theta_star_rad": 0.010412475651102534,
+  "ratio_theta_star_over_site": 0.14583333333333334,
+  "seven_over_48": 0.14583333333333334,
+  "omega_ring": 72.59,
+  "omega_cmb": 67.4070861199072,
+  "delta_omega": 5.182913880092798,
+  "identity_2112": "88 * 24 = 2*N_d * 2*B*N_gen",
+  "identity_48": "B^2 * N_gen = 16*3"
+}

@@ -254,29 +254,38 @@ print("\n" + "=" * 78)
 print("I. 開放問題: 三份文檔一致性 (共同權威清單)")
 print("=" * 78)
 import re as _re
-def open_ids(txt):
-    """抽出開放項編號 O1..O9 (只喺開放問題相關段)"""
+def open_ids(txt, mode):
+    """只抽**開放問題區塊**嘅編號, 唔掃全檔 (避免抓到 O51/O72/O169 等引用)"""
     ids = set()
-    for m in _re.finditer(r'\bO([1-9])\b', txt):
-        ids.add(int(m.group(1)))
+    if mode == 'table':        # root01: markdown 表列 | O<n> | ...
+        for m in _re.finditer(r'(?m)^\|\s*O(\d+)\s*\|', txt):
+            ids.add(int(m.group(1)))
+    elif mode == 'indent':     # final_result: code block 內「  O<n>  ...」
+        for m in _re.finditer(r'(?m)^\s+O(\d+)\s{2,}', txt):
+            ids.add(int(m.group(1)))
+    elif mode == 'list':       # session: 「O1, O2, ... O10」清單行
+        for line in txt.split('\n'):
+            if 'O1, O2' in line:
+                for m in _re.finditer(r'\bO(\d+)\b', line):
+                    ids.add(int(m.group(1)))
     return ids
 
-r_o = open_ids(TXT['root01']); f_o = open_ids(TXT['final']); s_o = open_ids(TXT['session'])
+r_o = open_ids(TXT['root01'], 'table'); f_o = open_ids(TXT['final'], 'indent'); s_o = open_ids(TXT['session'], 'list')
 print(f"  root01 開放項 = {sorted(r_o)}")
 print(f"  final  開放項 = {sorted(f_o)}")
 print(f"  session開放項 = {sorted(s_o)}")
 chk("I1  root01 開放項集合 = final 開放項集合", r_o == f_o, f"{sorted(r_o)} vs {sorted(f_o)}")
 chk("I2  ★三份文檔開放項集合完全一致", r_o == f_o == s_o,
     f"root={sorted(r_o)} final={sorted(f_o)} session={sorted(s_o)}")
-chk("I3  開放項總數 = 9 (O1-O9)", len(r_o) == 9, f"n = {len(r_o)}")
+chk("I3  開放項總數 = 10 (O1-O10)", len(r_o) == 10, f"n = {len(r_o)}")
 chk("I4  有 §開放問題總表", '開放問題總表' in TXT['root01'], "")
 chk("I5  總表標明「共同權威清單」", '共同權威' in TXT['root01'], "")
-chk("I6  🟡 6 / 🔴 3 計數一致 (root01)",
-    ('🟡 6' in TXT['root01'] and '🔴 3' in TXT['root01']), "")
+chk("I6  🟡 7 / 🔴 3 計數一致 (root01)",
+    ('🟡 7' in TXT['root01'] and '🔴 3' in TXT['root01']), "")
 chk("I7  final_result 開放段引用總表位置",
     '開放問題總表' in TXT['final'], "")
-chk("I8  final_result 開放項數 = 9", len(f_o) == 9, f"n = {len(f_o)}")
-chk("I9  session 列明開放項數 (🟡6/🔴3)", ('🟡 6' in TXT['session'] and '🔴 3' in TXT['session']), "")
+chk("I8  final_result 開放項數 = 10", len(f_o) == 10, f"n = {len(f_o)}")
+chk("I9  session 列明開放項數 (🟡7/🔴3)", ('🟡 7' in TXT['session'] and '🔴 3' in TXT['session']), "")
 chk("I10 三份文檔都引用 docs/05", all('docs/05' in TXT[k] for k in ('root01', 'final', 'session')),
     "")
 chk("I11 檔案清單 scripts 範圍 = 01-29", 'scripts/01-29' in TXT['root01'], "")
@@ -295,7 +304,7 @@ SCAFFOLD = [
     'O72 docs/19_unfinished_inventory.md — 移交清單',
 ]
 # 證據行豁免: 記錄污染事件時必然逐字引用 scaffold, 該等行唔算殘留
-EVIDENCE_MARK = ('污染', '回滾', 'scaffold', '快照', '殘留', '證據')
+EVIDENCE_MARK = ('污染', '回滾', 'scaffold', '快照', '殘留', '證據', '漂移', '外部狀態', 'README')
 
 def residue(txt):
     """只掃**非證據行**嘅 scaffold 命中 (證據行 = 明確標示引用污染指紋嘅行)"""

@@ -1,0 +1,30 @@
+# O78 四件套快照 20261219_011707
+# 產生: scripts/00_snapshot.sh (run_chain.sh 自動呼叫)
+# 用途: 外部回滾/誤寫時之還原點 (diff 用)
+#
+# sha256                                                            bytes  path
+44cd9cbeb24c1db671da32f196d410ba4141ba1271c270f7f27b0e8e4fdb9e4e    15617  01_problem_record.md
+c68e017820b748b074a368be33e09d124f2a89799f91e86abfc264abf760ae1c     9424  SESSION_START.md
+321ec93dad64fa517a7e150e59e70078e0da2f355060dfa4449127ebde8d1eb3     5067  final_result.md
+fea02389780450e43489956ab69fb3f46ce4b98129a7168979eed8dd1e834b7b     4000  README.md
+ba273e1733398e2d3006029e0229f8b397c3cca10a7b8936590f81607c441bee     2780  docs/01_problem_record.md
+2a3a8e9bf2a7de1dde839040dcad8be411c004211f9e9d55b6831f0bb28797b3     6448  docs/02_pure_math_reframing.md
+8416703ab3080c2d321adf61092efe531a38d01ae583a1b0d9dd332f1c15241a     5067  docs/03_interpolation_modes.md
+de1ef834fd7f324b77e8d712f7a390558b5cf603382ad350e12a9bb9843ca0e6     7230  docs/04_physical_role.md
+614fee5d3088a05db5ccdf86560eff060ee53a23beb4e5bdc3a2abc354494e9d     5245  docs/05_ssh_analogy.md
+64e7f1a1c9008e0e7eb09243de93ff1ff29a8263699b3752c1f97dc79f7950a8     7909  docs/06_verdict.md
+01241b6e2556fbd73408ed597db429cd0ab72f194a0123c19f2c9ce1dbdaf167    13095  docs/07_closure_record.md
+514f1517f8ac6b8f9e9f80c491cbae7028c576ef3cf7984f3ad96d5f6b9a92ff     6956  docs/08_residual_and_open.md
+1ed79b7656989d6759eda8578ee1e22667edb5e6cc5c04629c643fd3489dc24b     5828  scripts/01_pure_math_reframing.py
+ded09f52515f8297787bbba3cf2224e6d1e55990e1a61b65a774e7a38874d20f     4101  scripts/02_ssb_mass_term.py
+6c1464ecbde7b450c3b2f14cf29192260920d75595aee21c7448c38605039dc2     5554  scripts/03_ssh_dimerization.py
+c769d8138dd169a7d65470d69204b9267c133592287deaa5d6efdc1bb16ec0f0     4829  scripts/04_parity_observables.py
+0cd30dab27432ca17a9a3c4dc4afa135c43278f1c79b5bcfa871588ab3902259     3703  scripts/05_verification_audit.py
+15a3c77c317ed8a90641900fdc05242ff4e63f88104cdc7fb63ad9a3f85d3c2b     5604  scripts/06_nyquist_identity.py
+33561804e2cad86599e7956beb5fe80acfdffd17833a3cfc9839be47c48d865c     6220  scripts/07_cmb_parity_prediction.py
+495b7013734be99073af3e3db2688860a5cd9e44a5822e70a1db11d86bd251fa     6004  scripts/08_amplitude_phase_duality.py
+737a52634bbb43a61697549bd4f1f0771fe5c289400da1b311297be2538444f1     9181  scripts/99_final_audit.py
+6ffc4c0e0a1a0d0ca05c1c68919eec3d7485aa03b141b84090f82d324c734805    11794  scripts/l2_independent_verify.py
+469bec22e722860b7aa26fb9866193974ac0483e3b8144811d31bb446b45bfd5    17405  scripts/l3_doc_crosscheck.py
+3f53a06f1e0234f7b09e55324f54397675f292e227de9558ef7d393ef4c4e145     2312  scripts/00_snapshot.sh
+66885cd02605ad36897f92548b3333565aa8def43e2aea9946068d0ba6c13b3d     2370  scripts/run_chain.sh

@@ -1,0 +1,338 @@
+{
+  "test": "O62 L3 doc crosscheck",
+  "n_claims": 36,
+  "n_pass": 36,
+  "n_fail": 0,
+  "docs_covered": 8,
+  "docs_on_disk": 9,
+  "docs_missing_claim": [
+    "MANIFEST.md"
+  ],
+  "coverage_ok": true,
+  "results": [
+    {
+      "doc": "docs/01_lambda_first_principles_closure.md",
+      "anchor": "V_Λ = F(γ) + 44 − F₈ − B =",
+      "key": "V_Lambda_float",
+      "got": 283.082129,
+      "want": 283.08212923258026,
+      "rel_dev": 8.215998976138117e-10,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/01_lambda_first_principles_closure.md",
+      "anchor": "F(γ) = (1/6) Σ κ_ijk γ_i γ_j γ_k =",
+      "key": "F_gamma_float",
+      "got": 264.082129,
+      "want": 264.08212923258026,
+      "rel_dev": 8.807118038227857e-10,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/01_lambda_first_principles_closure.md",
+      "anchor": "誤差 =",
+      "key": "dev_VLambda_pct",
+      "got": 0.00245,
+      "want": 0.0024478416266224853,
+      "rel_dev": 0.0008817455157393957,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/01_lambda_first_principles_closure.md",
+      "anchor": "ρ 比 =",
+      "key": "rho_ratio_exp",
+      "got": 0.9931,
+      "want": 0.9930947191974209,
+      "rel_dev": 5.317521558646902e-06,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/01_lambda_first_principles_closure.md",
+      "anchor": "κ 非零 =",
+      "key": "kappa_nnz",
+      "got": 1341.0,
+      "want": 1341.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/01_lambda_first_principles_closure.md",
+      "anchor": "Σγ_odd =",
+      "key": "SumGamma_odd",
+      "got": 88.0,
+      "want": 88.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/01_lambda_first_principles_closure.md",
+      "anchor": "Σγ_even =",
+      "key": "SumGamma_even",
+      "got": 90.0,
+      "want": 90.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/01_lambda_first_principles_closure.md",
+      "anchor": "F(γ) − 264 =",
+      "key": "rem_float",
+      "got": 0.082129,
+      "want": 0.08212923258024485,
+      "rel_dev": 2.8318813843500607e-06,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/02_target1_sr_cosimplex.md",
+      "anchor": "co-simplex triples (i≤j≤k)",
+      "key": "n_cosimplex",
+      "got": 904.0,
+      "want": 904.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/02_target1_sr_cosimplex.md",
+      "anchor": "κ=0 +",
+      "key": "n_cosimplex_zero",
+      "got": 554.0,
+      "want": 554.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/02_target1_sr_cosimplex.md",
+      "anchor": "κ≠0",
+      "key": "n_cosimplex_nonzero",
+      "got": 350.0,
+      "want": 350.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/03_target2_glsm_729.md",
+      "anchor": "Σ_int(Γ) = 42 − 4 − 2 =",
+      "key": "h11",
+      "got": 36.0,
+      "want": 36.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/03_target2_glsm_729.md",
+      "anchor": "active 點 (star>0) +",
+      "key": "n_active37",
+      "got": 37.0,
+      "want": 37.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/04_target3_batyrev_45.md",
+      "anchor": "= N_d + B =",
+      "key": "Nd",
+      "got": 44.0,
+      "want": 44.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/04_target3_batyrev_45.md",
+      "anchor": "div0 (center, point 0) κ_000 =",
+      "key": "kappa_000",
+      "got": -360.0,
+      "want": -360.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/04_target3_batyrev_45.md",
+      "anchor": "(point 8) κ_888 =",
+      "key": "kappa_888",
+      "got": -232.0,
+      "want": -232.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/05_phase9_four_projects.md",
+      "anchor": "M = Δ 點數 =",
+      "key": "M_points",
+      "got": 48.0,
+      "want": 48.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/05_phase9_four_projects.md",
+      "anchor": "N = Δ* 點數 =",
+      "key": "N_points",
+      "got": 85.0,
+      "want": 85.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/06_phase10_sr_closure.md",
+      "anchor": "triples (3-ary) =",
+      "key": "sr_raw",
+      "got": 484.0,
+      "want": 484.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/06_phase10_sr_closure.md",
+      "anchor": "sage 484 raw =",
+      "key": "sr_unique",
+      "got": 475.0,
+      "want": 475.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/06_phase10_sr_closure.md",
+      "anchor": "no_edge37 (",
+      "key": "no_edge37",
+      "got": 450.0,
+      "want": 450.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/07_phase11_glsm_closure.md",
+      "anchor": "= 2(4²) + 4 =",
+      "key": "h11",
+      "got": 36.0,
+      "want": 36.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/07_phase11_glsm_closure.md",
+      "anchor": "  r = ",
+      "key": "glsm_r",
+      "got": 32.0,
+      "want": 32.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/07_phase11_glsm_closure.md",
+      "anchor": "  N = ",
+      "key": "glsm_N",
+      "got": 37.0,
+      "want": 37.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/07_phase11_glsm_closure.md",
+      "anchor": "kernel = N − rank =",
+      "key": "glsm_kernel",
+      "got": 5.0,
+      "want": 5.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/07_phase11_glsm_closure.md",
+      "anchor": "★★★ 凍結 24 = N − kernel − 2B = 37 − 5 − 8 =",
+      "key": "frozen24",
+      "got": 24.0,
+      "want": 24.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/07_phase11_glsm_closure.md",
+      "anchor": "= 10 real =",
+      "key": "glsm_vacdim",
+      "got": 5.0,
+      "want": 5.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/08_phase12_h11_first_principles.md",
+      "anchor": "= 2B + 1     =",
+      "key": "Ngen2_from_B",
+      "got": 9.0,
+      "want": 9.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/08_phase12_h11_first_principles.md",
+      "anchor": "= 2B + 3     =",
+      "key": "L5_from_B",
+      "got": 11.0,
+      "want": 11.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/08_phase12_h11_first_principles.md",
+      "anchor": "= B² + B + 1 =",
+      "key": "F8_repunit",
+      "got": 21.0,
+      "want": 21.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/08_phase12_h11_first_principles.md",
+      "anchor": "= 4 × 11 =",
+      "key": "Nd_from_B_L5",
+      "got": 44.0,
+      "want": 44.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/08_phase12_h11_first_principles.md",
+      "anchor": "h11 = N_d − 2B = 44−8",
+      "key": "h11_from_Nd_minus_2B",
+      "got": 36.0,
+      "want": 36.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "docs/08_phase12_h11_first_principles.md",
+      "anchor": "= N_d + Σγ = 44+90",
+      "key": "P_hat_rows",
+      "got": 134.0,
+      "want": 134.0,
+      "rel_dev": 0.0,
+      "status": "PASS"
+    },
+    {
+      "doc": "01_problem_record.md",
+      "anchor": "V_Λ = F(γ) + 44 − F₈ − B =",
+      "key": "V_Lambda_float",
+      "got": 283.082129,
+      "want": 283.08212923258026,
+      "rel_dev": 8.215998976138117e-10,
+      "status": "PASS"
+    },
+    {
+      "doc": "01_problem_record.md",
+      "anchor": "F(γ)=",
+      "key": "F_gamma_float",
+      "got": 264.0821292326,
+      "want": 264.08212923258026,
+      "rel_dev": 7.469140907800177e-14,
+      "status": "PASS"
+    },
+    {
+      "doc": "SESSION_START.md",
+      "anchor": "V_Λ = F(γ) + 44 − F₈ − B =",
+      "key": "V_Lambda_float",
+      "got": 283.082129,
+      "want": 283.08212923258026,
+      "rel_dev": 8.215998976138117e-10,
+      "status": "PASS"
+    }
+  ]
+}

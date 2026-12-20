@@ -103,7 +103,11 @@ print("=" * 78)
 scripts = sorted(glob.glob('scripts/*.py'))
 chk('D4', f'★ scripts 數 = 27（01-20 + 21 S(m) + 22 Λ + 23 X/Y B−L + 24 channel + 25 Layer-2b + 26 Layer-2c + 27 漂移掃描）', len(scripts) == 27,
     f'實際 {[os.path.basename(s) for s in scripts]}')
-chk('D5', '★ docs 數 = 25（01-25）', len(glob.glob('docs/*.md')) == 25)
+_docs_all = sorted(glob.glob('docs/*.md'))
+_docs_dep = [d for d in _docs_all if '作廢' in open(d, encoding='utf-8').read()[:400]]
+chk('D5', f'★ docs 推導檔 = 25（01-25；另 {len(_docs_dep)} 作廢 placeholder 不計）',
+    len(_docs_all) - len(_docs_dep) == 25,
+    f'實際全部 {len(_docs_all)} 份，其中作廢 {[os.path.basename(d) for d in _docs_dep]}')
 # logs 正典
 logs = sorted(glob.glob('logs/*.out'))
 chk('D6', '★ logs/ 有正典 log（每 script 一支 .out）', len(logs) >= len(scripts),

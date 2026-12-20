@@ -1,0 +1,50 @@
+/home/wsl/.local/lib/python3.13/site-packages/cytools/config.py:151: UserWarning: 
+**************************************************************
+Warning: You have enabled experimental features of CYTools.
+Some of these features may be broken or not fully tested,
+and they may undergo significant changes in future versions.
+**************************************************************
+
+  warnings.warn(
+========================================================================
+O62 九期 43: SR face-based
+========================================================================
+[1] faces: 1D=216, 2D=468, 3D=432
+
+[2] 冇共同 edge (1D face) pairs: 912
+  sage ∩ 1D: 450
+  sage − 1D: 25
+  1D − sage: 462
+
+[3] anomaly vs 1D: 25
+  (1,3): 有共同 edge? True
+  (1,6): 有共同 edge? True
+  (1,17): 有共同 edge? True
+  (2,6): 有共同 edge? True
+  (3,8): 有共同 edge? True
+  (6,15): 有共同 edge? True
+  (6,16): 有共同 edge? True
+  (6,17): 有共同 edge? True
+  (6,18): 有共同 edge? True
+  (6,19): 有共同 edge? True
+
+[4] cytools 計 faces
+  cytools 1D faces: 216
+  cytools 冇共同 edge pairs: 912
+  sage ∩ cyt: 450
+  sage − cyt: 25
+  cyt − sage: 462
+
+========================================================================
+九期 43 總結:
+========================================================================
+
+  1D face 定義: 912 pairs
+  sage 484 = ?
+  cytools 1D: 912
+
+  目標: 搵出 sage 484 嘅精確定義
+
+
+Passed: 0, Failed: 0
+🎉 九期 43 完成!

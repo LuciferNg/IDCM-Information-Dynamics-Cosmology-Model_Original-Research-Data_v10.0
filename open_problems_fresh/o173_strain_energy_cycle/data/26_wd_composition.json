@@ -1,0 +1,42 @@
+{
+  "n_pass": 5,
+  "n_fail": 0,
+  "n_total": 5,
+  "N_sample": 44583,
+  "peak_bp_rp": 1.4,
+  "purity_45pct_retracted": true,
+  "n_blue_cut": 7696,
+  "n_wd_lower_pc3": 0.0018372846630528399,
+  "cool_fraction_assumed": 0.4,
+  "sensitivity": [
+    {
+      "f_cool": 0.3,
+      "n_wd": 0.006124282210176133,
+      "ratio_holberg": 1.2758921271200279
+    },
+    {
+      "f_cool": 0.35,
+      "n_wd": 0.005249384751579543,
+      "ratio_holberg": 1.0936218232457382
+    },
+    {
+      "f_cool": 0.4,
+      "n_wd": 0.0045932116576321,
+      "ratio_holberg": 0.9569190953400208
+    },
+    {
+      "f_cool": 0.45,
+      "n_wd": 0.004082854806784089,
+      "ratio_holberg": 0.8505947514133518
+    },
+    {
+      "f_cool": 0.5,
+      "n_wd": 0.0036745693261056797,
+      "ratio_holberg": 0.7655352762720167
+    }
+  ],
+  "n_wd_est_pc3": 0.0045932116576321,
+  "ratio_vs_holberg": 0.9569190953400208,
+  "f_wd_local": 0.06889817486448149,
+  "rederived": false
+}
