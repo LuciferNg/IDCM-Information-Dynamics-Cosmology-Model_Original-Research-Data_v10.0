@@ -200,3 +200,23 @@ m_n = M₀ · ω_n · C_b = M₀ · √γ_n · 1 = M₀ · 2sin(πn/88), n = 1..
 - ❌ 唔做費米子質量映射層 (屬 O206; 已於 O206 docs/12 收尾)
 - ❌ 唔做 SM 電弱對稱破缺鏈 (屬 O85)
 - ❌ 唔改任何上游檔案
+
+---
+
+## 遷移註記（2026-12-21, AUDIT）
+
+以下一次性跨記錄工具已移出 `scripts/`（避免每次執行污染他人四件套），並加雙旗標硬閘：
+無 `--apply --i-know-this-writes-other-records` 時 **exit 1、零寫入**。
+
+- `o207_boson_mass_tower/scripts/12_cross_o_handover.py`
+  → `o207_boson_mass_tower/data/oneoff/12_cross_o_handover.py`（加 `--apply --i-know-this-writes-other-records` 硬閘）
+- `o207_boson_mass_tower/scripts/14_remediate_duplicate_appends.py`
+  → `o207_boson_mass_tower/data/oneoff/14_remediate_duplicate_appends.py`（加 `--apply --i-know-this-writes-other-records` 硬閘）
+- `o207_boson_mass_tower/scripts/15_remediate_dedup_v2.py`
+  → `o207_boson_mass_tower/data/oneoff/15_remediate_dedup_v2.py`（加 `--apply --i-know-this-writes-other-records` 硬閘）
+- `o207_boson_mass_tower/scripts/16_remediate_final.py`
+  → `o207_boson_mass_tower/data/oneoff/16_remediate_final.py`（加 `--apply --i-know-this-writes-other-records` 硬閘）
+- `o207_boson_mass_tower/scripts/18_final_dedup.py`
+  → `o207_boson_mass_tower/data/oneoff/18_final_dedup.py`（加 `--apply --i-know-this-writes-other-records` 硬閘）
+
+> 移出原因與完整清單見 `problem_register` 2026-12-21 事件；本節只記錄路徑變更。

@@ -180,3 +180,23 @@ D. 已判定負面/關閉 (3) 巧合 4²+5²+7²=90 🔴 / B2 結構式 🔴 / 8
 ## 驗證標準
 - v_EW 有結構來源，或 O85 確認「SM 電弱標度係外部錨」屬框架邊界
 ```
+
+---
+
+## 遷移註記（2026-12-21, AUDIT）
+
+以下一次性跨記錄工具已移出 `scripts/`（避免每次執行污染他人四件套），並加雙旗標硬閘：
+無 `--apply --i-know-this-writes-other-records` 時 **exit 1、零寫入**。
+
+- `o207_boson_mass_tower/scripts/12_cross_o_handover.py`
+  → `o207_boson_mass_tower/data/oneoff/12_cross_o_handover.py`（加 `--apply --i-know-this-writes-other-records` 硬閘）
+- `o207_boson_mass_tower/scripts/14_remediate_duplicate_appends.py`
+  → `o207_boson_mass_tower/data/oneoff/14_remediate_duplicate_appends.py`（加 `--apply --i-know-this-writes-other-records` 硬閘）
+- `o207_boson_mass_tower/scripts/15_remediate_dedup_v2.py`
+  → `o207_boson_mass_tower/data/oneoff/15_remediate_dedup_v2.py`（加 `--apply --i-know-this-writes-other-records` 硬閘）
+- `o207_boson_mass_tower/scripts/16_remediate_final.py`
+  → `o207_boson_mass_tower/data/oneoff/16_remediate_final.py`（加 `--apply --i-know-this-writes-other-records` 硬閘）
+- `o207_boson_mass_tower/scripts/18_final_dedup.py`
+  → `o207_boson_mass_tower/data/oneoff/18_final_dedup.py`（加 `--apply --i-know-this-writes-other-records` 硬閘）
+
+> 移出原因與完整清單見 `problem_register` 2026-12-21 事件；本節只記錄路徑變更。

@@ -267,3 +267,15 @@ o98_lcdm_ionization_deviation/
 *O98 verdict — 2026-08-28*
 *判決: 模型幾何差異 🟢 / τ 閉合不變 🟢 / π/144 弱候選 🟡*
 *延伸: 3/3 已閉合 (O104, O105, O106) — 無剩餘延伸問題*
+
+---
+
+## 遷移註記（2026-12-21, AUDIT）
+
+以下一次性跨記錄工具已移出 `scripts/`（避免每次執行污染他人四件套），並加雙旗標硬閘：
+無 `--apply --i-know-this-writes-other-records` 時 **exit 1、零寫入**。
+
+- `scripts/batch_create_o95_o98.py`
+  → `data/oneoff/batch_create_o95_o98.py`（加 `--apply --i-know-this-writes-other-records` 硬閘）
+
+> 移出原因與完整清單見 `problem_register` 2026-12-21 事件；本節只記錄路徑變更。

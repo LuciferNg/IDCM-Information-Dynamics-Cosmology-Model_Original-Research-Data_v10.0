@@ -405,3 +405,15 @@ final_result 數值: **41/41 PASS**。核對器自檢捉到 scripts/23 v1 自己
 | 開題原文零污染 | ✅ git 逐字 |
 | 🔴 殘 (f 指數形式 / m 揀 5/6/7) | 維持, 需新數據 |
 | 新增 | `scripts/22–23` (**55/55 PASS**), `docs/16–17` |
+
+---
+
+## 遷移註記（2026-12-21, AUDIT）
+
+以下一次性跨記錄工具已移出 `scripts/`（避免每次執行污染他人四件套），並加雙旗標硬閘：
+無 `--apply --i-know-this-writes-other-records` 時 **exit 1、零寫入**。
+
+- `o169_da_spectral_first_principles/scripts/11_session_start_slim.py`
+  → `o169_da_spectral_first_principles/data/oneoff/11_session_start_slim.py`（加 `--apply --i-know-this-writes-other-records` 硬閘）
+
+> 移出原因與完整清單見 `problem_register` 2026-12-21 事件；本節只記錄路徑變更。
