@@ -1,0 +1,4709 @@
+{
+ "version": "v10.0",
+ "mode": "records",
+ "content_hash": "f7c3b6b73ac8b0ebbf62fd9e8a0ad5726df5c384f5a005c4fad5f6c33c8cfa96",
+ "counts": {
+  "nodes": 13315,
+  "edges": 30082,
+  "nodes_by_type": {
+   "data": 4012,
+   "doc": 3815,
+   "record": 283,
+   "script": 5205
+  },
+  "edges_by_type": {
+   "contains": 13032,
+   "derives": 74,
+   "handoff": 419,
+   "refs_doc": 10133,
+   "refs_script": 6424
+  },
+  "docs_without_inbound_ref": 1218,
+  "broken_ref_targets": 286,
+  "records_by_state": {
+   "closed": 126,
+   "merged": 1,
+   "open": 67,
+   "partial": 69,
+   "registered": 18,
+   "retracted": 2
+  },
+  "records_by_verdict": {
+   "closed": 129,
+   "falsified": 2,
+   "negative": 1,
+   "partial": 70,
+   "—": 81
+  }
+ },
+ "records": {
+  "P10": {
+   "docs": 14,
+   "scripts": 10,
+   "files": 24,
+   "status": "⚪ open",
+   "events": 6,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P10",
+   "last_kind": "alias"
+  },
+  "P11": {
+   "docs": 35,
+   "scripts": 32,
+   "files": 91,
+   "status": "⚪ open",
+   "events": 23,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P11",
+   "last_kind": "handed_off"
+  },
+  "P12": {
+   "docs": 12,
+   "scripts": 32,
+   "files": 74,
+   "status": "⚪ open",
+   "events": 25,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P12",
+   "last_kind": "note"
+  },
+  "P13": {
+   "docs": 4,
+   "scripts": 12,
+   "files": 28,
+   "status": "🟡 partial/partial",
+   "events": 5,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "P13",
+   "last_kind": "alias"
+  },
+  "P14": {
+   "docs": 43,
+   "scripts": 76,
+   "files": 176,
+   "status": "🟡 partial/partial",
+   "events": 20,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "P14",
+   "last_kind": "note"
+  },
+  "P15": {
+   "docs": 14,
+   "scripts": 36,
+   "files": 68,
+   "status": "⚪ open",
+   "events": 4,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P15",
+   "last_kind": "alias"
+  },
+  "P16": {
+   "docs": 2,
+   "scripts": 0,
+   "files": 2,
+   "status": "registered",
+   "events": 3,
+   "rl_state": "registered",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P16",
+   "last_kind": "handed_off"
+  },
+  "P17": {
+   "docs": 2,
+   "scripts": 0,
+   "files": 2,
+   "status": "registered",
+   "events": 3,
+   "rl_state": "registered",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P17",
+   "last_kind": "handed_off"
+  },
+  "P18": {
+   "docs": 2,
+   "scripts": 0,
+   "files": 2,
+   "status": "registered",
+   "events": 2,
+   "rl_state": "registered",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P18",
+   "last_kind": "handed_off"
+  },
+  "P19": {
+   "docs": 2,
+   "scripts": 0,
+   "files": 2,
+   "status": "registered",
+   "events": 3,
+   "rl_state": "registered",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P19",
+   "last_kind": "handed_off"
+  },
+  "P1": {
+   "docs": 17,
+   "scripts": 12,
+   "files": 33,
+   "status": "🟡 partial/partial",
+   "events": 15,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "P1",
+   "last_kind": "note"
+  },
+  "P20": {
+   "docs": 2,
+   "scripts": 0,
+   "files": 2,
+   "status": "registered",
+   "events": 2,
+   "rl_state": "registered",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P20",
+   "last_kind": "handed_off"
+  },
+  "P2": {
+   "docs": 21,
+   "scripts": 146,
+   "files": 190,
+   "status": "🟡 partial/partial",
+   "events": 9,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "P2",
+   "last_kind": "note"
+  },
+  "P3": {
+   "docs": 19,
+   "scripts": 31,
+   "files": 50,
+   "status": "🟢 closed/closed",
+   "events": 15,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "manual",
+   "rl_owner": "P3",
+   "last_kind": "note"
+  },
+  "P4": {
+   "docs": 64,
+   "scripts": 104,
+   "files": 262,
+   "status": "🟡 partial/partial",
+   "events": 87,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "P4",
+   "last_kind": "note"
+  },
+  "P5": {
+   "docs": 11,
+   "scripts": 19,
+   "files": 44,
+   "status": "⚪ open",
+   "events": 7,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P5",
+   "last_kind": "note"
+  },
+  "P6": {
+   "docs": 22,
+   "scripts": 16,
+   "files": 39,
+   "status": "🟡 partial/partial",
+   "events": 25,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "P6",
+   "last_kind": "note"
+  },
+  "P7": {
+   "docs": 8,
+   "scripts": 15,
+   "files": 38,
+   "status": "⚪ open",
+   "events": 3,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P7",
+   "last_kind": "alias"
+  },
+  "P8": {
+   "docs": 8,
+   "scripts": 2,
+   "files": 10,
+   "status": "⚪ open",
+   "events": 4,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P8",
+   "last_kind": "alias"
+  },
+  "P9": {
+   "docs": 105,
+   "scripts": 154,
+   "files": 343,
+   "status": "⚪ open",
+   "events": 101,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P9",
+   "last_kind": "alias"
+  },
+  "O100": {
+   "docs": 11,
+   "scripts": 14,
+   "files": 83,
+   "status": "🟢 closed/closed",
+   "events": 1,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O101": {
+   "docs": 6,
+   "scripts": 4,
+   "files": 10,
+   "status": "🟢 closed/closed",
+   "events": 1,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O102": {
+   "docs": 3,
+   "scripts": 8,
+   "files": 19,
+   "status": "⚪ open",
+   "events": 1,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O103": {
+   "docs": 4,
+   "scripts": 1,
+   "files": 5,
+   "status": "🟢 closed/closed",
+   "events": 1,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O104": {
+   "docs": 3,
+   "scripts": 2,
+   "files": 5,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O105": {
+   "docs": 3,
+   "scripts": 2,
+   "files": 5,
+   "status": "⚪ open",
+   "events": 1,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O106": {
+   "docs": 3,
+   "scripts": 1,
+   "files": 4,
+   "status": "🟢 closed/closed",
+   "events": 1,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "session_start",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O107": {
+   "docs": 8,
+   "scripts": 7,
+   "files": 21,
+   "status": "🔴 closed/falsified",
+   "events": 15,
+   "rl_state": "closed",
+   "rl_verdict": "falsified",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O108": {
+   "docs": 6,
+   "scripts": 14,
+   "files": 27,
+   "status": "⚪ open",
+   "events": 1,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O109": {
+   "docs": 4,
+   "scripts": 4,
+   "files": 11,
+   "status": "⚪ open",
+   "events": 1,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O10": {
+   "docs": 9,
+   "scripts": 77,
+   "files": 97,
+   "status": "🟢 closed/closed",
+   "events": 3,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O110": {
+   "docs": 4,
+   "scripts": 0,
+   "files": 4,
+   "status": "🟡 partial/partial",
+   "events": 3,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O111": {
+   "docs": 3,
+   "scripts": 14,
+   "files": 25,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O112": {
+   "docs": 2,
+   "scripts": 0,
+   "files": 2,
+   "status": "🟢 closed/closed",
+   "events": 1,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O113": {
+   "docs": 2,
+   "scripts": 0,
+   "files": 2,
+   "status": "🟢 closed/closed",
+   "events": 1,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O114": {
+   "docs": 2,
+   "scripts": 7,
+   "files": 17,
+   "status": "🟢 closed/closed",
+   "events": 1,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O115": {
+   "docs": 5,
+   "scripts": 0,
+   "files": 5,
+   "status": "🟡 partial/partial",
+   "events": 1,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O116": {
+   "docs": 6,
+   "scripts": 1,
+   "files": 8,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O117": {
+   "docs": 9,
+   "scripts": 14,
+   "files": 35,
+   "status": "⚪ open",
+   "events": 1,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O118": {
+   "docs": 6,
+   "scripts": 2,
+   "files": 10,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O119": {
+   "docs": 9,
+   "scripts": 19,
+   "files": 49,
+   "status": "🟡 partial/partial",
+   "events": 3,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O11": {
+   "docs": 5,
+   "scripts": 10,
+   "files": 15,
+   "status": "🟢 closed/closed",
+   "events": 4,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O120": {
+   "docs": 10,
+   "scripts": 8,
+   "files": 19,
+   "status": "🔴 closed/negative",
+   "events": 13,
+   "rl_state": "closed",
+   "rl_verdict": "negative",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O121": {
+   "docs": 25,
+   "scripts": 20,
+   "files": 65,
+   "status": "⚪ open/closed",
+   "events": 7,
+   "rl_state": "open",
+   "rl_verdict": "closed",
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O122": {
+   "docs": 6,
+   "scripts": 3,
+   "files": 12,
+   "status": "🟢 closed/closed",
+   "events": 1,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "session_start",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O123": {
+   "docs": 7,
+   "scripts": 6,
+   "files": 13,
+   "status": "🟡 partial/partial",
+   "events": 2,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O124": {
+   "docs": 13,
+   "scripts": 19,
+   "files": 52,
+   "status": "🟡 partial/partial",
+   "events": 32,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O125": {
+   "docs": 9,
+   "scripts": 6,
+   "files": 26,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O126": {
+   "docs": 7,
+   "scripts": 12,
+   "files": 31,
+   "status": "🟢 closed/closed",
+   "events": 4,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O127": {
+   "docs": 8,
+   "scripts": 5,
+   "files": 22,
+   "status": "🟢 closed/closed",
+   "events": 1,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "session_start",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O128": {
+   "docs": 7,
+   "scripts": 4,
+   "files": 11,
+   "status": "🟢 closed/closed",
+   "events": 3,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "session_start",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O129": {
+   "docs": 4,
+   "scripts": 2,
+   "files": 11,
+   "status": "🟡 partial/partial",
+   "events": 3,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "session_start",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O12": {
+   "docs": 5,
+   "scripts": 3,
+   "files": 8,
+   "status": "🟡 partial/partial",
+   "events": 3,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O130": {
+   "docs": 8,
+   "scripts": 9,
+   "files": 56,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "session_start",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O131": {
+   "docs": 7,
+   "scripts": 4,
+   "files": 23,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "session_start",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O132": {
+   "docs": 7,
+   "scripts": 5,
+   "files": 23,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "session_start",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O133": {
+   "docs": 8,
+   "scripts": 5,
+   "files": 19,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O134": {
+   "docs": 7,
+   "scripts": 7,
+   "files": 28,
+   "status": "🟢 closed/closed",
+   "events": 7,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "session_start",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O135": {
+   "docs": 4,
+   "scripts": 3,
+   "files": 10,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O136": {
+   "docs": 45,
+   "scripts": 77,
+   "files": 198,
+   "status": "🟡 partial/partial",
+   "events": 7,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O137": {
+   "docs": 46,
+   "scripts": 89,
+   "files": 366,
+   "status": "⚪ open/closed",
+   "events": 48,
+   "rl_state": "open",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O138": {
+   "docs": 5,
+   "scripts": 13,
+   "files": 18,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "session_start",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O139": {
+   "docs": 14,
+   "scripts": 14,
+   "files": 28,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O13": {
+   "docs": 6,
+   "scripts": 2,
+   "files": 8,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O140": {
+   "docs": 24,
+   "scripts": 20,
+   "files": 59,
+   "status": "🟡 partial/partial",
+   "events": 44,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O141": {
+   "docs": 2,
+   "scripts": 2,
+   "files": 5,
+   "status": "🟡 partial/partial",
+   "events": 2,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O142": {
+   "docs": 43,
+   "scripts": 51,
+   "files": 107,
+   "status": "🟡 partial/partial",
+   "events": 42,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O143": {
+   "docs": 16,
+   "scripts": 43,
+   "files": 99,
+   "status": "🟢 closed/closed",
+   "events": 5,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O144": {
+   "docs": 41,
+   "scripts": 47,
+   "files": 137,
+   "status": "🟡 partial/partial",
+   "events": 51,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O145": {
+   "docs": 12,
+   "scripts": 10,
+   "files": 22,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O146": {
+   "docs": 5,
+   "scripts": 9,
+   "files": 20,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O147": {
+   "docs": 17,
+   "scripts": 16,
+   "files": 33,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O148": {
+   "docs": 21,
+   "scripts": 19,
+   "files": 40,
+   "status": "🟢 closed/closed",
+   "events": 11,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O149": {
+   "docs": 7,
+   "scripts": 19,
+   "files": 63,
+   "status": "🟡 partial/partial",
+   "events": 13,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O14": {
+   "docs": 5,
+   "scripts": 4,
+   "files": 9,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O150": {
+   "docs": 12,
+   "scripts": 14,
+   "files": 40,
+   "status": "🟡 partial/partial",
+   "events": 2,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O151": {
+   "docs": 30,
+   "scripts": 30,
+   "files": 60,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O152": {
+   "docs": 6,
+   "scripts": 7,
+   "files": 21,
+   "status": "🟡 partial/partial",
+   "events": 2,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O153": {
+   "docs": 13,
+   "scripts": 10,
+   "files": 23,
+   "status": "🟡 partial/partial",
+   "events": 2,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O154": {
+   "docs": 8,
+   "scripts": 6,
+   "files": 18,
+   "status": "🟡 partial/partial",
+   "events": 2,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O155": {
+   "docs": 32,
+   "scripts": 34,
+   "files": 66,
+   "status": "🟡 partial/partial",
+   "events": 2,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O156": {
+   "docs": 13,
+   "scripts": 12,
+   "files": 25,
+   "status": "🟡 partial/partial",
+   "events": 2,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O157": {
+   "docs": 6,
+   "scripts": 4,
+   "files": 10,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O158": {
+   "docs": 29,
+   "scripts": 37,
+   "files": 66,
+   "status": "🟡 partial/partial",
+   "events": 4,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O159": {
+   "docs": 13,
+   "scripts": 8,
+   "files": 25,
+   "status": "🟢 closed/closed",
+   "events": 3,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O15": {
+   "docs": 4,
+   "scripts": 9,
+   "files": 13,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O160": {
+   "docs": 37,
+   "scripts": 36,
+   "files": 82,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O161": {
+   "docs": 6,
+   "scripts": 4,
+   "files": 10,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O162": {
+   "docs": 11,
+   "scripts": 9,
+   "files": 20,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O163": {
+   "docs": 45,
+   "scripts": 41,
+   "files": 93,
+   "status": "🟢 closed/closed",
+   "events": 61,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O164": {
+   "docs": 8,
+   "scripts": 4,
+   "files": 12,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O165": {
+   "docs": 8,
+   "scripts": 6,
+   "files": 14,
+   "status": "Wℓ",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O166": {
+   "docs": 11,
+   "scripts": 10,
+   "files": 26,
+   "status": "📄 registered",
+   "events": 3,
+   "rl_state": "registered",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O167": {
+   "docs": 13,
+   "scripts": 20,
+   "files": 33,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O168": {
+   "docs": 33,
+   "scripts": 34,
+   "files": 77,
+   "status": "🟡 partial/partial",
+   "events": 11,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "progress"
+  },
+  "O169": {
+   "docs": 20,
+   "scripts": 23,
+   "files": 44,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O16": {
+   "docs": 11,
+   "scripts": 8,
+   "files": 22,
+   "status": "🟡 partial/partial",
+   "events": 11,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "progress"
+  },
+  "O170": {
+   "docs": 20,
+   "scripts": 22,
+   "files": 42,
+   "status": "📄 registered",
+   "events": 4,
+   "rl_state": "registered",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O171": {
+   "docs": 43,
+   "scripts": 65,
+   "files": 117,
+   "status": "🟢 closed/closed",
+   "events": 12,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O172": {
+   "docs": 4,
+   "scripts": 5,
+   "files": 14,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O173": {
+   "docs": 34,
+   "scripts": 30,
+   "files": 92,
+   "status": "⚪ open/closed",
+   "events": 18,
+   "rl_state": "open",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O174": {
+   "docs": 28,
+   "scripts": 28,
+   "files": 59,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O175": {
+   "docs": 21,
+   "scripts": 21,
+   "files": 51,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O176": {
+   "docs": 17,
+   "scripts": 14,
+   "files": 32,
+   "status": "🟢 closed/closed",
+   "events": 3,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "session_start",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O177": {
+   "docs": 6,
+   "scripts": 4,
+   "files": 10,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O179": {
+   "docs": 13,
+   "scripts": 13,
+   "files": 39,
+   "status": "⚪ open/closed",
+   "events": 9,
+   "rl_state": "open",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "progress"
+  },
+  "O17": {
+   "docs": 5,
+   "scripts": 2,
+   "files": 7,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O180": {
+   "docs": 8,
+   "scripts": 2,
+   "files": 10,
+   "status": "⚪ open",
+   "events": 3,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O181": {
+   "docs": 4,
+   "scripts": 2,
+   "files": 6,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O182": {
+   "docs": 14,
+   "scripts": 31,
+   "files": 76,
+   "status": "🟢 closed/closed",
+   "events": 6,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O183": {
+   "docs": 3,
+   "scripts": 3,
+   "files": 6,
+   "status": "🟡 partial/partial",
+   "events": 3,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O184": {
+   "docs": 5,
+   "scripts": 9,
+   "files": 18,
+   "status": "🟢 closed/closed",
+   "events": 6,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "manual",
+   "rl_owner": "O184",
+   "last_kind": "conclusion"
+  },
+  "O185": {
+   "docs": 12,
+   "scripts": 10,
+   "files": 22,
+   "status": "🟢 closed/closed",
+   "events": 13,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "manual",
+   "rl_owner": "O185",
+   "last_kind": "closed"
+  },
+  "O186": {
+   "docs": 13,
+   "scripts": 8,
+   "files": 33,
+   "status": "🟢 closed/closed",
+   "events": 14,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "manual",
+   "rl_owner": "O186",
+   "last_kind": "note"
+  },
+  "O187": {
+   "docs": 7,
+   "scripts": 5,
+   "files": 16,
+   "status": "⚪ open",
+   "events": 12,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "O187",
+   "last_kind": "note"
+  },
+  "O188": {
+   "docs": 30,
+   "scripts": 28,
+   "files": 88,
+   "status": "🟡 partial/partial",
+   "events": 51,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O188",
+   "last_kind": "conclusion"
+  },
+  "O189": {
+   "docs": 12,
+   "scripts": 10,
+   "files": 32,
+   "status": "🟡 partial/partial",
+   "events": 14,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O189",
+   "last_kind": "conclusion"
+  },
+  "O18": {
+   "docs": 5,
+   "scripts": 2,
+   "files": 9,
+   "status": "⚪ open",
+   "events": 3,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O190": {
+   "docs": 11,
+   "scripts": 7,
+   "files": 24,
+   "status": "🟢 closed/closed",
+   "events": 4,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O191": {
+   "docs": 5,
+   "scripts": 4,
+   "files": 9,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O192": {
+   "docs": 8,
+   "scripts": 7,
+   "files": 15,
+   "status": "m=4..12} = {6,10,17,28,46,75,…",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O193": {
+   "docs": 7,
+   "scripts": 5,
+   "files": 12,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O194": {
+   "docs": 5,
+   "scripts": 2,
+   "files": 7,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O195": {
+   "docs": 5,
+   "scripts": 14,
+   "files": 19,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O196": {
+   "docs": 8,
+   "scripts": 28,
+   "files": 36,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O197": {
+   "docs": 28,
+   "scripts": 33,
+   "files": 64,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O199": {
+   "docs": 6,
+   "scripts": 7,
+   "files": 19,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O19": {
+   "docs": 5,
+   "scripts": 10,
+   "files": 24,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O1": {
+   "docs": 9,
+   "scripts": 23,
+   "files": 42,
+   "status": "🔗 merged",
+   "events": 3,
+   "rl_state": "merged",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O200": {
+   "docs": 7,
+   "scripts": 6,
+   "files": 19,
+   "status": "🟡 partial/partial",
+   "events": 2,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O201": {
+   "docs": 36,
+   "scripts": 37,
+   "files": 105,
+   "status": "🟢 closed/closed",
+   "events": 16,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O202": {
+   "docs": 9,
+   "scripts": 5,
+   "files": 21,
+   "status": "🟡 partial/partial",
+   "events": 3,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O203": {
+   "docs": 23,
+   "scripts": 19,
+   "files": 42,
+   "status": "🟢 closed/closed",
+   "events": 14,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O204": {
+   "docs": 18,
+   "scripts": 25,
+   "files": 56,
+   "status": "🟢 closed/closed",
+   "events": 3,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O206": {
+   "docs": 47,
+   "scripts": 37,
+   "files": 147,
+   "status": "⚪ open/partial",
+   "events": 42,
+   "rl_state": "open",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O207": {
+   "docs": 16,
+   "scripts": 18,
+   "files": 41,
+   "status": "🟢 closed/closed",
+   "events": 8,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O208": {
+   "docs": 18,
+   "scripts": 3,
+   "files": 23,
+   "status": "🟢 closed/closed",
+   "events": 4,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O209": {
+   "docs": 23,
+   "scripts": 20,
+   "files": 61,
+   "status": "🟡 partial/partial",
+   "events": 33,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O20": {
+   "docs": 5,
+   "scripts": 9,
+   "files": 22,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O210": {
+   "docs": 17,
+   "scripts": 13,
+   "files": 38,
+   "status": "🟢 closed/closed",
+   "events": 13,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O211": {
+   "docs": 8,
+   "scripts": 4,
+   "files": 16,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O212": {
+   "docs": 7,
+   "scripts": 3,
+   "files": 10,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O213": {
+   "docs": 19,
+   "scripts": 19,
+   "files": 57,
+   "status": "🟢 closed/closed",
+   "events": 24,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O214": {
+   "docs": 11,
+   "scripts": 15,
+   "files": 48,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O215": {
+   "docs": 8,
+   "scripts": 5,
+   "files": 16,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O216": {
+   "docs": 9,
+   "scripts": 5,
+   "files": 14,
+   "status": "🟢 closed/closed",
+   "events": 7,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O217": {
+   "docs": 4,
+   "scripts": 3,
+   "files": 12,
+   "status": "🟢 closed/closed",
+   "events": 3,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O218": {
+   "docs": 12,
+   "scripts": 7,
+   "files": 25,
+   "status": "⚪ open",
+   "events": 10,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O219": {
+   "docs": 7,
+   "scripts": 3,
+   "files": 17,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O21": {
+   "docs": 4,
+   "scripts": 6,
+   "files": 19,
+   "status": "🟡 partial/partial",
+   "events": 2,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O220": {
+   "docs": 28,
+   "scripts": 23,
+   "files": 97,
+   "status": "⚪ open",
+   "events": 29,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O221": {
+   "docs": 42,
+   "scripts": 42,
+   "files": 145,
+   "status": "🟡 partial/partial",
+   "events": 52,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O222": {
+   "docs": 110,
+   "scripts": 158,
+   "files": 491,
+   "status": "🟡 partial/partial",
+   "events": 50,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O223": {
+   "docs": 9,
+   "scripts": 14,
+   "files": 39,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O224": {
+   "docs": 13,
+   "scripts": 38,
+   "files": 113,
+   "status": "🟡 partial/partial",
+   "events": 15,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O224",
+   "last_kind": "conclusion"
+  },
+  "O225": {
+   "docs": 76,
+   "scripts": 121,
+   "files": 326,
+   "status": "🟡 partial/partial",
+   "events": 23,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O225",
+   "last_kind": "handed_off"
+  },
+  "O226": {
+   "docs": 23,
+   "scripts": 19,
+   "files": 55,
+   "status": "🟡 partial/partial",
+   "events": 9,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O226",
+   "last_kind": "note"
+  },
+  "O227": {
+   "docs": 5,
+   "scripts": 4,
+   "files": 14,
+   "status": "🟡 partial/partial",
+   "events": 9,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O227",
+   "last_kind": "conclusion"
+  },
+  "O228": {
+   "docs": 31,
+   "scripts": 27,
+   "files": 83,
+   "status": "🟡 partial/partial",
+   "events": 26,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O228",
+   "last_kind": "conclusion"
+  },
+  "O229": {
+   "docs": 37,
+   "scripts": 29,
+   "files": 102,
+   "status": "🟢 closed/closed",
+   "events": 29,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "manual",
+   "rl_owner": "O229",
+   "last_kind": "note"
+  },
+  "O22": {
+   "docs": 4,
+   "scripts": 4,
+   "files": 10,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O230": {
+   "docs": 4,
+   "scripts": 1,
+   "files": 7,
+   "status": "🟡 partial/partial",
+   "events": 3,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O230",
+   "last_kind": "conclusion"
+  },
+  "O231": {
+   "docs": 10,
+   "scripts": 8,
+   "files": 18,
+   "status": "🟡 partial/partial",
+   "events": 2,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O231",
+   "last_kind": "progress"
+  },
+  "O232": {
+   "docs": 11,
+   "scripts": 15,
+   "files": 47,
+   "status": "🟢 closed/closed",
+   "events": 24,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "manual",
+   "rl_owner": "O232",
+   "last_kind": "note"
+  },
+  "O233": {
+   "docs": 24,
+   "scripts": 22,
+   "files": 69,
+   "status": "🟡 partial/partial",
+   "events": 33,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O233",
+   "last_kind": "note"
+  },
+  "O234": {
+   "docs": 7,
+   "scripts": 7,
+   "files": 20,
+   "status": "🟢 closed/closed",
+   "events": 11,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "manual",
+   "rl_owner": "O234",
+   "last_kind": "note"
+  },
+  "O235": {
+   "docs": 8,
+   "scripts": 5,
+   "files": 13,
+   "status": "🟡 partial/partial",
+   "events": 8,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O235",
+   "last_kind": "conclusion"
+  },
+  "O236": {
+   "docs": 10,
+   "scripts": 6,
+   "files": 22,
+   "status": "🟡 partial/partial",
+   "events": 17,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O236",
+   "last_kind": "note"
+  },
+  "O237": {
+   "docs": 22,
+   "scripts": 25,
+   "files": 51,
+   "status": "🟡 partial/partial",
+   "events": 10,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O237",
+   "last_kind": "note"
+  },
+  "O238": {
+   "docs": 16,
+   "scripts": 42,
+   "files": 97,
+   "status": "🟡 partial/partial",
+   "events": 19,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O238",
+   "last_kind": "conclusion"
+  },
+  "O239": {
+   "docs": 47,
+   "scripts": 52,
+   "files": 255,
+   "status": "🟡 partial/partial",
+   "events": 50,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "O238 docs/14 §七§八 + 調律者綱領",
+   "rl_owner": "O239",
+   "last_kind": "conclusion"
+  },
+  "O23": {
+   "docs": 4,
+   "scripts": 7,
+   "files": 13,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O240": {
+   "docs": 14,
+   "scripts": 13,
+   "files": 40,
+   "status": "🟢 closed/closed",
+   "events": 26,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "manual",
+   "rl_owner": "O240",
+   "last_kind": "conclusion"
+  },
+  "O241": {
+   "docs": 16,
+   "scripts": 10,
+   "files": 36,
+   "status": "🟡 partial/partial",
+   "events": 11,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O241",
+   "last_kind": "note"
+  },
+  "O242": {
+   "docs": 10,
+   "scripts": 8,
+   "files": 18,
+   "status": "🟢 closed/closed",
+   "events": 8,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "manual",
+   "rl_owner": "O242",
+   "last_kind": "conclusion"
+  },
+  "O243": {
+   "docs": 11,
+   "scripts": 8,
+   "files": 26,
+   "status": "🟢 closed/closed",
+   "events": 7,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "manual",
+   "rl_owner": "O243",
+   "last_kind": "conclusion"
+  },
+  "O244": {
+   "docs": 13,
+   "scripts": 17,
+   "files": 47,
+   "status": "🟢 closed/closed",
+   "events": 16,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "manual",
+   "rl_owner": "O244",
+   "last_kind": "conclusion"
+  },
+  "O245": {
+   "docs": 4,
+   "scripts": 1,
+   "files": 6,
+   "status": "🟢 closed/closed",
+   "events": 5,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "O188 closeout residual: elementwise/2I->SU(2) lift boundary; user decision new-O",
+   "rl_owner": "O188",
+   "last_kind": "conclusion"
+  },
+  "O246": {
+   "docs": 5,
+   "scripts": 3,
+   "files": 8,
+   "status": "📄 registered",
+   "events": 11,
+   "rl_state": "registered",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "O246",
+   "last_kind": "note"
+  },
+  "O247": {
+   "docs": 11,
+   "scripts": 11,
+   "files": 33,
+   "status": "🟡 partial/partial",
+   "events": 13,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O247",
+   "last_kind": "conclusion"
+  },
+  "O248": {
+   "docs": 4,
+   "scripts": 1,
+   "files": 7,
+   "status": "🟢 closed/closed",
+   "events": 6,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "manual",
+   "rl_owner": "O248",
+   "last_kind": "conclusion"
+  },
+  "O249": {
+   "docs": 8,
+   "scripts": 4,
+   "files": 21,
+   "status": "📄 registered",
+   "events": 7,
+   "rl_state": "registered",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "O249",
+   "last_kind": "note"
+  },
+  "O24": {
+   "docs": 3,
+   "scripts": 2,
+   "files": 6,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O250": {
+   "docs": 9,
+   "scripts": 6,
+   "files": 15,
+   "status": "🟡 partial/partial",
+   "events": 17,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O250",
+   "last_kind": "note"
+  },
+  "O251": {
+   "docs": 2,
+   "scripts": 0,
+   "files": 2,
+   "status": "✖ retracted",
+   "events": 3,
+   "rl_state": "retracted",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "O251",
+   "last_kind": "retracted"
+  },
+  "O252": {
+   "docs": 18,
+   "scripts": 22,
+   "files": 85,
+   "status": "🟡 partial/partial",
+   "events": 21,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "P11",
+   "last_kind": "conclusion"
+  },
+  "O253": {
+   "docs": 6,
+   "scripts": 7,
+   "files": 20,
+   "status": "🟡 partial/partial",
+   "events": 9,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O253",
+   "last_kind": "progress"
+  },
+  "O254": {
+   "docs": 6,
+   "scripts": 3,
+   "files": 13,
+   "status": "📄 registered",
+   "events": 6,
+   "rl_state": "registered",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "O254",
+   "last_kind": "note"
+  },
+  "O255": {
+   "docs": 8,
+   "scripts": 12,
+   "files": 32,
+   "status": "🟡 partial/partial",
+   "events": 11,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O255",
+   "last_kind": "conclusion"
+  },
+  "O256": {
+   "docs": 6,
+   "scripts": 17,
+   "files": 24,
+   "status": "🟡 partial/partial",
+   "events": 11,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O256",
+   "last_kind": "conclusion"
+  },
+  "O257": {
+   "docs": 11,
+   "scripts": 17,
+   "files": 46,
+   "status": "🟡 partial/partial",
+   "events": 16,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "manual",
+   "rl_owner": "O257",
+   "last_kind": "conclusion"
+  },
+  "O258": {
+   "docs": 0,
+   "scripts": 0,
+   "files": 0,
+   "status": "✖ retracted",
+   "events": 2,
+   "rl_state": "retracted",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "O258",
+   "last_kind": "retracted"
+  },
+  "O25": {
+   "docs": 11,
+   "scripts": 24,
+   "files": 48,
+   "status": "⚪ open",
+   "events": 3,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O260": {
+   "docs": 2,
+   "scripts": 0,
+   "files": 2,
+   "status": "registered",
+   "events": 2,
+   "rl_state": "registered",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P16",
+   "last_kind": "note"
+  },
+  "O261": {
+   "docs": 2,
+   "scripts": 0,
+   "files": 2,
+   "status": "registered",
+   "events": 1,
+   "rl_state": "registered",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P16",
+   "last_kind": "registered"
+  },
+  "O262": {
+   "docs": 2,
+   "scripts": 0,
+   "files": 2,
+   "status": "registered",
+   "events": 1,
+   "rl_state": "registered",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P17",
+   "last_kind": "registered"
+  },
+  "O263": {
+   "docs": 2,
+   "scripts": 0,
+   "files": 2,
+   "status": "registered",
+   "events": 1,
+   "rl_state": "registered",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P17",
+   "last_kind": "registered"
+  },
+  "O264": {
+   "docs": 2,
+   "scripts": 0,
+   "files": 2,
+   "status": "registered",
+   "events": 1,
+   "rl_state": "registered",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P18",
+   "last_kind": "registered"
+  },
+  "O265": {
+   "docs": 2,
+   "scripts": 0,
+   "files": 2,
+   "status": "registered",
+   "events": 1,
+   "rl_state": "registered",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P19",
+   "last_kind": "registered"
+  },
+  "O266": {
+   "docs": 2,
+   "scripts": 0,
+   "files": 2,
+   "status": "registered",
+   "events": 1,
+   "rl_state": "registered",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P19",
+   "last_kind": "registered"
+  },
+  "O267": {
+   "docs": 2,
+   "scripts": 0,
+   "files": 2,
+   "status": "registered",
+   "events": 1,
+   "rl_state": "registered",
+   "rl_verdict": null,
+   "rl_state_source": "manual",
+   "rl_owner": "P20",
+   "last_kind": "registered"
+  },
+  "O26": {
+   "docs": 19,
+   "scripts": 25,
+   "files": 63,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O27": {
+   "docs": 4,
+   "scripts": 12,
+   "files": 24,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O28": {
+   "docs": 4,
+   "scripts": 8,
+   "files": 15,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O29": {
+   "docs": 5,
+   "scripts": 7,
+   "files": 16,
+   "status": "⚪ open",
+   "events": 1,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O2": {
+   "docs": 27,
+   "scripts": 37,
+   "files": 104,
+   "status": "🟡 partial/partial",
+   "events": 33,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O30": {
+   "docs": 7,
+   "scripts": 17,
+   "files": 35,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O31": {
+   "docs": 5,
+   "scripts": 20,
+   "files": 39,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O32": {
+   "docs": 22,
+   "scripts": 51,
+   "files": 122,
+   "status": "⚪ open",
+   "events": 3,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O33": {
+   "docs": 6,
+   "scripts": 2,
+   "files": 10,
+   "status": "🟢 closed/closed",
+   "events": 5,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O34": {
+   "docs": 8,
+   "scripts": 26,
+   "files": 58,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O35": {
+   "docs": 8,
+   "scripts": 13,
+   "files": 34,
+   "status": "⚪ open",
+   "events": 5,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O36": {
+   "docs": 4,
+   "scripts": 8,
+   "files": 20,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O37": {
+   "docs": 4,
+   "scripts": 13,
+   "files": 29,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O38": {
+   "docs": 58,
+   "scripts": 84,
+   "files": 222,
+   "status": "🟢 closed/closed",
+   "events": 15,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O39": {
+   "docs": 7,
+   "scripts": 13,
+   "files": 33,
+   "status": "W",
+   "events": 5,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O3": {
+   "docs": 9,
+   "scripts": 28,
+   "files": 40,
+   "status": "🟡 partial/partial",
+   "events": 19,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "progress"
+  },
+  "O40": {
+   "docs": 4,
+   "scripts": 9,
+   "files": 22,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O41": {
+   "docs": 5,
+   "scripts": 13,
+   "files": 31,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O42": {
+   "docs": 7,
+   "scripts": 13,
+   "files": 25,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O43": {
+   "docs": 9,
+   "scripts": 8,
+   "files": 25,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O44": {
+   "docs": 5,
+   "scripts": 5,
+   "files": 17,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O45": {
+   "docs": 3,
+   "scripts": 19,
+   "files": 40,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O46": {
+   "docs": 3,
+   "scripts": 1,
+   "files": 5,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O47": {
+   "docs": 3,
+   "scripts": 8,
+   "files": 18,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O48": {
+   "docs": 33,
+   "scripts": 70,
+   "files": 103,
+   "status": "⚪ open",
+   "events": 36,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O49": {
+   "docs": 12,
+   "scripts": 12,
+   "files": 31,
+   "status": "⚪ open",
+   "events": 4,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O4": {
+   "docs": 7,
+   "scripts": 21,
+   "files": 49,
+   "status": "🟡 partial/partial",
+   "events": 16,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O50": {
+   "docs": 4,
+   "scripts": 6,
+   "files": 15,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O51": {
+   "docs": 6,
+   "scripts": 49,
+   "files": 96,
+   "status": "🟢 closed/closed",
+   "events": 5,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O52": {
+   "docs": 6,
+   "scripts": 6,
+   "files": 16,
+   "status": "z",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O53": {
+   "docs": 45,
+   "scripts": 133,
+   "files": 187,
+   "status": "🟢 closed/closed",
+   "events": 9,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O54": {
+   "docs": 11,
+   "scripts": 40,
+   "files": 84,
+   "status": "🟢 closed/closed",
+   "events": 3,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O55": {
+   "docs": 10,
+   "scripts": 13,
+   "files": 23,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O56": {
+   "docs": 7,
+   "scripts": 6,
+   "files": 17,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O57": {
+   "docs": 32,
+   "scripts": 105,
+   "files": 242,
+   "status": "⚪ open",
+   "events": 6,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O58": {
+   "docs": 32,
+   "scripts": 75,
+   "files": 145,
+   "status": "⚪ open",
+   "events": 1,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O59": {
+   "docs": 20,
+   "scripts": 37,
+   "files": 64,
+   "status": "⚪ open/closed",
+   "events": 8,
+   "rl_state": "open",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O5": {
+   "docs": 12,
+   "scripts": 14,
+   "files": 45,
+   "status": "🟢 closed/closed",
+   "events": 5,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O60": {
+   "docs": 12,
+   "scripts": 24,
+   "files": 84,
+   "status": "🟢 closed/closed",
+   "events": 3,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O61": {
+   "docs": 8,
+   "scripts": 11,
+   "files": 30,
+   "status": "🟢 closed/closed",
+   "events": 5,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O62": {
+   "docs": 14,
+   "scripts": 77,
+   "files": 163,
+   "status": "🟢 closed/closed",
+   "events": 4,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O63": {
+   "docs": 1,
+   "scripts": 0,
+   "files": 1,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O64": {
+   "docs": 13,
+   "scripts": 17,
+   "files": 46,
+   "status": "🟡 partial/partial",
+   "events": 10,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O65": {
+   "docs": 3,
+   "scripts": 5,
+   "files": 12,
+   "status": "🟢 closed/closed",
+   "events": 1,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "session_start",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O66": {
+   "docs": 3,
+   "scripts": 10,
+   "files": 23,
+   "status": "🟢 closed/closed",
+   "events": 4,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O67": {
+   "docs": 7,
+   "scripts": 15,
+   "files": 37,
+   "status": "⚪ open",
+   "events": 1,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O68": {
+   "docs": 4,
+   "scripts": 4,
+   "files": 12,
+   "status": "🟢 closed/closed",
+   "events": 1,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O69": {
+   "docs": 2,
+   "scripts": 6,
+   "files": 14,
+   "status": "🟢 closed/closed",
+   "events": 1,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O6": {
+   "docs": 6,
+   "scripts": 8,
+   "files": 20,
+   "status": "🟢 closed/closed",
+   "events": 4,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O70": {
+   "docs": 8,
+   "scripts": 40,
+   "files": 55,
+   "status": "🟢 closed/closed",
+   "events": 1,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O71": {
+   "docs": 2,
+   "scripts": 3,
+   "files": 8,
+   "status": "🟢 closed/closed",
+   "events": 7,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O72": {
+   "docs": 26,
+   "scripts": 26,
+   "files": 56,
+   "status": "🟢 closed/closed",
+   "events": 11,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O73": {
+   "docs": 27,
+   "scripts": 33,
+   "files": 60,
+   "status": "🟢 closed/closed",
+   "events": 4,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O74": {
+   "docs": 8,
+   "scripts": 8,
+   "files": 35,
+   "status": "🟢 closed/closed",
+   "events": 12,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O75": {
+   "docs": 9,
+   "scripts": 4,
+   "files": 21,
+   "status": "⚪ open",
+   "events": 4,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O76": {
+   "docs": 8,
+   "scripts": 29,
+   "files": 66,
+   "status": "⚪ open",
+   "events": 3,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O77": {
+   "docs": 13,
+   "scripts": 10,
+   "files": 31,
+   "status": "⚪ open",
+   "events": 12,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O78": {
+   "docs": 132,
+   "scripts": 66,
+   "files": 219,
+   "status": "⚪ open",
+   "events": 10,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": "O78",
+   "last_kind": "handed_off"
+  },
+  "O79": {
+   "docs": 6,
+   "scripts": 6,
+   "files": 19,
+   "status": "🟢 closed/closed",
+   "events": 5,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "progress"
+  },
+  "O7": {
+   "docs": 17,
+   "scripts": 30,
+   "files": 47,
+   "status": "🟢 closed/closed",
+   "events": 19,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O80": {
+   "docs": 4,
+   "scripts": 9,
+   "files": 13,
+   "status": "🟢 closed/closed",
+   "events": 1,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O81": {
+   "docs": 9,
+   "scripts": 18,
+   "files": 45,
+   "status": "⚪ open",
+   "events": 2,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O82": {
+   "docs": 10,
+   "scripts": 11,
+   "files": 32,
+   "status": "🟢 closed/closed",
+   "events": 7,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O83": {
+   "docs": 11,
+   "scripts": 13,
+   "files": 24,
+   "status": "🟡 partial/partial",
+   "events": 34,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O84": {
+   "docs": 7,
+   "scripts": 5,
+   "files": 17,
+   "status": "🟢 closed/closed",
+   "events": 7,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O85": {
+   "docs": 30,
+   "scripts": 27,
+   "files": 84,
+   "status": "🟢 closed/closed",
+   "events": 60,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "manual",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O86": {
+   "docs": 21,
+   "scripts": 20,
+   "files": 84,
+   "status": "🟡 partial/partial",
+   "events": 26,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O87": {
+   "docs": 9,
+   "scripts": 11,
+   "files": 31,
+   "status": "🟢 closed/closed",
+   "events": 20,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "progress"
+  },
+  "O88": {
+   "docs": 22,
+   "scripts": 27,
+   "files": 93,
+   "status": "🟢 closed/closed",
+   "events": 37,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "session_start",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O89": {
+   "docs": 7,
+   "scripts": 13,
+   "files": 54,
+   "status": "🟢 closed/closed",
+   "events": 22,
+   "rl_state": "open",
+   "rl_verdict": "falsified",
+   "rl_state_source": "session_start",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O8": {
+   "docs": 5,
+   "scripts": 11,
+   "files": 26,
+   "status": "🟢 closed/closed",
+   "events": 4,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O90": {
+   "docs": 3,
+   "scripts": 1,
+   "files": 5,
+   "status": "🟢 closed/closed",
+   "events": 3,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "session_start",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O91": {
+   "docs": 12,
+   "scripts": 18,
+   "files": 47,
+   "status": "🟢 closed/closed",
+   "events": 5,
+   "rl_state": "partial",
+   "rl_verdict": "partial",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O92": {
+   "docs": 6,
+   "scripts": 4,
+   "files": 10,
+   "status": "🟢 closed/closed",
+   "events": 3,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O93": {
+   "docs": 3,
+   "scripts": 13,
+   "files": 26,
+   "status": "🟢 closed/closed",
+   "events": 2,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "problem_record",
+   "rl_owner": null,
+   "last_kind": "handed_off"
+  },
+  "O94": {
+   "docs": 4,
+   "scripts": 3,
+   "files": 11,
+   "status": "🟢 closed/closed",
+   "events": 1,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O95": {
+   "docs": 3,
+   "scripts": 5,
+   "files": 13,
+   "status": "🟢 closed/closed",
+   "events": 3,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "session_start",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  },
+  "O96": {
+   "docs": 5,
+   "scripts": 4,
+   "files": 13,
+   "status": "🟢 closed/closed",
+   "events": 3,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "session_start",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O97": {
+   "docs": 9,
+   "scripts": 6,
+   "files": 15,
+   "status": "🟢 closed/closed",
+   "events": 1,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O98": {
+   "docs": 3,
+   "scripts": 2,
+   "files": 5,
+   "status": "🟢 closed/closed",
+   "events": 1,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "registered"
+  },
+  "O99": {
+   "docs": 16,
+   "scripts": 14,
+   "files": 42,
+   "status": "🟢 closed/closed",
+   "events": 4,
+   "rl_state": "closed",
+   "rl_verdict": "closed",
+   "rl_state_source": "readme",
+   "rl_owner": null,
+   "last_kind": "note"
+  },
+  "O9": {
+   "docs": 14,
+   "scripts": 78,
+   "files": 137,
+   "status": "⚪ open",
+   "events": 3,
+   "rl_state": "open",
+   "rl_verdict": null,
+   "rl_state_source": "inferred",
+   "rl_owner": null,
+   "last_kind": "conclusion"
+  }
+ },
+ "broken_refs": {
+  "open_problems_fresh/o78_observer_reframing/data/log_NN.txt": 61,
+  "main_problems/cmb_cold_spot/data/a5_nodes.txt": 36,
+  "open_problems_fresh/o26_node57_region/data/smica_iqu_2048.fits": 14,
+  "open_problems_fresh/o137_cy3_topological_resonance/data/a5_nodes.txt": 8,
+  "open_problems_fresh/cmb_cold_spot/data/a5_nodes.txt": 7,
+  "main_problems/p15_early_derivations/data/d_tensor_positive.npy": 6,
+  "open_problems_fresh/o222_qm_evaluation_semantics/docs/01_b2_contract.md": 6,
+  "open_problems_fresh/o225_mechanism_born_forcing/data/04_b2_settings.json": 6,
+  "open_problems_fresh/o225_mechanism_born_forcing/data/08_a2_h_table.json": 6,
+  "open_problems_fresh/o27_node47_foreground/data/COM_Mask_CMB-common-Mask-Int_2048_R3.00.fits": 6,
+  "main_problems/o36_wfield_resonance_dynamics/docs/01_derivation_record.md": 5,
+  "open_problems_fresh/o208_verification_architecture/scripts/05_final_verification.py": 5,
+  "open_problems_fresh/o222_qm_evaluation_semantics/docs/01_evaluation_semantics.md": 5,
+  "open_problems_fresh/o222_qm_evaluation_semantics/scripts/01_lazy_semantics.py": 5,
+  "open_problems_fresh/o225_mechanism_born_forcing/scripts/30_g1g8_gaps.py": 5,
+  "open_problems_fresh/o228_evaluation_resource_geometry/data/04_b2_settings.json": 5,
+  "open_problems_fresh/o228_evaluation_resource_geometry/data/08_a2_h_table.json": 5,
+  "main_problems/p15_early_derivations/data/P_fixed_v2.npy": 4,
+  "main_problems/p15_early_derivations/data/d_tensor_final.npy": 4,
+  "open_problems_fresh/o137_cy3_topological_resonance/data/a5_nodes_unit.npy": 4,
+  "open_problems_fresh/o171_a5_partition_theory/docs/29_epsilon_support_law.md": 4,
+  "open_problems_fresh/o171_a5_partition_theory/scripts/48b_rworld_positive_audit.py": 4,
+  "open_problems_fresh/o197_density_synthesis/scripts/91_doc_audit.py": 4,
+  "open_problems_fresh/o197_density_synthesis/scripts/92_chain_continuity.py": 4,
+  "open_problems_fresh/o208_verification_architecture/scripts/04_final_verification.py": 4,
+  "open_problems_fresh/o4_renew/data/cross_map_structure.txt": 4,
+  "open_problems_fresh/o4_renew/data/d1_layer.txt": 4,
+  "open_problems_fresh/o4_renew/data/decay_rate_check.txt": 4,
+  "open_problems_fresh/o4_renew/data/laplacian_mode_check.txt": 4,
+  "open_problems_fresh/o4_renew/data/node0_control.txt": 4,
+  "open_problems_fresh/o4_renew/data/obs_structure_scan.txt": 4,
+  "open_problems_fresh/o4_renew/data/open_issues.txt": 4,
+  "open_problems_fresh/o4_renew/scripts/16_decay_rate_check.py": 4,
+  "main_problems/p4_cmb_cold_spot/data/profiles.txt": 3,
+  "main_problems/p5_crystal_stress/data/run_chain_summary.json": 3,
+  "open_problems_fresh/o121_black_hole_entropy/docs/01_problem_record.md": 3,
+  "open_problems_fresh/o169_da_spectral_first_principles/scripts/integrity_check.py": 3,
+  "open_problems_fresh/o170_phase_depth_distance/docs/01_problem_record.md": 3,
+  "open_problems_fresh/o171_a5_partition_theory/docs/01_problem_record.md": 3,
+  "open_problems_fresh/o182_88grid_geometry/data/a5_nodes.txt": 3,
+  "open_problems_fresh/o1_edge_length/scripts/11_audit_fix_theta_field.py": 3,
+  "open_problems_fresh/o226_rollback_decoherence_time/data/09_a2_correlation.json": 3,
+  "open_problems_fresh/o227_mapping_channel_no_signalling/data/15_b3r2_results.json": 3,
+  "open_problems_fresh/o4_renew/data/claim_verification.txt": 3,
+  "open_problems_fresh/o75_naming_convention/data/log_NN.txt": 3,
+  "open_problems_fresh/o87_mode_1496_physics/docs/01_derivation_record.md": 3,
+  "main_problems/o38_kappa_prediction/docs/01_derivation_record.md": 2,
+  "main_problems/o39_wfield_condensate/docs/01_derivation_record.md": 2,
+  "main_problems/p11_little_red_dots/data/COSMOS-Web_LRDs.dat": 2,
+  "main_problems/p12_uhecrs/scripts/00_master_verification.py": 2
+ },
+ "broken_classified": {
+  "renamed": {
+   "open_problems_fresh/cmb_cold_spot/data/a5_nodes.txt": {
+    "count": 7,
+    "candidates": [
+     "main_problems/p4_cmb_cold_spot/data/a5_nodes.txt",
+     "open_problems_fresh/o19_lowl_dodecahedron/data/a5_nodes.txt",
+     "open_problems_fresh/o4_fib_motivation/data/a5_nodes.txt"
+    ]
+   },
+   "main_problems/p12_uhecrs/scripts/00_master_verification.py": {
+    "count": 2,
+    "candidates": [
+     "main_problems/p10_ktree_structure/scripts/00_master_verification.py",
+     "main_problems/p5_crystal_stress/scripts/00_master_verification.py"
+    ]
+   },
+   "main_problems/cmb_cold_spot/data/a5_nodes.txt": {
+    "count": 36,
+    "candidates": [
+     "main_problems/p4_cmb_cold_spot/data/a5_nodes.txt",
+     "open_problems_fresh/o19_lowl_dodecahedron/data/a5_nodes.txt",
+     "open_problems_fresh/o4_fib_motivation/data/a5_nodes.txt"
+    ]
+   },
+   "open_problems_fresh/o104_i_star_d_app_bridge/docs/02_verdict.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o105_pi144_structure/docs/02_verdict.md",
+     "open_problems_fresh/o106_i_star_decomposition/docs/02_verdict.md",
+     "open_problems_fresh/o66_mcomp_first_principles/docs/02_verdict.md"
+    ]
+   },
+   "open_problems_fresh/o111_vlambda_residuals/docs/01_problem_record.md": {
+    "count": 1,
+    "candidates": [
+     "main_problems/p10_ktree_structure/01_problem_record.md",
+     "main_problems/p11_little_red_dots/records/01_problem_record.md",
+     "main_problems/p12_uhecrs/01_problem_record.md"
+    ]
+   },
+   "open_problems_fresh/o115_framework_completeness/scripts/05_final_verification.py": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o170_phase_depth_distance/scripts/05_final_verification.py",
+     "open_problems_fresh/o86_sm_gr_coupling/scripts/05_final_verification.py"
+    ]
+   },
+   "open_problems_fresh/o11_maser_h0/docs/02_closure_record.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o11_maser_h0/02_closure_record.md",
+     "open_problems_fresh/o18_heff_highz/02_closure_record.md",
+     "open_problems_fresh/o94_field_theorist_validation/docs/02_closure_record.md"
+    ]
+   },
+   "open_problems_fresh/o120_light_quark_masses/data/08_final_closure.json": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o136_quark_mass_spectrum/data/08_final_closure.json",
+     "open_problems_fresh/o57_cy3_projection_gen/data/08_final_closure.json"
+    ]
+   },
+   "open_problems_fresh/o120_light_quark_masses/docs/03_cross_o_coverage.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o131_stacking_analysis/docs/03_cross_o_coverage.md",
+     "open_problems_fresh/o132_redshift_evolution/docs/03_cross_o_coverage.md",
+     "open_problems_fresh/o134_cy3_topological_operator/docs/03_cross_o_coverage.md"
+    ]
+   },
+   "open_problems_fresh/o121_black_hole_entropy/docs/01_problem_record.md": {
+    "count": 3,
+    "candidates": [
+     "main_problems/p10_ktree_structure/01_problem_record.md",
+     "main_problems/p11_little_red_dots/records/01_problem_record.md",
+     "main_problems/p12_uhecrs/01_problem_record.md"
+    ]
+   },
+   "open_problems_fresh/o126_runtime_isa_verification/docs/02_preverification.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o122_feynman_rules_wfield/docs/02_preverification.md",
+     "open_problems_fresh/o124_qcd_gluon_scattering/docs/02_preverification.md",
+     "open_problems_fresh/o125_scattering_amplitudes/docs/02_preverification.md"
+    ]
+   },
+   "open_problems_fresh/o128_sigma8_normalization/docs/01_problem_record.md": {
+    "count": 2,
+    "candidates": [
+     "main_problems/p10_ktree_structure/01_problem_record.md",
+     "main_problems/p11_little_red_dots/records/01_problem_record.md",
+     "main_problems/p12_uhecrs/01_problem_record.md"
+    ]
+   },
+   "open_problems_fresh/o133_pk_chain_spectrum/scripts/05_final_verification.py": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o170_phase_depth_distance/scripts/05_final_verification.py",
+     "open_problems_fresh/o86_sm_gr_coupling/scripts/05_final_verification.py"
+    ]
+   },
+   "open_problems_fresh/o134_cy3_topological_operator/docs/01_derivation_record.md": {
+    "count": 1,
+    "candidates": [
+     "main_problems/p13_beat_periodic_table/docs/01_derivation_record.md",
+     "open_problems_fresh/o119_positron_excess/docs/01_derivation_record.md",
+     "open_problems_fresh/o146_beat_existence/docs/01_derivation_record.md"
+    ]
+   },
+   "open_problems_fresh/o137_cy3_topological_resonance/docs/02_migration_verdict.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o130_wavelet_analysis_tools/docs/02_migration_verdict.md",
+     "open_problems_fresh/o131_stacking_analysis/docs/02_migration_verdict.md",
+     "open_problems_fresh/o132_redshift_evolution/docs/02_migration_verdict.md"
+    ]
+   },
+   "open_problems_fresh/o137_cy3_topological_resonance/docs/01_derivation_record.md": {
+    "count": 1,
+    "candidates": [
+     "main_problems/p13_beat_periodic_table/docs/01_derivation_record.md",
+     "open_problems_fresh/o119_positron_excess/docs/01_derivation_record.md",
+     "open_problems_fresh/o146_beat_existence/docs/01_derivation_record.md"
+    ]
+   },
+   "open_problems_fresh/o137_cy3_topological_resonance/data/a5_nodes.txt": {
+    "count": 8,
+    "candidates": [
+     "main_problems/p4_cmb_cold_spot/data/a5_nodes.txt",
+     "open_problems_fresh/o19_lowl_dodecahedron/data/a5_nodes.txt",
+     "open_problems_fresh/o4_fib_motivation/data/a5_nodes.txt"
+    ]
+   },
+   "open_problems_fresh/o142_boson_mass_derivation/scripts/05_final_verification.py": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o170_phase_depth_distance/scripts/05_final_verification.py",
+     "open_problems_fresh/o86_sm_gr_coupling/scripts/05_final_verification.py"
+    ]
+   },
+   "open_problems_fresh/o143_phase_selection_mechanism/docs/01_problem_record.md": {
+    "count": 1,
+    "candidates": [
+     "main_problems/p10_ktree_structure/01_problem_record.md",
+     "main_problems/p11_little_red_dots/records/01_problem_record.md",
+     "main_problems/p12_uhecrs/01_problem_record.md"
+    ]
+   },
+   "open_problems_fresh/o144_boson_identity/docs/03_derivation.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o122_feynman_rules_wfield/docs/03_derivation.md",
+     "open_problems_fresh/o124_qcd_gluon_scattering/docs/03_derivation.md",
+     "open_problems_fresh/o125_scattering_amplitudes/docs/03_derivation.md"
+    ]
+   },
+   "open_problems_fresh/o169_da_spectral_first_principles/docs/01_problem_record.md": {
+    "count": 1,
+    "candidates": [
+     "main_problems/p10_ktree_structure/01_problem_record.md",
+     "main_problems/p11_little_red_dots/records/01_problem_record.md",
+     "main_problems/p12_uhecrs/01_problem_record.md"
+    ]
+   },
+   "open_problems_fresh/o170_phase_depth_distance/docs/01_problem_record.md": {
+    "count": 3,
+    "candidates": [
+     "main_problems/p10_ktree_structure/01_problem_record.md",
+     "main_problems/p11_little_red_dots/records/01_problem_record.md",
+     "main_problems/p12_uhecrs/01_problem_record.md"
+    ]
+   },
+   "open_problems_fresh/o171_a5_partition_theory/docs/01_problem_record.md": {
+    "count": 3,
+    "candidates": [
+     "main_problems/p10_ktree_structure/01_problem_record.md",
+     "main_problems/p11_little_red_dots/records/01_problem_record.md",
+     "main_problems/p12_uhecrs/01_problem_record.md"
+    ]
+   },
+   "open_problems_fresh/o182_88grid_geometry/data/a5_nodes.txt": {
+    "count": 3,
+    "candidates": [
+     "main_problems/p4_cmb_cold_spot/data/a5_nodes.txt",
+     "open_problems_fresh/o19_lowl_dodecahedron/data/a5_nodes.txt",
+     "open_problems_fresh/o4_fib_motivation/data/a5_nodes.txt"
+    ]
+   },
+   "open_problems_fresh/o189_cellular_automata_correspondence/docs/02_evaluation_semantics.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/02_evaluation_semantics.md",
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/frozen/02_evaluation_semantics.md"
+    ]
+   },
+   "open_problems_fresh/o197_density_synthesis/scripts/91_doc_audit.py": {
+    "count": 4,
+    "candidates": [
+     "open_problems_fresh/o136_quark_mass_spectrum/scripts/91_doc_audit.py",
+     "open_problems_fresh/o196_odd_dominant_closure/scripts/91_doc_audit.py",
+     "open_problems_fresh/o197_density_synthesis/verification/scripts/91_doc_audit.py"
+    ]
+   },
+   "open_problems_fresh/o197_density_synthesis/scripts/92_chain_continuity.py": {
+    "count": 4,
+    "candidates": [
+     "open_problems_fresh/o196_odd_dominant_closure/scripts/92_chain_continuity.py",
+     "open_problems_fresh/o197_density_synthesis/verification/scripts/92_chain_continuity.py"
+    ]
+   },
+   "open_problems_fresh/o1_edge_length/data/a5_nodes.txt": {
+    "count": 2,
+    "candidates": [
+     "main_problems/p4_cmb_cold_spot/data/a5_nodes.txt",
+     "open_problems_fresh/o19_lowl_dodecahedron/data/a5_nodes.txt",
+     "open_problems_fresh/o4_fib_motivation/data/a5_nodes.txt"
+    ]
+   },
+   "open_problems_fresh/o201_spectral_language/docs/01_derivation_record.md": {
+    "count": 1,
+    "candidates": [
+     "main_problems/p13_beat_periodic_table/docs/01_derivation_record.md",
+     "open_problems_fresh/o119_positron_excess/docs/01_derivation_record.md",
+     "open_problems_fresh/o146_beat_existence/docs/01_derivation_record.md"
+    ]
+   },
+   "open_problems_fresh/o204_wfield_constitution/docs/01_derivation_record.md": {
+    "count": 2,
+    "candidates": [
+     "main_problems/p13_beat_periodic_table/docs/01_derivation_record.md",
+     "open_problems_fresh/o119_positron_excess/docs/01_derivation_record.md",
+     "open_problems_fresh/o146_beat_existence/docs/01_derivation_record.md"
+    ]
+   },
+   "open_problems_fresh/o204_wfield_constitution/docs/03_derivation.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o122_feynman_rules_wfield/docs/03_derivation.md",
+     "open_problems_fresh/o124_qcd_gluon_scattering/docs/03_derivation.md",
+     "open_problems_fresh/o125_scattering_amplitudes/docs/03_derivation.md"
+    ]
+   },
+   "main_problems/o136_quark_mass_spectrum/docs/01_problem_record.md": {
+    "count": 1,
+    "candidates": [
+     "main_problems/p10_ktree_structure/01_problem_record.md",
+     "main_problems/p11_little_red_dots/records/01_problem_record.md",
+     "main_problems/p12_uhecrs/01_problem_record.md"
+    ]
+   },
+   "open_problems_fresh/o206_per_mode_frequency/docs/03_final_closure.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o61_aij_moduli/docs/03_final_closure.md",
+     "open_problems_fresh/o64_sector_fermions/docs/03_final_closure.md"
+    ]
+   },
+   "main_problems/o83_correlator_cmb/docs/02_derivation_record.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o138_qm_measurement_structural/docs/02_derivation_record.md",
+     "open_problems_fresh/o204_wfield_constitution/docs/02_derivation_record.md",
+     "open_problems_fresh/o83_correlator_cmb/docs/02_derivation_record.md"
+    ]
+   },
+   "open_problems_fresh/o208_verification_architecture/scripts/05_final_verification.py": {
+    "count": 5,
+    "candidates": [
+     "open_problems_fresh/o170_phase_depth_distance/scripts/05_final_verification.py",
+     "open_problems_fresh/o86_sm_gr_coupling/scripts/05_final_verification.py"
+    ]
+   },
+   "open_problems_fresh/o208_verification_architecture/scripts/04_final_verification.py": {
+    "count": 4,
+    "candidates": [
+     "open_problems_fresh/o65_mixing_first_principles/scripts/04_final_verification.py",
+     "open_problems_fresh/o81_eom_unification/scripts/04_final_verification.py"
+    ]
+   },
+   "open_problems_fresh/o222_qm_evaluation_semantics/scripts/36_r19_freeze.json": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/36_r19_freeze.json",
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/frozen/36_r19_freeze.json"
+    ]
+   },
+   "open_problems_fresh/o224_amplitude_complex_phase_layer/data/32_closeout3_audit.json": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/32_closeout3_audit.json",
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/frozen/32_closeout3_audit.json"
+    ]
+   },
+   "open_problems_fresh/o224_amplitude_complex_phase_layer/docs/45_no_go_boundary_charter.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/45_no_go_boundary_charter.md",
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/frozen/45_no_go_boundary_charter.md"
+    ]
+   },
+   "open_problems_fresh/o224_amplitude_complex_phase_layer/scripts/07_artifact_integrity.py": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/scripts/07_artifact_integrity.py",
+     "open_problems_fresh/o222_qm_evaluation_semantics/scripts/frozen/07_artifact_integrity.py"
+    ]
+   },
+   "open_problems_fresh/o224_amplitude_complex_phase_layer/scripts/32_closeout3_audit.py": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/scripts/32_closeout3_audit.py",
+     "open_problems_fresh/o222_qm_evaluation_semantics/scripts/frozen/32_closeout3_audit.py"
+    ]
+   },
+   "open_problems_fresh/o224_amplitude_complex_phase_layer/docs/28_r20_results.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/28_r20_results.md",
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/frozen/28_r20_results.md"
+    ]
+   },
+   "open_problems_fresh/o224_amplitude_complex_phase_layer/docs/37_r23_u2_results.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/37_r23_u2_results.md",
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/frozen/37_r23_u2_results.md"
+    ]
+   },
+   "open_problems_fresh/o224_amplitude_complex_phase_layer/docs/26_r19_results.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/26_r19_results.md",
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/frozen/26_r19_results.md"
+    ]
+   },
+   "open_problems_fresh/o225_mechanism_born_forcing/docs/45_no_go_boundary_charter.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/45_no_go_boundary_charter.md",
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/frozen/45_no_go_boundary_charter.md"
+    ]
+   },
+   "open_problems_fresh/o225_mechanism_born_forcing/scripts/30_g1g8_gaps.py": {
+    "count": 5,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/scripts/30_g1g8_gaps.py",
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/frozen/30_g1g8_gaps.py"
+    ]
+   },
+   "open_problems_fresh/o225_mechanism_born_forcing/data/08_a2_h_table.json": {
+    "count": 6,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/08_a2_h_table.json",
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/frozen/08_a2_h_table.json",
+     "open_problems_fresh/o224_amplitude_complex_phase_layer/data/frozen/08_a2_h_table.json"
+    ]
+   },
+   "open_problems_fresh/o225_mechanism_born_forcing/data/04_b2_settings.json": {
+    "count": 6,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/04_b2_settings.json",
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/frozen/04_b2_settings.json",
+     "open_problems_fresh/o224_amplitude_complex_phase_layer/data/frozen/04_b2_settings.json"
+    ]
+   },
+   "open_problems_fresh/o226_rollback_decoherence_time/docs/42_r28_residuals.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/42_r28_residuals.md",
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/frozen/42_r28_residuals.md"
+    ]
+   },
+   "open_problems_fresh/o226_rollback_decoherence_time/data/09_a2_correlation.json": {
+    "count": 3,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/09_a2_correlation.json",
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/frozen/09_a2_correlation.json",
+     "open_problems_fresh/o224_amplitude_complex_phase_layer/data/frozen/09_a2_correlation.json"
+    ]
+   },
+   "open_problems_fresh/o226_rollback_decoherence_time/docs/43_r29_rt1_boundary.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/43_r29_rt1_boundary.md",
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/frozen/43_r29_rt1_boundary.md"
+    ]
+   },
+   "open_problems_fresh/o226_rollback_decoherence_time/docs/07_b5_contract.md": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/07_b5_contract.md",
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/frozen/07_b5_contract.md"
+    ]
+   },
+   "open_problems_fresh/o226_rollback_decoherence_time/data/04_b2_settings.json": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/04_b2_settings.json",
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/frozen/04_b2_settings.json",
+     "open_problems_fresh/o224_amplitude_complex_phase_layer/data/frozen/04_b2_settings.json"
+    ]
+   },
+   "open_problems_fresh/o226_rollback_decoherence_time/docs/08_b5_results.md": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/08_b5_results.md",
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/frozen/08_b5_results.md"
+    ]
+   },
+   "open_problems_fresh/o226_rollback_decoherence_time/data/08_a2_h_table.json": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/08_a2_h_table.json",
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/frozen/08_a2_h_table.json",
+     "open_problems_fresh/o224_amplitude_complex_phase_layer/data/frozen/08_a2_h_table.json"
+    ]
+   },
+   "open_problems_fresh/o226_rollback_decoherence_time/scripts/32_closeout3_audit.py": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/scripts/32_closeout3_audit.py",
+     "open_problems_fresh/o222_qm_evaluation_semantics/scripts/frozen/32_closeout3_audit.py"
+    ]
+   },
+   "open_problems_fresh/o226_rollback_decoherence_time/scripts/07_artifact_integrity.py": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/scripts/07_artifact_integrity.py",
+     "open_problems_fresh/o222_qm_evaluation_semantics/scripts/frozen/07_artifact_integrity.py"
+    ]
+   },
+   "open_problems_fresh/o226_rollback_decoherence_time/docs/05_a2_contract.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/05_a2_contract.md",
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/frozen/05_a2_contract.md",
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/frozen/05_a2_contract.md"
+    ]
+   },
+   "open_problems_fresh/o227_mapping_channel_no_signalling/docs/45_no_go_boundary_charter.md": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/45_no_go_boundary_charter.md",
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/frozen/45_no_go_boundary_charter.md"
+    ]
+   },
+   "open_problems_fresh/o227_mapping_channel_no_signalling/scripts/07_artifact_integrity.py": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/scripts/07_artifact_integrity.py",
+     "open_problems_fresh/o222_qm_evaluation_semantics/scripts/frozen/07_artifact_integrity.py"
+    ]
+   },
+   "open_problems_fresh/o227_mapping_channel_no_signalling/scripts/32_closeout3_audit.py": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/scripts/32_closeout3_audit.py",
+     "open_problems_fresh/o222_qm_evaluation_semantics/scripts/frozen/32_closeout3_audit.py"
+    ]
+   },
+   "open_problems_fresh/o227_mapping_channel_no_signalling/data/15_b3r2_results.json": {
+    "count": 3,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/15_b3r2_results.json",
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/frozen/15_b3r2_results.json"
+    ]
+   },
+   "open_problems_fresh/o227_mapping_channel_no_signalling/data/09_a2_correlation.json": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/09_a2_correlation.json",
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/frozen/09_a2_correlation.json",
+     "open_problems_fresh/o224_amplitude_complex_phase_layer/data/frozen/09_a2_correlation.json"
+    ]
+   },
+   "open_problems_fresh/o227_mapping_channel_no_signalling/data/04_b2_settings.json": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/04_b2_settings.json",
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/frozen/04_b2_settings.json",
+     "open_problems_fresh/o224_amplitude_complex_phase_layer/data/frozen/04_b2_settings.json"
+    ]
+   },
+   "open_problems_fresh/o227_mapping_channel_no_signalling/data/08_a2_h_table.json": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/08_a2_h_table.json",
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/frozen/08_a2_h_table.json",
+     "open_problems_fresh/o224_amplitude_complex_phase_layer/data/frozen/08_a2_h_table.json"
+    ]
+   },
+   "open_problems_fresh/o227_mapping_channel_no_signalling/data/MANIFEST.json": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o206_per_mode_frequency/data/MANIFEST.json",
+     "open_problems_fresh/o210_causal_tensor_algebra/data/MANIFEST.json",
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/frozen/MANIFEST.json"
+    ]
+   },
+   "open_problems_fresh/o227_mapping_channel_no_signalling/docs/13_d6_results.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/13_d6_results.md",
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/frozen/13_d6_results.md"
+    ]
+   },
+   "open_problems_fresh/o227_mapping_channel_no_signalling/docs/40_r26_g1g8.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/40_r26_g1g8.md",
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/frozen/40_r26_g1g8.md"
+    ]
+   },
+   "open_problems_fresh/o228_evaluation_resource_geometry/docs/45_no_go_boundary_charter.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/45_no_go_boundary_charter.md",
+     "open_problems_fresh/o222_qm_evaluation_semantics/docs/frozen/45_no_go_boundary_charter.md"
+    ]
+   },
+   "open_problems_fresh/o228_evaluation_resource_geometry/scripts/07_artifact_integrity.py": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/scripts/07_artifact_integrity.py",
+     "open_problems_fresh/o222_qm_evaluation_semantics/scripts/frozen/07_artifact_integrity.py"
+    ]
+   },
+   "open_problems_fresh/o228_evaluation_resource_geometry/scripts/32_closeout3_audit.py": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/scripts/32_closeout3_audit.py",
+     "open_problems_fresh/o222_qm_evaluation_semantics/scripts/frozen/32_closeout3_audit.py"
+    ]
+   },
+   "open_problems_fresh/o228_evaluation_resource_geometry/data/04_b2_settings.json": {
+    "count": 5,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/04_b2_settings.json",
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/frozen/04_b2_settings.json",
+     "open_problems_fresh/o224_amplitude_complex_phase_layer/data/frozen/04_b2_settings.json"
+    ]
+   },
+   "open_problems_fresh/o228_evaluation_resource_geometry/data/08_a2_h_table.json": {
+    "count": 5,
+    "candidates": [
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/08_a2_h_table.json",
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/frozen/08_a2_h_table.json",
+     "open_problems_fresh/o224_amplitude_complex_phase_layer/data/frozen/08_a2_h_table.json"
+    ]
+   },
+   "open_problems_fresh/o229_mu2_b4_particle_accounting/data/MANIFEST.json": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o206_per_mode_frequency/data/MANIFEST.json",
+     "open_problems_fresh/o210_causal_tensor_algebra/data/MANIFEST.json",
+     "open_problems_fresh/o222_qm_evaluation_semantics/data/frozen/MANIFEST.json"
+    ]
+   },
+   "open_problems_fresh/o238_mass_as_cost/scripts/04_doc_crosscheck.py": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o124_qcd_gluon_scattering/scripts/04_doc_crosscheck.py",
+     "open_problems_fresh/o148_dual_scale_vacuum_budget/scripts/04_doc_crosscheck.py",
+     "open_problems_fresh/o161_discrete_action_noether/scripts/04_doc_crosscheck.py"
+    ]
+   },
+   "open_problems_fresh/o240_vacuum_energy_full_closure/docs/01_problem_record.md": {
+    "count": 1,
+    "candidates": [
+     "main_problems/p10_ktree_structure/01_problem_record.md",
+     "main_problems/p11_little_red_dots/records/01_problem_record.md",
+     "main_problems/p12_uhecrs/01_problem_record.md"
+    ]
+   },
+   "open_problems_fresh/o240_vacuum_energy_full_closure/docs/01_derivation_record.md": {
+    "count": 1,
+    "candidates": [
+     "main_problems/p13_beat_periodic_table/docs/01_derivation_record.md",
+     "open_problems_fresh/o119_positron_excess/docs/01_derivation_record.md",
+     "open_problems_fresh/o146_beat_existence/docs/01_derivation_record.md"
+    ]
+   },
+   "open_problems_fresh/o241_vacuum_fluctuation_phenomenology/docs/03_verification_audit.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o138_qm_measurement_structural/docs/03_verification_audit.md",
+     "open_problems_fresh/o200_dimensional_collapse/docs/03_verification_audit.md"
+    ]
+   },
+   "open_problems_fresh/o241_vacuum_fluctuation_phenomenology/data/planck_tt.txt": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o163_dm_identity/data/planck_tt.txt",
+     "open_problems_fresh/o9_high_ell_peaks/data/planck_tt.txt"
+    ]
+   },
+   "open_problems_fresh/o250_k_tree_idcm_native_running/docs/01_derivation.md": {
+    "count": 1,
+    "candidates": [
+     "main_problems/p2_ckm_reconstruction/docs/01_derivation.md",
+     "open_problems_fresh/o139_finite_qft_to_qed/docs/01_derivation.md",
+     "open_problems_fresh/o157_bc_energy_functional/docs/01_derivation.md"
+    ]
+   },
+   "open_problems_fresh/o29_p072_decompose/scripts/03_verify.py": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o45_smhw_verify/scripts/03_verify.py",
+     "open_problems_fresh/o52_node_systematics/scripts/03_verify.py",
+     "open_problems_fresh/o66_mcomp_first_principles/scripts/03_verify.py"
+    ]
+   },
+   "main_problems/o5_catalog_compare/data/match_results.json": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o5_catalog_compare/data/match_results.json",
+     "open_problems_fresh/o5_catalog_compare/data/backup_pre_full/match_results.json"
+    ]
+   },
+   "open_problems_fresh/o2_hot_spot_levels/data/a5_nodes_true.txt": {
+    "count": 1,
+    "candidates": [
+     "main_problems/p4_cmb_cold_spot/data/a5_nodes_true.txt",
+     "open_problems_fresh/o4_renew/data/a5_nodes_true.txt"
+    ]
+   },
+   "open_problems_fresh/o2_hot_spot_levels/data/a5_nodes.txt": {
+    "count": 1,
+    "candidates": [
+     "main_problems/p4_cmb_cold_spot/data/a5_nodes.txt",
+     "open_problems_fresh/o19_lowl_dodecahedron/data/a5_nodes.txt",
+     "open_problems_fresh/o4_fib_motivation/data/a5_nodes.txt"
+    ]
+   },
+   "open_problems_fresh/o31_xi_zeros_fixedpoints/scripts/03_cross_o_coverage.py": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o131_stacking_analysis/scripts/03_cross_o_coverage.py",
+     "open_problems_fresh/o132_redshift_evolution/scripts/03_cross_o_coverage.py"
+    ]
+   },
+   "main_problems/o133_pk_chain_spectrum/data/boss_dr12_bao_wiggles.txt": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o131_stacking_analysis/data/boss_dr12_bao_wiggles.txt",
+     "open_problems_fresh/o133_pk_chain_spectrum/data/boss_dr12_bao_wiggles.txt"
+    ]
+   },
+   "main_problems/o38_kappa_prediction/docs/01_derivation_record.md": {
+    "count": 2,
+    "candidates": [
+     "main_problems/p13_beat_periodic_table/docs/01_derivation_record.md",
+     "open_problems_fresh/o119_positron_excess/docs/01_derivation_record.md",
+     "open_problems_fresh/o146_beat_existence/docs/01_derivation_record.md"
+    ]
+   },
+   "main_problems/o36_wfield_resonance_dynamics/docs/01_derivation_record.md": {
+    "count": 5,
+    "candidates": [
+     "main_problems/p13_beat_periodic_table/docs/01_derivation_record.md",
+     "open_problems_fresh/o119_positron_excess/docs/01_derivation_record.md",
+     "open_problems_fresh/o146_beat_existence/docs/01_derivation_record.md"
+    ]
+   },
+   "main_problems/o39_wfield_condensate/docs/01_derivation_record.md": {
+    "count": 2,
+    "candidates": [
+     "main_problems/p13_beat_periodic_table/docs/01_derivation_record.md",
+     "open_problems_fresh/o119_positron_excess/docs/01_derivation_record.md",
+     "open_problems_fresh/o146_beat_existence/docs/01_derivation_record.md"
+    ]
+   },
+   "main_problems/o37_wfield_lagrangian/docs/01_derivation_record.md": {
+    "count": 1,
+    "candidates": [
+     "main_problems/p13_beat_periodic_table/docs/01_derivation_record.md",
+     "open_problems_fresh/o119_positron_excess/docs/01_derivation_record.md",
+     "open_problems_fresh/o146_beat_existence/docs/01_derivation_record.md"
+    ]
+   },
+   "main_problems/o9_high_ell_peaks/data/planck_tt.txt": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o163_dm_identity/data/planck_tt.txt",
+     "open_problems_fresh/o9_high_ell_peaks/data/planck_tt.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/scripts/16_decay_rate_check.py": {
+    "count": 4,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/scripts/16_decay_rate_check.py",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/scripts/16_decay_rate_check.py"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/decay_rate_check.txt": {
+    "count": 4,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/decay_rate_check.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/decay_rate_check.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/cross_map_structure.txt": {
+    "count": 4,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/cross_map_structure.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/cross_map_structure.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/scripts/17_laplacian_mode_check.py": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/scripts/17_laplacian_mode_check.py",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/scripts/17_laplacian_mode_check.py"
+    ]
+   },
+   "open_problems_fresh/o4_renew/scripts/18_obs_structure_scan.py": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/scripts/18_obs_structure_scan.py",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/scripts/18_obs_structure_scan.py"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/obs_structure_scan.txt": {
+    "count": 4,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/obs_structure_scan.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/obs_structure_scan.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/scripts/20_cross_map_structure.py": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/scripts/20_cross_map_structure.py",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/scripts/20_cross_map_structure.py"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/node0_control.txt": {
+    "count": 4,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/node0_control.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/node0_control.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/scripts/19_node0_control.py": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/scripts/19_node0_control.py",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/scripts/19_node0_control.py"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/laplacian_mode_check.txt": {
+    "count": 4,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/laplacian_mode_check.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/laplacian_mode_check.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/d1_layer.txt": {
+    "count": 4,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/d1_layer.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/d1_layer.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/open_issues.txt": {
+    "count": 4,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/open_issues.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/open_issues.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/scripts/12_final_verify.py": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/scripts/12_final_verify.py",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/scripts/12_final_verify.py"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/claim_verification.txt": {
+    "count": 3,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/claim_verification.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/claim_verification.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/bfs_fit.txt": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/bfs_fit.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/bfs_fit.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/synthesis.txt": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/synthesis.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/synthesis.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/spectrum.txt": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/spectrum.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/spectrum.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/final_verification.txt": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/final_verification.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/final_verification.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/vertex_transitive.txt": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/vertex_transitive.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/vertex_transitive.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/spectrum_closure.txt": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/spectrum_closure.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/spectrum_closure.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/frustration_energy.txt": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/frustration_energy.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/frustration_energy.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/wave_decay.txt": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/wave_decay.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/wave_decay.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/verification.txt": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/verification.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/verification.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/group_word.txt": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/group_word.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/group_word.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/kchain_spectrum.txt": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/kchain_spectrum.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/kchain_spectrum.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/highlat_deltaE0_cross.txt": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/highlat_deltaE0_cross.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/highlat_deltaE0_cross.txt"
+    ]
+   },
+   "open_problems_fresh/o4_renew/data/mechanism5.txt": {
+    "count": 2,
+    "candidates": [
+     "open_problems_fresh/o4_fib_motivation/data/mechanism5.txt",
+     "open_problems_fresh/o4_fib_motivation/audit_backup_20261105_003017/data/mechanism5.txt"
+    ]
+   },
+   "open_problems_fresh/o66_mcomp_first_principles/docs/01_closure.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o142_boson_mass_derivation/docs/01_closure.md",
+     "open_problems_fresh/o196_odd_dominant_closure/docs/01_closure.md",
+     "open_problems_fresh/o196_odd_dominant_closure/11adic_extension/docs/01_closure.md"
+    ]
+   },
+   "open_problems_fresh/o67_sm_labels/docs/01_problem_record.md": {
+    "count": 1,
+    "candidates": [
+     "main_problems/p10_ktree_structure/01_problem_record.md",
+     "main_problems/p11_little_red_dots/records/01_problem_record.md",
+     "main_problems/p12_uhecrs/01_problem_record.md"
+    ]
+   },
+   "open_problems_fresh/o73_h0_first_principles/docs/03_audit_findings.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o204_wfield_constitution/docs/03_audit_findings.md",
+     "open_problems_fresh/o74_projection_mechanism/docs/03_audit_findings.md"
+    ]
+   },
+   "open_problems_fresh/o77_occam_deep/docs/01_derivation_record.md": {
+    "count": 1,
+    "candidates": [
+     "main_problems/p13_beat_periodic_table/docs/01_derivation_record.md",
+     "open_problems_fresh/o119_positron_excess/docs/01_derivation_record.md",
+     "open_problems_fresh/o146_beat_existence/docs/01_derivation_record.md"
+    ]
+   },
+   "open_problems_fresh/o71_sum_mnu/docs/01_problem_record.md": {
+    "count": 1,
+    "candidates": [
+     "main_problems/p10_ktree_structure/01_problem_record.md",
+     "main_problems/p11_little_red_dots/records/01_problem_record.md",
+     "main_problems/p12_uhecrs/01_problem_record.md"
+    ]
+   },
+   "open_problems_fresh/o81_eom_unification/docs/03_audit_findings.md": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o204_wfield_constitution/docs/03_audit_findings.md",
+     "open_problems_fresh/o74_projection_mechanism/docs/03_audit_findings.md"
+    ]
+   },
+   "open_problems_fresh/o82_mass_generation/scripts/05_final_verification.py": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o170_phase_depth_distance/scripts/05_final_verification.py",
+     "open_problems_fresh/o86_sm_gr_coupling/scripts/05_final_verification.py"
+    ]
+   },
+   "open_problems_fresh/o83_correlator_cmb/docs/03_first_results.md": {
+    "count": 1,
+    "candidates": [
+     "main_problems/p1_bbn/03_first_results.md",
+     "main_problems/p3_cmb_cl/docs/03_first_results.md",
+     "main_problems/p4_cmb_cold_spot/docs/03_first_results.md"
+    ]
+   },
+   "open_problems_fresh/o83_correlator_cmb/docs/06_complete_record.md": {
+    "count": 1,
+    "candidates": [
+     "main_problems/p1_bbn/06_complete_record.md",
+     "main_problems/p3_cmb_cl/docs/06_complete_record.md",
+     "main_problems/p8_h0_tension/06_complete_record.md"
+    ]
+   },
+   "open_problems_fresh/o87_mode_1496_physics/docs/01_derivation_record.md": {
+    "count": 3,
+    "candidates": [
+     "main_problems/p13_beat_periodic_table/docs/01_derivation_record.md",
+     "open_problems_fresh/o119_positron_excess/docs/01_derivation_record.md",
+     "open_problems_fresh/o146_beat_existence/docs/01_derivation_record.md"
+    ]
+   },
+   "main_problems/o88_anomaly_fermion_rep/data/01_anomaly_coefficients.json": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o88_anomaly_fermion_rep/data/01_anomaly_coefficients.json",
+     "open_problems_fresh/o88_anomaly_fermion_rep/data/_precloseout_20261002/01_anomaly_coefficients.json",
+     "open_problems_fresh/o88_anomaly_fermion_rep/data/_stagecloseout_20261016/01_anomaly_coefficients.json"
+    ]
+   },
+   "open_problems_fresh/o94_field_theorist_validation/scripts/verify_all.py": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o214_energy_budget_definition/scripts/verify_all.py",
+     "open_problems_fresh/o33_projection_mechanism/scripts/verify_all.py",
+     "open_problems_fresh/o73_h0_first_principles/scripts/verify_all.py"
+    ]
+   },
+   "open_problems_fresh/o99_light_ontology/scripts/05_final_verification.py": {
+    "count": 1,
+    "candidates": [
+     "open_problems_fresh/o170_phase_depth_distance/scripts/05_final_verification.py",
+     "open_problems_fresh/o86_sm_gr_coupling/scripts/05_final_verification.py"
+    ]
+   }
+  },
+  "moved": {},
+  "missing": {
+   "main_problems/p15_early_derivations/data/tanb_blind_prediction_v2.txt": 1,
+   "main_problems/p4_cmb_cold_spot/data/profiles.txt": 3,
+   "open_problems_fresh/o137_cy3_topological_resonance/data/a5_nodes_unit.npy": 4,
+   "open_problems_fresh/o26_node57_region/data/smica_iqu_2048.fits": 14,
+   "open_problems_fresh/o27_node47_foreground/data/COM_Mask_CMB-common-Mask-Int_2048_R3.00.fits": 6,
+   "main_problems/p5_crystal_stress/data/run_chain_summary.json": 3,
+   "main_problems/p15_early_derivations/data/d_tensor_positive.npy": 6,
+   "main_problems/p6_neutrino/data/results.txt": 1,
+   "main_problems/p6_neutrino/docs/01_..._prompt.md": 1,
+   "open_problems_fresh/o117_dh_line_of_sight/data/11_...json": 1,
+   "open_problems_fresh/o119_positron_excess/data/01-07.json": 1,
+   "open_problems_fresh/o121_black_hole_entropy/data/NN_x.json": 2,
+   "open_problems_fresh/o131_stacking_analysis/data/v9_01_stacked_waveform.py": 2,
+   "open_problems_fresh/o137_cy3_topological_resonance/docs/02_direction1_roadmap.md": 2,
+   "open_problems_fresh/o137_cy3_topological_resonance/docs/01_derivation_chain.md": 2,
+   "open_problems_fresh/o137_cy3_topological_resonance/data/adjacency.npy": 1,
+   "open_problems_fresh/o137_cy3_topological_resonance/data/rhombicosidodecahedron_unit.npy": 1,
+   "open_problems_fresh/o137_cy3_topological_resonance/data/gfan_secondaryfan_output.txt": 1,
+   "open_problems_fresh/o138_qm_measurement_structural/data/hilbert_space.npy": 1,
+   "open_problems_fresh/o138_qm_measurement_structural/data/final_summary.npz": 1,
+   "open_problems_fresh/o138_qm_measurement_structural/data/measurement_energy.npz": 1,
+   "open_problems_fresh/o138_qm_measurement_structural/data/observer_identity.npz": 1,
+   "open_problems_fresh/o139_finite_qft_to_qed/data/other_constants.en-US.md": 1,
+   "open_problems_fresh/o139_finite_qft_to_qed/docs/05_transfer_matrix_first_principles.md": 1,
+   "open_problems_fresh/o142_boson_mass_derivation/docs/05_transfer_matrix_first_principles.md": 1,
+   "open_problems_fresh/o142_boson_mass_derivation/docs/02_derivation_v2.md": 1,
+   "open_problems_fresh/o143_phase_selection_mechanism/docs/01_derivation_plan.md": 2,
+   "open_problems_fresh/o143_phase_selection_mechanism/scripts/04_step4_differentiation.py": 2,
+   "open_problems_fresh/o144_boson_identity/docs/02_x_construction_rule.md": 2,
+   "open_problems_fresh/o144_boson_identity/docs/04_music_test.md": 2,
+   "open_problems_fresh/o144_boson_identity/data/38_phi8_coupling.json": 1,
+   "open_problems_fresh/o144_boson_identity/docs/21_closeout.md": 1,
+   "open_problems_fresh/o145_22_11_locus/docs/05_transfer_matrix_first_principles.md": 1,
+   "open_problems_fresh/o146_beat_existence/data/01-05.json": 1,
+   "open_problems_fresh/o149_vg_locking/data/01-07.json": 2,
+   "open_problems_fresh/o153_legacy_numbers_redig/docs/idm_final_conclusion.md": 1,
+   "open_problems_fresh/o153_legacy_numbers_redig/docs/IDM_paper_v1.0.md": 1,
+   "open_problems_fresh/o153_legacy_numbers_redig/docs/IDM_narrative_part1.md": 1,
+   "open_problems_fresh/o153_legacy_numbers_redig/docs/IDM_paper_v4.0_zh.md": 1,
+   "open_problems_fresh/o159_dirichlet_fieldtheory/docs/02_data_test.md": 1,
+   "open_problems_fresh/o159_dirichlet_fieldtheory/docs/01_projection_derivation.md": 1,
+   "open_problems_fresh/o159_dirichlet_fieldtheory/docs/03_structural_findings.md": 1,
+   "open_problems_fresh/o166_tcmb_absolute_value/scripts/integrity_check.py": 1,
+   "open_problems_fresh/o169_da_spectral_first_principles/scripts/integrity_check.py": 3,
+   "open_problems_fresh/o171_a5_partition_theory/scripts/44_round11_audit.py": 2,
+   "open_problems_fresh/o171_a5_partition_theory/scripts/48b_rworld_positive_audit.py": 4,
+   "open_problems_fresh/o171_a5_partition_theory/docs/29_epsilon_support_law.md": 4,
+   "open_problems_fresh/o172_vsm_mechanism/data/step1-5_results.txt": 1,
+   "main_problems/p11_little_red_dots/data/COSMOS-Web_LRDs.dat": 2,
+   "open_problems_fresh/o199_eddington_critical_rate_forcing/data/01-06.json": 1,
+   "open_problems_fresh/o199_eddington_critical_rate_forcing/data/05_...json": 1,
+   "open_problems_fresh/o199_eddington_critical_rate_forcing/data/02_...json": 1,
+   "open_problems_fresh/o199_eddington_critical_rate_forcing/data/03_...json": 1,
+   "open_problems_fresh/o199_eddington_critical_rate_forcing/data/04_...json": 1,
+   "open_problems_fresh/o1_edge_length/scripts/11_audit_fix_theta_field.py": 3,
+   "open_problems_fresh/o204_wfield_constitution/data/wfield_equation.en-US.md": 1,
+   "open_problems_fresh/o206_per_mode_frequency/docs/08_o206_bridge.md": 1,
+   "open_problems_fresh/o206_per_mode_frequency/data/logs_NN.txt": 2,
+   "open_problems_fresh/o206_per_mode_frequency/docs/04_sumnu_verdict.md": 1,
+   "open_problems_fresh/o207_boson_mass_tower/data/10_gemini_check.json": 1,
+   "open_problems_fresh/o207_boson_mass_tower/data/08_tower_observation.json": 1,
+   "open_problems_fresh/o207_boson_mass_tower/data/06_handover_processing.json": 1,
+   "open_problems_fresh/o208_verification_architecture/scripts/02_density_baseline_report.py": 1,
+   "open_problems_fresh/o212_anchor_theorem/scripts/NN.py": 1,
+   "open_problems_fresh/o215_omegab_first_principles/data/01_energy_budget.json": 1,
+   "open_problems_fresh/o215_omegab_first_principles/data/02_sqrt_sum_identity.json": 1,
+   "open_problems_fresh/o216_delta_n_color/scripts/06_direction_review.py": 1,
+   "open_problems_fresh/o218_catalog_identity_criteria/docs/03_unified_criterion.md": 1,
+   "open_problems_fresh/o218_catalog_identity_criteria/docs/02_pool_closure_and_47.md": 1,
+   "open_problems_fresh/o220_spin_origin/scripts/05_domain_rule.py": 1,
+   "open_problems_fresh/o220_spin_origin/scripts/05_spin_value_uniqueness.py": 1,
+   "open_problems_fresh/o220_spin_origin/scripts/04_universe_winding.py": 1,
+   "open_problems_fresh/o220_spin_origin/scripts/02_chirality_symmetry.py": 1,
+   "open_problems_fresh/o220_spin_origin/scripts/03_spin_statistics.py": 1,
+   "open_problems_fresh/o221_low_energy_continuum/data/NN.txt": 1,
+   "open_problems_fresh/o221_low_energy_continuum/data/NN_name.txt": 1,
+   "open_problems_fresh/o222_qm_evaluation_semantics/docs/01_b2_contract.md": 6,
+   "open_problems_fresh/o222_qm_evaluation_semantics/docs/01_evaluation_semantics.md": 5,
+   "open_problems_fresh/o222_qm_evaluation_semantics/scripts/01_lazy_semantics.py": 5,
+   "open_problems_fresh/o224_amplitude_complex_phase_layer/data/12_shard_KKof12.json": 1,
+   "open_problems_fresh/o224_amplitude_complex_phase_layer/data/16_shard_KKof12.json": 1,
+   "open_problems_fresh/o224_amplitude_complex_phase_layer/data/16_shard_KKofNN.json": 2,
+   "open_problems_fresh/o225_mechanism_born_forcing/data/xx.json": 2,
+   "open_problems_fresh/o225_mechanism_born_forcing/data/38_x.json": 1,
+   "open_problems_fresh/o226_rollback_decoherence_time/docs/09_o226_r3_verdicts.md": 1,
+   "open_problems_fresh/o227_mapping_channel_no_signalling/docs/02_r1_results_13cells.md": 1,
+   "open_problems_fresh/o227_mapping_channel_no_signalling/docs/05_r1_sequence_multipartite.md": 1,
+   "open_problems_fresh/o227_mapping_channel_no_signalling/docs/04_r1_b5_randomness_cap.md": 1,
+   "open_problems_fresh/o227_mapping_channel_no_signalling/docs/03_r1_b4_no_entropy.md": 1,
+   "open_problems_fresh/o228_evaluation_resource_geometry/data/17_r8_critical_submachine.json": 1,
+   "open_problems_fresh/o229_mu2_b4_particle_accounting/data/24_...pre_rerun.json": 1,
+   "open_problems_fresh/o229_mu2_b4_particle_accounting/docs/25_r4_verdicts.md": 1,
+   "open_problems_fresh/o229_mu2_b4_particle_accounting/docs/xx.md": 1,
+   "open_problems_fresh/o231_super_ym_idcm_qft/scripts/01_kchain_scattering_operators.py": 1,
+   "open_problems_fresh/o231_super_ym_idcm_qft/scripts/02_coupling_structure_vs_running.py": 1,
+   "open_problems_fresh/o231_super_ym_idcm_qft/docs/05_final_comparison.md": 1,
+   "open_problems_fresh/o232_stellar_age_vs_horizon/scripts/03.py": 1,
+   "open_problems_fresh/o238_mass_as_cost/scripts/16_o206_bridge.py": 1,
+   "open_problems_fresh/o9_high_ell_peaks/data/act_dr6_cmb_sacc.fits": 2,
+   "open_problems_fresh/o27_node47_foreground/scripts/01_foreground_mask.py": 1,
+   "open_problems_fresh/o27_node47_foreground/scripts/03_multifreq_node47.py": 1,
+   "open_problems_fresh/o2_hot_spot_levels/docs/xx.md": 1,
+   "open_problems_fresh/o31_xi_zeros_fixedpoints/scripts/NN.py": 1,
+   "open_problems_fresh/o38_kappa_prediction/scripts/31_m0_scale_handoff_analysis.py": 1,
+   "main_problems/p4_cmb_cold_spot/data/idcm_interference_map.fits": 1,
+   "open_problems_fresh/o51_kchain_origin/data/06_summary.json": 1,
+   "main_problems/o26_node57_region/data/smica_iqu_2048.fits": 1,
+   "main_problems/o27_node47_foreground/data/COM_Mask_CMB-common-Mask-Int_2048_R3.00.fits": 1,
+   "open_problems_fresh/o53_cy3_reality/scripts/idcm_full_37d.py": 1,
+   "open_problems_fresh/o53_cy3_reality/scripts/idcm_jstar_quantized.py": 1,
+   "open_problems_fresh/o54_antimatter_abundance/data/01-28.json": 1,
+   "open_problems_fresh/o55_cf_sm_center_z3/scripts/09b_debug_enum.py": 1,
+   "open_problems_fresh/o57_cy3_projection_gen/scripts/62_lambda_exact.py": 1,
+   "open_problems_fresh/o57_cy3_projection_gen/scripts/test_blind_neutrino_predictions.py": 1,
+   "open_problems_fresh/o58_cy3_toric_palp/data/hf_metadata_audit.json": 2,
+   "main_problems/p15_early_derivations/data/d_tensor_final.npy": 4,
+   "main_problems/p15_early_derivations/data/P_fixed_v2.npy": 4,
+   "open_problems_fresh/o60_galaxy_mergers/docs/05_x.md": 1,
+   "open_problems_fresh/o62_lambda_first_principles/data/01-10.json": 1,
+   "open_problems_fresh/o66_mcomp_first_principles/data/01-09.json": 1,
+   "open_problems_fresh/o67_sm_labels/data/01-15.json": 1,
+   "open_problems_fresh/o68_gamma6_2power/data/01-04.json": 1,
+   "open_problems_fresh/o69_gamma_spectrum/data/01-06.json": 1,
+   "open_problems_fresh/o72_kchain_ktree_reality/scripts/batch_create_o95_o98.py": 1,
+   "open_problems_fresh/o73_h0_first_principles/docs/06_theta_star_candidate.md": 1,
+   "open_problems_fresh/o75_naming_convention/data/log_NN.txt": 3,
+   "open_problems_fresh/o76_z_redshift_translation/data/01-29.json": 1,
+   "open_problems_fresh/o76_z_redshift_translation/data/26.json": 1,
+   "open_problems_fresh/o76_z_redshift_translation/data/24.json": 1,
+   "open_problems_fresh/o76_z_redshift_translation/data/25.json": 1,
+   "open_problems_fresh/o78_observer_reframing/data/log_NN.txt": 61,
+   "open_problems_fresh/o79_postdiction_vs_prediction/data/01-04.json": 1,
+   "open_problems_fresh/o81_eom_unification/data/18_...txt": 1,
+   "open_problems_fresh/o81_eom_unification/scripts/18_...py": 1,
+   "open_problems_fresh/o82_mass_generation/data/log_NN.txt": 1,
+   "open_problems_fresh/o84_vacuum_energy_unified/data/01-03.json": 1,
+   "open_problems_fresh/o85_su12_breaking/docs/NN_slug.md": 1,
+   "open_problems_fresh/o85_su12_breaking/data/NN_slug.json": 2,
+   "open_problems_fresh/o85_su12_breaking/scripts/NN_slug.py": 2,
+   "open_problems_fresh/o85_su12_breaking/data/NN_...json": 1,
+   "open_problems_fresh/o86_sm_gr_coupling/data/05_..._rebuild_20260925.txt": 1,
+   "open_problems_fresh/o87_mode_1496_physics/data/05_composite_spectrum.json": 1,
+   "open_problems_fresh/o88_anomaly_fermion_rep/docs/02_breaking_chain_report.md": 2,
+   "open_problems_fresh/o88_anomaly_fermion_rep/scripts/09_...py": 1,
+   "open_problems_fresh/o88_anomaly_fermion_rep/docs/06_chain_contamination_ledger.md": 1,
+   "open_problems_fresh/o88_anomaly_fermion_rep/scripts/21_audit_stage1_independent.py": 1,
+   "open_problems_fresh/o89_mass_hierarchy_coupling/docs/02_breaking_chain_report.md": 1,
+   "open_problems_fresh/o8_scale_radius/data/half_radii.npy": 2,
+   "open_problems_fresh/o8_scale_radius/data/radial_profiles.npy": 2,
+   "open_problems_fresh/o8_scale_radius/data/half_radii_fine.npy": 1,
+   "open_problems_fresh/o8_scale_radius/data/all_node_radii.npy": 1,
+   "open_problems_fresh/o90_extra_u1_vacuum_energy/docs/02_breaking_chain_report.md": 2,
+   "open_problems_fresh/o93_cc_hz/data/09_route_b_final_v2.json": 1,
+   "open_problems_fresh/o98_lcdm_ionization_deviation/scripts/batch_create_o95_o98.py": 1,
+   "open_problems_fresh/o99_light_ontology/scripts/02_c_identity.py": 1
+  }
+ },
+ "orphan_docs": [
+  "main_problems/p10_ktree_structure/01_problem_record.md",
+  "main_problems/p10_ktree_structure/README.md",
+  "main_problems/p10_ktree_structure/SESSION_START.md",
+  "main_problems/p10_ktree_structure/final_result.md",
+  "main_problems/p11_little_red_dots/README.md",
+  "main_problems/p11_little_red_dots/SESSION_START.md",
+  "main_problems/p11_little_red_dots/final_result.md",
+  "main_problems/p11_little_red_dots/records/01_problem_record.md",
+  "main_problems/p11_little_red_dots/records/02_lrd_record.md",
+  "main_problems/p11_little_red_dots/records/03_lrd_mass_trap.md",
+  "main_problems/p11_little_red_dots/records/04_mass_scaling_framework.md",
+  "main_problems/p11_little_red_dots/records/05_lrd_cosmosweb_quantitative.md",
+  "main_problems/p11_little_red_dots/records/06_three_closures.md",
+  "main_problems/p11_little_red_dots/records/07_scaling_estrain_freefall.md",
+  "main_problems/p11_little_red_dots/records/08_environment_delta_audit.md",
+  "main_problems/p11_little_red_dots/records/09_projection_audit.md",
+  "main_problems/p11_little_red_dots/records/10_projection_extensions.md",
+  "main_problems/p11_little_red_dots/records/11_rg_flow.md",
+  "main_problems/p11_little_red_dots/records/12_rg_extensions.md",
+  "main_problems/p11_little_red_dots/records/13_closure_extensions.md",
+  "main_problems/p11_little_red_dots/records/14_lrd_double_peak_balmer.md",
+  "main_problems/p11_little_red_dots/records/15_closeout_attacks.md",
+  "main_problems/p11_little_red_dots/records/16_external_spectra_check.md",
+  "main_problems/p11_little_red_dots/records/17_rusakov_scan.md",
+  "main_problems/p11_little_red_dots/records/18_falsified_or_model_dependent.md",
+  "main_problems/p11_little_red_dots/records/19_forward_model_rejection.md",
+  "main_problems/p11_little_red_dots/records/20_t1_objectA.md",
+  "main_problems/p11_little_red_dots/records/21_scattering_channel_theorem.md",
+  "main_problems/p11_little_red_dots/records/22_side_ratio_audit.md",
+  "main_problems/p11_little_red_dots/records/23_full_sample_scan.md",
+  "main_problems/p11_little_red_dots/records/24_absorber_t1_final.md",
+  "main_problems/p11_little_red_dots/records/25_death_cause.md",
+  "main_problems/p11_little_red_dots/records/26_root_cause_equal_weight.md",
+  "main_problems/p11_little_red_dots/records/27_line_of_sight_operator.md",
+  "main_problems/p11_little_red_dots/records/28_truth_convergence.md",
+  "main_problems/p11_little_red_dots/records/29_o179_crosscheck.md",
+  "main_problems/p11_little_red_dots/records/30_pw_channel_exclusion.md",
+  "main_problems/p11_little_red_dots/records/31_o252_handback.md",
+  "main_problems/p11_little_red_dots/records/32_o252_verification.md",
+  "main_problems/p12_uhecrs/01_problem_record.md",
+  "main_problems/p12_uhecrs/README.md",
+  "main_problems/p12_uhecrs/SESSION_START.md",
+  "main_problems/p12_uhecrs/final_result.md",
+  "main_problems/p13_beat_periodic_table/01_problem_record.md",
+  "main_problems/p13_beat_periodic_table/README.md",
+  "main_problems/p13_beat_periodic_table/SESSION_START.md",
+  "main_problems/p14_global_routing_table/01_problem_record.md",
+  "main_problems/p14_global_routing_table/README.md",
+  "main_problems/p14_global_routing_table/SESSION_START.md",
+  "main_problems/p14_global_routing_table/docs/03_wow_signal_record.md",
+  "main_problems/p14_global_routing_table/docs/04_wfield_engineering_honest.md",
+  "main_problems/p14_global_routing_table/docs/05_handover.md",
+  "main_problems/p14_global_routing_table/docs/31_p14_audit_20261020.md",
+  "main_problems/p14_global_routing_table/docs/32_doc_by_doc_review.md",
+  "main_problems/p14_global_routing_table/docs/33_write_theory_exhaustion.md",
+  "main_problems/p14_global_routing_table/docs/34_spectral_sync_proposal.md",
+  "main_problems/p14_global_routing_table/docs/35_winding_topological_bits.md",
+  "main_problems/p14_global_routing_table/docs/36_winding_write_erase.md",
+  "main_problems/p14_global_routing_table/docs/37_winding_cost_mincover.md",
+  "main_problems/p14_global_routing_table/docs/38_winding_energy_bridge.md",
+  "main_problems/p14_global_routing_table/docs/39_coupling_homology.md",
+  "main_problems/p14_global_routing_table/final_result.md",
+  "main_problems/p15_early_derivations/README.md",
+  "main_problems/p15_early_derivations/docs/phi_power_simplification.md",
+  "main_problems/p15_early_derivations/docs/research_direction.md",
+  "main_problems/p16_reaction_network_dynamics/01_problem_record.md",
+  "main_problems/p16_reaction_network_dynamics/SESSION_START.md",
+  "main_problems/p17_transport_operator/01_problem_record.md",
+  "main_problems/p17_transport_operator/SESSION_START.md",
+  "main_problems/p18_condensation_kinetics/01_problem_record.md",
+  "main_problems/p18_condensation_kinetics/SESSION_START.md",
+  "main_problems/p19_field_eom_defect_dynamics/01_problem_record.md",
+  "main_problems/p19_field_eom_defect_dynamics/SESSION_START.md",
+  "main_problems/p1_bbn/01_problem_record.md",
+  "main_problems/p1_bbn/03_first_results.md",
+  "main_problems/p1_bbn/04_li7_suppression.md",
+  "main_problems/p1_bbn/06_complete_record.md",
+  "main_problems/p1_bbn/08_omegab_direct.md",
+  "main_problems/p1_bbn/09_summary.md",
+  "main_problems/p1_bbn/10_residual_resolution.md"
+ ],
+ "generated_at": "2026-12-22T09:52:09+00:00"
+}
