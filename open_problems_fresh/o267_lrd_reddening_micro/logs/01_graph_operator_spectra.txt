@@ -1,0 +1,34 @@
+==============================================================================
+O267 R1 S1 — 圖算子譜（exact, ℚ(ζ₁₇₆)）
+==============================================================================
+
+[A] 精確譜和（ℚ(ζ₁₇₆)，多項式約化）
+[PASS] A1: Σγ(1..88) = 178 (expect 178)
+[PASS] A2: Σγ_even = 90 (expect 90)
+[PASS] A3: Σγ_odd = 88 = 2N_d = 88
+[PASS] A4: γ₄₄ = 2 = μ² = 2
+[PASS] A5: γ₈₈ = 4 = B = 4
+[PASS] A6: h(m) = γ_{2m} 對 m=1..44 逐位一致（True …）：44/44
+[PASS] A7: h(m)+h(44−m)=4：失敗 0/43
+[PASS] A8: 21 對 + 無配 [22, 44]（44 = 2×21 + 2）
+[PASS] A9: Σ_{m=1..43} h(m) = 86 = 4×21+2 = 86
+[PASS] A10: N_eff = N_d−μ² = 42 = 2×21
+
+[B] C₈₈ 拉普拉斯（整數矩陣精確）
+[PASS] B1: Tr L(C₈₈) = 176 = 4N_d = 176
+[PASS] B2: Tr L² = 528 (=6×88)；Tr L³ = 1760 (=20×88)
+[PASS] B3: eig L(C₈₈) ≡ 4sin²(πk/88)：max 相對差 = 3.043e-13
+[PASS] B4: Kirchhoff τ(C₈₈) = 87×87 minor 整數 det = 88 (expect 88)
+[PASS] B5: Tr A(C₈₈)² = 176 = 4N_d = 176
+
+[C] C₁₇₆ 與 D-D 路徑
+[PASS] C1: C₁₇₆ 全譜 Σ(1..175) = 352 = 4×88；半集 Σ(1..88) = 178
+[PASS] C2: D-D 路徑 (87 內部) eig ≡ 4sin²(πn/176) n=1..87：max 相對差 = 1.033e-13；Tr = 174.000000 (=174)
+
+[D] A₅ 節點圖（正典，60 節點 4-正則）
+[PASS] D1: A₅ 圖：V=60, E=120, deg set=[4]
+[PASS] D2: Tr A² = 240 (=240=4×60)；Tr A³ = 120 (=6×20 三角)；Tr A⁴ = 1920
+[PASS] D3: A₅ 不變量之比命中 88/21：0 條 []（survey，非判負）
+
+RESULT: 20/20 PASS
+data: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o267_lrd_reddening_micro/data/01_graph_operator_spectra.json

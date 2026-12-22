@@ -1,0 +1,165 @@
+{
+  "n_checks": 20,
+  "n_pass": 20,
+  "checks": [
+    {
+      "id": "A1",
+      "ok": true,
+      "detail": "Σγ(1..88) = 178 (expect 178)"
+    },
+    {
+      "id": "A2",
+      "ok": true,
+      "detail": "Σγ_even = 90 (expect 90)"
+    },
+    {
+      "id": "A3",
+      "ok": true,
+      "detail": "Σγ_odd = 88 = 2N_d = 88"
+    },
+    {
+      "id": "A4",
+      "ok": true,
+      "detail": "γ₄₄ = 2 = μ² = 2"
+    },
+    {
+      "id": "A5",
+      "ok": true,
+      "detail": "γ₈₈ = 4 = B = 4"
+    },
+    {
+      "id": "A6",
+      "ok": true,
+      "detail": "h(m) = γ_{2m} 對 m=1..44 逐位一致（True …）：44/44"
+    },
+    {
+      "id": "A7",
+      "ok": true,
+      "detail": "h(m)+h(44−m)=4：失敗 0/43"
+    },
+    {
+      "id": "A8",
+      "ok": true,
+      "detail": "21 對 + 無配 [22, 44]（44 = 2×21 + 2）"
+    },
+    {
+      "id": "A9",
+      "ok": true,
+      "detail": "Σ_{m=1..43} h(m) = 86 = 4×21+2 = 86"
+    },
+    {
+      "id": "A10",
+      "ok": true,
+      "detail": "N_eff = N_d−μ² = 42 = 2×21"
+    },
+    {
+      "id": "B1",
+      "ok": true,
+      "detail": "Tr L(C₈₈) = 176 = 4N_d = 176"
+    },
+    {
+      "id": "B2",
+      "ok": true,
+      "detail": "Tr L² = 528 (=6×88)；Tr L³ = 1760 (=20×88)"
+    },
+    {
+      "id": "B3",
+      "ok": true,
+      "detail": "eig L(C₈₈) ≡ 4sin²(πk/88)：max 相對差 = 3.043e-13"
+    },
+    {
+      "id": "B4",
+      "ok": true,
+      "detail": "Kirchhoff τ(C₈₈) = 87×87 minor 整數 det = 88 (expect 88)"
+    },
+    {
+      "id": "B5",
+      "ok": true,
+      "detail": "Tr A(C₈₈)² = 176 = 4N_d = 176"
+    },
+    {
+      "id": "C1",
+      "ok": true,
+      "detail": "C₁₇₆ 全譜 Σ(1..175) = 352 = 4×88；半集 Σ(1..88) = 178"
+    },
+    {
+      "id": "C2",
+      "ok": true,
+      "detail": "D-D 路徑 (87 內部) eig ≡ 4sin²(πn/176) n=1..87：max 相對差 = 1.033e-13；Tr = 174.000000 (=174)"
+    },
+    {
+      "id": "D1",
+      "ok": true,
+      "detail": "A₅ 圖：V=60, E=120, deg set=[4]"
+    },
+    {
+      "id": "D2",
+      "ok": true,
+      "detail": "Tr A² = 240 (=240=4×60)；Tr A³ = 120 (=6×20 三角)；Tr A⁴ = 1920"
+    },
+    {
+      "id": "D3",
+      "ok": true,
+      "detail": "A₅ 不變量之比命中 88/21：0 條 []（survey，非判負）"
+    }
+  ],
+  "ring_C88": {
+    "N": 88,
+    "Tr_L": 176,
+    "Tr_L2": 528,
+    "Tr_L3": 1760,
+    "Tr_A2": 176,
+    "tau_kirchhoff": 88,
+    "eig_vs_exact_max_rel": 3.0433919707777015e-13
+  },
+  "ring_C176": {
+    "half_sum": 178,
+    "full_sum": 352
+  },
+  "dd_path_87": {
+    "trace": 174.00000000000003,
+    "eig_vs_exact_max_rel": 1.032858158712959e-13
+  },
+  "A5_graph": {
+    "V": 60,
+    "E": 120,
+    "TrA2": 240,
+    "TrA3": 120,
+    "TrA4": 1920,
+    "eig_min": -2.6180339887498967,
+    "eig_max": 4.0,
+    "eig_unique_rounded": [
+      -2.618034,
+      -2.477352,
+      -2.236068,
+      -1.0,
+      -0.381966,
+      -0.0,
+      0.551929,
+      1.0,
+      1.381966,
+      2.236068,
+      2.925423,
+      3.618034,
+      4.0
+    ],
+    "ratio_hits_88_21": []
+  },
+  "spectrum_exact": {
+    "sum_all_1_88": 178,
+    "sum_even": 90,
+    "sum_odd": 88,
+    "gamma44": 2,
+    "gamma88": 4,
+    "sum_h_1_43": 86,
+    "pairs": 21,
+    "unpaired_modes": [
+      22,
+      44
+    ],
+    "N_d": 44,
+    "N_eff": 42,
+    "B": 4,
+    "mu2": 2
+  }
+}

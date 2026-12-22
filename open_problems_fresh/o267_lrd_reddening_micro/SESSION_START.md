@@ -26,3 +26,13 @@ LRD β 微觀動力學與紅化斜率機制
 
 - 禁新增自由參數；禁以觀測形狀擬合生成元；禁跨版本引用。
 - 未跑 script 的數字不得寫入任何記錄。
+
+## Session 記錄（R1 — 2026-12-22，verdict = partial）
+
+- 預註冊凍結：`docs/01_r1_prereg.md`（跑前）。
+- `scripts/01_graph_operator_spectra.py` → **20/20 PASS**（ℚ(ζ₁₇₆) 精確；C₈₈/C₁₇₆/D-D/A₅ 四族算子）。
+- `scripts/02_ratio_reproduction.py` → **5/5 PASS**（88/21 = Tr L(C₈₈)/(N_d−μ²) = Σ_odd/pairs；候選池 2/630；判別力不足旗）。
+- `scripts/03_lrd_blind_test.py` → **4/4 PASS**（id%2 凍結分割；盲測半 4.597±0.761，σ(88/21)=+0.53）。
+- 結果：`docs/02_r1_results.md`。判詞：S1 🟢｜S2 🟢 譜層／🔴 動力學層｜S3 🟢 盲測半支持（sample-split）
+- 殘留（🔴 step operator 譜、為何除 21、A₅ 邊遍歷；🟡 判別力、CEERS/JADES）交 P20 closeout。
+- register：O267 `progress --verdict partial`（note 124 字，已核未截斷）。
