@@ -1,0 +1,11 @@
+O172 - Step 6: B (scheme) + C (correction identity)
+B1 y_t(172.69) = 0.991880987891: PASS
+B2 y_t(MSbar 162.5) = 0.9333526002 [0.92473704, 0.94541439]: PASS
+B3 scheme shift / residue = 7.20881x: PASS
+B4 converted MSbar y_t = 0.93553521 inside PDG band: PASS
+B5 O34 ratio mixed-scheme: mixed dev 0.004872%, msbar dev 6.011%: PASS
+C1-C4 A=90, B_w=35, rho^2=4/3150=2/1575, 45=A/mu^2, 35=B_w: PASS
+C5 88-chain Tr(Dir)-Tr(Neu) = 2 = mu^2: PASS
+C6 33-tree Tr(Dir)-Tr(Neu) = 2 same value other mechanism: PASS
+C7 1st-order >> delta, 2nd-order product = delta: PASS
+C8 linear vs sqrt discrimination: PASS
