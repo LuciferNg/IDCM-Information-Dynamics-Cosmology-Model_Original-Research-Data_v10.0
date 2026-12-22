@@ -1,5 +1,5 @@
-O172 - Step 4: mechanism + verdict
+O172 - Step 4: mechanism + verdict (rev 2026-12-22)
 [trace] all factors -> closed O: PASS
-[1] y_t = 0.99188099 (0.78% off 1): PASS
-[2] 71 in both scale and mass closures: PASS
-[3] honest verdict: mechanism GREEN, prediction YELLOW: PASS
+[1] y_t = 0.99188099 (1-y_t = 0.00811901, dev 0.818547%, m_t = 172.69 pole): PASS
+[2] O34 m_t closure recomputed = 172.76842 GeV (dev 0.0048725%): PASS
+[3] honest verdict: mechanism GREEN, prediction YELLOW, residual OPEN: PASS

@@ -31,7 +31,13 @@ print(f"  M0     = {nstr(M0_MeV, 22)} MeV   (O147: 27.900915)")
 print(f"  v_eff  = {nstr(v_eff_eV*1e-6, 22)} MeV")
 print(f"  v_SM   = {nstr(v_SM_eV*1e-9, 12)} GeV")
 print(f"  v_SM/v_eff = {nstr(ratio, 25)}")
-results.append(True)
+# [0] provenance assertion (was a bare results.append(True) before 2026-12-22):
+#     the cascade M0 must reproduce the O147 quoted value 27.900915 MeV
+m0_rel = abs(M0_MeV - mpf("27.900915")) / M0_MeV
+ok0 = m0_rel < mpf("1e-6")
+print(f"  [0] M0 matches O147 quoted 27.900915 MeV (rel {nstr(m0_rel, 4)}): "
+      f"{'PASS' if ok0 else 'FAIL'}")
+results.append(ok0)
 
 # --- [1] O40 formula at 60 digits -----------------------------------
 f_40 = 88 * 71 * (1 - mpf(4) / mpf(3150))
@@ -87,6 +93,8 @@ print("=" * 72)
 
 with open("data/step1_audit_results.txt", "w") as f:
     f.write("O172 - Step 1: 60-digit audit\n")
+    f.write(f"[0] M0 vs O147 quoted 27.900915 MeV rel = {nstr(m0_rel, 4)}: "
+            f"{'PASS' if ok0 else 'FAIL'}\n")
     f.write(f"[1] dev = {nstr(dev_40, 8)}% (float64 'dev=0' was rounding): {'PASS' if ok1 else 'FAIL'}\n")
     f.write(f"[2] M0_required = {nstr(M0_req*1e-6, 18)} MeV vs cascade {nstr(M0_MeV, 18)}: {'PASS' if ok2 else 'FAIL'}\n")
     f.write(f"[3] composite identities (1575/1573): {'PASS' if ok3 else 'FAIL'}\n")

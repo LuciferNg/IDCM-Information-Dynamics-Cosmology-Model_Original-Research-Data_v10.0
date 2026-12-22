@@ -1,6 +1,7 @@
-O172 - Step 2: uniqueness search
-[1] pure products 2/3-op within 1e-6: 0/0 hits
-[2] a*b*(1-p/q) hits within 1e-8: 0 (ours uses composite 1575=45*35)
-[3] phi-ladder k=18.1598738597177: rejected (no structural match)
-[4] spectral products: excluded
-CONCLUSION: 88*71*(1-2/1575) is the unique operator-pool candidate
+O172 - Step 2: uniqueness search (rev 2026-12-22; 71 in pool)
+[0] 71 in pool, 88*71 = 6248: PASS
+[1] pure products 2/3-op within 1e-6: 0/0 hits: PASS
+[2] a*b*(1-p/q): raw 4 hits, 1 distinct identity = 88*71*(1-2/1575): PASS
+[3] phi-ladder k=18.1598738597177: best L6+L4/44 rel 4.31162e-5 -> rejected: PASS
+[4] spectral products excluded (min rel dev 0.999999): PASS
+CONCLUSION: 88*71*(1-2/1575) is the unique operator-pool candidate up to algebraic re-labelling
