@@ -1,0 +1,51 @@
+{
+  "script": "04_audit_independent",
+  "PASS": 17,
+  "FAIL": 0,
+  "checks": 17,
+  "results": {
+    "QF1": {
+      "K0": "0.619817277180971016",
+      "dirichlet_dev": "1.4391e-60",
+      "verdict": "閉式 Dirichlet kernel 獨立復現 K(d)"
+    },
+    "QF2": {
+      "TrQ2_spec": "6.105710329711276",
+      "TrQ2_direct": "6.105710329711276",
+      "lambda_1": "-0.007362780640638264",
+      "verdict": "譜與矩陣兩路一致 ⟹ 生成元譜可信"
+    },
+    "QF3": {
+      "zero_modes": [
+        0
+      ],
+      "verdict": "唯一吸收類"
+    },
+    "QF4": {
+      "n_over_p": "0.14261761295542",
+      "Yp": "0.249633142949",
+      "DH": "2.45686160799e-5",
+      "Li7H": "1.62291245282e-10",
+      "He3H": "9.38437628598e-6",
+      "verdict": "P1 五個錨值由公式獨立重算成功"
+    },
+    "QF5": {
+      "tuning": "7.0117566777156",
+      "verdict": "與 script 02 QB2 一致"
+    },
+    "QF6": {
+      "N_search": 1806,
+      "hits_1pct": 4,
+      "perm_expected": 4.0,
+      "verdict": "兩個 null（bootstrap/置換）皆報高密度 ⟹ 命中 inadmissible"
+    },
+    "QF7": {
+      "t_min_Gyr": "6.7350233888",
+      "verdict": "時標下界與 script 01/02 一致"
+    },
+    "QF8": {
+      "k_slow": 1,
+      "verdict": "鬆弛由環上基頻（波長 88 站）主導"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "script": "02_network_generator",
+  "PASS": 17,
+  "FAIL": 0,
+  "checks": 17,
+  "results": {
+    "QE1": {
+      "lambda_1": "-0.007362780640638264",
+      "lambda_max": "-0.3761818670960309",
+      "trace_Q": "-20.38458086420274",
+      "verdict": "唯一零模 ⟹ 長時極限唯一（uniform）"
+    },
+    "QB1": {
+      "n_over_p_network": "1",
+      "n_over_p_P1": "0.142617612955",
+      "ratio": "7.01175667774",
+      "rel_dev": "6.011756678",
+      "long_time_dev": "1.2154327e-63",
+      "verdict": "uniform 終態 ⟹ n/p = 1，與 P1 差 7.0118×"
+    },
+    "QB2": {
+      "tuning_factor": "7.0117566777156",
+      "dof_min": 1,
+      "verdict": "零參數不可能；任何復現必靠調 Γ 比例 ⟹ 預先判負"
+    },
+    "QB3": {
+      "N_search": 1806,
+      "hits_1pct": 4,
+      "hits_5pct": 20,
+      "null_expected_hits_1pct": 3.9651,
+      "verdict": "無字典 ⟹ 任何比值命中 inadmissible（密度 ≥ 1/100）"
+    },
+    "QB4": {
+      "Yp_network": "1",
+      "DH_network": "1",
+      "Li7H_network": "1",
+      "P1": {
+        "Yp": "0.249633",
+        "DH": "2.4568e-5",
+        "Li7H": "1.6229e-10"
+      },
+      "verdict": "三比值零參數預言皆 = 1 ⟹ 全異於 P1"
+    },
+    "QE2": {
+      "t_relax_Gyr": "1829.47821415",
+      "log10_t_relax_over_180s": "17.5061587",
+      "verdict": "網絡自身鬆弛 = Gyr 級 ⟹ 秒級 BBN 動力學不可存在"
+    }
+  }
+}

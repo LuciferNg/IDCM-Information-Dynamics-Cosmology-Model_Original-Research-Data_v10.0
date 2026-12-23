@@ -1,0 +1,42 @@
+{
+  "script": "01_pipe_kernel_site_basis",
+  "PASS": 21,
+  "FAIL": 0,
+  "checks": 21,
+  "results": {
+    "S_gamma": "90.0",
+    "f_proj": "0.771960195962724692",
+    "Trace_pipe": "54.5439203919254494",
+    "QA1": {
+      "offdiag_max": "0",
+      "offdiag_nonzero": 0,
+      "verdict": "模態基路線① 恆零（P16 J1 復核）"
+    },
+    "QA2": {
+      "K0": "0.619817277180971016",
+      "K_max_off": "0.295953640817",
+      "K_min_off": "0.000737578359805",
+      "imag_max": "2.148e-60",
+      "verdict": "站基 kernel 稠密 ⟹ 路線① 在站基未被 J1 覆蓋"
+    },
+    "QA3": {
+      "rowsum_max": "1.9447e-61",
+      "colsum_max": "1.9447e-61",
+      "Gamma0": "0.384173457092032653",
+      "stationary": "uniform",
+      "verdict": "任何初態長時極限 → uniform ⟹ 所有物種丰度相等"
+    },
+    "QA4": {
+      "t_min_Gyr": "6.7350233888",
+      "t_BBN_s": "180",
+      "ratio": "1.180784301e+15",
+      "log10_ratio": "15.0721705702",
+      "verdict": "晶格最快時標 ≥ 6.7 Gyr ⟹ BBN 秒級歷程唔存在"
+    },
+    "QA5": {
+      "asym_colsum": "7.5",
+      "spread_nontranslation": "3916.0",
+      "verdict": "兩個控制皆 FAIL 判據，證明判據有鑑別力"
+    }
+  }
+}
