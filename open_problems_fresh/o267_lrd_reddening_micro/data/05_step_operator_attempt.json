@@ -1,0 +1,130 @@
+{
+  "n_checks": 3,
+  "n_pass": 3,
+  "checks": [
+    {
+      "id": "QB1",
+      "ok": true,
+      "detail": "八候選 × 特徵值比：命中 88/21 = 0 條 ⟹ 路由 ①「譜分解→每步」以特徵值比形式判負"
+    },
+    {
+      "id": "QC1",
+      "ok": true,
+      "detail": "熱核流 dβ/dℓ = 2γ(ν)：γ∈[0,4] ⟹ 斜率 ∈ [0,8] 隨模態變 ⟹ 非法常數律（候選判負）"
+    },
+    {
+      "id": "QC2",
+      "ok": true,
+      "detail": "扇區平均對 obs σ（只報）：even +0.02／odd -0.16／all -0.07（全在 1σ 內；無判別力）"
+    }
+  ],
+  "QB": {
+    "candidates": {
+      "K1=L(C88)": {
+        "a_Tr_over_rank": 2.0229885057471266,
+        "b_TrS2_over_TrS": 3.0,
+        "c_sum_inv": 645.2499999999377,
+        "d_lmax_over_lmin": 784.9646644424029,
+        "e_mean_nonzero": 2.0229885057471266,
+        "f_eig_ratio_hits": 0,
+        "note": "Tr/rank=176/87, TrL²/TrL=3（精確）"
+      },
+      "K2=D(bipartite)": {
+        "a_Tr_over_rank": 0.0,
+        "b_TrS2_over_TrS": null,
+        "c_sum_inv": 0.0,
+        "d_lmax_over_lmin": 1.0,
+        "e_mean_nonzero": 0.0,
+        "f_eig_ratio_hits": 0,
+        "note": "±1 各 44"
+      },
+      "K3=S(shift)": {
+        "a_Tr_over_rank": 1.652424966883954e-16,
+        "b_TrS2_over_TrS": null,
+        "c_sum_inv": -5.684341886080802e-14,
+        "d_lmax_over_lmin": 14.01754204568411,
+        "e_mean_nonzero": 1.6588797519108444e-16,
+        "f_eig_ratio_hits": 0,
+        "note": "88 次單位根"
+      },
+      "K4=P0(principal)": {
+        "a_Tr_over_rank": 0.9999999999999981,
+        "b_TrS2_over_TrS": 0.999999999999999,
+        "c_sum_inv": 1.0000000000000016,
+        "d_lmax_over_lmin": 1.0,
+        "e_mean_nonzero": 0.9999999999999986,
+        "f_eig_ratio_hits": 0,
+        "note": "rank 1"
+      },
+      "K5=I−L/4(lazy)": {
+        "a_Tr_over_rank": 0.5057471264367817,
+        "b_TrS2_over_TrS": 0.75,
+        "c_sum_inv": 2580.999999999751,
+        "d_lmax_over_lmin": 784.9646644424029,
+        "e_mean_nonzero": 0.5057471264367817,
+        "f_eig_ratio_hits": 0,
+        "note": "cos²(πk/88), Tr=44"
+      },
+      "K6=branch isometry": {
+        "a_Tr_over_rank": 1.0,
+        "b_TrS2_over_TrS": 1.0,
+        "c_sum_inv": 44.0,
+        "d_lmax_over_lmin": 1.0,
+        "e_mean_nonzero": 1.0,
+        "f_eig_ratio_hits": 0,
+        "note": "T†T=I₄₄（Tr=44）"
+      },
+      "K7=pair-ladder shift": {
+        "a_Tr_over_rank": -7.401486830834377e-17,
+        "b_TrS2_over_TrS": null,
+        "c_sum_inv": 20.99999999999995,
+        "d_lmax_over_lmin": 13.381489999654747,
+        "e_mean_nonzero": -7.401486830834377e-17,
+        "f_eig_ratio_hits": 0,
+        "note": "21 次單位根"
+      },
+      "K8=duality J(45d)": {
+        "a_Tr_over_rank": 0.022222222222222223,
+        "b_TrS2_over_TrS": 45.0,
+        "c_sum_inv": 1.0,
+        "d_lmax_over_lmin": 1.0,
+        "e_mean_nonzero": 0.022222222222222223,
+        "f_eig_ratio_hits": 0,
+        "note": "±1：23/+1, 22/−1（1 固定）"
+      }
+    },
+    "n_eig_ratio_hits": 0,
+    "exact_invariants": {
+      "K1_a": "176/87",
+      "K1_b": "3",
+      "K1_c": "2581/4",
+      "K5_Trace": "44"
+    },
+    "verdict": "路由① 譜特徵值比形式判負；唯一精確路 = 模態計數比 Tr L/N_eff"
+  },
+  "QC": {
+    "sector_2langle_gamma": {
+      "even": {
+        "value_exact": "45/11",
+        "value": 4.090909090909091,
+        "sigma_vs_obs": 0.02047714236557774,
+        "sigma_vs_88_21": -0.20031159060143686
+      },
+      "odd": {
+        "value_exact": "4",
+        "value": 4.0,
+        "sigma_vs_obs": -0.16241604905312476,
+        "sigma_vs_88_21": -0.38320478202013936
+      },
+      "all": {
+        "value_exact": "89/22",
+        "value": 4.045454545454546,
+        "sigma_vs_obs": -0.07096945334377262,
+        "sigma_vs_88_21": -0.2917581863107872
+      }
+    },
+    "obs": 4.0807307,
+    "err": 0.4970611,
+    "verdict": "熱核流非普適（mode-dependent）⟹ 判負"
+  }
+}

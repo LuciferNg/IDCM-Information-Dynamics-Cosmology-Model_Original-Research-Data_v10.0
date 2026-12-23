@@ -1,0 +1,57 @@
+{
+  "n_checks": 5,
+  "n_pass": 5,
+  "checks": [
+    {
+      "id": "QF0",
+      "ok": true,
+      "detail": "A₅ 正典圖 V=60, E=120"
+    },
+    {
+      "id": "QF1",
+      "ok": true,
+      "detail": "Tr H³ = 120（=6×20 三角形）；Tr H⁴ = 240；Tr LG² = 720"
+    },
+    {
+      "id": "QF2",
+      "ok": true,
+      "detail": "Hashimoto 譜 |λ| 比命中 88/21 = 0 條"
+    },
+    {
+      "id": "QF3",
+      "ok": true,
+      "detail": "A₅ 邊遍歷不變量清單：V=60, E=120, TrH^1..4=[0, 0, 120, 240], TrLG^2..4=[720, 1560, 10560] ⟹ 無 21 / 無 88/21"
+    },
+    {
+      "id": "QF4",
+      "ok": true,
+      "detail": "不變量清單出現 21: False；出現 88: False ⟹ 21/88 只屬 88-ring 對偶配對結構"
+    }
+  ],
+  "A5": {
+    "V": 60,
+    "E": 120,
+    "oriented_arcs": 240
+  },
+  "Tr_H": {
+    "1": 0,
+    "2": 0,
+    "3": 120,
+    "4": 240,
+    "5": 720,
+    "6": 480,
+    "7": 2520,
+    "8": 12720
+  },
+  "Tr_LG": {
+    "2": 720,
+    "3": 1560,
+    "4": 10560
+  },
+  "H_eig_abs_max": 3.000000000000014,
+  "spectral_radius_2sqrt3": 3.4641016151377544,
+  "ratio_hits_88_21": 0,
+  "contains_21": false,
+  "contains_88": false,
+  "verdict": "A₅ 邊遍歷（Hashimoto/line graph）不產生 88/21、亦無 21；21 屬 88-ring 對偶配對"
+}

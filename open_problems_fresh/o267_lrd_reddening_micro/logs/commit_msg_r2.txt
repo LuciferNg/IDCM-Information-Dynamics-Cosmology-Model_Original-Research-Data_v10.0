@@ -1,0 +1,13 @@
+O267 R2: 殘留攻堅 — 對偶/rungs 4/4、step operator 判負 3/3、A₅ 邊遍歷判負 5/5、CEERS 外部兩輪負
+
+- QA (scripts/04) 4/4：二部符號 D ⟹ DAD=−A、DLD=4I−L、L+DLD=4I（整數精確）；
+  even 扇區 21 對＋單態{44,88}（γ=2,4）Σ=90；odd 扇區 22 對 Σ=88；
+  β = B·22/21 = 88/21；21 = N_eff/2 = η φ-指數 ⟹「為何除 21」結構識別。
+- QB (scripts/05) 3/3：K1–K8 × 五泛函 ＋ 特徵值兩兩比 命中 88/21 = 0
+  ⟹ 路由①「譜分解→每步」以特徵值比形式判負；熱核流 dβ/dℓ=2γ(ν) 非普適判負。
+- QF (scripts/08) 5/5：A₅ Hashimoto Tr H^k=[0,0,120,240,720,480,2520,12720]、
+  line graph 120/1560/10560；無 21、無 88/21 ⟹ A₅ 邊遍歷判負。
+- QD (scripts/06) CEERS 初版：n=32，χ²/dof=112.6/4（污染：F444W≈34 且 err=0）⟹ 無效。
+- QE (scripts/07, post-hoc 修正 docs/04)：n=19，−2.666±1.932，σ(88/21)=−3.55 ⟹ 不支持；
+  與 R1 COSMOS 半樣本 4.60±0.76 張力 3.5σ。
+- 結果 docs/05_r2_results.md；register progress partial ＋ handoff → P20。

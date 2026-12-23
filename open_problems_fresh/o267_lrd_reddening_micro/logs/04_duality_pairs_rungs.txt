@@ -1,0 +1,10 @@
+==============================================================================
+O267 R2 QA — 對偶算子／扇區配對／rungs（ℚ(ζ₁₇₆) + 整數矩陣精確）
+==============================================================================
+[PASS] QA1: D A D = −A: True；D L D = 4I−L: True；L+DLD = 4I: True
+[PASS] QA2: even: 21 對（每對和 4：True）＋單態 [44, 88] γ=[2, 4]；Σ = 90 = 4·21+2+4
+[PASS] QA3: odd: 22 對（每對和 4）＋單態 []；Σ = 88 = 4·22
+[PASS] QA4: 43 對 + 2 單態 = 88 模；β = B·22/21 = 88/21 = 88/21；21 = N_eff/2 = η 之 φ-指數
+
+RESULT: 4/4 PASS
+data: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o267_lrd_reddening_micro/data/04_duality_pairs_rungs.json

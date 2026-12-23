@@ -1,0 +1,19 @@
+==============================================================================
+O267 R2b QE — CEERS DR1 外部樣本（品質閘修正）
+==============================================================================
+catalog sha256 = ce321809bec14afbdc48ce1aa97bda651f25ef36d26119a8fa8cf7f1904d3504
+rows=87345  quality=26531  5<z<9=897  n_sel=19
+z median=7.76  Av median=0.62  m444 median=25.43
+[PASS] QE1: n_sel = 19（≥15 門檻）
+  115-150: slope=+1.808±4.095 n=19 dβ/dℓ=6.268
+  150-277: slope=-7.966±3.031 n=19 dβ/dℓ=-11.926
+  277-444: slope=+2.874±1.757 n=19 dβ/dℓ=5.633
+  115-277: slope=-6.157±4.951 n=19 dβ/dℓ=-6.438
+  150-444: slope=-5.091±3.866 n=19 dβ/dℓ=-4.321
+  加權 dβ/dℓ = -2.6662 ± 1.9315  χ²/dof=11.15/4  σ(88/21)=-3.55  σ(4.0)=-3.45
+[FAIL] QE2: σ(88/21) = -3.55 ⟹ 不支持 (|σ|>2)
+[PASS] QE3: χ²/dof = 2.79 ⟹ 自洽
+[PASS] QE4: σ(4.0) = -3.45（只報）
+
+RESULT: 3/4 PASS
+data: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o267_lrd_reddening_micro/data/07_ceers_external_amend.json

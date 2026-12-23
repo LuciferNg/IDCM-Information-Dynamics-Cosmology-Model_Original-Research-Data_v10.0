@@ -1,0 +1,18 @@
+==============================================================================
+O267 R2 QD — CEERS DR1 外部 LRD 樣本盲測
+==============================================================================
+catalog sha256 = ce321809bec14afbdc48ce1aa97bda651f25ef36d26119a8fa8cf7f1904d3504
+rows=87345  4-band finite+err<0.2=29413  3<z<9=4481  LRDecuts+n_sel=32
+z median=7.35  Av median=0.47
+[PASS] QD1: n_sel = 32 (≥30 門檻)
+  115-150: slope=-0.350±0.311 n=32 dβ/dℓ=-1.214
+  150-277: slope=+20.866±3.047 n=32 dβ/dℓ=31.240
+  277-444: slope=-14.009±3.100 n=32 dβ/dℓ=-27.452
+  115-277: slope=+20.516±3.094 n=32 dβ/dℓ=21.451
+  150-444: slope=+6.858±2.508 n=32 dβ/dℓ=5.820
+  加權 dβ/dℓ = 2.4286 ± 0.8932  χ²=112.62/4  σ(88/21)=-1.97  σ(4.0)=-1.76
+[PASS] QD2: σ(88/21) = -1.97 ⟹ 外部樣本支持 (|σ|≤2)
+[PASS] QD3: σ(4.0) = -1.76（只報）
+
+RESULT: 3/3 PASS
+data: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o267_lrd_reddening_micro/data/06_ceers_external_blind.json

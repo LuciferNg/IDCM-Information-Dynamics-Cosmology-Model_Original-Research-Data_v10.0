@@ -5,10 +5,10 @@ pid:     O267
 title:   LRD β 微觀動力學與紅化斜率機制
 state:   partial
 verdict: partial
-flags:   R1
+flags:   R1,R2
 owner:   P20
 created: 2026-12-15
-updated: 2026-12-22
+updated: 2026-12-23
 prereq:  P5, P11, P20
 source:  P11「β 微觀動力學 🔴」；P5「剩『點解斜率=新增/有效模態比』動力學 🔴」
 -->
@@ -79,4 +79,18 @@ JWST LRD 樣本（CEERS/JADES 已取，可再擴）
 
 ---
 
-*建立於 2026-12-15｜隸屬 P20｜只開不做｜R1 2026-12-22（partial）*
+## 九、R2 殘留攻堅（2026-12-23；詳 `docs/05_r2_results.md`；預註冊 `docs/03_r2_prereg.md`、`docs/04_r2b_prereg_amend.md`）
+
+| 腳本 | 結果 |
+|:--|:--|
+| `04_duality_pairs_rungs` | **4/4**：DAD=−A、DLD=4I−L；even 21 對+單態{44,88}；odd 22 對；β=4·22/21=88/21；21=N_eff/2=η φ-指數 |
+| `05_step_operator_attempt` | **3/3**：K1–K8×五泛函 命中 88/21 = **0** ⟹ 路由①特徵值比判負；熱核流 dβ/dℓ=2γ(ν) 非普適判負 |
+| `08_a5_edge_traversal` | **5/5**：A₅ Hashimoto Tr H^k=[0,0,120,240,720,480,2520,12720]、LG；無 21、無 88/21 判負 |
+| `06_ceers_external_blind` | 3/3 字面但 **無效**（n=32, χ²/dof=112.6/4, 污染 9/32） |
+| `07_ceers_external_amend` | **3/4**：QE2 FAIL；n=19, −2.666±1.932, σ(88/21)=−3.55 ⟹ 不支持；χ²/dof=2.79 |
+
+判詞更新：為何除 21 → 🟢 結構識別（對偶配對數＝φ-rung 數）；step operator → 🔴 收窄（譜特徵值路＋熱核流皆判負，
+唯精確路＝模態計數公設）；A₅ 邊遍歷 → 🟢 判負；真新樣本 → 🔴 負（CEERS 兩輪；與 COSMOS 半樣本 3.5σ 張力）。
+
+---
+*建立於 2026-12-15｜隸屬 P20｜只開不做｜R1 2026-12-22（partial）｜R2 2026-12-23（partial）*

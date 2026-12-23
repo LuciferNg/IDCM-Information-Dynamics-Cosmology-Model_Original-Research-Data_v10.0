@@ -36,3 +36,11 @@ LRD β 微觀動力學與紅化斜率機制
 - 結果：`docs/02_r1_results.md`。判詞：S1 🟢｜S2 🟢 譜層／🔴 動力學層｜S3 🟢 盲測半支持（sample-split）
 - 殘留（🔴 step operator 譜、為何除 21、A₅ 邊遍歷；🟡 判別力、CEERS/JADES）交 P20 closeout。
 - register：O267 `progress --verdict partial`（note 124 字，已核未截斷）。
+
+## Session 記錄（R2 — 2026-12-23，殘留攻堅）
+
+- 預註冊：`docs/03_r2_prereg.md`（QA–QD）；post-hoc 修正 `docs/04_r2b_prereg_amend.md`（QE）。
+- `scripts/04_duality_pairs_rungs.py` → 4/4；`05_step_operator_attempt.py` → 3/3；`08_a5_edge_traversal.py` → 5/5。
+- `scripts/06_ceers_external_blind.py` → 3/3 字面但判無效（χ²/dof=112.6/4、污染）。
+- `scripts/07_ceers_external_amend.py` → 3/4（QE2 FAIL：n=19、σ(88/21)=−3.55 不支持）。
+- 結果：`docs/05_r2_results.md`。判詞：為何除 21 🟢；step operator 🔴 收窄；A₅ 邊遍歷 🟢 判負；真新樣本 🔴 負。
