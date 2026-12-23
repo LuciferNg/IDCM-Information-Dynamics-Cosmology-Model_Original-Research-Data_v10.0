@@ -1,0 +1,40 @@
+{
+  "script": "07_weight_law_closure",
+  "PASS": 8,
+  "FAIL": 0,
+  "checks": 8,
+  "results": {
+    "QL1": {
+      "law": "W = γ_u^{n_u} γ_d^{n_d}",
+      "ratios": "n/p=y/x, D/H=x y², ³He/D=x²y, ³He/H=(xy)³, ⁷Li/H=x⁸y¹⁰"
+    },
+    "QL2": {
+      "x_gamma_u": "0.106498818358",
+      "y_gamma_d": "0.0151886072567",
+      "pred_He3_over_D": "0.0001722691579",
+      "P1": "0.3819660113",
+      "factor": "2217.262893"
+    },
+    "QL3": {
+      "pred_He3_over_H": "4.232414802e-9",
+      "factor": "2217.262893"
+    },
+    "QL4": {
+      "pred_Li7_over_H": "1.08127917e-26",
+      "factor": "1.500919001e+16"
+    },
+    "QL5": {
+      "pred_D_over_H": "0.05447508075",
+      "factor_obs_over_pred": "2217.262893"
+    },
+    "QL6": {
+      "dof": 2,
+      "n_ratios": 4,
+      "overdetermined": 2
+    },
+    "QM1": {
+      "extra_params_needed": 2,
+      "verdict": "乘性律 dof=2 不足；每加一個獨立比值需 1 參數"
+    }
+  }
+}
