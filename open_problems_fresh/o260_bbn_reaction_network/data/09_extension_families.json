@@ -1,0 +1,35 @@
+{
+  "script": "09_extension_families",
+  "PASS": 8,
+  "FAIL": 0,
+  "checks": 8,
+  "results": {
+    "F1": {
+      "p": "-26.77966241",
+      "pred_Li7": "0.5907280333",
+      "factor": "3639925446.0"
+    },
+    "F2": {
+      "required_B_over_A": "7.0117567",
+      "observed_B_over_A": "15546.908",
+      "factor": "2217.262893"
+    },
+    "F3": {
+      "pred_He3_over_D": "0.0001148461052",
+      "factor": "3325.894339"
+    },
+    "F4": {
+      "pred_He3_over_D": "5.742305262e-5",
+      "factor": "6651.788678"
+    },
+    "F5": {
+      "pred_He3_over_D": "7.656407016e-5",
+      "factor": "4988.841508"
+    },
+    "QS1": {
+      "dof_general_f": 5,
+      "n_ratios": 4,
+      "verdict": "一般 f 必可擬合 ⟹ 失敗屬結構，判據不鬆"
+    }
+  }
+}
