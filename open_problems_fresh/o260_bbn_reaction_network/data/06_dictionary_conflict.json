@@ -1,0 +1,57 @@
+{
+  "script": "06_dictionary_conflict",
+  "PASS": 13,
+  "FAIL": 0,
+  "checks": 13,
+  "results": {
+    "QH12": {
+      "gamma7_over_gamma20": "0.1426176129554165",
+      "gamma3_over_gamma2": "2.245223121144262",
+      "exclusion_ratio": "15.74295821"
+    },
+    "QH3": {
+      "gamma20_over_gamma7": "7.01175667772",
+      "z": "43.79673569"
+    },
+    "QH4": {
+      "needed_Cu_over_Cd": "15.07904918",
+      "O120_Cu_over_Cd": "1.038476",
+      "verdict": "C 比值差 14.5× 不足以橋接 15.08× gap"
+    },
+    "QH5": {
+      "pairs_2sigma": [
+        [
+          2,
+          3
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          9,
+          13
+        ]
+      ],
+      "np_predictions": [
+        "2.2452231",
+        "1.9400551",
+        "2.0090486"
+      ],
+      "hits_within_1pct": 0
+    },
+    "QH6": {
+      "np_pred": "2.2332821",
+      "np_obs_target": "0.142618",
+      "ratio": "15.65918818",
+      "verdict": "乘性-γ 字典（每夸克一 γ 因子 + m=M₀γC）整體不可能"
+    },
+    "QK": {
+      "swap_ratio": "7.0117567",
+      "N_search": 72,
+      "hits_1pct": 0,
+      "spread": "24735.877",
+      "verdict": "方向控制通過；密度 0/72 ⟹ 目標不在合法模式集內（結構讀法）"
+    }
+  }
+}
