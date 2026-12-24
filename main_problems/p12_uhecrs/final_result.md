@@ -10,7 +10,8 @@ UHECR 係空間晶格應力釋放（Topological Stress Release）——60 個 A�
 ## 關鍵公式
 
 - λ_min = L_P·φ⁴⁴ = 2.535×10⁻²⁶ m（φ 指數 44 = N_d = K_Chain 站點數）
-- E_GZK = hc/(L_P·φ⁴⁴) = 4.891×10¹⁹ eV（GZK 偏差 2.18%）
+- E_GZK = hc/(L_P·φ⁴⁴) = 4.891×10¹⁹ eV（GZK 偏差 2.18%）｜κ=1（branch a，2026-12-25 裁定；λ_min=2a、k_max=π/a；
+  前提：3D Goldstone 色散線性至 zone boundary）
 - E_max = 4φ·E_GZK = 3.166×10²⁰ eV（Oh-My-God 上限 1.08%）
 - Auger 各向異性（109 events, 8° 節點）：Fisher 2.66σ / 能量加權 3.99σ
 - 星系團節點真空（4 目錄）：Fisher4 p=0.0003 = 3.43σ；P5 DESI 第 5 重 Fisher5=4.69σ（2026-10-17）
