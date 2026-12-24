@@ -91,6 +91,7 @@ O171 → O173 (P1/P1′) → O140 → O159
 | 30 | 17:26 | O182 註冊 | — | 88 格幾何新 O 系列 (11/45 轉正數據缺口) |
 | 31 | 21:30 | docs/18 更正附錄 (O182 閉合後) | — | ★docs/16「3% 系統差」= 座標 bug 假象 (RA/Dec 當 theta/phi); 修正後 Commander 0.24412 / SEVEM 0.24697 (spread 1.16%); D6-F3 由 O182 決: 11/45 降巧合 (高斯空想 + 88 格唔命中), 唔係系統差 |
 | 32 | 11-14 | Euclid DR1-Foundation TAP 實查 + 23_d17_euclid_proxy.py + docs/19 | 2/3 + 200k 樣本 | ★Euclid 判定: O174 阻塞 5/6 不變 (冇 BH 質量/CMB/SHE); D17 代理測試 (b=−2.333, 冇反彈) |
+| 33 | 11-14 | **24_sibling_fix_verify.py + docs/20** (先 /tmp 驗證) | **15/15 PASS** | ★獨立驗證 docs/18 corrigendum + O202 + O197: 座標 bug 定性成立 (node0 +58.7→−133.3); GAL 值 0.24326/0.24801 (docs/18 0.4% 內); **δ̂=γ/2−1、44 奇模態 arcsine 求積、Π(1+δ̂)=88/2^86 全 EXACT** |
 
 **累計 (全量重跑, 閉合審計)**: **231/236 PASS** (26 scripts 01-22 + sibling 平行; 5 個有意義 FAIL: 14-T1 arcsine 單通道 / 16-C2+C3 單模態 / 19-F1 固定增長核 / 20-T1 三圖系統差 — 全部係證偽候選機制, 非 script 錯誤) + **30/30 閉合審計核對** (scripts/22, 由零重算全部 docs 關鍵公式)。
 
