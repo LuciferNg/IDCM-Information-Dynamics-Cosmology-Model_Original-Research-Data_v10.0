@@ -51,6 +51,13 @@ E_GZK = hc/λ_min = hc/(L_P·φ^44) = 4.891×10¹⁹ eV
 
 **物理詮釋：** GZK 截斷唔係「CMB 光子碰撞衰減」，而係晶格能承載並穩定傳播嘅「最高帶寬」。超過 E_GZK 嘅應力釋放 → 波長短過 λ_min → 無法喺網格中穩定傳播。
 
+> ⚠️ **附註（2026-12-25, append-only；回應 O263/P17 κ 分岔）**：
+> - `λ_min ≡ 最細波長（Nyquist）= 2a`、`k_max = π/a`；`E_GZK = ħc·k_max = hc/λ_min`（κ=1，branch a）。
+> - **前提**：W-field（3D Goldstone，O73 §10）色散喺 zone boundary 前保持線性。O81 嘅
+>   `ω = 2sin(ka/2)` 係**一維鏈**帶頂（因子 2/π）；若佢支配空間 cutoff → E = 3.114e19（dev −37.7%），
+>   且 OMG 上限亦崩（2.015e20，dev −37.0%）⟹ **兩個錨同時排除 branch b**。
+> - 詳 `docs/12_handoff_adjudication_20261225.md`。
+
 ### 2.3 Oh-My-God 上限閉合 🟢 (1.08%)
 
 **公式：**

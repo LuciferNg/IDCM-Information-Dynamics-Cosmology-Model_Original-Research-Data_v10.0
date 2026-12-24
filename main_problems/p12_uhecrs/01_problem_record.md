@@ -33,6 +33,9 @@ source:  遷移自 open_problems_fresh/crystal_stress/uhecrs（2026-09-27 分拆
 🟢 能量帶結構：<5×10¹⁹ 穩定傳播；5×10¹⁹–3×10²⁰ 近距產生；>3.17×10²⁰ 唔存在（晶格天花板）
 🟢 Auger 各向異性（109 events catalogSD, 8° 節點匹配）：6 精細能量層 Fisher p=0.00395（2.66σ）
    能量加權 Fisher p=0.000033（3.99σ）；80-100 EeV p=0.005（45.8% vs MC 29%）；150+ EeV 75% vs 29%
+🟢 （2026-12-25 κ 裁定，docs/12）E_GZK 之 κ 分岔 = **branch a（κ=1）**：λ_min=2a(Nyquist)、k_max=π/a；
+   前提 = 3D Goldstone 色散線性至 zone boundary（O81 之 2/π 屬一維鏈帶頂）。兩錨同向：GZK −2.18% vs b −37.73%；
+   OMG −1.08% vs b −37.02% ⟹ b 排除。P17 獨立重算 4.8910e19 相符
 🟢 星系團節點核心真空（4 獨立目錄，SZ+X-ray+光學）：PSZ1 4.5° p=0.0048 / PSZ2 4.5° p=0.056 / MCXC 5.0° p=0.028 / Abell 6.5° p=0.063 → Fisher4 p=0.0003（3.43σ）
 🟢 P5 補強（2026-10-17）：DESI 第 5 重 CluMPR Fisher5=4.69σ（2.0° z=7.72σ）—— source P5 docs/08
 🟢 （2026-10-18 本目錄精化，scripts 22/23）DESI 5th p 由 clamp 2e-4 → **exact Binomial @3.0° 指定點 = 1.242e-5** ⟹ **Fisher5 = 5.153σ**（clamp 版低估 0.46σ）；更密 inner grid 0.25° step（1.0–3.5°）：真空核氹 1.0°→2.0° 單調增強、2.0°→5.0° 單調衰減，Z最深 r=2.0° z=7.66（exact，探索性）—— docs/06
@@ -129,6 +132,7 @@ source:  遷移自 open_problems_fresh/crystal_stress/uhecrs（2026-09-27 分拆
 | 16 | 2026-11-07 | 星系團真空 LEE：Fisher4 3.43σ → p=0.0198（2.33σ）；Fisher5 同族 2.33σ；DESI 4.22σ 獨立腿 | docs/05 附註；scripts/30；data/cluster_vacuum_reverify.json |
 | 17 | 2026-11-15 | Euclid DR1-Foundation 評估：覆蓋 2/60 節點（34、58）；60 節點結構上要全天空；2 節點 pilot 🟡；WL 等 2027-06 | docs/09；O179 coverage json；P5 route4 json |
 | 18 | 2026-11-15 | 2 節點 pilot 執行：node34 ratio 0.9992（z=−0.23，NULL）；node58 面積不足不採用 | docs/10；scripts/32；data/euclid_node_pilot.json |
+| 19 | 2026-12-25 | 入站裁定（O263×3、P17×1）：κ=1（branch a，雙錨排除 b）；R2 no-go 回覆源模型 = 廣延 8° 窗口 | docs/12 |
 
 ## 七、相關文件
 
