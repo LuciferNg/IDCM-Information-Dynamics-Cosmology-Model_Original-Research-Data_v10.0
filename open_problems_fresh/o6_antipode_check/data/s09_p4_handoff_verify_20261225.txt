@@ -1,0 +1,47 @@
+======================================================================
+O6 — P4 入站 (2026-11-05) 裁定獨立核實 (2026-12-25)
+======================================================================
+a5_nodes.txt: 60 點, md5=2dcffb473cd34fa2eac54ff12f64dbe4
+
+### A. 角距 ###
+max pairwise angle = 174.659949° at (28, 37)
+angle(0,57) = 174.659897°; 180−max = 5.340051°
+pairs >170° = 30
+  [PASS] A1 max pairwise = 174.659949°: got=174.659949 vs expected=174.659949 (tol=2e-06)
+  [PASS] A2 angle(0,57) = 174.659897°: got=174.659897 vs expected=174.659897 (tol=2e-06)
+  [PASS] A3 180−max = 5.340051°: got=5.340051 vs expected=5.340051 (tol=2e-06)
+  [PASS] A4 30 對 >170°: got=30 vs expected=30 (tol=0)
+  [PASS] A5 所有 >170° 對角距 = 174.6599±0.01 (min=174.659800, max=174.659949)
+
+### B. 圖 (閾值 28°) ###
+edges = 120, degree set = [4]
+  edge cluster: n=60 26.091319..26.091405
+  edge cluster: n=60 26.166309..26.166418
+nearest-neighbour per-vertex: 26.091319..26.091382
+  [PASS] B1 邊數 = 120: got=120 vs expected=120 (tol=0)
+  [PASS] B2 degree 全 4 (set=[4])
+  [PASS] B3 邊長兩簇各 60 (26.0913/26.1663) ([(60, 26.0913, 26.0914), (60, 26.1663, 26.1664)])
+  [PASS] B4 最近鄰 min = 26.091319°: got=26.091319 vs expected=26.091319 (tol=2e-06)
+  [PASS] B5 最近鄰 max = 26.091382°: got=26.091382 vs expected=26.091382 (tol=2e-06)
+
+### C. 平面嵌入 (RID 身份: F=62, {3:20,4:30,5:12}, χ=2) ###
+planar=True, face count=62, face sizes={3: 20, 4: 30, 5: 12}
+Euler χ = 60 − 120 + 62 = 2
+  [PASS] C1 平面 
+  [PASS] C2 F = 62: got=62 vs expected=62 (tol=0)
+  [PASS] C3 面尺寸 {3:20,4:30,5:12} ({3: 20, 4: 30, 5: 12})
+  [PASS] C4 χ = 2: got=2 vs expected=2 (tol=0)
+
+### D. O6 原有結構不變 (對徑對性質) ###
+hop[57]=8, color[57]=1, parity 全 60: True
+30 對: 同色 30/30, hop 和=8 30/30
+  [PASS] D1 hop[57] = 8: got=8 vs expected=8 (tol=0)
+  [PASS] D2 color[57] = 1 (冷): got=1 vs expected=1 (tol=0)
+  [PASS] D3 著色 = parity 全 60 
+  [PASS] D4 對徑對同色 30/30: got=30 vs expected=30 (tol=0)
+  [PASS] D5 對徑對 hop 和=8 30/30: got=30 vs expected=30 (tol=0)
+
+======================================================================
+結果: 19 PASS / 0 FAIL (共 19 項)
+✅ P4 更正對 O6 之關鍵數字全部獨立復現 — O6 前提不變
+======================================================================

@@ -77,3 +77,16 @@
 - **z=-1.37σ 標籤歸屬**: `02_results.md`「對徑對同號 11/30 ... z=-1.37σ」及 `03_derivation.md` §6 item 3「11/30 ... (z=-1.37σ)」將 **-1.37σ** 掛喺同號率。實情: **-1.37σ 係「和 std」隨機對照嘅 z** (`scripts/05_theory_check.py`); 同號率 11/30 嘅二項 z = **-1.461σ**。
 - 結論不變: 兩者皆 |z|<2σ, 唔顯著, 傾向反相關 — 原判讀完全成立。
 - 詳見 `scripts/08_audit_independent.py` F 節 (F9b: 和std z=-1.37; F10: 同號二項 z=-1.461)。原數值保留做時序歷史。
+
+---
+
+## 九、Register 入站裁定 (P4, 2026-12-25 處理)
+
+- 入向 2 條（`target_pid == O6`，均 `handed_off`，來源 P4）：
+  - #1 2026-11-05T00:39:02 — 「O6 前提消失」（a5_nodes 非真 A5 orbit / 對徑不存在）
+  - #2 2026-11-05T02:06:13 — **P4 更正，撤回 #1**：a5_nodes = Rhombicosidodecahedron = IDCM 原選圖；RID 最大角距 174.659949°、node0↔57 = 174.659897° ⟹ 對徑結論仍成立
+- 裁定：**#1 `closed-superseded`（被同源 #2 撤回；P4 docs/27 已標作廢）；#2 接受**。O6 依賴面 = a5_nodes 60 點座標 + 圖拓撲（RID），前提不變，四層解釋結論不變。
+- 獨立重驗（2026-12-25）：`scripts/09_p4_handoff_verify.py` **19/19 PASS** → `data/s09_p4_handoff_verify_20261225.txt`
+  （max 174.659949° / node0↔57 174.659897° / 30 對 >170° / 120 邊 deg4 / F=62 {3:20,4:30,5:12} χ=2 / hop[57]=8 color=1 / 同色 30/30 hop和8 30/30）
+- 回執：2 × `handoff --receipt` 至 P4（`kind=handoff_receipt`，不計 P4 待承接）＋ 1 條自身 note；`status --pid O6` 待承接 **2 → 0**。
+- 裁定全文：`REGISTER_INBOUND_20261225.md`。
