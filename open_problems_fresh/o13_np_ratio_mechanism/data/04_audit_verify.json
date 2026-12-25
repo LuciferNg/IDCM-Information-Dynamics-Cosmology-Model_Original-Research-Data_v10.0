@@ -1,0 +1,222 @@
+{
+ "n_pass": 54,
+ "n_total": 54,
+ "checks": [
+  [
+   "A1 文檔存在 01_problem_record.md",
+   true
+  ],
+  [
+   "A1 文檔存在 02_structural_derivation.md",
+   true
+  ],
+  [
+   "A1 文檔存在 03_complete_closure.md",
+   true
+  ],
+  [
+   "A1 文檔存在 final_result.md",
+   true
+  ],
+  [
+   "A1 文檔存在 README.md",
+   true
+  ],
+  [
+   "A1 文檔存在 SESSION_START.md",
+   true
+  ],
+  [
+   "A1 文檔存在 problem_start.md",
+   true
+  ],
+  [
+   "A1 文檔存在 AUDIT_VERIFY_20261226.md",
+   true
+  ],
+  [
+   "A2 scripts 清單 = 01..04",
+   true
+  ],
+  [
+   "B1 01_verify_structural_derivation.py exit 0",
+   true
+  ],
+  [
+   "B2 01_verify_structural_derivation.py 兩跑 byte-identical",
+   true
+  ],
+  [
+   "B1 02_complete_verification.py exit 0",
+   true
+  ],
+  [
+   "B2 02_complete_verification.py 兩跑 byte-identical",
+   true
+  ],
+  [
+   "B1 03_downstream_recompute.py exit 0",
+   true
+  ],
+  [
+   "B2 03_downstream_recompute.py 兩跑 byte-identical",
+   true
+  ],
+  [
+   "B1 05_doc_numeric_crosscheck.py exit 0",
+   true
+  ],
+  [
+   "B2 05_doc_numeric_crosscheck.py 兩跑 byte-identical",
+   true
+  ],
+  [
+   "B3 01 報 14/14",
+   true
+  ],
+  [
+   "B4 02 報 20/20",
+   true
+  ],
+  [
+   "B5 03 報 13/13",
+   true
+  ],
+  [
+   "B6 05 報 30/30",
+   true
+  ],
+  [
+   "C1 γ₇=0.244642",
+   true
+  ],
+  [
+   "C2 γ₂₀=1.715370",
+   true
+  ],
+  [
+   "C3 n/p=0.142618",
+   true
+  ],
+  [
+   "C4 Y_p=0.249633",
+   true
+  ],
+  [
+   "C5 D/H=2.456846e-5",
+   true
+  ],
+  [
+   "C6 ³He/H=9.384318e-6",
+   true
+  ],
+  [
+   "C7 ³He/D=φ⁻²",
+   true
+  ],
+  [
+   "C8 ⁷Li/H=1.622919e-10",
+   true
+  ],
+  [
+   "C9 ³He/H Cooke 上限 0.84σ 且在 1σ 範圍",
+   true
+  ],
+  [
+   "D1 新 token '2.456846' 覆蓋 6 主文檔",
+   true
+  ],
+  [
+   "D1 新 token '9.384' 覆蓋 6 主文檔",
+   true
+  ],
+  [
+   "D1 新 token '6.2116238' 覆蓋 6 主文檔",
+   true
+  ],
+  [
+   "D1 新 token '1.6229' 覆蓋 6 主文檔",
+   true
+  ],
+  [
+   "D1 新 token '0.84σ' 覆蓋 6 主文檔",
+   true
+  ],
+  [
+   "D2 01_problem_record.md 保留舊值 9.759 (append-only)",
+   true
+  ],
+  [
+   "D3 01_problem_record.md 有 上游更正傳播 塊",
+   true
+  ],
+  [
+   "D2 03_complete_closure.md 保留舊值 9.759 (append-only)",
+   true
+  ],
+  [
+   "D3 03_complete_closure.md 有 上游更正傳播 塊",
+   true
+  ],
+  [
+   "D4 SESSION_START 有 狀態快照補正 塊",
+   true
+  ],
+  [
+   "D5 01_problem_record 時序索引有 T9",
+   true
+  ],
+  [
+   "D6 上游新路徑 main_problems/p1_bbn 喺文檔出現",
+   true
+  ],
+  [
+   "E1 docs→scripts 引用全部存在",
+   true
+  ],
+  [
+   "E2 全部 scripts 被文檔引用",
+   true
+  ],
+  [
+   "E3 上游 p1_bbn/06_complete_record.md 存在",
+   true
+  ],
+  [
+   "E4 上游 11_o163_handoff_absorption.md 存在",
+   true
+  ],
+  [
+   "E5 舊路徑 bbn/06_complete_record.md 引用已標註新址 (非靜默斷鏈)",
+   true
+  ],
+  [
+   "F1 README.md 狀態 🟢",
+   true
+  ],
+  [
+   "F1 final_result.md 狀態 🟢",
+   true
+  ],
+  [
+   "F1 problem_start.md 狀態 🟢",
+   true
+  ],
+  [
+   "F2 01_problem_record 有 上游更正傳播 §",
+   true
+  ],
+  [
+   "F3 01_problem_record 保留 原文 3/3 子問題 🟢",
+   true
+  ],
+  [
+   "F4 final_result 含 BBN 現行判詞 T1–T7",
+   true
+  ],
+  [
+   "F5 README ≤ 60 行",
+   true
+  ]
+ ]
+}
