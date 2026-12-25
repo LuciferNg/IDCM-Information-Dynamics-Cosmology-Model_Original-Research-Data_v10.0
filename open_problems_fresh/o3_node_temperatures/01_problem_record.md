@@ -411,6 +411,21 @@ audit 199/199 PASS（r18/r19 IDENTICAL md5 c239c629…）
 - **⑦** 四件套已同步至本輪水位（01 / final_result / README / SESSION_START）。
 - **⑧** 殘留不變：GP1（銀河盤 8/12）· CS1（冷熱 p=0.06）· ND1（node45 多尺度）· SK1（skill 授權）· **LB1**（舊路徑 ghost shell）。**新開放：無**。域內可推 = 0。
 
+### §舊方法 handoff 檢查 (2026-12-25 · 12-25 新制 `--receipt` 前)
+
+逐一核 register 全部 O3 出向事件（12 條）對「待承接」之影響：
+
+| 時戳 | kind | 去向 | 收束狀態 |
+|:---|:---|:---|:---|
+| 11-04 12:00 | `handed_off`（舊） | O1/edge-length | 對方已回應（待承接 0）✓ |
+| 12-05 23:49 ×3 | `handed_off`（舊） | O1/edge、O4、P4 | O1/O4 已回覆 ✓；P4 已 `[回覆]` ✓ |
+| 12-06 00:11 ×6 | `handed_off`（舊） | O1/edge、O4、P4 各 ×2（事故重複） | O1/O4 已回覆 ✓；**P4 ×2 未收束** ⟹ **已 `withdraw`**（P4 待承接 **14→12**） |
+| 12-25 18:04 ×2 | `handoff_receipt`（新制） | O72、O1/edge | ✓ |
+| 12-25 18:23 入向 | `handoff_receipt` | O4 → O3（`[回執類]`） | 終端，無需回 ✓ |
+
+- **文檔措辭更正**：01 早前把 12-05 三條寫成「回執」，實際 register `kind=handed_off`（當時未有 `--receipt` 制）。已記錄，非數字問題。
+- **結論**：O3 側舊方法 outgoing 殘留 = **0**；incoming 7 條（6 `[已回應]` + 1 `[回執類]`）全收束；**待承接 0**。
+
 ## 坑 (記錄俾將來)
 
 1. scipy 新版本 `kstest` 唔接受 `args=` — 要用 `stats.norm(loc,scale).cdf` 傳入

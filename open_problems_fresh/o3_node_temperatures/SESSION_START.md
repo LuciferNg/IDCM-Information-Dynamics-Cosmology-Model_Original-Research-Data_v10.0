@@ -207,3 +207,10 @@ o3_node_temperatures/
 - **狀態**：incoming 7 條（6 [已回應] + 1 [回執類]）、待承接 **0**；L3 token 205 · 豁免 26 · UNTRACEABLE 0；audit 199/199。
 
 - **更正**：上列「L3 token 205 · 豁免 26」為中途值；改為只報 **UNTRACEABLE 0**（池 6253），token/豁免計數見 `data/stage_closeout/drift.r14.log`（寫絕對值會自我指涉 +2 token 循環）。
+
+
+### 舊方法 handoff 檢查（12-25 · 新制 `--receipt` 前）
+
+- 核 register 全部 O3 出向 12 條：11-04（O1/edge）1 · 12-05 23:49 ×3 · 12-06 00:11 ×6（事故重複，舊 `handed_off`）· 12-25 ×2（新制 `handoff_receipt`）。
+- **殘留一處**：O3→P4 於 00:11 之 2 條重複 `handed_off` 未收束，計入 P4 待承接 ⟹ 已 `withdraw`（P4 待承接 14→12）。
+- O1/edge、O4 已回覆；O3 incoming 7 條全收束、**待承接 0**。文檔「回執」措辭已更正為 `kind=handed_off`。
