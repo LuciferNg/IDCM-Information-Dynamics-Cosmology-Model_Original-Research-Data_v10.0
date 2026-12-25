@@ -6,6 +6,10 @@ O10 51: 質數峰 + Silk 阻尼 — 完整閉合
       D(ℓ) = exp[-(ℓ/ℓ_D)^{3/2}]
 
 偏差模式: -4.3%, -5.3%, -7.5%, -8.5% (遞增負偏差 = Silk!)
+
+⚠ 2026-12-26 audit-verify 附註（原文一字不改）：本支現跑 rc=1（NameError: geo_vals 未定義 ——
+第 39 行用 geo_vals 而只定義過 geo()）⟹ **已由 scripts/52_prime_silk_fixed.py 取代**（rc=0）。
+本支只作歷史留痕，不得作為數據來源。詳 AUDIT_VERIFY_20261226.md §三。
 """
 import numpy as np, math
 from scipy.optimize import curve_fit

@@ -15,6 +15,10 @@ spectra_info 順序 (spt_tne.yaml):
   EE 90x90: 72
   TT 90x150: 52
   ...
+
+⚠ 2026-12-26 audit-verify 附註（原文一字不改）：本支現跑 rc=1（IndexError: index 21 out of
+bounds，spt3g_tne_bdp.txt 之 block 長度同 spec_order 預期唔對）⟹ **已由 scripts/17_spt_parse_fix.py 取代**
+（rc=0）。本支只作歷史留痕，不得作為數據來源。詳 AUDIT_VERIFY_20261226.md §三。
 """
 import numpy as np, math, os, json
 

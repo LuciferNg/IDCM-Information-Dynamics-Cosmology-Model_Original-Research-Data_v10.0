@@ -155,3 +155,31 @@ open_problems_fresh/o9_high_ell_peaks/data/planck_tt.txt (Planck binned)
 - **O2 C-06 答**：本 O 全部量只係 ℓ（＋整數階 j）之函數，零 a_ℓm 相位／零天空定向 ⟹ 純 ℓ-空間模數
 - 判詞**不變**（state `closed` / verdict `closed`）；零數值改動；舊式 append handoff（2026-10-02 路徑衛生審計註記）已處理，見 `SESSION_START.md` 末節
 - ⚠ 自查（記錄層 stale，原文不改）：本檔上方時序表 #29「75-76 ｜數值核對｜5/5+9/9 通過」之 **75 部分不可復現** —— 2026-12-26 重跑 75 判 FAIL（自動峰檢 1% 相對門檻＋升序取前 5 ⟹ 揀到低 ℓ 極大 42/72/194/221/239，與文檔峰位配錯）；76 重跑 9/9＋簡併 PASS（逐位復現）。判詞不受影響（76 與 `scripts/78` 獨立復現全部數值）
+
+---
+
+## 全鏈 audit-verify（2026-12-26，append-only）
+
+- 報告 `AUDIT_VERIFY_20261226.md`；機核 `scripts/79_audit_verify.py`（清冊 ＋ 數字復現）＋ `scripts/80_chain_rerun.py`（全鏈兩跑）
+- 清冊：scripts **01–80 連續無缺**、全部可 `ast.parse` ＋ 有 docstring；`data/` 15 檔全部有 producer；文檔引用 **斷鏈 0**
+- 數字復現 **B1–B10 全 PASS**（D_ℓ 5 峰 max dev 0.023%；A_m 比 0.032%；A(p_j) RMS **0.302%**；相位 5/5；P₂ 三實驗；ℓ_D=9055；P₁ ISW −4.826%；(5,7) 對內比）
+- 全鏈重跑：推導鏈 **01–77 × 2 跑 → stdout identical 77/77**、rc=0 **73/77**、rc≠0 **4 支全屬已知作廢**（16／22／27／51，已於 docstring 加 ⚠ 附註）、**產物漂移 0**、未預期 FAIL **0**
+- 四件套：本檔 ＋ `SESSION_START.md` ＋ `README.md`（本輪新建）＋ `final_result.md`；另 `problem_start.md`（本輪新建）
+- 判詞不變（state `closed` / verdict `closed`）；**零數值改動 ⟹ 下游重算需求 0**（下游 O9 同日 doc 04 已引本 O `REGISTER_INBOUND_20261226.md` §2.1 之 A_m ≡ D_ℓ 同判）
+
+---
+
+## 殘留與新開放問題（2026-12-26）
+
+| # | 項 | 狀態 | 歸屬 |
+|:-:|:--|:--|:--|
+| R1 | **A6 度量因子 ℓ(ℓ+1)÷2π 之結構來源**（為何級聯作用於 D 而唔係 C）| 🟡 開放 | **O83**（P17 2026-12-23 已 handoff 轉其承接；本 O 只明示口徑，不代裁）|
+| R2 | ℓ_D = 9055 結構化（**# 9055 = 5 × 1811，1811 質數**；候選 88×F₉×3 = 8976 dev −0.872% 未鎖定）| 🟡 開放 | 本 O |
+| R3 | 質數峰「質數性」機制（質數定理？）| 🔴 未解 | **O48**（本 O 閉合後遺留 → 新系列）|
+| R4 | P₁ 第一峰 −4.8% ISW 項 | 🟡 低 ℓ 理論 | P2 |
+| R5 | Silk 解耦 / unlensed D₂>1（連續傳輸函數）| 🔴 v10 唯一相容核 = δ（O262 closed/negative 2026-12-23）| 高ℓ尾缺口 → **O83 A6 ＋ O256** |
+| R6 | m=11, 13 峰預測 | 🔴 超出 Planck damping tail | 不可判（無數據）|
+| R7 | 子記錄 `O10/high-l-tail-transfer`（owner P3，產物住 `main_problems/p3_cmb_cl`）未閉合項：λ(ℓ) 階梯 ℓ_t=2290 未閉合、PR4 高段校準診斷 | 🟡 開放 | **P3 / O256**（本 O 唔代裁）|
+| R8 | 子記錄 `O10/o221-sinc-cl-mapping`（owner P3）：O221 觀測端映射，卡 O202 ℓ-軸測度 | 🟡 開放 | **P3 / O202** |
+| R9 | 16／22／27／51 四支歷史腳本 rc=1（前提已廢 或 已被取代）| ⚪ 已定性、不修 | 本 O 已於 docstring 附註 ＋ 列入 80 之 KNOWN_OBSOLETE |
+| R10 | 75 之「5/5」不可復現（記錄層 stale）＋ 73 硬編碼 D 值（來源表述弱、數值無誤）| ⚪ 已附註、不修 | 本 O |

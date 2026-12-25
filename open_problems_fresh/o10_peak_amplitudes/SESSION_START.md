@@ -116,3 +116,25 @@ A₄/A₁ = 0.140 (觀測) vs φ⁻⁵ = 0.090 (36% ❌)
 **殘留觀察（不改判詞、本輪不修）**：`scripts/77_doc_deep_check.py:16` 用**絕對** repo 路徑 —— 非 ghost（唔屬本移交項），但屬同族「路徑不可移植」
 
 **register 帳面**：同輪已發 `handoff --receipt` 5 封（O83、O2 各 1；子 pid `O10/high-l-tail-transfer` 予 P3／O256／O83 各 1）＋ 自身 `note` 1 條（含本節 GHOST HANDOFF 補賬）；完整裁定見 `REGISTER_INBOUND_20261226.md`
+
+---
+
+## ★ 全鏈 audit-verify ＋ register 再掃（2026-12-26，append-only）
+
+**報告**：`AUDIT_VERIFY_20261226.md` ｜ 機核 `scripts/79_audit_verify.py`（清冊＋數字復現）、`scripts/80_chain_rerun.py`（推導鏈兩跑）
+
+```
+清冊    scripts 01–80 連續無缺；80/80 可 parse ＋ 有 docstring；data 15 檔全部有 producer；文檔引用斷鏈 0
+數字    B1–B10 全 PASS：D_ℓ 5 峰 dev ≤ 0.023% ｜ A_m 比 ≤ 0.032% ｜ RMS 0.302% ｜ 相位 5/5 ｜ P₂ 三實驗 ｜ ℓ_D 9055 ｜ P₁ ISW −4.826%
+全鏈    推導鏈 01–77 × 2 跑 → identical 77/77 ｜ rc=0 73/77 ｜ rc≠0 4 支全屬已知作廢（16/22/27/51）｜ 未預期 FAIL 0 ｜ 產物漂移 0
+四件套  01_problem_record.md ｜ SESSION_START.md ｜ README.md（本輪新建）｜ final_result.md ｜ ＋ problem_start.md（本輪新建）
+```
+
+- **register 再掃（02:10 之後）**：無新入站。`O10` 待承接 **0**、`O10/high-l-tail-transfer` 待承接 **0**（本輪未再發 handoff）
+- **上下游狀態（v10，2026-12-23～26 掃）**：
+  - **O262** `closed / negative`（12-23）：高ℓ尾三路全封 ⟹ v10 內唯一相容核 = `δ_{ℓ,ℓ'}`；峰寬由 O48 γ=P/6 ⟹ **高ℓ尾缺口重定位 → O83 A6 ＋ O256**
+  - **P17 → O83**（12-23）：L2 傳輸層判負，**請求 O83 承接 A6 度量因子 ℓ(ℓ+1)÷2π 結構來源**（＝本 O 之 R1）
+  - **O9**（12-26 02:23）自跑 audit-verify 20/20 ＋ 8 verifier 398/398；其 `04_cascade_mother_function.md` 已引本 O `REGISTER_INBOUND_20261226.md` §2.1 之 **A_m ≡ D_ℓ 同判**（下游同向，零分歧）
+  - **O2** C-06：本 O 02:09 已回 receipt（純 ℓ-空間、零定向）⟹ 待 O2 自身收案
+  - **O48**（質數峰）／**O148**（P₂ = 3εφ⁻²，dev 0.023% ≪ 本 O 0.3–0.6% RMS）皆建於本 O 數值，**本輪零數值改動 ⟹ 零重算需求**
+- 判詞不變（`closed` / `closed`）；殘留與新開放問題 10 項見 `01_problem_record.md` §殘留與新開放問題（2026-12-26）

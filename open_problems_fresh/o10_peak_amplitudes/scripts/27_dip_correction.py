@@ -12,6 +12,10 @@ Planck 真峰 + 谷:
   峰2 @ 527 (2579), 峰3 @ 815 (2553)
   峰4 @ 1121 (1246), 峰5 @ 1409 (822)
   谷: 410 (1738), 680 (1761), 1022 (1032), 1319 (719)
+
+⚠ 2026-12-26 audit-verify 附註（原文一字不改）：本支現跑 rc=1（KeyError: 1 —— 自動峰檢只出
+i≥2 之 peak_dip，而後段要 peak_dip[1]）。同根：簡併對前提已作廢（真峰 5 個 {1,2,3,5,7}）。
+本支只作歷史留痕，不得作為數據來源。詳 AUDIT_VERIFY_20261226.md §三。
 """
 import numpy as np, math, os
 from scipy.ndimage import gaussian_filter1d

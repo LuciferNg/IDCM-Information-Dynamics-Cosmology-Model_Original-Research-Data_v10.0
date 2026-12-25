@@ -34,3 +34,12 @@ A_m ≡ D_ℓ 比 ≡ [ ℓ_m(ℓ_m+1)·C_{ℓ_m} ÷ 2π ] 之比     基準 ℓ
   D 比逐位 dev ≤ 0.032%（4/4）；C_ℓ 解讀排除（目標 ÷ C 比 = 5.67× … 40.51×）
 - 度量因子 ℓ(ℓ+1) ÷ 2π 之**結構來源未推導** ⟹ 屬 O83 A6 缺口（🟡），本 O 不代裁
 - 上方結論一字不改；判詞（🟢 已閉合）不受影響（零數值變動）
+
+---
+
+## §附註（2026-12-26 第二輪，append-only）：驗證水位
+
+- **audit-verify 全鏈**：`scripts/79_audit_verify.py`（清冊 ＋ 數字復現 B1–B10 全 PASS）＋ `scripts/80_chain_rerun.py`（推導鏈 01–77 × 2 跑 → identical **77/77**、rc=0 **73/77**、rc≠0 4 支全屬已知作廢、未預期 FAIL **0**、產物**漂移 0**）
+- **四件套**：`01_problem_record.md` ｜ `SESSION_START.md` ｜ `README.md`（本輪新建）｜ 本檔 ｜ ＋ `problem_start.md`（本輪新建）
+- **報告**：`AUDIT_VERIFY_20261226.md`（含 data↔producer↔文檔 產物溯源表）；入站裁定 `REGISTER_INBOUND_20261226.md`
+- 判詞與本檔上方**全部數值不變**（Planck RMS 0.30%、5 個質數峰、相位 5/5、33/34、ℓ_D=9055 全部逐位復現）

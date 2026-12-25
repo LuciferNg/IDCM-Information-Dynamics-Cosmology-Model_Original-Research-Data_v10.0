@@ -1,0 +1,13 @@
+TT bandpowers columns: ['tracer_0', 'tracer_1', 'value', 'window', 'ell', 'window_ind']
+行數: 45
+  tracer_0: ['dr6_cmb_s0' 'dr6_cmb_s0' 'dr6_cmb_s0' 'dr6_cmb_s0' 'dr6_cmb_s0']
+  tracer_1: ['dr6_cmb_s0' 'dr6_cmb_s0' 'dr6_cmb_s0' 'dr6_cmb_s0' 'dr6_cmb_s0']
+  value: [2223.86367375 1913.7986599  1834.00866448 2213.39563222 2500.70754488]
+  window: [139862792915408 139862792915408 139862792915408 139862792915408
+ 139862792915408]
+  ell: [598.5 648.5 698.5 748.5 798.5]
+  window_ind: [0 1 2 3 4]
+
+tracer columns: ['name', 'quantity']
+  name: ['dr6_cmb_s0' 'dr6_cmb_s2']
+  quantity: ['generic' 'generic']

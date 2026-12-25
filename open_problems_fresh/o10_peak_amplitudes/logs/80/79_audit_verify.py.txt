@@ -1,0 +1,40 @@
+==============================================================================
+A. 清冊（腳本／產物／文檔 引用完整性）
+==============================================================================
+  ✅ A1 scripts 編號 01–80 連續無缺 — 80 支，缺號 []
+  ✅ A2 全部 scripts 可 parse（ast） — []
+  ✅ A3 全部 scripts 有 docstring（推導目的可讀） — []
+  ✅ A4 每個 data/*.json 有 producer script — 14 檔；孤兒 []
+  ✅ A5 文檔引用之 script／data 檔全部存在（斷鏈 0） — []
+  ❌ A6 每個 data/*.json 至少被一份文檔引用 — 未被引用 ['79_audit_verify.json', '80_rerun_summary.json', 'act_dr6_tt.json', 'camb_peak_heights.json', 'fibonacci_ladder_results.json', 'final_prime_formula.json', 'full_verification.json', 'o9_positions_crosscheck.json', 'planck_binned_peaks.json', 'spt3g_tt_parsed.json', 'three_experiment_crosscheck.json', 'twin_pair_crosscheck.json']
+  ✅ A7 每支 script 至少被一份文檔引用 — 文檔引用 scripts 10 支／共 80 支（HH 早期腳本多數只喺 01 時序表列號）
+
+==============================================================================
+B. 數字復現（由 planck_tt.txt ＋ data/*.json 獨立重算）
+==============================================================================
+  ✅ B1 5 峰 D_ℓ 復現（|dev| < 0.05%） — 221:5816.48(0.008%) 527:2579.22(0.008%) 815:2552.73(0.011%) 1121:1246.29(0.023%) 1409:822.19(0.023%)
+  ✅ B2 4 個 A_m(≡D_ℓ 比) 復現（|dev| < 0.05%） — 527:0.4434(0.007%) 815:0.4389(0.005%) 1121:0.2143(0.014%) 1409:0.1414(0.032%)
+  ✅ B3 A(p_j) 公式 4 峰復現，RMS ≈ 0.30%（< 0.5%） — RMS = 0.302%；max|dev| = 0.494%
+  ✅ B4 相位量子化 ℓ mod 44 ∈ {±1, ±21} ＋ 符號 (−1)^(j−1) 5/5 — [(221, 1), (527, 43), (815, 23), (1121, 21), (1409, 1)]
+  ✅ B5 M=33、M+1=34=F₉、M/(M+1)=0.970588 — M/(M+1) = 0.970588235294
+  ✅ B6 P₂ = 3εφ⁻² 三實驗閉合（|dev| < 1%） — planck:+0.451% act:-0.626% spt:-0.216%；3εφ⁻²=0.177051
+  ✅ B7 ℓ_D = 9055 與 data 一致 ＋ 公式字串含 M/(M+1) — A(p_j) = 3ε·M/(M+1)·Π(F_k/F_{k+1})·exp[-(ℓ/ℓ_D)^{3/2}]
+  ✅ B8 final_prime_formula 之 Planck dev 與 B3 同號同量級（|差| < 0.02 pt） — {'2': -0.05, '3': 0.227, '5': -0.491, '7': 0.258}
+  ✅ B9 P₁ 偏差 −4.8%（ISW 項）復現 — P₁_obs=0.441156, dev=-4.826%
+  ✅ B10 (5,7) 對內比 = F₃/F₄ = 2/3，且與文檔印值 0.660 一致（|dev|<1.5%） — Planck 0.65982 vs 0.6667 dev -1.03%；文檔印 0.660（差 0.00018）
+
+==============================================================================
+C. 文檔自我一致（已知 stale 表，append-only 附註，不改原文）
+==============================================================================
+  ✅ C1 01_problem_record 時序 #29 之『75-76 … 5/5+9/9』仍在原文（已知 stale，已附註）
+  ✅ C2 01_problem_record 已載 2026-12-26 附註（75 不可復現 ＋ A_m≡D_ℓ 口徑）
+  ✅ C3 final_result 已載 A_m ≡ D_ℓ 附註
+  ✅ C4 SESSION_START 已載『已接納 / 已處理』節
+  ✅ C5 07_final_verification_record 之三組計數（25/25、6/6、5/5）仍在原文
+  ✅ C6 o9_positions_crosscheck 之 idcm_pos[7] ≠ 真峰位（記錄層觀察，非矛盾：O9 預測 vs Planck bin） — o9_positions_crosscheck idcm_pos[7]=1400 vs 真峰 1409
+
+==============================================================================
+總結: 22/23 PASS
+  ❌ A6 每個 data/*.json 至少被一份文檔引用 — 未被引用 ['79_audit_verify.json', '80_rerun_summary.json', 'act_dr6_tt.json', 'camb_peak_heights.json', 'fibonacci_ladder_results.json', 'final_prime_formula.json', 'full_verification.json', 'o9_positions_crosscheck.json', 'planck_binned_peaks.json', 'spt3g_tt_parsed.json', 'three_experiment_crosscheck.json', 'twin_pair_crosscheck.json']
+==============================================================================
+已儲存: data/79_audit_verify.json

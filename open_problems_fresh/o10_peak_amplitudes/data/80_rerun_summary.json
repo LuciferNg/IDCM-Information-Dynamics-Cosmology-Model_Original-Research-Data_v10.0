@@ -1,0 +1,809 @@
+{
+  "date": "2026-12-26",
+  "python": "/usr/bin/python3",
+  "python_version": "3.13.5",
+  "scripts_total": 77,
+  "rc0": 73,
+  "identical": 77,
+  "known_obsolete": {
+    "16_spt_parse.py": "已由 17_spt_parse_fix.py 取代（rc=0）",
+    "22_pair_asymmetry.py": "簡併對前提已作廢（真峰 5 個）",
+    "27_dip_correction.py": "簡併對前提已作廢（真峰 5 個）",
+    "51_prime_silk.py": "已由 52_prime_silk_fixed.py 取代（rc=0）"
+  },
+  "fail": [
+    "16_spt_parse.py",
+    "22_pair_asymmetry.py",
+    "27_dip_correction.py",
+    "51_prime_silk.py"
+  ],
+  "unexpected_fail": [],
+  "backup_dir": "/home/wsl/backups/o10_pre_audit_20261226",
+  "drift": [],
+  "new_files": [],
+  "audit_layer_self_outputs_excluded": [],
+  "results": [
+    {
+      "script": "01_camb_peak_heights.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "13efb84ee37b0d3f",
+      "stderr_tail": []
+    },
+    {
+      "script": "02_planck_binned_peaks.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "a34e6d15b2967216",
+      "stderr_tail": []
+    },
+    {
+      "script": "03_structure_search.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "54e8ecc7d208f006",
+      "stderr_tail": []
+    },
+    {
+      "script": "04_degeneracy_analysis.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "33de2cf4c01b3ca0",
+      "stderr_tail": []
+    },
+    {
+      "script": "05_pair_structure.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "b3e7c7624c60a9f8",
+      "stderr_tail": []
+    },
+    {
+      "script": "06_ladder_verification.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "7d8a2ebde6a1c9de",
+      "stderr_tail": []
+    },
+    {
+      "script": "07_fibonacci_ladder.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "82792cad80e3d9fd",
+      "stderr_tail": []
+    },
+    {
+      "script": "08_silk_decoupling.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "c83dc5789d383bdb",
+      "stderr_tail": []
+    },
+    {
+      "script": "09_peak_fitting.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "e9f78c0ef84620af",
+      "stderr_tail": []
+    },
+    {
+      "script": "10_deviation_pattern.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "5b0a5e1686ea6bf4",
+      "stderr_tail": []
+    },
+    {
+      "script": "11_final_closure.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "d43740c8b07ee7ec",
+      "stderr_tail": []
+    },
+    {
+      "script": "12_verify_docs.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "fb1f432af5f18d62",
+      "stderr_tail": []
+    },
+    {
+      "script": "13_fibonacci_path_derivation.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "9ea90821d1b877ba",
+      "stderr_tail": []
+    },
+    {
+      "script": "14_p4_prediction.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "fc45431bf7d70a1e",
+      "stderr_tail": []
+    },
+    {
+      "script": "15_ladder_range.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "51553b7fb5b3c210",
+      "stderr_tail": []
+    },
+    {
+      "script": "16_spt_parse.py",
+      "rc": [
+        1,
+        1
+      ],
+      "identical": true,
+      "stdout_sha": "be0407fba13cbf23",
+      "stderr_tail": [
+        "                                                              ~~~~^^^^^^^",
+        "IndexError: index 21 is out of bounds for axis 0 with size 0"
+      ]
+    },
+    {
+      "script": "17_spt_parse_fix.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "787f0683e04f6c07",
+      "stderr_tail": []
+    },
+    {
+      "script": "18_act_read.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "eb9194c47ca043e0",
+      "stderr_tail": []
+    },
+    {
+      "script": "19_act_p4.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "f5205082e6c2b1d0",
+      "stderr_tail": []
+    },
+    {
+      "script": "20_three_experiment.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "fccb4a41f707e825",
+      "stderr_tail": []
+    },
+    {
+      "script": "21_open_items.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "b544671cd142d563",
+      "stderr_tail": []
+    },
+    {
+      "script": "22_pair_asymmetry.py",
+      "rc": [
+        1,
+        1
+      ],
+      "identical": true,
+      "stdout_sha": "29e49cced64c202e",
+      "stderr_tail": [
+        "         ~~~~^^^^^^^^^^",
+        "KeyError: 4"
+      ]
+    },
+    {
+      "script": "23_phase_hypothesis.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "ba27e89c3d6bd26b",
+      "stderr_tail": []
+    },
+    {
+      "script": "24_peak5_anomaly.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "eda5a3d8087dbce2",
+      "stderr_tail": []
+    },
+    {
+      "script": "25_true_peak_pairs.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "3e6cae7f51528a19",
+      "stderr_tail": []
+    },
+    {
+      "script": "26_silk_truncation.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "f4b514969e30fbe5",
+      "stderr_tail": []
+    },
+    {
+      "script": "27_dip_correction.py",
+      "rc": [
+        1,
+        1
+      ],
+      "identical": true,
+      "stdout_sha": "a48524db014baad2",
+      "stderr_tail": [
+        "            ~~~~~~~~^^^",
+        "KeyError: 1"
+      ]
+    },
+    {
+      "script": "28_final_summary.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "ac70856dc33ccf5c",
+      "stderr_tail": []
+    },
+    {
+      "script": "29_p1_isw.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "f457e7c094e656c7",
+      "stderr_tail": []
+    },
+    {
+      "script": "30_deltal2_hamiltonian.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "96b7e55fa7df4cf9",
+      "stderr_tail": []
+    },
+    {
+      "script": "31_silk_deep.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "3faaca3d59d794bd",
+      "stderr_tail": []
+    },
+    {
+      "script": "32_orthogonality.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "d0103d1d3515126d",
+      "stderr_tail": []
+    },
+    {
+      "script": "33_silk_curve.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "5cc8cb969e8f20cf",
+      "stderr_tail": []
+    },
+    {
+      "script": "34_parity_effect.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "ee89ec4141f5aa43",
+      "stderr_tail": []
+    },
+    {
+      "script": "35_peak3_lensing.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "68441436f6609ff5",
+      "stderr_tail": []
+    },
+    {
+      "script": "36_pair_ratio.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "1f25d24a86366f8f",
+      "stderr_tail": []
+    },
+    {
+      "script": "37_inner_ratio.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "1ed712fd57fd607d",
+      "stderr_tail": []
+    },
+    {
+      "script": "38_per_peak_fib.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "90489a7916e42988",
+      "stderr_tail": []
+    },
+    {
+      "script": "39_idcm_mapping.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "621dace58b219c0c",
+      "stderr_tail": []
+    },
+    {
+      "script": "40_prime_peaks.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "b7c2d901e4306d39",
+      "stderr_tail": []
+    },
+    {
+      "script": "41_prime_structure.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "acf94e6327547bb1",
+      "stderr_tail": []
+    },
+    {
+      "script": "42_verify_prime.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "f7119e9ea45379f1",
+      "stderr_tail": []
+    },
+    {
+      "script": "43_prime_search.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "7136e7a0c3dc685e",
+      "stderr_tail": []
+    },
+    {
+      "script": "44_prime_fib_ratio.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "b7499f9af4df6a9d",
+      "stderr_tail": []
+    },
+    {
+      "script": "45_prime_recursion.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "550b747f4b04a4d1",
+      "stderr_tail": []
+    },
+    {
+      "script": "46_pair_split.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "f35b04ece3861d2c",
+      "stderr_tail": []
+    },
+    {
+      "script": "47_prime_direct.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "4f37d62aef257b92",
+      "stderr_tail": []
+    },
+    {
+      "script": "48_ap_times_p.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "976084e75ed512b7",
+      "stderr_tail": []
+    },
+    {
+      "script": "49_prime_bruteforce.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "c4569d12a1c40eff",
+      "stderr_tail": []
+    },
+    {
+      "script": "50_prime_ladder.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "f58937f84cc12a11",
+      "stderr_tail": []
+    },
+    {
+      "script": "51_prime_silk.py",
+      "rc": [
+        1,
+        1
+      ],
+      "identical": true,
+      "stdout_sha": "6636b571c4c7959c",
+      "stderr_tail": [
+        "                        ^^^^^^^^",
+        "NameError: name 'geo_vals' is not defined. Did you mean: 'globals'?"
+      ]
+    },
+    {
+      "script": "52_prime_silk_fixed.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "f74f7729ca74c97a",
+      "stderr_tail": []
+    },
+    {
+      "script": "53_prime_final.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "c0203b80f17269e5",
+      "stderr_tail": []
+    },
+    {
+      "script": "54_prime_closure.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "b9a58efb74360388",
+      "stderr_tail": []
+    },
+    {
+      "script": "55_factor_970.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "11f3360d4edeb291",
+      "stderr_tail": []
+    },
+    {
+      "script": "56_twin_primes.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "d17a88b090ec598b",
+      "stderr_tail": []
+    },
+    {
+      "script": "57_n_structure.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "0d1811d046bcd547",
+      "stderr_tail": []
+    },
+    {
+      "script": "58_twin_pair_closure.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "13c3d2222c589658",
+      "stderr_tail": []
+    },
+    {
+      "script": "59_twin_unified.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "237fce8f8e2a8c6b",
+      "stderr_tail": []
+    },
+    {
+      "script": "60_twin_3exp.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "c7ba48ab98049eac",
+      "stderr_tail": []
+    },
+    {
+      "script": "61_factor_structure.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "2285350511f34096",
+      "stderr_tail": []
+    },
+    {
+      "script": "62_factor_meaning.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "023ba6727332850f",
+      "stderr_tail": []
+    },
+    {
+      "script": "63_n_prime_sums.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "1d193eedef02f320",
+      "stderr_tail": []
+    },
+    {
+      "script": "64_prime_phase.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "e1cce5b0f91b83ed",
+      "stderr_tail": []
+    },
+    {
+      "script": "65_prime_phase_fixed.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "81639cb16bd2aa63",
+      "stderr_tail": []
+    },
+    {
+      "script": "66_phase_3exp.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "07f2a25d9de49a19",
+      "stderr_tail": []
+    },
+    {
+      "script": "67_kchain_modes.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "1b51f94043be9c75",
+      "stderr_tail": []
+    },
+    {
+      "script": "68_symmetry.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "eacf149524d24367",
+      "stderr_tail": []
+    },
+    {
+      "script": "69_sin_prime.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "e70859ebc832ead9",
+      "stderr_tail": []
+    },
+    {
+      "script": "70_phase_lock.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "f6a60d3c8a3634a7",
+      "stderr_tail": []
+    },
+    {
+      "script": "71_lD_structure.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "c1beede7edde1878",
+      "stderr_tail": []
+    },
+    {
+      "script": "72_final_verify.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "5d248baaaa70e0cc",
+      "stderr_tail": []
+    },
+    {
+      "script": "73_full_verification.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "1f3260cbea6e8cae",
+      "stderr_tail": []
+    },
+    {
+      "script": "74_doc_consistency.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "13a880e1e3d40e0e",
+      "stderr_tail": []
+    },
+    {
+      "script": "75_number_check.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "eb8c9eac19cebf20",
+      "stderr_tail": []
+    },
+    {
+      "script": "76_number_check_fixed.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "90a5e61aaf8eaa22",
+      "stderr_tail": []
+    },
+    {
+      "script": "77_doc_deep_check.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "21d128f3a289c26b",
+      "stderr_tail": []
+    }
+  ]
+}
