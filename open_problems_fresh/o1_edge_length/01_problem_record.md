@@ -272,3 +272,17 @@ O2 本輪同時完成首次 audit 建鏈。**明示「無需 O1 進一步行動�
 | 驗證 | `scripts/l3_doc_crosscheck.py`（claim anchor 對齊終態文本）|
 | 文檔 | 本節、`SESSION_START.md`（dated block）、`final_result.md`（§階段性收尾段）、`../README.md`（狀態行說明）|
 | 資料 | `data/l1/*`（18 支 ×2 canonical，11 之 out 已移除）、`data/*.bak_*` 4 個 timestamp 備份移出 repo（`bak_20261022_200350` **保留**——被 `04_audit_full.md:73` 引用作證據）|
+
+---
+
+## ⚠️ 上游更正（2026-11-05 ~ 12-06）— MR2/MR3/MR4 撤回
+
+**一句**：P4 2026-11-05T02:06（docs/34）撤回 11-04 handoff；`a5_nodes.txt` 實為 **RID**（60v/120e/62f，degree 4，NN 26.091319°）＝ IDCM 選圖本身。O1 11-04 之「非真 A₅ orbit」判詞 **判據錯誤**（以「某一特定定向之 A₅ 子群」作基準，而非「點集自身之對稱群」）。
+
+**處置**（register）：`O1/MR2` · `O1/MR3` · `O1/MR4` → **retracted**；`O1/MR5` · `O1/MR6` → note（基礎失效，待 RID 重算）；`O1/MR1` → 保留（P4 確認「5-fold 軸 (0,±1,±φ) 錯」成立）；`O1/MR7` → 已封存（P4 已加 SUPERSEDED banner）。
+
+**獨立覆核（本輪，純座標）**：a5_nodes degree 4 / 120 邊 ✅；與 `o137/a5_nodes_unit.npy` 逐點 max **8.5e−7°**；`a5_nodes_true` 自生旋轉群 < 60、orbit 非傳遞 ⟹ 作廢確認；RID 相異角距離 **87 個**（chiral 偏轉分裂），**無 19.4682 / 無 29.9649**。
+
+**影響**：三軸三式只剩 **3-fold / 120°（26.0913571445°）** 成立（與 a5_nodes NN 26.091346 吻合，偏差 0.000011°）；2-fold（19.468188878198°）、5-fold（29.9649232268°）、3-5 軸角（37.377368°）、群角譜（37 值）全部 ⚪️ 待以 RID 軸集重算。`final_result.md` 狀態 🟢 → **🟡 部分閉合**。
+
+詳見 `06_open_problems.md §8`（8.1–8.6）。

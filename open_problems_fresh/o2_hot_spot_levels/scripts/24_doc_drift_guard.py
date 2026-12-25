@@ -104,6 +104,12 @@ E['jn_pjoint'] = need(r'\*\*p_joint = \d+/(\d+) = ([\d.]+)\*\*', jn_, 'jn_pjoint
 E['jn_mean'] = need(r'mean \+([\d.]+)｜SD', jn_, 'jn_mean') if re.search(r'mean \+[\d.]+｜SD', jn_) else need(r'mean ([+-][\d.]+)', jn_, 'jn_mean')
 E['jn_med'] = need(r'分位 50/90/99% = \+([\d.]+)', jn_, 'jn_med')
 
+fp_ = rd('face_planarity_check.txt')
+E['fp_quad'] = need(r'4-邊面（n=30）：max ([\d.eE+-]+)', fp_, 'fp_quad')
+E['fp_tri'] = need(r'3-邊面（n=20）：max ([\d.eE+-]+)', fp_, 'fp_tri')
+E['fp_p2p'] = need(r'峰谷值（2×max）= ([\d.eE+-]+)', fp_, 'fp_p2p')
+E['fp_ang'] = need(r'角距 = ([\d.]+)°', fp_, 'fp_ang')
+
 ss2_ = rd('single_scale_struct.txt')
 E['ss2_p5'] = need(r'\*\*p₅\^struct = \d+/\d+ = ([\d.]+)\*\*', ss2_, 'ss2_p5')
 E['ss2_d5'] = need(r'PRIMARY d₅\^min（結構值）= ([\d.]+)', ss2_, 'ss2_d5')
@@ -275,6 +281,11 @@ CLAIMS = [
     ('docs/25_prereg_single_scale_struct_result.md', 'mean 6.420%', 'ss2_min', 1e-2, 'GRF min'),
     ('docs/25_prereg_single_scale_struct_result.md', 'NILC d = 0.2146%', 'cm_smica', 1e-2, 'NILC d'),
     ('docs/25_prereg_single_scale_struct_result.md', 'Commander d = 1.9518%', 'cm_comm', 1e-2, 'Commander d'),
+    # docs/26（四邊面非平面）
+    ('docs/26_face_planarity_check.md', '四邊（n=30）：max', 'fp_quad', 1e-2, '四邊非平面 max'),
+    ('docs/26_face_planarity_check.md', '峰谷值（2×max）= 2.879078e', 'fp_p2p', 1e-2, '峰谷值'),
+    ('docs/26_face_planarity_check.md', '角距 0.8248°', 'fp_ang', 1e-2, '四邊非平面 角距'),
+    ('docs/26_face_planarity_check.md', '三角（n=20）：max', 'fp_tri', 1e-2, '三角非平面'),
 ]
 
 # ── S 類 stale 掃描：(值, 必要標註詞) ────────────────────────

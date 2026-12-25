@@ -4,7 +4,7 @@
 
 本檔由磁碟實況生成，唔手寫。任何腳本／產物未被提及，`scripts/31` 會 rc=1。
 
-統計：腳本 **37** 支｜產物 **38** 個｜文檔 **26** 份（不含本檔）
+統計：腳本 **38** 支｜產物 **39** 個｜文檔 **27** 份（不含本檔）
 
 ## 一、腳本登記（script → 產物 → 引用文檔）
 
@@ -27,7 +27,7 @@
 | `13_supplementary_verify.py` | `wiener_filter.txt` | 1 | `01_problem_record.md` |
 | `14_f7_foreground_diagnosis.py` | `cross_map_validation.txt` | 1 | `docs/06_f7_foreground_diagnosis.md` |
 | `15_f7_radial_profile.py` | — | 1 | `docs/06_f7_foreground_diagnosis.md` |
-| `16_audit_verify.py` | `all_node_temps_smoothed.txt`, `audit_results.json`, `audit_results_selftest.json`, `chirality_null.txt`, `doc_drift_guard.json`, `ell_route.txt`, `frame_joint_null.txt`, `frame_lookelsewhere.txt`, `frame_robustness.txt`, `grf_sigma_ceiling.txt`, `l2_independent_verify.json`, `l3_doc_crosscheck.json`, `ladder_null.txt`, `o2_crosscheck_vs_p4.txt`, `o2_true_coloring.txt`, `o2_true_coloring_stats.txt`, `o2_true_graph.txt`, `phase_derivation.txt`, `prereg_chirality_spec.txt`, `prereg_frame_joint_spec.txt`, `prereg_h5_spec.txt`, `prereg_h5_test.txt`, `prereg_ladder_spec.txt`, `prereg_ladder_spec_v2.txt`, `prereg_single_scale_spec.txt`, `prereg_single_scale_struct_spec.txt`, `readout_extension.txt` | 1 | `01_problem_record.md` |
+| `16_audit_verify.py` | `all_node_temps_smoothed.txt`, `audit_results.json`, `audit_results_selftest.json`, `chirality_null.txt`, `doc_drift_guard.json`, `ell_route.txt`, `face_planarity_check.txt`, `frame_joint_null.txt`, `frame_lookelsewhere.txt`, `frame_robustness.txt`, `grf_sigma_ceiling.txt`, `l2_independent_verify.json`, `l3_doc_crosscheck.json`, `ladder_null.txt`, `o2_crosscheck_vs_p4.txt`, `o2_true_coloring.txt`, `o2_true_coloring_stats.txt`, `o2_true_graph.txt`, `phase_derivation.txt`, `prereg_chirality_spec.txt`, `prereg_frame_joint_spec.txt`, `prereg_h5_spec.txt`, `prereg_h5_test.txt`, `prereg_ladder_spec.txt`, `prereg_ladder_spec_v2.txt`, `prereg_single_scale_spec.txt`, `prereg_single_scale_struct_spec.txt`, `readout_extension.txt`, `single_scale_crossmap.txt`, `single_scale_null.txt`, `single_scale_struct.txt` | 1 | `01_problem_record.md` |
 | `17_true_orbit_coloring.py` | `o2_true_coloring.txt`, `o2_true_coloring_stats.txt`, `o2_true_graph.txt` | 2 | `01_problem_record.md`, `final_result.md` |
 | `18_crosscheck_coloring_vs_p4.py` | `o2_crosscheck_vs_p4.txt`, `o2_true_coloring.txt`, `o2_true_graph.txt` | 2 | `01_problem_record.md`, `final_result.md` |
 | `19_grf_sigma_ceiling.py` | `all_node_temps_smoothed.txt`, `grf_sigma_ceiling.txt` | 1 | `docs/07_grf_sigma_ceiling.md` |
@@ -35,7 +35,7 @@
 | `21_phase_derivation.py` | `phase_derivation.txt` | 1 | `docs/09_phase_derivation_nogo.md` |
 | `22_prereg_h5_test.py` | `prereg_h5_spec.txt`, `prereg_h5_test.txt` | 2 | `docs/10_prereg_h5_wall_node.md`, `docs/11_prereg_h5_result.md` |
 | `23_ell_route.py` | `ell_route.txt` | 1 | `docs/12_ell_route.md` |
-| `24_doc_drift_guard.py` | `chirality_null.txt`, `doc_drift_guard.json`, `ell_route.txt`, `frame_joint_null.txt`, `frame_lookelsewhere.txt`, `frame_robustness.txt`, `grf_sigma_ceiling.txt`, `ladder_null.txt`, `phase_derivation.txt`, `prereg_chirality_spec.txt`, `prereg_frame_joint_spec.txt`, `prereg_h5_spec.txt`, `prereg_h5_test.txt`, `prereg_ladder_spec_v2.txt`, `prereg_single_scale_spec.txt`, `prereg_single_scale_struct_spec.txt`, `readout_extension.txt`, `single_scale_crossmap.txt`, `single_scale_null.txt`, `single_scale_struct.txt` | 1 | `01_problem_record.md` |
+| `24_doc_drift_guard.py` | `chirality_null.txt`, `doc_drift_guard.json`, `ell_route.txt`, `face_planarity_check.txt`, `frame_joint_null.txt`, `frame_lookelsewhere.txt`, `frame_robustness.txt`, `grf_sigma_ceiling.txt`, `ladder_null.txt`, `phase_derivation.txt`, `prereg_chirality_spec.txt`, `prereg_frame_joint_spec.txt`, `prereg_h5_spec.txt`, `prereg_h5_test.txt`, `prereg_ladder_spec_v2.txt`, `prereg_single_scale_spec.txt`, `prereg_single_scale_struct_spec.txt`, `readout_extension.txt`, `single_scale_crossmap.txt`, `single_scale_null.txt`, `single_scale_struct.txt` | 1 | `01_problem_record.md` |
 | `25_frame_lookelsewhere.py` | `frame_lookelsewhere.txt` | 1 | `docs/13_frame_lookelsewhere.md` |
 | `26_frame_robustness.py` | `frame_robustness.txt` | 1 | `docs/16_frame_robustness.md` |
 | `27_frame_joint_null.py` | `frame_joint_null.txt`, `prereg_frame_joint_spec.txt` | 2 | `docs/15_prereg_frame_joint.md`, `docs/17_prereg_joint_null_result.md` |
@@ -45,6 +45,7 @@
 | `31_registry_check.py` | — | 1 | `01_problem_record.md` |
 | `32_single_scale_struct.py` | `prereg_single_scale_struct_spec.txt`, `single_scale_struct.txt` | 3 | `01_problem_record.md`, `docs/23_prereg_single_scale_result.md`, `docs/25_prereg_single_scale_struct_result.md` |
 | `33_crossmap_single_scale.py` | `single_scale_crossmap.txt` | 1 | `docs/25_prereg_single_scale_struct_result.md` |
+| `34_check_face_planarity.py` | `face_planarity_check.txt` | 1 | `docs/26_face_planarity_check.md` |
 | `l2_independent_verify.py` | `l2_independent_verify.json` | 1 | `01_problem_record.md` |
 | `l3_doc_crosscheck.py` | `l2_independent_verify.json`, `l3_doc_crosscheck.json` | 1 | `01_problem_record.md` |
 
@@ -61,6 +62,7 @@
 | `cross_map_validation.txt` | `09_cross_map.py`, `09b_save_results.py`, `09c_cross_map_fast.py`, `10_hallucination_check.py`, `12_independent_doc_verify.py`, `14_f7_foreground_diagnosis.py` | `01_problem_record.md`, `independent_audit_20260909.md` |
 | `doc_drift_guard.json` | `16_audit_verify.py`, `24_doc_drift_guard.py` | `01_problem_record.md` |
 | `ell_route.txt` | `16_audit_verify.py`, `23_ell_route.py`, `24_doc_drift_guard.py` | `docs/12_ell_route.md` |
+| `face_planarity_check.txt` | `16_audit_verify.py`, `24_doc_drift_guard.py`, `34_check_face_planarity.py` | `SESSION_START.md`, `docs/26_face_planarity_check.md` |
 | `fib_ladder_fit.txt` | `04_fib_ladder_fit.py`, `10_hallucination_check.py`, `12_independent_doc_verify.py` | `01_problem_record.md` |
 | `frame_joint_null.txt` | `16_audit_verify.py`, `24_doc_drift_guard.py`, `27_frame_joint_null.py` | `docs/17_prereg_joint_null_result.md` |
 | `frame_lookelsewhere.txt` | `16_audit_verify.py`, `24_doc_drift_guard.py`, `25_frame_lookelsewhere.py` | `docs/13_frame_lookelsewhere.md` |
@@ -86,9 +88,9 @@
 | `prereg_single_scale_spec.txt` | `16_audit_verify.py`, `24_doc_drift_guard.py`, `30_single_scale_null.py` | `docs/22_prereg_single_scale.md` |
 | `prereg_single_scale_struct_spec.txt` | `16_audit_verify.py`, `24_doc_drift_guard.py`, `32_single_scale_struct.py` | `01_problem_record.md` |
 | `readout_extension.txt` | `16_audit_verify.py`, `20_readout_extension.py`, `24_doc_drift_guard.py` | `docs/08_readout_extension_negative.md` |
-| `single_scale_crossmap.txt` | `24_doc_drift_guard.py`, `33_crossmap_single_scale.py` | `docs/25_prereg_single_scale_struct_result.md` |
-| `single_scale_null.txt` | `24_doc_drift_guard.py`, `30_single_scale_null.py` | `docs/23_prereg_single_scale_result.md` |
-| `single_scale_struct.txt` | `24_doc_drift_guard.py`, `32_single_scale_struct.py` | `docs/25_prereg_single_scale_struct_result.md` |
+| `single_scale_crossmap.txt` | `16_audit_verify.py`, `24_doc_drift_guard.py`, `33_crossmap_single_scale.py` | `docs/25_prereg_single_scale_struct_result.md` |
+| `single_scale_null.txt` | `16_audit_verify.py`, `24_doc_drift_guard.py`, `30_single_scale_null.py` | `docs/23_prereg_single_scale_result.md` |
+| `single_scale_struct.txt` | `16_audit_verify.py`, `24_doc_drift_guard.py`, `32_single_scale_struct.py` | `docs/25_prereg_single_scale_struct_result.md` |
 | `wiener_filter.txt` | `07_wiener_filter.py`, `10_hallucination_check.py`, `12_independent_doc_verify.py`, `13_supplementary_verify.py` | `01_problem_record.md` |
 
 ## 三、判定

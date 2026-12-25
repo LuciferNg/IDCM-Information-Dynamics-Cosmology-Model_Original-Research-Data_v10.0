@@ -156,7 +156,8 @@ READONLY_INPUTS = {
                               'prereg_ladder_spec.txt', 'prereg_ladder_spec_v2.txt',
                               'prereg_chirality_spec.txt', 'prereg_single_scale_spec.txt',
                               'prereg_single_scale_struct_spec.txt', 'single_scale_null.txt',
-                              'single_scale_struct.txt', 'single_scale_crossmap.txt'},
+                              'single_scale_struct.txt', 'single_scale_crossmap.txt',
+                              'face_planarity_check.txt'},
     '25_frame_lookelsewhere.py': {'a5_nodes.txt', 'anchored_coloring.txt'},
     '26_frame_robustness.py': {'a5_nodes.txt', 'anchored_coloring.txt'},
     '27_frame_joint_null.py': {'a5_nodes.txt', 'anchored_coloring.txt', 'prereg_frame_joint_spec.txt'},
@@ -165,6 +166,7 @@ READONLY_INPUTS = {
     '30_single_scale_null.py': {'prereg_single_scale_spec.txt'},
     '31_registry_check.py': set(),
     '32_single_scale_struct.py': {'prereg_single_scale_struct_spec.txt'},
+    '34_check_face_planarity.py': {'a5_nodes.txt'},
 }
 produced = {}
 for p in disk:

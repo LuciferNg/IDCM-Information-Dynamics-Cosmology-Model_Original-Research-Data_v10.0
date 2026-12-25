@@ -101,9 +101,6 @@ CLAIMS = [
     # ── final_result.md（附註真值）
     ("final_result.md", "theta_120_deg", "26.0913571445", "1e-6", "rel", "26.0913571445"),
     ("final_result.md", "a5_nodes_nn_mean_deg", "26.091346", "1e-6", "rel", "26.091346"),
-    ("final_result.md", "coldspot_delta5_true_deg", "26.09279326", "1e-6", "rel", "26.09279326"),
-    ("final_result.md", "d3_plus_d5_true_deg", "41.201309", "1e-5", "rel", "41.201309"),
-    ("final_result.md", "true_orbit_nn_deg", "19.468188878198", "1e-6", "rel", "19.468188878198"),
     # ── 04_audit_full.md（原文 + 2026-11-04 補充節）
     ("04_audit_full.md", "a5_nodes_nm_mean_deg" if False else "a5_nodes_nn_mean_deg", "26.091346", "1e-6", "rel", "26.091346"),
     ("04_audit_full.md", "coldspot_delta5_true_deg", "26.09279326", "1e-6", "rel", "26.09279326"),
@@ -113,8 +110,6 @@ CLAIMS = [
     ("06_open_problems.md", "mr4_2delta2_deg", "19.4681888781982", "1e-6", "rel", "2δ2（= 真 orbit 最近鄰 = 180° 旋轉角距離）"),
     ("06_open_problems.md", "input_edge_axis_count", "30", "0", "abs", "邊中點軸數（2-fold）"),
     # ── final_result.md 重寫後（最終態）
-    ("final_result.md", "coldspot_delta2_deg", "9.7340944390991", "1e-6", "rel", "δ2 = 9.7340944390991°"),
-    ("final_result.md", "d3_plus_d5_oldaxis_deg", "37.7595", "1e-4", "rel", "MR2 δ5 = 22.650938°，δ3+δ5 = 37.7595°"),
     # ── 07_r2_upstream_fix_spec.md（O1R2 規格）
     ("07_r2_upstream_fix_spec.md", "axis_3_5_angle_deg", "37.377368140650", "1e-6", "rel", "單一值 **37.377368140650°**"),
     ("07_r2_upstream_fix_spec.md", "old_axis_to_true_face_min_deg", "26.5651", "1e-4", "rel", "距最近**真**面中心"),
