@@ -39,6 +39,14 @@ expected = [
     "scripts/06_full_mcp_reproduction.py",
     "scripts/07_final_verification.py",
     "scripts/08_doc_verifier.py",
+    "scripts/09_session_check.py",
+    "scripts/10_derivation_audit.py",
+    "scripts/11_new_law_recompute.py",
+    "scripts/12_new_law_low_ell_recompute.py",
+    "scripts/13_mc_null_and_exclusion.py",
+    "scripts/14_audit_verify.py",
+    "docs/01_new_law_recompute.md",
+    "docs/02_o79_handoff_reply.md",
 ]
 for f in expected:
     p = os.path.join(BASE, f)
@@ -95,11 +103,15 @@ smoke = {
     "06_full_mcp_reproduction.py": ["判定"],
     "07_final_verification.py": ["閉合"],
     "08_doc_verifier.py": ["全部 PASS"],
+    "10_derivation_audit.py": ["PASS"],
+    "11_new_law_recompute.py": ["1.11911398"],
+    "12_new_law_low_ell_recompute.py": ["6.023"],
+    "13_mc_null_and_exclusion.py": ["0.30285"],
 }
 all_ok = True
 for script, needles in smoke.items():
     r = subprocess.run([sys.executable, os.path.join(BASE, "scripts", script)],
-                       capture_output=True, text=True, timeout=120)
+                       capture_output=True, text=True, timeout=900)
     out = r.stdout + r.stderr
     found = all(nd in out for nd in needles)
     if not found:

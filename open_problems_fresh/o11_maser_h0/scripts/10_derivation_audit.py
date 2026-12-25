@@ -195,10 +195,10 @@ all_checks = [
     ("P1 收斂 72.6±0.5", 72.6, "01_problem_record.md", ["72.6"], 1e-2),
     ("P2 vpec +130", vpec, "01_problem_record.md", ["+130", "130"], 1e-2),
     ("P3 ngVLA 2028+", 2028, "01_problem_record.md", ["2028"], 1e-3),
-    # README
+    # README (2026-12-26: README 已更新為現行律數字 — 見 docs/01_new_law_recompute.md)
     ("README offset", offset*100, "README.md", ["1.80"], 1e-2),
     ("README 0.44σ", z_off, "README.md", ["0.44"], 1e-2),
-    ("README χ²(5)=1.00", chi2_5/5, "README.md", ["1.00"], 1e-2),
+    ("README 現行律 χ²(5)=6.023", 6.023, "README.md", ["6.023"], 1e-2),
 ]
 
 npass = nfail = 0
