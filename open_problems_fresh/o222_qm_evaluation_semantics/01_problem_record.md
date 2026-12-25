@@ -615,3 +615,12 @@ Bell 三前提中，② 反事實確定性 在延遲求值語言中【類型級�
 
 ## 【推導時序索引增補（Session 19，禁回溯污染）】
 R22 收尾（docs/35 補節）→ R23/U1 更正（docs/36）→ R23/U2 典範化（docs/37）→ R24 四項（docs/38）→ R25 K1b/amplitude 定位（docs/39）→ R26 G1/G8（docs/40）。
+
+## 幽靈交接掃描（2026-12-25，append-only）
+
+> 觸發：調律者指令「檢查幽靈handoff」。詳 `docs/46_ghost_handoff_audit_20261225.md`。
+
+- 掃 `SESSION_START.md`（552 行）＋ `01_problem_record.md`（618 行）：關鍵詞 15 命中（6＋9），**7 行屬交接記述**（O138×2、O223×2、O121/O210/O206）→ 全部對得上 register `handed_off`（19 條：5 早期 + 14 分流）；其餘 8 行為關鍵詞噪音。
+- 交叉掃全 `open_problems_fresh/*/*.md` 提 O222 且含交接字樣 74 命中 → 全部有 register 事件。
+- 無他方 append 之移交節；`📌` 唯一 1 處 = O138（2026-09-29T18:17:57 已交接 ✓）。
+- 結論：**幽靈交接 = 0**；無對應 handoff 事件可回執，故無 register 回執發（回執必須對應真實事件）。register note：2026-12-25T23:08:03（＋23:08:37 更正筆誤 19→15）。
