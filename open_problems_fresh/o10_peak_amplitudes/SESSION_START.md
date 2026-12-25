@@ -94,3 +94,25 @@ A₄/A₁ = 0.140 (觀測) vs φ⁻⁵ = 0.090 (36% ❌)
 > ⚠️ 依據 `idcm-closeout` §8.1：跨 O 問題**只登記移交，唔准就地修**。本節由**外部審計**寫入，
 > 本 O 之 session **有權刪去或改寫本節**（上方內容不受影響）——但如果決定保留，
 > 請在 GATE / 下輪 round doc 裏明文記下「已接納 / 已處理」。
+
+---
+
+## ★ 對上方「審計註記」之處理狀況（2026-12-26，append-only；本節即該節所要求之明文記錄）
+
+**判定：本節已接納 / 已處理**（保留原文，唔刪唔改 —— 見上一節允許「自行刪改」，本 O 選擇**保留＋處理**）
+
+| 原移交項 | 現測（`scripts/78_register_inbound_verify.py` §C，2026-12-26 實跑） | 處置 |
+|:--|:--|:--|
+| ⚠ ghost-tree 依赖 ① `scripts/75_number_check.py:16` | 全 scripts **77 支（已排除本審計腳本自身）ghost 路徑 0 命中**；75 有 `path-fix 2026-12-05` 橫幅 ＋ `_IDCM_REPO` prelude（`__file__` 上溯找 `open_problems_fresh`＋`main_problems` 哨兵）| ✅ **已修未記** → 本節補記 |
+| ⚠ ghost-tree 依赖 ② `scripts/76_number_check_fixed.py:16` | 同上，76 亦已有 prelude ＋ 橫幅 | ✅ **已修未記** → 本節補記 |
+| 處置 ①「把所需檔搬入本 O `data/`」**或**「記明唯讀外部輸入」 | 採後者：`o9_high_ell_peaks/data/planck_tt.txt`（binned 215 bins，13115 B，md5 `00ec0b292f44862cff70d52b50b0f3f2`）＝ **唯讀外部輸入**，**不複製**入本 O `data/` | ✅ 已記明（本節 ＋ `data/78_register_inbound.json` → `input_file.policy`）|
+| 處置 ② `BASE = dirname(dirname(abspath(__file__)))` ＋ 相對路徑 | 75/76 用等價且更穩之 `_IDCM_REPO` prelude；`scripts/02_planck_binned_peaks.py` 等舊支用 `__file__` 相對 | ✅ 已修 |
+| 處置 ③ 風險量化（ghost tree = 2026-09-08 副本；全樹 301 call site）| 本 O 已零 ghost 依賴 ⟹ 本 O 側風險歸零；ghost tree 本體 2026-12-17 已物理刪除 | ✅ 已解除 |
+
+**重跑實證**（`data/78_rerun_75_76_20261226.txt`，cwd = 本 O 目錄）
+- `scripts/76_number_check_fixed.py` → **9/9 PASS**（D₁–D₅ dev ≤ 0.02%；A(527/815/1121/1409) dev ≤ 0.03%；峰2=峰3 簡併 1.03%）；`data/final_number_check.json` 與重跑前**逐字節相同**（備份 `…json.bak_20261226`）⟹ 零漂移
+- `scripts/75_number_check.py` → **FAIL**（自動峰檢 1% 相對門檻 ＋ 升序取前 5 ⟹ 揀到低 ℓ 極大 42/72/194/221/239，與文檔峰位配錯）⟹ **腳本規格缺陷、非路徑問題亦非數值問題**；其修正版即 76。記錄層 stale 已在 `01_problem_record.md` 新節附註記明（原文不改）
+
+**殘留觀察（不改判詞、本輪不修）**：`scripts/77_doc_deep_check.py:16` 用**絕對** repo 路徑 —— 非 ghost（唔屬本移交項），但屬同族「路徑不可移植」
+
+**register 帳面**：同輪已發 `handoff --receipt` 5 封（O83、O2 各 1；子 pid `O10/high-l-tail-transfer` 予 P3／O256／O83 各 1）＋ 自身 `note` 1 條（含本節 GHOST HANDOFF 補賬）；完整裁定見 `REGISTER_INBOUND_20261226.md`

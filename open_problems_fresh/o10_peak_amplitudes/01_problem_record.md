@@ -143,3 +143,15 @@ open_problems_fresh/o9_high_ell_peaks/data/planck_tt.txt (Planck binned)
 
 - camb-cmb-verification（核心）
 - theoretical-physics-validation（輔助, 防數字遊戲）
+
+---
+
+## Register 入站裁定（2026-12-26，append-only）
+
+- 裁定文件：`REGISTER_INBOUND_20261226.md`（register `target_pid == O10` 共 **2 條**：O83 2026-10-23、O2 2026-12-25；
+  另子 pid `O10/high-l-tail-transfer` **3 條**：P3 2026-10-20、O256 2026-10-21、O83 2026-10-23 — 見該檔 §四）
+- 機核：`scripts/78_register_inbound_verify.py` → `data/78_register_inbound.json`
+- **A_m 口徑**（O83 建議落地）：`A_m ≡ D_ℓ 比 = [ℓ_m(ℓ_m+1)·C_{ℓ_m} ÷ 2π] 之比`；D 比 dev ≤ 0.032%（4/4），C_ℓ 解讀排除（≥5.67×）
+- **O2 C-06 答**：本 O 全部量只係 ℓ（＋整數階 j）之函數，零 a_ℓm 相位／零天空定向 ⟹ 純 ℓ-空間模數
+- 判詞**不變**（state `closed` / verdict `closed`）；零數值改動；舊式 append handoff（2026-10-02 路徑衛生審計註記）已處理，見 `SESSION_START.md` 末節
+- ⚠ 自查（記錄層 stale，原文不改）：本檔上方時序表 #29「75-76 ｜數值核對｜5/5+9/9 通過」之 **75 部分不可復現** —— 2026-12-26 重跑 75 判 FAIL（自動峰檢 1% 相對門檻＋升序取前 5 ⟹ 揀到低 ℓ 極大 42/72/194/221/239，與文檔峰位配錯）；76 重跑 9/9＋簡併 PASS（逐位復現）。判詞不受影響（76 與 `scripts/78` 獨立復現全部數值）
