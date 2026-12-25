@@ -293,3 +293,28 @@ B = φ³-φ⁻³ = 4                     [O34 已閉合: MERA branching]
 - **現行依賴鏈**：O34 (MERA B=4) + O37 (ε) → O13 (n/p) → **O73 O5-1/O5-3**（Ω_b = 3/60，
   h = h_cmb → Ω_b h² = 0.0227185937 → η_B = 6.2116238×10⁻¹⁰）→ O15。
 - `final_result.md` §依賴 已同輪改正；`01_problem_record.md` 原文保留（append-only）。
+
+---
+
+## 七、推導文檔索引（2026-12-26 新增 — 補「無推導過程文檔」缺口）
+
+> 背景：本 O 原屬 **flat 舊式記錄**（只有 `01_problem_record.md` 一段式摘要，冇逐步推導文檔）。
+> 2026-12-26 按同族 flat 慣例（root 平排編號，見 `o13_np_ratio_mechanism/`）補 7 份推導文檔 ＋ 1 份審計文檔，
+> **舊文檔原文一字不改**。文檔編號按「推導次序」，與 `scripts/` 編號**刻意唔綁死**。
+
+| 文檔 | 內容 | 對應腳本 | 判詞 |
+|:--|:--|:--|:--|
+| `02_derivation_eta_b_sensitivity.md` | η_B 敏感度 α 分析、3σ 分辨門檻、為何直接斜率不可行 | `scripts/01_li7_eta_sensitivity.py` | 🔴 不可行 |
+| `03_derivation_alternative_paths.md` | 5 條替代驗證路徑 ＋ 可證偽性三分級 | `scripts/02_alternative_paths.py` | 🟢 3 條 / 🟡 2 條 |
+| `04_derivation_2eps_channel.md` | 步成本分類、相加(2ε) vs 相乘(ε²) vs φ⁻² 判別 | `scripts/03_derive_2eps_mechanism.py` | 🟢 相加命中 |
+| `05_derivation_eps_first_principles.md` | ε = φ⁻¹/B、B = φ³−φ⁻³ = 4 精確代數、分支稀釋 | `scripts/05_derive_eps_origin.py` | 🟢 已閉合 |
+| `06_derivation_he3_independence.md` | ³He/H = φ⁻²×D/H、獨立性、**循環引用更正** | `scripts/04_he3_stability.py` | 🟢 公式 / 🟡 觀測上限 |
+| `07_derivation_geometric_locking.md` | 幾何鎖定定理（五步證明）＋ D/H DLA / plateau / Y_p / JWST 檢驗 | `scripts/06_geometric_locking.py`＋`scripts/07_geometric_locking.py` | 🟢 χ²/dof = 0.170 |
+| `08_derivation_upstream_o5_3_recompute.md` | 上游 O5-3 三律對照、下游重算、不變量、依賴鏈更正 | `scripts/08_o5_3_upstream_recompute.py` | 🟢 4/4 復現 |
+| `AUDIT_VERIFY_20261226.md` | 三層審計架構、腳本↔log↔文檔↔記錄節溯源表、自撞與假紅備查 | `scripts/09_audit_verify.py`＋`scripts/99_verify_all.py`＋`scripts/99_final_audit.py` | 🟢 全鏈一致 |
+
+**溯源不變量**：孤兒腳本 0、斷鏈引用 0、缺 log 0、兩跑 stdout 差異 0（計數見 `logs/` 各檔）。
+**判詞零變動**：本輪只補文檔，未改任何推導、未改任何數值 ⟹ 下游（引用本 O 數字之兄弟記錄）零重算需求。
+
+**水位快照說明**：§6.9 補註內之「32/32 → 33/33」係當時（未加 F 段）快照；2026-12-26 補 F 段 7 條文檔檢查後
+現行 `AUDIT RESULT: 40/40 PASS`（見 `logs/09_audit_verify.log` 末行）。判據值以 log 為準，本節不寫死總數。

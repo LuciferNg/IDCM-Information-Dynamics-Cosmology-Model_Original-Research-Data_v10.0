@@ -78,8 +78,21 @@ B = φ³-φ⁻³ = 4   (精確代數, 非數值近似)
 | Burns+2026 Phys.Rept. 1194 | BBN 敏感度地圖 |
 | Cooke+2022 ApJ 932:60 | ³He 上限 (³He/H)_p < (1.09±0.18)×10⁻⁵（**非測量值**）|
 
+## 推導文檔（2026-12-26 新增 — flat 編號，7 份推導 ＋ 1 份審計）
+
+| 文檔 | 內容 | 腳本 |
+|:--|:--|:--|
+| `02_derivation_eta_b_sensitivity.md` | η_B 敏感度 α、3σ 門檻、直接斜率不可行 | `scripts/01_li7_eta_sensitivity.py` |
+| `03_derivation_alternative_paths.md` | 5 條替代路徑＋可證偽性三分級 | `scripts/02_alternative_paths.py` |
+| `04_derivation_2eps_channel.md` | 2ε 相加模型（vs ε²、φ⁻² 判別） | `scripts/03_derive_2eps_mechanism.py` |
+| `05_derivation_eps_first_principles.md` | ε = φ⁻¹/B、B = φ³−φ⁻³ = 4 精確代數 | `scripts/05_derive_eps_origin.py` |
+| `06_derivation_he3_independence.md` | ³He/H = φ⁻²×D/H、循環引用更正 | `scripts/04_he3_stability.py` |
+| `07_derivation_geometric_locking.md` | 幾何鎖定定理五步證明＋觀測檢驗 | `scripts/06_geometric_locking.py`、`scripts/07_geometric_locking.py` |
+| `08_derivation_upstream_o5_3_recompute.md` | 上游 η_B 三律對照＋全鏈重算 | `scripts/08_o5_3_upstream_recompute.py` |
+| `AUDIT_VERIFY_20261226.md` | 三層審計＋溯源表＋自撞備查 | `scripts/09_audit_verify.py`、`scripts/99_verify_all.py`、`scripts/99_final_audit.py` |
+
 ## 檔案
-- `01_problem_record.md` — 完整記錄（含 §六 2026-12-26 上游重算更正）
+- `01_problem_record.md` — 完整記錄（含 §六 2026-12-26 上游重算更正、§七 推導文檔索引）
 - `final_result.md` — 結論摘要（RESULT_TEMPLATE 格式）
 - `SESSION_START.md` — 啟動文件 + 處理狀況（2026-12-26）
 - `scripts/` — 11 支（01–09, 99_verify_all, 99_final_audit）

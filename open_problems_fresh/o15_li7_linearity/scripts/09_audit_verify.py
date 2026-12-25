@@ -166,6 +166,41 @@ chk("E2 SESSION_START 處理狀況節", "處理狀況" in SS and "O13" in SS)
 chk("E3 四件套狀態 = 已閉合 (無「## 狀態: 開放」標題行)", "## 狀態: 開放" not in RD and "已閉合" in RD and "已閉合" in FR)
 chk("E4 register 入站 O13 已記入本檔", "O13" in REC)
 
+# ============================================================
+# F. 推導文檔層 (2026-12-26 新增: O15 原無 docs, 本輪補 flat 推導文檔)
+# ============================================================
+print("\n[F] 推導文檔層 (flat 編號 02–08 ＋ 審計文檔)")
+EXPECT_DOCS = ["02_derivation_eta_b_sensitivity.md",
+               "03_derivation_alternative_paths.md",
+               "04_derivation_2eps_channel.md",
+               "05_derivation_eps_first_principles.md",
+               "06_derivation_he3_independence.md",
+               "07_derivation_geometric_locking.md",
+               "08_derivation_upstream_o5_3_recompute.md",
+               "AUDIT_VERIFY_20261226.md"]
+have_docs = sorted(f for f in os.listdir(ROOT) if f.endswith(".md") and f not in
+                   ("01_problem_record.md", "SESSION_START.md", "README.md", "final_result.md"))
+chk("F1 推導文檔集合齊", have_docs == sorted(EXPECT_DOCS), "have=%d" % len(have_docs))
+
+nums = sorted(int(f[:2]) for f in have_docs if f[:2].isdigit())
+chk("F2 編號連續 02–08 無缺", nums == list(range(2, 9)), "nums=%s" % nums)
+
+doc_text = {f: read(f) for f in have_docs}
+_doc_scripts = set()
+for _t in doc_text.values():
+    _doc_scripts |= set(_re.findall(r"scripts/([0-9A-Za-z_]+\.py)", _t))
+chk("F3 文檔→腳本引用存在 (無斷鏈)", not (_doc_scripts - _have_set),
+    "斷鏈=%s" % sorted(_doc_scripts - _have_set))
+chk("F4 腳本→文檔覆蓋 (每支 script 至少被一份推導文檔引用)",
+    not (_have_set - _doc_scripts), "未覆蓋=%s" % sorted(_have_set - _doc_scripts))
+
+missing_in_rd = [f for f in EXPECT_DOCS if f not in RD]
+chk("F5 全部推導文檔列於 README 索引", not missing_in_rd, "漏=%s" % missing_in_rd)
+missing_in_rec = [f for f in EXPECT_DOCS if f not in REC]
+chk("F6 全部推導文檔列於 01_problem_record.md §七 索引", not missing_in_rec, "漏=%s" % missing_in_rec)
+chk("F7 每份推導文檔有座標/檔案索引段",
+    all(("檔案索引" in t) or ("## 七、檔案索引" in t) or ("## 十" in t) for t in doc_text.values()))
+
 print("\n" + "=" * 72)
 print("AUDIT RESULT: %d/%d PASS" % (PASS, PASS + FAIL))
 print("=" * 72)

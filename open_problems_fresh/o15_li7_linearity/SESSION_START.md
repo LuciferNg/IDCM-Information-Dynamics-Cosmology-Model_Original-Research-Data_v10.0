@@ -81,3 +81,16 @@
 ### 檔案清單補完
 - 原 §檔案清單 漏列 `scripts/99_final_audit.py`；2026-12-26 新增 `scripts/08_o5_3_upstream_recompute.py`、
   `scripts/09_audit_verify.py`。現行共 **11 支**（見 `01_problem_record.md` §6.6）。
+
+### 推導文檔層補齊（2026-12-26, 用戶指出「O15 完全沒有推導過程的文檔」）
+- 本 O 原屬 flat 舊式記錄：只有 `01_problem_record.md` 一段式摘要，**無逐步推導文檔**。
+- 已補 **7 份推導文檔 ＋ 1 份審計文檔**（root 平排編號，同族 flat 慣例）：
+  `02_derivation_eta_b_sensitivity.md`、`03_derivation_alternative_paths.md`、
+  `04_derivation_2eps_channel.md`、`05_derivation_eps_first_principles.md`、
+  `06_derivation_he3_independence.md`、`07_derivation_geometric_locking.md`、
+  `08_derivation_upstream_o5_3_recompute.md`、`AUDIT_VERIFY_20261226.md`。
+- 每份內含：問題 → 前設（來源）→ 推導步驟（逐式）→ 數值（現行 canon ＋ 舊值標 🔴）→ 驗證（腳本 / log / 獨立重算）→ 判詞與殘留 → 檔案索引（全路徑）。
+- 索引：`01_problem_record.md` §七（含「文檔 ↔ 腳本 ↔ 判詞」對照表）；README §推導文檔。
+- **舊文檔原文一字不改**；本輪只新增文檔，**未改任何推導或數值** ⟹ 判詞零變動、下游零重算。
+- 審計側同步擴充（`scripts/09_audit_verify.py` F 段）：文檔集合齊、編號連續、文檔↔腳本**雙向**覆蓋、
+  README／記錄索引齊。
