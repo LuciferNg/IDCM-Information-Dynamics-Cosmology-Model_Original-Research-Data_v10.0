@@ -522,7 +522,7 @@ doc01 = open(os.path.join(O3, "01_problem_record.md")).read()
 check("01 索引 #19", "| 19 |" in doc01)
 check("01 索引 #20", "| 20 |" in doc01)
 check("01 索引 #21", "| 21 |" in doc01)
-check("README scripts 27", "scripts/ (27 個)" in open(os.path.join(O3, "README.md")).read())
+check("README scripts 28", "scripts/ (28 個)" in open(os.path.join(O3, "README.md")).read())
 check("final_result 存在", os.path.exists(os.path.join(O3, "final_result.md")))
 
 # ============ Q. 路徑衛生 (skill §3.1③) + 可重現性 ============

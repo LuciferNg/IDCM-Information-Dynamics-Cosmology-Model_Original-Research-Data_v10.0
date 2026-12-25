@@ -14,7 +14,9 @@
    -> 該類腳本標記 ORIGINAL_MAP_ABSENT, 用同源平滑 cache 作等效輸入 (文檔明文標示)
 
 用法: python3 scripts/23_fix_paths_persistent.py [--apply]
-無 --apply = dry-run 只報告。
+無 --apply = dry-run 只報告（**預設安全**）。
+
+備份: --apply 每次改檔前寫 <script>.pre-pathfix（若不存在），原文保留。
 """
 # ── path-fix 2026-12-05: repo root from __file__ (replaces ghost hard path) ──
 import os as _os
@@ -79,6 +81,10 @@ for fn in sorted(os.listdir(HERE)):
               f"{sum(1 for _ in re.finditer('open_problems_fresh', orig)) - sum(1 for _ in re.finditer('open_problems_fresh', s)):+d} BASE, "
               f"{sum(1 for _ in re.finditer('/tmp/smica2_smooth', orig)) - sum(1 for _ in re.finditer('/tmp/smica2_smooth', s)):+d} cache")
         if apply:
+            import shutil
+            bak = p + '.pre-pathfix'
+            if not os.path.exists(bak):
+                shutil.copy2(p, bak)
             open(p, 'w', encoding='utf-8').write(s)
 
 print(f"\n{'已改' if apply else '將改'}: {len(changed_files)} 支: {changed_files}")

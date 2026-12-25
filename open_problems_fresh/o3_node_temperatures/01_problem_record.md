@@ -123,6 +123,7 @@ figs/03_temp_vs_bfs.png        # BFS 散點
 | 26 | 11-04 | 01 §上游輸入身份審計—更正 + 24_numeric_drift_scan.py | **更正**: 池 2122→2540→6190, doc token 160→162→168, UNTRACEABLE 0; 04 raw 重現後 ALLOW 解除 | 閉合 |
 | 27 | 12-05 | 26_legacy_tree_probe.py / 26b_legacy_context.py | **舊樹判別**: `~/Projects/IDCM/.../o3` = 0 檔案空殼（ghost shell）；正典 89 檔；同層 cmb_cold_spot/o2 係 symlink；殘留舊路徑 4+3 全屬歷史 | 診斷 |
 | 28 | 12-05 | 27_handoff_receipts.py + §身份更正 | **P4 撤回**: a5_nodes = RID 正典 ⟹ AL1 撤銷、#9/#10 復原、零重算; 回執 O1/O4/P4 三條, 待承接 0 | 生效 |
+| 29 | 12-25 | §12-25 Handoff 處理 | O72 D6（23 加 `.pre-pathfix` 備份；dry-run 已存在）+ O1 回執收訖；scripts 計數 27→28 校正；待承接 0 | 閉合 |
 | — | — | `13b_node45_multiscale_fast.py.DEPRECATED` | 歷史支（SUPERSEDED，快版）；不入 L1、不計 scripts 水位；保留原文 | 歷史 |
 
 **時序完整性**: 文件 mtime 單調 (08-16 → 08-17 03:56 → 10:16 → 12:14 → 12:34 → 15:58), 無回溯; 09-09 審計輪修正一律以 ⚠️/ℹ️ 註記標明日期, 不改動原記錄內容；09-11 對徑對後續 (22/06/索引#19-21) 以 📜 註記標明。
@@ -207,7 +208,7 @@ figs/03_temp_vs_bfs.png        # BFS 散點
 
 ### §水位 檔案閉合水位 (2026-11-04 audit-verify)
 
-**四數（八步收尾 2026-12-05，本輪全鏈）**: `L1 20/20 (兩跑 identical, 0 traceback, 1096.9s) ｜ L2 199 ｜ L3 201 token (池 6211, UNTRACEABLE 0 · 豁免 23) ｜ audit 199/199 (兩跑 IDENTICAL md5 bf4f6a8d…)`；詳見 §八步收尾。
+**四數（八步收尾第二輪 2026-12-25，本輪全鏈）**: `L1 20/20 (兩跑 identical, 0 traceback, 1248.3s) ｜ L2 199 ｜ L3 201 token (池 6253, UNTRACEABLE 0 · 豁免 23) ｜ audit 199/199 (兩跑 IDENTICAL md5 c239c629…)`；詳見 §八步收尾 · 第二輪。
 
 **原始鏈重驗 (2026-11-04)**: 2GB 三地圖由 p14 symlink → `data/maps/`（NESTED）。05 `MODE=independent_raw`；11 三地圖 raw（12.45/13.79/12.29、33.21/33.19/32.99 逐位重現 03 報告）；19 raw 重平滑 **88/88 PASS**；15/13 全部 9 尺度三地圖數字**逐位重現 04 表**（15: 0.886/0.858/0.894 … 0.613/0.643/0.578；13: +0.30 … -28.04, spread 0.90→4.70）。**cache 零污染、零數字漂移確認。**
 
@@ -322,8 +323,8 @@ audit 199/199 PASS（A–R；兩跑 IDENTICAL md5 bf4f6a8d…）
 
 ### 二、① 腳本歸檔
 
-- `scripts/` **27 支 .py**：01–19（L1 生產者 19）+ 20（獨立審計）+ 21（表格修正）+ 22（對徑對）+ 23（路徑修復）+ 24（漂移掃描）+ 25（L1 兩跑 driver）+ 26/26b（舊樹診斷）+ 27（handoff 回執）。
-- `13b_node45_multiscale_fast.py.DEPRECATED` 為歷史支（SUPERSEDED），**不入 L1 水位**、不計 27。
+- `scripts/` **28 支 .py**：01–19（L1 生產者 19）+ 20（獨立審計）+ 21（表格修正）+ 22（對徑對）+ 23（路徑修復）+ 24（漂移掃描）+ 25（L1 兩跑 driver）+ 26/26b（舊樹診斷）+ 27（handoff 回執）。
+- `13b_node45_multiscale_fast.py.DEPRECATED` 為歷史支（SUPERSEDED），**不入 L1 水位**、不計 28。
 - 每支均入 `01_problem_record` 推導時序索引（#1–#28）與 README 檔案結構；26/26b/27 於本輪補入（#26/#27/#28）。
 - **無 oneoff／probes 目錄**：本記錄全部探針已升為正典支。
 
@@ -380,6 +381,34 @@ audit 199/199 PASS（A–R；兩跑 IDENTICAL md5 bf4f6a8d…）
 | **LB1（新）** | 舊路徑 `~/Projects/IDCM/.../o3_node_temperatures` = **0 檔案 ghost shell**（同層 cmb_cold_spot/o2 為 symlink） | 🟡 靜默空讀風險 | 授權改 symlink → 正典（O3 目錄外） |
 
 **域內可推 = 0**；AL1 已關閉。O4 之 λ₂/rank/ΔE=0 重評屬 O4（已 handoff）；P4 統計降級屬 P4。**下一刀最值博**：無（等外部數據或授權 LB1）。
+
+### §12-25 Handoff 處理 (O72 + O1/edge-length)
+
+| # | ts | 來源 | 內容 | 處置 |
+|:-:|:---|:---|:---|:---|
+| 1 | 12-19 04:31 | O72 | D6：`23_fix_paths_persistent.py` 「無 dry-run、無備份」 | ① **dry-run 已存在**（`apply = '--apply' in sys.argv`；實測 rc=0 輸出「將改: 0 支」）⟹ 該點基於 12-05 前版本；② **本輪加 `.pre-pathfix` 備份**（`--apply` 改檔前寫，若不存在才寫；自測 235B → 備份 235B、改後 279B）→ 已發 `--receipt` |
+| 2 | 12-25 17:56 | O1/edge-length | 回執：全部接受（RID 正典、`a5_nodes_true` 作廢、MR2/3/4 已撤回、O3 判詞確認） | 已發 `--receipt`（收訖） |
+
+- 讀回：`status --pid O3` → incoming **6 條全部 [已回應]**、**待承接 0**。
+- 順手修正：scripts 計數 **27 → 28**（漏計 `27_handoff_receipts.py`；README / §八步收尾 / audit check 三處）。
+- 水位：audit **199/199**（r14）、drift **6211 / 201 / 0 / 23**（r8）— 不變。
+
+## §八步收尾 · 第二輪 (2026-12-25 · verdict 維持 partial)
+
+```
+L1    20/20   rc=0 兩跑 byte-identical（0 traceback；1248.3s）
+L2    199     獨立檢查（A–R）
+L3    201     doc token（池 6253）UNTRACEABLE 0 · 豁免 23
+audit 199/199 PASS（r18/r19 IDENTICAL md5 c239c629…）
+```
+
+- **①** scripts 28 支全在 `scripts/`、28/28 命中 01 索引；`13b .DEPRECATED` 列歷史不入水位。
+- **②** audit A–R 199 項全過（兩跑 byte-identical）。
+- **③** 池 6253 / token 201 / **UNTRACEABLE 0** / 豁免 23（全 token-level）。
+- **④⑤** Register：incoming 6 條全部 `[已回應]`、**待承接 0**（本輪零新件；O72 12-19、O1 回執 12-25 已於 18:0x 處理並發 `--receipt`）。
+- **⑥** 下游影響 **0**：`node_temps.txt` md5 `502c2086…` 未變；無新 handoff；v10 上下游無新變更。
+- **⑦** 四件套已同步至本輪水位（01 / final_result / README / SESSION_START）。
+- **⑧** 殘留不變：GP1（銀河盤 8/12）· CS1（冷熱 p=0.06）· ND1（node45 多尺度）· SK1（skill 授權）· **LB1**（舊路徑 ghost shell）。**新開放：無**。域內可推 = 0。
 
 ## 坑 (記錄俾將來)
 

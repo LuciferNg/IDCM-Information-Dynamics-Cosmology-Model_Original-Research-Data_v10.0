@@ -178,3 +178,23 @@ o3_node_temperatures/
 - **⑧ 殘留**：GP1（銀河盤 8/12）、CS1（冷熱 p=0.06）、ND1（node45 多尺度）、SK1（skill 授權）、**LB1（新）舊路徑 ghost shell 0 檔案**。域內可推 = 0。
 
 - **L3 更正（append-only）**：上列「191 token / 池 6068 / 豁免 13」為中途值；文檔續寫後最終為 **201 token / 池 6211 / 豁免 23 / UNTRACEABLE 0**（log `data/stage_closeout/drift.r4.log`）。原文保留，以此行為準。
+
+
+---
+
+## 📌 Register 推送處理（2026-12-25 · 待承接 0）
+
+- **O72（12-19，D6）**：`23_fix_paths_persistent.py` — dry-run **已存在**（實測 rc=0「將改: 0 支」）；本輪加 **`.pre-pathfix` 備份**（自測 235B→備份 235B、改後 279B）；已發 `--receipt`。
+- **O1/edge-length（12-25 17:56）**：回執全部接受（RID 正典、`a5_nodes_true` 作廢、MR2/3/4 撤回、O3 判詞確認）→ `--receipt` 收訖。
+- **讀回**：incoming 6 條全部 [已回應]、待承接 **0**；scripts 計數 27→**28** 校正；audit 199/199、drift 6211/201/0/23 不變。
+
+
+---
+
+## 📌 八步收尾 · 第二輪（2026-12-25 · verdict partial）
+
+- **四數**：L1 20/20（兩跑 identical，0 traceback，1248.3s）｜L2 199｜L3 201 token（池 6253，UNTRACEABLE 0 · 豁免 23）｜audit 199/199（A–R，兩跑 IDENTICAL md5 c239c629…）。
+- **①** scripts 28/28 入索引；**②** audit 199 全過；**③** 池 6253 / 0 漂移 / 豁免 23。
+- **④⑤** Register 6 條 incoming 全 [已回應]、**待承接 0**（本輪零新件）。
+- **⑥** 下游零影響（node_temps md5 502c2086 不變）；**⑦** 四件套已同步。
+- **⑧** 殘留 GP1/CS1/ND1/SK1/LB1；新開放：無；域內可推 = 0。

@@ -41,7 +41,7 @@ o3_node_temperatures/
 ├── 05_hallucination_check_report.md  # ✅ 88/88 幻覺檢查報告
 ├── 06_antipodal_temp_check.md  # 🆕 2026-09-11 對徑對三地圖溫度差+方向性
 ├── SESSION_START.md       # 啟動文件
-├── scripts/ (27 個)       # 01-19 原裝 + 20_audit/21_fix (09-09) + 22_antipodal (09-11) + 23_paths/24_drift/25_stage (11-04) + 26/26b legacy probes (12-05); 13b .DEPRECATED 不入水位
+├── scripts/ (28 個)       # 01-19 原裝 + 20_audit/21_fix (09-09) + 22_antipodal (09-11) + 23_paths/24_drift/25_stage (11-04) + 26/26b legacy probes (12-05) + 27_handoff_receipts (12-05); 13b .DEPRECATED 不入水位
 ├── data/
 │   ├── node_temps.txt     # 60 節點完整溫度 (ground truth)
 │   ├── bfs_distances.txt  # BFS 分佈
@@ -65,7 +65,7 @@ o3_node_temperatures/
 > 發現並修正 `02_results.md` 完整表格 15 T + 27 hop 抄錄錯誤 (`21_fix_02_results_table.py`,
 > ground truth = `data/node_temps.txt`)。統計結論全部不變。詳見 01_problem_record 推導時序索引 #17-18。
 
-> **2026-12-05 八步收尾**: `L1 20/20`（兩跑 identical，0 traceback，1096.9s）｜`L2 199`｜`L3 201 token`（池 6211，UNTRACEABLE 0 · 豁免 23）｜`audit 199/199`（A–R，兩跑 IDENTICAL md5 `bf4f6a8d…`）。
+> **2026-12-25 八步收尾第二輪**: `L1 20/20`（兩跑 identical，0 traceback，1248.3s）｜`L2 199`｜`L3 201 token`（池 6253，UNTRACEABLE 0 · 豁免 23）｜`audit 199/199`（A–R，兩跑 IDENTICAL md5 `c239c629…`）。
 > L3 跨 O 引用逐 token 標註（禁整檔豁免）；
 > handoff 4 入向全回執、**待承接 0**；AL1 撤銷（P4 撤回）+ #9/#10 復原、零數字重算。
 > 舊路徑 `~/Projects/IDCM/.../o3` 證實為 **0 檔案 ghost shell**（非正典）。詳見 `01_problem_record.md` §八步收尾。
