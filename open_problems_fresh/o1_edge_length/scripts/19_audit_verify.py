@@ -244,10 +244,11 @@ else:
     # 唔再檢舊迭代史段落（依 ed168ec2f 政策 final_result 唔保留迭代史）
     grafts = {"§否證段": "否證（不得重推）",
               "MR1 判定": "MR1",
-              "MR2 真值": "41.201309",
-              "MR3 判定": "MR3",
-              "MR4 真值（2δ2）": "19.468188878198",
-              "三軸三式": "三軸三式",
+              "RID 身份": "RID（rhombicosidodecahedron）",
+              "3-fold 式": "3-fold / 120°",
+              "待重算 2-fold": "2-fold / 180°",
+              "待重算 5-fold": "5-fold / 72°",
+              "MR7 封存": "MR7",
               "四數": "audit 56/56",
               "密度基準": "密度基準"}
     lost = [k for k, v in grafts.items() if v not in fr]

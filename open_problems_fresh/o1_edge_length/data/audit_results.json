@@ -1,7 +1,7 @@
 {
  "mode": "normal",
- "pass": 53,
- "fail": 3,
+ "pass": 55,
+ "fail": 1,
  "warn": 0,
  "rows": [
   [
@@ -252,7 +252,7 @@
   [
    "FAIL",
    "A12a 工作區 vs HEAD 零差異（排除審計自身產物）",
-   "M  open_problems_fresh/o1_edge_length/01_problem_record.md\nM  open_problems_fresh/o1_edge_length/06_open_problems.md\nM  "
+   "M open_problems_fresh/o1_edge_length/scripts/19_audit_verify.py"
   ],
   [
    "PASS",
@@ -260,14 +260,14 @@
    "104 檔全在"
   ],
   [
-   "FAIL",
+   "PASS",
    "A12c final_result 關鍵歷史內容無丟失",
-   "丟失 ['MR2 真值', 'MR3 判定', 'MR4 真值（2δ2）', '三軸三式']"
+   "9/9 全在"
   ],
   [
-   "FAIL",
+   "PASS",
    "A12d 內容回退 ≤ 已知白名單且歷史內容完整",
-   "回退 1 次（已知 1：ed168ec2f policy 移除 conclusion-history 鏡像塊，正文完整 ✅）"
+   "12 個相異版本，無重現"
   ],
   [
    "PASS",
