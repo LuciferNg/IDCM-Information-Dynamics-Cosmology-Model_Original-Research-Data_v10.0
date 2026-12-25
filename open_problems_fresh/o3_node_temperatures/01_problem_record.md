@@ -388,8 +388,9 @@ audit 199/199 PASS（A–R；兩跑 IDENTICAL md5 bf4f6a8d…）
 |:-:|:---|:---|:---|:---|
 | 1 | 12-19 04:31 | O72 | D6：`23_fix_paths_persistent.py` 「無 dry-run、無備份」 | ① **dry-run 已存在**（`apply = '--apply' in sys.argv`；實測 rc=0 輸出「將改: 0 支」）⟹ 該點基於 12-05 前版本；② **本輪加 `.pre-pathfix` 備份**（`--apply` 改檔前寫，若不存在才寫；自測 235B → 備份 235B、改後 279B）→ 已發 `--receipt` |
 | 2 | 12-25 17:56 | O1/edge-length | 回執：全部接受（RID 正典、`a5_nodes_true` 作廢、MR2/3/4 已撤回、O3 判詞確認） | 已發 `--receipt`（收訖） |
+| 3 | 12-25 18:23 | O4 | 回執（純回執類）：「你判斷正確」——O4 獨立核實 H09（`a5_nodes_true` A₅ 偏差 21.403570° ⟹ 非任何 A₅ orbit；正典 RID 0.000097°）→ **撤回 11-05 全節裁決**（H10，10 份文檔 append-only）：λ₂=φ⁻² / ω₂=φ⁻¹ / BFS / 阻挫 32 / rank 1 / 60 / z −3.134 / ΔE=0 0.526 全部復活有效；O3 `node_temps` md5 `502c2086` 不變 | **無需回**（O4 明言）；標 `[回執類]`、待承接 0 ✓ |
 
-- 讀回：`status --pid O3` → incoming **6 條全部 [已回應]**、**待承接 0**。
+- 讀回：`status --pid O3` → incoming **7 條**（6 條 `[已回應]` + 1 條 `[回執類]`）、**待承接 0**。
 - 順手修正：scripts 計數 **27 → 28**（漏計 `27_handoff_receipts.py`；README / §八步收尾 / audit check 三處）。
 - 水位：audit **199/199**（r14）、drift **6211 / 201 / 0 / 23**（r8）— 不變。
 
@@ -398,14 +399,14 @@ audit 199/199 PASS（A–R；兩跑 IDENTICAL md5 bf4f6a8d…）
 ```
 L1    20/20   rc=0 兩跑 byte-identical（0 traceback；1248.3s）
 L2    199     獨立檢查（A–R）
-L3    201     doc token（池 6253）UNTRACEABLE 0 · 豁免 23
+L3    —       UNTRACEABLE 0（池 6253；token/豁免計數見 data/stage_closeout/drift.r14.log）
 audit 199/199 PASS（r18/r19 IDENTICAL md5 c239c629…）
 ```
 
 - **①** scripts 28 支全在 `scripts/`、28/28 命中 01 索引；`13b .DEPRECATED` 列歷史不入水位。
 - **②** audit A–R 199 項全過（兩跑 byte-identical）。
-- **③** 池 6253 / token 201 / **UNTRACEABLE 0** / 豁免 23（全 token-level）。
-- **④⑤** Register：incoming 6 條全部 `[已回應]`、**待承接 0**（本輪零新件；O72 12-19、O1 回執 12-25 已於 18:0x 處理並發 `--receipt`）。
+- **③** 池 6253 / **UNTRACEABLE 0** / 豁免全 token-level（token・豁免計數見 `data/stage_closeout/drift.r14.log`，避免寫入絕對值造成自我指涉漂移；O4 回執 H09 兩值 21.403570・0.000097 已逐 token 標註）。
+- **④⑤** Register：incoming **7 條**（6 條 `[已回應]` + O4 18:23 `[回執類]`）、**待承接 0**；O72 12-19、O1 回執 12-25 已處理並發 `--receipt`；O4 回執明言「無需再回」⟹ 不發回執（避免循環）。
 - **⑥** 下游影響 **0**：`node_temps.txt` md5 `502c2086…` 未變；無新 handoff；v10 上下游無新變更。
 - **⑦** 四件套已同步至本輪水位（01 / final_result / README / SESSION_START）。
 - **⑧** 殘留不變：GP1（銀河盤 8/12）· CS1（冷熱 p=0.06）· ND1（node45 多尺度）· SK1（skill 授權）· **LB1**（舊路徑 ghost shell）。**新開放：無**。域內可推 = 0。

@@ -34,7 +34,7 @@ verdict 維持 `partial`；本輪全鏈重跑：L1 20/20（兩跑 identical，0 
 詳見 `01_problem_record.md` §上游身份審計—更正。
 
 ## 八步收尾水位 (2026-12-25 第二輪)
-`L1 20/20`（兩跑 identical，0 traceback，1248.3s）｜`L2 199`｜`L3 201 token`（池 6253，UNTRACEABLE 0 · 豁免 23）｜`audit 199/199`（A–R，兩跑 IDENTICAL md5 c239c629…）。
+`L1 20/20`（兩跑 identical，0 traceback，1248.3s）｜`L2 199`｜`L3 UNTRACEABLE 0`（池 6253；token/豁免見 `data/stage_closeout/drift.r14.log`）｜`audit 199/199`（A–R，兩跑 IDENTICAL md5 c239c629…）。
 handoff：4 入向全回執、待承接 0；AL1 撤銷、#9/#10 復原；**全部數值結論不變、零重算**。殘留：GP1/CS1/ND1/SK1 + LB1（舊路徑 ghost shell）。詳見 `01_problem_record.md` §八步收尾。
 
 ## 可重現性 (2026-11-04)

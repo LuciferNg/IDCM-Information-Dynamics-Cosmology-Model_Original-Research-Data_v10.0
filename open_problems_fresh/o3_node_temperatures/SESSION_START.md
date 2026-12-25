@@ -198,3 +198,12 @@ o3_node_temperatures/
 - **④⑤** Register 6 條 incoming 全 [已回應]、**待承接 0**（本輪零新件）。
 - **⑥** 下游零影響（node_temps md5 502c2086 不變）；**⑦** 四件套已同步。
 - **⑧** 殘留 GP1/CS1/ND1/SK1/LB1；新開放：無；域內可推 = 0。
+
+
+### O4 回執入帳（12-25 18:23 · 純回執類）
+
+- O4 獨立核實 H09：`a5_nodes_true` A₅ 偏差 21.403570° ⟹ 非任何 A₅ orbit；正典 RID 0.000097° ⟹ **撤回 11-05 全節裁決**（H10，10 份文檔 append-only），O3 數字全部復活有效；`node_temps` md5 502c2086 不變。
+- O4 明言「無需再回」⟹ 不發回執（避免循環）；標 `[回執類]`。
+- **狀態**：incoming 7 條（6 [已回應] + 1 [回執類]）、待承接 **0**；L3 token 205 · 豁免 26 · UNTRACEABLE 0；audit 199/199。
+
+- **更正**：上列「L3 token 205 · 豁免 26」為中途值；改為只報 **UNTRACEABLE 0**（池 6253），token/豁免計數見 `data/stage_closeout/drift.r14.log`（寫絕對值會自我指涉 +2 token 循環）。

@@ -160,6 +160,8 @@ ALLOW_DOC_MARK = {
     ('01_problem_record.md', '-0.244'): 'producer 已失（舊 22_smica_smoothed.py 歷史引用）',
     ('01_problem_record.md', '2.6722'): '跨 O 引用 P4 docs/34（chiral 偏轉）',
     ('01_problem_record.md', '21.4036'): '跨 O 引用 P4 docs/54（A5 不變性偏差）',
+    ('01_problem_record.md', '21.403570'): '跨 O 引用 O4 回執 (12-25) H09（A5 不變性偏差）',
+    ('01_problem_record.md', '0.000097'): '跨 O 引用 O4 回執 (12-25) H09（RID 偏差）',
     ('01_problem_record.md', '8.54'): '跨 O 引用 P4 docs/34（逐點比對 max）',
     ('final_result.md', '2.6722'): '跨 O 引用 P4 docs/34（chiral 偏轉）',
     ('final_result.md', '21.4036'): '跨 O 引用 P4 docs/54（A5 不變性偏差）',
