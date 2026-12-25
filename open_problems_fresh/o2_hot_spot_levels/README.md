@@ -12,13 +12,13 @@
 
 攻堅結果：**四族全部未通過全域 null** —— 位置族歸零（譜預言無方向資訊）、節點族
 `p_joint = 0.360`、手性對照 `p_chi = 0.255`、振幅階梯 `p_ladder = 0.64`。
-唯一未決者為單尺度 `F₅` 與 `M(3.0°)` 之吻合，已凍結以結構值重測（`docs/22 §七`）。
+殘餘之單尺度 `F₅` 亦已判死：結構值 `p₅ = 1/300 = 0.0033`（`docs/25`）但在獨立儀器 WMAP 9yr ILC 下 `d₅ = 1.4105%`、`p₅ = 0.1567` ⟹ **不重現**（`docs/27`、`scripts/35`）⟹ 只可視為 Planck 儀器特定。
 
 ## 檔案
 
 | 檔案 | 描述 | 狀態 |
 |:----|:-----|:----:|
-| `01_problem_record.md` | 問題陳述、逐輪推導與審計記錄（§A–§R） | 部分閉合 |
+| `01_problem_record.md` | 問題陳述、逐輪推導與審計記錄（§A–§W） | 部分閉合 |
 | `SESSION_START.md` | 起手式與現況段（append-only） | 部分閉合 |
 | `final_result.md` | 最終結果與四族判定 | 部分閉合 |
 | `NN_results.md` | 首輪結果（2026-08-16，歷史） | 部分閉合 |
@@ -45,8 +45,11 @@
 | `docs/24_script_doc_registry.md` | 腳本／產物／文檔三向對賬（自動生成） | 全部閉合 |
 | `docs/25_prereg_single_scale_struct_result.md` | 結構值單尺度結果 p = 0.0033 ＋ 三圖穩健性 | 部分閉合 |
 | `docs/26_face_planarity_check.md` | 核 O137 回執：四邊面非平面（扭曲軌道）＋ 下游影響 | 全部閉合 |
-| `scripts/01`–`34`（含 `09b`/`09c`/`l2`/`l3`） | 推導與審計腳本（38 支，全在本目錄） | 部分閉合 |
-| `data/` | 產物（38 個 txt/json；`maps/` 為 Planck 圖，`l1/` 為雙跑 log） | 部分閉合 |
+| `docs/27_wmap_independent_test.md` | A2-08 外部儀器重測：WMAP ⟹ 單尺度巧合不重現 | 全部閉合 |
+| `docs/28_true_orbit_group_check.md` | 核 O1 (3)：a5_nodes_true |G| = 60（容差 artifact 指認）| 全部閉合 |
+| `docs/29_max3_location_vs_skeleton.md` | M(3.0°) 極大點位置 vs A₅ 骨架：不特殊（A2-09 可算部分）| 全部閉合 |
+| `scripts/01`–`37`（含 `09b`/`09c`/`l2`/`l3`） | 推導與審計腳本（41 支，全在本目錄） | 部分閉合 |
+| `data/` | 產物（42 個 txt/json；`maps/` 為 Planck 三圖 ＋ WMAP ILC，`l1/` 為雙跑 log） | 部分閉合 |
 
 ## 依賴
 
@@ -57,4 +60,5 @@ O137（CY₃ 手性偏轉 2.6722°）、O7（相滑語義，未回）、P3 / O10
 ## 註冊
 
 pid `O2` — 開放（部分閉合；四族全數未通過全域 null）。
-register 事件見 `problem_register/register.jsonl`（handoff：O171 / O137 / P4；note：逐輪摘要）。
+register 事件見 `problem_register/register.jsonl`（handoff：O171 / O137 / P4 / O1；note：逐輪摘要）。
+最近一輪（2026-12-25 第十一輪）：入向 O7 裁決（相滑語義 = 場符號反相 ⟹ **A2-10 閉合**）＋ O1 收訖（接受更正）＋ 舊式 handoff 盤點（唯一未送達者 = docs/14 C-06 ⟹ **已補發 P3 ＋ O10**，2026-12-25）；判詞 0 項改變（`§X`）。

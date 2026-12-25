@@ -69,8 +69,12 @@ for _old, _why in SUPERSEDED.items():
 # ══ A12 RID 正典閘（2026-11-06 回歸）══
 import ast as _ast
 _BAD_SRC = ('a5_nodes_true.txt', 'o2_true_coloring.txt')
+# 豁免：36 只「檢驗」a5_nodes_true 之對稱群（核 O1 回執），不取其數作推導（docs/28）
+_A12_EXEMPT = {'36_true_orbit_group_sym.py'}
 _bad_ref = []
 for _p in disk:
+    if os.path.basename(_p) in _A12_EXEMPT:
+        continue
     _t = open(_p, encoding='utf-8').read()
     try:
         _tree = _ast.parse(_t)
@@ -157,7 +161,8 @@ READONLY_INPUTS = {
                               'prereg_chirality_spec.txt', 'prereg_single_scale_spec.txt',
                               'prereg_single_scale_struct_spec.txt', 'single_scale_null.txt',
                               'single_scale_struct.txt', 'single_scale_crossmap.txt',
-                              'face_planarity_check.txt'},
+                              'face_planarity_check.txt', 'wmap_independent.txt',
+                              'true_orbit_group_sym.txt', 'max3_location.txt'},
     '25_frame_lookelsewhere.py': {'a5_nodes.txt', 'anchored_coloring.txt'},
     '26_frame_robustness.py': {'a5_nodes.txt', 'anchored_coloring.txt'},
     '27_frame_joint_null.py': {'a5_nodes.txt', 'anchored_coloring.txt', 'prereg_frame_joint_spec.txt'},
@@ -167,6 +172,8 @@ READONLY_INPUTS = {
     '31_registry_check.py': set(),
     '32_single_scale_struct.py': {'prereg_single_scale_struct_spec.txt'},
     '34_check_face_planarity.py': {'a5_nodes.txt'},
+    '36_true_orbit_group_sym.py': {'a5_nodes.txt', 'a5_nodes_true.txt'},
+    '37_max3_location_vs_skeleton.py': {'a5_nodes.txt'},
 }
 produced = {}
 for p in disk:

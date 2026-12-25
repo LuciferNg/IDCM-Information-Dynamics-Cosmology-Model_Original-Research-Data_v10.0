@@ -110,6 +110,26 @@ E['fp_tri'] = need(r'3-邊面（n=20）：max ([\d.eE+-]+)', fp_, 'fp_tri')
 E['fp_p2p'] = need(r'峰谷值（2×max）= ([\d.eE+-]+)', fp_, 'fp_p2p')
 E['fp_ang'] = need(r'角距 = ([\d.]+)°', fp_, 'fp_ang')
 
+m3_ = rd('max3_location.txt')
+E['m3_pN'] = need(r'節點\s*: 中位 [\d.]+°｜5% 分位 [\d.]+°｜觀測 [\d.]+°\s*⟹ p = ([\d.]+)', m3_, 'm3_pN')
+E['m3_pE'] = need(r'邊中點\s*: 中位 [\d.]+°｜5% 分位 [\d.]+°｜觀測 [\d.]+°\s*⟹ p = ([\d.]+)', m3_, 'm3_pE')
+E['m3_pC'] = need(r'面心\s*: 中位 [\d.]+°｜5% 分位 [\d.]+°｜觀測 [\d.]+°\s*⟹ p = ([\d.]+)', m3_, 'm3_pC')
+E['m3_dN'] = need(r'最近節點 #20 = ([\d.]+)°', m3_, 'm3_dN')
+
+tg_ = rd('true_orbit_group_sym.txt')
+_tgd = re.findall(r'最大偏差 = ([\d.eE+-]+)°（中位 ([\d.eE+-]+)°）', tg_)
+E['tg_dev_rid'] = float(_tgd[0][0])
+E['tg_dev_true'] = float(_tgd[1][0])
+
+wm_ = rd('wmap_independent.txt')
+E['wm_p'] = need(r'p₅\^WMAP = \d+/\d+ = ([\d.]+)', wm_, 'wm_p')
+E['wm_d'] = need(r'd₅\^min（WMAP，本支 PRIMARY）= ([\d.]+)%', wm_, 'wm_d')
+E['wm_s'] = need(r'd₅\^min（SMICA，對照）= ([\d.]+)%', wm_, 'wm_s')
+E['wm_ps'] = need(r'p₅\^SMICA（同 ensemble）= \d+/\d+ = ([\d.]+)', wm_, 'wm_ps')
+E['wm_r'] = need(r'r\(SMICA, WMAP\) @3\.0°（\|b\|≥25°）= ([\d.]+)', wm_, 'wm_r')
+E['wm_sep'] = need(r'3\.0° 極大點角距 = ([\d.]+)°', wm_, 'wm_sep')
+E['wm_ratio'] = need(r'WMAP / SMICA 之 d₅ 比 = ([\d.]+)×', wm_, 'wm_ratio')
+
 ss2_ = rd('single_scale_struct.txt')
 E['ss2_p5'] = need(r'\*\*p₅\^struct = \d+/\d+ = ([\d.]+)\*\*', ss2_, 'ss2_p5')
 E['ss2_d5'] = need(r'PRIMARY d₅\^min（結構值）= ([\d.]+)', ss2_, 'ss2_d5')
@@ -286,6 +306,22 @@ CLAIMS = [
     ('docs/26_face_planarity_check.md', '峰谷值（2×max）= 2.879078e', 'fp_p2p', 1e-2, '峰谷值'),
     ('docs/26_face_planarity_check.md', '角距 0.8248°', 'fp_ang', 1e-2, '四邊非平面 角距'),
     ('docs/26_face_planarity_check.md', '三角（n=20）：max', 'fp_tri', 1e-2, '三角非平面'),
+    # docs/27（WMAP 獨立儀器重測）
+    ('docs/27_wmap_independent_test.md', 'p₅^WMAP', 'wm_p', 1e-2, 'p₅ WMAP'),
+    ('docs/27_wmap_independent_test.md', 'd₅^min（WMAP，本支 PRIMARY）', 'wm_d', 1e-2, 'd₅ WMAP'),
+    ('docs/27_wmap_independent_test.md', 'd₅^min（SMICA，對照）', 'wm_s', 1e-2, 'd₅ SMICA'),
+    ('docs/27_wmap_independent_test.md', 'p₅^SMICA（同 ensemble）', 'wm_ps', 5e-2, 'p₅ SMICA 交叉核'),
+    ('docs/27_wmap_independent_test.md', 'r(SMICA, WMAP)', 'wm_r', 1e-3, 'r 兩圖'),
+    ('docs/27_wmap_independent_test.md', '3.0° 極大點角距', 'wm_sep', 2e-2, '極大點角距'),
+    ('docs/27_wmap_independent_test.md', 'WMAP / SMICA 之 d₅ 比', 'wm_ratio', 5e-2, 'd₅ 比'),
+    # docs/28（a5_nodes_true 自生群核）
+    ('docs/28_true_orbit_group_check.md', '最大偏差 1.589e-04°', 'tg_dev_rid', 2e-2, 'a5_nodes 保集群偏差'),
+    ('docs/28_true_orbit_group_check.md', '最大偏差 1.207e-06°', 'tg_dev_true', 2e-2, 'a5_nodes_true 保集群偏差'),
+    # docs/29（M(3.0°) 極大點位置）
+    ('docs/29_max3_location_vs_skeleton.md', 'p = 0.3330', 'm3_pN', 1e-2, 'p 節點'),
+    ('docs/29_max3_location_vs_skeleton.md', 'p = 0.5366', 'm3_pE', 1e-2, 'p 邊中點'),
+    ('docs/29_max3_location_vs_skeleton.md', 'p = 0.8652', 'm3_pC', 1e-2, 'p 面心'),
+    ('docs/29_max3_location_vs_skeleton.md', '8.645°', 'm3_dN', 1e-2, '最近節點距離'),
 ]
 
 # ── S 類 stale 掃描：(值, 必要標註詞) ────────────────────────

@@ -1,7 +1,7 @@
 ====================================================================================
 24 — O2 文檔數字漂移 / 引用斷鏈守衛
 ====================================================================================
-producer 輸出解析：99 個數值 key
+producer 輸出解析：112 個數值 key
 [PASS] 10_prereg_h5_wall_node.md:spec hash 前16 含 18d78f31840cbb66
 [PASS] 10_prereg_h5_wall_node.md:MC seed 含 20261107
 [PASS] 10_prereg_h5_wall_node.md:MC N 含 100000
@@ -21,8 +21,8 @@ producer 輸出解析：99 個數值 key
 [PASS] 22_prereg_single_scale.md:MC N 含 300
 [PASS] 22_prereg_single_scale.md:v1 MC seed 含 20261111
 [PASS] 22_prereg_single_scale.md:v2 MC seed 含 20261112
-[PASS] 24_script_doc_registry.md:登記表腳本數 含 腳本 **38** 支
-[PASS] 24_script_doc_registry.md:登記表產物數 含 產物 **39** 個
+[PASS] 24_script_doc_registry.md:登記表腳本數 含 腳本 **41** 支
+[PASS] 24_script_doc_registry.md:登記表產物數 含 產物 **42** 個
 [PASS] README.md:README 狀態文字 含 部分閉合
 [PASS] README.md:README 腳本範圍 含 scripts/01
 [PASS] 07_grf_sigma_ceiling.md:σ_node = 42.21
@@ -87,13 +87,26 @@ producer 輸出解析：99 個數值 key
 [PASS] 26_face_planarity_check.md:峰谷值 = 0.02879078
 [PASS] 26_face_planarity_check.md:四邊非平面 角距 = 0.8248
 [PASS] 26_face_planarity_check.md:三角非平面 = 1.554312e-15
+[PASS] 27_wmap_independent_test.md:p₅ WMAP = 0.1567
+[PASS] 27_wmap_independent_test.md:d₅ WMAP = 1.4105
+[PASS] 27_wmap_independent_test.md:d₅ SMICA = 0.113
+[PASS] 27_wmap_independent_test.md:p₅ SMICA 交叉核 = 0.0067
+[PASS] 27_wmap_independent_test.md:r 兩圖 = 0.99256
+[PASS] 27_wmap_independent_test.md:極大點角距 = 0.099
+[PASS] 27_wmap_independent_test.md:d₅ 比 = 12.5
+[PASS] 28_true_orbit_group_check.md:a5_nodes 保集群偏差 = 0.0001589
+[PASS] 28_true_orbit_group_check.md:a5_nodes_true 保集群偏差 = 1.207e-06
+[PASS] 29_max3_location_vs_skeleton.md:p 節點 = 0.333
+[PASS] 29_max3_location_vs_skeleton.md:p 邊中點 = 0.5366
+[PASS] 29_max3_location_vs_skeleton.md:p 面心 = 0.8652
+[PASS] 29_max3_location_vs_skeleton.md:最近節點距離 = 8.645
 
 S 類 stale 掃描：未標註 0 處
 
-L 類 引用掃描：92 個引用（其中 13 個解析到上游/跨 O），斷鏈 0
+L 類 引用掃描：102 個引用（其中 14 個解析到上游/跨 O），斷鏈 0
 
-覆蓋率：全部 md 28 份 ｜ L3 7 ｜ drift 21 ｜ **未覆蓋 0**
+覆蓋率：全部 md 31 份 ｜ L3 7 ｜ drift 24 ｜ **未覆蓋 0**
 
 ====================================================================================
-DRIFT GUARD: claims 85/85 ｜ stale 未標註 0 ｜ 斷鏈 0 ｜ 未覆蓋 md 0 ⟹ ✅ PASS
+DRIFT GUARD: claims 98/98 ｜ stale 未標註 0 ｜ 斷鏈 0 ｜ 未覆蓋 md 0 ⟹ ✅ PASS
 ====================================================================================

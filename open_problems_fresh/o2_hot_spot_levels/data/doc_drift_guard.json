@@ -1,12 +1,12 @@
 {
-  "claims_pass": 85,
+  "claims_pass": 98,
   "claims_fail": 0,
   "fails": [],
   "stale_untagged": [],
   "dangling": [],
   "uncovered_docs": [],
-  "n_refs": 92,
-  "producer_keys": 99,
+  "n_refs": 102,
+  "producer_keys": 112,
   "drift_docs": [
     "README.md",
     "docs/07_grf_sigma_ceiling.md",
@@ -28,7 +28,10 @@
     "docs/23_prereg_single_scale_result.md",
     "docs/24_script_doc_registry.md",
     "docs/25_prereg_single_scale_struct_result.md",
-    "docs/26_face_planarity_check.md"
+    "docs/26_face_planarity_check.md",
+    "docs/27_wmap_independent_test.md",
+    "docs/28_true_orbit_group_check.md",
+    "docs/29_max3_location_vs_skeleton.md"
   ],
   "l3_docs": [
     "01_problem_record.md",
@@ -65,6 +68,9 @@
     "docs/24_script_doc_registry.md",
     "docs/25_prereg_single_scale_struct_result.md",
     "docs/26_face_planarity_check.md",
+    "docs/27_wmap_independent_test.md",
+    "docs/28_true_orbit_group_check.md",
+    "docs/29_max3_location_vs_skeleton.md",
     "final_result.md",
     "independent_audit_20260909.md",
     "literature_comparison.md"
