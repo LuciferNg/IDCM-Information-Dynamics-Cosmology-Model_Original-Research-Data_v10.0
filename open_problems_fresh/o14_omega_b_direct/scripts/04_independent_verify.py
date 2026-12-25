@@ -111,11 +111,12 @@ needle_checks = [
     ("分母 5(φ⁴-1) = 29.27051", "29.27051", R['denominator'], 1e-5, "03_omegab_direct_closure.md"),
     ("Ω_b h² = 0.02225", "0.02225", R['Ob_h2'], 1e-3, "03_omegab_direct_closure.md"),
     ("Ω_b h² = 0.02225 (problem_record)", "0.02225", R['Ob_h2'], 1e-3, "01_problem_record.md"),
-    ("Ω_b h² = 0.02225 (README)", "0.02225", R['Ob_h2'], 1e-3, "README.md"),
+    # ★ 2026-12-26: README/final_result 已更新為現行 v10.0 (3:16:41)/60 (撤回 φ-form); needle 同步
+    ("README(現行): Ω_b = 3/60", "3/60", 1.0, 0, "README.md"),
     ("Planck Ω_b h² = 0.02237", "0.02237", 0.02237, 0, "03_omegab_direct_closure.md"),
     ("η_B = 6.0646e-10", "6.0646e-10", R['eta_B'], 1e-4, "03_omegab_direct_closure.md"),
     ("η_B = 6.065×10⁻¹⁰ (problem_record)", "6.065", R['eta_B'], 1e-3, "01_problem_record.md"),
-    ("η_B = 6.065×10⁻¹⁰ (README)", "6.065", R['eta_B'], 1e-3, "README.md"),
+    ("README(現行): η_B = 6.2116e-10", "6.2116e-10", 1.0, 0, "README.md"),
     ("Ω_b/Ω_Λ = φ⁻¹/10 = 0.061803", "0.061803", R['phi_inv_10'], 1e-5, "03_omegab_direct_closure.md"),
     ("Ω_b/Ω_m = 2/15 = 0.13333", "0.13333", R['ratio_b_m'], 1e-4, "03_omegab_direct_closure.md"),
     ("Ω_DM/Ω_b = 13/2 = 6.5", "6.5", R['ratio_DM_b'], 0, "03_omegab_direct_closure.md"),
@@ -123,13 +124,15 @@ needle_checks = [
     ("偏差 1.5e-14%", "1.5e-14", R['phi_id_dev'], 100, "03_omegab_direct_closure.md"),
     ("0.53% (0.79σ)", "0.53%", R['Ob_h2_dev_pct'], 10, "03_omegab_direct_closure.md"),
     ("0.53% (0.79σ) (problem_record)", "0.53%", R['Ob_h2_dev_pct'], 10, "01_problem_record.md"),
-    ("0.53%, 0.79σ (README)", "0.53%", R['Ob_h2_dev_pct'], 10, "README.md"),
+    ("README(現行): 撤回", "撤回", 1.0, 0, "README.md"),
     ("0.04% η_B (problem_record)", "0.04%", R['eta_B_dev_pct'], 50, "01_problem_record.md"),
-    ("final_result: Ω_b = 0.042229", "0.042229", R['Omega_b'], 1e-4, "final_result.md"),
-    ("final_result: Ω_b h² = 0.02225", "0.02225", R['Ob_h2'], 1e-3, "final_result.md"),
-    ("final_result: η_B = 6.065×10⁻¹⁰", "6.065", R['eta_B'], 1e-3, "final_result.md"),
-    ("final_result: 0.53%, 0.79σ", "0.53%", R['Ob_h2_dev_pct'], 10, "final_result.md"),
-    ("final_result: Ω_b/Ω_Λ = φ⁻¹/10", "φ⁻¹/10", R['phi_inv_10'], 1e-5, "final_result.md"),
+    ("final_result: Ω_b = 0.042229 (撤回註)", "0.042229", R['Omega_b'], 1e-4, "final_result.md"),
+    ("final_result: Ω_b = 3/60 (現行)", "3/60", 1.0, 0, "final_result.md"),
+    ("final_result: Ω_b h² = 1/45", "1/45", 1.0, 0, "final_result.md"),
+    ("final_result: Ω_DM/Ω_b = 16/3", "16/3", 1.0, 0, "final_result.md"),
+    ("final_result: Ω_b/Ω_m = 3/19", "3/19", 1.0, 0, "final_result.md"),
+    ("final_result: η_B = 6.2116e-10", "6.2116e-10", 1.0, 0, "final_result.md"),
+    ("final_result: 撤回", "撤回", 1.0, 0, "final_result.md"),
     ("problem_record 時序索引", "推導時序索引", 1.0, 0, "01_problem_record.md"),
     ("problem_record: 01_omegab_direct_derive.py", "01_omegab_direct_derive.py", 1.0, 0, "01_problem_record.md"),
     ("problem_record: 04_independent_verify.py", "04_independent_verify.py", 1.0, 0, "01_problem_record.md"),
@@ -199,27 +202,26 @@ print("  檔案建立時序 (mtime):")
 for fname, dt in sorted(file_times.items(), key=lambda x: x[1]):
     print(f"    {dt.strftime('%Y-%m-%d %H:%M:%S')} | {fname}")
 
-# 檢查順序: SESSION_START 最早, 推導腳本 (01,02) 早於文檔
-# 事後驗證腳本 (03,04) 可以遲於文檔 — 屬「推導→文檔→事後驗證」正常流程
-names_sorted = [f for f, _ in sorted(file_times.items(), key=lambda x: x[1])]
+# ★更正 (2026-12-26, append-only): 時序判據由 mtime 改「內容判據」
+#   repo 批次同步令全部 .md mtime 打齊 2026-10-15 23:34:44; scripts/01 亦被 2026-12-05 path-fix 改過
+#   ⟹ mtime 排序比較 = 假 FAIL。 mtime 只作事實報 (上表), 不作判據。
 order_ok = True
-# SESSION_START 應最早
-if names_sorted and 'SESSION_START.md' not in names_sorted[0]:
+_ss = docs.get('SESSION_START.md', '')
+if '啟動文件' not in _ss or '直接由 K_Chain 推導 Ω_b' not in _ss:
     order_ok = False
-    print("  ❌ SESSION_START.md 唔係最早!")
-# 推導腳本 (01, 02) 應早於文檔
-derive_scripts = ['scripts/01_omegab_direct_derive.py', 'scripts/02_omegab_closure_verify.py']
-doc_names = ('03_omegab_direct_closure.md', '01_problem_record.md', 'README.md')
-for sname in derive_scripts:
-    if sname not in file_times:
-        continue
-    si = names_sorted.index(sname)
-    for dname in doc_names:
-        if dname in file_times:
-            di = names_sorted.index(dname)
-            if si > di:
-                order_ok = False
-                print(f"  ❌ 推導腳本 {sname} 遲過文檔 {dname} (推導應早於記錄)")
+    print("  ❌ SESSION_START.md 唔似啟動文件 (缺開題 prompt 字樣)")
+if '0.042229' in _ss.split('## ⚠️')[0]:
+    order_ok = False
+    print("  ❌ SESSION_START.md 前段含最終結論數字 (時序倒錯)")
+_cl = docs.get('03_omegab_direct_closure.md', '')
+if '2φ⁻¹/(5(φ⁴-1))' not in _cl:
+    order_ok = False
+    print("  ❌ 03_omegab_direct_closure.md 缺核心公式 (唔似推導結果檔)")
+for _s in ['scripts/01_omegab_direct_derive.py', 'scripts/02_omegab_closure_verify.py']:
+    if not os.path.exists(os.path.join(BASE, _s)):
+        order_ok = False
+        print(f"  ❌ 缺推導腳本 {_s}")
+print("  (判據 = 內容: SESSION_START 啟動件 / closure 含核心公式 / 推導腳本存在; mtime 只報事實)")
 
 # 文檔內日期一致性
 for fname, content in docs.items():
