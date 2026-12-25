@@ -1,6 +1,6 @@
 {
   "direction_scan": {
-    "files_scanned": 101,
+    "files_scanned": 106,
     "hits": []
   },
   "amplitude_ell_only": {
@@ -127,7 +127,7 @@
     {
       "name": "A3 讀 planck_tt.txt 嘅 scripts 有施度量因子 ℓ(ℓ+1)/2π（口徑可見）",
       "pass": true,
-      "detail": "17/18 支有施；例外 ['73_full_verification.py']（73 硬編碼 D 值、註釋『由記憶』，見裁定文檔 §三.3）"
+      "detail": "18/19 支有施；例外 ['73_full_verification.py']（73 硬編碼 D 值、註釋『由記憶』，見裁定文檔 §三.3）"
     },
     {
       "name": "A4 已明示 A_m ≡ D_ℓ 比（O83 建議落地；原文 append-only 附註）",

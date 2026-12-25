@@ -12,6 +12,12 @@
     "80_rerun_summary.json": [
       "80_chain_rerun.py"
     ],
+    "81_lD_identification.json": [
+      "81_lD_identification.py"
+    ],
+    "82_prime_pair_rule.json": [
+      "82_prime_pair_rule.py"
+    ],
     "act_dr6_tt.json": [
       "19_act_p4.py",
       "77_doc_deep_check.py"
@@ -73,6 +79,7 @@
     "05_prime_peaks_closure.md",
     "06_factor_and_phase.md",
     "07_final_verification_record.md",
+    "08_residual_R2_R6.md",
     "AUDIT_VERIFY_20261226.md",
     "README.md",
     "REGISTER_INBOUND_20261226.md",
@@ -82,9 +89,9 @@
   ],
   "checks": [
     {
-      "name": "A1 scripts 編號 01–80 連續無缺",
+      "name": "A1 scripts 編號 01–82 連續無缺",
       "ok": true,
-      "detail": "80 支，缺號 []"
+      "detail": "82 支，缺號 []"
     },
     {
       "name": "A2 全部 scripts 可 parse（ast）",
@@ -99,7 +106,7 @@
     {
       "name": "A4 每個 data/*.json 有 producer script",
       "ok": true,
-      "detail": "14 檔；孤兒 []"
+      "detail": "16 檔；孤兒 []"
     },
     {
       "name": "A5 文檔引用之 script／data 檔全部存在（斷鏈 0）",
@@ -114,7 +121,7 @@
     {
       "name": "A7 每支 script 至少被一份文檔引用",
       "ok": true,
-      "detail": "文檔引用 scripts 29 支／共 80 支（HH 早期腳本多數只喺 01 時序表列號）"
+      "detail": "文檔引用 scripts 31 支／共 82 支（HH 早期腳本多數只喺 01 時序表列號）"
     },
     {
       "name": "B1 5 峰 D_ℓ 復現（|dev| < 0.05%）",

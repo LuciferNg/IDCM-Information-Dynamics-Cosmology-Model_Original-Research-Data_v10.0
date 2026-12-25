@@ -1,86 +1,88 @@
 [backup] 備份已存在（保留原備份，唔覆蓋）-> /home/wsl/backups/o10_pre_audit_20261226
-[run] 77 支推導鏈 scripts（01–77）× 2 跑（timeout 180s each）；審計層 ('78_register_inbound_verify.py', '79_audit_verify.py', '80_chain_rerun.py') 另跑
-  [ 1/77] 01_camb_peak_heights.py                  rc=[0, 0] identical=True
-  [ 2/77] 02_planck_binned_peaks.py                rc=[0, 0] identical=True
-  [ 3/77] 03_structure_search.py                   rc=[0, 0] identical=True
-  [ 4/77] 04_degeneracy_analysis.py                rc=[0, 0] identical=True
-  [ 5/77] 05_pair_structure.py                     rc=[0, 0] identical=True
-  [ 6/77] 06_ladder_verification.py                rc=[0, 0] identical=True
-  [ 7/77] 07_fibonacci_ladder.py                   rc=[0, 0] identical=True
-  [ 8/77] 08_silk_decoupling.py                    rc=[0, 0] identical=True
-  [ 9/77] 09_peak_fitting.py                       rc=[0, 0] identical=True
-  [10/77] 10_deviation_pattern.py                  rc=[0, 0] identical=True
-  [11/77] 11_final_closure.py                      rc=[0, 0] identical=True
-  [12/77] 12_verify_docs.py                        rc=[0, 0] identical=True
-  [13/77] 13_fibonacci_path_derivation.py          rc=[0, 0] identical=True
-  [14/77] 14_p4_prediction.py                      rc=[0, 0] identical=True
-  [15/77] 15_ladder_range.py                       rc=[0, 0] identical=True
-  [16/77] 16_spt_parse.py                          rc=[1, 1] identical=True
+[run] 79 支推導鏈 scripts（01–77）× 2 跑（timeout 180s each）；審計層 ('78_register_inbound_verify.py', '79_audit_verify.py', '80_chain_rerun.py') 另跑
+  [ 1/79] 01_camb_peak_heights.py                  rc=[0, 0] identical=True
+  [ 2/79] 02_planck_binned_peaks.py                rc=[0, 0] identical=True
+  [ 3/79] 03_structure_search.py                   rc=[0, 0] identical=True
+  [ 4/79] 04_degeneracy_analysis.py                rc=[0, 0] identical=True
+  [ 5/79] 05_pair_structure.py                     rc=[0, 0] identical=True
+  [ 6/79] 06_ladder_verification.py                rc=[0, 0] identical=True
+  [ 7/79] 07_fibonacci_ladder.py                   rc=[0, 0] identical=True
+  [ 8/79] 08_silk_decoupling.py                    rc=[0, 0] identical=True
+  [ 9/79] 09_peak_fitting.py                       rc=[0, 0] identical=True
+  [10/79] 10_deviation_pattern.py                  rc=[0, 0] identical=True
+  [11/79] 11_final_closure.py                      rc=[0, 0] identical=True
+  [12/79] 12_verify_docs.py                        rc=[0, 0] identical=True
+  [13/79] 13_fibonacci_path_derivation.py          rc=[0, 0] identical=True
+  [14/79] 14_p4_prediction.py                      rc=[0, 0] identical=True
+  [15/79] 15_ladder_range.py                       rc=[0, 0] identical=True
+  [16/79] 16_spt_parse.py                          rc=[1, 1] identical=True
         stderr: IndexError: index 21 is out of bounds for axis 0 with size 0
-  [17/77] 17_spt_parse_fix.py                      rc=[0, 0] identical=True
-  [18/77] 18_act_read.py                           rc=[0, 0] identical=True
-  [19/77] 19_act_p4.py                             rc=[0, 0] identical=True
-  [20/77] 20_three_experiment.py                   rc=[0, 0] identical=True
-  [21/77] 21_open_items.py                         rc=[0, 0] identical=True
-  [22/77] 22_pair_asymmetry.py                     rc=[1, 1] identical=True
+  [17/79] 17_spt_parse_fix.py                      rc=[0, 0] identical=True
+  [18/79] 18_act_read.py                           rc=[0, 0] identical=True
+  [19/79] 19_act_p4.py                             rc=[0, 0] identical=True
+  [20/79] 20_three_experiment.py                   rc=[0, 0] identical=True
+  [21/79] 21_open_items.py                         rc=[0, 0] identical=True
+  [22/79] 22_pair_asymmetry.py                     rc=[1, 1] identical=True
         stderr: KeyError: 4
-  [23/77] 23_phase_hypothesis.py                   rc=[0, 0] identical=True
-  [24/77] 24_peak5_anomaly.py                      rc=[0, 0] identical=True
-  [25/77] 25_true_peak_pairs.py                    rc=[0, 0] identical=True
-  [26/77] 26_silk_truncation.py                    rc=[0, 0] identical=True
-  [27/77] 27_dip_correction.py                     rc=[1, 1] identical=True
+  [23/79] 23_phase_hypothesis.py                   rc=[0, 0] identical=True
+  [24/79] 24_peak5_anomaly.py                      rc=[0, 0] identical=True
+  [25/79] 25_true_peak_pairs.py                    rc=[0, 0] identical=True
+  [26/79] 26_silk_truncation.py                    rc=[0, 0] identical=True
+  [27/79] 27_dip_correction.py                     rc=[1, 1] identical=True
         stderr: KeyError: 1
-  [28/77] 28_final_summary.py                      rc=[0, 0] identical=True
-  [29/77] 29_p1_isw.py                             rc=[0, 0] identical=True
-  [30/77] 30_deltal2_hamiltonian.py                rc=[0, 0] identical=True
-  [31/77] 31_silk_deep.py                          rc=[0, 0] identical=True
-  [32/77] 32_orthogonality.py                      rc=[0, 0] identical=True
-  [33/77] 33_silk_curve.py                         rc=[0, 0] identical=True
-  [34/77] 34_parity_effect.py                      rc=[0, 0] identical=True
-  [35/77] 35_peak3_lensing.py                      rc=[0, 0] identical=True
-  [36/77] 36_pair_ratio.py                         rc=[0, 0] identical=True
-  [37/77] 37_inner_ratio.py                        rc=[0, 0] identical=True
-  [38/77] 38_per_peak_fib.py                       rc=[0, 0] identical=True
-  [39/77] 39_idcm_mapping.py                       rc=[0, 0] identical=True
-  [40/77] 40_prime_peaks.py                        rc=[0, 0] identical=True
-  [41/77] 41_prime_structure.py                    rc=[0, 0] identical=True
-  [42/77] 42_verify_prime.py                       rc=[0, 0] identical=True
-  [43/77] 43_prime_search.py                       rc=[0, 0] identical=True
-  [44/77] 44_prime_fib_ratio.py                    rc=[0, 0] identical=True
-  [45/77] 45_prime_recursion.py                    rc=[0, 0] identical=True
-  [46/77] 46_pair_split.py                         rc=[0, 0] identical=True
-  [47/77] 47_prime_direct.py                       rc=[0, 0] identical=True
-  [48/77] 48_ap_times_p.py                         rc=[0, 0] identical=True
-  [49/77] 49_prime_bruteforce.py                   rc=[0, 0] identical=True
-  [50/77] 50_prime_ladder.py                       rc=[0, 0] identical=True
-  [51/77] 51_prime_silk.py                         rc=[1, 1] identical=True
+  [28/79] 28_final_summary.py                      rc=[0, 0] identical=True
+  [29/79] 29_p1_isw.py                             rc=[0, 0] identical=True
+  [30/79] 30_deltal2_hamiltonian.py                rc=[0, 0] identical=True
+  [31/79] 31_silk_deep.py                          rc=[0, 0] identical=True
+  [32/79] 32_orthogonality.py                      rc=[0, 0] identical=True
+  [33/79] 33_silk_curve.py                         rc=[0, 0] identical=True
+  [34/79] 34_parity_effect.py                      rc=[0, 0] identical=True
+  [35/79] 35_peak3_lensing.py                      rc=[0, 0] identical=True
+  [36/79] 36_pair_ratio.py                         rc=[0, 0] identical=True
+  [37/79] 37_inner_ratio.py                        rc=[0, 0] identical=True
+  [38/79] 38_per_peak_fib.py                       rc=[0, 0] identical=True
+  [39/79] 39_idcm_mapping.py                       rc=[0, 0] identical=True
+  [40/79] 40_prime_peaks.py                        rc=[0, 0] identical=True
+  [41/79] 41_prime_structure.py                    rc=[0, 0] identical=True
+  [42/79] 42_verify_prime.py                       rc=[0, 0] identical=True
+  [43/79] 43_prime_search.py                       rc=[0, 0] identical=True
+  [44/79] 44_prime_fib_ratio.py                    rc=[0, 0] identical=True
+  [45/79] 45_prime_recursion.py                    rc=[0, 0] identical=True
+  [46/79] 46_pair_split.py                         rc=[0, 0] identical=True
+  [47/79] 47_prime_direct.py                       rc=[0, 0] identical=True
+  [48/79] 48_ap_times_p.py                         rc=[0, 0] identical=True
+  [49/79] 49_prime_bruteforce.py                   rc=[0, 0] identical=True
+  [50/79] 50_prime_ladder.py                       rc=[0, 0] identical=True
+  [51/79] 51_prime_silk.py                         rc=[1, 1] identical=True
         stderr: NameError: name 'geo_vals' is not defined. Did you mean: 'globals'?
-  [52/77] 52_prime_silk_fixed.py                   rc=[0, 0] identical=True
-  [53/77] 53_prime_final.py                        rc=[0, 0] identical=True
-  [54/77] 54_prime_closure.py                      rc=[0, 0] identical=True
-  [55/77] 55_factor_970.py                         rc=[0, 0] identical=True
-  [56/77] 56_twin_primes.py                        rc=[0, 0] identical=True
-  [57/77] 57_n_structure.py                        rc=[0, 0] identical=True
-  [58/77] 58_twin_pair_closure.py                  rc=[0, 0] identical=True
-  [59/77] 59_twin_unified.py                       rc=[0, 0] identical=True
-  [60/77] 60_twin_3exp.py                          rc=[0, 0] identical=True
-  [61/77] 61_factor_structure.py                   rc=[0, 0] identical=True
-  [62/77] 62_factor_meaning.py                     rc=[0, 0] identical=True
-  [63/77] 63_n_prime_sums.py                       rc=[0, 0] identical=True
-  [64/77] 64_prime_phase.py                        rc=[0, 0] identical=True
-  [65/77] 65_prime_phase_fixed.py                  rc=[0, 0] identical=True
-  [66/77] 66_phase_3exp.py                         rc=[0, 0] identical=True
-  [67/77] 67_kchain_modes.py                       rc=[0, 0] identical=True
-  [68/77] 68_symmetry.py                           rc=[0, 0] identical=True
-  [69/77] 69_sin_prime.py                          rc=[0, 0] identical=True
-  [70/77] 70_phase_lock.py                         rc=[0, 0] identical=True
-  [71/77] 71_lD_structure.py                       rc=[0, 0] identical=True
-  [72/77] 72_final_verify.py                       rc=[0, 0] identical=True
-  [73/77] 73_full_verification.py                  rc=[0, 0] identical=True
-  [74/77] 74_doc_consistency.py                    rc=[0, 0] identical=True
-  [75/77] 75_number_check.py                       rc=[0, 0] identical=True
-  [76/77] 76_number_check_fixed.py                 rc=[0, 0] identical=True
-  [77/77] 77_doc_deep_check.py                     rc=[0, 0] identical=True
+  [52/79] 52_prime_silk_fixed.py                   rc=[0, 0] identical=True
+  [53/79] 53_prime_final.py                        rc=[0, 0] identical=True
+  [54/79] 54_prime_closure.py                      rc=[0, 0] identical=True
+  [55/79] 55_factor_970.py                         rc=[0, 0] identical=True
+  [56/79] 56_twin_primes.py                        rc=[0, 0] identical=True
+  [57/79] 57_n_structure.py                        rc=[0, 0] identical=True
+  [58/79] 58_twin_pair_closure.py                  rc=[0, 0] identical=True
+  [59/79] 59_twin_unified.py                       rc=[0, 0] identical=True
+  [60/79] 60_twin_3exp.py                          rc=[0, 0] identical=True
+  [61/79] 61_factor_structure.py                   rc=[0, 0] identical=True
+  [62/79] 62_factor_meaning.py                     rc=[0, 0] identical=True
+  [63/79] 63_n_prime_sums.py                       rc=[0, 0] identical=True
+  [64/79] 64_prime_phase.py                        rc=[0, 0] identical=True
+  [65/79] 65_prime_phase_fixed.py                  rc=[0, 0] identical=True
+  [66/79] 66_phase_3exp.py                         rc=[0, 0] identical=True
+  [67/79] 67_kchain_modes.py                       rc=[0, 0] identical=True
+  [68/79] 68_symmetry.py                           rc=[0, 0] identical=True
+  [69/79] 69_sin_prime.py                          rc=[0, 0] identical=True
+  [70/79] 70_phase_lock.py                         rc=[0, 0] identical=True
+  [71/79] 71_lD_structure.py                       rc=[0, 0] identical=True
+  [72/79] 72_final_verify.py                       rc=[0, 0] identical=True
+  [73/79] 73_full_verification.py                  rc=[0, 0] identical=True
+  [74/79] 74_doc_consistency.py                    rc=[0, 0] identical=True
+  [75/79] 75_number_check.py                       rc=[0, 0] identical=True
+  [76/79] 76_number_check_fixed.py                 rc=[0, 0] identical=True
+  [77/79] 77_doc_deep_check.py                     rc=[0, 0] identical=True
+  [78/79] 81_lD_identification.py                  rc=[0, 0] identical=True
+  [79/79] 82_prime_pair_rule.py                    rc=[0, 0] identical=True
 
 [drift] 推導鏈產物內容變動 0 個；新增 0 個
    （審計層自身輸出 0 個 [] —— 佢們內容含動態計數／自引清單，逐跑必變，唔計入漂移）
@@ -89,5 +91,5 @@
        已知作廢 4: [('16_spt_parse.py', '已由 17_spt_parse_fix.py 取代（rc=0）'), ('22_pair_asymmetry.py', '簡併對前提已作廢（真峰 5 個）'), ('27_dip_correction.py', '簡併對前提已作廢（真峰 5 個）'), ('51_prime_silk.py', '已由 52_prime_silk_fixed.py 取代（rc=0）')]
        ⚠ 未預期 0: []
 
-[summary] rc0 73/77 ｜ 兩跑 identical 77/77 ｜ 漂移檔 0
+[summary] rc0 75/79 ｜ 兩跑 identical 79/79 ｜ 漂移檔 0
 已儲存: data/80_rerun_summary.json

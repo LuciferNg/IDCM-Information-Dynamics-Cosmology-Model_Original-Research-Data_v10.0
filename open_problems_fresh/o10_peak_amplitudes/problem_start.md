@@ -59,3 +59,20 @@ A(p_j) = 3ε·M/(M+1)·Π(F_k/F_{k+1})·exp[−(ℓ/ℓ_D)^{3/2}]   M=33, ℓ_D=
 - 輸入 provenance：唯讀外部輸入 `open_problems_fresh/o9_high_ell_peaks/data/planck_tt.txt`（binned 215 bins，13115 B，md5 `00ec0b292f44862cff70d52b50b0f3f2`）；SPT／ACT 原始檔同住 o9 data（唯讀）
 - register：incoming 5（本體 2 ＋ 子 pid 3）、待承接 **0**（本體 `closed` / `closed`）
 - 四件套：`01_problem_record.md` · `SESSION_START.md` · `README.md` · `final_result.md`（＋ 本檔）
+
+---
+
+## 四、殘留現況（2026-12-26 第三輪後）
+
+| # | 項 | 判定 | 歸屬 |
+|:-:|:--|:--|:--|
+| R1 | A6 度量因子 ℓ(ℓ+1)÷2π 結構來源 | 🟡 開放 | **O83** |
+| R2 | ℓ_D = 9055 結構化 | 🔴 **不可判**（1σ [7000,13900]；需精度 ≤0.107%，現 1.4–1.9%）| 出路 → 子 pid `O10/high-l-tail-transfer`（已 handoff）／O83 |
+| R3 | 質數峰「質數性」機制 | 🔴 未解 | **O48** |
+| R4 | P₁ −4.8% ISW | 🟡 | P2 |
+| R5 | 連續傳輸函數 | 🔴（v10 唯一核 = δ）| O83 ＋ O256 |
+| R6 | m=11,13 峰 | 🔴 **不可判**（「N = 質數對和」非預測規則）| 位置屬 O9／P3 |
+| R7/R8 | 兩個子 pid 記錄 | 🟡 | P3 ／ O202 |
+| R9/R10 | 4 支作廢腳本 ＋ 2 項記錄層 stale | ⚪ 已附註 | 本 O |
+
+報告 `08_residual_R2_R6.md`（＋ `AUDIT_VERIFY_20261226.md`）

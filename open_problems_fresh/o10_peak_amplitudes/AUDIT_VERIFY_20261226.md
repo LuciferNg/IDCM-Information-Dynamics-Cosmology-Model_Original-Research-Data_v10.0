@@ -121,8 +121,15 @@ rc ≠ 0                      : 4 支，全部屬「已知作廢」（見 §四�
 ```
 scripts/78_register_inbound_verify.py   13/13 PASS
 scripts/79_audit_verify.py              23/23 PASS   （清冊 A1–A7 ＋ 數字 B1–B10 ＋ 文檔 C1–C6）
-scripts/80_chain_rerun.py               推導鏈 01–77 × 2 跑：identical 77/77、rc=0 73/77、
+scripts/80_chain_rerun.py               推導鏈 01–82（除 78/79/80 審計層）× 2 跑：
+                                        identical 79/79、rc=0 75/79、
                                         rc≠0 4 支 = 已知作廢、未預期 FAIL 0、產物漂移 0、新增 0
+scripts/81_lD_identification.py         8/8 PASS（R2 ℓ_D 可測性）
+scripts/82_prime_pair_rule.py           7/7 PASS（R6 N 規則唯一性）
 ```
 
-記錄：`logs/78_register_inbound.txt`、`logs/79_audit_verify.txt`、`logs/80_chain_rerun.txt`
+記錄：`logs/78_register_inbound.txt`、`logs/79_audit_verify.txt`、`logs/80_chain_rerun.txt`、
+`logs/81_lD_identification.txt`、`logs/82_prime_pair_rule.txt`
+
+> 註（2026-12-26 第三輪）：`81`／`82` 加入後，`80` 之推導鏈計數由 77 升為 **79 支**（rc=0 75/79、
+> 兩跑 identical 79/79、漂移 0）；`81`／`82` 屬「殘留攻堅層」，同 78/79/80 一樣屬確定性、可重跑。

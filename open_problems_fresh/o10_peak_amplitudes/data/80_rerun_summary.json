@@ -2,9 +2,9 @@
   "date": "2026-12-26",
   "python": "/usr/bin/python3",
   "python_version": "3.13.5",
-  "scripts_total": 77,
-  "rc0": 73,
-  "identical": 77,
+  "scripts_total": 79,
+  "rc0": 75,
+  "identical": 79,
   "known_obsolete": {
     "16_spt_parse.py": "已由 17_spt_parse_fix.py 取代（rc=0）",
     "22_pair_asymmetry.py": "簡併對前提已作廢（真峰 5 個）",
@@ -803,6 +803,26 @@
       ],
       "identical": true,
       "stdout_sha": "21d128f3a289c26b",
+      "stderr_tail": []
+    },
+    {
+      "script": "81_lD_identification.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "425a88e64a5aabb0",
+      "stderr_tail": []
+    },
+    {
+      "script": "82_prime_pair_rule.py",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true,
+      "stdout_sha": "5809c5996d3000a6",
       "stderr_tail": []
     }
   ]

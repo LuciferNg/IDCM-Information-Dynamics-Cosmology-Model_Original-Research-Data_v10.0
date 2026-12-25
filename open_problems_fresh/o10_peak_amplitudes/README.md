@@ -57,10 +57,11 @@ python3 scripts/80_chain_rerun.py              # 全鏈 01–77 兩跑 ＋ 零�
 | `problem_start.md` | 問題入口 | — |
 | `README.md` | 本檔 | — |
 | `02–07_*.md` | 推導補充（結果／Hamiltonian／質數峰／閉合／因子+相位／最終核對）| — |
+| `08_residual_R2_R6.md` | 殘留攻堅：ℓ_D 可測性 ＋ N 質數對規則（R2／R6 判定）| — |
 | `AUDIT_VERIFY_20261226.md` | 全鏈 audit-verify 報告 | — |
 | `REGISTER_INBOUND_20261226.md` | register 入站裁定（發還／回執）| — |
-| `scripts/` | 80 支腳本（01–77 推導鏈、78–80 審計層）| — |
-| `data/` | 15 個 JSON（12 產物 ＋ 3 審計層）| — |
+| `scripts/` | 82 支腳本（01–77 推導鏈、78–82 審計／殘留攻堅層）| — |
+| `data/` | 17 個 JSON（12 推導產物 ＋ 5 審計／攻堅層）| — |
 
 ---
 
@@ -72,3 +73,12 @@ python3 scripts/80_chain_rerun.py              # 全鏈 01–77 兩跑 ＋ 零�
 - **register**：入向 5 條（O10 本體 2 ＋ 子 pid `O10/high-l-tail-transfer` 3）**全清**，待承接 **0**；5 條 `handoff --receipt` ＋ 1 條 `note`
 - **審計／新檔**：`AUDIT_VERIFY_20261226.md`（本輪）· `REGISTER_INBOUND_20261226.md`（前輪同輪）· `problem_start.md`（本輪新建）· `README.md`（本輪新建）
 - **判詞**：不變（`closed` / `closed`）；零數值改動
+
+---
+
+## 2026-12-26 第三輪（殘留攻堅 R2 ＋ R6）
+
+- **R2 ℓ_D = 9055** → 🔴 **不可判（數據不足 18×）**：1σ = [7000, 13900]；分辨 9055 vs 8976 需逐峰精度 ≤ 0.107%（現 1.44–1.90%）；阻尼形式 p ∈ {1, 3/2, 2} 唔可鑑別（Δχ² 0.086）
+- **R6 m=11,13** → 🔴 **不可判（規則層缺陷）**：「N = 質數對和」非預測規則（Goldbach 自動成立、N 雙義、N=18/26/32 多重分解）；`05 §1.5` 表跳過 m=5
+- **副產物新證據**：2 參數最佳 f = 0.44963 vs 3ε × 33/34 = 0.44989（−0.058%）⟹ 33/34 獨立再確認
+- 報告 `08_residual_R2_R6.md`；機核 `scripts/81_lD_identification.py`（8/8）、`scripts/82_prime_pair_rule.py`（7/7）；register：`note` ＋ `handoff` → `O10/high-l-tail-transfer`
