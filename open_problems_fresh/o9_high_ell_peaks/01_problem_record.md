@@ -61,6 +61,8 @@ A₇/A₆ = 23/21         (0.01%)
 ```
 
 > **推導時序註記 (2026-08-19 閉合時補充):** 母函數結構 (偶峰 ((k+1)/(4k−1))² + 奇峰 3/14, 1/7) 為後續推導成果，記錄於 `04_cascade_mother_function.md` + `07_act_dr4_correct.md`，本節保持 Planck bin-center 採樣之原始時序記錄。
+>
+> **口徑註 (2026-12-26 append):** 上列 A_m 全部 = **D_ℓ 比**（D_ℓ ≡ ℓ(ℓ+1)·C_ℓ ÷ 2π），基準 ℓ=221（D₁ = 5816.48 μK²）—— 機核 `scripts/72_audit_verify.py` C10（dev ≤ 0.02%）；下游 O10 同判（其 `REGISTER_INBOUND_20261226.md` §2.1）。詳見 `04_cascade_mother_function.md` §8.5。
 
 ## 開放項目 (延伸)
 
@@ -79,16 +81,20 @@ A₇/A₆ = 23/21         (0.01%)
 
 | 驗證 | 結果 |
 |:-----|:----:|
-| 18_master_verify.py (峰位+級聯+檔案) | **112/112 PASS** ✅ (53 checks + 57 scripts 存在) |
+| 18_master_verify.py (峰位+級聯+檔案) | **126/126 PASS** ✅ (53 checks + 73 scripts 存在) |
 | 58_master_verify_final.py (獨立重算) | **64/64 PASS** ✅ |
 | 58_master_verify_session.py (session verifier) | **29/29 PASS** ✅ (m=7 dev 容差修正) |
 | 35_cascade_verify.py (母函數) | **11/11 PASS** ✅ |
 | 15_verify.py (雙重驗證) | **32/32 PASS** ✅ |
 | 40_final_verify_v2.py | **14/14 PASS** ✅ |
-| 59_record_completeness.py (記錄完整性) | **47/47 PASS** ✅ |
+| 59_record_completeness.py (記錄完整性) | **61/61 PASS** ✅ |
+| 71_o83_handoff_verify.py (O83 入站機核) | **61/61 PASS** ✅ |
+| 72_audit_verify.py (覆蓋+漂移+水位) | 見 audit 行 (2026-12-26) |
 | scripts/41-51 (舊 5×52 錯誤解析) | ⚠️ 已作廢 (06/07 文檔標記) |
 | scripts/52 (8/10, 2 FAIL) | ⚠️ 舊錯誤解析殘留, 已標記作廢 |
-| **總計 (有效 scripts)** | **309/309 PASS** ✅ |
+| **總計 (有效 verifier, 不含 72)** | **398/398 PASS** ✅ |
+
+> **2026-12-26 audit-verify 更正註 (append-only)**：上表 18_master_verify 由 112/112 (57 scripts) → **126/126 (73 scripts)**；總計由 309/309 → **398/398**（= 32+126+11+14+29+64+61+61；59 由 47→61 因新增 14 條 checkpoint）；新增 71 行。原因：18_master_verify 動態計 scripts 數，本 session 加 scripts 60–72 後隨之上升 — 屬活計數，非新判據。
 
 **核對結果:** 所有峰位公式 (m=1..7)、m=5 修正 (F₆/F₈ → 1121)、守恆 (326)、振幅級聯 (4/9, 1/1, 11/26, 15/13, 14/23, 23/21)、偶峰母函數 ((k+1)/(4k−1))²、奇峰 (3/14, 1/7)、ACT DR4 deep (800.5/1100.5/1400.5)、極化 (EE 674) 全部正確 ✅
 
@@ -98,11 +104,13 @@ A₇/A₆ = 23/21         (0.01%)
 02_results.md (完整記錄)
 data/planck_tt.txt, spt3g_tne_bdp.txt, spt_tt150_windows.txt, act_dr6_cmb_sacc.fits
 data/o9_final_v2.json
-scripts/01..18 (全部可重跑, 18_master_verify.py = 112/112 PASS 含 57 scripts 存在檢查)
+scripts/01..18 (全部可重跑, 18_master_verify.py = 126/126 PASS 含 73 scripts 存在檢查)
 scripts/35_cascade_verify.py (11/11 PASS 母函數驗證)
 scripts/58_master_verify_final.py (64/64 PASS 最終獨立驗證, 本 session)
 scripts/58_master_verify_session.py (29/29 PASS session master verifier)
-scripts/59_record_completeness.py (47/47 PASS 記錄完整性核對, 本 session)
+scripts/59_record_completeness.py (61/61 PASS 記錄完整性核對, 本 session)
+scripts/71_o83_handoff_verify.py (61/61 PASS O83 入站機核, 2026-12-26)
+scripts/72_audit_verify.py (2026-12-26 audit-verify: 覆蓋 + 漂移 + 水位)
 ```
 
 ## 推導時序索引 (2026-08-19/20)
@@ -126,6 +134,10 @@ scripts/59_record_completeness.py (47/47 PASS 記錄完整性核對, 本 session
 | 15 | O9-D: m=4 真峰確認 | 突出 4.4%, forward-model ratio 0.97-1.01 | 08/03 §D | 62-70 |
 | 16 | O9-D: m=5 Silk 轉折 | A5/A4=1.15>1, A6/A5=0.61<1 | 08 | 64-65 |
 | 17 | 誠實閉合 | O9-A/C/D ✅, O9-B 🟡 數據精度不足 | README/03 | — |
+| 18 | O83 入站裁定 (register ×4) | C1–C3 🟡 / C4 ✅ RMS 0.83% / 統一式採納 | REGISTER_INBOUND_20261226.md | 71 |
+| 19 | O213 SESSION_START 幽靈 append 處理 | 統一奇峰 3/(7k) ＋ 可見度閘 ＋ 多對一判讀 | SESSION_START §附錄處理 | 71 |
+| 20 | 口徑明示 A_m ≡ D_ℓ 比 | D 比 dev ≤ 0.02%；基準 ℓ=221 D₁=5816.48 | 04 §8.5 | 72 C10 |
+| 21 | audit-verify (覆蓋＋漂移＋水位) | 0 缺失 0 孤兒；水位 398/398；72 21/21 | SESSION_START §2026-12-26 | 72 |
 
 **時序規則:** 每格只反映該時點嘅知識狀態；後續發現 (母函數/ACT DR4/forward-model) 記錄於 04/07/08，唔回寫 01/02 原始推導。
 
@@ -134,3 +146,21 @@ scripts/59_record_completeness.py (47/47 PASS 記錄完整性核對, 本 session
 - camb-cmb-verification（核心）
 - web-access-protocol（數據下載）
 - idcm-cmb-analysis（峰位/內插方法論）
+
+## Register 入站裁定 (2026-12-26) — O83 ×4 ＋ O213 SESSION_START 幽靈 append
+
+> 裁定檔：`REGISTER_INBOUND_20261226.md`；機核 `scripts/71_o83_handoff_verify.py` → **61/61 PASS**。
+> register：入站 4 條（O83，2026-10-23，待承接 4，延誤 64 日）本輪全數處理。
+
+| 條 | 內容 | 裁定 |
+|:-:|:-----|:-----|
+| C1 | 母函數生成規則 a_k=k+1, b_k=4k−1 來源 | 🟡 部分閉合 — 統一式 `(k+1)/(4k−1)` 與本 O §0 一致；`4a−b=5=F₅`、`b=B·a−F₅` 成立；`a_k={Z₂,N_gen,B}` 採納為觀察級（k≤3）；**來源仍未導出** |
+| C2 | 奇峰 A₅=3/14, A₇=1/7 出處 | 🟡 — ACT DR4 事後盲測已過（A₅/A₃=27/56 +0.45%；A₇/A₅=2/3 +1.70%）；結構來源（3/7）未導出 |
+| C3 | m=5 F₆=8, F₈=21 硬寫 | 🟡 承認後驗 — ℓ₅=44(33−F₆)+F₈=1121；四實驗 Planck 0.00%/SPT-3G +0.27%/ACT DR4 −1.83%/ACT DR6 −2.05%；7 峰截斷（C(9−m,2)→0）結構副證 |
+| C4 | m=2 obs 527 vs 537（RMS 0.34% 抑或 0.84%）| ✅ **裁：用 O9 最終矩陣（obs 527）→ RMS 0.83%**；m=2 標 🟡 數據精度不足（重子 0.21ℓ ≪ 10ℓ；ACT 最低 ℓ 600.5/598.5 > 537）|
+| 統一讀法 | 混合 F/L → `(k+1)/(4k−1)` | ✅ 採納（見 `04_cascade_mother_function.md` §8）|
+| 冪結構 | 偶 e=2 / 奇 e=1（Z₂ 判別）| 🟡 可檢命題 — **A₃ = (2/3)² 例外（e=2）** |
+
+**O213 SESSION_START 兩段附錄**（2026-09-25，無 register 事件 ⟹ 幽靈 append）：① 已於 SESSION_START 各段下方 append 處理狀況；② 以 register `handoff --receipt --target-pid O213` 回覆；③ 其統一奇峰式 `A_{2k+1}=3/(7k)`（附 A₃ 例外）已併入裁定（機核：k=2→3/14、k=3→1/7；k_min=7 ⟹ m≥15 不可見；⚠「可見 7 個 = L₄」須連 m=1（k=0，3/7k 未定義）計，k≥1 只 6 個）；④ 其「多對一」模式表 = O9 公式**無相位項**之裸值（220/528/792/1012/1100/1320/1408/1452），本 O 最終權威矩陣為含相位 7 峰（220/537/810/1014/1121/1340/1412）逐 m 一對一 RMS 0.83%。
+
+**殘留（不變）**：C1-a `a_k` 第一性來源 🔴｜C2-a `3/7` 來源 🔴｜C3-a F₆/F₈ 後驗 🟡｜O9-B m=2 🟡 數據精度不足。

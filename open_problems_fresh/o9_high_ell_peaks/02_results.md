@@ -253,7 +253,7 @@ scripts/14_act_dr6.py              — ACT DR6 驗證
 scripts/15_verify.py               — 雙重驗證 (32/32 PASS)
 scripts/16_regenerate_json.py      — 重新生成 o9_final_v2.json
 scripts/17_unified_cascade.py      — 統一振幅級聯 (m=6 用 1337)
-scripts/18_master_verify.py        — 最終全面核對 (112/112 PASS 含 scripts 存在檢查)
+scripts/18_master_verify.py        — 最終全面核對 (126/126 PASS 含 scripts 存在檢查; 2026-12-26 水位更新, 原 112)
 scripts/35_cascade_verify.py       — 母函數驗證 (11/11 PASS)
 scripts/40_final_verify_v2.py      — 最終驗證 v2 (14/14 PASS)
 scripts/54-57                     — ACT DR4 正確解析 (deep/wide, 07 文檔)

@@ -34,7 +34,7 @@ check_doc("01_problem_record.md", [
     "✅ 已閉合",
     "m=5", "1121", "F₆=8", "F₈=21",
     "RMS = 0.83%",
-    "309/309 PASS",
+    "398/398 PASS",
     "58_master_verify_final.py",
     "58_master_verify_session.py",
 ])
@@ -44,7 +44,7 @@ check_doc("02_results.md", [
     "🟢🟢",
     "m=5 結構閉合",
     "1121", "326", "守恆",
-    "112/112 PASS",
+    "126/126 PASS",
     "RMS 0.83%",
     "CAMB 1129 = 殘餘假峰",
 ])
@@ -78,6 +78,16 @@ check_doc("07_act_dr4_correct.md", [
 # 05/06 作廢標記
 check_doc("05_cascade_act_verdict.md", ["作廢", "解析錯誤"])
 check_doc("06_act_dr4_deep_verify.md", ["作廢", "解析錯誤"])
+
+# 2026-12-26 新增: register 入站裁定 + 四件套
+check_doc("REGISTER_INBOUND_20261226.md", ["C1", "C2", "C3", "C4", "61/61 PASS", "O213"])
+check_doc("README.md", ["126/126 PASS", "398/398 PASS", "REGISTER_INBOUND_20261226.md"])
+check_doc("final_result.md", ["RMS 0.83%", "1121", "((k+1)/(4k−1))²"])
+for sp in ["scripts/71_o83_handoff_verify.py", "scripts/72_audit_verify.py"]:
+    if os.path.exists(os.path.join(BASE, sp)):
+        passes.append(f"{sp} exists")
+    else:
+        fails.append(f"{sp} MISSING")
 
 print(f"\nPASS: {len(passes)}  FAIL: {len(fails)}")
 for f in fails:

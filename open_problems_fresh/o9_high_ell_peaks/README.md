@@ -36,17 +36,25 @@ F₆=8 取代 C(4,2)=6, F₈=21 取代相位 11
 - `06_act_dr4_deep_verify.md` — ⚠️ 作廢 (解析錯誤)
 - `07_act_dr4_correct.md` — ACT DR4 正確解析閉合 (🟢🟢)
 - `08_m4_truth_forward_model.md` — m=4 真峰 forward-model 閉合 (✅✅)
-- `scripts/01..70` — 全部可重跑
+- `REGISTER_INBOUND_20261226.md` — register 入站裁定 (O83 ×4 ＋ O213 SESSION_START 幽靈 append)
+- `final_result.md` — 結論摘要 (RESULT_TEMPLATE 格式)
+- `SESSION_START.md` — 新 session 啟動文件 ＋ O213 append 處理 ＋ 2026-12-26 狀態同步
+- `scripts/01..72` — 全部可重跑 (71 = O83 handoff 機核 61/61；72 = audit-verify 21/21)
 - `data/` — Planck/SPT-3G/ACT DR6/ACT DR4 原始數據
 
 ## 多重驗證
 
 - `scripts/15_verify.py` → **32/32 PASS**
-- `scripts/18_master_verify.py` → **124/124 PASS**
+- `scripts/18_master_verify.py` → **126/126 PASS**
 - `scripts/35_cascade_verify.py` → **11/11 PASS**
+- `scripts/40_final_verify_v2.py` → **14/14 PASS**
 - `scripts/58_master_verify_session.py` → **29/29 PASS**
 - `scripts/58_master_verify_final.py` → **64/64 PASS**
-- `scripts/59_record_completeness.py` → **47/47 PASS**
+- `scripts/59_record_completeness.py` → **61/61 PASS**
+- `scripts/71_o83_handoff_verify.py` → **61/61 PASS**
+- `scripts/72_audit_verify.py` → 覆蓋 + 漂移 + 水位（2026-12-26）
+
+**總計 = 398/398 PASS**（8 支 verifier；另有 72_audit_verify 獨立覆蓋核）
 
 ## 數據來源
 

@@ -195,3 +195,32 @@ A(1337)/A(1121) = 0.6081 < 1  ← 阻尼開始主導
 **核心成果：O9-A 將 m=5 修正由「優雅擬合」升格為「有極化端獨立支持嘅結構修正」+ 7 峰截斷結構閉合 (IDCM 公式 = 觀測事實)；O9-C 母函數 (偶峰生成公式 + 奇峰 3/14, 1/7) 獲 ACT DR4 官方數據獨立驗證 (0.4%/1.7%)**
 
 **⚠️ 更正記錄：scripts 41-51 曾用錯誤解析 (5×52 spectra) 得出「奇峰 3σ 推翻」假結論 — 已撤回。正確 deep/wide 解析 (scripts 54-57) 確認奇峰閉合。**
+
+---
+
+## 檔案索引（全路徑；2026-12-26 audit-verify 補，修斷鏈）
+
+> 本節為 append-only 新增。此前各節用短形（`scripts 19-25` 等），依「文檔提腳本一律寫全路徑」紀律補全。
+
+| 腳本 | 內容 | 對應節 |
+|:-----|:-----|:------|
+| `scripts/19_blind_m89.py` | O9-A m=8 (1465) / m=9 (1474) 盲測 | O9-A A1 |
+| `scripts/20_polarization.py` | 7 峰截斷結構 + TE/EE 極化相移 | O9-A A2/A3 |
+| `scripts/21_spt_polarization.py` | SPT-3G D1 極化 (TE/EE) 峰偵測 | O9-A A3 |
+| `scripts/22_blind_verdict.py` | O9-A 盲測總結判決 | O9-A |
+| `scripts/23_baryon.py` | O9-B 重子拖曳張力（m=2 vs m=3 殘差）| O9-B |
+| `scripts/24_mother_function.py` | O9-C 振幅級聯母函數（Fib/Lucas 搜尋）| O9-C |
+| `scripts/25_window_deconv.py` | O9-D window 去捲積 / m=4 弱峰 | O9-D |
+| `scripts/52_act_final_verify.py` | ⚠️ 作廢（舊 5×52 錯誤解析，8/10）| — |
+| `scripts/60_spt_window_deconv.py` | SPT-3G window 檢查 | O9-D |
+| `scripts/61_spt_tt_location.py` | SPT-3G TT spectrum 定位嘗試 | O9-D |
+| `scripts/62_m4_truth.py` | m=4 (1013) 形態（第二導數）| O9-D forward-model |
+| `scripts/63_peak_classifier.py` | 峰判別器（突出度 + 第二導數）| O9-D forward-model |
+| `scripts/64_m5_truth_3data.py` | m=5 三數據源判別 | O9-D |
+| `scripts/65_m5_silk.py` | m=5 Silk 阻尼轉折 | O9-D |
+| `scripts/66_deep_wide.py` | ACT DR4 deep vs wide 偏移 | O9-D |
+| `scripts/67_m4_crosscheck.py` | m=4 跨實驗不一致 | O9-D |
+| `scripts/68_act6_m4.py` | ACT DR6 m=4 sacc 結構 | O9-D |
+| `scripts/69_forward_model.py` | forward-model 準備（window 結構）| O9-D |
+| `scripts/70_forward_model2.py` | forward-model 閉合（Planck→ACT 捲入）| O9-D |
+| `scripts/72_audit_verify.py` | audit-verify（覆蓋 + 漂移 + verifier 水位）| 全 O |
