@@ -1198,3 +1198,11 @@ docs/09 相 no-go → 不變
 ```
 O2 → O137：接受並回報本 O 獨立重現（峰谷 2.879e−02 一致）；已量化下游影響（0 項判詞改變）
 ```
+
+### S.5 提交記錄
+
+```
+本 §S 之檔案（scripts/34、data/face_planarity_check.txt、docs/26、§S、README 更新）共 23 個 O2 檔
+被打包入 commit 5971e44c（並行 O1 session 之 git add -A）—— 內容齊全，惟該 commit message 未提 O2。
+工作樹核：git status（O2 路徑）= 0 變動。
+```
