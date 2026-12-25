@@ -26,8 +26,11 @@ Maser = 純幾何 angular diameter distance → 直接量度 IDCM D_app → H₀
 final_result.md        — RESULT_TEMPLATE 格式結論
 SESSION_START.md       — 啟動文件 + O169 修正點 (已處理)
 docs/01_new_law_recompute.md — 現行律重算 + O79 handoff 處置
+docs/02_o79_handoff_reply.md — O79 回執
+docs/03_rms_smoothing_angle_closure.md — 平滑角 14.5669° 攻堅 (殘留 closed)
 scripts/01-10          — 舊律時期驗證腳本 (歷史, 保留)
-scripts/11-13          — 現行律重算 (11 線性律對照; 12 低ℓ修正全面重算; 13 MC null + NGC4258)
+scripts/11-14          — 現行律重算 + audit-verify
+scripts/15             — 平滑角結構搜索 (Planck TT 實讀)
 ```
 
 ## 可證偽預測

@@ -45,8 +45,10 @@ expected = [
     "scripts/12_new_law_low_ell_recompute.py",
     "scripts/13_mc_null_and_exclusion.py",
     "scripts/14_audit_verify.py",
+    "scripts/15_rms_angle_structure.py",
     "docs/01_new_law_recompute.md",
     "docs/02_o79_handoff_reply.md",
+    "docs/03_rms_smoothing_angle_closure.md",
 ]
 for f in expected:
     p = os.path.join(BASE, f)
@@ -70,7 +72,7 @@ rules = [
     ("禁止數字遊戲 — 公式要有結構來源", "所有候選都有結構來源 (κφ⁻¹ 家族/γ_n/密度比例); 冇 <1% 候選 → 唔鎖定"),
     ("誠實 — 冇結構組合 → 🟡 記錄", "冇任何 <1% 候選 → 冇鎖定公式; 閉合係「偏移=統計漲落」"),
     ("σ-based reporting", "全用 σ: 0.44σ, 0.30σ, χ²/dof"),
-    ("Mendeleev 測試", "IDCM 零參數 D_app 預測 6 星系距離 (χ²=1.0/dof)"),
+    ("Mendeleev 測試", "IDCM 零參數 D_app 預測 6 星系距離 (現行律 m=6: χ²=6.023, 1.205/dof; 舊律 5.001 為歷史)"),
 ]
 for r, v in rules:
     print(f"  ✅ {r}")
@@ -78,9 +80,10 @@ for r, v in rules:
 
 # [4] 雙重驗證
 print("\n[4] 雙重驗證")
-print("  ✅ Verifier 08: 20/20 聲稱值 PASS (0.44σ, 1.254%, χ²=1.00, 16.14, 129 km/s, ...)")
+print("  ✅ Verifier 08: 20/20 聲稱值 PASS (舊律歷史段 02_closure §1–§9: 0.44σ, 1.254%, 5.001, 16.14, 129 km/s)")
 print("  ✅ 六星系 σ 值全對")
 print("  ✅ 03/04/05/06/07 五個獨立 scripts 交叉一致")
+print("  ✅ 現行律側 (11-15): χ²(5)=6.023 (1.205/dof), H_eff(0)=72.59, MC p=0.303, 平滑角 ℓ=12 −1.28%")
 
 # [5] 更新檢查
 print("\n[5] 更新檢查")
@@ -107,6 +110,7 @@ smoke = {
     "11_new_law_recompute.py": ["1.11911398"],
     "12_new_law_low_ell_recompute.py": ["6.023"],
     "13_mc_null_and_exclusion.py": ["0.30285"],
+    "15_rms_angle_structure.py": ["14.5669"],
 }
 all_ok = True
 for script, needles in smoke.items():

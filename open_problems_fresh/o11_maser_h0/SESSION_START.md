@@ -6,8 +6,10 @@
 - **核心結論**: 「Maser +1.80% 偏移」= 統計漲落 (0.44–0.48σ) + peculiar velocity 模型依賴，非結構效應
 - **現行律** (O169 docs/16 低 ℓ 修正): χ²(5) = 6.023 (1.205/dof) m=6; H_eff(0) = 72.59; MC null p=0.303
 - **舊律** (E=1+2φ⁻¹ℓ, 2026-09-15 被 O169 證偽) 數字已作廢，見 `docs/01_new_law_recompute.md`
-- **scripts**: 01–13 (01–10 舊律歷史; 11–13 現行律重算)
-- **docs**: 01_new_law_recompute.md, 02_o79_handoff_reply.md
+- **scripts**: 01–15 (01–10 舊律歷史; 11–15 現行律重算 + 殘留攻堅)
+- **docs**: 01_new_law_recompute.md, 02_o79_handoff_reply.md, 03_rms_smoothing_angle_closure.md
+- **殘留**: `O11/rms-smoothing-angle` 2026-12-26 closed (negative) — 14.5669° 不可推導
+  (217 結構表達式 0 命中)；結構側替代: ℓ=12=B·N_gen (θ=15°) → ε⁵/8 至 −1.28% 🟡
 
 ## 所需 Skills
 

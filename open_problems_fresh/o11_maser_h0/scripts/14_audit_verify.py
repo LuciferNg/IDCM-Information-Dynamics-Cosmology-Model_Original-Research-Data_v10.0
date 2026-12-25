@@ -41,12 +41,16 @@ docs = sorted(f for f in os.listdir(os.path.join(BASE, "docs")) if f.endswith(".
 print(f"  scripts: {len(scripts)} → {scripts}")
 print(f"  docs: {len(docs)} → {docs}")
 
-chk("A1 scripts 11–13 存在 (現行律)",
+chk("A1 scripts 11–15 存在 (現行律 + 殘留攻堅)",
     all(s in scripts for s in ["11_new_law_recompute.py",
                                "12_new_law_low_ell_recompute.py",
-                               "13_mc_null_and_exclusion.py"]))
-chk("A2 docs 01/02 存在", "01_new_law_recompute.md" in docs and "02_o79_handoff_reply.md" in docs)
-chk("A3 scripts 01–14 齊 (14 支)", len(scripts) == 14, f"len={len(scripts)}")
+                               "13_mc_null_and_exclusion.py",
+                               "14_audit_verify.py",
+                               "15_rms_angle_structure.py"]))
+chk("A2 docs 01/02/03 存在",
+    all(x in docs for x in ["01_new_law_recompute.md", "02_o79_handoff_reply.md",
+                            "03_rms_smoothing_angle_closure.md"]))
+chk("A3 scripts 01–15 齊 (15 支)", len(scripts) == 15, f"len={len(scripts)}")
 
 # 文檔引用 ↔ 實體 (雙向)
 all_docs = {}
@@ -168,7 +172,7 @@ print("\n[E] 時序索引")
 pr = all_docs["01_problem_record.md"]
 rows = re.findall(r"^\|\s*(\d+)\s*\|\s*([0-9]{2}-[0-9]{2}[^|]*)\|", pr, re.M)
 nums = [int(n) for n, _ in rows]
-chk("E1 時序 rows 連續 1..21", nums == list(range(1, len(nums) + 1)) and max(nums) == 21,
+chk("E1 時序 rows 連續 1..22", nums == list(range(1, len(nums) + 1)) and max(nums) == 22,
     f"nums={nums[:3]}...{nums[-3:] if nums else ''} len={len(nums)}")
 chk("E2 有時序 rows 16–21 (2026-09/12 事件)",
     all(i in nums for i in (16, 17, 18, 19, 20, 21)))
@@ -181,6 +185,52 @@ chk("F1 01_problem_record / SESSION_START / README / final_result 存在",
 chk("F2 四件套都有 2026-12-26 / 現行律 字樣",
     all(("2026-12-26" in all_docs[f] or "現行律" in all_docs[f]) for f in
         ["01_problem_record.md", "SESSION_START.md", "README.md", "final_result.md"]))
+
+# ---------- G. 殘留閉合 (平滑角 14.5669°, 獨立重算) ----------
+print("\n[G] 殘留閉合 — 平滑角 (scripts/15 獨立重算)")
+d03 = all_docs.get("docs/03_rms_smoothing_angle_closure.md", "")
+chk("G1 docs/03 在場 + 標題", "平滑角 14.5669" in d03)
+chk("G2 01_problem_record 有 §殘留閉合 + 時序 row 22",
+    "§殘留閉合 2026-12-26" in all_docs["01_problem_record.md"]
+    and re.search(r"^\|\s*22\s*\|", all_docs["01_problem_record.md"], re.M) is not None)
+chk("G3 final_result 有殘留閉合段", "殘留閉合" in all_docs["final_result.md"])
+chk("G4 README/SESSION_START 提 docs/03",
+    "03_rms_smoothing_angle_closure" in all_docs["README.md"]
+    and "03_rms_smoothing_angle_closure" in all_docs["SESSION_START.md"])
+
+# 獨立重算 ε⁵/8 與 RMS(ℓ) 偏差 (唔 import scripts/15)
+try:
+    import numpy as np
+    TT = ("/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/"
+          "open_problems_fresh/o171_a5_partition_theory/data/planck/"
+          "COM_PowerSpect_CMB-TT-full_R3.01.txt")
+    dd = np.loadtxt(TT)
+    el, Dl = dd[:, 0], dd[:, 1]
+    Tcmb = 2.7255e6
+    Cl = Dl * 2 * np.pi / (el * (el + 1))
+    msk = (el >= 2) & (el <= 2507)
+    l, C = el[msk], Cl[msk]
+    eps = (1 / ((1 + 5**0.5) / 2)) / 4
+    tgt = eps**5 / 8
+    def rmsf(deg):
+        sig = math.radians(deg) / math.sqrt(8 * math.log(2))
+        bl2 = np.exp(-l * (l + 1) * sig**2)
+        return math.sqrt(np.sum((2 * l + 1) * C * bl2) / (4 * np.pi))
+    dev15 = (rmsf(15.0) / Tcmb - tgt) / tgt * 100
+    rms_417 = rmsf(4.17)
+    dev417 = (rms_417 / Tcmb - tgt) / tgt * 100
+    full = math.sqrt(np.sum((2 * l + 1) * C) / (4 * np.pi))
+    print(f"  recompute: RMS(15°)={rmsf(15.0):.3f} μK dev={dev15:+.2f}% | "
+          f"RMS(4.17°)={rms_417:.2f} μK dev={dev417:+.1f}% | full-sky={full:.4f} μK")
+    chk("G5 dev(ℓ=12, θ=15°) = −1.28%", abs(dev15 + 1.28) < 0.03 and
+        ("-1.28%" in d03 or "−1.28%" in d03),
+        f"recomputed={dev15:+.2f}%")
+    chk("G6 dev(4.17° P4管道) = +47.4%", abs(dev417 - 47.4) < 0.2 and "+47.4%" in d03,
+        f"recomputed={dev417:+.1f}%")
+    chk("G7 全天空 RMS = 110.7769 μK", abs(full - 110.7769) < 0.001)
+    chk("G8 180/θ* = 12.3567 (ℓ=12 最近整數)", "12.3567" in d03)
+except Exception as e:  # noqa: BLE001
+    chk("G5-G8 平滑角獨立重算 (numpy/Planck 可讀)", False, str(e)[:80])
 
 print("\n" + "=" * 84)
 print(f"AUDIT RESULT: {len(PASS)}/{len(PASS)+len(FAIL)} PASS")
