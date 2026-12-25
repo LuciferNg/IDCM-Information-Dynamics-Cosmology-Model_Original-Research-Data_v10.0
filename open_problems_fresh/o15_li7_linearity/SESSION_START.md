@@ -1,5 +1,13 @@
 # O15 新 Session 啟動文件 — ⁷Li 線性檢驗
 
+> ⚠️ **本 O 現行狀態（2026-12-26, append-only 加註 — 原文見下）**：
+> 上游 `p1_bbn` 更正註 (2026-10-09, O73 O5-1/O5-3) 已把 η_B 由 6.0622e-10 改為 **6.2116238e-10**；
+> 本檔 §前置資料 之 1.584e-10 (0.25%) 為 **🔴 舊律值（已作廢）**。
+> **現行值**：⁷Li/H = **1.6229e-10**（+2.72%, 0.14σ）｜ D/H = **2.4568e-5**（−2.78%）｜
+> ³He/H = **9.3843e-6**（Cooke 2022 上限 1σ 內一致）｜ n/p = 0.14262、Y_p = 0.2496（不變）。
+> 重算 `scripts/08_o5_3_upstream_recompute.py`；審計 `scripts/09_audit_verify.py`；
+> 全文更正見 `01_problem_record.md` §六。
+
 ## 所需 Skills
 
 1. `web-access-protocol` (核心, 文獻)
@@ -45,3 +53,31 @@
 3. 線性 vs 二次: 需要 η_B 範圍夠闊先分辨到 — 但 η_B 係全域常數
 4. 恆星耗盡效應可能污染 — 要小心
 5. 「ΛCDM: η_B²」只係粗略近似 — 實際敏感度指數 α ≈ 2.1-2.4 並隨 η_B 變化
+
+---
+
+## ✅ 處理狀況（2026-12-26, append-only）
+
+### 入站 handoff（register，唯一一條）
+- **O13 → O15, 2026-12-26T03:41:23, kind=handed_off**（上游更正通知）：
+  `p1_bbn` 更正註 R2 (2026-10-09) + `11_o163` §4.2 (2026-11-04) 已把 D/H 2.555e−5 → **2.456846e−5**
+  （η_B = 6.2116238e−10）⟹ ³He/H = φ⁻²×D/H = 9.384e−6（舊 9.759e−6 作廢）；
+  9.76e−6 係 IDCM 自預測（循環）非 Cooke 觀測；Cooke 2022 (³He/H)_p < (1.09±0.18)e−5 只係上限。
+  O13 列出本 O 舊值位置：01_problem_record.md L54、scripts/99_final_audit.py L31/132/133/181、
+  scripts/07_geometric_locking.py L82、scripts/06_geometric_locking.py L69/71、scripts/03_derive_2eps_mechanism.py L28/29。
+- **處理（已做齊）**：
+  1. 重算 `scripts/08_o5_3_upstream_recompute.py` — 三律對照，上游 4/4 自報值獨立復現（相對差 <1e-6），不變量 8/8。
+  2. 審計 `scripts/09_audit_verify.py` — 全鏈（檔案覆蓋、現行值、舊值標記、不變量）。
+  3. `01_problem_record.md`：頂部更正 banner ＋ 文末 §六（6.1–6.8）append-only 更正節（原文一字不動）。
+  4. 舊支 docstring 加 2026-12-26 註（01–07 + 99_verify_all + 99_final_audit）。
+  5. 四件套（本檔 / README.md / final_result.md / 01_problem_record.md）同步現行值。
+  6. register：回執 O13（`--receipt`）、本 O close、跨 O 舊值引用（P10 / O77）發 handoff。
+- **判詞**：不變 — ⁷Li 仍閉合（+2.72% = 0.14σ）；幾何鎖定定理 D/H DLA χ²/dof 0.170（10/10）。
+
+### 幽靈 handoff 掃描（本檔 + 01_problem_record.md）
+- 掃 `移交|handoff|待處理|TODO|已接納|已處理`：2026-12-26 前 **零**其他 session append 段落（`register` target_pid=O15 = 0 條，除上面 O13 一條）。
+- 結論：無未處理幽靈 handoff；毋須寫「已接納」補丁。
+
+### 檔案清單補完
+- 原 §檔案清單 漏列 `scripts/99_final_audit.py`；2026-12-26 新增 `scripts/08_o5_3_upstream_recompute.py`、
+  `scripts/09_audit_verify.py`。現行共 **11 支**（見 `01_problem_record.md` §6.6）。
