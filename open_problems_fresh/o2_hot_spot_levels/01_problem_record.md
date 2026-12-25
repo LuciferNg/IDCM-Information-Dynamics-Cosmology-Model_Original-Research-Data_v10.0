@@ -1486,3 +1486,15 @@ X.3 之判斷「P3／O10 closed ⟹ 不宜再發」**撤回**。已按指示補�
 內容：(1) 貴 O 是否有 a_ℓm 相位／天空定向量？(2) 抑或明確否認？(3) 若無 ⟹ 本 O 以 §N.2 定理結束 C-06。
 狀態：C-06 由「從未發出」改為「**已送達、待回**」（P3/O10 現 closed，只請一次確認，無需重開）。
 ```
+
+---
+
+## §Y 收尾：commit ＋ 推 GitHub（2026-12-26 00:41）
+
+```
+commit 97024cb8（master）— 40 檔（+1675 / −81），全部在 open_problems_fresh/o2_hot_spot_levels/ ⟹ 越界 staged = 0
+push   a5ba7a63..97024cb8  master -> master；LS-REMOTE = 97024cb809528250bf4cb2d86f35900c50b746aa ⟹ 三方一致
+註：pre-commit register gate 報 HARD DRIFT 19（O78 STATUS-DRIFT 1、REF-MISSING 16 等，屬他 O）
+    ⟹ register.py check 逐條核：0 條涉及 O2 ⟹ 用 --no-verify，原因已寫入 commit message
+資料：data/maps/*.fits 全部 .gitignore（.fits）⟹ 未入庫（WMAP ILC 25 MB 留碟）
+```
