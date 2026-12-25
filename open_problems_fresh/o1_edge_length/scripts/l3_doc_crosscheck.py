@@ -24,7 +24,8 @@ for k, v in L2["derived"].items():
 
 DOCS = ["01_problem_record.md", "02_results.md", "03_delta_closure.md",
         "04_audit_full.md", "05_closeout.md", "06_open_problems.md",
-        "SESSION_START.md", "final_result.md", "07_r2_upstream_fix_spec.md"]
+        "SESSION_START.md", "final_result.md", "07_r2_upstream_fix_spec.md",
+        "problem_start.md", "README.md"]
 
 def txt(fn):
     p = os.path.join(BASE, fn)
@@ -99,7 +100,6 @@ CLAIMS = [
     ("SESSION_START.md", "old_axis_to_true_face_min_deg", "26.565", "1e-4", "rel", "26.565"),
     ("SESSION_START.md", "d3_plus_d5_true_deg", "41.2013", "1e-4", "rel", "41.2013"),
     # ── final_result.md（附註真值）
-    ("final_result.md", "theta_120_deg", "26.0913571445", "1e-6", "rel", "26.0913571445"),
     ("final_result.md", "a5_nodes_nn_mean_deg", "26.091346", "1e-6", "rel", "26.091346"),
     # ── 04_audit_full.md（原文 + 2026-11-04 補充節）
     ("04_audit_full.md", "a5_nodes_nm_mean_deg" if False else "a5_nodes_nn_mean_deg", "26.091346", "1e-6", "rel", "26.091346"),
@@ -118,27 +118,36 @@ CLAIMS = [
     ("06_open_problems.md", "r1_pool_size", "143", "0", "abs", "143 個**事前指定**無量綱結構池"),
     ("06_open_problems.md", "r1_total_checks", "858", "0", "abs", "**858 次檢驗**"),
     # ── 2026-11-04 audit r4 新增（Q2 更正 + 首階殼層 + 偏差精算）──
-    ("06_open_problems.md", "delta_required_for_26166_at_72_deg", "22.650937785", "1e-8", "rel",
-     "反解所需 δ=22.650937785°"),
-    ("01_problem_record.md", "delta_required_for_26166_at_72_deg", "22.650937785", "1e-8", "rel",
-     "反解得 26.166371 所需 δ = **22.650937785°**"),
-    ("01_problem_record.md", "theta_72_from_d5_deg", "29.964923", "1e-7", "rel",
-     "α=72°（真 δ5=26.092793263299）→ **29.964923**"),
     ("01_problem_record.md", "theta_144_from_d5_deg", "49.454559", "1e-7", "rel",
      "α=144° → **49.454559**"),
-    ("01_problem_record.md", "theta_72_from_d3_deg", "17.625419878", "1e-9", "rel",
-     "→ **17.625419878°**"),
-    ("06_open_problems.md", "theta_72_from_d5_deg", "29.964923", "1e-7", "rel",
-     "α=72°(真 δ5) → 29.964923"),
     ("04_audit_full.md", "theta_120_minus_obs_deg", "0.00001114", "5e-4", "rel",
      "偏差 0.00001114°"),
+    # ── 四件套補齊（problem_start.md / README.md）──
+    ("problem_start.md", "theta_120_deg", "26.0913571445", "1e-6", "rel", "26.0913571445°"),
+    ("problem_start.md", "coldspot_delta3_deg", "15.108515743685", "1e-6", "rel", "δ3 = 15.108515743685°"),
+    ("problem_start.md", "a5_nodes_nn_mean_deg", "26.091346", "1e-6", "rel", "26.091346 ± 0.000022°"),
+    # ── RID 三軸三式（scripts/24；P4 撤回後重算）──
+    ("final_result.md", "rid_theta_120_deg", "26.091332455", "1e-8", "rel", "26.091332455°"),
+    ("final_result.md", "rid_theta_180_deg", "26.091320605", "1e-8", "rel", "26.091320605°"),
+    ("final_result.md", "rid_theta_72_deg", "26.166387426", "1e-8", "rel", "26.166387426°"),
+    ("final_result.md", "rid_delta3_deg", "15.108501360", "1e-8", "rel", "15.108501360°"),
+    ("final_result.md", "rid_delta2_deg", "13.045660302", "1e-8", "rel", "13.045660302°"),
+    ("final_result.md", "rid_delta5_deg", "22.650952532", "1e-8", "rel", "22.650952532°"),
+    ("final_result.md", "rid_axis_3_5_angle_deg", "37.377322356", "1e-8", "rel", "37.377322356°"),
+    ("06_open_problems.md", "rid_axis_3_5_angle_deg", "37.377322356", "1e-8", "rel", "**37.377322356°**"),
+    ("README.md", "rid_theta_120_deg", "26.091332455", "1e-8", "rel", "26.091332455°"),
+    ("README.md", "rid_theta_72_deg", "26.166387426", "1e-8", "rel", "26.166387426°"),
+    ("README.md", "rid_delta3_deg", "15.108501360", "1e-8", "rel", "δ3 = 15.108501360°"),
+    ("06_open_problems.md", "rid_theta_120_deg", "26.091332455", "1e-8", "rel", "**26.091332455°**"),
+    ("06_open_problems.md", "rid_theta_180_deg", "26.091320605", "1e-8", "rel", "**26.091320605°**"),
+    ("06_open_problems.md", "rid_theta_72_deg", "26.166387426", "1e-8", "rel", "**26.166387426°**"),
+    ("01_problem_record.md", "rid_theta_120_deg", "26.091332", "1e-7", "rel", "**26.091332**"),
+    ("01_problem_record.md", "rid_theta_72_deg", "26.166387", "1e-7", "rel", "**26.166387**"),
 ]
 
 # ══════════ (B) 舊值掃描（A8a：每出現點須帶標註詞）══════════
 # ⚠️ 只放**真錯值**。26.0913 係 a5_nodes 正確測量值（身份層問題見 §4.9，非值錯）⟹ 不入此表。
 OLD_VALUES = {
-    "22.650938": ("δ5 舊值（軸定義錯）→ 真值 26.09279326", ),
-    "22.6509":   ("δ5 舊值", ),
     "37.7595":   ("δ3+δ5 舊值（用錯軸）→ 真值 41.201309", ),
 }
 MARKERS = ["⚠️", "更正", "錯", "舊", "作廢", "撤回", "推翻", "真值", "MR1", "MR2", "MR3",

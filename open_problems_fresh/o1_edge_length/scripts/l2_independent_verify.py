@@ -352,6 +352,89 @@ ident("MR4: 真 orbit 最近鄰[0] = 2δ2", to_nn[0], 2 * d2_cs, "1e-25")
 # ⚠️ 唔用 sum(to_nn)/n：60 個 mpf 累加在 dps=40 有 RMS 誤差，令 |mean−2δ2| 假性放大（實測報 2.27）
 
 # ══════════════ 輸出 ══════════════
+# ══════════ RID 三軸三式（a5_nodes 自身軸；P4 2026-11-05 撤回後）══════════
+# 原 2-fold / 5-fold 屬 a5_nodes_true（truncated dodecahedron，已作廢）
+# ⟹ 由 RID 自身對稱軸（面心／邊中點）重算
+_R = pts
+_N = len(_R)
+_adjS, _adjL = [], []
+for _i in range(_N):
+    _s, _l = [], []
+    for _j in range(_N):
+        if _i == _j:
+            continue
+        _a = ang(_R[_i], _R[_j])
+        if 26.05 < _a < 26.12:
+            _s.append(_j)
+        elif 26.15 < _a < 26.20:
+            _l.append(_j)
+    _adjS.append(_s)
+    _adjL.append(_l)
+
+
+def _center(idx):
+    v = [sum(_R[i][k] for i in idx) for k in range(3)]
+    nn_ = sqrt(sum(x * x for x in v))
+    return tuple(x / nn_ for x in v)
+
+
+_setL = set()
+for a in range(_N):
+    for b in _adjL[a]:
+        if b == a: continue
+        for c in _adjL[b]:
+            if c in (a, b): continue
+            for dd in _adjL[c]:
+                if dd in (a, b, c): continue
+                for e in _adjL[dd]:
+                    if e in (a, b, c, dd): continue
+                    if a in _adjL[e] and len({a, b, c, dd, e}) == 5:
+                        _setL.add(frozenset([a, b, c, dd, e]))
+_setS = set()
+for a in range(_N):
+    for b in _adjS[a]:
+        if b == a: continue
+        for c in _adjS[b]:
+            if c in (a, b): continue
+            if a in _adjS[c] and len({a, b, c}) == 3:
+                _setS.add(frozenset([a, b, c]))
+
+put("rid_5cycle_count", len(_setL))
+put("rid_3cycle_count", len(_setS))
+D5_RID = min(ang(v_cs, _center(sorted(s))) for s in _setL)
+D3_RID = min(ang(v_cs, _center(sorted(s))) for s in _setS)
+
+_mids = []
+for i in range(_N):
+    for j in range(i + 1, _N):
+        if j in _adjS[i] or j in _adjL[i]:
+            v = [(_R[i][k] + _R[j][k]) for k in range(3)]
+            nn_ = sqrt(sum(x * x for x in v))
+            _mids.append(tuple(x / nn_ for x in v))
+_uniq = []
+for m in _mids:
+    if not any(abs(m[0] - q[0]) + abs(m[1] - q[1]) + abs(m[2] - q[2]) < mpf("1e-9") for q in _uniq):
+        _uniq.append(m)
+D2_RID = min(ang(v_cs, m) for m in _uniq)
+
+
+def _theta_rid(dd, alpha):
+    return degrees(acos(cos(radians(dd)) ** 2 + sin(radians(dd)) ** 2 * cos(radians(mpf(alpha)))))
+
+
+put("rid_delta3_deg", D3_RID)
+put("rid_delta5_deg", D5_RID)
+put("rid_delta2_deg", D2_RID)
+put("rid_theta_120_deg", _theta_rid(D3_RID, 120))
+put("rid_theta_72_deg", _theta_rid(D5_RID, 72))
+put("rid_theta_180_deg", _theta_rid(D2_RID, 180))
+
+# 3-5 軸角（RID 軸集；scripts/25 A 段）
+_C3 = [_center(sorted(s)) for s in _setS]
+_C5_ = [_center(sorted(s)) for s in _setL]
+_ang35 = min(ang(a, b) for a in _C3 for b in _C5_)
+put("rid_axis_3_5_angle_deg", _ang35)
+
 out = {
     "dps": mp.dps,
     "n_derive_keys": len([k for k in D if not k.startswith("input_")]),

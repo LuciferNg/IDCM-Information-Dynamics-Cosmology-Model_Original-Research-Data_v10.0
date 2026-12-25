@@ -244,12 +244,13 @@ else:
     # 唔再檢舊迭代史段落（依 ed168ec2f 政策 final_result 唔保留迭代史）
     grafts = {"§否證段": "否證（不得重推）",
               "MR1 判定": "MR1",
-              "RID 身份": "RID（rhombicosidodecahedron）",
+              "RID 身份": "rhombicosidodecahedron",
+              "三軸三式": "三軸三式",
               "3-fold 式": "3-fold / 120°",
-              "待重算 2-fold": "2-fold / 180°",
-              "待重算 5-fold": "5-fold / 72°",
+              "2-fold 式": "2-fold / 180°",
+              "5-fold 式": "5-fold /  72°",
               "MR7 封存": "MR7",
-              "四數": "audit 56/56",
+              "四數": "audit 58/59",
               "密度基準": "密度基準"}
     lost = [k for k, v in grafts.items() if v not in fr]
     chk("A12c final_result 關鍵歷史內容無丟失", not lost,
