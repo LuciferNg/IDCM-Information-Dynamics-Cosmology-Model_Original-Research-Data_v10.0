@@ -500,3 +500,31 @@ O148 Ω_Λ 分子 − Q3 flat 方向）。
 
 **狀態**：零錨 track 剩餘 =「無獨立剩餘」（指數 argument 全譜化 + rem 定案 +
 264 交叉閉合）；O86 側 R9 已 verdict partial（終局交 O213/O62）；docs/14 §12 已落。
+
+### ⑩ 2026-12-25 — Register 發還／回執處理（docs/15）
+
+**帳目**: `register.py status --pid O213` — incoming 6，待承接 **5** → 全部以 `--receipt`
+（kind=handoff_receipt）收束 → **待承接 0**（全標 [已回應]）。
+
+| # | id | ts | 來源 | 內容 | 處置 |
+|:-:|:--|:--|:--|:--|:--|
+| 1 | 1346 | 10-02 | O220 | 手性本體 δ | 已裁定 docs/13 §3（確認）；舊 note 無 target ⟹ 補 receipt |
+| 2 | 1525 | 10-05 | O232 | R5 渲染深度 | 已裁定 docs/13 §4；補 receipt |
+| 3 | 1860 | 10-08 | O86 | 零錨（R9） | 已回應（docs/14 五輪＋§12） |
+| 4 | 2786 | 10-20 | O255 | leapfrog tick | **新裁定** docs/15 §3 |
+| 5 | 3324 | 10-27 | O86/N3 | N3 ξ 岔路補發 | receipt（docs/14 §2 已收） |
+| 6 | 7324 | 12-22 | O183 | OB2 錨點對稱破缺 | **新裁定** docs/15 §5 |
+
+**新裁定① O255 tick 對應**: tick = t_hop = a/c（1 leapfrog step = 1 site hop，front=c；同
+docs/12 §5.1 離散色散）; O213 幀 τ = 1/ω_ring = 14.0086 tick（R7 C6 🟡；本輪重算 14.00861/
++0.0615%）; ℓ（L7 演化參數）= RG 深度非時鐘 ⟹ 三層：micro-tick / 幀=14 tick / ℓ=RG 深度。
+無新參數。
+
+**新裁定② O183 OB2（錨點對稱破缺）**: **錨點選定 = 觀測輸入；冇結構選定原則**（A₅ 60 節點=
+I-軌道，|I|=60 作用 transitive ⟹ 無 I-不變量可揀單一節點）。結構只給：① 定向 sense 係結構
+（R5 χ=±2.670063°）② 位置結構式 (209°,−57°)=(180+L₇,−(44+F₇)) EXACT ③ anchor-independent
+不變量（hop 階梯、⟨hop⟩=4=B、直徑 8=2B、M₄/M₀=7/15）。W(i) 統計 = 冷斑錨定條件值（conditional/
+探索級）；12/55 修正錨後否定無異議。與 docs/13 §8「位置屬結構」層次不同（位置數值身份 vs 選節點）。
+
+**register 動作**: 5 條 `handoff --receipt`（O220/O232/O255/O86/N3/O183）——全部 handoff_receipt
+⟹ 對方側永不計待承接（零迴圈）。
