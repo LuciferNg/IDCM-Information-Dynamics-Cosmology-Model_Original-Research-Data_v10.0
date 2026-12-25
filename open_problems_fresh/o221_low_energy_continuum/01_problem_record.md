@@ -243,3 +243,11 @@ docs/20 §4② 執行：零新參數 dual 取樣器（Kuhn 24-單形對 4-cube �
 
 ## 四十四、Round 29：求積階梯測試——半整數階梯猜想 REFUTED（2026-10-02，scripts/39 5/6）— 新增節，不改舊節
 docs/21①③ 執行：邊沿 Gauss 求積階梯 {naive(1pt), q2, q3, q4, sinc(邊積分)} @ k=π/2（M=4/8/16）＋ unseen-k 探針（k=3π/10, M=10/20）。**deficit = [0.8827, 0.8834, 0.8834, 0.8834, 0.8834]**——求積階梯完全慣性（midpoint 已收斂到邊積分；增量 7.5e-4→1.2e-5→6.5e-8→3.3e-11 幾何收斂）；**Q2 半整數投影子階梯猜想 REFUTED（最近階距 0.117 > 0.05）**——deficit 唔係取樣族整/半整冪譜，係 cell-形狀平均軸上嘅連續函數；docs/20 候選① 嘅位移映射部分判死（沿邊精確化慣性）。振幅軸同由形狀平均控制但同 deficit 唔可同階達成（cube/dual A_TT 5.07、邊沿家族 5.06）。殘餘⑤ 兩軸解耦、完全定位、未閉合（判準收緊零放寬）。檢查累計 **929（PASS 925 + 記錄 FAIL 4）**。
+
+## 四十五、舊式 append 檢查（ghost handoff 掃描，2026-12-25）— 新增節，不改舊節
+掃描域：`SESSION_START.md`（133 行）、`01_problem_record.md`（245 行）、`docs/*.md` 39 份；keywords `移交|handoff|handed|待處理|需本 O|待辦|TODO|已接納|已處理`。
+- 命中：SESSION_START 2（flags 行＋Session 32 記錄，O246 handoff 已裁）；final_result 2、docs/38 4、docs/39 2——全屬本 O 自記；01_problem_record 0；`待辦/TODO` 0 命中。
+- git：兩檔末次 commit = 93f23fc（2026-10-11，本 O 自身）；worktree clean；之後無外來 append 節。
+- register 側：O221 42 條 note 全部 ref 指 o221 目錄（外來 note 污染 0）；2026-11-01 後全庫提及 O221 事件 4 條（M14 note 掃描引述、O140 note 記第 7 輪發還、M42 note ＋ closed 評註）——全非請求，非 handoff。
+- 同日早前：3 條 register 入站（O188／O246／O140）已 `--receipt` 回執清零（待承接 0）。
+- **結論：ghost handoff 0 條未處理。**
