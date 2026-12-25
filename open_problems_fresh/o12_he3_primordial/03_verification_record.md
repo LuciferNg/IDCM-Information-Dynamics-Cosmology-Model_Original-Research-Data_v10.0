@@ -112,3 +112,20 @@
 - `01_problem_record.md` — 問題狀態更新
 - `README.md` — O12 加入活躍清單
 - `scripts/01_resolution_analysis.py` + `scripts/02_verifier.py` — 可重跑驗證
+
+---
+
+## ⚠️ 上游更正傳播 (2026-12-26, append-only) — D/H 更新重算
+
+上游 `main_problems/p1_bbn/06_complete_record.md` 更正註 R2 (2026-10-09) + `11_o163_handoff_absorption.md` §4.2 (2026-11-04):
+D/H 由 2.555×10⁻⁵ 更正為 **2.456846×10⁻⁵**（η_B = 6.2116238×10⁻¹⁰）。
+
+- 新 script `scripts/04_downstream_recompute.py` (exit 0): ³He/H = φ⁻²×D/H = **9.384317×10⁻⁶**
+  vs 上游 9.384318e−6 相對差 1.4e−7 ✅ (同源一致)
+- 新值: 模型差距 **9.77%**；需要 2σ 分辨 **<4.88%**；IDCM vs Cooke limit **0.84σ**；vs S209 **0.58σ**；
+  ³He/⁴He_IDCM **1.1285×10⁻⁴**；vs SM 名義 **7.6σ** / 組合誤差 **3.90σ**；vs GCE **1.0σ**
+- 舊值 (9.76e−6, 0.63σ, 0.44σ, 1.174e−4, 4.9σ, 2.5σ) 保留為歷史原文；新值為現行
+- 判詞不變: 🟡 分辨唔到（9.384e−6 仍在 Cooke 1σ [9.10e−6, 1.27e−5] 內）
+
+**路徑附註 (2026-12-26)**: 本檔 §文獻數字來源確認 引 `bbn/scripts/07_he3_and_omegab.py` — 目錄重組後
+現址 = `main_problems/p1_bbn/scripts/07_he3_and_omegab.py`（已核存在）。原文保留不改。

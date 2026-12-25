@@ -15,3 +15,13 @@
 O12 → bbn (D/H, Y_p 已閉合) → O12
 
 *驗證: scripts/01_resolution_analysis.py + 02_verifier.py (14/14) + 03_doc_crosscheck.py (23/23)*
+
+---
+
+### ⚠️ 上游更正 (2026-12-26, append-only)
+
+上游 p1_bbn 更正註 R2 (2026-10-09) / 11_o163 §4.2 (2026-11-04) 把 D/H 改為 **2.456846×10⁻⁵**
+⟹ ³He/H_IDCM = **9.384×10⁻⁶**（舊 9.76×10⁻⁶ 作廢）。模型差距 **9.77%**；IDCM vs Cooke limit **0.84σ**；
+vs S209 **0.58σ**。結論不變: 🟡 分辨唔到。³He/⁴He_IDCM **1.1285×10⁻⁴**（vs SM 名義 7.6σ, 組合誤差 3.90σ）。
+
+*重算: scripts/04_downstream_recompute.py；詳 02_results.md §上游更正傳播*

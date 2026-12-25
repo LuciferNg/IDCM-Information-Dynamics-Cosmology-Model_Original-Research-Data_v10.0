@@ -82,3 +82,32 @@
 [3] https://arxiv.org/abs/1810.09422 — Balser & Bania 2018, GBT 3He+: HII Regions (AJ)
 [4] https://arxiv.org/abs/2012.11707 — Bania & Balser 2020, GBT 3He+: Planetary Nebulae (ApJ)
 [5] https://arxiv.org/abs/astro-ph/0511504 — Balser et al. 2006, Detection of 3He+ in PN (ApJ)
+
+---
+
+## ⚠️ 上游更正傳播 (2026-12-26, append-only) — D/H 更新
+
+> **原文保留不改（禁回溯改寫）**。上游 `main_problems/p1_bbn/06_complete_record.md` 更正註 R2 (2026-10-09)
+> 與 `main_problems/p1_bbn/11_o163_handoff_absorption.md` §4.2 (2026-11-04) 已把 D/H 由 2.555×10⁻⁵ 更正為
+> **2.456846×10⁻⁵**（−2.7762%；η_B 傳播，η_B = 6.2116238×10⁻¹⁰）。³He/D = φ⁻² (O13 結構推導) 不變。
+> 本節用 `scripts/04_downstream_recompute.py` 重算全部下游數字。
+
+| 量 | 舊 (本檔原文, 已作廢) | 新 (權威) | 來源 |
+|:--|:--|:--|:--|
+| D/H | 2.555×10⁻⁵ | **2.456846×10⁻⁵** | p1_bbn 11_o163 §4.2 |
+| ³He/H_IDCM = φ⁻²×D/H | 9.76×10⁻⁶ | **9.384×10⁻⁶** | scripts/04 (vs 上游 9.384318e−6 相對差 1.4e−7) |
+| 模型差距 vs ΛCDM 1.04e−5 | 6.16% | **9.77%** | scripts/04 |
+| 需要 2σ 分辨誤差 | <3.1% | **<4.88%** | scripts/04 |
+| IDCM vs Cooke limit σ | 0.63σ | **0.84σ** | scripts/04 |
+| IDCM vs S209 σ | 0.44σ | **0.58σ** | scripts/04 |
+| ³He/⁴He_IDCM (Y_p 0.2496) | 1.174×10⁻⁴ | **1.1285×10⁻⁴** | scripts/04 |
+| ³He/⁴He vs SM (名義) | 4.9σ | **7.6σ** | scripts/04 |
+| ³He/⁴He vs SM (組合誤差) | 2.5σ | **3.90σ** | scripts/04 |
+| ³He/⁴He vs GCE fit | 1.5σ | **1.0σ** | scripts/04 |
+
+**不變項**（文獻值，與 D/H 無關）：Cooke 2022 empirical limit (1.09±0.18)×10⁻⁵、S209 (1.10±0.28)×10⁻⁵、
+SM ³He/⁴He (1.257±0.017)×10⁻⁴、GCE (1.043±0.089)×10⁻⁴、Y_p = 0.2496 (IDCM, O13 不變)。
+**ΛCDM 側** 1.04e−5 不變 → 其 σ 值 (0.28σ / 0.21σ / 1.3σ SM / 2.7σ GCE) 不變。
+
+**判詞不變**: 🟡 分辨唔到 — 新 ³He/H 9.384e−6 仍在 Cooke 1σ 範圍 [9.10e−6, 1.27e−5] 內 (0.84σ)，兩模型兼容。
+⚠️ ³He/⁴He 名義張力由 4.9σ 加大至 7.6σ (組合誤差法 2.5σ → 3.9σ) — 仍屬「系統誤差未計」誠實標記。
