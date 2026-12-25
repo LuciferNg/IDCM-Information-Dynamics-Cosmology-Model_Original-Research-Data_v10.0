@@ -23,7 +23,17 @@ import hashlib
 import numpy as np
 from collections import defaultdict, deque
 
-BASE = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh"
+# ── path-fix 2026-12-25: repo root from __file__ (same standard as 2026-12-05) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
+BASE = _IDCM_REPO + "/open_problems_fresh"
 NODE_FILE = os.path.join(BASE, "cmb_cold_spot/data/a5_nodes.txt")
 OUT = os.path.join(BASE, "o6_antipode_check/data/s09_p4_handoff_verify_20261225.txt")
 
