@@ -1,8 +1,8 @@
 # O6: 節點 57 對徑點檢驗 — 已完成 ✅
 
-## 狀態: 🟢 已閉合 — 矛盾已解釋 (scripts 01-07 + AUDIT 97/97; docs/01-03)
+## 狀態: 🟢 已閉合 — 矛盾已解釋 (scripts 01-15 + AUDIT 97/97 · AV 50/50; docs 01-06)
 
-> 日期: 2026-08-16 (註冊) · 2026-08-17 (推導閉合) · 2026-09-11 (審計輪 97/97)
+> 日期: 2026-08-16 (註冊) · 2026-08-17 (推導閉合) · 2026-09-11 (審計輪 97/97) · 2026-12-25 (register 入站 · 路徑衛生移交 · audit-verify · 殘留攻堅) · 2026-12-26 (NEW-1 覆核 · 小尺度延伸)
 
 ## 核心矛盾
 
@@ -90,3 +90,47 @@
   （max 174.659949° / node0↔57 174.659897° / 30 對 >170° / 120 邊 deg4 / F=62 {3:20,4:30,5:12} χ=2 / hop[57]=8 color=1 / 同色 30/30 hop和8 30/30）
 - 回執：2 × `handoff --receipt` 至 P4（`kind=handoff_receipt`，不計 P4 待承接）＋ 1 條自身 note；`status --pid O6` 待承接 **2 → 0**。
 - 裁定全文：`REGISTER_INBOUND_20261225.md`。
+
+---
+
+## 十、2026-12-25 收束輪 (register 入站 · 路徑衛生幽靈交接 · audit-verify)
+
+- **register 入站**: P4 兩條 (11-05) 已回執 (`handoff_receipt` ×2 + note) — 見 §九 / `REGISTER_INBOUND_20261225.md`; `status --pid O6` 待承接 **0**。
+- **路徑衛生幽靈交接** (SESSION_START 2026-10-02 審計節, 17 ghost-tree call site): 已接納/已處理 — 見 `PATH_HYGIENE_HANDOFF_20261225.md`; ghost path 0 命中。
+- **audit-verify (全鏈)** — `scripts/10_audit_verify.py` **50/50 PASS** → `data/s10_audit_verify_20261225.txt`
+  - 重跑: 01-05 輸出 byte-identical (`data/s10_rerun_determinism_20261225.txt`); 06 23/23 (`data/s06_rerun_20261225.txt`); 07 77/77 (`data/s07_rerun_20261225.txt`); 08 97/97 (兩跑同); 09 19/19。
+  - anchor 0↔57 著色 60/60 一致 (舊 inline; 今 C5 check)。
+  - 需 /tmp/cache_o3 之原 01-07 重跑: 以 `data/audit_cache/cache_o3/` (symlink 到 o5 smooth_cache, 同源) 供給。
+  - pipeline 再生 script 已補: `scripts/11_regen_4p17_cache.py` (`--check` → allclose=True, `data/s11_regen_check_20261225.txt`)。
+- 四件套 (01_problem_record / SESSION_START / README / final_result) 同步至 2026-12-25。
+- 跨主題: O4 README L70 寫「O6 (阻挫邊分佈) 待做」— 本 O 實為「節點 57 對徑點檢驗」; 已以 register `handoff --receipt` 提醒 O4 自行更正 (不代改其檔)。
+
+---
+
+## 十一、2026-12-25 殘留攻堅 (推殘留)
+
+- 殘留 #2 (2°→3° 符號翻轉機制): **🟢 閉** — 普通平滑場尺度交叉; 細掃 s*=2.64°; 條件虛無 P(T3>0|T2=−15.37±1)=11.2%, z=+1.70。見 `04_residual_20261225.md` §一。
+- 殘留 #1 (「冷色=干涉相位」): **🟡 未證** — 8 尺度 r −0.18..−0.28 (perm p 0.035–0.171), 組合 p=0.045; Fisher p=0.12, 二項 p=0.046; 5σ 需 n≈317–422 (現 n=60)。見 §二。
+- 新弱 hint **NEW-1**: 60 節點 2°→3° sign-flip 9/60 vs 條件期望 4.40 (z=+2.28, p≈0.011) — 未達 5σ, 列新開放。
+- scripts: `12_residual_signflip.py`, `13_residual_phase_test.py`; data: `s12_signflip_20261225.txt`, `s13_phase_test_20261225.txt`; 文檔 `04_residual_20261225.md`。
+
+---
+
+## 十二、2026-12-26 NEW-1 穩健性覆核
+
+- 7 個相鄰尺度對條件虛無: 只有 2.0→3.0 顯著 (obs 9/60 vs cond E 4.40, z=**+2.55**, p_cond=0.0161); 其餘 z −1.58..+1.69。
+- **max-stat null 校正 (20,000 draws): P(max z ≥ +2.55) = 0.0666**；Bonferroni ×7 = **0.113** → 校正後**不顯著**。
+- 判: **NEW-1 收回 ⚪**（不合格列 signal）; 其餘殘留不變 (#2 🟢 閉; #1 🟡 未證; #3 留 O22)。
+- scripts `14_new1_scalepairs.py`; data `s14_new1_scalepairs_20261226.txt`; 文檔 `05_new1_robustness_20261226.md`。
+- 附: 殘留 #1 LOO — 剔節點0 後 r −0.154..−0.246 (2° p=0.064); 非單點支撐, 但更弱 → #1 判不變 🟡 未證。
+
+---
+
+## 十三、2026-12-26 殘留 #1 小尺度延伸
+
+- 0.1–0.4° r = −0.244..−0.239 (perm p 0.052–0.062, sign-match 33–36/60) → **小尺度無轉強**, 與 0.5° 幾乎同值。
+- 弱負相關跨 0.1–10° 平坦 (~−0.24)。
+- bootstrap 95% CI: 2° [−0.483, −0.036] (P(r≥0)=0.013); 4.17° [−0.449, +0.004] (P=0.027) → 邊際 ~2.2σ。
+- 判: **#1 維持 🟡 未證** (5σ 需 n≈317–422)。
+- scripts `15_phase_smallscale.py`; data `s15_smallscale_20261226.txt`; 文檔 `06_phase_smallscale_20261226.md`。
+- O22 記錄已自閉 (H1 接受, ρ=−0.3001, p=0.1071) → 殘留 #3 已由 O22 處置。

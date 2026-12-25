@@ -1,0 +1,12 @@
+# O6 文檔引用掃描 (2026-12-25, audit-verify step 3)
+# 全部 md 抽取檔名 token → 檢查是否存在 (O6 dir / repo / base / data / scripts)
+unresolved token count: 8
+UNRESOLVED: /tmp/smica2.fits  <-  SESSION_START.md
+UNRESOLVED: 05_verify.py  <-  SESSION_START.md
+UNRESOLVED: 17_antipodal_pairs.py  <-  03_derivation.md
+UNRESOLVED: a5_nodes.txt  <-  03_derivation.md,PATH_HYGIENE_HANDOFF_20261225.md,REGISTER_INBOUND_20261225.md,SESSION_START.md
+UNRESOLVED: a5_nodes_true.txt  <-  REGISTER_INBOUND_20261225.md
+UNRESOLVED: ghost_dispatch.md  <-  SESSION_START.md
+UNRESOLVED: path_hygiene_scan.py  <-  SESSION_START.md
+UNRESOLVED: problem_record.md  <-  PATH_HYGIENE_HANDOFF_20261225.md
+# 判讀: 8 個 unresolved 全部係 (a) 凍結原文 (05_verify.py 舊名 / /tmp/smica2.fits/ (b) 他記錄檔或別處路徑 (17_antipodal_pairs.py 在 o3 scripts; a5_nodes_true.txt 在 P4; ghost_dispatch.md 及 path_hygiene_scan.py 在 path_hygiene_audit_20261002; a5_nodes.txt 在 cmb_cold_spot/data) (c) 簡稱 (problem_record.md)。全部非本地斷鏈。

@@ -1,0 +1,4 @@
+raw: nside=2048, std=108.37 uK, finite=True
+smooth: std=44.268 uK
+check vs /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o6_antipode_check/data/audit_cache/SMICA_4.17_regen.fits: allclose=True
+ref sha256 be687a7cd88bf15e

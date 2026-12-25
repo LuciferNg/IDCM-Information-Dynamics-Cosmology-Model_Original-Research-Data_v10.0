@@ -1,0 +1,10 @@
+# O6 全鏈重跑決定性 (2026-12-25, audit-verify)
+# 方法: scripts 01-07 同源 cache (o5 smooth_cache symlink: data/audit_cache/cache_o3/SMICA_*.fits); __file__ prelude 以 repo 絕對路徑代入 (臨時副本在 /tmp)。
+# 01-05 輸出與現存 data 檔 byte-identical:
+antipode_region.txt identical=True sha256=2631322ae39edd05d6d44d7327c6d0fe9db9a27108b861fb958a2fd9f54852cb
+antipode_neighbors.txt identical=True sha256=0f8287fc28c280abd6fcbb9abd088fdf640d4e046e5e0707a9335a12bd39e5b2
+sign_analysis.txt identical=True sha256=4a6072f93a0051a45630e208dd31dfff4916692655362f82efae011535a19b31
+scale_test.txt identical=True sha256=472181f01dcb9182411560fae604722b57493ed0937b04a8e18279e2478f7946
+theory_check.txt identical=True sha256=4091c12f4afe7c881a63649af0ed61ca35d9a6cab1d5d9ce298b4492d306287d
+# 06_verify.py 重跑: 23 通過, 0 失敗 (data/s06_rerun_20261225.txt)
+# 07_hallucination_check.py 重跑: 77 通過, 0 失敗 (data/s07_rerun_20261225.txt)

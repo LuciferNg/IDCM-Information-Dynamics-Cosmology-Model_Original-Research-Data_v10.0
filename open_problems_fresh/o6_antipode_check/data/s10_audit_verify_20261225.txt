@@ -1,0 +1,71 @@
+======================================================================
+O6 audit-verify (2026-12-25) — 全鏈一致 / 無漂移核對
+======================================================================
+
+### A. 檔案清單 + 覆蓋 ###
+  [PASS] A1 scripts 數 = 15 (got 15: ['01_antipode_region.py', '02_neighbors.py', '03_sign_analysis.py', '04_scale_test.py', '05_theory_check.py', '06_verify.py', '07_hallucination_check.py', '08_audit_independent.py', '09_p4_handoff_verify.py', '10_audit_verify.py', '11_regen_4p17_cache.py', '12_residual_signflip.py', '13_residual_phase_test.py', '14_new1_scalepairs.py', '15_phase_smallscale.py'])
+  [PASS] A2 必需 scripts 全在 (missing [])
+  [PASS] A3 docs 11 檔全在 (missing [])
+  [PASS] A4 data 檔全在 (missing [])
+  [PASS] A4b audit_cache 再生檔在 
+  [PASS] A5 每個 script 都在文檔提及 (missing [])
+  [PASS] A6 每個 data 檔都在文檔提及 (missing [])
+
+### B. 重跑日誌 claims ###
+  [PASS] B1 06 重跑 = 23 通過 0 失敗 
+  [PASS] B2 07 重跑 = 77 通過 0 失敗 
+  [PASS] B3a s08 (09-11) PASS=97 FAIL=0 
+  [PASS] B3b s08 (12-25 rerun) PASS=97 FAIL=0 
+  [PASS] B4 s08 兩跑 byte-identical (sha 7558f438b412)
+  [PASS] B5 s09 19 PASS 0 FAIL 
+  [PASS] B6 01-05 重跑 5/5 byte-identical (count 5)
+
+### C. 結構獨立重算 (a5_nodes) ###
+  [PASS] C1 節點 60 
+  [PASS] C2 邊 120 / degree {4} (E=120, deg=[4])
+  [PASS] C3 hop[57]=8 (got 8)
+  [PASS] C4 color[57]=1 (冷色) (got 1)
+  [PASS] C5 anchor 0↔57 著色一致 60/60 (got 60/60)
+  [PASS] C6 對徑角 174.66° (got 174.6599)
+  [PASS] C7 對徑對 30 (got 30)
+  [PASS] C8 對徑對全同色 30/30 
+  [PASS] C9 對徑對 hop 和=8 30/30 
+
+### D. data 內容 / 文檔數字 ###
+  [PASS] D1 region mean +0.20 / z_mean -0.01 
+  [PASS] D2 nbr_mean +23.71 
+  [PASS] D3 Fisher p 0.1205 / odds 2.591 
+  [PASS] D4 T57 8 尺度列 
+  [PASS] D5 |dT| 56.0 / z +1.31 / rank 14 / spearman -0.224 
+  [PASS] D6 關鍵數字 61.7% / 174.66 在 01_problem_record 
+  [PASS] D7 final_result 有 97/97 同 19/19 
+
+### E. 四件套同步 ###
+  [PASS] E1 01_problem_record 狀態 🟢 已閉合 
+  [PASS] E2 final_result 狀態 🟢 已閉合 
+  [PASS] E3 README 狀態 🟢 已閉合 
+  [PASS] E4 SESSION_START 有 2026-12-25 狀態同步節 
+  [PASS] E5 四件套全部提及 10_audit_verify (['01_problem_record', 'final_result', 'README', 'SESSION_START'] miss=[])
+  [PASS] E6 四件套全部提及 2026-12-25 
+  [PASS] E7 README 有列 09/10/11 scripts + 2 新文檔 
+  [PASS] E8 01_problem_record 有 §十 
+
+### F. register 帳目 ###
+  [PASS] F1 入站 2 條 (got 2)
+  [PASS] F2 兩條均來自 P4 
+  [PASS] F3 兩條入站均已回應 ([True, True])
+  [PASS] F4 待承接 = 0 (0)
+  [PASS] F5 GHOST HANDOFF 補賬 note 存在 
+  [PASS] F6 O6→P4 handoff_receipt 事件 = 2 (got 2)
+
+### G. 路徑衛生 ###
+  [PASS] G1 scripts ghost path 0 命中 (got 0)
+  [PASS] G2 scripts 全部有 _IDCM_REPO prelude 
+  [PASS] G3 PATH_HYGIENE 有 已接納 + 已處理 
+  [PASS] G4 REGISTER_INBOUND 有 closed-superseded + 19/19 
+  [PASS] G5 cache_o3 symlink dir 8 entries 
+  [PASS] G6 原審計 17 ghost-tree call sites (got 17)
+
+======================================================================
+AUDIT-VERIFY 結果: 50 PASS / 0 FAIL (共 50 項)
+✅ audit-verify 全綠 — 全鏈一致無漂移

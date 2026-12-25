@@ -121,3 +121,11 @@ o6_antipode_check/
 > ⚠️ 依據 `idcm-closeout` §8.1：跨 O 問題**只登記移交，唔准就地修**。本節由**外部審計**寫入，
 > 本 O 之 session **有權刪去或改寫本節**（上方內容不受影響）——但如果決定保留，
 > 請在 GATE / 下輪 round doc 裏明文記下「已接納 / 已處理」。
+
+---
+
+## 狀態同步 (2026-12-25，append-only)
+
+- 現行狀態: 🟢 已閉合 — 見 `final_result.md` / `01_problem_record.md` §八–§十。
+- 2026-12-25: register 入站 (P4 ×2) 已回執；路徑衛生幽靈交接已接納/已處理；`scripts/10_audit_verify.py` audit-verify **50/50 PASS**；四件套同步。
+- 相關檔: `REGISTER_INBOUND_20261225.md`, `PATH_HYGIENE_HANDOFF_20261225.md`, `data/s10_audit_verify_20261225.txt`
