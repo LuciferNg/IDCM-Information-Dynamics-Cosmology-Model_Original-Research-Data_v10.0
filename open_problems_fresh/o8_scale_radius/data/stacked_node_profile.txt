@@ -1,0 +1,30 @@
+# O8 殘留 R1 (P2) — 59 節點 signed stacking + MC null
+# 預測 R = a/2π = 4.1526°
+[0.5 deg]
+  stack60 A=-2.1843 hwhm=1.1774 C=+0.3043
+  stack59 A=+2.7344 hwhm=9.5606 C=-0.2232
+  sem_center=10.4898
+  null|A| 8.8795+-4.7568  nullHWHM 5.4304 p95=14.1054
+  p_A=0.9083 z_A=-0.6101 n_strong=57
+  strong A=-1.9727 hwhm=1.1303
+[1.0 deg]
+  stack60 A=-2.6657 hwhm=1.0361 C=+0.3100
+  stack59 A=+2.6477 hwhm=9.7961 C=-0.2236
+  sem_center=8.0926
+  null|A| 7.4672+-3.8756  nullHWHM 5.5837 p95=14.1054
+  p_A=0.9417 z_A=-0.5734 n_strong=58
+  strong A=-2.5163 hwhm=0.9655
+[1.5 deg]
+  stack60 A=-2.3812 hwhm=1.0361 C=+0.3149
+  stack59 A=+2.6319 hwhm=9.7019 C=-0.1944
+  sem_center=6.8251
+  null|A| 6.2930+-3.3454  nullHWHM 5.9593 p95=14.1054
+  p_A=0.8667 z_A=-0.5199 n_strong=59
+  strong A=-2.4671 hwhm=0.9890
+[2.0 deg]
+  stack60 A=-1.2693 hwhm=3.0142 C=+0.4095
+  stack59 A=+2.6415 hwhm=9.4899 C=-0.1638
+  sem_center=6.1407
+  null|A| 5.8677+-3.3489  nullHWHM 6.6514 p95=14.1054
+  p_A=0.8250 z_A=-0.4817 n_strong=58
+  strong A=-2.1689 hwhm=1.0126
