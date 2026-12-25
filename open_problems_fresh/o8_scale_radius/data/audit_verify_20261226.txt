@@ -1,43 +1,18 @@
-========================================================================
-O8 AUDIT_VERIFY 20261226 (第 5 重: 結構完整性 + 四件套同步)
-========================================================================
-
-scripts 實碟 12 支: ['01_geometry_scale_search.py', '02_node_influence_radius.py', '03_scale_verification.py', '04_coldspot_profile.py', '05_desmear_extrapolation.py', '06_closure_chain.py', '07_all_node_profiles.py', '08_plot_results.py', '99_double_verification.py', 'AUDIT_VERIFY_20261226.py', 'DOC_AUDIT.py', 'FINAL_AUDIT.py']
-
-[A1] scripts 清單 vs 實碟
-  ✅ A1 全部 11 支在 scripts/ (12 支)
-
-[A2] 02_results.md 檔案清單覆蓋所有 scripts
-  ✅ A2 02_results 列明全部 scripts (缺: [])
-
-[A3] 核心 data 產物存在
-  ✅ A3 data 產物齊全 (11 檔; 缺 [])
-
-[A4] 文檔引用斷鏈檢查 (scripts/*.py, data/* 引用存在)
-  ✅ A4 無斷鏈 (斷鏈 0: [])
-
-[A5] 四件套狀態一致
-  ✅ A5a final_result 狀態 🟢 已閉合 
-  ✅ A5b README 狀態 閉合 
-  ✅ A5c 01_problem_record 狀態 🟢 已閉合 
-  ✅ A5d SESSION_START 存在 (append-only 快照) 
-
-[A6] stale 數字檢查 (DOC_AUDIT 計數 = 60)
-  ✅ A6a final_result 不寫舊 46/46 
-  ✅ A6b final_result 現行 60/60 
-  ✅ A6c 01_problem_record 現行 DOC_AUDIT 60/60 
-  ✅ A6d 02_results DOC_AUDIT 條目存在 
-
-[A7] 殘留/開放問題在文檔
-  ✅ A7a P1–P4 可證偽預測在 02_results 
-  ✅ A7b 方法學教訓在 02_results 
-  ✅ A7c 誠實局限在 02_results 
-
-[A8] SESSION_START 幽靈交接處理記錄
-  ✅ A8 已接納 / 已處理 存在 
-
-========================================================================
-AUDIT_VERIFY: 16 PASS / 0 FAIL
-========================================================================
-
-🎉 全部 PASS
+# O8 AUDIT_VERIFY 20261226 (第 5 重)
+# 16 PASS / 0 FAIL
+# PASS: A1 全部 scripts 在 scripts/
+# PASS: A2 02_results 列明全部 scripts
+# PASS: A3 data 產物齊全
+# PASS: A4 無斷鏈
+# PASS: A5a final_result 狀態 🟢 已閉合
+# PASS: A5b README 狀態 閉合
+# PASS: A5c 01_problem_record 狀態 🟢 已閉合
+# PASS: A5d SESSION_START 存在 (append-only 快照)
+# PASS: A6a final_result 不寫舊 46/46
+# PASS: A6b final_result 現行 60/60
+# PASS: A6c 01_problem_record 現行 DOC_AUDIT 60/60
+# PASS: A6d 02_results DOC_AUDIT 條目存在
+# PASS: A7a P1–P4 可證偽預測在 02_results
+# PASS: A7b 方法學教訓在 02_results
+# PASS: A7c 誠實局限在 02_results
+# PASS: A8 已接納 / 已處理 存在

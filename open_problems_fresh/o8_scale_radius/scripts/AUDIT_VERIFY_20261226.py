@@ -42,10 +42,14 @@ expected_scripts = [
     "04_coldspot_profile.py", "05_desmear_extrapolation.py", "06_closure_chain.py",
     "07_all_node_profiles.py", "08_plot_results.py", "99_double_verification.py",
     "FINAL_AUDIT.py", "DOC_AUDIT.py", "AUDIT_VERIFY_20261226.py",
+    # 2026-12-26 殘留攻堅 (R1–R4)
+    "09_stacked_node_profile.py", "10_ell_and_smhw_adjudication.py",
+    "11_cross_o42_desmear_reconciliation.py", "12_node_matched_aperture.py",
+    "13_node53_p2_candidate.py",
 ]
 
 print("\n[A1] scripts 清單 vs 實碟")
-chk("A1 全部 11 支在 scripts/", scripts == sorted(expected_scripts), f"({len(scripts)} 支)")
+chk("A1 全部 scripts 在 scripts/", scripts == sorted(expected_scripts), f"({len(scripts)} 支)")
 
 res_md = rd("02_results.md")
 rec_md = rd("01_problem_record.md")

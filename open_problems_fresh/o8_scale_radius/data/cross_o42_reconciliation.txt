@@ -1,0 +1,36 @@
+# O8 <-> O42 desmear reconciliation
+# R_pred=4.152567  center=(209.000,-57.000)
+# HWHM(0.5)=4.0269
+# HWHM(1.0)=4.2046
+# HWHM(1.5)=4.3270
+# HWHM(2.0)=4.4005
+# HWHM(3.0)=4.5109
+# HWHM(4.0)=4.6327
+# HWHM(4.17)=4.6595
+# HWHM(5.0)=4.8338
+# HWHM(7.0)=5.3636
+# HWHM(10.0)=5.9040
+# E1 ≤3.0° (O8 原窗): HWHM_int=4.1384 sigma_int=3.5148 R2=0.7944 dev=-0.342%
+# E1 ≤7.0°: HWHM_int=4.2047 sigma_int=3.5712 R2=0.9665 dev=+1.257%
+# E1 全部: HWHM_int=4.2739 sigma_int=3.6299 R2=0.9627 dev=+2.921%
+# E2 0.5: sigma_fit=4.0300 sigma_int=4.0244 HWHM_int=4.7384
+# E3 0.5: A=-190.12 C=+29.70 sigma_fit=4.4900 sigma_int=4.4850 HWHM_int=5.2807
+# E2 1.0: sigma_fit=4.0300 sigma_int=4.0076 HWHM_int=4.7185
+# E3 1.0: A=-186.98 C=+30.90 sigma_fit=4.6000 sigma_int=4.5804 HWHM_int=5.3930
+# E2 1.5: sigma_fit=4.0200 sigma_int=3.9692 HWHM_int=4.6734
+# E3 1.5: A=-184.08 C=+31.60 sigma_fit=4.6800 sigma_int=4.6364 HWHM_int=5.4590
+# E2 2.0: sigma_fit=4.0100 sigma_int=3.9190 HWHM_int=4.6143
+# E3 2.0: A=-181.02 C=+32.21 sigma_fit=4.7600 sigma_int=4.6836 HWHM_int=5.5145
+# E2 3.0: sigma_fit=3.9600 sigma_int=3.7495 HWHM_int=4.4147
+# E3 3.0: A=-173.71 C=+32.90 sigma_fit=4.9100 sigma_int=4.7418 HWHM_int=5.5831
+# E2 4.0: sigma_fit=3.9000 sigma_int=3.5106 HWHM_int=4.1335
+# E3 4.0: A=-164.79 C=+33.68 sigma_fit=5.1000 sigma_int=4.8088 HWHM_int=5.6619
+# E2 4.17: sigma_fit=3.8900 sigma_int=3.4636 HWHM_int=4.0780
+# E3 4.17: A=-163.14 C=+33.87 sigma_fit=5.1400 sigma_int=4.8253 HWHM_int=5.6814
+# E2 5.0: sigma_fit=3.8100 sigma_int=3.1635 HWHM_int=3.7247
+# E3 5.0: A=-154.64 C=+34.65 sigma_fit=5.3400 sigma_int=4.8997 HWHM_int=5.7690
+# E2 7.0: sigma_fit=3.5200 sigma_int=1.8852 HWHM_int=2.2196
+# E3 7.0: A=-133.08 C=+35.45 sigma_fit=5.8400 sigma_int=5.0268 HWHM_int=5.9186
+# E2 10.0: sigma_fit=2.6800 sigma_int=0.0000 HWHM_int=0.0000
+# E3 10.0: A=-101.48 C=+32.67 sigma_fit=6.4800 sigma_int=4.8946 HWHM_int=5.7629
+# CONCLUSION: E2/E3 同向偏離 E1 ⟹ 方法差異非來自背景設定

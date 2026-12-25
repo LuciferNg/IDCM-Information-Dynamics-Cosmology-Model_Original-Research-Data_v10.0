@@ -46,7 +46,7 @@ a = 26.0913° (o1 群論閉合)
 | 2 | 比例搜索 | 4.17/26.09 vs φ 冪/κ/π 組合 | **a/2π 唯一 0.5% 內候選** |
 | 3 | 尺度鏈 | 26.09 → 4.17 → 冷斑 FWHM | **去平滑閉合 0.01%** |
 | 4 | 星系團真空 | 4.5-5° 真空半徑同 4.17 一致? | ✅ 1.08-1.20× |
-| 5 | 可證偽預測 | 其他節點影響範圍 = 4.17° | 🔴 等單極強節點 (P2) |
+| 5 | 可證偽預測 | 其他節點影響範圍 = 4.17° | 🟡 **節點 53 證據 (4.35–4.96°, +5…19%)**; 其餘 58 節點 < 71–83 μK 靈敏度下限 ⟹ 不可測 (2026-12-26) |
 
 ## 推導時序索引 (2026-08-19)
 
@@ -67,6 +67,10 @@ a = 26.0913° (o1 群論閉合)
 | 11 | 17:03 | 文檔更新 | `01_problem_record.md`, `02_results.md`, `README.md` | 閉合記錄 + 方法學教訓寫入 |
 | 12 | — | 文檔完整性核對 (第 4 重) | `scripts/DOC_AUDIT.py`, `data/doc_audit.txt` | **46/46 PASS** (當時值; 2026-12-26 更新後 60/60) |
 | 13 | 2026-12-26 | audit-verify 第 5 重 (四件套同步/斷鏈/stale) | `scripts/AUDIT_VERIFY_20261226.py`, `data/audit_verify_20261226.txt` | **16/16 PASS**; 修 5 漂移 (02_results 補 DOC_AUDIT 條目 + 46/46→60/60 三處) |
+| 14 | 2026-12-26 | R1 攻堅: signed stacking (59 節點) | `scripts/09_stacked_node_profile.py`, `data/stacked_node_profile.{json,txt}` | **方法坑**: A₅ 符號相消 ⟹ A=+2.73 μK, p=0.908/0.942 (無共同凹陷) |
+| 15 | 2026-12-26 | R1 攻堅: 匹配孔徑 σ_t=3.53° | `scripts/12_node_matched_aperture.py`, `data/node_matched_aperture.{json,txt}` | **節點 53** 四尺度 \|z\|≈3.9–4.0σ (幅度 ≈112 μK); 靈敏度下限 3σ = 71–83 μK |
+| 16 | 2026-12-26 | 節點 53 三判 (單極/尺寸/三圖) | `scripts/13_node53_p2_candidate.py`, `data/node53_p2_candidate.{json,txt}` | (a) 回落 5.39° ✅ (b) 本徵 4.35–4.96° ✅(+5…19%) (c) SMICA/NILC/Commander 散佈 1.2% ✅ ⟹ **P2 = 🟡 首個第二節點證據** |
+| 17 | 2026-12-26 | R2/R3/R4: 方法帶 + ℓ 判決 + O42 對帳 | `scripts/10_ell_and_smhw_adjudication.py`, `scripts/11_cross_o42_desmear_reconciliation.py`, `data/ell_smhw_adjudication.*`, `data/cross_o42_reconciliation.*` | 本徵半徑**方法帶 4.078–4.328°** (舊 0.01% 為最有利單一估計); ℓ 真值 **43.347**, 44 = 最近整數 (route A 0.15σ 勝 route B 0.47σ); O42 σ_int 3.676° 差 4.3% ⟹ handoff |
 
 **時序完整性:** SESSION_START.md (08-16 21:27, 原始啟動) → 推導 (08-19 16:13-16:54) → 文檔更新 (17:03)。無回溯污染: SESSION_START 保持原始內容, 未被 O8 結果改寫。
 
