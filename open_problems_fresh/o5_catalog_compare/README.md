@@ -30,6 +30,8 @@ python3 scripts/09_node9_null.py         # node9 環空檢驗
 python3 scripts/10_node9_hop.py          # node9 hop 統計
 python3 scripts/11_node9_crossmap.py     # node9 三地圖
 python3 scripts/12_file_verify.py        # FILE SIMULATION VERIFIER (37/37 ✅)
+python3 scripts/13_open_issues.py        # 開放問題現狀核查
+python3 scripts/14_audit_independent.py  # 獨立審計（108/108 ✅）
 ```
 
 詳細結果: [NN_results.md](NN_results.md) · [NODE9_ANALYSIS.md](NODE9_ANALYSIS.md) · [FULL_RERUN_LOG.md](FULL_RERUN_LOG.md) · [VERIFIER_RESULT.md](VERIFIER_RESULT.md) · 問題記錄: [01_problem_record.md](01_problem_record.md)
@@ -42,3 +44,14 @@ python3 scripts/12_file_verify.py        # FILE SIMULATION VERIFIER (37/37 ✅)
 | `SESSION_START.md` | 標準檔 | — |
 | `final_result.md` | 標準檔 | — |
 | `scripts/` | 16 個腳本 | — |
+
+---
+
+## 2026-12-25 同步（全鏈 audit-verify + register 處理）
+
+- **驗證（2026-12-25 實跑）**：`01_fetch_catalogs` 重跑 md5 不變；`07_verify` **12/12**；`12_file_verify` **37/37**；`14_audit_independent` **108/108**（`data/audit_independent_20261225.log`）；重跑鏈 `data/audit_rerun_20261225.log`（02-13 全 exit=0）
+- **上游 a5_nodes 審計裁定**：a5_nodes = RID 正典選圖（O137 chiral 60-orbit）；O5 零引用 δ3/軸/19.4682 ⟹ 零影響 → `REGISTER_INBOUND_20261225.md`
+- **路徑衛生**：/tmp raw maps → repo `RAW_DIR`（p14 全域路由表）；02 `BASE_DIR` NameError 修復 → `PATH_HYGIENE_HANDOFF_20261225.md`
+- **register**：incoming 6（4 handed_off + 2 handoff_receipt），待承接 **0**
+- **審計／記錄新檔**：`AUDIT_20260911.md`（09-11 審計）· `AUDIT_VERIFY_20261225.md`（本輪）· `data/README_input.md`（輸入 provenance）
+- **問題入口**：`problem_start.md`（2026-12-25 建立）

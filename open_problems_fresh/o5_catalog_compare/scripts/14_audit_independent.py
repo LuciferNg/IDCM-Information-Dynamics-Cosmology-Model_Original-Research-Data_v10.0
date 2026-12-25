@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """O5 independent doc-audit (2026-09-11). Recompute every doc claim from
 first principles: a5_nodes.txt + smoothed maps (data/smooth_cache) + raw
-SMICA/NILC/Commander via /tmp symlinks. Does NOT read any script output as
+SMICA/NILC/Commander via repo RAW_DIR (p14 global routing table; was /tmp).
+Does NOT read any script output as
 source of truth; JSON files used only as comparison targets.
 
 Doc refs: [PR]=01_problem_record, [NN]=NN_results, [N9]=NODE9_ANALYSIS,
@@ -16,6 +17,9 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(BASE, 'data')
 CACHE = os.path.join(DATA, 'smooth_cache')
 NODES = np.loadtxt(os.path.join(os.path.dirname(BASE), 'cmb_cold_spot/data/a5_nodes.txt'))
+# path-hygiene 2026-12-25: 唯讀外部輸入（p14 全域路由表），原先 /tmp/*.fits
+REPO = os.path.dirname(os.path.dirname(BASE))
+RAW_DIR = os.path.join(REPO, 'main_problems/p14_global_routing_table/data/planck_pr3')
 HIT = 5.0
 
 passed, failed = [], []
@@ -429,8 +433,8 @@ check('H5 antipode T = +24.0', abs(T3b[pix_a]-24.0) < 5, f'{T3b[pix_a]:.1f}')
 del m3b, T3b
 # cross-map verification: smooth raw SMICA/NILC/Commander at 3.0 [N9]
 import subprocess
-maps = {'SMICA': ('/tmp/smica2.fits', False), 'NILC': ('/tmp/nilc.fits', True),
-        'Commander': ('/tmp/commander.fits', True)}
+maps = {'SMICA': (RAW_DIR + '/smica2.fits', False), 'NILC': (RAW_DIR + '/nilc.fits', True),
+        'Commander': (RAW_DIR + '/commander.fits', True)}
 sig = np.radians(3.0)/(2*np.sqrt(2*np.log(2)))
 res = {}
 for name, (path, nested) in maps.items():

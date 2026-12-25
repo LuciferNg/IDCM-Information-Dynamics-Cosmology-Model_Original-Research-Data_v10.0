@@ -38,6 +38,8 @@ CACHE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 BASE = _IDCM_REPO + '/open_problems_fresh/o5_catalog_compare'
 NODES = np.loadtxt(f'{BASE}/../cmb_cold_spot/data/a5_nodes.txt')
 OUTDIR = f'{BASE}/data'
+# path-hygiene 2026-12-25: 唯讀外部輸入（p14 全域路由表），原先 /tmp/smica2.fits
+RAW_DIR = _IDCM_REPO + '/main_problems/p14_global_routing_table/data/planck_pr3'
 
 node_ra = np.radians(NODES[:, 0])
 node_dec = np.radians(NODES[:, 1])
@@ -91,7 +93,7 @@ from scipy import ndimage
 for fwhm in [1.0, 3.0]:
     cache = f'{CACHE_DIR}/smica2_smooth{fwhm}.fits'
     if not os.path.exists(cache):
-        m = hp.read_map('/tmp/smica2.fits', field=0)
+        m = hp.read_map(RAW_DIR + '/smica2.fits', field=0)
         sig = np.radians(fwhm) / (2 * np.sqrt(2 * np.log(2)))
         m_s = hp.remove_dipole(hp.smoothing(m, sigma=sig))
         hp.write_map(cache, m_s, overwrite=True)

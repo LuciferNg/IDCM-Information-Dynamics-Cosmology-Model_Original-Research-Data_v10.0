@@ -137,3 +137,19 @@ o5_catalog_compare/
 > ⚠️ 依據 `idcm-closeout` §8.1：跨 O 問題**只登記移交，唔准就地修**。本節由**外部審計**寫入，
 > 本 O 之 session **有權刪去或改寫本節**（上方內容不受影響）——但如果決定保留，
 > 請在 GATE / 下輪 round doc 裏明文記下「已接納 / 已處理」。
+
+---
+
+## 2026-12-25 狀態同步（append-only；上方為 2026-08/10 創建時刻記錄）
+
+- **現行 repo 路徑**：`/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/`
+  （上方「前置資料」舊路徑 `/home/wsl/Projects/IDCM/IDCM-v10.0/...` 已失效）
+- **現行節點檔**：`../cmb_cold_spot/data/a5_nodes.txt`（= `main_problems/p4_cmb_cold_spot/data/a5_nodes.txt`，md5 `2dcffb47…`）
+- **現行腳本**：`scripts/01..14` + `master_full_rerun.sh` + `master_resume_rerun.sh`
+  （上方「檔案結構」節的 `02_match_nodes.py`/`05_verify.py` 等係 08-16 起稿舊名，已改名/擴充 → 見 README 快速開始）
+- **現行 raw maps**：`main_problems/p14_global_routing_table/data/planck_pr3/{smica2,nilc,commander}.fits`（`data/README_input.md`）
+- **最新驗證（2026-12-25）**：07 12/12 · 12 37/37 · 14 108/108 · 01 重跑 md5 不變 · 02-13 重跑全 exit=0 → `AUDIT_VERIFY_20261225.md`
+- **審計／裁定**：`AUDIT_20260911.md` · `REGISTER_INBOUND_20261225.md` · `PATH_HYGIENE_HANDOFF_20261225.md`
+- **register**：incoming 6、待承接 0（closed, 2026-10-20 收案）
+- 本檔「啟動 prompt」內 `Cruz 2005 (astro-ph/0505341)` 係 08-16 起稿誤記 → 正確 `astro-ph/0405341`（01_problem_record 已註）
+- 問題入口：`problem_start.md`（2026-12-25 新立）

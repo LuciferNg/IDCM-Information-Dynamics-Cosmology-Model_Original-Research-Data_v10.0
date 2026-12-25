@@ -21,3 +21,10 @@ O2（SMICA 地圖/熱斑方法）→ O5 → O27（node47 前景）→ O28（gp10
 - 熱斑 F₆/F₇ 距離節點 8-9° — 唔喺節點上（誠實負面結果）
 - 驗證：07_verify 12/12 ✅ · 12_file_verify 37/37 ✅ · 14_audit_independent 108/108 ✅（2026-09-11）
 - 已知瑕疵（不影響結論）：03_match_nodes node 欄位為最遠節點索引（argmin-dots），距離正確
+
+## 2026-12-25 audit-verify 更新
+- 全鏈重驗：`07_verify` 12/12 · `12_file_verify` 37/37 · `14_audit_independent` 108/108 · `01_fetch_catalogs` 重跑 md5 不變 · 02-13 重跑鏈全 exit=0（`data/audit_rerun_20261225.log`、`data/audit_independent_20261225.log`）
+- 上游審計（a5_nodes 身份）：a5_nodes = RID 正典選圖；O5 零引用 δ3/軸/19.4682 ⟹ 結論不受影響（`REGISTER_INBOUND_20261225.md`）
+- 路徑衛生：raw maps 改讀 repo `RAW_DIR`（p14 路由表）；02 `BASE_DIR` 修復（`PATH_HYGIENE_HANDOFF_20261225.md`）
+- register：incoming 6、待承接 0
+- 詳見 `AUDIT_VERIFY_20261225.md`

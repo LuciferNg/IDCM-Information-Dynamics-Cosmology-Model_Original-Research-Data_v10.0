@@ -107,3 +107,19 @@ NN_results.md                  # 完整結果
 | SESSION_START「Cruz 2005 (astro-ph/0505341)」 | 錯 ID | astro-ph/0405341 | 正文已於 2026-08-17 標註此錯誤（0505341 = Saviane dwarf galaxy 論文） |
 
 
+## 附錄 C: Register 入站裁定指針（2026-12-25）
+
+> 2026-11-04/11-05 共 4 條 a5_nodes 上游審計入站（O1/edge-length、P4×2、O4）已裁定並回執；
+> 詳見 `REGISTER_INBOUND_20261225.md`。結論：O5 結論**不受影響** — 只用 60 點 RA/Dec 位置；
+> 零引用 δ3/5-fold 軸/19.4682；位置即 IDCM 正典 RID（=O137 chiral 60-orbit）；
+> 07_verify 12/12 PASS 重驗（2026-12-25）。`status --pid O5` 待承接 0。
+
+
+## 附錄 D: 2026-12-25 全鏈 audit-verify 指針（append-only）
+
+> 2026-12-25 本輪：01 重跑 md5 不變；07 **12/12**；12 **37/37**；14 **108/108**；02-13 重跑鏈全 exit=0
+> （`data/audit_rerun_20261225.log`、`data/audit_independent_20261225.log`）→ 詳見 `AUDIT_VERIFY_20261225.md`。
+> 上游 a5_nodes 審計裁定 → `REGISTER_INBOUND_20261225.md`（O5 零影響）；路徑衛生 → `PATH_HYGIENE_HANDOFF_20261225.md`。
+> 「檔案」節為 2026-08-17 創建時刻記錄（01-07）；現行腳本 01-14 + 2 master 見 README。
+
+

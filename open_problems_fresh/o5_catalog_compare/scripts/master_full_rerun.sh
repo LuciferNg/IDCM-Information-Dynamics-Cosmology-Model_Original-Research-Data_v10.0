@@ -43,7 +43,7 @@ SCRIPTS=(
 
 echo "==============================================================" | tee -a "$LOG"
 echo "O5 FULL RERUN START: $(date)" | tee -a "$LOG"
-echo "Cache 狀態: 所有 /tmp/smica2_smooth*.fits 已改名 .prefull" | tee -a "$LOG"
+echo "Cache 狀態: 全部 smooth cache 已改名 .prefull（cache 路徑 data/smooth_cache/）" | tee -a "$LOG"
 echo "==============================================================" | tee -a "$LOG"
 
 FAILED=0

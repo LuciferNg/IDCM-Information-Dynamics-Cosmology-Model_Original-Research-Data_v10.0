@@ -35,7 +35,9 @@ import json
 import os
 from collections import deque
 
-SMICA = '/tmp/smica2.fits'
+# path-hygiene 2026-12-25: 改讀 repo 內唯讀外部輸入（p14 全域路由表），原先 /tmp/smica2.fits（WSL 重啟即失）
+RAW_DIR = _IDCM_REPO + '/main_problems/p14_global_routing_table/data/planck_pr3'
+SMICA = RAW_DIR + '/smica2.fits'
 OUTDIR = _IDCM_REPO + '/open_problems_fresh/o5_catalog_compare/data'
 os.makedirs(OUTDIR, exist_ok=True)
 
@@ -52,7 +54,8 @@ print("=" * 66)
 
 # 1. Smooth map at 5.0° (cache per-scale to avoid re-smoothing)
 # NOTE: use '.1f' naming (5.0) to match scripts 05/06/08 cache keys
-CACHE5 = os.path.join(BASE_DIR, 'smica2_smooth5.0.fits')
+# path-hygiene 2026-12-25: BASE_DIR 未定義（12-05 path-fix 遺留 NameError）→ 用 OUTDIR/smooth_cache
+CACHE5 = os.path.join(OUTDIR, 'smooth_cache', 'smica2_smooth5.0.fits')
 if os.path.exists(CACHE5):
     print(f"Using cached 5.0°-smoothed map")
     m_s = hp.read_map(CACHE5, field=0)

@@ -5,9 +5,9 @@ O5 follow-up: node 9 CROSS-MAP verification (SMICA × NILC × Commander)
 Node 9 (Gal 214.92,-31.16) is the 2nd/3rd coldest node at ALL scales.
 Before declaring it a real structure, verify across independent
 component-separation maps (O2 §12 pattern):
-  - SMICA: /tmp/smica2.fits (RING)
-  - NILC:  /tmp/nilc.fits (NESTED → reorder!)
-  - Commander: /tmp/commander.fits (NESTED → reorder!)
+  - SMICA: RAW_DIR/smica2.fits (RING)  [RAW_DIR = repo main_problems/p14_global_routing_table/data/planck_pr3]
+  - NILC:  RAW_DIR/nilc.fits (NESTED → reorder!)
+  - Commander: RAW_DIR/commander.fits (NESTED → reorder!)
 
 Success criteria (<1% across methods = 🟢🟢 confirmed).
 """
@@ -41,9 +41,9 @@ FWHM = 3.0
 sig = np.radians(FWHM) / (2 * np.sqrt(2 * np.log(2)))
 
 maps = {
-    'SMICA': ('/tmp/smica2.fits', False),
-    'NILC': ('/tmp/nilc.fits', True),        # NESTED
-    'Commander': ('/tmp/commander.fits', True),  # NESTED
+    'SMICA': (_IDCM_REPO + '/main_problems/p14_global_routing_table/data/planck_pr3/smica2.fits', False),
+    'NILC': (_IDCM_REPO + '/main_problems/p14_global_routing_table/data/planck_pr3/nilc.fits', True),        # NESTED
+    'Commander': (_IDCM_REPO + '/main_problems/p14_global_routing_table/data/planck_pr3/commander.fits', True),  # NESTED
 }
 
 print("=" * 66)
