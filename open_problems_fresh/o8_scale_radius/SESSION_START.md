@@ -98,3 +98,17 @@
 > ⚠️ 依據 `idcm-closeout` §8.1：跨 O 問題**只登記移交，唔准就地修**。本節由**外部審計**寫入，
 > 本 O 之 session **有權刪去或改寫本節**（上方內容不受影響）——但如果決定保留，
 > 請在 GATE / 下輪 round doc 裏明文記下「已接納 / 已處理」。
+
+---
+
+## ✓ 審計節處理狀況（2026-12-26，append-only）
+
+> 回應上方 2026-10-02 全樹路徑衛生審計節。**已接納 / 已處理**。上方原文一字不改。
+
+- **ghost 路徑已修（23/23 call sites）** — 2026-12-05 path-fix（git `13de03d5`「路徑腐壞修復：ghost 硬路徑 → __file__ 相對 repo root（195 檔）」）：10 個 scripts 全有 `_IDCM_REPO` prelude；`search_files` 掃 `/home/wsl/Projects/IDCM/IDCM-v10.0` 於 `scripts/` + `data/` = **0 命中**；目標 `main_problems/p4_cmb_cold_spot/data/a5_nodes.txt` 存在。
+- **本輪補修**：本 session 新增之 `scripts/DOC_AUDIT.py`（原用絕對 repo 路徑）補 `_IDCM_REPO` prelude（備份 `backup_pre_pathfix_20261226/scripts/DOC_AUDIT.py.bak`）→ 重跑 **60/60 PASS**（新 log `data/DOC_AUDIT_rerun_20261226.txt`，舊 log 未覆蓋）。
+- **判據更正（★2026-12-26）**：repo sync 令全部 `.md` mtime 統一（10-15 23:34）⟹ DOC_AUDIT 之時序檢查由 mtime 改為**內容判據**（SESSION_START 無 4.1526/HWHM/去平滑；01_problem_record / 02_results 標 2026-08-19）。
+- 本節無回執要求 ⟹ 不發 register `handoff`；已落一條 `register note --pid O8` 作 **GHOST HANDOFF 補賬**。
+- 完整逐項表：`HANDOFF_ghost_path_20261226.md`
+
+*（本節為 append-only 追加；2026-10-02 審計節原文未改）*

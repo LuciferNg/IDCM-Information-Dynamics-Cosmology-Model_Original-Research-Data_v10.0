@@ -122,6 +122,19 @@ a/2π = 4.1526° → 偏差 0.34% (0.04σ) ✅
 
 節點 47 (O5 發現, -123.4 μK): 12° 內溫度單調上升但唔返零 (-46 μK @ 11°) — **大尺度結構, 唔係孤立凹陷**。呢個證實: 只有冷斑 (節點 0) 有清晰單極凹陷, 其他節點嘅「影響半徑」要透過溫度場建模先能量度。
 
+**記錄於 data 之中間量 (2026-12-26 補入文檔):**
+
+| 來源 | 量 | 值 |
+|:---|:---|:---|
+| scripts/02 | 60 節點平均 mean\|T\| 中心 | 32.69 μK |
+| scripts/02 | 30° 基準 | 9.52 μK |
+| scripts/02 | 半峰半徑 (coarse, mean\|T\|) | median 4.25° |
+| scripts/07 | 全部節點 |T−bg| 半峰半徑 | median 0.942°, mean 1.382°, std 1.224° |
+| scripts/07 | 冷斑 (節點 0) / 節點 47 | 3.949° / 1.029° |
+| scripts/03 | 60 節點平均半峰 (假結果) | median 10.308° (方法坑) |
+
+→ 60 節點全體 median 0.94° ≪ 4.15°: 反映「大部分節點冇單極信號」，唔係影響半徑 = 0.94°。
+
 ### 4. 星系團真空交叉 (crystal_stress 數據)
 
 | 目錄 | 真空半徑 | vs a/2π |
@@ -158,7 +171,7 @@ a/2π = 4.1526° → 偏差 0.34% (0.04σ) ✅
 
 ---
 
-## 雙重驗證 (scripts/99, 7/7 PASS + scripts/FINAL_AUDIT, 23/23 PASS)
+## 雙重驗證 (scripts/99, 7/7 PASS + scripts/FINAL_AUDIT, 23/23 PASS + scripts/DOC_AUDIT, 60/60 PASS + scripts/AUDIT_VERIFY_20261226, 16/16 PASS)
 
 ### 第 2 重: scripts/99_double_verification.py (7/7)
 
@@ -188,6 +201,17 @@ a/2π = 4.1526° → 偏差 0.34% (0.04σ) ✅
 | T18 | 26.09/4.17 = 6.2569 vs 2π (-0.42%) | ✅ |
 | T19 | 26.09×44 = 1148 vs 360π = 1131 (1.5%) | ✅ |
 | T20 | 正確擬合誤差 ±0.06° (doc ±0.33 係保守) | ✅ |
+
+### 第 4 重: scripts/DOC_AUDIT.py (60/60, 2026-12-26 更新後)
+
+文檔完整性 + 數值獨立核對：由原始輸入 (a5_nodes.txt + SMICA cache) 重算每個文檔聲稱數值
+（邊長/比例/10 尺度 profile/去平滑/Gaussian/真空/ℓ/26.09×44）+ 歷史時序/污染檢查。
+> ★2026-12-26: 首次 46/46 → 加內容判據 (mtime 被 repo sync 統一，不作判據) 後 **60/60**。log: `data/DOC_AUDIT_rerun_20261226.txt`
+
+### 第 5 重: scripts/AUDIT_VERIFY_20261226.py (16/16, audit-verify)
+
+結構完整性 — A1 scripts 清單、A2 檔案清單覆蓋、A3 data 產物、A4 斷鏈 0、A5 四件套狀態、
+A6 stale 數字同步 (46/46→60/60)、A7 殘留/開放問題、A8 幽靈交接已處理。log: `data/audit_verify_20261226.txt`
 
 ---
 
@@ -220,6 +244,8 @@ scripts/07_all_node_profiles.py       # 全部節點影響半徑
 scripts/08_plot_results.py            # 結果圖
 scripts/99_double_verification.py     # 雙重驗證 (7/7 PASS)
 scripts/FINAL_AUDIT.py                # 最終核對 (23/23 PASS, 由 doc 出發)
+scripts/DOC_AUDIT.py                  # 文檔完整性 + 數值核對 (60/60 PASS)
+scripts/AUDIT_VERIFY_20261226.py      # 第 5 重審計 audit-verify (16/16 PASS)
 data/geometry_scale.txt
 data/radial_profiles.npy, half_radii.npy
 data/scale_verification.txt
@@ -229,7 +255,13 @@ data/closure_chain.txt
 data/all_node_radii.npy
 data/verification_result.txt
 data/final_audit.txt                  # 最終核對結果 (23/23)
+data/doc_audit.txt                    # 文檔核對結果 (60/60, 12-26 重跑)
+data/DOC_AUDIT_rerun_20261226.txt     # DOC_AUDIT 重跑 log (2026-12-26)
+data/audit_verify_20261226.txt        # 第 5 重 audit-verify log
+data/l1_rerun_20261226_summary.txt    # L1 重跑 12 支 exit 0 (04 retry 900s)
 data/o8_scale_closure.png             # 閉合圖
+AUDIT_VERIFY_20261226.md              # 第 5 重審計報告 (2026-12-26)
+HANDOFF_ghost_path_20261226.md        # 幽靈交接處理記錄 (SESSION_START 審計節 已接納/已處理)
 ```
 
 ---

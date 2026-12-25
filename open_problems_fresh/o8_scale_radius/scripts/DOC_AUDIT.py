@@ -15,12 +15,23 @@ import os
 from astropy.coordinates import SkyCoord
 import astropy.units as u
 
+# ── path-fix 2026-12-26: repo root from __file__ (replaces absolute repo path) ──
+import os as _os
+_IDCM_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not (_os.path.isdir(_os.path.join(_IDCM_REPO, 'open_problems_fresh'))
+           and _os.path.isdir(_os.path.join(_IDCM_REPO, 'main_problems'))):
+    _up = _os.path.dirname(_IDCM_REPO)
+    if _up == _IDCM_REPO:
+        break
+    _IDCM_REPO = _up
+# ────────────────────────────────────────────────────────────────────────────
+
 phi = (1 + 5**0.5) / 2
 eps = (1/phi)/4
 
-BASE = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o8_scale_radius"
-NODES = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/main_problems/p4_cmb_cold_spot/data/a5_nodes.txt"
-CACHE = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o5_catalog_compare/data/smooth_cache"
+BASE = _os.path.join(_IDCM_REPO, "open_problems_fresh", "o8_scale_radius")
+NODES = _os.path.join(_IDCM_REPO, "main_problems", "p4_cmb_cold_spot", "data", "a5_nodes.txt")
+CACHE = _os.path.join(_IDCM_REPO, "open_problems_fresh", "o5_catalog_compare", "data", "smooth_cache")
 
 print("="*72)
 print("O8 文檔完整性 + 數值獨立核對 (DOC_AUDIT)")
@@ -43,23 +54,38 @@ for d in docs:
     p = os.path.join(BASE, d)
     check(f"存在: {d}", os.path.exists(p))
 
-# 時序: SESSION_START (08-16) < 其他 (08-19)
+# 時序: 內容判據 (mtime 因 repo sync/checkout 被統一 → 不可作判據)
+# 【★2026-12-26 更正】原版用 mtime 比較 (ts[SESSION_START] < ts[02_results]),
+# 但 repo 同步令全部 .md mtime 統一 (all = 10-15 23:34, 實測), 判據失效。
+# 改用內容判據: SESSION_START 必冇 O8 閉合結果; 01_problem_record/02_results 必有閉合聲明。
 import datetime
 ts = {}
 for d in docs:
-    p = os.path.join(BASE, d)
-    ts[d] = datetime.datetime.fromtimestamp(os.path.getmtime(p))
-check("SESSION_START 最早", ts["SESSION_START.md"] < ts["01_problem_record.md"] and ts["SESSION_START.md"] < ts["02_results.md"],
-      f"({ts['SESSION_START.md']:%m-%d %H:%M} < {ts['02_results.md']:%m-%d %H:%M})")
-check("01_problem_record 唔早過 02_results", ts["01_problem_record.md"] >= ts["02_results.md"],
-      f"({ts['01_problem_record.md']:%H:%M} >= {ts['02_results.md']:%H:%M})")
+    ts[d] = datetime.datetime.fromtimestamp(os.path.getmtime(os.path.join(BASE, d)))
+ss_txt = open(os.path.join(BASE, "SESSION_START.md")).read()
+# ★2026-12-26 第二更正 (自引假 FAIL): SESSION_START 於 12-26 append 了「審計節處理狀況」段,
+# 該段引述「4.1526/HWHM/去平滑」字樣 ⟹ 全文掃描命中自己嘅引述。改為只驗【原始快照部分】
+# (append 段之前), append 段本身係允許內容 (append-only 公約)。
+ss_orig = ss_txt.split("## ✓ 審計節處理狀況")[0]
+has_append = "## ✓ 審計節處理狀況" in ss_txt
+rec_txt = open(os.path.join(BASE, "01_problem_record.md")).read()
+res_txt = open(os.path.join(BASE, "02_results.md")).read()
+check("SESSION_START 原始段無 O8 閉合結果 (無 4.1526/HWHM/去平滑)",
+      "4.1526" not in ss_orig and "HWHM" not in ss_orig and "去平滑" not in ss_orig,
+      f"(內容判據只掃 append 前原始段; append 段存在={has_append})")
+check("01_problem_record 內容含閉合聲明 (2026-08-19 + 4.1526)",
+      "2026-08-19" in rec_txt and "4.1526" in rec_txt)
+check("02_results 內容含日期 2026-08-19 + 4.1526",
+      "2026-08-19" in res_txt and "4.1526" in res_txt)
+print(f"  ⚠ mtime 事實 (非判據): SESSION_START={ts['SESSION_START.md']:%m-%d %H:%M}, "
+      f"01_rec={ts['01_problem_record.md']:%m-%d %H:%M}, 02_res={ts['02_results.md']:%m-%d %H:%M}")
 
-# 污染檢查: SESSION_START 應該保持 08-16 內容 (冇 O8 閉合結果)
+# 污染檢查: SESSION_START 原始快照段 應該保持 08-16 內容 (冇 O8 閉合結果)
 # 注意: SESSION_START 原本就有「已閉合, o1_edge_length」(指 o1 前置, 唔係 O8)
-# 所以只檢查 O8 專屬閉合詞 (a/2π 值 + HWHM + 去平滑)
-ss = open(os.path.join(BASE, "SESSION_START.md")).read()
-check("SESSION_START 冇 O8 閉合結果污染", "4.1526" not in ss and "HWHM" not in ss and "去平滑" not in ss,
-      "(保持啟動文件原始狀態; 原有 o1 前置「已閉合」唔算污染)")
+# 所以只檢查 O8 專屬閉合詞 (a/2π 值 + HWHM + 去平滑); 只掃 append 前原始段 (★2026-12-26)
+check("SESSION_START 原始段冇 O8 閉合結果污染",
+      "4.1526" not in ss_orig and "HWHM" not in ss_orig and "去平滑" not in ss_orig,
+      "(保持啟動文件原始狀態; append 段為允許內容)")
 
 # ===== 1. 節點幾何 =====
 print("\n[1] 節點幾何 (01_problem_record + 02_results §1)")

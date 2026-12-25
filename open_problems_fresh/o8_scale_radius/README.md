@@ -13,13 +13,20 @@
 | 星系團真空 | 4.5-5.0° (1.08-1.20×) |
 | ℓ = 180/r | 43.3 ≈ 44 = 2N_d |
 
+**驗證 (五重)**: 7/7 (99) + 23/23 (FINAL_AUDIT) + 60/60 (DOC_AUDIT) + 16/16 (AUDIT_VERIFY 12-26)
+
 ## 檔案
 
-- `01_problem_record.md` — 問題 + 狀態
+- `01_problem_record.md` — 問題 + 狀態 (+ 推導時序索引)
 - `02_results.md` — 完整閉合記錄
-- `SESSION_START.md` — 啟動文件
+- `SESSION_START.md` — 啟動文件 (含 2026-10-02 審計節 已處理註)
+- `final_result.md` — 極簡結論 (RESULT_TEMPLATE)
 - `scripts/01-08` — 分析腳本
 - `scripts/99_double_verification.py` — 雙重驗證 (7/7 PASS)
+- `scripts/FINAL_AUDIT.py` — 最終核對 (23/23 PASS)
+- `scripts/DOC_AUDIT.py` — 文檔完整性核對 (60/60 PASS)
+- `scripts/AUDIT_VERIFY_20261226.py` — 第 5 重 audit-verify (16/16 PASS)
+- `HANDOFF_ghost_path_20261226.md` — 幽靈交接處理記錄
 - `data/o8_scale_closure.png` — 閉合圖
 
 ## 關鍵圖

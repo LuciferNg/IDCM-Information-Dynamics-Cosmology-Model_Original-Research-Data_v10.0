@@ -65,7 +65,8 @@ a = 26.0913° (o1 群論閉合)
 | 9 | 16:40 | 冷斑 profile 修正 | `scripts/04` (修寫檔 bug), `data/coldspot_profile.txt` | 10 尺度完整數據 |
 | 10 | 16:54 | 最終核對 (第 3 重) | `scripts/FINAL_AUDIT.py`, `data/final_audit.txt` | **23/23 PASS** (由 02_results.md 逐數字重算) |
 | 11 | 17:03 | 文檔更新 | `01_problem_record.md`, `02_results.md`, `README.md` | 閉合記錄 + 方法學教訓寫入 |
-| 12 | — | 文檔完整性核對 (第 4 重) | `scripts/DOC_AUDIT.py`, `data/doc_audit.txt` | **46/46 PASS** (含歷史時序 + 污染檢查) |
+| 12 | — | 文檔完整性核對 (第 4 重) | `scripts/DOC_AUDIT.py`, `data/doc_audit.txt` | **46/46 PASS** (當時值; 2026-12-26 更新後 60/60) |
+| 13 | 2026-12-26 | audit-verify 第 5 重 (四件套同步/斷鏈/stale) | `scripts/AUDIT_VERIFY_20261226.py`, `data/audit_verify_20261226.txt` | **16/16 PASS**; 修 5 漂移 (02_results 補 DOC_AUDIT 條目 + 46/46→60/60 三處) |
 
 **時序完整性:** SESSION_START.md (08-16 21:27, 原始啟動) → 推導 (08-19 16:13-16:54) → 文檔更新 (17:03)。無回溯污染: SESSION_START 保持原始內容, 未被 O8 結果改寫。
 
@@ -75,7 +76,9 @@ a = 26.0913° (o1 群論閉合)
 
 `scripts/99_double_verification.py` → **7/7 PASS** 🟢
 `scripts/FINAL_AUDIT.py` → **23/23 PASS** 🟢 (第 3 重獨立核對, 由 02_results.md 出發)
-`scripts/DOC_AUDIT.py` → **46/46 PASS** 🟢 (第 4 重文檔完整性, 含時序/污染檢查)
+`scripts/DOC_AUDIT.py` → **60/60 PASS** 🟢 (第 4 重文檔完整性; ★2026-12-26 由 46/46 升至 60/60 — 內容判據取代 mtime 判據)
+`scripts/AUDIT_VERIFY_20261226.py` → **16/16 PASS** 🟢 (第 5 重 audit-verify: 清單/斷鏈/四件套/stale)
+★2026-12-26 第二更正: DOC_AUDIT 之 SESSION_START 污染檢查改為只掃 append 前原始快照段 (append 段引述 4.1526/HWHM 造成自引假 FAIL) → 重跑 60/60 PASS。
 
 ## 相關檔案
 
@@ -84,7 +87,10 @@ a = 26.0913° (o1 群論閉合)
 scripts/01-08                    # 分析 + 圖
 scripts/99_double_verification.py # 雙重驗證 7/7
 scripts/FINAL_AUDIT.py           # 最終核對 23/23
-scripts/DOC_AUDIT.py             # 文檔完整性核對 46/46
+scripts/DOC_AUDIT.py             # 文檔完整性核對 60/60
+scripts/AUDIT_VERIFY_20261226.py # 第 5 重 audit-verify 16/16
+data/audit_verify_20261226.txt   # 第 5 重 log
+HANDOFF_ghost_path_20261226.md   # 幽靈交接處理記錄
 data/                            # 全部結果 + o8_scale_closure.png
 data/final_audit.txt             # 最終核對結果
 data/doc_audit.txt               # 文檔核對結果
