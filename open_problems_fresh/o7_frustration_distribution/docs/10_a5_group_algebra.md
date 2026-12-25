@@ -68,3 +68,11 @@ O171 scripts/02 已證 A₅ 自由作用於 60 頂點 (χ_60 = (60,0,0,0,0), 正
 
 - scripts/23_a5_group_algebra_labels.py (8/10, 獨立重建 A₅ — 唔 import O171)
 - docs/10 (本檔)
+
+---
+
+## 7. 後續 (2026-12-25, docs/15)
+
+「群代數 → 位元寫入 未直接閉合」→ **第一步行咗**: 位元群代數型 (seam
+path product class) = {3A:8, 5A:10, 2A:2} **30/30 家族不變**; L2→5A, L3→2A
+(`scripts/30_seam_group_type.py` 3/3)。**寫入動力學仍未閉** (只 label 已立)。

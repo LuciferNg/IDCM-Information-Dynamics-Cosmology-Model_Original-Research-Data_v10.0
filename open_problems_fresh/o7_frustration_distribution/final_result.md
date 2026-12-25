@@ -3,7 +3,7 @@
 ## 狀態: 🟢 已閉合 (Task 1-5 + 開放 A/B/C/D/E 全數跟進; A/D 統計顯著性 🟡 邊緣)
 
 ## 結論
-32 條阻挫邊（16 冷-冷 + 16 熱-熱）完全由奇面數結構決定：20Δ-□ + 12⬠-□ = 20Δ + 12⬠（奇面），形成 20 條局部縫合線（冇 global seam），每條縫合線 = 1 個獨立拓撲位元（衝突圖 0 邊 → 2^20）；端點 isotropy R_len=0.0029（82× 比隨機均勻）係唯一飽和著色嘅 signature。2026-09-11 完整審計由零重算 133/133 PASS，文檔零錯誤。
+32 條阻挫邊（16 冷-冷 + 16 熱-熱）完全由奇面數結構決定：20Δ-□ + 12⬠-□ = 20Δ + 12⬠（奇面），形成 20 條局部縫合線（冇 global seam），每條縫合線 = 1 個獨立拓撲位元（衝突圖 0 邊 → 2^20）；端點 isotropy R_len=0.0029（82× 比隨機均勻）係飽和著色嘅 signature（⚠️ 2026-09-19 O159 否證「唯一性」: 30 族飽和著色, 見 01_problem_record 下游更正節）。2026-09-11 完整審計由零重算 133/133 PASS，文檔零錯誤。
 
 ## 關鍵公式
 - 阻挫飽和: 32 = 20Δ + 12⬠ = 奇面數; 阻挫邊 = 16 冷-冷 + 16 熱-熱 = 20 Δ-□ + 12 ⬠-□ (χ²=2.0, p=0.157)
@@ -54,7 +54,7 @@ cmb_cold_spot (08-15 數據基礎: a5_nodes/anchored_coloring/frustration_edges)
 - **k↔m 一一映射**: ℓ3 嘅 7 個 m 全被 k=9..15 覆蓋 (k13↔m+3, |c|≥0.649, 7/7 bijection)
 - **88 中點 line graph 唔係鏈**: 度 3-6、譜同鏈譜僅 11/88 共有 — 排除天真「88 中點=88-site 鏈」,
   O162 R6 理想屏無實幾何佐證 (docs/04 佐證)
-- 主導模 k=13 (λφ²) 身份 = ℓ3 ρ₃' 子空間嘅 m=+3 方向
+- 主導模 k=13 (λφ²) 身份 = ℓ3 ρ₃' 子空間（⚠️ 2026-12-25: m=+3 標籤基依賴 — 只可讀作 φ² 家族; 見 docs/09 §5）
 - 檢定: `scripts/22_kl_mapping_details_and_88_embedding.py`; 報告: `docs/09_kl_mapping_details.md`
 
 ## A₅ 群代數標籤 (2026-10-11, script 23, 8/10)
@@ -87,6 +87,32 @@ cmb_cold_spot (08-15 數據基礎: a5_nodes/anchored_coloring/frustration_edges)
 - docs/01 (08-19) mtime 不變; 跨 O 零污染 (o171/o182 M 全部 09 月舊修改)
 - register: 3 個 handoff (O220/O143/O162) 全註冊; O246 incoming 屬設計限制
 - 檢定: `scripts/26_session_audit.py`; 報告: `docs/13_session_audit.md`
+
+## 入站 handoff 裁定 (2026-12-25, docs/14)
+- 11 條入站全清 (待承接 8→0): 5 handoff + 2 receipt 回覆
+- O203 OB7 兩問: ① Z₂-奇耦合 = response 型, 需觀察者源 ② per-mode 歸一化屬約定
+- O2 裁決: 相滑 π = (b) 場符號反相 (G1) → 場節點圖像成立
+- O143 回覆: m=+3 標籤基依賴 (改讀作 φ² 家族); docs/09 §5 更正
+- a5_nodes 議題 (O1/P4/O4): P4 已更正, O4 已撤回 → O7 零重評
+- P18: θ_i=CMB 輸入 → C4 維持結構性不可達
+- 報告: `docs/14_inbound_handoff_adjudication_20261225.md`
+
+## 全鏈 audit-verify (2026-12-25, scripts 27+28 補回)
+- 99 47/47 · 99b 89/89 · 99c 32/32 · 99d 133/133 · 26 27/27 · 27 10/10 · 28 24/24
+- 補回 /tmp 偵察 (explore_theta2/3 已清) → `scripts/27_theta_explore_audit.py` (10/10)
+- 文檔漂移審計 `scripts/28_doc_drift_audit.py` 24/24: docs 15 份 / scripts 34 支全齊; 關鍵數字齊; 四件套一致
+- 更正: m=+3 標籤下游註記 (docs/08, final_result);「唯一飽和」註記 (README, final_result); half-site frac 0.274→0.2271 (docs/04 §7, 結論不變)
+- register 待承接 0 (13 條入站全清); 新增 O2 回覆 + O1 回執 (均毋須回)
+
+## 殘留攻堅 R1/R2 (2026-12-25, scripts 29+30)
+- **R1 閉**: 面型混合 10 單型 + 10 混合 = **單型 ⇔ 長度1 (iff 30/30)**; 長度分佈 10×1+8×2+2×3 家族不變 (30/30)
+- **R2 部分**: 位元群代數型 (seam path product class) = {3A:8, 5A:10, 2A:2} 30/30 不變; L2→5A, L3→2A
+- 檢定: `scripts/29_seam_type_mechanism.py` (6/6), `scripts/30_seam_group_type.py` (3/3); 報告: `docs/15_residual_seam_types_20261225.md`
+
+## 動力學閉合研究 (2026-12-25, script 31, 18/18)
+- **已定**: 相位滑移 π = 88 步 = T_ring/2 → γ = 2/T_ring = ω_ring/π = Γ/22; 整週期計數 {2,44,176}; 生成元 L=γΣ(X_s−1) 譜 −2γk (deg C(20,k)); τ_corr=T_ring/4=21.16 Gyr
+- **三障礙**: B1 絕對刻度 no-go (dof=1 錨) · B2 addressing (單鐘→2 態; 群角→8 態 ≪ 2^20) · B3 protection (ΔE/kT=9.85e−5, E_J/kT=4.5e−5 亞熱 → kT/ħ=3.57e11 s⁻¹)
+- **判定**: 🟡 未閉 — 受阻 = addressing + protection (同 O220 docs/19 三瓶頸), 非率問題; 報告: `docs/16_dynamics_closure_study_20261225.md`
 
 ## 審計 (2026-09-11)
 - `scripts/99d_audit_independent.py` 由零重算 (唔 import 原 scripts): **133/133 PASS**，docs/01 + 01_problem_record + README 全部公式/數值重現，零修正

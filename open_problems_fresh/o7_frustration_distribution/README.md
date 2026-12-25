@@ -17,7 +17,7 @@
 | 5. 物理意義 | 20 條局部縫合線 (最長 78.3°), 冇 global seam | ✅ |
 | A. 溫度梯度 | 端點 > connector, 排列 p=0.024 + CI 唔含 0 | ✅ |
 | B. 拓撲位元 | 20 縫合線翻轉 0 衝突 → 2^20 結構保證 | ✅ |
-| C. 端點 isotropy | R_len=0.0029, 唯一飽和著色嘅 signature | ✅ |
+| C. 端點 isotropy | R_len=0.0029, 飽和著色嘅 signature (⚠️ 2026-09-19 O159 否證「唯一性」: 30 族飽和著色; 見 01_problem_record 下游更正) | ✅ |
 | D. 溫度模式 | Δ⬠ ΔT=69.7 vs Δ ΔT=27.4 μK (MW p=0.0085) | ✅ |
 | E. O5 交叉 | 縫合線唔沿住目錄邊界 (負結果, 銀河面剔除後 p=0.75) | ✅ |
 
@@ -36,6 +36,9 @@
 - `docs/11_face_level_frustration.md` — 2026-10-11 ★面級阻挫定理 (每奇面1邊, 32=20+12)
 - `docs/12_saturated_coloring_family.md` — 2026-10-11 ★面級定理 30/30 家族通用 (結構閉合)
 - `docs/13_session_audit.md` — 2026-10-11 Session Audit 27/27 (全鏈驗證)
+- `docs/14_inbound_handoff_adjudication_20261225.md` — 2026-12-25 入站 handoff 裁定 (11 條全清)
+- `docs/15_residual_seam_types_20261225.md` — 2026-12-25 殘留: 單型機制 (R1) + 位元群代數型 (R2)
+- `docs/16_dynamics_closure_study_20261225.md` — 2026-12-25 動力學閉合研究 (生成元候選 + 三障礙)
 - `scripts/99d_audit_independent.py` — 由零重算審計 (133 項)
 - `scripts/16_natural_write_mechanism.py` — 天然寫入機制 (翻轉=U₈₈ π 相位橋 + 負結果 ×2)
 - `scripts/17_theta_sky_spectrum.py` — θ_i 場 sky 譜 (ℓ=3 主導) + O7 圖譜投影 (k=13 φ²)
@@ -48,6 +51,11 @@
 - `scripts/24_seam_type_cross.py` — 面級阻挫定理 (每奇面1邊, 6/6)
 - `scripts/25_saturated_coloring_family_test.py` — 30 家族通用性 (7/7)
 - `scripts/26_session_audit.py` — Session Audit (27/27)
+- `scripts/27_theta_explore_audit.py` — θ_i 偵察重驗 (補回 /tmp explore; 10/10)
+- `scripts/28_doc_drift_audit.py` — 文檔漂移/斷鏈審計 (24/24)
+- `scripts/29_seam_type_mechanism.py` — 縫合線單型機制 (6/6)
+- `scripts/30_seam_group_type.py` — 位元群代數型 (3/3)
+- `scripts/31_dynamics_closure_study.py` — 動力學閉合研究 (18/18)
 - `scripts/01_edge_type_correlation.py` — 邊類型關聯
 - `scripts/02_cold_hot_symmetry.py` — 冷熱對稱
 - `scripts/03_spatial_clustering.py` — 空間聚類 + 隨機對照
@@ -92,5 +100,5 @@
 | `01_problem_record.md` | 標準檔 | — |
 | `SESSION_START.md` | 標準檔 | — |
 | `final_result.md` | 標準檔 | — |
-| `docs/` | 13 份推導記錄 | — |
-| `scripts/` | 30 個腳本 | — |
+| `docs/` | 16 份推導記錄 | — |
+| `scripts/` | 35 個腳本 | — |

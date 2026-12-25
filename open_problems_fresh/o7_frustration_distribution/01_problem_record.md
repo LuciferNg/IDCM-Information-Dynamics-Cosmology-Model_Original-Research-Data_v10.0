@@ -1,6 +1,6 @@
 # O7: 阻挫邊 16/16 冷-冷/熱-熱分佈規律
 
-## 狀態: ✅ 已完成 (2026-08-19) + 5 開放問題全數跟進 (A/B/C/D/E) + 2026-09-11 完整審計 (99d 133/133 PASS) + 2026-10-11 天然寫入機制 (16, 15/15 PASS)
+## 狀態: ✅ 已完成 (2026-08-19) + 5 開放問題全數跟進 (A/B/C/D/E) + 2026-09-11 完整審計 (99d 133/133 PASS) + 2026-10-11 天然寫入機制 (16, 15/15 PASS) + 2026-12-25 全鏈 audit-verify (27+28 補回)
 
 ## 問題陳述
 
@@ -98,7 +98,10 @@ o7_frustration_distribution/
 │   ├── 10_a5_group_algebra.md         (2026-10-11 ★面邊長=群元素階定理 120/120 + 88鏈負結果)
 │   ├── 11_face_level_frustration.md   (2026-10-11 ★面級阻挫定理: 每奇面1邊 20×1+12×1)
 │   ├── 12_saturated_coloring_family.md (2026-10-11 ★面級定理 30/30 家族通用 — 結構閉合)
-│   └── 13_session_audit.md            (2026-10-11 Session Audit 27/27 — 全鏈驗證)
+│   ├── 13_session_audit.md            (2026-10-11 Session Audit 27/27 — 全鏈驗證)
+│   ├── 14_inbound_handoff_adjudication_20261225.md (2026-12-25 入站 handoff 裁定 — 11 條全清)
+│   ├── 15_residual_seam_types_20261225.md (2026-12-25 殘留 R1/R2: 單型機制 + 位元群代數型)
+│   └── 16_dynamics_closure_study_20261225.md (2026-12-25 動力學閉合研究: 生成元候選 + 三障礙)
 └── scripts/
     ├── 01_edge_type_correlation.py
     ├── 02_cold_hot_symmetry.py
@@ -126,6 +129,11 @@ o7_frustration_distribution/
     ├── 24_seam_type_cross.py       (2026-10-11: 面級阻挫定理, 6/6 ✅)
     ├── 25_saturated_coloring_family_test.py (2026-10-11: 30家族通用 7/7 ✅)
     ├── 26_session_audit.py        (2026-10-11: Session Audit 27/27 ✅)
+    ├── 27_theta_explore_audit.py  (2026-12-25: θ_i 偵察重驗 10/10 ✅)
+    ├── 28_doc_drift_audit.py      (2026-12-25: 文檔漂移審計 24/24 ✅)
+    ├── 29_seam_type_mechanism.py  (2026-12-25: R1 單型機制 6/6 ✅)
+    ├── 30_seam_group_type.py      (2026-12-25: R2 位元群代數型 3/3 ✅)
+    ├── 31_dynamics_closure_study.py (2026-12-25: 動力學閉合研究 18/18 ✅)
     └── 99_verification.py  (47/47 ✅)
     └── 99d_audit_independent.py  (133/133 ✅, 2026-09-11)
 ```
@@ -148,6 +156,8 @@ o7_frustration_distribution/
 | F2 | script 04 自查 `odd_frust//2` 錯除 2 (實值 32 正確) | check bug | 記錄, 唔改原 script |
 | F3 | script 01 總結 print Δ-□=0; script 07 兩行都印 bandpass | display bug | 記錄, 唔改原 script |
 | F4 | 主 README 缺 O7 條目行 | 條目外 gap | 記為待辦 (本輪唔改條目外檔案) |
+
+> 2026-12-25 註: F4 已解決 — root README (IDCM-v10.0) L284 已有 O7 條目行; 舊式 append handoff 檢查見 docs/14 §5 (無未處理項)。
 
 ## 推導時序索引
 
@@ -193,6 +203,10 @@ o7_frustration_distribution/
 || 2026-10-11 | **★面級阻挫定理 (24: 6/6)**: 每個非正方形面剛好 1 條阻挫邊 — △{1:20}、⬠{1:12}、□{0:30}; 32 阻挫邊 = #{奇面} = 20+12; 20 縫合線(位元) ↔ 20△面 bijection; 單型縫合線 10/20 記錄 | 24 + docs/11 | ✅ |
 || 2026-10-11 | **★面級定理 30/30 家族通用 (25: 7/7)**: 30 飽和著色家族全部不變 — 每奇面1邊 30/30、3A/5A=20/12 30/30、縫合線(20,10) 30/30、縫合線↔△ bijection 30/30; 阻挫分佈結構層閉合 (幾何/代數到底) | 25 + docs/12 | ✅ |
 || 2026-10-11 | **Session Audit (26: 27/27)**: scripts 16-25 重跑 PASS 數同文檔全一致; docs 03-12 引用 10/10; 撤回鏈完整 (06 標注/07 0/3); docs/01 mtime 不變; 跨 O 零污染 (o171/o182 M 全為 9 月舊修改); 3 個 handoff 全註冊 | 26 + docs/13 | ✅ |
+|| 2026-12-25 | **入站 handoff 裁定 (11 條全清, 待承接 8→0)**: O246 已撤回回執; a5_nodes 議題 (O1/P4/O4) 已隨 P4 更正/O4 撤回 — O7 結論零重評; O203 OB7 兩問 → ① response 需觀察者源 ② per-mode 屬約定; O2 裁決 (b) 場符號反相; P18 C4 維持不可達; O143 m=+3 標籤更正 (家族層面 ✅) | docs/14 + docs/09 §5 | ✅ |
+|| 2026-12-25 | **全鏈 audit-verify (27+28 補回)**: 99 47/47, 99b 89/89, 99c 32/32, 99d 133/133, 26 27/27; 補回 /tmp 偵察 → 27 (10/10); 文檔漂移審計 28 (23/23); 修正 m=+3 標籤下游註記 + 「唯一飽和」註記 + half-site 0.274→0.2271 更正 | 27+28 | ✅ |
+|| 2026-12-25 | **殘留攻堅 R1/R2 (29: 6/6, 30: 3/3)**: R1 單型 ⇔ 長度1 (iff 30/30), 長度分佈 10×1+8×2+2×3 家族不變 → 機制閉合; R2 位元群代數型 {3A:8, 5A:10, 2A:2} 30/30 不變 (L2→5A, L3→2A) | 29+30 + docs/15 | ✅ |
+|| 2026-12-25 | **動力學閉合研究 (31: 18/18)**: 相位滑移 π = 88 步 = T_ring/2 → γ=2/T_ring=ω/π=Γ/22; 整週期計數 family {2,44,176}; 生成元譜 −2γk deg C(20,k); τ_corr=T_ring/4; 三障礙: 絕對刻度 no-go (dof=1) / addressing (單鐘→2 態, 群角→8 態 ≪2^20) / protection (亞熱 ΔE,E_J) → 未閉 | 31 + docs/16 | 🟡 |
 
 ---
 

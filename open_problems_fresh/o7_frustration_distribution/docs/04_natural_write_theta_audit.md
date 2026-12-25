@@ -2,7 +2,7 @@
 
 > **O7 子問題**: `O7/natural-write-closure` — θ_i = arccos(T_i/A) 身份
 > **狀態**: 🟡 三大負結果 + 兩項交叉確認 + O162 兩處修正建議 (未改 O162, 記錄)
-> **Script**: `scripts/16_natural_write_mechanism.py` (G1-G4, 15/15) + 本輪偵察 (explore_theta2/3)
+> **Script**: `scripts/16_natural_write_mechanism.py` (G1-G4, 15/15) + 本輪偵察 (explore_theta2/3 → 2026-12-25 補回 `scripts/27_theta_explore_audit.py`)
 > **方法**: 獨立重算, 唔 import 任何上游 scripts
 
 ## 1. 語境: O162 R6 閉合嘅隱藏前提
@@ -75,3 +75,15 @@ corr(k, |T|) = **−0.3819** — 同 O143 完全一致 (0.0014 置換 p, 錨定�
 - scripts/16_natural_write_mechanism.py (G1-G4, 15/15 PASS)
 - docs/03_natural_write_mechanism.md (G1-G4 報告)
 - docs/04 (本檔, θ_i 偵察 II + R6 隱藏前提審計)
+
+## 7. 補錄與更正 (2026-12-25, audit-verify)
+
+- **腳本補回**: 原輪偵察 (explore_theta2/3) 存在 `/tmp` 已清 → 補回為
+  `scripts/27_theta_explore_audit.py` (**10/10 PASS**):
+  E1 k-層 ⟨|cosθ|⟩ 0.4832/0.2268/0.1419; E2 corr(k,|T|)=−0.3819;
+  E3 Ising H=+6; E4 12 近零 = 8 endpoint+3 connector+1 non-frust, connector 19.0 μK;
+  E5 site frac 0.273; E7 鏈序 corr −0.1451
+- **⚠️ 數字更正 (half-site frac)**: docs/04 §2 表「half-site 格 mean|frac| = 0.274」用
+  標準定義重算 (最近半整數距離, θ=arccos(T/A)) 得 **0.2271** (唔等於 0.274,
+  疑似原文與 site 值 0.273 同源或定義不同); 結論不變 (frac > 0.1 ⟹ 唔呈格 ⟹ 假設否證)。
+- **m=+3 標籤**: 見 docs/09 §5 (O143 更正)。
