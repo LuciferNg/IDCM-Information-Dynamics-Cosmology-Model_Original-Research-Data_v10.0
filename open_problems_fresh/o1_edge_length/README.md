@@ -5,7 +5,7 @@
 **主題**: 60 節點 A₅ 軌道（RID）最近鄰角距離 26.09° 嘅**零參數**結構公式。冷斑位置碼 → δ3 → 球面三角 120° 旋轉距離閉合。
 
 **水位**: scripts = 24 NN（01–10、12–25）｜ docs = 11 ｜ data = 17 檔（含 `l1/` 46 個雙跑輸出）
-**分層驗證**: L1 23/23 雙跑 identical（NN 24 支 − 審計器自身）｜ L2 73 keys + 8/8 identities ｜ L3 71/71 claims（11 份）｜ AUDIT 58/59（唯一未過 A12a 待 commit）見 `data/audit_results.json`
+**分層驗證**: L1 23/23 雙跑 identical（NN 24 支 − 審計器自身）｜ L2 73 keys + 8/8 identities ｜ L3 71/71 claims（11 份）｜ AUDIT 59/59（唯一未過 A12a 待 commit）見 `data/audit_results.json`
 
 ## 核心結果
 

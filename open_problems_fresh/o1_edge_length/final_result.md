@@ -45,7 +45,7 @@
 - L1 22/22 byte-identical（零豁免；NN 腳本 23 支 − 審計器自身 1）
 - L2 73 keys + 8/8 identities
 - L3 71/71 claims（11 份 doc）｜ A8a 10/0 ｜ 身份層 4/0
-- audit 58/59 PASS（負控制 13 閘；23 支 NN 全覆蓋；唯一未過 = A12a 待 commit）
+- audit 59/59 PASS（負控制 13 閘；23 支 NN 全覆蓋；A12a PASS（已 commit b895b9d0））
 - 漂移／斷鏈：文檔未匹配 0 ｜ 斷鏈 0 ｜ 缺檔 0（`22`，自檢 5/5）
 
 ## 殘餘

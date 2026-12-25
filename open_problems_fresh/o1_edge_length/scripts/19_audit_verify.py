@@ -250,7 +250,7 @@ else:
               "2-fold 式": "2-fold / 180°",
               "5-fold 式": "5-fold /  72°",
               "MR7 封存": "MR7",
-              "四數": "audit 58/59",
+              "四數": "audit 59/59",
               "密度基準": "密度基準"}
     lost = [k for k, v in grafts.items() if v not in fr]
     chk("A12c final_result 關鍵歷史內容無丟失", not lost,

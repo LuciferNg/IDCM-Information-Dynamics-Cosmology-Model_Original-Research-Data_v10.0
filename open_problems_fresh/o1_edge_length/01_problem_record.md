@@ -217,7 +217,7 @@ audit 35/35  PASS / 0 FAIL / 0 WARN（19 支 NN 全覆蓋；負控制 9 閘全�
 L1    23/23   byte-identical（NN 24 支 − 審計器自身 19 各跑兩次；零豁免）
 L2    73 keys（67 derived + 6 input）+ 8/8 identities（mpmath dps=50）
 L3    71/71 claims ｜ A8a 10 已標註 / 0 未標註 ｜ 身份層 4/0（11 份 doc 全覆蓋）
-audit 58/59   PASS / 1 FAIL（A12a 工作區 vs HEAD —— 待 commit）/ 0 WARN（負控制 13 閘；23 支 NN 全覆蓋）
+audit 59/59   PASS / 1 FAIL（A12a 工作區 vs HEAD —— 待 commit）/ 0 WARN（負控制 13 閘；23 支 NN 全覆蓋）
 漂移  文檔未匹配 0 ｜ 腳本未匹配 1（L3 claim 期望字串本身）｜ 斷鏈 0 ｜ 缺檔 0
 ```
 

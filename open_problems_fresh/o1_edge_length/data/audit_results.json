@@ -1,7 +1,7 @@
 {
  "mode": "normal",
- "pass": 58,
- "fail": 1,
+ "pass": 59,
+ "fail": 0,
  "warn": 0,
  "rows": [
   [
@@ -265,14 +265,14 @@
    "state=closed"
   ],
   [
-   "FAIL",
+   "PASS",
    "A12a 工作區 vs HEAD 零差異（排除審計自身產物）",
-   "M open_problems_fresh/o1_edge_length/01_problem_record.md\n M open_problems_fresh/o1_edge_length/06_open_problems.md\n M o"
+   "乾淨"
   ],
   [
    "PASS",
    "A12b 追蹤檔全在磁碟（無缺失）",
-   "104 檔全在"
+   "115 檔全在"
   ],
   [
    "PASS",
