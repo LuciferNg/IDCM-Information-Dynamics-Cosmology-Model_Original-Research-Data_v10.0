@@ -12,6 +12,9 @@ import os
 import re
 import shutil
 import glob
+import sys
+
+APPLY = '--apply' in sys.argv   # 預設 dry-run, 要 --apply 才寫入
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.normpath(os.path.join(HERE, '..', 'data'))
@@ -82,6 +85,10 @@ def main():
             print(f"  -- {name}: 0 處")
             continue
         src = inject(src)
+        if not APPLY:
+            print(f"  [DRY-RUN] {name}: {n} 處 將改寫 (加 --apply 執行)")
+            total += n
+            continue
         shutil.copy2(f, f + '.pre-pathfix2')
         open(f, 'w', encoding='utf-8').write(src)
         total += n

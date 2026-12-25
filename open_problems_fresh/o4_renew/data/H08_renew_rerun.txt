@@ -1,5 +1,5 @@
 ==========================================
-o4_renew 全 scripts 重跑 — Thu Nov  5 12:54:37 AM HKT 2026
+o4_renew 全 scripts 重跑 — Fri Dec 25 09:48:22 PM HKT 2026
 Python: /usr/bin/python3
 ==========================================
 
@@ -52,7 +52,7 @@ A5: BFS profile + 阻挫
     → ✅ 32
 
 ✅ 已存: data/A01_geometry.txt
-[PASS] A01_geometry_basics.py (0s)
+[PASS] A01_geometry_basics.py (1s)
 
 --- Running B01_spectrum_check.py ---
 ========================================================================
@@ -162,7 +162,7 @@ C5: 跨地圖 (SMICA/NILC/Commander)
     Commander  FWHM= 4.17: node0=   +5.5 μK, d1/d0=1.353, node0 rank=35
 
 ✅ 已存: data/C01_map_sampling.txt
-[PASS] C01_map_sampling.py (1078s)
+[PASS] C01_map_sampling.py (659s)
 
 --- Running C02_frame_audit.py ---
 === C02: 座標 frame 審計 ===
@@ -223,7 +223,7 @@ FWHM= 4.17: d1/d0=0.344 d2/d1=0.791 d3/d2=0.834 (φ⁻¹=0.618)
     FWHM= 4.17: ΔE=0=19.0 vs other=36.2, ratio=0.526, p=0.0174
 
 ✅ 已存: data/D01_stats.txt
-[PASS] D01_stats_full.py (864s)
+[PASS] D01_stats_full.py (416s)
 
 --- Running D02_ladder_verdict.py ---
 ========================================================================
@@ -270,7 +270,7 @@ FWHM=  0.5: 冇node0層均 = ['120.4', '68.7', '72.2', '71.5', '43.7', '65.9', '
 FWHM= 4.17: 冇node0層均 = ['46.2', '36.6', '30.5', '30.8', '27.7', '23.6', '36.4', '8.2']
 
 ✅ 已存: data/D02_ladder_verdict.txt
-[PASS] D02_ladder_verdict.py (462s)
+[PASS] D02_ladder_verdict.py (250s)
 
 --- Running D03_coldspot_position.py ---
 ========================================================================
@@ -296,7 +296,7 @@ O4_renew D03: 大冷斑定位確認
     → 偏差 = (0.00°, 0.00°)
 
 ✅ 已存: data/D03_coldspot_position.txt
-[PASS] D03_coldspot_position.py (136s)
+[PASS] D03_coldspot_position.py (65s)
 
 --- Running D04_node0_function.py ---
 ========================================================================
@@ -352,8 +352,7 @@ O4_renew D04: 冷斑節點 0 功能定位
       - eigenvector 0.1291 (rank 23/60)
 
 ✅ 已存: data/D04_node0_function.txt
-[PASS] D04_node0_function.py (4s)
--- 缺檔: D05_summary.py
+[PASS] D04_node0_function.py (1s)
 
 --- Running E01_file_verify.py ---
   ✅ === 1. 檔案存在檢查 ===
@@ -417,7 +416,7 @@ O4_renew D04: 冷斑節點 0 功能定位
   檔案存在: 20/20 檢查
 
 ✅ 03_discovery_correction.md 寫入正確, 數字同 data files 一致
-[PASS] E01_file_verify.py (0s)
+[PASS] E01_file_verify.py (1s)
 
 --- Running F01_derivation_chain_verify.py ---
 ========================================================================
@@ -469,19 +468,19 @@ O4_renew F01: 推導鏈獨立核對
   預測 F₅ = +150.0 μK, 偏差 = 11.8% (符號: 冷斑係負, 振幅用 |T|)
 
 ✅ 已存: data/F01_derivation.txt
-[PASS] F01_derivation_chain_verify.py (1s)
+[PASS] F01_derivation_chain_verify.py (0s)
 
 --- Running F02_o3_docs_verify.py ---
 ========================================================================
 F02: O3 記錄文檔獨立核對 (只讀)
 ========================================================================
-  已載入: 01_problem_record.md (13820 chars)
+  已載入: 01_problem_record.md (23573 chars)
   已載入: 02_results.md (7063 chars)
   已載入: 03_red_flag_galactic_plane.md (3191 chars)
-  已載入: 04_high4_node45_study.md (6695 chars)
+  已載入: 04_high4_node45_study.md (6749 chars)
   已載入: 05_hallucination_check_report.md (3670 chars)
-  已載入: final_result.md (2062 chars)
-  已載入: README.md (3116 chars)
+  已載入: final_result.md (2872 chars)
+  已載入: README.md (3598 chars)
 
 === 1. 關鍵數值跨文檔一致性 ===
   ✅ 01_problem_record 冷斑 -134.19
@@ -554,7 +553,7 @@ z-score = -3.031
 如果文檔意思係「冷斑比 98.2% 像素更冷」→ 即 99.69% 像素更暖... 方向要釐清
 
 ✅ 已存
-[PASS] F03_percentile_check.py (7s)
+[PASS] F03_percentile_check.py (2s)
 
 --- Running G01_o4_derivation_verify.py ---
 ========================================================================
@@ -592,19 +591,19 @@ G01: O4 推導鏈獨立重驗證 (任務 1)
   ✅ ΔE=0 ratio=0.526 p=0.0174 (SMICA 顯著)
 
 ✅ 已存: data/G01_o4_derivation.txt
-[PASS] G01_o4_derivation_verify.py (6s)
+[PASS] G01_o4_derivation_verify.py (2s)
 
 --- Running G02_o4_docs_verify.py ---
 ========================================================================
 G02: O4 記錄文檔獨立核對 (只讀)
 ========================================================================
-  已載入: 01_problem_record.md (7089 chars)
-  已載入: 03_complete_record.md (8127 chars)
-  已載入: 04_open_issues.md (3114 chars)
-  已載入: 05_full_test_record.md (2587 chars)
-  已載入: 06_fatal_finding.md (4479 chars)
+  已載入: 01_problem_record.md (10768 chars)
+  已載入: 03_complete_record.md (11267 chars)
+  已載入: 04_open_issues.md (7676 chars)
+  已載入: 05_full_test_record.md (2785 chars)
+  已載入: 06_fatal_finding.md (7619 chars)
   已載入: 07_tasks12_findings.md (3964 chars)
-  已載入: README.md (2856 chars)
+  已載入: README.md (5996 chars)
 
 === 1. 關鍵數值跨文檔一致性 ===
   ✅ 01 λ₂
@@ -656,5 +655,5 @@ G02: O4 記錄文檔獨立核對 (只讀)
 [PASS] G02_o4_docs_verify.py (0s)
 
 ==========================================
-完成: 14 PASS, 0 FAIL — Thu Nov  5 01:37:15 AM HKT 2026
+完成: 14 PASS, 0 FAIL — Fri Dec 25 10:11:39 PM HKT 2026
 ==========================================

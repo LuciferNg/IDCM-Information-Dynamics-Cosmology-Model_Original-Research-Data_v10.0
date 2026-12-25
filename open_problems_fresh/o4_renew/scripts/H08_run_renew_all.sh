@@ -31,7 +31,7 @@ SCRIPTS=(
   D02_ladder_verdict.py
   D03_coldspot_position.py
   D04_node0_function.py
-  D05_summary.py
+
   E01_file_verify.py
   F01_derivation_chain_verify.py
   F02_o3_docs_verify.py

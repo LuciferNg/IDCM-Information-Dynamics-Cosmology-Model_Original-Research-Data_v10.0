@@ -1,5 +1,5 @@
 ==========================================
-O4 完整測試 v3 (全部 21 支, 無 timeout) — Thu Nov  5 12:34:24 AM HKT 2026
+O4 完整測試 v3 (全部 21 支, 無 timeout) — Fri Dec 25 09:06:07 PM HKT 2026
 Python: /usr/bin/python3
 ==========================================
 
@@ -57,7 +57,7 @@ d=1 層分辨點: 觀測 46.2 μK | F₄×30 = 90.0 | 150φ⁻¹ = 92.7
 BFS 層數: 0,1,2 = 3 級 (對應 2+1 = data+inversion)
 
 ✅ 已存: data/bfs_fit.txt
-[PASS] 01_bfs_fit.py (43s)
+[PASS] 01_bfs_fit.py (46s)
 
 --- Running 02_group_word.py ---
 ========================================================================
@@ -277,7 +277,7 @@ d=7: n=4, |T| mean=36.4 μK, std=25.8
 d=8: n=1, |T| mean=8.2 μK, std=0.0
 
 ✅ 已存: data/frustration_energy.txt
-[PASS] 04_frustration.py (44s)
+[PASS] 04_frustration.py (47s)
 
 --- Running 05_synthesis.py ---
 ========================================================================
@@ -381,7 +381,7 @@ continuous φ^-d (k=1)   1    33.5    0.57    35.5    37.6
 
 
 ✅ 已存: data/synthesis.txt
-[PASS] 05_synthesis.py (44s)
+[PASS] 05_synthesis.py (46s)
 
 --- Running 06_mechanism5.py ---
 ========================================================================
@@ -455,7 +455,7 @@ F₅ = F₄ + F₃ → 5ε⁵/8 = 3ε⁵/8 + 2ε⁵/8 ✅ 疊加!
 → 結論: 連續 φ 衰減係本質, 離散 Fibonacci 係整數閉合
 
 ✅ 已存: data/mechanism5.txt
-[PASS] 06_mechanism5.py (0s)
+[PASS] 06_mechanism5.py (1s)
 
 --- Running 07_verify.py ---
 ========================================================================
@@ -486,7 +486,7 @@ V3: F_{5-d} 閉合
 ========================================================================
 
 ✅ 已存: data/verification.txt
-[PASS] 07_verify.py (51s)
+[PASS] 07_verify.py (47s)
 
 --- Running 08_wave_decay.py ---
 ========================================================================
@@ -804,7 +804,7 @@ degree: 全部 {np.float64(4.0)} (期望 4)
 
 
 ✅ 已存: data/vertex_transitive.txt
-[PASS] 11_vertex_transitive.py (0s)
+[PASS] 11_vertex_transitive.py (1s)
 
 --- Running 12_final_verify.py ---
 ========================================================================
@@ -846,7 +846,7 @@ O4 12: 最終雙重驗證
 ========================================================================
 
 ✅ 已存: data/final_verification.txt
-[PASS] 12_final_verify.py (84s)
+[PASS] 12_final_verify.py (46s)
 
 --- Running 13_open_issues.py ---
 ========================================================================
@@ -931,7 +931,7 @@ O4 開放問題清單
 
 
 ✅ 已存: data/open_issues.txt
-[PASS] 13_open_issues.py (78s)
+[PASS] 13_open_issues.py (48s)
 
 --- Running 14_d1_layer.py ---
 ========================================================================
@@ -986,61 +986,40 @@ E. 真實物理: d=1 衰減比 φ⁻¹ 更快? (可能係多模疊加唔係純�
 
 
 ✅ 已存: data/d1_layer.txt
-[PASS] 14_d1_layer.py (442s)
+[PASS] 14_d1_layer.py (326s)
 
 --- Running 15_claim_verification.py ---
 ========================================================================
 O4 15: 記錄文檔宣稱 vs 實際輸出 — 無幻覺交叉驗證
 ========================================================================
-❌ C01 λ₂ = φ⁻² (文檔: 0.381966011250): file=N/A
-❌ C02 ω₂ = φ⁻¹: file=N/A
-❌ C03 cos(36°)=φ/2: 
-❌ C04 χ₃(5A)=φ, χ₃(5B)=1-φ: 
-❌ C05 21/21 通過: 
-❌ C11 阻挫 = 32: 
-❌ C14 BFS profile: 
-❌ C06 vertex-transitive 1 profile: 
-❌ C07 旋轉 std=0: std=N/A
-❌ C08 BIC continuous 37.6: BIC=N/A
-❌ C09 0.5° d1/d0 = 0.593: file=N/A
-❌ C10 4.17° d1/d0 = 0.344: file=N/A
+✅ C01 λ₂ = φ⁻² (文檔: 0.381966011250): file=0.381966011250
+✅ C02 ω₂ = φ⁻¹: file=0.6180339887
+✅ C03 cos(36°)=φ/2: 
+✅ C04 χ₃(5A)=φ, χ₃(5B)=1-φ: 
+✅ C05 21/21 通過: 
+✅ C11 阻挫 = 32: 
+✅ C14 BFS profile: 
+✅ C06 vertex-transitive 1 profile: 
+✅ C07 旋轉 std=0: std=0.0
+✅ C08 BIC continuous 37.6: BIC=37.6
+✅ C09 0.5° d1/d0 = 0.593: file=0.593
+✅ C10 4.17° d1/d0 = 0.344: file=0.344
 ✅ C12 ε³×30 = 0.111 μK: 0.1107
 ✅ C13 RMS→30μK, 冷斑→150μK: RMS=30.00, 冷斑=150.0
-❌ C15 14/14 PASS: 
+✅ C15 14/14 PASS: 
 ✅ C16 F₄/F₅=0.600, F₃/F₄=0.667: 
-❌ D1 03_complete_record 有 §10 開放問題: 
-❌ D2 03_complete_record 有 21/21: 
-❌ D3 05_full_test_record 有 v3 14/14: 
-❌ D4 04_open_issues 有 O4-1..O4-8: 
+✅ D1 03_complete_record 有 §10 開放問題: 
+✅ D2 03_complete_record 有 21/21: 
+✅ D3 05_full_test_record 有 v3 14/14: 
+✅ D4 04_open_issues 有 O4-1..O4-8: 
 
 ========================================================================
-宣稱驗證: 3/20 通過
-  ❌ C01 λ₂ = φ⁻² (文檔: 0.381966011250)
-  ❌ C02 ω₂ = φ⁻¹
-  ❌ C03 cos(36°)=φ/2
-  ❌ C04 χ₃(5A)=φ, χ₃(5B)=1-φ
-  ❌ C05 21/21 通過
-  ❌ C11 阻挫 = 32
-  ❌ C14 BFS profile
-  ❌ C06 vertex-transitive 1 profile
-  ❌ C07 旋轉 std=0
-  ❌ C08 BIC continuous 37.6
-  ❌ C09 0.5° d1/d0 = 0.593
-  ❌ C10 4.17° d1/d0 = 0.344
-  ❌ C15 14/14 PASS
-  ❌ D1 03_complete_record 有 §10 開放問題
-  ❌ D2 03_complete_record 有 21/21
-  ❌ D3 05_full_test_record 有 v3 14/14
-  ❌ D4 04_open_issues 有 O4-1..O4-8
+宣稱驗證: 20/20 通過
+✅ 全部宣稱與實際輸出一致 — 記錄文檔無幻覺
 ========================================================================
-Traceback (most recent call last):
-  File "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o4_fib_motivation/scripts/15_claim_verification.py", line 128, in <module>
-    with open(f"{BASE}/claim_verification.txt", 'w') as f:
-         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/wsl/.local/lib/python3.13/site-packages/usercustomize.py", line 117, in _guarded_open
-    return _orig_open(file, mode, *args, **kwargs)
-FileNotFoundError: [Errno 2] No such file or directory: '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_fib_motivation/data/claim_verification.txt'
-[FAIL] 15_claim_verification.py (0s) — exit code 1
+
+✅ 已存: data/claim_verification.txt
+[PASS] 15_claim_verification.py (0s)
 
 --- Running 16_decay_rate_check.py ---
 ========================================================================
@@ -1086,7 +1065,7 @@ F 比例:  [1.000, 0.600, 0.400, 0.200]
 φ 比例:  [1.000, 0.618, 0.382, 0.236]
 
 ✅ 已存: data/decay_rate_check.txt
-[PASS] 16_decay_rate_check.py (296s)
+[PASS] 16_decay_rate_check.py (292s)
 
 --- Running 17_laplacian_mode_check.py ---
 ========================================================================
@@ -1130,7 +1109,41 @@ Spearman ρ = -0.1846, p = 0.158
 
 ========================================================================
 === FWHM = 4.17° ===
-[FAIL] 17_laplacian_mode_check.py (65s) — exit code 137
+
+--- 1. |T| 對 Laplacian 特徵向量嘅投影 ---
+  k        λ_k     投影|coef|     % 能量
+  0    -0.0000       0.7147    51.1%
+  1     0.3820       0.1043     1.1%
+  2     0.3820       0.1608     2.6%
+  3     0.3820       0.0901     0.8%
+  4     1.0746       0.1720     3.0%
+  5     1.0746       0.0930     0.9%
+  6     1.0746       0.1586     2.5%
+  7     1.0746       0.0131     0.0%
+  8     1.0746       0.0321     0.1%
+  9     1.7639       0.0549     0.3%
+
+前 5 模累計能量: 58.5%
+前 10 模累計能量: 62.3%
+
+隨機期望投影: 0.1291
+λ₂ 模投影: 0.1043 (唔顯著)
+
+--- 2. 模型比較: 特徵模態 vs 層均 φ 衰減 ---
+R² (層均 φ 衰減): -0.9590
+R² (λ₂ 特徵向量): -0.4875
+R² (常數 mean):   0.0000
+
+--- 3. 層內 vs 層間 variance (ANOVA) ---
+ANOVA: F=2.22, p=0.071
+→ 層間冇顯著差異 (層均係假象!)
+
+--- 4. |T| vs BFS 距離 相關 ---
+Spearman ρ = -0.2240, p = 0.085
+→ 距離相關唔顯著 — φ 衰減缺乏獨立支持!
+
+✅ 已存: data/laplacian_mode_check.txt
+[PASS] 17_laplacian_mode_check.py (89s)
 
 --- Running 18_obs_structure_scan.py ---
 ========================================================================
@@ -1169,14 +1182,9 @@ FWHM= 4.17: Spearman(θ,|T|) ρ=-0.199 p=0.127 | Pearson(θ,|T|) r=-0.246 p=0.05
 FWHM=  0.1: 冷色 mean= 78.4 (n=30) vs 熱色= 88.4 (n=30), p=0.6203
 FWHM=  0.5: 冷色 mean= 71.4 (n=30) vs 熱色= 68.3 (n=30), p=0.8356
 FWHM= 4.17: 冷色 mean= 33.1 (n=30) vs 熱色= 32.4 (n=30), p=0.9293
-Traceback (most recent call last):
-  File "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o4_fib_motivation/scripts/18_obs_structure_scan.py", line 152, in <module>
-    with open(f'{BASE}/o4_fib_motivation/data/obs_structure_scan.txt', 'w') as f:
-         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/wsl/.local/lib/python3.13/site-packages/usercustomize.py", line 117, in _guarded_open
-    return _orig_open(file, mode, *args, **kwargs)
-FileNotFoundError: [Errno 2] No such file or directory: '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_fib_motivation/data/obs_structure_scan.txt'
-[FAIL] 18_obs_structure_scan.py (531s) — exit code 1
+
+✅ 已存: data/obs_structure_scan.txt
+[PASS] 18_obs_structure_scan.py (255s)
 
 --- Running 19_node0_control.py ---
 ========================================================================
@@ -1216,14 +1224,9 @@ FWHM=  0.0: 0-40°: 124.2 (n=5) | 40-80°: 86.4 (n=18) | 80-120°: 73.5 (n=23) |
 FWHM=  0.1: 0-40°: 121.9 (n=5) | 40-80°: 88.1 (n=18) | 80-120°: 70.2 (n=23) | 120-181°: 71.2 (n=13)
 FWHM=  0.5: 0-40°: 97.0 (n=5) | 40-80°: 74.5 (n=18) | 80-120°: 58.2 (n=23) | 120-181°: 63.3 (n=13)
 FWHM= 4.17: 0-40°: 42.2 (n=5) | 40-80°: 33.4 (n=18) | 80-120°: 29.4 (n=23) | 120-181°: 26.4 (n=13)
-Traceback (most recent call last):
-  File "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o4_fib_motivation/scripts/19_node0_control.py", line 142, in <module>
-    with open(f'{BASE}/o4_fib_motivation/data/node0_control.txt', 'w') as f:
-         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/wsl/.local/lib/python3.13/site-packages/usercustomize.py", line 117, in _guarded_open
-    return _orig_open(file, mode, *args, **kwargs)
-FileNotFoundError: [Errno 2] No such file or directory: '/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh/o4_fib_motivation/data/node0_control.txt'
-[FAIL] 19_node0_control.py (1326s) — exit code 1
+
+✅ 已存: data/node0_control.txt
+[PASS] 19_node0_control.py (633s)
 
 --- Running 20_cross_map_structure.py ---
 ========================================================================
@@ -1245,7 +1248,7 @@ FWHM=4.17: d1/d0 = [np.float64(0.3444281353294727), np.float64(2.024364330807342
           Pearson p = [np.float64(0.2815743762940539), np.float64(0.9202996494412304), np.float64(0.673472597864656)] → 全部<0.05? False
 
 ✅ 已存: data/cross_map_structure.txt
-[PASS] 20_cross_map_structure.py (593s)
+[PASS] 20_cross_map_structure.py (350s)
 
 --- Running 21_highlat_deltaE0_cross.py ---
 ========================================================================
@@ -1264,9 +1267,8 @@ Commander   0.50           8.23          19.38   0.424   0.0139
 Commander   4.17           9.54           8.04   1.186   0.7340
 
 ✅ 已存: data/highlat_deltaE0_cross.txt
-[PASS] 21_highlat_deltaE0_cross.py (423s)
+[PASS] 21_highlat_deltaE0_cross.py (307s)
 
 ==========================================
-完成: 17 PASS, 4 FAIL — Thu Nov  5 01:41:24 AM HKT 2026
-FAILED: 15_claim_verification.py(rc=1) 17_laplacian_mode_check.py(rc=137) 18_obs_structure_scan.py(rc=1) 19_node0_control.py(rc=1)
+完成: 21 PASS, 0 FAIL — Fri Dec 25 09:48:21 PM HKT 2026
 ==========================================

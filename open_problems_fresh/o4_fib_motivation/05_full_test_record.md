@@ -84,3 +84,10 @@ d1_layer.txt 已寫入:
 
 *文檔: O4 完整測試結果*
 *狀態: 14/14 PASS (2026-08-17)*
+
+---
+
+## ★ 2026-12-26 補記
+
+- `data/full_test_results_v3b_fixups.txt` — v3 四支（15/17/18/19）補跑結果：4 PASS / 0 FAIL（見 o4_renew/05_audit_summary.md §A.5）
+- 本輪（12-26）全跑輸出：`o4_renew/data/audit_v4_master.txt`

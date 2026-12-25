@@ -127,6 +127,12 @@ def main():
     print("=" * 72)
     print("H06: O4 文檔 append-only 註記")
     print("=" * 72)
+    # O72 D4: 路徑必須解析到 o4_fib_motivation
+    _rp = os.path.realpath(O4)
+    if not _rp.endswith('o4_fib_motivation'):
+        print(f"  ❌ 範圍錯誤 — 中止 (解析為 {_rp})")
+        return 2
+    print(f"  目標目錄: {_rp}  (append-only, MARK 冪等)")
     for fname, note in NOTES.items():
         p = os.path.join(O4, fname)
         if not os.path.exists(p):

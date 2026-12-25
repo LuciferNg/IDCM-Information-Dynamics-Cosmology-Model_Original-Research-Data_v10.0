@@ -18,6 +18,9 @@ import os
 import re
 import shutil
 import glob
+import sys
+
+APPLY = '--apply' in sys.argv   # O72 D3: 預設 dry-run, 要 --apply 才真正寫入
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.normpath(os.path.join(HERE, '..', '..', 'o4_fib_motivation', 'scripts'))
@@ -55,8 +58,14 @@ def inject_helper(src):
 def main():
     files = sorted(glob.glob(os.path.join(SCRIPTS, '*.py')))
     print("=" * 72)
-    print("H01: O4 scripts 路徑參數化")
+    print("H01: O4 scripts 路徑參數化" + ("" if APPLY else "  [DRY-RUN 預設]"))
     print("=" * 72)
+    # 範圍確認 (O72 D3): 目標必須解析到 o4_fib_motivation/scripts
+    _rp = os.path.realpath(SCRIPTS)
+    print(f"  目標目錄: {_rp}")
+    if not _rp.endswith(os.path.join('o4_fib_motivation', 'scripts')):
+        print("  ❌ 範圍錯誤 — 中止 (目標不是 o4_fib_motivation/scripts)")
+        return 2
     total_rules = 0
     changed = []
     for f in files:
@@ -72,6 +81,11 @@ def main():
             continue
         if '_DT = lambda' not in src:
             src = inject_helper(src)
+        if not APPLY:
+            print(f"  [DRY-RUN] {name}: {n_hits} 處 將改寫 (加 --apply 執行)")
+            total_rules += n_hits
+            changed.append((name, n_hits))
+            continue
         shutil.copy2(f, f + '.pre-pathfix')
         open(f, 'w', encoding='utf-8').write(src)
         total_rules += n_hits

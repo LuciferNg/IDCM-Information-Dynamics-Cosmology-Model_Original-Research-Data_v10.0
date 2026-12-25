@@ -1,0 +1,136 @@
+============================================
+O4 audit-verify v4 全跑 — Fri Dec 25 09:06:06 PM HKT 2026
+============================================
+
+### ① o4_fib_motivation 01–21
+==========================================
+O4 完整測試 v3 (全部 21 支, 無 timeout) — Fri Dec 25 09:06:07 PM HKT 2026
+Python: /usr/bin/python3
+==========================================
+
+--- Running 01_bfs_fit.py ---
+[PASS] 01_bfs_fit.py (46s)
+
+--- Running 02_group_word.py ---
+[PASS] 02_group_word.py (0s)
+
+--- Running 03_kchain.py ---
+[PASS] 03_kchain.py (0s)
+
+--- Running 04_frustration.py ---
+[PASS] 04_frustration.py (47s)
+
+--- Running 05_synthesis.py ---
+[PASS] 05_synthesis.py (46s)
+
+--- Running 06_mechanism5.py ---
+[PASS] 06_mechanism5.py (1s)
+
+--- Running 07_verify.py ---
+[PASS] 07_verify.py (47s)
+
+--- Running 08_wave_decay.py ---
+[PASS] 08_wave_decay.py (0s)
+
+--- Running 09_spectrum.py ---
+[PASS] 09_spectrum.py (0s)
+
+--- Running 10_spectrum_closure.py ---
+[PASS] 10_spectrum_closure.py (0s)
+
+--- Running 11_vertex_transitive.py ---
+[PASS] 11_vertex_transitive.py (1s)
+
+--- Running 12_final_verify.py ---
+[PASS] 12_final_verify.py (46s)
+
+--- Running 13_open_issues.py ---
+[PASS] 13_open_issues.py (48s)
+
+--- Running 14_d1_layer.py ---
+[PASS] 14_d1_layer.py (326s)
+
+--- Running 15_claim_verification.py ---
+[PASS] 15_claim_verification.py (0s)
+
+--- Running 16_decay_rate_check.py ---
+[PASS] 16_decay_rate_check.py (292s)
+
+--- Running 17_laplacian_mode_check.py ---
+[PASS] 17_laplacian_mode_check.py (89s)
+
+--- Running 18_obs_structure_scan.py ---
+[PASS] 18_obs_structure_scan.py (255s)
+
+--- Running 19_node0_control.py ---
+[PASS] 19_node0_control.py (633s)
+
+--- Running 20_cross_map_structure.py ---
+[PASS] 20_cross_map_structure.py (350s)
+
+--- Running 21_highlat_deltaE0_cross.py ---
+[PASS] 21_highlat_deltaE0_cross.py (307s)
+
+==========================================
+完成: 21 PASS, 0 FAIL — Fri Dec 25 09:48:21 PM HKT 2026
+==========================================
+
+### ② o4_renew A01–G02
+==========================================
+o4_renew 全 scripts 重跑 — Fri Dec 25 09:48:22 PM HKT 2026
+Python: /usr/bin/python3
+==========================================
+
+--- Running A01_geometry_basics.py ---
+[PASS] A01_geometry_basics.py (1s)
+
+--- Running B01_spectrum_check.py ---
+[PASS] B01_spectrum_check.py (0s)
+
+--- Running C01_map_sampling.py ---
+[PASS] C01_map_sampling.py (659s)
+
+--- Running C02_frame_audit.py ---
+[PASS] C02_frame_audit.py (0s)
+
+--- Running D01_stats_full.py ---
+[PASS] D01_stats_full.py (416s)
+
+--- Running D02_ladder_verdict.py ---
+[PASS] D02_ladder_verdict.py (250s)
+
+--- Running D03_coldspot_position.py ---
+[PASS] D03_coldspot_position.py (65s)
+
+--- Running D04_node0_function.py ---
+[PASS] D04_node0_function.py (1s)
+
+--- Running E01_file_verify.py ---
+[PASS] E01_file_verify.py (1s)
+
+--- Running F01_derivation_chain_verify.py ---
+[PASS] F01_derivation_chain_verify.py (0s)
+
+--- Running F02_o3_docs_verify.py ---
+[PASS] F02_o3_docs_verify.py (0s)
+
+--- Running F03_percentile_check.py ---
+[PASS] F03_percentile_check.py (2s)
+
+--- Running G01_o4_derivation_verify.py ---
+[PASS] G01_o4_derivation_verify.py (2s)
+
+--- Running G02_o4_docs_verify.py ---
+[PASS] G02_o4_docs_verify.py (0s)
+
+==========================================
+完成: 14 PASS, 0 FAIL — Fri Dec 25 10:11:39 PM HKT 2026
+==========================================
+
+### ③ 快速科學腳本 (H09/H11 重跑)
+[PASS] H09
+[PASS] H11
+
+============================================
+v4 完成 — Fri Dec 25 10:11:40 PM HKT 2026
+============================================
