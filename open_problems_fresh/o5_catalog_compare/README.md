@@ -32,6 +32,7 @@ python3 scripts/11_node9_crossmap.py     # node9 三地圖
 python3 scripts/12_file_verify.py        # FILE SIMULATION VERIFIER (37/37 ✅)
 python3 scripts/13_open_issues.py        # 開放問題現狀核查
 python3 scripts/14_audit_independent.py  # 獨立審計（108/108 ✅）
+python3 scripts/15_derivation_doc_check.py  # 推導文檔層核對（83/83 ✅）
 ```
 
 詳細結果: [NN_results.md](NN_results.md) · [NODE9_ANALYSIS.md](NODE9_ANALYSIS.md) · [FULL_RERUN_LOG.md](FULL_RERUN_LOG.md) · [VERIFIER_RESULT.md](VERIFIER_RESULT.md) · 問題記錄: [01_problem_record.md](01_problem_record.md)
@@ -43,7 +44,23 @@ python3 scripts/14_audit_independent.py  # 獨立審計（108/108 ✅）
 | `01_problem_record.md` | 標準檔 | — |
 | `SESSION_START.md` | 標準檔 | — |
 | `final_result.md` | 標準檔 | — |
-| `scripts/` | 16 個腳本 | — |
+| `scripts/` | 17 個腳本（01–15 + 2 master）| — |
+| `02`–`09_derivation_*.md` | **推導文檔層 8 份**（S1–S8）| ✅ |
+
+## 推導文檔層（2026-12-25 補齊）
+
+| 步 | 文檔 | 內容 |
+|:--|:--|:--|
+| S1 | [02_derivation_geometry_coverage.md](02_derivation_geometry_coverage.md) | 節點幾何＋隨機覆蓋基線（11.4159%）|
+| S2 | [03_derivation_catalog_construction.md](03_derivation_catalog_construction.md) | 文獻＋SMICA 目錄構造（35 spots）|
+| S3 | [04_derivation_match_statistics.md](04_derivation_match_statistics.md) | 匹配／命中率（8/35）|
+| S4 | [05_derivation_rotation_null.md](05_derivation_rotation_null.md) | 1000 旋轉 null（p=0.042/0.072）|
+| S5 | [06_derivation_cross_scale.md](06_derivation_cross_scale.md) | 交叉尺度（node0 唯一）|
+| S6 | [07_derivation_node9.md](07_derivation_node9.md) | node9 第二冷結構（p=0.018）|
+| S7 | [08_derivation_null_results.md](08_derivation_null_results.md) | 負面結果／陷阱 |
+| S8 | [09_derivation_verification_chain.md](09_derivation_verification_chain.md) | 驗證鏈 |
+
+核對器：`scripts/15_derivation_doc_check.py` — **83/83 PASS**（A 存在／B needle／C 獨立重算／D 撤回語境／E 溯源＋零孤兒）
 
 ---
 

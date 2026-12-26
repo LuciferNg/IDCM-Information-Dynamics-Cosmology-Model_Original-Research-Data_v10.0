@@ -6,7 +6,7 @@
 
 ## 1. 腳本儲存檢查（`/scripts`）— Task 1
 
-- `scripts/` = **01–14（14 個 .py）+ `master_full_rerun.sh` + `master_resume_rerun.sh` = 16 檔** ✓（`__pycache__` 已清）
+- `scripts/` = **01–15（15 個 .py）+ `master_full_rerun.sh` + `master_resume_rerun.sh` = 17 檔** ✓（`__pycache__` 已清）
 - 文檔→腳本：所有推導均有腳本在 `scripts/`；**無缺失腳本**。
 - 上游（非 O5）腳本引用：`08_a5_group_nodes.py`、`22_smica_smoothed.py`、`26_anchor_control.py` → 實存
   `main_problems/p4_cmb_cold_spot/scripts/`（P4 上游，非缺）。
@@ -75,3 +75,16 @@
   O29 無 conclusion event；O52 closed。屬其主題收案事項，交其主題處理。
 - 上游最新：P4 docs/34（RID 更正）· O1 `24_rid_three_axes.py`（RID 值）→ O5 已核對，無影響。
 - 新開放問題：**無**。
+
+## 7. 推導文檔層補齊（同輪新增）
+
+- **診斷**：O5 原為「摘要式記錄」——只有 `01_problem_record.md` + 結果式 `NN_results.md` / `NODE9_ANALYSIS.md`，
+  flat 編號由 01 直接跳至無（無 02–09），`docs/` 不存在 ⟹ 判別句「讀者能否由呢幾份檔重跑一次推導？」答唔到。
+- **處置**（依 `idcm-o-series-management` §推導文檔層）：按 **flat 慣例**補出 8 份 S 步文檔（02–09），
+  **舊檔零改動**（唔搬檔、唔回溯改寫），每份含：來源腳本／性質／下游、S 步逐步式、核表、判詞。
+- **支撐腳本**：S1–S8 既有 scripts 01–14 全對應（見 `01_problem_record.md` 附錄 E 索引表）。
+- **新增核對器**：`scripts/15_derivation_doc_check.py` — **83/83 PASS**
+  （A 存在 >800 chars／B needle 逐項／C 獨立重算（含 1000 旋轉 null 重現）／D 撤回語境／E 溯源零孤兒）。
+- **四件套已寫回**：`01_problem_record.md` 附錄 E · `README.md` 推導文檔層節 · `final_result.md` 指引 ·
+  `problem_start.md` 指引 · `SESSION_START.md` 腳本數 01..15。
+- 無新增推導、無數字改動：全部內容由既有已驗證輸出濃縮而成。

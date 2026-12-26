@@ -145,7 +145,7 @@ o5_catalog_compare/
 - **現行 repo 路徑**：`/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/`
   （上方「前置資料」舊路徑 `/home/wsl/Projects/IDCM/IDCM-v10.0/...` 已失效）
 - **現行節點檔**：`../cmb_cold_spot/data/a5_nodes.txt`（= `main_problems/p4_cmb_cold_spot/data/a5_nodes.txt`，md5 `2dcffb47…`）
-- **現行腳本**：`scripts/01..14` + `master_full_rerun.sh` + `master_resume_rerun.sh`
+- **現行腳本**：`scripts/01..15` + `master_full_rerun.sh` + `master_resume_rerun.sh`（17 檔）
   （上方「檔案結構」節的 `02_match_nodes.py`/`05_verify.py` 等係 08-16 起稿舊名，已改名/擴充 → 見 README 快速開始）
 - **現行 raw maps**：`main_problems/p14_global_routing_table/data/planck_pr3/{smica2,nilc,commander}.fits`（`data/README_input.md`）
 - **最新驗證（2026-12-25）**：07 12/12 · 12 37/37 · 14 108/108 · 01 重跑 md5 不變 · 02-13 重跑全 exit=0 → `AUDIT_VERIFY_20261225.md`

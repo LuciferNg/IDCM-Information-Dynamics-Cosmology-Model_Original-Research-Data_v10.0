@@ -28,3 +28,4 @@ O2（SMICA 地圖/熱斑方法）→ O5 → O27（node47 前景）→ O28（gp10
 - 路徑衛生：raw maps 改讀 repo `RAW_DIR`（p14 路由表）；02 `BASE_DIR` 修復（`PATH_HYGIENE_HANDOFF_20261225.md`）
 - register：incoming 6、待承接 0
 - 詳見 `AUDIT_VERIFY_20261225.md`
+- **推導文檔層**（2026-12-25 補齊）：S1–S8 → `02_derivation_geometry_coverage.md` … `09_derivation_verification_chain.md`；核對器 `scripts/15_derivation_doc_check.py` 83/83 PASS

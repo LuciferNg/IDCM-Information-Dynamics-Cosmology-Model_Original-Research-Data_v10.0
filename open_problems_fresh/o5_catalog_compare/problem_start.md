@@ -55,5 +55,6 @@ IDCM 預測 60 個 A₅ 節點係「拓撲縫合節點」— 應該全部有溫�
 - 驗證：`07_verify` 12/12 · `12_file_verify` 37/37 · `14_audit_independent` 108/108 · `01_fetch_catalogs` 重跑 md5 不變 · 02-13 重跑鏈全 exit=0
 - 審計／裁定：`AUDIT_20260911.md` · `AUDIT_VERIFY_20261225.md` · `REGISTER_INBOUND_20261225.md` · `PATH_HYGIENE_HANDOFF_20261225.md`
 - 結果全文：`final_result.md` · `NN_results.md` · `NODE9_ANALYSIS.md` · `FULL_RERUN_LOG.md` · `VERIFIER_RESULT.md`
+- 推導文檔層（S1–S8）：`02_derivation_geometry_coverage.md` … `09_derivation_verification_chain.md`
 - 輸入 provenance：`data/README_input.md`
 - register：incoming 6、待承接 0（closed 2026-10-20）

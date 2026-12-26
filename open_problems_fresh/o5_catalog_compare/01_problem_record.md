@@ -123,3 +123,23 @@ NN_results.md                  # 完整結果
 > 「檔案」節為 2026-08-17 創建時刻記錄（01-07）；現行腳本 01-14 + 2 master 見 README。
 
 
+## 附錄 E: 推導文檔層索引（2026-12-25 補齊；append-only）
+
+> 判別句「讀者能否由呢幾份檔重跑一次推導？」原本答唔到（只有結果摘要，無 S 步文檔）
+> ⟹ 按 flat 編號慣例補出 02–09，舊檔零改動（`NN_results.md` 等保留原位）。
+
+| 步 | 文檔 | 內容 | 來源腳本 | 關鍵結果 |
+|:--|:--|:--|:--|:--|
+| S1 | `02_derivation_geometry_coverage.md` | 節點幾何＋隨機覆蓋基線 | 03_match_nodes.py | 11.4159%（解析）／11.4075%（MC）|
+| S2 | `03_derivation_catalog_construction.md` | 文獻＋SMICA 目錄構造 | 01_fetch_catalogs.py · 02_smica_catalog.py | 6 + 15 + 14 = 35 spots |
+| S3 | `04_derivation_match_statistics.md` | 最近節點匹配／命中率 | 03_match_nodes.py | 8/35 · mean 8.60° |
+| S4 | `05_derivation_rotation_null.md` | 1000 旋轉零假設 | 04_significance.py | p_mean 0.042（減冷斑 0.072）|
+| S5 | `06_derivation_cross_scale.md` | 交叉尺度組件級匹配 | 06_cross_scale_match.py · 05_scale_check.py | node0 唯一三尺度一致 |
+| S6 | `07_derivation_node9.md` | 節點 9 深度分析 | 08–11 scripts | 26° 環 p=0.018 · 三圖 2.6% |
+| S7 | `08_derivation_null_results.md` | 負面結果／方法陷阱 | 05 · 13 · 14 | F6/F7 9.03°/8.25° 唔喺節點 |
+| S8 | `09_derivation_verification_chain.md` | 驗證鏈 | 07 · 12 · 14 · 15 | 12/12 · 37/37 · 108/108 |
+
+- 文檔核對器：`scripts/15_derivation_doc_check.py` — **83/83 PASS**（A 存在／B needle／C 獨立重算／D 撤回語境／E 溯源＋零孤兒）。
+- 一次性 register 動作支（`register.py handoff --receipt`，4 條）**永不入重跑清單**，只作 `ast.parse` 存在性檢查。
+
+
