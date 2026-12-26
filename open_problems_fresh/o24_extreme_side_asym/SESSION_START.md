@@ -38,3 +38,5 @@ Binomial 檢驗 + 剔除節點 0 敏感性
 - register：`state=closed`、`verdict=closed`（原先 `open`/`inferred` 係 backfill 猜測，已按文檔同步）
 - 決定性：MC 固定 `seed=20260821`，`scripts/01` 兩跑 stdout 與 data 檔 byte-identical
 - 全鏈審計：`scripts/03_audit_verify.py` → **43/43 PASS**（兩跑 JSON + stdout byte-identical）
+- commit/push：`73d2cc44`（10 檔, +1077/−22, 越界檔 0）→ `3d8e1065..73d2cc44 master -> master`
+  （gate 自報 `OK — 7938 events, chain clean`；本 O register drift 0）

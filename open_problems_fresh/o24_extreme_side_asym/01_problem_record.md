@@ -25,6 +25,7 @@
 | 11 | 2026-12-26 | 推導文檔層補齊: `02_results.md` (七段式完整推導報告) | `02_results.md` | ✅ |
 | 12 | 2026-12-26 | 決定性修正: MC 固定 `seed=20260821` ⟹ 兩跑 stdout/data byte-identical | `scripts/01` + data header | ✅ |
 | 13 | 2026-12-26 | 全鏈審計支: A–F 六層 (檔件/重跑/首原理/判詞/register/版式/時序) | `scripts/03_audit_verify.py` + `data/o24_audit_verify.json` | ✅ 43/43 |
+| 14 | 2026-12-26 | commit + push 至 GitHub (LuciferNg/..._v10.0, master) | commit `73d2cc44`（10 檔, +1077/−22, 越界 0）→ push `3d8e1065..73d2cc44` | ✅ |
 
 **推導鏈**: O3 (60 節點溫度) → O24 (極端匹配不對稱)。同源姊妹問題: O23 (ΔE=0 符號匹配, 已閉合)。
 
