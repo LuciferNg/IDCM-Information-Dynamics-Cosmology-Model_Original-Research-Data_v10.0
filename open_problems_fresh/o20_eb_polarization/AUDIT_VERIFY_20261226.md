@@ -210,7 +210,7 @@ RERUN RESULT: 17/17 PASS
 
 ---
 
-## 十、未 commit 狀態（禁 git session）
+## 十、commit 狀態（本輪已解禁 git；實錄見末節）
 
 本輪改動清單（全部在 `open_problems_fresh/o20_eb_polarization/` 內；**無本目錄以外任何寫入**）：
 
@@ -220,4 +220,18 @@ RERUN RESULT: 17/17 PASS
 - 修改（含備份）：`scripts/01`（CR1）、`scripts/03`（CR2）、`scripts/04`（CR3）；`README.md`、`final_result.md`（四件套同步）、`SESSION_START.md`（append 審計節）、`01_problem_record.md`（append 三段）
 - 備份：`scripts/_bak/20261226/`、`data/_bak_20261226/`
 
-**建議 commit message**：`O20 audit-verify 20261226: 補齊推導文檔層(03-08)+problem_start, 修 CR1-CR3 偵測器缺陷, 建 canon 09_canonical_state(54/54), audit 28/28, rerun 17/17, register 入站0/幽靈0`（**未 commit，待用戶提交**）
+**commit 實錄（2026-12-26 14:34:40Z）** —— 用戶指示「commit O20 並同步至GitHub」⟹ 本輪解禁 git：
+
+| 項 | 值 |
+|:--|:--|
+| SHA | `ed103bc1e5755bf5769be328f0ce61fe02759b8f` |
+| parent | `2fa24d2e`（= O19）|
+| 檔案 | **49 檔**（+6,102 / −70）|
+| 範圍 | 全部 `open_problems_fresh/o20_eb_polarization/`；**越界 0** |
+| push | `2fa24d2e..ed103bc1  master -> master` |
+| 三方 SHA | LOCAL = ORIGIN = LSREM = `ed103bc1` ✅ |
+| 分支頭 API 回讀 | `branches/master.sha` = `ed103bc1`，含本 commit 訊息 ＋ 時間 `2026-12-26T14:34:40Z` |
+| O20 工作樹殘留 | **0**；他人改動（370 `??` / 10 `D` / 321 `M`）完全未受影響 |
+
+**pre-commit「register gate」攔截 ＋ 逃生記錄**：首次 commit 被 hook 以 `HARD DRIFT 19`（STATUS-DRIFT 1／REF-MISSING 16／BLOCK-DRIFT 2／NO-BLOCK 761／SEED-DISAGREE 62）**拒絕**。核：`register.py check | grep -c O20` = **0** ⟹ 19 項全部屬其他主題（`O78` register=closed vs README=open；`M4`／`O140`／`O142` 之 ref 指向其他 agent 正在寫、尚未落盤之 doc）。以已登記逃生口 `REGISTER_GATE_ALLOW_DRIFT=1` 重跑，並把原因寫入 commit body —— **非**用 `--no-verify` 靜默繞過。
+**API 註記**：`/commits/<sha>` 端點對本新 commit 回 422（GitHub 索引延遲），而 `/branches/master`、`git ls-remote`、本地 ref 三者皆為 `ed103bc1` ⟹ 以上述三者為權威。
