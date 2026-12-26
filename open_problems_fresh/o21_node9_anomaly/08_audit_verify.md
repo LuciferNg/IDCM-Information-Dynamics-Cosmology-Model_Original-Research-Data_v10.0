@@ -141,7 +141,7 @@
 
 ## 六 未提交檔清單（禁 git 模式）
 
-> 本輪**零 git 命令**。以下為 mtime 推得之本輪新增／修改檔，待用戶一次過 commit。
+> 本輪**收尾階段零 git 命令**（依用戶「待全部完成後我一次過 commit」令）。以下為 mtime 推得之本輪新增／修改檔。
 
 **新增（14 檔）**：
 - `README.md`、`problem_start.md`
@@ -160,17 +160,52 @@
 - `2026-12-26T17:16:33` **handoff_receipt → O3**（狀態 stale 通知：O3 README L81／problem_record L304 仍標 O21 🟡）
 - `2026-12-26T17:16:51` **handoff_receipt → O23**（收訖：XM3 已承接為 QA6）
 
-**建議 commit message**：
+**實際 commit message（已用）**：
 ```
-O21 closeout: node 9 = A5 lattice transparency (H1), H2/H3 refuted
+O21: 補推導文檔層 5 份 + 四件套齊 + audit 46/46 全綠（H1 🟢 透明框架 / H2 拓撲 🔴 / H3 前景 🟡）
 
-- Add README.md + problem_start.md (four-piece completion)
-- Add derivation docs 03-07 (seven-section format, per-step)
-- Add scripts/07_audit_verify.py (A-F six-layer audit, 46/46 PASS)
-- Add 08_audit_verify.md (audit report, two-run byte-identical)
-- Append derivation index + doc/script/verdict table to 01_problem_record.md
-- Append handoff-handling record to SESSION_START.md
-- register: O21 partial -> closed (verdict=closed)
+判詞：node 9（l=214.92 b=-31.16 hop=1 color=0）-106.99 μK 為 A5 晶格透明區域之
+正常隨機漲落（4 條 normal edge）；H2 拓撲結構 🔴 否（4.17° z=-1.456σ p=8.2%；
+10° z=-0.650σ p=23.2%，拓撲條件零增益）；H3 前景：separation artifact 🔴 排除
+（三圖 spread 2.58%），Planck 共同系統誤差 ⚪ 未排除。
++ 8 條子項明細（文檔層／四件套／審計支／append 節／驗證／register）
++ register gate 逃生原因
 ```
 
-**狀態：未 commit，待用戶提交**（本 session 依令未執行任何 git 命令）。
+---
+
+## 七 Commit / Push 實錄（2026-12-26）
+
+### 首次 commit 被 register gate 攔
+
+| 項 | 結果 |
+|:---|:---|
+| 攔截 | `[register gate] 鏈完整性檢查 FAIL: HARD DRIFT 19` |
+| 組成 | `STATUS-DRIFT 1`（**O78** register=closed README=open）、`REF-MISSING 16`（**M4 / O140 / O142** 之 ref 檔不存在）、其餘為 seed-state 分歧（`NO-BLOCK 761`／`SEED-DISAGREE 62` 屬資訊級） |
+| **O21 命中** | **0**（精確 grep `O21[^0-9]`，已排除 `O216` substring 誤配）⟹ 19 項全屬**並行主題**，非本輪引入 |
+| 逃生方式 | **`REGISTER_GATE_ALLOW_DRIFT=1`**（已登記逃生口，**非 `--no-verify`**；沿用 O20 於 `4f602a2f` 之同一先例） |
+| 記錄 | 逃生原因已寫入 commit message 末段，符合「逃生必記錄理由」紀律 |
+
+### commit 結果
+
+| 項 | 值 |
+|:---|:---|
+| SHA | **`2e0b6bb3`**（`2e0b6bb33c7601d0d0ba9b664f9ab8cad92de406`） |
+| parent | `4f602a2f`（= O20 收尾 commit） |
+| 檔案 | **17 檔**（+1,790 / −1） |
+| 越界檔案 | **0**（`git show --name-only \| grep -v '^open_problems_fresh/o21_node9_anomaly/'` = 0） |
+| 隔離方式 | `git add -- open_problems_fresh/o21_node9_anomaly/` 單路徑精準 add；**未用 `-A`**（當時全域有 370 ??／321 M／10 D 屬其他 agent） |
+
+### push 與三方 SHA
+
+```
+LOCAL  : 2e0b6bb33c7601d0d0ba9b664f9ab8cad92de406
+ORIGIN : 2e0b6bb33c7601d0d0ba9b664f9ab8cad92de406
+LSREM  : 2e0b6bb33c7601d0d0ba9b664f9ab8cad92de406   ← 三方逐位相同
+push   : 4f602a2f..2e0b6bb3  master -> master
+```
+- remote：`github.com/LuciferNg/IDCM-Information-Dynamics-Cosmology-Model_Original-Research-Data_v10.0.git`
+- push 前 re-fetch 確認 `ahead/behind = 1/0`（遠端未前進，無需 rebase）
+- **O21 工作樹殘留：0**（`git status --porcelain -- open_problems_fresh/o21_node9_anomaly/` = 0 行）
+
+**狀態：✅ 已 commit 並推上 GitHub，三方 SHA 逐位相同。**
