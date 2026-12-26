@@ -243,3 +243,16 @@ pre-commit hook 報 `鏈完整性檢查 FAIL: HARD DRIFT 19`。逐條核後**全
 **處置**：以 `REGISTER_GATE_ALLOW_DRIFT=1` 逃生。理由 —— 上述 19 項全位於他記錄（部分屬並行 agent 在建狀態），本 O 無權跨主題修改；依「跨主題只可經 register handoff／note」紀律，本輪已就 O23 事項發 2 封回執予 O21，其餘交各記錄所屬 session。
 
 **發還建議**：O78／O265／O266／M4 之 drift 由各自 session 以 `register.py check` 修復；屬 repo 級未清項，非本 O 範圍。
+
+### commit / push 實錄
+
+```
+LOCAL  : 5f6cc49902abb4422e07135d36a49cb7f0a59e64
+ORIGIN : 5f6cc49902abb4422e07135d36a49cb7f0a59e64
+LSREM  : 5f6cc49902abb4422e07135d36a49cb7f0a59e64   ← 三方一致
+parent : 51545ecc（= O22 內容 commit）
+push   : 51545ecc..5f6cc499  master -> master
+remote : github.com/LuciferNg/IDCM-Information-Dynamics-Cosmology-Model_Original-Research-Data_v10.0
+範圍   : 68 檔（+12489 / −48）｜越界檔案 0｜O23 工作樹殘留 0
+逃生   : REGISTER_GATE_ALLOW_DRIFT=1（原因見上）
+```
