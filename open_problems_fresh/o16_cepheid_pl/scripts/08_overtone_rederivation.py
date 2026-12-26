@@ -165,8 +165,8 @@ print("  ⟹ 週期比係恆星內部量 (period-density relation), 非 K_Chain 
 
 # ---------------- Q5b: PL-推導法偏差校準 (RR 為真值) ----------------
 print("\n[Q5b] PL-推導法系統偏差校準 (以 RR 為已知真值)")
-alpha_rrab, alpha_rrc = 4.1275, 3.9679   # O16→O186 服務量度 (01 §9.2)
-beta_rrab, beta_rrc = -2.0422, -2.6795
+alpha_rrab, alpha_rrc = 4.1660, 3.8176   # 全量樣本 (scripts/09, N=22478/11284)
+beta_rrab, beta_rrc = -1.9260, -2.5167
 dM_rr = beta_rrc - beta_rrab
 # δ = (β_f−β_o)/α ⟹ P_F/P_1O = 10^δ ⟹ P_1O/P_F = 10^(dM/α)
 rr_implied = 10 ** (dM_rr / alpha_rrab)
@@ -187,8 +187,10 @@ dM_pred = a_f * math.log10(1 / lit_cep)
 resid = abs(dM_obs) - dM_pred
 print(f"  以文獻 Cepheid 比 {lit_cep}: ΔM_pred = α·log(1/{lit_cep}) = {dM_pred:.4f}")
 print(f"  實測 |ΔM| = {abs(dM_obs):.4f}  ⟹ 殘餘 = {resid:+.4f} mag")
-print(f"  (RR 側: α={4.1275:.4f}, 比={med:.4f} ⟹ pred={4.1275*math.log10(1/med):.4f}, "
-      f"殘餘 {0.717-4.1275*math.log10(1/med):+.4f}  ← 來自 O16→O186 服務量度)")
+print(f"  (RR 側: α={alpha_rrab:.4f}, 比={med:.4f} ⟹ pred={alpha_rrab*math.log10(1/med):.4f}, "
+      f"殘餘 {0.717-alpha_rrab*math.log10(1/med):+.4f}  ← 全量樣本 scripts/09)")
+print("  ⚠️ 殘餘以 |ΔM|=0.717 起算（首輪截斷樣本之量度）；全量樣本基頻化得 −0.277，"
+      "其「殘餘」定義不同，故本行只作量級參考，不升格")
 print("  ⚠️ 兩類殘餘同號同量級 (0.13–0.19), 但無結構識別; ε=0.1545 貼近屬 post-hoc, 不採納")
 
 # ---------------- 總結 ----------------

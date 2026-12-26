@@ -171,7 +171,7 @@ print("\n[I] 文檔完整性")
 import os
 required = ["01_problem_record.md", "02_derivation.md", "03_band_dependence.md",
             "04_wesenheit.md", "05_zero_point.md", "06_gaia_dr4.md",
-            "07_gaia_dr4_attack2.md", "08_overtone_rederivation.md", "README.md", "final_result.md", "SESSION_START.md"]
+            "07_gaia_dr4_attack2.md", "08_overtone_rederivation.md", "09_gaia_dr4_rrlyrae_service.md", "10_residual_attack3.md", "README.md", "final_result.md", "SESSION_START.md"]
 for fn in required:
     ok = os.path.exists(fn)
     checks.append((f"存在 {fn}", 1, 1, 0, ok))
@@ -179,7 +179,7 @@ for fn in required:
         fails.append(f"缺文檔 {fn}")
 scripts = sorted(os.listdir("scripts")) if os.path.isdir("scripts") else []
 print(f"  scripts/: {scripts}")
-for s in ["01_verify_predictions.py", "02_band_dependence.py", "03_wesenheit.py", "04_zero_point.py", "06_gaia_dr4_cepheid.py", "07_gaia_dr4_attack2.py", "08_overtone_rederivation.py"]:
+for s in ["01_verify_predictions.py", "02_band_dependence.py", "03_wesenheit.py", "04_zero_point.py", "06_gaia_dr4_cepheid.py", "07_gaia_dr4_attack2.py", "08_overtone_rederivation.py", "09_gaia_dr4_rrlyrae_service.py", "10_residual_attack3.py"]:
     ok = s in scripts
     checks.append((f"存在 scripts/{s}", 1, 1, 0, ok))
     if not ok:
@@ -567,15 +567,172 @@ if _grows and os.path.exists(_rrd):
     chk("K3:ΔM = β_o−β_f", abs(_dM3), 0.6667, tol=2e-2)
     chk("K3:隱含 P_1O/P_F", _p1opf3, 0.6541, tol=1e-2)
     chk("K3:天真 γ_n ΔM", naive, -1.5038, tol=1e-3)
-    # 方法偏差校準 (RR 錨來自 01 §9.2 服務量度)
-    _dMrr = -2.6795 - (-2.0422)
-    _rr_imp = 10 ** (_dMrr / 4.1275)
+    # 方法偏差校準 (全量樣本, scripts/09)
+    _dMrr = -2.5167 - (-1.9260)
+    _rr_imp = 10 ** (_dMrr / 4.1660)
     _bias = _rr_imp / _med
-    chk("K3:RR PL 推導週期比", _rr_imp, 0.7008, tol=1e-2)
-    chk("K3:方法偏差因子", _bias, 0.9413, tol=1e-2)
-    chk("K3:Cepheid 偏差校正後", _p1opf3 / _bias, 0.6949, tol=1e-2)
+    chk("K3:RR PL 推導週期比", _rr_imp, 0.7215, tol=1e-2)
+    chk("K3:方法偏差因子", _bias, 0.9690, tol=1e-2)
+    chk("K3:Cepheid 偏差校正後", _p1opf3 / _bias, 0.6750, tol=1e-2)
     # 殘餘
     chk("K3:週期壓縮殘餘 (Cep)", abs(_dM3) - (-_rfr3[0]) * _math.log10(1 / 0.71), 0.1304, tol=2e-2)
+
+# ---------- §K4 09 RRab/RRc 全量樣本獨立重算 ----------
+print("\n[K4] 09 — RRab/RRc 全量樣本 (ORDER BY, 確定性)")
+_rrl = "data/gaia_dr4_rrlyrae_sample.csv"
+if os.path.exists(_rrl):
+    _rows = []
+    for _r in _csv.DictReader(open(_rrl, encoding="utf-8")):
+        _cls = _r["best_classification"]
+        _praw = _r["pf"] if _cls == "RRab" else _r["p1_o"]
+        try:
+            _P = float(_praw); _g = float(_r["int_average_g"])
+            _bp = float(_r["int_average_bp"]); _rp = float(_r["int_average_rp"])
+            _pxr = float(_r["parallax"])
+        except (TypeError, ValueError):
+            continue
+        if _P <= 0 or _pxr <= 0:
+            continue
+        _rows.append(dict(cls=_cls, logP=_math.log10(_P),
+                          MW=_g - 1.89 * (_bp - _rp) + 5 * _math.log10(_pxr) - 10))
+    _ra = [r for r in _rows if r["cls"] == "RRab"]
+    _rc = [r for r in _rows if r["cls"] == "RRc"]
+    print(f"  RRab N={len(_ra)}, RRc N={len(_rc)}")
+    chk("K4:RRab N (全量)", len(_ra), 22478, tol=1e-3)
+    chk("K4:RRc N (全量)", len(_rc), 11284, tol=1e-3)
+    _fa, _ = _fitm([r["logP"] for r in _ra], [r["MW"] for r in _ra])
+    _fc, _ = _fitm([r["logP"] for r in _rc], [r["MW"] for r in _rc])
+    chk("K4:α_RRab", -_fa[0], 4.1660, tol=1e-3)
+    chk("K4:β_RRab", _fa[1], -1.9260, tol=1e-3)
+    chk("K4:α_RRc", -_fc[0], 3.8176, tol=1e-3)
+    chk("K4:β_RRc", _fc[1], -2.5167, tol=1e-3)
+    _da4 = (-_fa[0]) - (-_fc[0])
+    _se4 = _math.sqrt(_fa[2] ** 2 + _fc[2] ** 2)
+    print(f"  Δα = {_da4:+.4f} ± {_se4:.4f}")
+    chk("K4:Δα 全量樣本", _da4, 0.3484, tol=1e-2)
+    chk("K4:σ_Δα", _se4, 0.1254, tol=1e-2)
+    chk("K4:統計張力 vs Li+2025 (σ)", abs(_da4 - 0.004) / _se4, 2.75, tol=5e-2)
+    # 分箱擺幅 (系統主導) — 需原始 px，第二次載入
+    _rows2 = []
+    for _r in _csv.DictReader(open(_rrl, encoding="utf-8")):
+        _cls = _r["best_classification"]
+        _praw = _r["pf"] if _cls == "RRab" else _r["p1_o"]
+        try:
+            _P = float(_praw); _g = float(_r["int_average_g"])
+            _bp = float(_r["int_average_bp"]); _rp = float(_r["int_average_rp"])
+            _pxr = float(_r["parallax"])
+        except (TypeError, ValueError):
+            continue
+        if _P <= 0 or _pxr <= 0:
+            continue
+        _rows2.append(dict(cls=_cls, logP=_math.log10(_P), px=_pxr,
+                           MW=_g - 1.89 * (_bp - _rp) + 5 * _math.log10(_pxr) - 10))
+    _spreads = []
+    for _lo, _hi in ((0.1, 0.2), (0.2, 0.3), (0.3, 0.5), (0.5, 10.0)):
+        _vals = {}
+        for _cls in ("RRab", "RRc"):
+            _sub = [r for r in _rows2 if r["cls"] == _cls and _lo <= r["px"] < _hi]
+            if len(_sub) < 40:
+                _vals = {}
+                break
+            _bb, _ = _fitm([r["logP"] for r in _sub], [r["MW"] for r in _sub])
+            _vals[_cls] = -_bb[0]
+        if len(_vals) == 2:
+            _spreads.append(_vals["RRab"] - _vals["RRc"])
+    if _spreads:
+        _span = max(_spreads) - min(_spreads)
+        print(f"  分箱 Δα: {[round(v,4) for v in _spreads]}, 擺幅 {_span:.3f}")
+        chk("K4:分箱擺幅 (應 ≈0.793, >0.5 ⟹ 系統主導)", _span, 0.793, tol=3e-2)
+
+# ---------- §K5 10 攻堅第三輪 — R1/R2/R3 獨立重算 ----------
+print("\n[K5] 10 — R1 ΔM 穩定 / R2 ill-posed / R3 匹配窗")
+if _grows:
+    _co = [r for r in _grows if "FIRST_OVERTONE" in r["mode"]]
+    _cf = _fund
+    _R = 1.89
+    _Wf = [r["G"] - _R * r["col"] + 5 * _math.log10(r["px"]) - 10 for r in _cf]
+    _Wo = [r["G"] - _R * r["col"] + 5 * _math.log10(r["px"]) - 10 for r in _co]
+    _pxf = [r["px"] for r in _cf]
+    _pxo = [r["px"] for r in _co]
+    # R1a ΔM 分箱
+    _claims = [(0.05, 0.1, -0.6783), (0.1, 0.15, -0.6786), (0.15, 0.2, -0.7107),
+               (0.2, 0.3, -1.1830), (0.3, 0.5, -0.5430)]
+    _dms = []
+    for _lo, _hi, _cl in _claims:
+        _fi = [i for i, p in enumerate(_pxf) if _lo <= p < _hi]
+        _oi = [i for i, p in enumerate(_pxo) if _lo <= p < _hi]
+        if len(_fi) < 40 or len(_oi) < 40:
+            continue
+        _rf, _ = _fitm([_cf[i]["logP"] for i in _fi], [_Wf[i] for i in _fi])
+        _ro, _ = _fitm([_co[i]["logP"] for i in _oi], [_Wo[i] for i in _oi])
+        _d = (_ro[0] * 1.0 + _ro[1]) - (_rf[0] * 1.0 + _rf[1])
+        _dms.append(_d)
+        chk(f"K5:R1a ΔM bin[{_lo},{_hi})", _d, _cl, tol=2e-2)
+    if _dms:
+        _spread = max(_dms) - min(_dms)
+        chk("K5:R1a ΔM 箱間擺幅", _spread, 0.6397, tol=5e-2)
+    # R1b R 掃描殘餘
+    _res = []
+    for _RR, _cl in ((1.50, 0.0915), (1.70, 0.1429), (1.89, 0.1304),
+                     (2.10, 0.0632), (2.30, 0.0942)):
+        _Wa = [r["G"] - _RR * r["col"] + 5 * _math.log10(r["px"]) - 10 for r in _cf]
+        _Wb = [r["G"] - _RR * r["col"] + 5 * _math.log10(r["px"]) - 10 for r in _co]
+        _ra, _ = _fitm([r["logP"] for r in _cf], _Wa)
+        _rb, _ = _fitm([r["logP"] for r in _co], _Wb)
+        _dm = (_rb[0] + _rb[1]) - (_ra[0] + _ra[1])
+        _rr2 = abs(_dm) - (-_ra[0]) * _math.log10(1 / 0.71)
+        _res.append(_rr2)
+        chk(f"K5:R1b 殘餘 R={_RR}", _rr2, _cl, tol=4e-2)
+    if len(_res) >= 2:
+        chk("K5:R1b 殘餘擺幅 (5 點)", max(_res) - min(_res), 0.0797, tol=5e-2)
+    # R2 ill-posed: RR Δα ≠ 0 ⟹ ΔM 隨 logP
+    _rrl2 = "data/gaia_dr4_rrlyrae_sample.csv"
+    if os.path.exists(_rrl2):
+        _R2 = []
+        for _r in _csv.DictReader(open(_rrl2, encoding="utf-8")):
+            _cls = _r["best_classification"]
+            _pr = _r["pf"] if _cls == "RRab" else _r["p1_o"]
+            try:
+                _P = float(_pr); _g = float(_r["int_average_g"])
+                _bp = float(_r["int_average_bp"]); _rp = float(_r["int_average_rp"])
+                _pxx = float(_r["parallax"])
+            except (TypeError, ValueError):
+                continue
+            if _P <= 0 or _pxx <= 0:
+                continue
+            _R2.append(dict(cls=_cls, logP=_math.log10(_P),
+                            MW=_g - 1.89 * (_bp - _rp) + 5 * _math.log10(_pxx) - 10))
+        _aa = [r for r in _R2 if r["cls"] == "RRab"]
+        _cc = [r for r in _R2 if r["cls"] == "RRc"]
+        _f1, _ = _fitm([r["logP"] for r in _aa], [r["MW"] for r in _aa])
+        _f2, _ = _fitm([r["logP"] for r in _cc], [r["MW"] for r in _cc])
+
+        def _dmR(x):
+            return (_f2[0] * x + _f2[1]) - (_f1[0] * x + _f1[1])
+
+        chk("K5:R2 Δα (RR)", (-_f1[0]) - (-_f2[0]), 0.3484, tol=2e-2)
+        chk("K5:R2 ΔM(logP=−0.7)", _dmR(-0.7), -0.8345, tol=3e-2)
+        chk("K5:R2 ΔM(logP=−0.3)", _dmR(-0.3), -0.6951, tol=3e-2)
+        chk("K5:R2 ΔM 跨窗變化", abs(_dmR(-0.7)) - abs(_dmR(-0.3)), 0.1394, tol=5e-2)
+    # R3 匹配窗寬度 (金屬–週期相關之證據)
+    _wf3 = [r for r in _cf if r["feh"] is not None]
+    if len(_wf3) > 100:
+        _fx = sorted(r["feh"] for r in _wf3)
+        _mf = _fx[len(_fx) // 2]
+        _pa = [r for r in _wf3 if r["feh"] < _mf]
+        _ri = [r for r in _wf3 if r["feh"] >= _mf]
+
+        def _iq(v):
+            v = sorted(v)
+            return v[len(v) // 4], v[3 * len(v) // 4]
+
+        _ip, _ir = _iq([r["logP"] for r in _pa]), _iq([r["logP"] for r in _ri])
+        _w = min(_ip[1], _ir[1]) - max(_ip[0], _ir[0])
+        print(f"  R3 交集窗寬 = {_w:.4f} dex")
+        chk("K5:R3 交集配對窗寬 (金屬–週期相關)", _w, 0.037, tol=5e-2)
+        checks.append(("K5:R3 窗寬 <0.25 ⟹ 匹配窗不存在", _w, _w, 0, _w < 0.25))
+        if _w < 0.25:
+            print("  ✅ 證實 [Fe/H] 與週期強相關 ⟹ 嚴格配對不可行")
 
 # ---------- 總結 ----------
 print("\n" + "=" * 78)

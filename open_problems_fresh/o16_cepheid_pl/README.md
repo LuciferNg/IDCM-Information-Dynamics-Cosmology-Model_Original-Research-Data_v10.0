@@ -1,6 +1,6 @@
 # O16 — Cepheid PL 關係嘅 K_Chain 耦合機制
 
-## 狀態： 🟢 全面閉合 (20/20 驗證 + 167/167 全鏈審計 PASS, 2026-12-05)
+## 狀態： 🟢 全面閉合 (20/20 驗證 + 199/199 全鏈審計 PASS, 2026-12-05)
 
 Cepheid 週光關係 (PL / Leavitt Law) 嘅 K_Chain 結構推導。
 **波段依賴 ε(λ) + Wesenheit + 零點 β(λ) 全部閉合！**
@@ -17,13 +17,21 @@ Cepheid 週光關係 (PL / Leavitt Law) 嘅 K_Chain 結構推導。
 | `06_gaia_dr4.md` | Gaia DR4 盲測（P6 否證 / P7 初判） | 🔴 P6 |
 | `07_gaia_dr4_attack2.md` | 第二輪：Malmquist 4.0%、P7 判詞撤回 | ⚠️ 更正 |
 | `08_overtone_rederivation.md` | 重推：模式無關定理、ΔM 屬繼承量 | 🟢 Q1 / 🔴 P6 |
+| `09_gaia_dr4_rrlyrae_service.md` | RRab/RRc 服務量度 + 非確定性缺陷修復 | 🔴 無鑑別力 |
+| `10_residual_attack3.md` | 第三輪：殘餘非結構、P7 匹配差分 | 🔴/🔴/🟡 |
 | `scripts/01_verify_predictions.py` | 核心驗證 | ✅ 6/6 |
 | `scripts/02_band_dependence.py` | 波段依賴驗證 | ✅ 5/5 |
 | `scripts/03_wesenheit.py` | Wesenheit 驗證 | ✅ 6/6 |
 | `scripts/04_zero_point.py` | 零點驗證 | ✅ 3/3 |
-| `scripts/05_audit_chain.py` | 全鏈審計 (獨立重算 vs 文檔宣稱) | ✅ 167/167 |
+| `scripts/05_audit_chain.py` | 全鏈審計 (獨立重算 vs 文檔宣稱) | ✅ 199/199 |
 | `scripts/06_gaia_dr4_cepheid.py` | Gaia DR4 Cepheid PL 盲測 | ✅ 跑通 |
+| `scripts/07_gaia_dr4_attack2.py` | Malmquist / ΔM / 金屬系統 拆解 | ✅ 跑通 |
+| `scripts/08_overtone_rederivation.py` | 泛音重推（模式無關定理） | ✅ 13/13 |
+| `scripts/09_gaia_dr4_rrlyrae_service.py` | RRab/RRc 全量樣本服務量度 | ✅ 7/7 |
+| `scripts/10_residual_attack3.py` | 第三輪：ΔM 穩定 / RR 適定性 / P7 匹配差分 | ✅ 8/8 |
 | `data/gaia_dr4_cepheid_sample.csv` | DR4 樣本 (1833 DCEP) | ✅ |
+| `data/gaia_dr4_rrlyrae_sample.csv` | DR4 RR Lyrae 全量 (33,847 條) | ✅ |
+| `data/rrd_period_ratios.csv` | RRd 同體雙週期比 (2,000 星) | ✅ |
 | `data/band_dependence_results.json` | 波段結果數據 | ✅ |
 | `SESSION_START.md` | 啟動文件 | ✅ |
 
