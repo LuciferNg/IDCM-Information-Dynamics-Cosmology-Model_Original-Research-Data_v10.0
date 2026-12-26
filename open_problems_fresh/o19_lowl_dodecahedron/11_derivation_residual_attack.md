@@ -251,3 +251,20 @@ canon 用 ICRS (332.3°, 18.7°)（慣量特徵值近簡併：−0.194070, −0.
   `open_problems_fresh/o19_lowl_dodecahedron/logs/10_residual_cs_theorems.txt`
 - 上游裁定：`open_problems_fresh/o19_lowl_dodecahedron/10_audit_verify_20261226.md` §七
 - 上層記錄：`open_problems_fresh/o19_lowl_dodecahedron/01_problem_record.md`
+
+---
+
+## 八、第三輪後之狀態更新（2026-12-26 同日 append；上文不動）
+
+全文見 `open_problems_fresh/o19_lowl_dodecahedron/12_derivation_axis_and_class_nogo.md`。
+
+| 碼 | 第二輪判 | 第三輪終判 | 依據 |
+|:--|:--|:--|:--|
+| SO1 | 🟡 仍未閉（3.53σ） | 🔴 **判死** | canon 軸病態（條件數 1.3e5、擾動 median 20.46°）；良態 ℓ=2 軸 ⟹ 對 Planck 0.05σ（p=0.479）、歐拉角 (24.78°,354.40°,120.49°) 不入窗 ⟹ 3.53σ 係病態軸產物 |
+| SO2 | 🟡 新開（前設級） | 🔴 **判死** | `I_w` 因 tr = Σw = 0 ⟹ λ_max−λ_mid = 4.3e−6 ⟹ 最大特徵向量為病態對象；良態替代 = ℓ=2 帶限圖最大功率方向（散佈 0.000°） |
+| CL5 | 🔴 新開（大） | 🔴 **閉（no-go）** | 4 個可測 sub-structure 族全部不可解釋譜形（對比度 93.7→4.9e13 vs Planck 6.11）；第 5 族（S30）結構性無號 |
+
+**新增殘留**：**CL6**（低 ℓ 譜形須尺度無關機制，非幾何 tessellation —— 🔴 最大）、
+**SO3**（軸良態性須事前證明 —— 🟡 方法級，本輪示範良態軸不支持對齊）。
+
+**本輪後殘留總數**：4 項（CL6 🔴、SO3 🟡、VN1 🟢、UP1 ⚪）—— 相對第一輪 10 項。

@@ -25,8 +25,13 @@ CL3 C₄₄/C₂ 循環（w(44)=1.34e−27）｜ **CL4 二值 tessellation 形�
 CS1/CS2 a/2π = 180/N_d 恆等式不可能（差 1.507%，Niven ⟹ 對任何 N 皆非）
 
 ## 🟡 未閉合
-SO1 SO(3) 對齊 10⁷ MC p=2.099e−4（3.53σ < 5σ），且軸唔唯一 ｜ SO2 A₅ 軸定義未結構化 ｜
-CL5 須離開 ±1 二值族 ｜ 台帳見 `open_problems_fresh/o19_lowl_dodecahedron/10_audit_verify_20261226.md` §十
+SO3 軸良態性須事前證明（良態軸不支持對齊）｜ CL6 須尺度無關機制 ｜
+台帳見 `open_problems_fresh/o19_lowl_dodecahedron/10_audit_verify_20261226.md` §十一
+
+## 已判死（第三輪）
+SO1／SO2 判死：canon 軸 cond 1.3e5、擾動 median 20.46° ⟹ 病態；良態 ℓ=2 軸下
+對 Planck 四極軸 0.05σ（p=0.479）、歐拉角 (24.78°,354.40°,120.49°) 不入窗。
+CL5 no-go：4 個可測 sub-structure 族對比度 93.7→4.9e13（Planck 6.11）。
 
 ## 依賴
 `p4_cmb_cold_spot`（a5_nodes.txt）→ O95（N_d=44）→ O19 → `p3_cmb_cl`

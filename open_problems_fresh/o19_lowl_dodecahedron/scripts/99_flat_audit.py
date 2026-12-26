@@ -32,6 +32,7 @@ DERIV_DOCS = [
     "08_derivation_geodesic_feathering.md",
     "09_derivation_coldspot_crossscale.md",
     "11_derivation_residual_attack.md",
+    "12_derivation_axis_and_class_nogo.md",
 ]
 NUMBERED_DOCS = ["01_problem_record.md"] + DERIV_DOCS[:3] + ["05_handover.md"] + DERIV_DOCS[3:7] + \
                 ["10_audit_verify_20261226.md"] + DERIV_DOCS[7:]
@@ -41,6 +42,7 @@ SCRIPTS_EXPECTED = [
     "03_planck_comparison.py", "04_voronoi_closure.py", "05_final_closure.py",
     "06_feathering_closure.py", "07_probe_env.py", "08_residual_cl_zeroparam.py",
     "09_residual_so3_null.py", "10_residual_cs_theorems.py",
+    "11_axis_canonical_so2.py", "12_residual_cl5_family_scan.py",
     "99_verify.py", "99_audit.py", "99_doc_audit.py", AUDIT_SELF,
 ]
 

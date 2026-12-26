@@ -162,6 +162,7 @@ data/
 | `09_derivation_coldspot_crossscale.md` | `scripts/01_…`、`scripts/02_…` | 🟡 |
 | `10_audit_verify_20261226.md` | `scripts/99_verify.py`、`scripts/99_audit.py`、`scripts/99_doc_audit.py`、`scripts/99_flat_audit.py` | 審計裁定 |
 | `11_derivation_residual_attack.md` | `scripts/08_residual_cl_zeroparam.py`、`scripts/09_residual_so3_null.py`、`scripts/10_residual_cs_theorems.py` | 殘留攻堅（CL1/CL2/CL4/SO1/CS1–CS3） |
+| `12_derivation_axis_and_class_nogo.md` | `scripts/11_axis_canonical_so2.py`、`scripts/12_residual_cl5_family_scan.py` | 第三輪（SO1/SO2 判死、CL5 no-go） |
 | `problem_start.md` | — | 問題入口（四件套） |
 | `SESSION_START.md` | — | 啟動文件（四件套） |
 | `README.md` | — | 索引（四件套） |
