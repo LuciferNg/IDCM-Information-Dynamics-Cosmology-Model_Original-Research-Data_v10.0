@@ -36,6 +36,7 @@ IDCM: H₀_idcm = c/R_H = 72.59 km/s/Mpc。校準方法 = 唔同投影層偏移�
 | 20 | 12-26 | MC null + 協方差核 + NGC4258 排除重論證 | scripts/13 | MC p=0.303 ✅; MCP 無 covariance 可加; 排除 = peculiar-velocity 主導 (3 模型 >16σ) |
 | 21 | 12-26 | 文檔更正寫入 (append-only) + O79 回執 | 02_closure_record §10 + docs/01 + final_result + README | O79 用律錯域 (線性律 ℓ≥0.3) |
 | 22 | 12-26 | 殘留攻堅: 平滑角 14.5669° 結構來源 (register O11/rms-smoothing-angle open) | scripts/15 + docs/03 | θ* 217 候選 0 命中 ⟹ 不可推導 → 永久降約定; ★ℓ=12=B·N_gen (θ=15°) dev −1.28% 🟡 |
+| 23 | 12-26 | **文檔補齊**: scripts 01–10 推導過程文檔 (原只散在 02_closure_record 摘要) | docs/04–08 (逐支推導) + docs/09 (審計鏈) + docs/10 (註冊表) + scripts/16 (三向對賬) | 修 2 個真斷鏈: scripts/01 懸空指引 (`02_structural_search.md` 從未存在 → docs/04)、§相關檔案 `docs/02_closure_record.md` 前綴錯 (實為根目錄); 孤兒/斷鏈/無溯源/懸空 全 0 |
 
 ## 閉合摘要 (2026-08-20, 09-11 審計確認)
 
@@ -75,7 +76,7 @@ IDCM: H₀_idcm = c/R_H = 72.59 km/s/Mpc。校準方法 = 唔同投影層偏移�
 ```
 main_problems/p8_h0_tension/scripts/
 main_problems/p8_h0_tension/08_calibration_mechanism.md
-docs/02_closure_record.md
+02_closure_record.md
 ```
 
 ## 技能

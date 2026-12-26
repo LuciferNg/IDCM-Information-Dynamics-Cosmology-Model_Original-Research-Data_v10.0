@@ -64,6 +64,11 @@ O169 (D_app 伸長律) → O11 (Mendeleev 測試用 E(ℓ))
 
 ## 驗證
 
-13 scripts (01–13) 全部 exit=0; 文檔 verifier 20/20; 公式級審計 37/37 (2026-09-11);
+16 scripts (01–16) 全部 exit=0; 文檔 verifier 20/20 (舊律歷史段); 公式級審計 37/37 (2026-09-11);
+audit-verify **36/36 PASS** (2026-12-26, A–H 含 Planck 獨立重算 + 三向對賬); registry **7/7 PASS**;
+session check 14 支 smoke 全綠 (覆蓋 16 支)。
+
+**文檔**: 10 份 — 推導過程文檔由 3 份補齊至 10 份 (docs/04–08 = scripts/01–08 逐支推導過程；
+docs/09 審計鏈; docs/10 腳本↔文檔註冊表)。
 現行律重算 11/12/13 (2026-12-26, mpmath dps=40); MC null p=0.303。
 詳見 02_closure_record.md §9–§10 + docs/01_new_law_recompute.md + 01_problem_record.md 推導時序索引。

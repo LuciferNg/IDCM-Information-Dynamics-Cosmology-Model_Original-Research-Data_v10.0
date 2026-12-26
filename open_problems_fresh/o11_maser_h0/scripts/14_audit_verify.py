@@ -41,16 +41,24 @@ docs = sorted(f for f in os.listdir(os.path.join(BASE, "docs")) if f.endswith(".
 print(f"  scripts: {len(scripts)} → {scripts}")
 print(f"  docs: {len(docs)} → {docs}")
 
-chk("A1 scripts 11–15 存在 (現行律 + 殘留攻堅)",
+chk("A1 scripts 11–16 存在 (現行律 + 殘留 + registry)",
     all(s in scripts for s in ["11_new_law_recompute.py",
                                "12_new_law_low_ell_recompute.py",
                                "13_mc_null_and_exclusion.py",
                                "14_audit_verify.py",
-                               "15_rms_angle_structure.py"]))
-chk("A2 docs 01/02/03 存在",
+                               "15_rms_angle_structure.py",
+                               "16_script_doc_registry.py"]))
+chk("A2 docs 01–10 存在",
     all(x in docs for x in ["01_new_law_recompute.md", "02_o79_handoff_reply.md",
-                            "03_rms_smoothing_angle_closure.md"]))
-chk("A3 scripts 01–15 齊 (15 支)", len(scripts) == 15, f"len={len(scripts)}")
+                            "03_rms_smoothing_angle_closure.md",
+                            "04_structural_search_derivation.md",
+                            "05_statistical_significance_derivation.md",
+                            "06_mendeleev_test_derivation.md",
+                            "07_model_dependence_derivation.md",
+                            "08_final_verification_derivation.md",
+                            "09_audit_chain.md",
+                            "10_script_doc_registry.md"]))
+chk("A3 scripts 01–16 齊 (16 支)", len(scripts) == 16, f"len={len(scripts)}")
 
 # 文檔引用 ↔ 實體 (雙向)
 all_docs = {}
@@ -162,6 +170,11 @@ for f, t in all_docs.items():
             if not cand:
                 missing_files.append((f, tok))
 uniq_missing = sorted(set(missing_files))
+# 歷史引述白名單: 只可作「已修/不存在」之記錄出現 (同檔須有標記詞), 不可作活引用
+_DEAD = {("02_" + "structural_search.md"), "02_closure_record.md"}
+_MARK = ("已修", "從未存在", "不存在", "歷史引用", "懸空", "前綴錯", "真斷鏈")
+uniq_missing = sorted({(f, t) for f, t in uniq_missing
+                       if not (t in _DEAD and any(mk in all_docs[f] for mk in _MARK))})
 print(f"  unresolved tokens: {len(uniq_missing)}")
 for x in uniq_missing[:20]:
     print("   ", x)
@@ -172,7 +185,7 @@ print("\n[E] 時序索引")
 pr = all_docs["01_problem_record.md"]
 rows = re.findall(r"^\|\s*(\d+)\s*\|\s*([0-9]{2}-[0-9]{2}[^|]*)\|", pr, re.M)
 nums = [int(n) for n, _ in rows]
-chk("E1 時序 rows 連續 1..22", nums == list(range(1, len(nums) + 1)) and max(nums) == 22,
+chk("E1 時序 rows 連續 1..23", nums == list(range(1, len(nums) + 1)) and max(nums) == 23,
     f"nums={nums[:3]}...{nums[-3:] if nums else ''} len={len(nums)}")
 chk("E2 有時序 rows 16–21 (2026-09/12 事件)",
     all(i in nums for i in (16, 17, 18, 19, 20, 21)))
@@ -231,6 +244,33 @@ try:
     chk("G8 180/θ* = 12.3567 (ℓ=12 最近整數)", "12.3567" in d03)
 except Exception as e:  # noqa: BLE001
     chk("G5-G8 平滑角獨立重算 (numpy/Planck 可讀)", False, str(e)[:80])
+
+# ---------- H. 腳本↔文檔三向對賬 (docs 04–10 推導過程文檔) ----------
+print("\n[H] 腳本↔文檔三向對賬")
+_new_docs = ["04_structural_search_derivation.md",
+             "05_statistical_significance_derivation.md",
+             "06_mendeleev_test_derivation.md",
+             "07_model_dependence_derivation.md",
+             "08_final_verification_derivation.md",
+             "09_audit_chain.md",
+             "10_script_doc_registry.md"]
+nosrc = [d for d in _new_docs
+         if not re.search(r"scripts/[0-9]{2}", all_docs.get("docs/" + d, ""))]
+chk("H1 docs 04–10 每份有腳本溯源", nosrc == [], f"無溯源={nosrc}")
+_txt = "".join(all_docs.values())
+_orph = [s for s in scripts if s not in _txt]
+chk("H2 孤兒腳本 = 0 (16 支全被引用)", _orph == [], f"孤兒={_orph}")
+_dref = set(re.findall(r"scripts/([0-9]{2}_[A-Za-z0-9_]+\.py)", _txt))
+_miss = sorted(r for r in _dref if r not in scripts)
+chk("H3 腳本斷鏈 = 0", _miss == [], f"缺失={_miss}")
+_doc_refs = set(re.findall(r"docs/([0-9]{2}_[a-z_0-9]+\.md)", _txt))
+_root_md = {f for f in os.listdir(BASE) if f.endswith(".md")}
+_missd = sorted(r for r in _doc_refs
+                if r not in docs and r not in _root_md and r not in _DEAD)
+chk("H4 文檔斷鏈 = 0 (docs/NN 引用全存在)", _missd == [], f"缺失={_missd}")
+chk("H5 scripts/01 懸空指引已修 (docs/04 出現於 docstring)",
+    ("02_" + "structural_search.md") not in rd("scripts/01_structural_search.py")
+    and "docs/04_structural_search_derivation.md" in rd("scripts/01_structural_search.py"))
 
 print("\n" + "=" * 84)
 print(f"AUDIT RESULT: {len(PASS)}/{len(PASS)+len(FAIL)} PASS")

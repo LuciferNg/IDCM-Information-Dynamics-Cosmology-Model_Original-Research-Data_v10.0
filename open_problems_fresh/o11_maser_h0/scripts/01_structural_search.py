@@ -148,5 +148,5 @@ print(f"  → 如果最新值係 73.5, offset 得 {(73.5/72.59-1)*100:.3f}%, 唔
 print(f"  73.5/72.59 - 1 = {(73.5/72.59-1)*100:.4f}%")
 
 print("\n" + "="*70)
-print("結論: 見 02_structural_search.md")
+print("結論: 見 docs/04_structural_search_derivation.md")
 print("="*70)

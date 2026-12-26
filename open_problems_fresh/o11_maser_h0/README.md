@@ -28,9 +28,17 @@ SESSION_START.md       — 啟動文件 + O169 修正點 (已處理)
 docs/01_new_law_recompute.md — 現行律重算 + O79 handoff 處置
 docs/02_o79_handoff_reply.md — O79 回執
 docs/03_rms_smoothing_angle_closure.md — 平滑角 14.5669° 攻堅 (殘留 closed)
+docs/04_structural_search_derivation.md — 結構搜索推導 (scripts/01)
+docs/05_statistical_significance_derivation.md — 統計顯著性推導 (scripts/02)
+docs/06_mendeleev_test_derivation.md — Mendeleev 零參數測試推導 (scripts/03)
+docs/07_model_dependence_derivation.md — 模型依賴 / likelihood 重現推導 (scripts/04-06)
+docs/08_final_verification_derivation.md — 最終驗證 + verifier v2 (scripts/07-08)
+docs/09_audit_chain.md — 四層審計鏈架構 (scripts/09,10,14,16)
+docs/10_script_doc_registry.md — 腳本↔文檔註冊表 (全 16 支)
 scripts/01-10          — 舊律時期驗證腳本 (歷史, 保留)
 scripts/11-14          — 現行律重算 + audit-verify
 scripts/15             — 平滑角結構搜索 (Planck TT 實讀)
+scripts/16             — 腳本↔文檔三向對賬 (registry)
 ```
 
 ## 可證偽預測

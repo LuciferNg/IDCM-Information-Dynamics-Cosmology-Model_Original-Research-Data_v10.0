@@ -46,9 +46,17 @@ expected = [
     "scripts/13_mc_null_and_exclusion.py",
     "scripts/14_audit_verify.py",
     "scripts/15_rms_angle_structure.py",
+    "scripts/16_script_doc_registry.py",
     "docs/01_new_law_recompute.md",
     "docs/02_o79_handoff_reply.md",
     "docs/03_rms_smoothing_angle_closure.md",
+    "docs/04_structural_search_derivation.md",
+    "docs/05_statistical_significance_derivation.md",
+    "docs/06_mendeleev_test_derivation.md",
+    "docs/07_model_dependence_derivation.md",
+    "docs/08_final_verification_derivation.md",
+    "docs/09_audit_chain.md",
+    "docs/10_script_doc_registry.md",
 ]
 for f in expected:
     p = os.path.join(BASE, f)
@@ -111,6 +119,7 @@ smoke = {
     "12_new_law_low_ell_recompute.py": ["6.023"],
     "13_mc_null_and_exclusion.py": ["0.30285"],
     "15_rms_angle_structure.py": ["14.5669"],
+    "16_script_doc_registry.py": ["REGISTRY RESULT"],
 }
 all_ok = True
 for script, needles in smoke.items():
