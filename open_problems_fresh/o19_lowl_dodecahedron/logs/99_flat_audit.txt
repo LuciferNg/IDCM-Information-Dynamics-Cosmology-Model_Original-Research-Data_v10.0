@@ -4,11 +4,11 @@ O19 FLAT RECORD AUDIT
 
 [A] 清冊
   [PASS] A1 期望文檔全部存在 :: all present
-  [PASS] A2 scripts 集合 == 期望 :: n=11
-  [PASS] F2 編號連續 01..10 :: nums=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  [PASS] A2 scripts 集合 == 期望 :: n=15
+  [PASS] F2 編號連續 01..11（無缺號無重號） :: nums=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] exp=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
 
 [B] 推導文檔層 F1–F7
-  [PASS] F1 推導文檔集合齊 :: n_expected=7
+  [PASS] F1 推導文檔集合齊 :: n_expected=8
   [PASS] F3 文檔引用腳本全部存在（斷鏈 0） :: 0 broken
        F4 排除審計層（自身，無推導文檔引用）: ['99_audit.py', '99_doc_audit.py', '99_flat_audit.py', '99_verify.py']
   [PASS] F4 每支生產支被至少一份推導文檔引用（孤兒 0） :: 0 orphan
@@ -17,7 +17,7 @@ O19 FLAT RECORD AUDIT
   [PASS] F7 每份推導文檔有檔案索引段 :: all present
 
 [C] data 溯源
-  [PASS] C1 每份 data 被至少一份文檔具名引用（孤兒 0） :: 0 orphan (n=13)
+  [PASS] C1 每份 data 被至少一份文檔具名引用（孤兒 0） :: 0 orphan (n=16)
        C2 排除本支自身產物（檢查後才寫）: ['99_flat_audit.json']
   [PASS] C2 文檔引用 data 全部存在（斷鏈 0） :: 0 broken
   [PASS] C3 data/ 無 .py 檔 :: clean

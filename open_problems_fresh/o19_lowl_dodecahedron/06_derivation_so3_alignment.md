@@ -95,6 +95,16 @@ Planck 觀測到 ℓ=2（四極）與 ℓ=3（八極）之功率極大軸幾乎�
   `open_problems_fresh/o19_lowl_dodecahedron/10_audit_verify_20261226.md` §殘留）。
   另：A₅ 軸本身由 sign-weighted 慣量定出，屬**本記錄內選擇**（非上游給定）。
 
+> **⚠ 附註（2026-12-26 殘留攻堅追加，原文不動）**：SO1 已做 MC null（10⁷），**仍未閉**：
+> - 入窗率 p = 2099/10⁷ = **2.099e−4 ⟹ 3.53σ**，遠未達本記錄 5σ 門檻（p < 2.87e−7）。
+> - **軸唔唯一（本輪新發現）**：本記錄 canon 軸 ICRS (332.3°,18.7°)，但 sign-weighted 慣量
+>   argmax|λ| 給 ICRS (179.9998°, 69.0950°)（特徵值近簡併 −0.194070/−0.194066/+0.388136）。
+>   同一 Planck 軸改用慣量軸 ⟹ γ=192.03°、α=161.53°、β=58.39° ⟹ **三窗全不入**
+>   ⟹ 對齊結論**依賴軸之定義**，look-elsewhere 未計入。
+> - 本支向量化 Rodrigues 已**逐位重現** canon (145.0273/106.8380/122.7355/147.3361)（偏差 0.0000°）。
+> ⟹ 上列 🟢 判詞降 **🟡**；新增殘留 **SO2**（軸之定義須先結構化）。
+> 詳見 `open_problems_fresh/o19_lowl_dodecahedron/11_derivation_residual_attack.md` §4.3。
+
 ## 七、檔案索引（全路徑）
 
 - 腳本：`open_problems_fresh/o19_lowl_dodecahedron/scripts/02_deep_analysis.py`

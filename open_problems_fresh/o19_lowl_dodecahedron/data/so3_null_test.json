@@ -1,0 +1,46 @@
+{
+  "a5_axis_icrs_canon": [
+    332.3,
+    18.7
+  ],
+  "a5_axis_icrs_inertia_variant": [
+    179.9998122490018,
+    69.09495953990627
+  ],
+  "axis_unique": false,
+  "target": [
+    144.0,
+    108.0,
+    120.0
+  ],
+  "tol_deg": 3.0,
+  "nsamp": 10000000,
+  "seed": 20261226,
+  "canon_reproduced": {
+    "gamma": 145.0272559412691,
+    "alpha": 106.83803050889772,
+    "beta": 122.73554810417673,
+    "theta": 147.336051189783,
+    "match": true
+  },
+  "counts": {
+    "gamma": 124779,
+    "alpha": 123032,
+    "beta": 177371,
+    "joint": 2099,
+    "relaxed": 27068
+  },
+  "prob": {
+    "gamma": 0.0124779,
+    "alpha": 0.0123032,
+    "beta": 0.0177371,
+    "joint": 0.0002099,
+    "independence_benchmark": 2.7229658787392875e-06,
+    "relaxed": 0.0027068
+  },
+  "sigma": {
+    "joint": 3.5273131137635065,
+    "relaxed": 2.7813340525527748,
+    "upper_bound_if_zero": 5.1993375821928165
+  }
+}

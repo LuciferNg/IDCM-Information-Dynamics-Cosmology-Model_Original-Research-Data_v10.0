@@ -31,15 +31,17 @@ DERIV_DOCS = [
     "07_derivation_voronoi_partition.md",
     "08_derivation_geodesic_feathering.md",
     "09_derivation_coldspot_crossscale.md",
+    "11_derivation_residual_attack.md",
 ]
-NUMBERED_DOCS = ["01_problem_record.md"] + DERIV_DOCS[:3] + ["05_handover.md"] + DERIV_DOCS[3:] + \
-                ["10_audit_verify_20261226.md"]
+NUMBERED_DOCS = ["01_problem_record.md"] + DERIV_DOCS[:3] + ["05_handover.md"] + DERIV_DOCS[3:7] + \
+                ["10_audit_verify_20261226.md"] + DERIV_DOCS[7:]
 FOUR_PIECE = ["problem_start.md", "SESSION_START.md", "README.md", "final_result.md"]
 SCRIPTS_EXPECTED = [
     "01_a5_node_analysis.py", "02_deep_analysis.py", "03_master_closure.py",
     "03_planck_comparison.py", "04_voronoi_closure.py", "05_final_closure.py",
-    "06_feathering_closure.py", "99_verify.py", "99_audit.py", "99_doc_audit.py",
-    AUDIT_SELF,
+    "06_feathering_closure.py", "07_probe_env.py", "08_residual_cl_zeroparam.py",
+    "09_residual_so3_null.py", "10_residual_cs_theorems.py",
+    "99_verify.py", "99_audit.py", "99_doc_audit.py", AUDIT_SELF,
 ]
 
 print("=" * 70)
@@ -55,10 +57,12 @@ scripts_now = sorted(os.path.basename(p) for p in glob.glob("scripts/*.py"))
 chk("A2 scripts 集合 == 期望", scripts_now == sorted(SCRIPTS_EXPECTED),
     f"now={scripts_now}" if scripts_now != sorted(SCRIPTS_EXPECTED) else f"n={len(scripts_now)}")
 
-# F2 編號連續（01..10）
+# F2 編號連續（由期望清單導出 01..N；N 隨記錄增長，禁寫死）
 nums = sorted({int(m.group(1)) for f in os.listdir(BASE)
                if (m := re.match(r"^(\d{2})_", f)) and f.endswith(".md")})
-chk("F2 編號連續 01..10", nums == list(range(1, 11)), f"nums={nums}")
+exp_nums = sorted({int(f[:2]) for f in NUMBERED_DOCS if re.match(r"^\d{2}_", f)})
+chk(f"F2 編號連續 01..{exp_nums[-1]:02d}（無缺號無重號）", nums == exp_nums,
+    f"nums={nums} exp={exp_nums}")
 
 # ══ B. 推導文檔層 F1–F7 ══════════════════════════════════════
 print("\n[B] 推導文檔層 F1–F7")

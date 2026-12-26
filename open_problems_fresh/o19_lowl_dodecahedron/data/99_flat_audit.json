@@ -10,17 +10,17 @@
     {
       "name": "A2 scripts 集合 == 期望",
       "pass": true,
-      "detail": "n=11"
+      "detail": "n=15"
     },
     {
-      "name": "F2 編號連續 01..10",
+      "name": "F2 編號連續 01..11（無缺號無重號）",
       "pass": true,
-      "detail": "nums=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+      "detail": "nums=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] exp=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
     },
     {
       "name": "F1 推導文檔集合齊",
       "pass": true,
-      "detail": "n_expected=7"
+      "detail": "n_expected=8"
     },
     {
       "name": "F3 文檔引用腳本全部存在（斷鏈 0）",
@@ -50,7 +50,7 @@
     {
       "name": "C1 每份 data 被至少一份文檔具名引用（孤兒 0）",
       "pass": true,
-      "detail": "0 orphan (n=13)"
+      "detail": "0 orphan (n=16)"
     },
     {
       "name": "C2 文檔引用 data 全部存在（斷鏈 0）",

@@ -96,6 +96,14 @@ Planck CMB 低 ℓ 異常（60° 尺度、奇偶缺失、四極-八極對齊、�
   （屬上游域，本記錄只發 handoff，不代其處理）。
 - 無新的內部殘留。
 
+> **⚠ 附註（2026-12-26 殘留攻堅追加，原文不動）**：上列身份判詞宜加「**近似**」限定。
+> `scripts/10_residual_cs_theorems.py` 量得 99 條邊之展開為
+> min 26.0913° / mean 26.128863° / max 26.1664° = **0.288% 展開**
+> ⟹ 節點集係 Archimedean 立體之 **~0.3% 近似**（因 `data/a5_nodes.txt` 只 4 位小數），
+> 非精確立體。正確措辭：「**近似**斜二十面體（邊長展開 0.288%）」。V/E/F/χ/著色/阻挫等
+> 拓撲量不受此影響（拓撲對微小擾動穩健）。詳見
+> `open_problems_fresh/o19_lowl_dodecahedron/11_derivation_residual_attack.md` §4.6。
+
 ## 七、檔案索引（全路徑）
 
 - 腳本：`open_problems_fresh/o19_lowl_dodecahedron/scripts/01_a5_node_analysis.py`

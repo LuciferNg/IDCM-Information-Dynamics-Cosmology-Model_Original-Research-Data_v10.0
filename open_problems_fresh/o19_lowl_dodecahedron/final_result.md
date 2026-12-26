@@ -19,12 +19,14 @@
 χ²/dof = 23.39（Planck 宇宙方差加權，9 個低 ℓ 模）；C₂/C₃ = 0.282（Voronoi raw，nside 穩健 Δ<3%）
 
 ## 🔴 否證
-CL1 ℓ₀ 擬合（偏理論 71%）｜ CL2 判據飽和（9 項中 4 項 |dev|>0.9）｜
-CL3 C₄₄/C₂ 循環（w(44)=1.34e−27）｜ CL4 奇 ℓ 幅度差 1–2 個數量級
+CL1 ℓ₀ 擬合（176 點掃描 χ²_σ 最小 25.303、同步窗 0/176）｜ CL2 判據飽和（改用 Planck σ 加權）｜
+CL3 C₄₄/C₂ 循環（w(44)=1.34e−27）｜ **CL4 二值 tessellation 形狀被否證**
+（零參數譜 χ²_σ=2041.87；模板峰 ℓ_a=180/a=6.899；ℓ4/6/8 = +12.6/+56.3/+113.8σ）｜
+CS1/CS2 a/2π = 180/N_d 恆等式不可能（差 1.507%，Niven ⟹ 對任何 N 皆非）
 
 ## 🟡 未閉合
-SO1 SO(3) 未做 MC null ｜ CS1–CS3 冷斑同源嚴格性 ｜
-殘留台帳見 `open_problems_fresh/o19_lowl_dodecahedron/10_audit_verify_20261226.md` §七
+SO1 SO(3) 對齊 10⁷ MC p=2.099e−4（3.53σ < 5σ），且軸唔唯一 ｜ SO2 A₅ 軸定義未結構化 ｜
+CL5 須離開 ±1 二值族 ｜ 台帳見 `open_problems_fresh/o19_lowl_dodecahedron/10_audit_verify_20261226.md` §十
 
 ## 依賴
 `p4_cmb_cold_spot`（a5_nodes.txt）→ O95（N_d=44）→ O19 → `p3_cmb_cl`

@@ -75,3 +75,30 @@ IDCM: 60 節點網絡 = 拓撲結構 → 可能解釋
 - 四件套：`problem_start.md`／`SESSION_START.md`（本檔）／`README.md`／`final_result.md`
 - 推導文檔：02／03／04／06／07／08／09（七段式，root 平排）
 - 重跑：`for s in scripts/*.py; do /usr/bin/python3 "$s"; done` 然後 `scripts/99_flat_audit.py --rerun`
+
+---
+
+## ✓ 殘留攻堅節（2026-12-26 第二輪 append；上述內容不動）
+
+**本輪對 §七 台帳 9 項攻堅，殘留由 10 項收窄為 3 項（＋2 不變）。** 全文：
+`open_problems_fresh/o19_lowl_dodecahedron/11_derivation_residual_attack.md`。
+
+| 碼 | 終判 | 一句依據 |
+|:--|:--|:--|
+| CL1 | 🔴 閉（no-go） | ℓ₀ 176 點掃描 χ²_σ 全域最小 **25.303**（≫2）；同步窗 **0/176** |
+| CL2 | 🔴 閉（判據已換） | χ²_σ（Planck 宇宙方差加權）為唯一判據；0.5079 永久作廢 |
+| CL4 | 🔴 閉（no-go，機制更正） | 零參數譜 χ²_σ=**2041.87**；模板峰 ℓ_a=180/a=**6.899**；**偶** ℓ +12.6/+56.3/+113.8σ（奇 ℓ 反而在量級內） |
+| SO1 | 🟡 仍未閉 | 10⁷ MC **p=2.099e−4（3.53σ）** ≪ 5σ；軸唔唯一（慣量軸 ⟹ 三窗全不入） |
+| CS1 | 🔴 閉（no-go） | a/2π vs 180/N_d 差 **1.507%**；Niven ⟹ 對任何 N 不可能 |
+| CS2 | 🔴 閉（no-go） | 同 CS1 |
+| CS3 | 🟢 閉（定理） | det(−I)=−1 ⟹ −I ∉ SO(3) ⟹ A₅ 軌道必非中心對稱；5.3401° = π−174.6599° ⟹ 「特徵」非「張力」 |
+
+**新增殘留**：CL5（須離開 ±1 二值 tessellation 族，🔴 大）、SO2（A₅ 軸定義須結構化，🟡 前設級）。
+
+**★ 本輪最重要一句**：CL4 之失敗機制**不是**「奇 ℓ 抑制太強」，而係
+**±1 棋盤模板在 ℓ≈7（=180/a）有一個峰**，而 Planck 低 ℓ 譜係平台形
+⟹ 二值 tessellation 族之形狀預言已被否證。
+
+**新腳本**：`scripts/08_residual_cl_zeroparam.py`、`scripts/09_residual_so3_null.py`、
+`scripts/10_residual_cs_theorems.py`（另 `scripts/07_probe_env.py` 為環境探針）。
+**新數據**：`data/cl_zeroparam_residual.json`、`data/so3_null_test.json`、`data/cs_theorems.json`。

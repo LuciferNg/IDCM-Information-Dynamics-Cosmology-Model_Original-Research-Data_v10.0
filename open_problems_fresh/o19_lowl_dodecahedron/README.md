@@ -34,6 +34,7 @@ Planck σ 加權 χ²/dof = **23.39**（ℓ5 −4.82σ、ℓ7 −5.90σ、ℓ9 �
 | Voronoi 零參數連續場（C₂/C₃=0.57 級） | 🟢 機制 / 🔴 定量 | `07_derivation_voronoi_partition.md` |
 | 測地線羽化 C_ℓ 定量 | 🔴 三項否證 | `08_derivation_geodesic_feathering.md` |
 | 冷斑跨尺度同源 | 🟡 | `09_derivation_coldspot_crossscale.md` |
+| 殘留攻堅（CL1/CL2/CL4/SO1/CS1–CS3） | 5 🔴 閉 + 1 🟢 定理 + 1 🟡 | `11_derivation_residual_attack.md` |
 
 ## 檔案索引（全路徑：`open_problems_fresh/o19_lowl_dodecahedron/`）
 
@@ -41,21 +42,26 @@ Planck σ 加權 χ²/dof = **23.39**（ℓ5 −4.82σ、ℓ7 −5.90σ、ℓ9 �
 `01_problem_record.md`（append-only 時序＋§索引）、`05_handover.md`（交接）、
 `10_audit_verify_20261226.md`（本輪審計裁定）
 
-**推導文檔（7 份）**：`02_derivation_a5_graph_topology.md`、
+**推導文檔（8 份）**：`02_derivation_a5_graph_topology.md`、
 `03_derivation_60deg_triangle_identity.md`、`04_derivation_cl_pointfield.md`、
 `06_derivation_so3_alignment.md`、`07_derivation_voronoi_partition.md`、
-`08_derivation_geodesic_feathering.md`、`09_derivation_coldspot_crossscale.md`
+`08_derivation_geodesic_feathering.md`、`09_derivation_coldspot_crossscale.md`、
+`11_derivation_residual_attack.md`
 
-**腳本（11 支）**：`scripts/01_a5_node_analysis.py`、`scripts/02_deep_analysis.py`、
+**腳本（15 支）**：`scripts/01_a5_node_analysis.py`、`scripts/02_deep_analysis.py`、
 `scripts/03_master_closure.py`、`scripts/03_planck_comparison.py`、
 `scripts/04_voronoi_closure.py`、`scripts/05_final_closure.py`、
-`scripts/06_feathering_closure.py`、`scripts/99_verify.py`（23/23）、
-`scripts/99_audit.py`（85 項）、`scripts/99_doc_audit.py`、`scripts/99_flat_audit.py`（F1–F7＋決定性）
+`scripts/06_feathering_closure.py`、`scripts/07_probe_env.py`、
+`scripts/08_residual_cl_zeroparam.py`、`scripts/09_residual_so3_null.py`、
+`scripts/10_residual_cs_theorems.py`、`scripts/99_verify.py`（23/23）、
+`scripts/99_audit.py`（91 項）、`scripts/99_doc_audit.py`、
+`scripts/99_flat_audit.py`（F1–F7＋決定性）
 
-**數據（13 份）**：`data/a5_nodes.txt`、`data/results.json`、`data/deep_results.json`、
+**數據（16 份）**：`data/a5_nodes.txt`、`data/results.json`、`data/deep_results.json`、
 `data/planck_comparison.json`、`data/rotation_params.json`、`data/alm_matrix.npy`、
 `data/cl_spectrum.json`、`data/voronoi_map.npy`、`data/cl_final_voronoi.json`、
 `data/cl_final.json`、`data/cl_feathered.json`、`data/map_feathered.npy`、
+`data/cl_zeroparam_residual.json`、`data/so3_null_test.json`、`data/cs_theorems.json`、
 `data/99_flat_audit.json`
 
 **Log**：`logs/<script>.txt`（每支一份）

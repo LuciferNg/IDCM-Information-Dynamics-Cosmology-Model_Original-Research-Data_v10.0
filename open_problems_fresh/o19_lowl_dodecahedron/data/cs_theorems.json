@@ -1,0 +1,62 @@
+{
+  "a_deg": {
+    "min": 26.0913,
+    "mean": 26.12886338835517,
+    "max": 26.166418110530635,
+    "spread_pct": 0.2878301364062888
+  },
+  "delta_deg": {
+    "min_based_canon": 4.152559366693569,
+    "mean_based": 4.158537765629575
+  },
+  "Nd": 44,
+  "identity_a_2pi_eq_180_Nd": {
+    "min_based": {
+      "lhs": 4.152559366693569,
+      "rhs": 4.090909090909091,
+      "rel_pct": 1.5070067413983492
+    },
+    "mean_based": {
+      "lhs": 4.158537765629575,
+      "rhs": 4.090909090909091,
+      "rel_pct": 1.6531453820562727
+    },
+    "holds": false
+  },
+  "a_if_identity": 25.703939893007398,
+  "niven": {
+    "a_over_pi_rational_if_identity": "90/11",
+    "cos_a": 0.8978058375548092,
+    "dist_to_niven_set": 0.1021941624451908,
+    "cos_a_in_niven_set": false,
+    "conditional": true,
+    "conclusion": "if cos a algebraic then a/pi irrational => no rational-multiple identity possible"
+  },
+  "cos_a_qsqrt5_search": {
+    "n_candidates": 878460,
+    "expected_false_hits": 0.8784599999999999,
+    "hits": [
+      {
+        "p": -32,
+        "q": 38,
+        "r": 59,
+        "absdiff": 6.564281063917814e-07
+      }
+    ],
+    "power": "none (hits ~ expected false hits)"
+  },
+  "cs3": {
+    "antipode_hits": 0,
+    "n_nodes": 60,
+    "min_antipode_dist_deg": 5.340051466329334,
+    "geodesic_diameter_deg": 174.65994853367067,
+    "cos_min_anti": 0.9956598851051223,
+    "cos_qsqrt5_search": {
+      "n_candidates": 16080100,
+      "expected_false_hits": 16.080099999999998,
+      "hits": 1,
+      "power": "none"
+    },
+    "theorem": "det(-I)=-1 => -I not in SO(3) => no A5 orbit is centrally symmetric"
+  }
+}
