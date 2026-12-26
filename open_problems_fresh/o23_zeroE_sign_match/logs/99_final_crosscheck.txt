@@ -51,9 +51,9 @@ O23 最終交叉核對: 文檔 vs 計算
   ✅ [FR] ≤20 行 (極簡)
 
 --- 邊界檢查（真檢查：靜態掃描 O23 腳本之所有寫入目標）---
-  掃描 14 支腳本，抽出 8 個**寫入**目標字面值（`open()` 無 mode 者屬讀取，已排除）
-  ✅ [8 個目標] 腳本寫入目標全部落於 O23（或 /tmp scratch）
-  寫入目標樣本: ['data/02_extended_questions.json', 'data/zeroE_sign_analysis.json', '{OUTDIR}/08_ck1_leave_one_out.json', '{OUTDIR}/09_qa2_joint_null.json', '{OUTDIR}/10_sa1_power_reexam.json', '{OUTDIR}/95_verify_node_set_120.json'] …（相對路徑 = data/ logs/，均在 O23 內）
+  掃描 15 支腳本，抽出 9 個**寫入**目標字面值（`open()` 無 mode 者屬讀取，已排除）
+  ✅ [9 個目標] 腳本寫入目標全部落於 O23（或 /tmp scratch）
+  寫入目標樣本: ['data/02_extended_questions.json', 'data/zeroE_sign_analysis.json', '{OUTDIR}/08_ck1_leave_one_out.json', '{OUTDIR}/09_qa2_joint_null.json', '{OUTDIR}/10_sa1_power_reexam.json', '{OUTDIR}/12_sa5_neff_structural.json'] …（相對路徑 = data/ logs/，均在 O23 內）
   ✅ [BOUND] 無 ../ 路徑逃逸寫入
 
 ==================================================================

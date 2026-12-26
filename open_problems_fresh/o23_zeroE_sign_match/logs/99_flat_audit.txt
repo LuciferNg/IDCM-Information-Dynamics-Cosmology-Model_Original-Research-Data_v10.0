@@ -2,9 +2,9 @@
 O23 99_flat_audit — 推導文檔層審計
 ==================================================================
 
-  文檔 (15): ['01_problem_record.md', '02_results.md', '03_derivation_statistical_significance.md', '04_derivation_extended_questions.md', '05_derivation_cross_map_verification.md', '06_derivation_coloring_structure.md', '07_audit_verify_20261226.md', '08_derivation_residual_ck1.md', '09_derivation_residual_qa2_null.md', '10_derivation_residual_sa1_power.md', '11_audit_verify_residual_20261226.md', 'README.md', 'SESSION_START.md', 'final_result.md', 'problem_start.md']
-  腳本 (14): ['01_zeroE_sign_analysis.py', '02_extended_questions.py', '03_cross_map_push_all.py', '08_ck1_leave_one_out.py', '09_qa2_joint_null.py', '10_sa1_power_reexam.py', '95_verify_node_set_120.py', '96_verify_coord_rounding.py', '97_verify_extraction.py', '98_doc_audit.py', '98_verify_nilc_diff.py', '99_final_crosscheck.py', '99_flat_audit.py', '99_verify_all.py']
-  數據 (8): ['02_extended_questions.json', '08_ck1_leave_one_out.json', '09_qa2_joint_null.json', '10_sa1_power_reexam.json', '95_verify_node_set_120.json', '96_verify_coord_rounding.json', 'cross_map_sign_analysis.json', 'zeroE_sign_analysis.json']
+  文檔 (16): ['01_problem_record.md', '02_results.md', '03_derivation_statistical_significance.md', '04_derivation_extended_questions.md', '05_derivation_cross_map_verification.md', '06_derivation_coloring_structure.md', '07_audit_verify_20261226.md', '08_derivation_residual_ck1.md', '09_derivation_residual_qa2_null.md', '10_derivation_residual_sa1_power.md', '11_audit_verify_residual_20261226.md', '12_derivation_residual_sa5_neff.md', 'README.md', 'SESSION_START.md', 'final_result.md', 'problem_start.md']
+  腳本 (15): ['01_zeroE_sign_analysis.py', '02_extended_questions.py', '03_cross_map_push_all.py', '08_ck1_leave_one_out.py', '09_qa2_joint_null.py', '10_sa1_power_reexam.py', '12_sa5_neff_structural.py', '95_verify_node_set_120.py', '96_verify_coord_rounding.py', '97_verify_extraction.py', '98_doc_audit.py', '98_verify_nilc_diff.py', '99_final_crosscheck.py', '99_flat_audit.py', '99_verify_all.py']
+  數據 (9): ['02_extended_questions.json', '08_ck1_leave_one_out.json', '09_qa2_joint_null.json', '10_sa1_power_reexam.json', '12_sa5_neff_structural.json', '95_verify_node_set_120.json', '96_verify_coord_rounding.json', 'cross_map_sign_analysis.json', 'zeroE_sign_analysis.json']
 
 ==================================================================
 F1 — 文檔集合齊
@@ -13,7 +13,7 @@ F1 — 文檔集合齊
   [PASS] F1a 四件套 SESSION_START.md
   [PASS] F1a 四件套 README.md
   [PASS] F1a 四件套 final_result.md
-  [PASS] F1b 推導文檔 ≥ 4 份  (7 份: ['03_derivation_statistical_significance.md', '04_derivation_extended_questions.md', '05_derivation_cross_map_verification.md', '06_derivation_coloring_structure.md', '08_derivation_residual_ck1.md', '09_derivation_residual_qa2_null.md', '10_derivation_residual_sa1_power.md'])
+  [PASS] F1b 推導文檔 ≥ 4 份  (8 份: ['03_derivation_statistical_significance.md', '04_derivation_extended_questions.md', '05_derivation_cross_map_verification.md', '06_derivation_coloring_structure.md', '08_derivation_residual_ck1.md', '09_derivation_residual_qa2_null.md', '10_derivation_residual_sa1_power.md', '12_derivation_residual_sa5_neff.md'])
   [PASS] F1c 審計文檔 ≥ 1 份  (['07_audit_verify_20261226.md', '11_audit_verify_residual_20261226.md'])
   [PASS] F1d 時序索引 01_problem_record.md
   [PASS] F1e 結果摘要 02_results.md
@@ -21,16 +21,16 @@ F1 — 文檔集合齊
 ==================================================================
 F2 — 文檔編號連續
 ==================================================================
-  [PASS] F2a 編號由 1 起  ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
-  [PASS] F2b 編號連續無缺  ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
+  [PASS] F2a 編號由 1 起  ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
+  [PASS] F2b 編號連續無缺  ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
 
 ==================================================================
 F3 — 腳本雙向覆蓋
 ==================================================================
-  [PASS] F3a 引用→實體 斷鏈為 0  (cited=14)
-  [PASS] F3b 實體→引用 孤兒為 0  (14/14)
-  [PASS] F3c 數據 JSON 全部被引用  (8 份)
-  [PASS] F3d 每支腳本有對應 log  (14/14)
+  [PASS] F3a 引用→實體 斷鏈為 0  (cited=18)
+  [PASS] F3b 實體→引用 孤兒為 0  (15/15)
+  [PASS] F3c 數據 JSON 全部被引用  (9 份)
+  [PASS] F3d 每支腳本有對應 log  (15/15)
 
 ==================================================================
 F4 — 推導文檔含「檔案索引」段
@@ -42,6 +42,7 @@ F4 — 推導文檔含「檔案索引」段
   [PASS] F4 08_derivation_residual_ck1.md 有檔案索引段
   [PASS] F4 09_derivation_residual_qa2_null.md 有檔案索引段
   [PASS] F4 10_derivation_residual_sa1_power.md 有檔案索引段
+  [PASS] F4 12_derivation_residual_sa5_neff.md 有檔案索引段
 
 ==================================================================
 F5/F6/F7 — 索引完備與例外
@@ -52,8 +53,8 @@ F5/F6/F7 — 索引完備與例外
   [PASS] F5b 索引列 final_result.md
   [PASS] F5c 索引列 AUDIT 文檔  (['07_audit_verify_20261226.md', '11_audit_verify_residual_20261226.md'])
   [PASS] F6 01_problem_record 不要求檔案索引段（用 §索引 代替）
-  [PASS] F7 推導文檔判定只認 *_derivation_*  (7 份)
+  [PASS] F7 推導文檔判定只認 *_derivation_*  (8 份)
 
 ==================================================================
-AUDIT RESULT: 28/28 PASS, 0 FAIL
+AUDIT RESULT: 29/29 PASS, 0 FAIL
 ==================================================================

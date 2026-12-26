@@ -24,6 +24,7 @@ A 段 — canonical token 覆蓋核（每份應含之數值）
   [PASS] A1 08_derivation_residual_ck1.md 必含 token  (5/5)
   [PASS] A1 09_derivation_residual_qa2_null.md 必含 token  (6/6)
   [PASS] A1 10_derivation_residual_sa1_power.md 必含 token  (6/6)
+  [PASS] A1 12_derivation_residual_sa5_neff.md 必含 token  (7/7)
 
 ==================================================================
 B 段 — 退役值核（舊節點集 {0,4,7,31} 必須帶更正標記）
@@ -41,6 +42,7 @@ B 段 — 退役值核（舊節點集 {0,4,7,31} 必須帶更正標記）
   [PASS] B1 08_derivation_residual_ck1.md 無退役節點集  (absent)
   [PASS] B1 09_derivation_residual_qa2_null.md 無退役節點集  (absent)
   [PASS] B1 10_derivation_residual_sa1_power.md 無退役節點集  (absent)
+  [PASS] B1 12_derivation_residual_sa5_neff.md 無退役節點集  (absent)
 
 ==================================================================
 C 段 — 恆等式與交差核
@@ -61,7 +63,7 @@ D 段 — four-piece + 文檔集齊備
   [PASS] D1 四件套 SESSION_START.md 存在
   [PASS] D1 四件套 README.md 存在
   [PASS] D1 四件套 final_result.md 存在
-  [PASS] D2 推導文檔 ≥ 4 份  (7 份: ['03_derivation_statistical_significance.md', '04_derivation_extended_questions.md', '05_derivation_cross_map_verification.md', '06_derivation_coloring_structure.md', '08_derivation_residual_ck1.md', '09_derivation_residual_qa2_null.md', '10_derivation_residual_sa1_power.md'])
+  [PASS] D2 推導文檔 ≥ 4 份  (8 份: ['03_derivation_statistical_significance.md', '04_derivation_extended_questions.md', '05_derivation_cross_map_verification.md', '06_derivation_coloring_structure.md', '08_derivation_residual_ck1.md', '09_derivation_residual_qa2_null.md', '10_derivation_residual_sa1_power.md', '12_derivation_residual_sa5_neff.md'])
   [PASS] D3 final_result ≤ 20 行  (20 lines)
 
 ==================================================================
@@ -91,11 +93,13 @@ G 段 — 殘留攻堅腳本齊備
   [PASS] G 08_ck1_leave_one_out.py 存在
   [PASS] G 09_qa2_joint_null.py 存在
   [PASS] G 10_sa1_power_reexam.py 存在
+  [PASS] G 12_sa5_neff_structural.py 存在
   [PASS] G 95_verify_node_set_120.py 存在
   [PASS] G 96_verify_coord_rounding.py 存在
   [PASS] G 08_ck1_leave_one_out.json 存在
   [PASS] G 09_qa2_joint_null.json 存在
   [PASS] G 10_sa1_power_reexam.json 存在
+  [PASS] G 12_sa5_neff_structural.json 存在
   [PASS] G 95_verify_node_set_120.json 存在
   [PASS] G 96_verify_coord_rounding.json 存在
   [PASS] G SA4 取證結論 = 結構不可能
@@ -103,5 +107,19 @@ G 段 — 殘留攻堅腳本齊備
   [PASS] G 無殘留 _probe_ 腳本  ([])
 
 ==================================================================
-AUDIT RESULT: 65/65 PASS, 0 FAIL
+H 段 — SA5 n_eff 結構公式（C12）
+==================================================================
+  [PASS] H1 S1 通過（|ΔR| ≤ 0.05）  (|0.684697 − 0.692610|)
+  [PASS] H2 S3 通過（|Δn_eff| ≤ 5）  (87.1695 vs 86.1851)
+  [PASS] H3 S2 如實未達（不得報為通過）  (max|w_{ℓ≤3}| = 0.047898)
+  [PASS] H4 w_0 精確為 0（着色平衡）  (0.0)
+  [PASS] H5 w_ℓ 物理界（|w_ℓ| ≤ 60）  (max = 5.482163)
+  [PASS] H6 SA5 已宣告閉合
+  [PASS] H7 公式字串已落檔
+  [PASS] H8 02_results 之 0.007912 與 json 一致  (0.007912)
+  [PASS] H9 02_results 分清線性／秩兩個 n_eff
+  [PASS] H10 problem_start 記 C12
+
+==================================================================
+AUDIT RESULT: 79/79 PASS, 0 FAIL
 ==================================================================

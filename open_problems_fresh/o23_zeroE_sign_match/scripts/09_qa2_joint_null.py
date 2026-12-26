@@ -41,6 +41,7 @@ os.makedirs(OUTDIR, exist_ok=True)
 N_PERM = 100_000
 N_ROT = 10_000
 SEED = 20261226
+_elapsed = {}   # 牆鐘時間只記入 json，**不印入 stdout**（否則 log 非純計算 ⟹ --rerun 假 FAIL）
 
 ZERO_E = {10, 12, 19, 22, 23, 25, 28, 32, 37, 40, 45, 46}
 
@@ -195,13 +196,14 @@ print(f'  ρ={obs["rho"]:.6f}  t={obs["tstat"]:.6f}  ΔT={obs["dT"]:.4f} μK  '
 print(f'\n{"="*78}')
 print('R-QA2a — i.i.d. 置換虛無（shuffle T across nodes）')
 print('=' * 78)
-t0 = time.time()
+_t_perm = time.time()
 idx = rng.integers(0, 60, size=(N_PERM, 60))
 # 每個 row 做排列（不用 replacement 才是真 permutation）
 perm = np.argsort(rng.random((N_PERM, 60)), axis=1)
 T_perm = T_obs[perm]
 nul_a = stats_vec(T_perm)
-print(f'  完成 {N_PERM} 次，耗時 {time.time()-t0:.1f}s')
+_elapsed['perm_s'] = time.time() - _t_perm
+print(f'  完成 {N_PERM} 次（耗時記入 json. elapsed.perm_s）')
 pa = {
     'rho': p_two_sided(obs['rho'], nul_a['rho']),
     'tstat': p_two_sided(obs['tstat'], nul_a['tstat']),
@@ -219,7 +221,7 @@ for k, v in pa.items():
 print(f'\n{"="*78}')
 print('R-QA2b — 旋轉虛無（random SO(3)，保留 CMB 自身空間相關）')
 print('=' * 78)
-t0 = time.time()
+_t_rot = time.time()
 q = shoemake_quats(N_ROT, rng)
 M = quat_to_mat(q)                       # (N,3,3)
 # 正確寫法：V0 (60,3)；旋轉後 (N,60,3)
@@ -227,7 +229,8 @@ Vr = np.einsum('nij,kj->nki', M, V0)     # (N,60,3)
 lr, br = vec2lb(Vr)
 T_rot, _ = extract(maps[MAIN], lr, br)
 nul_b = stats_vec(T_rot)
-print(f'  完成 {N_ROT} 次，耗時 {time.time()-t0:.1f}s')
+_elapsed['rot_s'] = time.time() - _t_rot
+print(f'  完成 {N_ROT} 次（耗時記入 json. elapsed.rot_s）')
 print(f'  旋轉後 |b| 平均 = {np.abs(br).mean():.4f}°  （觀測 {np.abs(node_b).mean():.4f}°）')
 pb = {
     'rho': p_two_sided(obs['rho'], nul_b['rho']),
@@ -247,13 +250,14 @@ for k, v in pb.items():
 print(f'\n{"="*78}')
 print('R-QA2c — 經度-only 旋轉虛無（b 固定，l 隨機；控制緯度方差 = XM1）')
 print('=' * 78)
-t0 = time.time()
+_t_lon = time.time()
 phi = rng.random(N_ROT) * 360.0
 l_only = (node_l[None, :] + phi[:, None]) % 360.0
 b_only = np.repeat(node_b[None, :], N_ROT, axis=0)
 T_lon, _ = extract(maps[MAIN], l_only, b_only)
 nul_c = stats_vec(T_lon)
-print(f'  完成 {N_ROT} 次，耗時 {time.time()-t0:.1f}s')
+_elapsed['lon_s'] = time.time() - _t_lon
+print(f'  完成 {N_ROT} 次（耗時記入 json. elapsed.lon_s）')
 print(f'  |b| 完全固定（sd = {b_only.std():.6f}°）')
 pc = {
     'rho': p_two_sided(obs['rho'], nul_c['rho']),
@@ -399,6 +403,7 @@ out = dict(
     ),
     p_smica=dict(iid=pa, rot=pb, lon=pc),
     fwer_iid=float(p_fw_main),
+    elapsed={k: round(v, 3) for k, v in _elapsed.items()},
     cross_map=cross,
     verdict=dict(
         qa2a_iid_consistent=bool(a_ok),

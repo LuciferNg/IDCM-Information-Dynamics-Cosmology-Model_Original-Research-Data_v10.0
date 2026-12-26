@@ -83,7 +83,9 @@ corpus = '\n'.join((DOCS_DIR / f).read_text() for f in root_md)
 # 引用 → 實體：只認本目錄全檔名形 `scripts/NN_*.py`，且前面無 `/`（剔走上游路徑）
 pat = re.compile(r'(?<!/)scripts/(\d{2}[A-Za-z0-9_]*\.py)')
 cited = set(pat.findall(corpus))
-cited_local = {c for c in cited if (SCRIPTS / c).exists()}
+# ★ 2026-12-26：解析範圍須含 scripts/_bak/ —— 文檔之「改名記錄」必須提及已退役舊名
+#   （99b/99c/99d），而該等檔案實存於 _bak/ ⟹ 非真斷鏈。只認 scripts/ 會假 FAIL。
+cited_local = {c for c in cited if (SCRIPTS / c).exists() or (SCRIPTS / '_bak' / c).exists()}
 dangling = sorted(cited - cited_local)
 chk('F3a 引用→實體 斷鏈為 0', not dangling, f'dangling={dangling}' if dangling else f'cited={len(cited)}')
 

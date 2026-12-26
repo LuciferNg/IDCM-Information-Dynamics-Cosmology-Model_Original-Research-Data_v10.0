@@ -6,7 +6,7 @@ O23 09_qa2_joint_null — 殘留 QA2 聯合置換虛無 ＋ 多重比較審計
 ==============================================================================
 主圖 SMICA — 觀測基線
 ==============================================================================
-/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o23_zeroE_sign_match/scripts/09_qa2_joint_null.py:101: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o23_zeroE_sign_match/scripts/09_qa2_joint_null.py:102: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
   m = hp.read_map(fpath, verbose=False)
   nside=2048  |T_obs − node_temps|_max = 0.000049 μK  (應 <1e-3)
   match 37/60 = 61.6667%   ΔE=0 9/12  非 28/48
@@ -16,7 +16,7 @@ O23 09_qa2_joint_null — 殘留 QA2 聯合置換虛無 ＋ 多重比較審計
 ==============================================================================
 R-QA2a — i.i.d. 置換虛無（shuffle T across nodes）
 ==============================================================================
-  完成 100000 次，耗時 0.4s
+  完成 100000 次（耗時記入 json. elapsed.perm_s）
   null ρ  mean=+0.000371 sd=0.130123
   null t  mean=-0.001938 sd=1.016418
   null match mean=30.0117 sd=3.9081
@@ -29,7 +29,7 @@ R-QA2a — i.i.d. 置換虛無（shuffle T across nodes）
 ==============================================================================
 R-QA2b — 旋轉虛無（random SO(3)，保留 CMB 自身空間相關）
 ==============================================================================
-  完成 10000 次，耗時 0.2s
+  完成 10000 次（耗時記入 json. elapsed.rot_s）
   旋轉後 |b| 平均 = 32.7056°  （觀測 32.6185°）
   null ρ  mean=+0.000940 sd=0.112729  [範圍 -0.441, +0.414]
   null t  mean=-0.006843 sd=0.859971
@@ -43,7 +43,7 @@ R-QA2b — 旋轉虛無（random SO(3)，保留 CMB 自身空間相關）
 ==============================================================================
 R-QA2c — 經度-only 旋轉虛無（b 固定，l 隨機；控制緯度方差 = XM1）
 ==============================================================================
-  完成 10000 次，耗時 0.2s
+  完成 10000 次（耗時記入 json. elapsed.lon_s）
   |b| 完全固定（sd = 38.967817°）
   null ρ  mean=+0.035316 sd=0.131929
   null t  mean=-0.259500 sd=1.069086

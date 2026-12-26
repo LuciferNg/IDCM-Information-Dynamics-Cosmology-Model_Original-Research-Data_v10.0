@@ -102,6 +102,7 @@ DOCS = {
     '08_derivation_residual_ck1.md': (BASE / '08_derivation_residual_ck1.md').read_text(),
     '09_derivation_residual_qa2_null.md': (BASE / '09_derivation_residual_qa2_null.md').read_text(),
     '10_derivation_residual_sa1_power.md': (BASE / '10_derivation_residual_sa1_power.md').read_text(),
+    '12_derivation_residual_sa5_neff.md': (BASE / '12_derivation_residual_sa5_neff.md').read_text(),
 }
 
 print('\n' + '=' * 66)
@@ -131,6 +132,8 @@ req = {
     '09_derivation_residual_qa2_null.md': ['0.032597', '0.027197', '0.053695', '0.150785',
                                           '0.540541', '0.130123'],
     '10_derivation_residual_sa1_power.md': ['0.1075', '0.5692', '79.6917', '91.67', '0.5589', 'C11'],
+    '12_derivation_residual_sa5_neff.md': ['0.007912', '0.684697', '0.692610', '86.1851',
+                                         '1.001673', 'C12', '0.933972'],
 }
 for doc, toks in req.items():
     txt = DOCS[doc]
@@ -236,11 +239,11 @@ print('\n' + '=' * 66)
 print('G 段 — 殘留攻堅腳本齊備')
 print('=' * 66)
 for f in ['08_ck1_leave_one_out.py', '09_qa2_joint_null.py',
-          '10_sa1_power_reexam.py', '95_verify_node_set_120.py',
+          '10_sa1_power_reexam.py', '12_sa5_neff_structural.py', '95_verify_node_set_120.py',
           '96_verify_coord_rounding.py']:
     chk(f'G {f} 存在', (BASE / 'scripts' / f).exists())
 for f in ['08_ck1_leave_one_out.json', '09_qa2_joint_null.json',
-          '10_sa1_power_reexam.json', '95_verify_node_set_120.json',
+          '10_sa1_power_reexam.json', '12_sa5_neff_structural.json', '95_verify_node_set_120.json',
           '96_verify_coord_rounding.json']:
     chk(f'G {f} 存在', (BASE / 'data' / f).exists())
 chk('G SA4 取證結論 = 結構不可能',
@@ -252,6 +255,33 @@ chk('G 120 檔不存在（files_with_ge_120 空）',
 chk('G 無殘留 _probe_ 腳本',
     not list((BASE / 'scripts').glob('_probe_*.py')),
     str([p.name for p in (BASE / 'scripts').glob('_probe_*.py')]))
+
+# ============ 8. SA5（n_eff 結構公式）專項核 ============
+print('\n' + '=' * 66)
+print('H 段 — SA5 n_eff 結構公式（C12）')
+print('=' * 66)
+_j12 = json.loads((BASE / 'data' / '12_sa5_neff_structural.json').read_text())
+chk('H1 S1 通過（|ΔR| ≤ 0.05）', _j12['verdict']['S1'] is True,
+    f"|{_j12['R_theory_sample']:.6f} − {_j12['R_meas']:.6f}|")
+chk('H2 S3 通過（|Δn_eff| ≤ 5）', _j12['verdict']['S3'] is True,
+    f"{_j12['n_eff_theory']:.4f} vs {_j12['n_eff_meas']:.4f}")
+chk('H3 S2 如實未達（不得報為通過）', _j12['verdict']['S2'] is False,
+    f"max|w_{{ℓ≤3}}| = {_j12['w_low_ell_max_abs']:.6f}")
+chk('H4 w_0 精確為 0（着色平衡）', abs(_j12['w_ell']['0']) < 1e-12,
+    f"{_j12['w_ell']['0']!r}")
+chk('H5 w_ℓ 物理界（|w_ℓ| ≤ 60）',
+    max(abs(v) for v in _j12['w_ell'].values()) <= 60.0 + 1e-9,
+    f"max = {max(abs(v) for v in _j12['w_ell'].values()):.6f}")
+chk('H6 SA5 已宣告閉合', _j12['verdict']['closed'] is True)
+chk('H7 公式字串已落檔', 'n_eff = 1 + (n-1)' in _j12['verdict']['formula'])
+# 交差核：02_results §9.9 之數字須與 json 一致
+chk('H8 02_results 之 0.007912 與 json 一致',
+    f"{abs(_j12['R_theory_sample'] - _j12['R_meas']):.6f}" == '0.007912'
+    and '0.007912' in DOCS['02_results.md'], 
+    f"{abs(_j12['R_theory_sample'] - _j12['R_meas']):.6f}")
+chk('H9 02_results 分清線性／秩兩個 n_eff',
+    '86.1851' in DOCS['02_results.md'] and '79.6917' in DOCS['02_results.md'])
+chk('H10 problem_start 記 C12', 'C12' in DOCS['problem_start.md'])
 
 # ============ 結果 ============
 print('\n' + '=' * 66)

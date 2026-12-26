@@ -48,9 +48,9 @@ O3（60 節點溫度統計）衍生問題 **O3-3**：
 
 ## 三、驗證與文檔
 
-- **腳本（14 支）**，全 rc=0：
+- **腳本（15 支）**，全 rc=0：
   `scripts/01_zeroE_sign_analysis.py`、`02_extended_questions.py`、`03_cross_map_push_all.py`、
-  `08_ck1_leave_one_out.py`、`09_qa2_joint_null.py`、`10_sa1_power_reexam.py`、
+  `08_ck1_leave_one_out.py`、`09_qa2_joint_null.py`、`10_sa1_power_reexam.py`、`12_sa5_neff_structural.py`、
   `95_verify_node_set_120.py`、`96_verify_coord_rounding.py`、`97_verify_extraction.py`、
   `98_verify_nilc_diff.py`、
   `98_doc_audit.py`、`99_verify_all.py`、`99_final_crosscheck.py`、`99_flat_audit.py`。
@@ -64,7 +64,7 @@ O3（60 節點溫度統計）衍生問題 **O3-3**：
 - **register**：v10.0/O23 — `state=closed` / `verdict=closed`；入站 1（O21 回執，已回應）、待承接 0。
 - **四件套**：`problem_start.md`（本文）、`SESSION_START.md`、`README.md`、`final_result.md`；
   `01_problem_record.md` 為 append-only 時序索引（19 條，含 doc↔script↔判詞 對照表）。
-- **推導文檔（7 份）**：`03`／`04`／`05`／`06` ＋ 殘留 `08`／`09`／`10`（root 平排編號）；
+- **推導文檔（8 份）**：`03`–`06` ＋ 殘留 `08`／`09`／`10`／`12`（root 平排編號）；
   審計文檔 `07_audit_verify_20261226.md`、`11_audit_verify_residual_20261226.md`。
 
 ## 四、殘留（2026-12-26 第二輪殘留攻堅後）
@@ -79,7 +79,7 @@ O3（60 節點溫度統計）衍生問題 **O3-3**：
 | **QA1** | 整體 61.7% 之 9.2 pt 優勢無解釋 | 🟡 弱信號方向正確；FWER 0.054–0.151 貼界未達 |
 | **QA3** | 功效上限 92% | 🟡 併入 SA1（MDE = 11/12 = 91.67% **正確**） |
 | **SA4** | A₅ 全軌道 120 元素可否作合法節點集 | 🔴 **已閉合（結構不可能）**：正典三個節點座標檔（`a5_nodes.txt`／`a5_nodes_rid.txt`／`a5_nodes_true.txt`）**全部 60 行**；hop 全為整數（0–8，Σ=60）、`color = 1 − hop%2` 恰 60/60 ⟹ parity 色只定義於該 60 點。上游 O95：唯一 120 點集係**邊中點環**（距節點 13.05° > 相關長度 2.67°），中點 hop = k+0.5 ⟹ **parity 未定義** ⟹ 不可用。證據 `95_verify_node_set_120.py` |
-| **SA5** | n_eff 剛性增益之一般公式 | 🟡 **仍開放**：旋轉虛無 sd 0.112729 ⟹ **n_eff = 79.6917 @ n=60（1.328×）**；純結構問題，本 O 內部可續推 |
+| **SA5** | n_eff 剛性增益之一般公式 | ✅ **閉合（C12）**：**n_eff = 1+(n−1)·Var₆₀/σ²_sky·ΣCℓ(2ℓ+1)/ΣCℓ(2ℓ+1)wℓ**，wℓ=pᵀPℓp/n。判據 S1 |ΔR| = **0.007912** ≤ 0.05、S3 |Δn_eff| = **0.9844** ≤ 5；S2 未達（0.047898 > 1e−2，21× 抑制）。線性 n_eff **86.1851**／秩 **79.6917**。證據 `12_derivation_residual_sa5_neff.md` |
 | **CK2** | `color` 命名極性（冷/熱）之選擇理由 | 🟢 O3 已暗示（node 0 落偶層）；非物理 |
 | **XM1** | 三圖同源 ⟹ 共同系統誤差不可排除 | 🟡 **已量化**：緯度控制令 FWER 0.0537 → 0.1508 ⟹ 混淆實質存在；已與 O21 互證 |
 | **XM2** | node 48（b=52.71°）近零溫度符號不穩 | 🟢 已溯源，非結構 |

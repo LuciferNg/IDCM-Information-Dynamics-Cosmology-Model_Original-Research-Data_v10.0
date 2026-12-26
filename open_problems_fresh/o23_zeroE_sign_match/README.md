@@ -48,9 +48,10 @@ O23 只作 60/60 獨立重算，**不宣稱新發現**。⟹ `color` 係圖論�
 | 高緯 4 ΔE=0 符號 | 🟡 3/4，binom p=0.3125，非獨立檢驗 | `03_derivation_...` §3 步驟 7 |
 | 留一法影響力（CK1） | ✅ 非單點 artifact（\|Δρ\| 中位 0.0142；0/60 顯著） | `08_derivation_residual_ck1.md` |
 | 三重置換虛無（QA2） | 🟡 FWER 0.0918／0.0537／0.1508（全 > 0.05） | `09_derivation_residual_qa2_null.md` |
-| 功效再核（SA1） | 🟡 🔴→🟡；Fisher 0.1075 vs 連續 0.5692 | `10_derivation_residual_sa1_power.md` |
+| 功效再核（SA1） | 🟡 🔴→🟡；Fisher 0.1075 vs 連續 0.5692 | `10_derivation_residual_sa1_power.md`、`12_derivation_residual_sa5_neff.md` |
 | 120 點集可行性（SA4） | 🔴 **閉合**：唯一 120 集係邊中點環，無 parity 標籤 | `10_derivation_...` §11 |
 | 後驗「低 \|T\| 易 match」 | 🔴 **否證**（AUC 0.540541，方向相反） | `09_derivation_...` §6 |
+| n_eff 結構公式（SA5） | ✅ **閉合**：\|ΔR\| 0.007912、\|Δn_eff\| 0.9844 | `12_derivation_residual_sa5_neff.md` |
 
 **高緯 4 ΔE=0 節點正典集**（ΔE=0 ∩ |b|≥20°，來源 O3 `03_red_flag_galactic_plane.md` §建議修正 3）：
 `{10, 22, 25, 32}`（b = +60.4° / −30.0° / −62.7° / +34.2°）；匹配 3/4 = 75%，全部屬 ΔE=0 組。
@@ -62,25 +63,25 @@ O23 只作 60/60 獨立重算，**不宣稱新發現**。⟹ `color` 係圖論�
 `02_results.md`（結果摘要＋驗證確認＋§八 C1–C5＋§九 殘留攻堅）、
 `07_audit_verify_20261226.md`（第一輪審計）、`11_audit_verify_residual_20261226.md`（殘留攻堅審計）
 
-**推導文檔（7 份）**：`03_derivation_statistical_significance.md`、
+**推導文檔（8 份）**：`03_derivation_statistical_significance.md`、
 `04_derivation_extended_questions.md`、`05_derivation_cross_map_verification.md`、
 `06_derivation_coloring_structure.md`、
 `08_derivation_residual_ck1.md`、`09_derivation_residual_qa2_null.md`、
-`10_derivation_residual_sa1_power.md`
+`10_derivation_residual_sa1_power.md`、`12_derivation_residual_sa5_neff.md`
 
-**腳本（14 支）**：`scripts/01_zeroE_sign_analysis.py`、`scripts/02_extended_questions.py`、
+**腳本（15 支）**：`scripts/01_zeroE_sign_analysis.py`、`scripts/02_extended_questions.py`、
 `scripts/03_cross_map_push_all.py`、`scripts/08_ck1_leave_one_out.py`、
-`scripts/09_qa2_joint_null.py`、`scripts/10_sa1_power_reexam.py`、
+`scripts/09_qa2_joint_null.py`、`scripts/10_sa1_power_reexam.py`、`scripts/12_sa5_neff_structural.py`、
 `scripts/95_verify_node_set_120.py`、`scripts/96_verify_coord_rounding.py`、
 `scripts/97_verify_extraction.py`、
 `scripts/98_verify_nilc_diff.py`、`scripts/98_doc_audit.py`（65/65）、
 `scripts/99_verify_all.py`（13/13）、`scripts/99_final_crosscheck.py`（44/44）、
 `scripts/99_flat_audit.py`（28/28 ＋ `--rerun` 41/41 決定性）
 
-**數據（8 份）**：`data/zeroE_sign_analysis.json`、`data/02_extended_questions.json`、
+**數據（9 份）**：`data/zeroE_sign_analysis.json`、`data/02_extended_questions.json`、
 `data/cross_map_sign_analysis.json`、`data/08_ck1_leave_one_out.json`、
 `data/09_qa2_joint_null.json`、`data/10_sa1_power_reexam.json`、
-`data/95_verify_node_set_120.json`、`data/96_verify_coord_rounding.json`
+`data/12_sa5_neff_structural.json`、`data/95_verify_node_set_120.json`、`data/96_verify_coord_rounding.json`
 
 **Log**：`logs/<script>.txt`（每支一份；`99_flat_audit_rerun.txt` 為 `--rerun` 版）
 
