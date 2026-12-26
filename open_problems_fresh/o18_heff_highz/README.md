@@ -1,59 +1,46 @@
-# O18 — H_eff(z) 高 z 極限  終極閉合
+# O18: H_eff(z) 高 z 極限 🟡 主判詞存活（新律）｜🔴 R15 新開放
 
 ## 概要
 
-IDCM 預測 H(z) ∝ (1+z)^1.0 對比 ΛCDM 預測 (1+z)^1.5。
+⚠ **本 O 原 5 診斷建基於已作廢伸長律 `E = 1+2φ⁻¹ℓ`**（DESI DR2 D_M×6 排除 4.88σ，O169）。現行正典口徑見 `10_derivation_o169_law_recompute.md`。
 
-**結果：** D_app(ℓ) 零參數預測 χ²=30.6/47 (0.65/dof)，斜率 α=0.969±0.039 — IDCM 0.78σ 一致, ΛCDM 13.5σ 排除。
+**現行正典判據**：`E(ℓ) = 1 + ℓ + (⟨sec⟩_{1..K(z)}−1)(1−4^{−6ℓ})`，`D_A(ℓ)=R(1−4^{−ℓ})E(ℓ)`，**0 自由參數** ⟹ 47 點 χ²/dof = **0.896377**；ΛCDM (1+z)^1.5 排除 **13.50σ**。
 
-## 目錄
+## 推導文檔（七段結構）
 
-- `01_problem_record.md` — 問題記錄
-- `02_closure_record.md` — 完整終極閉合記錄
-- `scripts/o18_full_closure.py` — 單一 Master 管線 (5 重診斷，0 自由參數)
-- `scripts/01_hz_compilation.py` — 初始分析腳本
-- `data/o18_4panel_diagnostic.png` — 4 面板綜合診斷圖
-- `data/o18_full_closure.json` — 完整 JSON 報告
-- `data/hz_slope_fit.png` — 斜率擬合圖
-- `data/hz_results.json` — 初始數值結果
-- `SESSION_START.md` — 啟動文件
+| 文檔 | 內容 | 判詞 |
+|:----|:-----|:----|
+| `03_derivation_data_compilation.md` | 47 點編譯（CC 31／BAO 11／LENS 5） | 🟢 |
+| `04_derivation_slope_fit.md` | log-log 冪律擬合 α=0.969±0.039 ＋ MC | 🟡 診斷，非證成 |
+| `05_derivation_dapp_topology.md` | D_app(ℓ) 零參數預測 | ❗舊律（χ²/dof 0.651837 歷史） |
+| `06_derivation_bao_fiducial.md` | BAO r_d fiducial 檢定 | ❗（κ 算術不受影響） |
+| `07_derivation_boundary_locks.md` | 低 z 鎖定 ＋ 高 z 二階導數 | ❗（新律值見 10） |
+| `08_derivation_cc_envelope.md` | CC ±5% 悲觀包絡 MC | 🟢 **不受律影響** |
+| `09_derivation_powerlaw_summary.md` | 幂律摘要統計量 | ❗＋口徑更正 |
+| **`10_derivation_o169_law_recompute.md`** | **三律並列重算（新正典，27/27）** | 🟡 主判詞存活 |
 
-## 關鍵圖
+## 檔案索引
 
-![4 面板綜合診斷](data/o18_4panel_diagnostic.png)
+- 腳本：`scripts/01_hz_compilation.py`（編譯＋擬合＋MC）· `scripts/o18_full_closure.py`（原 5 診斷，舊律）· **`scripts/03_new_law_recompute.py`（新律三律並列）** · `scripts/02_audit_verify.py`（A–F 審計）
+- log：`logs/01_hz_compilation.log` · `logs/o18_full_closure.log` · `logs/03_new_law_recompute.log` · `logs/02_audit_verify.log`
+- 產物：`data/hz_results.json` · `data/o18_full_closure.json` · `data/03_new_law_recompute.json` · `data/02_audit_verify.json`
+- 圖：`data/o18_4panel_diagnostic.png`（舊律）· `data/hz_slope_fit.png`
+- 記錄：`problem_start.md` · `01_problem_record.md` · `02_closure_record.md`（＋§更正附註）· `final_result.md` · `SESSION_START.md`（含幽靈 handoff §處理狀況）
 
-## 5 重診斷結果
+## 重跑指令
 
-| # | 診斷 | 結果 | 關鍵數字 |
-|:-:|:----|:----:|:--------|
-| 1 | D_app(ℓ) 0-param 預測 | 🟢 | χ²/dof=0.65, RMS=0.81σ |
-| 2 | BAO fiducial bias | 🟢 | BAO 已一致 (χ²=9.1/11), 無需修正 |
-| 3 | 低 z 邊界鎖定 (z=0.03) | 🟢 | 73.1273 vs 73.13, 0.004% |
-| 4 | 高 z 二階導數 (ℓ>0.5) | 🟢 | z>1 斜率 1.31σ 一致, 小樣本漲落 |
-| 5 | CC ±5% 悲觀包絡 | 🟢 | 0% 與 ΛCDM 一致, 中位數 α=1.063 |
+```
+cd open_problems_fresh/o18_heff_highz
+/usr/bin/python3 scripts/01_hz_compilation.py
+/usr/bin/python3 scripts/o18_full_closure.py
+/usr/bin/python3 scripts/03_new_law_recompute.py
+/usr/bin/python3 scripts/02_audit_verify.py
+```
 
 ## 數據集
 
-- 47 個 H(z) 數據點 (CC+BAO+透鏡時延)
-- 紅移範圍: 0.07–2.33
-- 來源: Moresco+2016, Simon+2005, BOSS DR12, eBOSS DR16, DESI 2024, H0LICOW, TDCOSMO
+47 點，z ∈ [0.07, 2.33]。來源：Moresco+2016、Simon+2005、Moresco+2012a、Moresco+2015、Stern+2010、Zhang+2014、Ratsimbazafy+2017、BOSS DR12、eBOSS DR16、DESI 2024、H0LICOW、TDCOSMO。
 
-## 狀態
+## 依賴
 
-| 項目 | 狀態 |
-|:----|:----:|
-| D_app(ℓ) 零參數預測 | ✅ χ²=30.6/47 (0.65/dof) |
-| IDCM (1+z)^1.0 vs ΛCDM (1+z)^1.5 | ✅ 13.5σ 排除 ΛCDM |
-| 低 z 邊界鎖定 (z=0.03) | ✅ 73.1273, 0.004% 偏差 |
-| BAO 獨立確認 | ✅ χ²=9.1/11 (0.83/dof) |
-| CC ±5% 悲觀包絡 MC | ✅ 10,000 次, 0% 與 ΛCDM 一致 |
-| 閉合記錄 | ✅ 已寫入 |
-
-## 檔案
-
-| 檔案 | 描述 | 狀態 |
-|:----|:-----|:----:|
-| `01_problem_record.md` | 標準檔 | — |
-| `SESSION_START.md` | 標準檔 | — |
-| `final_result.md` | 標準檔 | — |
-| `scripts/` | 2 個腳本 | — |
+O2（H_eff(0.03)、N_d=44、φ⁻¹）→ **O169（伸長律，已兩代：E_old 作廢 → 低 ℓ 修正新律）** → O18

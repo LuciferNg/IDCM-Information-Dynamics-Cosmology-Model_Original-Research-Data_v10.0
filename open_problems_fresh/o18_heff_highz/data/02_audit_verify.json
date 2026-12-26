@@ -1,0 +1,251 @@
+{
+  "total": 49,
+  "passed": 49,
+  "checks": [
+    {
+      "name": "A1 scripts 集合 == 預期四支",
+      "pass": true,
+      "val": "4 支"
+    },
+    {
+      "name": "A2 推導文檔集合 == 預期八份",
+      "pass": true,
+      "val": "8 份"
+    },
+    {
+      "name": "A3 推導文檔編號連續 03–10",
+      "pass": true,
+      "val": "[3, 4, 5, 6, 7, 8, 9, 10]"
+    },
+    {
+      "name": "A4 零孤兒腳本（每支被文檔全路徑引用）",
+      "pass": true,
+      "val": "0 孤兒"
+    },
+    {
+      "name": "A5 零斷鏈腳本引用",
+      "pass": true,
+      "val": "0 斷鏈"
+    },
+    {
+      "name": "A6 零斷鏈 data 引用",
+      "pass": true,
+      "val": "0 斷鏈"
+    },
+    {
+      "name": "B1 八份推導文檔七段齊全",
+      "pass": true,
+      "val": "8 份"
+    },
+    {
+      "name": "B2 每份推導文檔 §七 含全路徑檔案索引",
+      "pass": true,
+      "val": "0 缺"
+    },
+    {
+      "name": "B3 01_problem_record 含推導時序索引",
+      "pass": true,
+      "val": null
+    },
+    {
+      "name": "B4 01_problem_record 含推導文檔↔腳本對照",
+      "pass": true,
+      "val": null
+    },
+    {
+      "name": "B5 四件套齊（problem_start/SESSION_START/README/final_result）",
+      "pass": true,
+      "val": "4/4"
+    },
+    {
+      "name": "B6 final_result 行數 ≤25",
+      "pass": true,
+      "val": "24 行"
+    },
+    {
+      "name": "C1 doc token ↔ JSON 零漂移",
+      "pass": true,
+      "val": "37 對"
+    },
+    {
+      "name": "C2 hz_results.json 斜率自洽",
+      "pass": true,
+      "val": "0.969228427274814"
+    },
+    {
+      "name": "C3 47 點於兩處一致",
+      "pass": true,
+      "val": "47/47"
+    },
+    {
+      "name": "C4 分層點數守恒 31+11+5=47",
+      "pass": true,
+      "val": "31+11+5"
+    },
+    {
+      "name": "C5 meta.zero_free_params == True",
+      "pass": true,
+      "val": null
+    },
+    {
+      "name": "D1 H_eff(0.03) 重算",
+      "pass": true,
+      "val": "73.127327174410"
+    },
+    {
+      "name": "D2 H_eff(0) 重算",
+      "pass": true,
+      "val": "72.590000000000"
+    },
+    {
+      "name": "D3 H_eff(0.03) 對 O2 = 73.13 偏差 <0.01%",
+      "pass": true,
+      "val": "-0.003655%"
+    },
+    {
+      "name": "D4 H_eff(0.1) = 74.8067（doc05 canon）",
+      "pass": true,
+      "val": "重算 74.8067"
+    },
+    {
+      "name": "D11 H_eff(0.5) = 90.3688（doc05 canon）",
+      "pass": true,
+      "val": "重算 90.3688"
+    },
+    {
+      "name": "D12 z>1 結構局部斜率均值 = 1.00906 且**高於**1.0（doc09 canon）",
+      "pass": true,
+      "val": "重算 1.00906"
+    },
+    {
+      "name": "D13 α_struct = 0.87861（觀測 H 權重口徑；doc09 banner 已更正）",
+      "pass": true,
+      "val": "重算 0.87861 ± 0.03931"
+    },
+    {
+      "name": "D14 α_data − α_struct = +2.305σ（數據較陡；doc09 banner canon）",
+      "pass": true,
+      "val": "+0.09062 ⟹ +2.306σ"
+    },
+    {
+      "name": "D15 ΛCDM(1.5) 於兩口徑皆排除（|σ|>8）",
+      "pass": true,
+      "val": "data -13.50σ / struct -15.81σ"
+    },
+    {
+      "name": "D5 D_app(ℓ=0) = 0",
+      "pass": true,
+      "val": "0.00e+00"
+    },
+    {
+      "name": "D6 D_app(ℓ=1) = 6926.1226",
+      "pass": true,
+      "val": "6926.1226"
+    },
+    {
+      "name": "D7 ℓ(z=1) = 0.5 精確",
+      "pass": true,
+      "val": "0.500000000000000"
+    },
+    {
+      "name": "D8 ℓ(z=0.03) = 0.021322",
+      "pass": true,
+      "val": "0.021322"
+    },
+    {
+      "name": "D9 兩支主腳本重跑 rc=0",
+      "pass": true,
+      "val": null
+    },
+    {
+      "name": "D10 重跑後 data JSON byte-identical",
+      "pass": true,
+      "val": "identical"
+    },
+    {
+      "name": "E1a 幽靈 handoff 關鍵詞掃描（列出命中，非判據）",
+      "pass": true,
+      "val": "6 命中"
+    },
+    {
+      "name": "E1b 幽靈 handoff 全部已處理（有 §處理狀況 ＋ 已重驗）",
+      "pass": true,
+      "val": "strict=['SESSION_START.md', '01_problem_record.md'], handled=True"
+    },
+    {
+      "name": "E1c 處理節含六要素（接納/上游核實/影響範圍/重算/殘留去向/register）",
+      "pass": true,
+      "val": "6/6"
+    },
+    {
+      "name": "E2 register 入站待承接 0",
+      "pass": true,
+      "val": "incoming=0, unanswered=0"
+    },
+    {
+      "name": "F1 o18_full_closure.py 無 fit 呼叫",
+      "pass": true,
+      "val": "0 命中"
+    },
+    {
+      "name": "F2 H_eff_from_Dapp 無自由參數",
+      "pass": true,
+      "val": "只含 c/dD·dell·dell_dz"
+    },
+    {
+      "name": "F3 ℓ(z)=log₄(1+z) 無 A·z+B 滑動項",
+      "pass": true,
+      "val": "log(1+z)/ln4"
+    },
+    {
+      "name": "G1 data/03_new_law_recompute.json 存在",
+      "pass": true,
+      "val": null
+    },
+    {
+      "name": "G2 新律重算支自身全 PASS",
+      "pass": true,
+      "val": "27/27"
+    },
+    {
+      "name": "G3 新律 χ²/dof = 0.896377 且 <1（主判詞存活）",
+      "pass": true,
+      "val": "0.896377"
+    },
+    {
+      "name": "G4 新律 CC=0.4930 ／ BAO=2.3675（R15 回歸值）",
+      "pass": true,
+      "val": "CC 0.4930 / BAO 2.3675"
+    },
+    {
+      "name": "G5 新律 H_eff(0)=72.5900、H_eff(0.03)=71.3036（SH0ES 0.12% 閉合失效）",
+      "pass": true,
+      "val": "72.5900 / 71.3036"
+    },
+    {
+      "name": "G6 新律 α_WIN = 1.05129、Δ = −2.088σ（R11 雙口徑）",
+      "pass": true,
+      "val": "α 1.05129 / Δ -2.088σ"
+    },
+    {
+      "name": "G7 舊律 χ²/dof 重現 0.651837（重實現對本 O 原值之校準）",
+      "pass": true,
+      "val": "0.6518366350"
+    },
+    {
+      "name": "G8 doc10 為新正典且入 01_problem_record 對照表",
+      "pass": true,
+      "val": null
+    },
+    {
+      "name": "G9 05–09 全部帶 ❗作廢律 banner",
+      "pass": true,
+      "val": "5/5"
+    },
+    {
+      "name": "G10 四件套狀態已同步（全部含 🟡）",
+      "pass": true,
+      "val": "4/4"
+    }
+  ]
+}

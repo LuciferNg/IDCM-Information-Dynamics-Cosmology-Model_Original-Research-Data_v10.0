@@ -1,0 +1,70 @@
+======================================================================
+O18 AUDIT-VERIFY
+======================================================================
+
+--- A: 腳本↔文檔雙向覆蓋 ---
+[PASS] A1 scripts 集合 == 預期四支 :: 4 支 (01_hz_compilation.py,02_audit_verify.py,03_new_law_recompute.py,o18_full_closure.py)
+[PASS] A2 推導文檔集合 == 預期八份 :: 8 份
+[PASS] A3 推導文檔編號連續 03–10 :: [3, 4, 5, 6, 7, 8, 9, 10]
+[PASS] A4 零孤兒腳本（每支被文檔全路徑引用） :: 0 孤兒 (none)
+[PASS] A5 零斷鏈腳本引用 :: 0 斷鏈 (none)
+[PASS] A6 零斷鏈 data 引用 :: 0 斷鏈 (none)
+
+--- B: 推導文檔層（七段結構）---
+[PASS] B1 八份推導文檔七段齊全 :: 8 份 (all 7/7)
+[PASS] B2 每份推導文檔 §七 含全路徑檔案索引 :: 0 缺 (none)
+[PASS] B3 01_problem_record 含推導時序索引
+[PASS] B4 01_problem_record 含推導文檔↔腳本對照
+[PASS] B5 四件套齊（problem_start/SESSION_START/README/final_result） :: 4/4 (none)
+[PASS] B6 final_result 行數 ≤25 :: 24 行
+
+--- C: 數字漂移 ---
+[PASS] C1 doc token ↔ JSON 零漂移 :: 37 對 (all match)
+[PASS] C2 hz_results.json 斜率自洽 :: 0.969228427274814
+[PASS] C3 47 點於兩處一致 :: 47/47
+[PASS] C4 分層點數守恒 31+11+5=47 :: 31+11+5
+[PASS] C5 meta.zero_free_params == True
+
+--- D: 決定性（重算 vs JSON）---
+[PASS] D1 H_eff(0.03) 重算 :: 73.127327174410
+[PASS] D2 H_eff(0) 重算 :: 72.590000000000
+[PASS] D3 H_eff(0.03) 對 O2 = 73.13 偏差 <0.01% :: -0.003655%
+[PASS] D4 H_eff(0.1) = 74.8067（doc05 canon） :: 重算 74.8067
+[PASS] D11 H_eff(0.5) = 90.3688（doc05 canon） :: 重算 90.3688
+[PASS] D12 z>1 結構局部斜率均值 = 1.00906 且**高於**1.0（doc09 canon） :: 重算 1.00906
+[PASS] D13 α_struct = 0.87861（觀測 H 權重口徑；doc09 banner 已更正） :: 重算 0.87861 ± 0.03931
+[PASS] D14 α_data − α_struct = +2.305σ（數據較陡；doc09 banner canon） :: +0.09062 ⟹ +2.306σ
+[PASS] D15 ΛCDM(1.5) 於兩口徑皆排除（|σ|>8） :: data -13.50σ / struct -15.81σ
+[PASS] D5 D_app(ℓ=0) = 0 :: 0.00e+00
+[PASS] D6 D_app(ℓ=1) = 6926.1226 :: 6926.1226
+[PASS] D7 ℓ(z=1) = 0.5 精確 :: 0.500000000000000
+[PASS] D8 ℓ(z=0.03) = 0.021322 :: 0.021322
+[PASS] D9 兩支主腳本重跑 rc=0
+[PASS] D10 重跑後 data JSON byte-identical :: identical
+
+--- E: 幽靈 handoff / register 狀態 ---
+[PASS] E1a 幽靈 handoff 關鍵詞掃描（列出命中，非判據） :: 6 命中 (SESSION_START.md:handoff,修正點,待本 O 重驗; 01_problem_record.md:handoff,修正點,未重驗)
+[PASS] E1b 幽靈 handoff 全部已處理（有 §處理狀況 ＋ 已重驗） :: strict=['SESSION_START.md', '01_problem_record.md'], handled=True
+[PASS] E1c 處理節含六要素（接納/上游核實/影響範圍/重算/殘留去向/register） :: 6/6 (all)
+[PASS] E2 register 入站待承接 0 :: incoming=0, unanswered=0 (none)
+
+--- F: 零參數機器證明 ---
+[PASS] F1 o18_full_closure.py 無 fit 呼叫 :: 0 命中 (none)
+[PASS] F2 H_eff_from_Dapp 無自由參數 :: 只含 c/dD·dell·dell_dz
+[PASS] F3 ℓ(z)=log₄(1+z) 無 A·z+B 滑動項 :: log(1+z)/ln4
+
+--- G: 新律正典一致性（O169 作廢後）---
+[PASS] G1 data/03_new_law_recompute.json 存在
+[PASS] G2 新律重算支自身全 PASS :: 27/27
+[PASS] G3 新律 χ²/dof = 0.896377 且 <1（主判詞存活） :: 0.896377
+[PASS] G4 新律 CC=0.4930 ／ BAO=2.3675（R15 回歸值） :: CC 0.4930 / BAO 2.3675
+[PASS] G5 新律 H_eff(0)=72.5900、H_eff(0.03)=71.3036（SH0ES 0.12% 閉合失效） :: 72.5900 / 71.3036
+[PASS] G6 新律 α_WIN = 1.05129、Δ = −2.088σ（R11 雙口徑） :: α 1.05129 / Δ -2.088σ
+[PASS] G7 舊律 χ²/dof 重現 0.651837（重實現對本 O 原值之校準） :: 0.6518366350
+[PASS] G8 doc10 為新正典且入 01_problem_record 對照表
+[PASS] G9 05–09 全部帶 ❗作廢律 banner :: 5/5 (all)
+[PASS] G10 四件套狀態已同步（全部含 🟡） :: 4/4 (all)
+
+======================================================================
+AUDIT RESULT: 49/49 PASS
+======================================================================
