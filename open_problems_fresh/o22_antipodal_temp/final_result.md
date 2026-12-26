@@ -16,8 +16,10 @@
 
 ## 驗證
 - `scripts/99_verify.py` — 62/62 獨立驗證 ✅
-- `scripts/98_doc_audit.py` — 74/74 文檔數字審計 ✅
+- `scripts/98_doc_audit.py` — 91/91 文檔數字審計 ✅
+- `scripts/97_audit_verify.py` — 54/54 A–F 六層審計（兩跑 byte-identical）✅
 - 三地圖交叉驗證 — 符號反轉係真實 CMB, 非 foreground 污染 ✅
+- register `v10.0/O22` = closed / verdict=closed / 待承接 0 / check 零命中 ✅
 
 ## 依賴
 O3 (60 節點溫度) → O22 → (後續交叉驗證: O3-06, 結論一致)

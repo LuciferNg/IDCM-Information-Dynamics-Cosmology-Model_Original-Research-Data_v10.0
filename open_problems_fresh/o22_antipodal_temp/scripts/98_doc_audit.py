@@ -269,7 +269,7 @@ if os.path.exists(f"{OUT}/final_result.md"):
     audit("final_result.md 含 銀河盤 ρ=+0.209", "+0.209" in fr_md)
     audit("final_result.md 含 冷斑 -134.19 vs +8.21", "-134.19" in fr_md and "+8.21" in fr_md)
     audit("final_result.md 含 62/62 驗證", "62/62" in fr_md)
-    audit("final_result.md 含 74/74 審計", "74/74" in fr_md)
+    audit("final_result.md 含 91/91 審計", "91/91" in fr_md)
     audit("final_result.md 含依賴 O3 → O22", "O3" in fr_md and "O22" in fr_md)
     # 時序索引檢查
     audit("01_problem_record.md 含推導時序索引", "推導時序索引" in rec_md)

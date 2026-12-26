@@ -74,6 +74,10 @@ A₅ orbit 有 **30 對近對徑** (角距離 174.66°, 全部同色, 全部 hop
 | 4 | 2026-08-20 | 獨立驗證 62/62 — 所有數字與重算一致 | `scripts/99_verify.py` | ✅ |
 | 5 | 2026-08-20 | 結果報告完成，O22 閉合 | `02_results.md`, `final_result.md` | ✅ |
 | 6* | 2026-09-11 | O3 後續交叉驗證（`o3_node_temperatures/06_antipodal_temp_check.md`）— 結論一致: 對徑對冇異常溫度差 🟡 | 外部文檔，非 O22 推導 | 🟡 參考 |
+| 7 | 2026-12-26 | 文檔補齊輪（零推導改動、零數值改動）：補 `README.md`／`03_derivation.md`／`problem_start.md` + `logs/`；新增 `scripts/97_audit_verify.py`（A–F 六層，**54/54**，兩跑 byte-identical） | `README.md`, `03_derivation.md`, `problem_start.md`, `scripts/97_audit_verify.py`, `logs/` | ✅ |
+| 8 | 2026-12-26 | register 同步：`state=open`（`state_source=inferred`, `backfilled=1`）→ `close --verdict closed`；待承接 0、`check` 對 O22 零命中 | register `v10.0/O22` = closed | ✅ |
+| 9 | 2026-12-26 | 發現 3 處域外引用 O22 狀態 stale（非本主題檔，**只可 handoff，不擅自改**）：① `o6_antipode_check/final_result.md` L47 寫「O22 (狀態: open)」② `o3_node_temperatures/README.md` L82 寫「🟡」③ `o246_tan_sin_cos_tan_n_88/docs/03_open_scan_table.md` L110 寫「open」 | 已發 handoff → O6 / O3 / O246 | ✅ |
+| 10 | 2026-12-26 | 上游新內容掃描：`o26_node57_region/03_antipodal_structure.md` L54/L85 載 k 值分層觀察（k=0 對徑對 r=+0.469 正相關 vs k=2 對 r=−0.415 負相關，n=4/6 太細）— O22 未做 k 分層，列為跨主題相關發現 | 記入殘留 AA4（歸屬 O26） | 🟡 |
 
 **推導鏈**: O3 (60 節點溫度) → O22 (對徑對相關性) → 三地圖交叉驗證 → 閉合
 **結論一致性**: O3-06 (09-11) 獨立確認 O22 結論 — 對徑對幾何強制但無溫度信號

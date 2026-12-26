@@ -121,18 +121,27 @@ Bootstrap 對照 (10,000 次隨機 30 對非對徑):
 
 ```
 o22_antipodal_temp/
-├── 01_problem_record.md   # 問題陳述
-├── 02_results.md          # ⬅ 本報告
+├── problem_start.md       # 問題入口（四件套）
 ├── SESSION_START.md       # 啟動文件
+├── README.md              # 一頁式索引
+├── final_result.md        # 極簡結論（RESULT_TEMPLATE 格式）
+├── 01_problem_record.md   # append-only 時序索引
+├── 02_results.md          # ⬅ 本報告
+├── 03_derivation.md       # 推導過程（八步逐步式）
 ├── scripts/
-│   ├── 01_antipodal_correlation.py  # 完整分析腳本
+│   ├── 01_antipodal_correlation.py  # 幾何 + Spearman + bootstrap + 分層
 │   ├── 02_cross_map_verification.py # 三地圖交叉驗證
+│   ├── 97_audit_verify.py           # ✅ 54/54 A–F 六層全鏈審計
+│   ├── 98_doc_audit.py              # ✅ 91/91 文檔數字審計
 │   └── 99_verify.py                 # ✅ 62/62 獨立驗證腳本
 ├── data/
-│   ├── node_temps.txt     # 60 節點溫度 (link to O3)
 │   ├── results.json       # 結構化結果
 │   └── cross_map_results.json  # 三地圖交叉驗證結果
+└── logs/                  # 每支腳本一份執行 log
 ```
+
+**上游數據（非本地檔）**: 60 節點溫度 = O3 `o3_node_temperatures/data/node_temps.txt`；
+節點座標 = `cmb_cold_spot/data/a5_nodes.txt`；三地圖 cache = `o5_catalog_compare/data/smooth_cache/*_smooth4.17.fits`
 
 ## 驗證
 
@@ -140,6 +149,7 @@ o22_antipodal_temp/
 - 全部同色 — BFS parity 驗證 ✅
 - 全部 hop 和=8 — 距離守恆驗證 ✅
 - Bootstrap 10,000 次, RNG seed=42 — 可重現 ✅
-- 所有數字與 O3 node_temps.txt 一致 ✅
+- 所有數字與 O3 `node_temps.txt` 一致 ✅
 - 三地圖交叉驗證 — SMICA/NILC/Commander 一致 ✅
-- **獨立驗證腳本 `scripts/99_verify.py` — 62/62 全部通過** ✅
+- **獨立驗證腳本 `scripts/99_verify.py` — 62/62 全部通過** ✅（`logs/99_verify.txt`）
+- **文檔數字審計 `scripts/98_doc_audit.py` — 91/91 通過，零錯誤** ✅（`logs/98_doc_audit.txt`）
