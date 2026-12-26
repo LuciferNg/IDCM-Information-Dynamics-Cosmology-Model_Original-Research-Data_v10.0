@@ -131,13 +131,17 @@ N_TRIALS = 100000
 n_nodes = 60
 all_colors = np.array([d[1] for d in data])  # original order
 
+# 固定 seed ⟹ 決定性可重現（L1 決定性要求：兩跑 byte-identical）
+MC_SEED = 20260821
+_rng = np.random.default_rng(MC_SEED)
+
 # For each trial, randomly pick 10 nodes, count cold matches
 cold_matches = np.zeros(N_TRIALS, dtype=int)
 # For hottest: pick 10, count hot matches (1-color)
 hot_matches = np.zeros(N_TRIALS, dtype=int)
 
 for i in range(N_TRIALS):
-    pick = np.random.choice(n_nodes, 10, replace=False)
+    pick = _rng.choice(n_nodes, 10, replace=False)
     cold_matches[i] = all_colors[pick].sum()
     # hot match = count of hot=0 in the pick → (10 - cold count)
     hot_matches[i] = 10 - all_colors[pick].sum()
@@ -224,7 +228,7 @@ print("=" * 66)
 with open(os.path.join(DATA, "o24_extreme_asymmetry_results.txt"), "w") as f:
     f.write("# O24: 極端節點匹配不對稱分析結果\n")
     f.write(f"# 生成: 2026-08-21\n")
-    f.write(f"# 隨機對照: N_TRIALS={N_TRIALS}\n\n")
+    f.write(f"# 隨機對照: N_TRIALS={N_TRIALS}, SEED={MC_SEED} (決定性)\n\n")
 
     f.write("=== 1. Binomial 檢驗 ===\n")
     f.write(f"冷端 8/10: p_one-sided={binomtest(8,10,0.5,alternative='greater').pvalue:.4f}, p_two-sided={binomtest(8,10,0.5).pvalue:.4f}\n")
