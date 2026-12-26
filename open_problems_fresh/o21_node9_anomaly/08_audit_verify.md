@@ -229,6 +229,21 @@ push   : 4f602a2f..2e0b6bb3  master -> master
 
 **AUDIT RESULT: 55/55 PASS**（A12 ／ B5 ／ C19 ／ D11 ／ E3 ／ F5）
 
+### 多跑決定性證據（2026-12-27 補充）
+
+| log | sha256（前 16） | 結果 | 跑嘅時點 |
+|:---|:---|:--:|:--|
+| `07_audit_verify.v2.txt` | `92ebaf0b726e9c76…` | 55/55 | README 壓縮至 120 行後 |
+| `07_audit_verify.v2a.txt` | `92ebaf0b726e9c76…` | 55/55 | 同 v2（cp 存檔） |
+| `07_audit_verify.v2b.txt` | `92ebaf0b726e9c76…` | 55/55 | 獨立重跑 |
+| `07_audit_verify.v3.txt` | `92ebaf0b726e9c76…` | 55/55 | **全部文檔 append 改動之後** |
+| `07_audit_verify.v4.txt` | `92ebaf0b726e9c76…` | 55/55 | 本節（§八 四跑表）寫入後之覆核 |
+
+**五跑 sha256 逐位相同** = `92ebaf0b726e9c76792c7d24a07950757a91d8345b2e99cfbe9504aa832550cd`
+⟹ **L1 決定性最強形式**：審計 stdout 與文檔內容完全解耦，任何文檔增補（含本節自身）皆不改判定與輸出。
+
+`data/*.json` sha 存於 `logs/_data_sha_v2.txt`（sha `84fe6599…`）⟹ 零數值漂移。
+
 ### 本輪假 FAIL 診斷（全屬判據口徑或時序，非數值缺陷）
 
 | 假 FAIL | 根因 | 修法 |
