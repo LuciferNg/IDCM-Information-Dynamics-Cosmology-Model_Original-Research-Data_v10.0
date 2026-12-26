@@ -2,7 +2,7 @@
 """
 01_scale_spectrum.py — O25: 節點溫度信號隨平滑尺度嘅完整尺度譜
 ================================================================
-用 /tmp/cache_o3/ 全部 10 尺度 × 3 地圖 (SMICA/NILC/Commander) cache,
+用 data/smooth_cache_o3/ 全部 10 尺度 × 3 地圖 (SMICA/NILC/Commander) cache,
 提取 60 節點溫度 per 尺度, 計算:
   1. 冷熱差 (cold-color vs hot-color mean) per 尺度
   2. ΔE=0 比例 (12 零能量節點 mean|T| / 其他 48) per 尺度
@@ -19,7 +19,8 @@ import astropy.units as u
 import os, json, math
 
 BASE = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh"
-CACHE = "/tmp/cache_o3"
+CAT = os.path.join(BASE, "o25_scale_spectrum")
+CACHE = os.path.join(CAT, "data", "smooth_cache_o3")  # 2026-12-26 路徑衛生: 原 "/tmp/cache_o3" 已改本 O data/
 OUT = os.path.join(BASE, "o25_scale_spectrum")
 DATA = os.path.join(OUT, "data")
 os.makedirs(DATA, exist_ok=True)

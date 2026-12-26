@@ -16,7 +16,7 @@ from scipy import stats
 import os, json
 
 BASE = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh"
-CACHE = "/tmp/cache_o3"
+CACHE = os.path.join(BASE, "o25_scale_spectrum", "data", "smooth_cache_o3")  # 2026-12-26 路徑衛生: 原 "/tmp/cache_o3"
 OUT = os.path.join(BASE, "o25_scale_spectrum")
 DATA = os.path.join(OUT, "data")
 
@@ -155,13 +155,24 @@ print("\n" + "=" * 80)
 print("3. 冷熱差 Welch t-test per 尺度 (SMICA, 全 60 節點)")
 print("=" * 80)
 print(f"{'scale':>6} | {'diff':>8} | {'t':>6} | {'p':>7} | {'sig'}")
+welch = {}
+GAL_B = 20.0  # 銀河盤剔除界 |b|<20
 for s in SCALES:
     T = T_by_scale[s]
     cold = T[color_arr==1]
     hot = T[color_arr==0]
     t, p = stats.ttest_ind(cold, hot, equal_var=False)
+    hi_mask = np.abs(b_deg) >= GAL_B
+    ch, hh = T[hi_mask & (color_arr == 1)], T[hi_mask & (color_arr == 0)]
+    t_hi, p_hi = stats.ttest_ind(ch, hh, equal_var=False)
     sig = "🟢" if p < 0.05 else ("🟡" if p < 0.1 else "🔴")
-    print(f"{s:>6.2f} | {cold.mean()-hot.mean():>+8.2f} | {t:>6.2f} | {p:>7.4f} | {sig}")
+    welch[str(s)] = {"t": float(t), "p": float(p),
+                     "t_hi": float(t_hi), "p_hi": float(p_hi),
+                     "n_cold": int(cold.size), "n_hot": int(hot.size),
+                     "n_cold_hi": int(ch.size), "n_hot_hi": int(hh.size),
+                     "cold_mean_uK": float(cold.mean()*1e6) if abs(cold.mean()) < 1 else float(cold.mean()),
+                     "hot_mean_uK": float(hot.mean()*1e6) if abs(hot.mean()) < 1 else float(hot.mean())}
+    print(f"{s:>6.2f} | {cold.mean()-hot.mean():>+8.2f} | {t:>6.2f} | {p:>7.4f} | hi_p={p_hi:.4f} | {sig}")
 
 # ============ 4. 三地圖一致性 ============
 print("\n" + "=" * 80)
@@ -169,18 +180,42 @@ print("4. 三地圖冷熱差一致性 (spread %)")
 print("=" * 80)
 with open(os.path.join(DATA, "scale_spectrum.json")) as f:
     R = json.load(f)
+spreads = {}
 for s in SCALES:
     vals = [R[m][str(s)]["cold_hot_diff_uK"] for m in ["SMICA", "NILC", "Commander"]]
     spread = (max(vals)-min(vals))/abs(np.mean(vals))*100
+    spreads[str(s)] = float(spread)
     status = "🟢🟢" if spread < 1 else ("🟢" if spread < 5 else ("🟡" if spread < 20 else "🔴"))
     print(f"  {s:>5.2f}° : SMICA={vals[0]:+.2f} NILC={vals[1]:+.2f} Commander={vals[2]:+.2f} | spread={spread:.2f}% {status}")
 
+# 冷斑衰減擬合（02_results §3：T₀(θ) = a·e^(−θ/τ) + c）—— 補 producer
+with open(os.path.join(DATA, "scale_spectrum.json")) as f:
+    R0 = json.load(f)
+node0_T = np.array([R0["SMICA"][str(s)]["node0"] for s in SCALES])
+def _expdec(th, a, tau, c):
+    return a * np.exp(-th / tau) + c
+try:
+    popt0, _ = curve_fit(_expdec, np.array(SCALES), node0_T, p0=[-200.0, 10.0, 5.0], maxfev=40000)
+    rss0 = float(np.sum((node0_T - _expdec(np.array(SCALES), *popt0))**2))
+    coldspot_decay = {"a": float(popt0[0]), "tau": float(popt0[1]), "c": float(popt0[2]),
+                      "r2": float(1 - rss0 / np.sum((node0_T - node0_T.mean())**2))}
+    print(f"\n冷斑衰減擬合: T0(θ) = {popt0[0]:.1f}·e^(−θ/{popt0[1]:.2f}°) + {popt0[2]:.1f}  R²={coldspot_decay['r2']:.4f}")
+except Exception as e:
+    coldspot_decay = {"error": str(e)}
+    print(f"\n⚠️ 冷斑擬合失敗: {e}")
+
 # 儲存模型結果
 out = {
-    "decay_models": {k: {"params": [float(x) for x in v[0]] if v[0] is not None else None, "rss": float(v[1]), "bic": float(v[2])} for k, v in models.items()},
+    "decay_models": {k: {"params": [float(x) for x in v[0]] if v[0] is not None else None,
+                         "rss": float(v[1]), "bic": float(v[2]),
+                         "r2": float(1 - v[1] / np.sum((diff_abs - diff_abs.mean())**2))}
+                     for k, v in models.items()},
     "best_model": best,
     "hi_zero_quad_fit": {"a": float(popt[0]), "b": float(popt[1]), "c": float(popt[2]), "theta_star": float(theta_star), "r_min": float(r_min)},
     "hi_zero_ratios": {str(s): float(r) for s, r in zip(SCALES, hi_ratios)},
+    "welch_per_scale": welch,
+    "spread_pct_per_scale": spreads,
+    "coldspot_decay_fit": coldspot_decay,
 }
 with open(os.path.join(DATA, "decay_analysis.json"), "w") as f:
     json.dump(out, f, indent=2)

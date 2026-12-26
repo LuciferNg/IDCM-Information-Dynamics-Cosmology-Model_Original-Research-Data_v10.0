@@ -1,0 +1,23 @@
+載入 raw NILC/Commander (NESTED)...
+  NILC: nside=2048, finite=True
+  Commander: nside=2048, finite=True
+
+平滑 25°/30° (nside=512)...
+  NILC 25.0°: 20°盤 = -43.11 μK
+  NILC 30.0°: 20°盤 = -36.85 μK
+  Commander 25.0°: 20°盤 = -43.79 μK
+  Commander 30.0°: 20°盤 = -37.68 μK
+
+冷區中心 20° 盤衰減 (全部尺度):
+  12.0°: -58.63 μK (NILC/Commander avg)
+  15.0°: -55.81 μK (NILC/Commander avg)
+  20.0°: -50.17 μK (NILC/Commander avg)
+  25.0°: -43.45 μK (NILC/Commander avg)
+  30.0°: -37.27 μK (NILC/Commander avg)
+
+線性擬合: slope=1.202 μK/°, intercept=-73.59 μK
+  (全尺度範圍衰減: +21.36 μK over 18.0°)
+  每 10° 衰減: 11.87 μK
+  中點溫度: -47.95 μK
+
+✅ saved data/tau_confirm.json

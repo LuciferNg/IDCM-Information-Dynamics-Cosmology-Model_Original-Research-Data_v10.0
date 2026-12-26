@@ -1,0 +1,21 @@
+NILC @ 0.30°: diff=-48.52 p=0.0702 node0=-231.4 node9=-199.0 min=#33(-258.8) max=#50(+220.6) zeroE_r=0.591
+NILC @ 0.75°: diff=-39.12 p=0.0520 node0=-187.1 node9=-133.3 min=#47(-229.7) max=#50(+137.0) zeroE_r=0.540
+NILC @ 6.00°: diff=-18.46 p=0.0858 node0=-111.9 node9=-102.5 min=#0(-111.9) max=#53(+90.5) zeroE_r=0.655
+NILC @ 8.00°: diff=-15.04 p=0.1239 node0=-88.3 node9=-96.2 min=#9(-96.2) max=#21(+72.3) zeroE_r=0.731
+NILC @12.00°: diff=-10.35 p=0.2206 node0=-52.7 node9=-85.2 min=#9(-85.2) max=#16(+59.0) zeroE_r=0.838
+NILC @15.00°: diff=-7.95 p=0.3021 node0=-33.5 node9=-76.9 min=#9(-76.9) max=#16(+54.0) zeroE_r=0.898
+NILC @20.00°: diff=-4.86 p=0.4626 node0=-12.8 node9=-63.2 min=#33(-65.0) max=#16(+43.3) zeroE_r=1.024
+Commander @ 0.30°: diff=-49.28 p=0.0689 node0=-226.3 node9=-197.9 min=#47(-270.2) max=#50(+222.3) zeroE_r=0.575
+Commander @ 0.75°: diff=-38.76 p=0.0583 node0=-184.2 node9=-130.8 min=#47(-251.0) max=#50(+138.1) zeroE_r=0.544
+Commander @ 6.00°: diff=-18.85 p=0.0846 node0=-111.3 node9=-99.8 min=#47(-117.8) max=#21(+102.3) zeroE_r=0.571
+Commander @ 8.00°: diff=-15.77 p=0.1113 node0=-87.7 node9=-93.5 min=#47(-104.0) max=#21(+96.6) zeroE_r=0.611
+Commander @12.00°: diff=-11.20 p=0.1830 node0=-52.0 node9=-82.3 min=#9(-82.3) max=#21(+76.9) zeroE_r=0.704
+Commander @15.00°: diff=-8.68 p=0.2525 node0=-32.6 node9=-73.9 min=#9(-73.9) max=#21(+65.0) zeroE_r=0.810
+Commander @20.00°: diff=-5.33 p=0.4077 node0=-11.8 node9=-60.3 min=#33(-64.5) max=#21(+50.2) zeroE_r=0.952
+
+=== node9 區域檢驗 (10°-20° 半徑) ===
+    10°半徑: node9区=-71.99 (z=-2.56σ)  node0区=-25.93 (z=-0.95σ)  random=+1.35±28.63
+    15°半徑: node9区=-50.76 (z=-2.32σ)  node0区=+0.39 (z=+0.05σ)  random=-0.64±21.62
+    20°半徑: node9区=-35.05 (z=-1.89σ)  node0区=+6.89 (z=+0.25σ)  random=+1.96±19.60
+
+✅ saved data/scale_spectrum_large.json

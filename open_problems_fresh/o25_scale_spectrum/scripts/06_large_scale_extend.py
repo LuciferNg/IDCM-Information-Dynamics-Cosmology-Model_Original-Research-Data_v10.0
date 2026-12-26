@@ -61,7 +61,7 @@ def get_smooth(mname, scale):
     cache_path = os.path.join(CACHE_OUT, f"{mname}_smooth{scale}.fits")
     if os.path.exists(cache_path):
         return hp.read_map(cache_path, field=0)
-    raw = f"/tmp/{'nilc' if mname=='NILC' else 'commander'}.fits"
+    raw = os.path.join(OUT, "data", "raw_maps", f"{'nilc' if mname=='NILC' else 'commander'}.fits")  # 2026-12-26: 原 /tmp/ 改本 O data/raw_maps/
     m = hp.read_map(raw, field=0, nest=True)
     m = hp.reorder(m, n2r=True)
     sigma = np.radians(scale) / (2 * np.sqrt(2 * np.log(2)))
@@ -116,6 +116,7 @@ with open(os.path.join(DATA, "scale_spectrum_large.json"), "w") as f:
 # ============ node9 區域檢驗 (大尺度) ============
 print("\n=== node9 區域檢驗 (10°-20° 半徑) ===")
 rng = np.random.default_rng(7)
+region = {}
 for s in [10.0, 15.0, 20.0]:
     m = get_smooth("Commander", s)  # Commander 同 SMICA 最接近
     nside = hp.get_nside(m)
@@ -139,6 +140,13 @@ for s in [10.0, 15.0, 20.0]:
     rands = np.array(rands)
     z9 = (m9 - rands.mean()) / rands.std()
     z0 = (m0 - rands.mean()) / rands.std()
+    region[str(s)] = {"node9_mean_uK": float(m9), "node9_z": float(z9),
+                      "node0_mean_uK": float(m0), "node0_z": float(z0),
+                      "random_mean_uK": float(rands.mean()), "random_std_uK": float(rands.std()),
+                      "map": "Commander", "n_random": 100, "seed": 7}
     print(f"  {s:>4.0f}°半徑: node9区={m9:+.2f} (z={z9:+.2f}σ)  node0区={m0:+.2f} (z={z0:+.2f}σ)  random={rands.mean():+.2f}±{rands.std():.2f}")
 
+results["node9_region_z"] = region
+with open(os.path.join(DATA, "scale_spectrum_large.json"), "w") as f:
+    json.dump(results, f, indent=2, ensure_ascii=False)
 print("\n✅ saved data/scale_spectrum_large.json")

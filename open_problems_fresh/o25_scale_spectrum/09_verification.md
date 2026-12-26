@@ -149,3 +149,48 @@ O25 由 `/home/wsl/Projects/IDCM/IDCM-v10.0/open_problems_fresh` 搬移至 `/hom
 1. **30/30 檔案重建完成** (第一次全用 `{name}_{fw}` 命名, 發現 SMICA 需 `SMICA_smooth{fw}` — 修正後重跑, NILC/Commander 重用)
 2. **關鍵值逐位一致**: 4.17° SMICA node0 = −134.19 (文檔 −134.19), node9 = −106.99; 10.0° node0 = −68.83, node9 = −90.34 — 全部精確命中
 3. **全部驗證 script 喺新位置重跑**: 167+69+9+10+7+15 = **277 PASS, 0 FAIL**
+
+---
+
+## 附錄二: 2026-12-26 全鏈 audit-verify（A–F 六層）
+
+> 完整報告見 `AUDIT_VERIFY_20261226.md`；本節只記與「驗證層」直接相關之結果。
+
+### A. 審計結果
+
+| 層 | 判據 | 結果 |
+|:--|:--|:--:|
+| A 檔件 | 編號連續／docstring／孤兒／斷鏈／data producer／四件套＋入口／時序索引 | **7/7** |
+| B 重跑 | 生產支 rc=0／驗證支報 PASS 數 | **2/2**（生產支 PASS 總和 **277**）|
+| C 首原理 | τ₁=2/3、τ₂=2×4.17、θ*、node9 座標、冷區中心距離、Eridanus、節點間距、l=3 軸 | **8/8** |
+| D 判詞 | 狀態／ISW→l=3 指針／τ 撤回標記／Eridanus 入四件套／problem_start 一致 | **5/5** |
+| E register | state≠open／check 對 O25 零漂移 | **2/2**（closed/closed）|
+| F 版式 | final_result ≤25 行／README 索引／狀態 emoji | **3/3** |
+| **合計** | | **27/27 PASS**（rc=0）|
+
+### B. 數字溯源（`scripts/25_number_drift_scan.py`）
+
+```
+唯一 token 426 → 可溯源 354 → 白名單 44（逐條附理由）→ 無溯源 0
+```
+
+### C. 本輪修復之真斷鏈（4 個 producer 輸出 bug）
+
+| # | 腳本 | bug | 修後重跑值 vs 文檔 |
+|:-:|:--|:--|:--|
+| 1 | `10_discriminant_tests.py` | `T3_ring` 兩 key 寫死 `None` | +35.2494 / z=+2.4319（文檔 +35.25 / +2.43 ✅）|
+| 2 | `02_decay_and_structure.py` | Welch t/p 只 print | hi_p 0.0816/0.0893/0.1227/0.1965（文檔 0.082/0.089/0.123/0.196 ✅）|
+| 3 | `02_decay_and_structure.py` | 冷斑衰減擬合無 producer | **−203.5·e^(−θ/10.25°)+4.9, R²=0.9664**（文檔一致 ✅）|
+| 4 | `06_large_scale_extend.py` | 區域 z 只 print | −2.56/−2.32/−1.89σ（文檔一致 ✅）|
+
+### D. 本輪發現之文檔漂移（1 處，已附註更正）
+
+`08_final_synthesis.md` l=3 冷極 `(160.3°, +65.4°)` → data `b=65.3457°` 應為 **+65.3°**（0.05° 捨入方向錯）；已加 🔧 更正註，原文保留。
+
+### E. 判詞層變動（1 項降級）
+
+ΔE0 子命題由 🟢 降 **🔴**（下游 O52 VERDICT_C）— 見 `REGISTER_INBOUND_20261226.md §3.1`；數值不變、零重算。
+
+### F. 結論
+
+**驗證層 27/27 ＋ 溯源 0 無主 ＋ 277 PASS 零漂移**；本輪屬**零推導改動輪**（只修 producer 輸出、補文檔缺口、降級一子命題），O25 主線判詞不變（🟢 已閉合）。

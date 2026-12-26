@@ -13,5 +13,15 @@
     "z_60nodes": -2.5457231998443604
   },
   "dist_to_coldspot": 37.66807740207318,
-  "dist_to_node9": 18.88620484869161
+  "dist_to_node9": 18.88620484869161,
+  "crossmap_15deg": {
+    "NILC": {
+      "cold_region_center_uK": -56.12645721435547,
+      "node9_center_uK": -41.50518035888672
+    },
+    "Commander": {
+      "cold_region_center_uK": -55.49059295654297,
+      "node9_center_uK": -39.30442428588867
+    }
+  }
 }

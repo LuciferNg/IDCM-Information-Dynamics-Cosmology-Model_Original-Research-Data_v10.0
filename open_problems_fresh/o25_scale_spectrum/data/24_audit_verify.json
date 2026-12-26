@@ -1,0 +1,236 @@
+{
+ "total": 27,
+ "passed": 27,
+ "checks": [
+  {
+   "id": "A1 \u7de8\u865f\u9023\u7e8c",
+   "pass": true,
+   "detail": "01-25 \u9023\u7e8c=True\uff1b\u7121\u7de8\u865f\u57fa\u5efa\u652f=['rebuild_cache_o3.py']"
+  },
+  {
+   "id": "A2 docstring",
+   "pass": true,
+   "detail": "\u7f3a docstring=0"
+  },
+  {
+   "id": "A3 \u5b64\u5152\u8173\u672c",
+   "pass": true,
+   "detail": "\u96f6\u6587\u6a94\u5f15\u7528=0"
+  },
+  {
+   "id": "A4 \u65b7\u93c8\u5f15\u7528",
+   "pass": true,
+   "detail": "\u5f15\u7528\u4e0d\u5b58\u5728\u8173\u672c=0\uff08\u5916\u90e8\u5de5\u5177 5 \u652f\u5df2\u6392\u9664\uff09"
+  },
+  {
+   "id": "A5 data \u6709 producer/\u5f15\u7528",
+   "pass": true,
+   "detail": "\u7121\u4e3b data=0"
+  },
+  {
+   "id": "A6 \u56db\u4ef6\u5957+\u5165\u53e3\u9f4a",
+   "pass": true,
+   "detail": "\u7f3a=0"
+  },
+  {
+   "id": "A7 \u63a8\u5c0e\u6642\u5e8f\u7d22\u5f15",
+   "pass": true,
+   "detail": "01_problem_record \u542b\u6642\u5e8f\u7d22\u5f15\u7bc0"
+  },
+  {
+   "id": "B1 \u751f\u7522\u652f rc=0",
+   "pass": true,
+   "detail": "rc\u22600=0"
+  },
+  {
+   "id": "B2 \u9a57\u8b49\u652f\u5831 PASS \u6578",
+   "pass": true,
+   "detail": "\u7121 PASS \u6578\u4e4b\u9a57\u8b49\u652f=0\uff08\u5171 6 \u652f\uff09"
+  },
+  {
+   "id": "C1 \u03c4\u2081=2/3=44/66",
+   "pass": true,
+   "detail": "2/3=0.666666666666667 44/66=0.666666666666667"
+  },
+  {
+   "id": "C2 \u03c4\u2082=2\u00d74.17=8.34",
+   "pass": true,
+   "detail": "2\u00d74.17=8.34 vs \u7d00\u9304 8.3193 dev=0.25%"
+  },
+  {
+   "id": "C3 \u03b8* \u89e3\u6790=6.13",
+   "pass": true,
+   "detail": "\u03b8*=\u2212b/2a=6.1314"
+  },
+  {
+   "id": "C4 node9 \u5ea7\u6a19",
+   "pass": true,
+   "detail": "ICRS(75.2682,\u221215.2120)\u2192Gal(214.92,-31.16)"
+  },
+  {
+   "id": "C5 \u51b7\u5340\u4e2d\u5fc3\u8ddd\u96e2",
+   "pass": true,
+   "detail": "\u2194node9=18.89\u00b0 \u2194\u51b7\u6591=37.67\u00b0"
+  },
+  {
+   "id": "C6 Eridanus \u6392\u9664",
+   "pass": true,
+   "detail": "Szapudi=36.8\u00b0 Kov\u00e1cs=29.0\u00b0 \u7686>20\u00b0"
+  },
+  {
+   "id": "C7 \u7bc0\u9ede\u9593\u8ddd 26.09+26.17",
+   "pass": true,
+   "detail": "dmin=26.091\u00b0 @60\u5c0d\uff1b\u00b10.5 \u5167=120\u5c0d\uff1b1770 \u7e3d\u5c0d"
+  },
+  {
+   "id": "C8 l=3 \u51b7\u8ef8\u6700\u8fd1 node23 9.47\u00b0",
+   "pass": true,
+   "detail": "\u51b7\u8ef8(82.09,17.04)\u2194node23=9.47\u00b0"
+  },
+  {
+   "id": "D1 final_result \u72c0\u614b",
+   "pass": true,
+   "detail": "\u72c0\u614b\u884c \ud83d\udfe2 \u5df2\u9589\u5408"
+  },
+  {
+   "id": "D2 ISW\u2192l=3 \u4fee\u6b63\u6307\u91dd",
+   "pass": true,
+   "detail": "05/06 \u4fee\u6b63\u8a3b\u8a18 \uff0b 07/08 \u5224\u8a5e"
+  },
+  {
+   "id": "D3 \u64a4\u56de\u503c\u5e36\u6a19\u8a18",
+   "pass": true,
+   "detail": "\u51b7\u5340\u4e2d\u5fc3 \u03c4 \u5df2\u6539\u5224 \u03c4\u226b33\u00b0"
+  },
+  {
+   "id": "D4 Eridanus \u5224\u5426\u5165\u56db\u4ef6\u5957",
+   "pass": true,
+   "detail": "\u6392\u9664\u5224\u8a5e\u5165 final_result \u6216 problem_start"
+  },
+  {
+   "id": "D5 problem_start \u72c0\u614b\u4e00\u81f4",
+   "pass": true,
+   "detail": "problem_start \u72c0\u614b\u884c \ud83d\udfe2"
+  },
+  {
+   "id": "E1 register \u72c0\u614b\u975e open",
+   "pass": true,
+   "detail": "state=closed verdict=closed state_source=inferred"
+  },
+  {
+   "id": "E2 check \u5c0d O25 \u96f6\u6f02\u79fb",
+   "pass": true,
+   "detail": "O25 \u76f8\u95dc drift \u884c=0"
+  },
+  {
+   "id": "F1 final_result \u226425 \u884c",
+   "pass": true,
+   "detail": "\u884c\u6578=22"
+  },
+  {
+   "id": "F2 README \u6709\u6a94\u6848\u7d22\u5f15",
+   "pass": true,
+   "detail": "\u542b scripts/ \u8207 final_result"
+  },
+  {
+   "id": "F3 README \u72c0\u614b emoji",
+   "pass": true,
+   "detail": "README \u72c0\u614b \ud83d\udfe2"
+  }
+ ],
+ "rerun": {
+  "01_scale_spectrum.py": {
+   "exit": 0,
+   "pass": -1
+  },
+  "02_decay_and_structure.py": {
+   "exit": 0,
+   "pass": -1
+  },
+  "03_plots.py": {
+   "exit": 0,
+   "pass": -1
+  },
+  "04_verify.py": {
+   "exit": 0,
+   "pass": 167
+  },
+  "05_node9_dominance.py": {
+   "exit": 0,
+   "pass": -1
+  },
+  "06_large_scale_extend.py": {
+   "exit": 0,
+   "pass": -1
+  },
+  "07_tau_refine.py": {
+   "exit": 0,
+   "pass": -1
+  },
+  "08_verify_supplement.py": {
+   "exit": 0,
+   "pass": 69
+  },
+  "09_final_plots.py": {
+   "exit": 0,
+   "pass": -1
+  },
+  "10_discriminant_tests.py": {
+   "exit": 0,
+   "pass": -1
+  },
+  "11_verify_discriminant.py": {
+   "exit": 0,
+   "pass": 9
+  },
+  "12_discriminant_plots.py": {
+   "exit": 0,
+   "pass": -1
+  },
+  "13_node9_synthesis.py": {
+   "exit": 0,
+   "pass": -1
+  },
+  "14_hot_ring_geometry.py": {
+   "exit": 0,
+   "pass": -1
+  },
+  "15_gradient_check.py": {
+   "exit": 0,
+   "pass": -1
+  },
+  "16_mode_decomposition.py": {
+   "exit": 0,
+   "pass": -1
+  },
+  "17_verify_synthesis.py": {
+   "exit": 0,
+   "pass": 10
+  },
+  "18_final_synthesis_plots.py": {
+   "exit": 0,
+   "pass": -1
+  },
+  "19_l3_axis_alignment.py": {
+   "exit": 0,
+   "pass": -1
+  },
+  "20_l3_poles.py": {
+   "exit": 0,
+   "pass": -1
+  },
+  "21_tau_confirm.py": {
+   "exit": 0,
+   "pass": -1
+  },
+  "22_verify_final.py": {
+   "exit": 0,
+   "pass": 7
+  },
+  "23_crosscheck.py": {
+   "exit": 0,
+   "pass": 15
+  }
+ },
+ "total_producer_pass": 277
+}

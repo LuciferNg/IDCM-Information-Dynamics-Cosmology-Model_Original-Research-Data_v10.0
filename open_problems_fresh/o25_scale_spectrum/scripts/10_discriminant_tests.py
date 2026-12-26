@@ -138,6 +138,7 @@ ring_diffs = np.array(ring_diffs)
 print(f"\n隨機 200 方向 (環-盤): {ring_diffs.mean():+.2f} ± {ring_diffs.std():.2f} μK")
 
 # node9/node0 嘅環-盤 z
+ring_store = {}
 for name, pos in [("node9", node9), ("node0", node0)]:
     vec = hp.ang2vec(pos["l"], pos["b"], lonlat=True)
     d20 = hp.query_disc(nside_low, vec, np.radians(20.0))
@@ -146,6 +147,9 @@ for name, pos in [("node9", node9), ("node0", node0)]:
         hp.query_disc(nside_low, vec, np.radians(20.0)))
     diff = (m_low[r20_30].mean() - m_low[d20].mean()) * 1e6
     z = (diff - ring_diffs.mean()) / ring_diffs.std()
+    ring_store[name] = {"diff": float(diff), "z": float(z),
+                        "disc20": float(m_low[d20].mean() * 1e6),
+                        "ring20_30": float(m_low[r20_30].mean() * 1e6)}
     print(f"{name} 環-盤 = {diff:+.2f} μK → z = {z:+.2f}σ (vs 隨機)")
 
 # ============ T4: 冷斑對照 ============
@@ -167,7 +171,15 @@ out = {
     "T2_rank": {"node9_20deg": float(t9), "node9_rank": int(rank9), "node9_z": float((t9-disc_means.mean())/disc_means.std()),
                  "node0_20deg": float(t0), "node0_rank": int(rank0), "node0_z": float((t0-disc_means.mean())/disc_means.std()),
                  "random_mean": float(disc_means.mean()), "random_std": float(disc_means.std())},
-    "T3_ring": {"node9_ring_diff": None, "node0_ring_diff": None, "random": {"mean": float(ring_diffs.mean()), "std": float(ring_diffs.std())}},
+    "T3_ring": {"node9_ring_diff": ring_store["node9"]["diff"],
+                 "node9_ring_z": ring_store["node9"]["z"],
+                 "node9_disc20": ring_store["node9"]["disc20"],
+                 "node9_ring20_30": ring_store["node9"]["ring20_30"],
+                 "node0_ring_diff": ring_store["node0"]["diff"],
+                 "node0_ring_z": ring_store["node0"]["z"],
+                 "node0_disc20": ring_store["node0"]["disc20"],
+                 "node0_ring20_30": ring_store["node0"]["ring20_30"],
+                 "random": {"mean": float(ring_diffs.mean()), "std": float(ring_diffs.std())}},
     "T4_sep": {"separation": float(sep), "overlap_pix": int(overlap), "overlap_pct": float(overlap/len(d9)*100)},
 }
 with open(os.path.join(DATA, "discriminant_tests.json"), "w") as f:

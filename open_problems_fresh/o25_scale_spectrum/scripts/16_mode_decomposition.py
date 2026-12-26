@@ -75,6 +75,8 @@ d20 = hp.query_disc(nside_low, vec_cc, np.radians(20.0))
 n_alm = hp.Alm.getsize(lmax)
 mono = m_low.mean()
 resid = m_low - mono
+progressive = {"orig_20deg": float(m_low[d20].mean()*1e6),
+               "minus_mono": float(resid[d20].mean()*1e6)}
 print(f"    原始 20° 盤: {m_low[d20].mean()*1e6:+.2f} μK")
 print(f"    減 mono:     {resid[d20].mean()*1e6:+.2f} μK")
 for lmax_cut in [1, 2, 3, 4, 5, 6, 8]:
@@ -85,6 +87,7 @@ for lmax_cut in [1, 2, 3, 4, 5, 6, 8]:
             alm_cut[idx] = alm[idx]
     low_modes = hp.alm2map(alm_cut, nside_low, lmax=lmax)
     resid = m_low - mono - low_modes
+    progressive[f"minus_le{lmax_cut}"] = float(resid[d20].mean()*1e6)
     print(f"    減 l≤{lmax_cut}: {resid[d20].mean()*1e6:+.2f} μK")
 
 # ============ 3. 隨機方向對照 ============
@@ -126,6 +129,7 @@ out = {
                                "node0": float(mode_contrib(l, pix_n0, alm, lmax, nside_low))} for l in range(1, 11)},
     "only_l3_20deg": float(only3[d20].mean()*1e6),
     "resid_no_l3_20deg": float((m_low-mono-only3)[d20].mean()*1e6),
+    "progressive_removal_20deg": progressive,
     "random_l3": {"mean": float(l3_vals.mean()), "std": float(l3_vals.std()), "z_cc": float((mode_contrib(3, pix_cc, alm, lmax, nside_low)-l3_vals.mean())/l3_vals.std())},
 }
 with open(os.path.join(DATA, "mode_decomposition.json"), "w") as f:

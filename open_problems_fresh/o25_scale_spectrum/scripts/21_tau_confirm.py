@@ -20,7 +20,7 @@ cold_center = {"l": 197.74, "b": -20.26}
 print("載入 raw NILC/Commander (NESTED)...")
 maps = {}
 for name in ["NILC", "Commander"]:
-    m = hp.read_map(f"/tmp/{name.lower()}.fits", field=0, nest=True)
+    m = hp.read_map(os.path.join(O25, "data", "raw_maps", f"{name.lower()}.fits"), field=0, nest=True)
     maps[name] = m
     print(f"  {name}: nside={hp.get_nside(m)}, finite={np.isfinite(m).all()}")
 

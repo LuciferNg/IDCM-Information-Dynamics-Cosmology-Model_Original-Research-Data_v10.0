@@ -1,0 +1,74 @@
+======================================================================
+A 檔件層
+======================================================================
+  scripts 實體（26）: ['01_scale_spectrum.py', '02_decay_and_structure.py', '03_plots.py', '04_verify.py', '05_node9_dominance.py', '06_large_scale_extend.py', '07_tau_refine.py', '08_verify_supplement.py', '09_final_plots.py', '10_discriminant_tests.py', '11_verify_discriminant.py', '12_discriminant_plots.py', '13_node9_synthesis.py', '14_hot_ring_geometry.py', '15_gradient_check.py', '16_mode_decomposition.py', '17_verify_synthesis.py', '18_final_synthesis_plots.py', '19_l3_axis_alignment.py', '20_l3_poles.py', '21_tau_confirm.py', '22_verify_final.py', '23_crosscheck.py', '24_audit_verify.py', '25_number_drift_scan.py', 'rebuild_cache_o3.py']
+  [PASS] A1 編號連續 01-25 連續=True；無編號基建支=['rebuild_cache_o3.py']
+  [PASS] A2 docstring 缺 docstring=0
+  [PASS] A3 孤兒腳本 零文檔引用=0
+  [PASS] A4 斷鏈引用 引用不存在腳本=0（外部工具 5 支已排除）
+  [PASS] A5 data 有 producer/引用 無主 data=0
+  [PASS] A6 四件套+入口齊 缺=0
+  [PASS] A7 推導時序索引 01_problem_record 含時序索引節
+======================================================================
+B 重跑層（逐支生產支；rebuild_cache_o3 為前置基建不重跑）
+======================================================================
+  01_scale_spectrum.py: rc=0 PASS=-1
+  02_decay_and_structure.py: rc=0 PASS=-1
+  03_plots.py: rc=0 PASS=-1
+  04_verify.py: rc=0 PASS=167
+  05_node9_dominance.py: rc=0 PASS=-1
+  06_large_scale_extend.py: rc=0 PASS=-1
+  07_tau_refine.py: rc=0 PASS=-1
+  08_verify_supplement.py: rc=0 PASS=69
+  09_final_plots.py: rc=0 PASS=-1
+  10_discriminant_tests.py: rc=0 PASS=-1
+  11_verify_discriminant.py: rc=0 PASS=9
+  12_discriminant_plots.py: rc=0 PASS=-1
+  13_node9_synthesis.py: rc=0 PASS=-1
+  14_hot_ring_geometry.py: rc=0 PASS=-1
+  15_gradient_check.py: rc=0 PASS=-1
+  16_mode_decomposition.py: rc=0 PASS=-1
+  17_verify_synthesis.py: rc=0 PASS=10
+  18_final_synthesis_plots.py: rc=0 PASS=-1
+  19_l3_axis_alignment.py: rc=0 PASS=-1
+  20_l3_poles.py: rc=0 PASS=-1
+  21_tau_confirm.py: rc=0 PASS=-1
+  22_verify_final.py: rc=0 PASS=7
+  23_crosscheck.py: rc=0 PASS=15
+  [PASS] B1 生產支 rc=0 rc≠0=0
+  [PASS] B2 驗證支報 PASS 數 無 PASS 數之驗證支=0（共 6 支）
+  生產支 PASS 總和 = 277
+======================================================================
+C 首原理層（獨立重算，不讀 producer 輸出）
+======================================================================
+  [PASS] C1 τ₁=2/3=44/66 2/3=0.666666666666667 44/66=0.666666666666667
+  [PASS] C2 τ₂=2×4.17=8.34 2×4.17=8.34 vs 紀錄 8.3193 dev=0.25%
+  [PASS] C3 θ* 解析=6.13 θ*=−b/2a=6.1314
+  [PASS] C4 node9 座標 ICRS(75.2682,−15.2120)→Gal(214.92,-31.16)
+  [PASS] C5 冷區中心距離 ↔node9=18.89° ↔冷斑=37.67°
+  [PASS] C6 Eridanus 排除 Szapudi=36.8° Kovács=29.0° 皆>20°
+  [PASS] C7 節點間距 26.09+26.17 dmin=26.091° @60對；±0.5 內=120對；1770 總對
+  [PASS] C8 l=3 冷軸最近 node23 9.47° 冷軸(82.09,17.04)↔node23=9.47°
+======================================================================
+D 判詞層
+======================================================================
+  [PASS] D1 final_result 狀態 狀態行 🟢 已閉合
+  [PASS] D2 ISW→l=3 修正指針 05/06 修正註記 ＋ 07/08 判詞
+  [PASS] D3 撤回值帶標記 冷區中心 τ 已改判 τ≫33°
+  [PASS] D4 Eridanus 判否入四件套 排除判詞入 final_result 或 problem_start
+  [PASS] D5 problem_start 狀態一致 problem_start 狀態行 🟢
+======================================================================
+E register 層
+======================================================================
+  [PASS] E1 register 狀態非 open state=closed verdict=closed state_source=inferred
+  [PASS] E2 check 對 O25 零漂移 O25 相關 drift 行=0
+======================================================================
+F 版式層
+======================================================================
+  [PASS] F1 final_result ≤25 行 行數=22
+  [PASS] F2 README 有檔案索引 含 scripts/ 與 final_result
+  [PASS] F3 README 狀態 emoji README 狀態 🟢
+======================================================================
+AUDIT RESULT: 27/27 PASS
+======================================================================
+rc=0

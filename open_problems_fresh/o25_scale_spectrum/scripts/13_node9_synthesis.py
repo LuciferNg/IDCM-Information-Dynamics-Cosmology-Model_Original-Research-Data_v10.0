@@ -87,11 +87,14 @@ print(f"    node9 中心 20° 盤: {t9:+.2f} μK (冷區中心 vs node9 中心: 
 
 # ============ 2. 冷區中心 vs node9 嘅三地圖 ============
 print("\n[2] 冷區中心三地圖確認")
+crossmap = {}
 for mname in ["NILC", "Commander"]:
     mm = hp.read_map(os.path.join(CACHE, f"{mname}_smooth15.0.fits"), field=0)
     mm_low = hp.ud_grade(mm, 512)
     d_best = hp.query_disc(nside_low, best_vec, np.radians(20.0))
     d9m = hp.query_disc(nside_low, vec9, np.radians(20.0))
+    crossmap[mname] = {"cold_region_center_uK": float(mm_low[d_best].mean()*1e6),
+                       "node9_center_uK": float(mm_low[d9m].mean()*1e6)}
     print(f"    {mname}: 冷區中心={mm_low[d_best].mean()*1e6:+.2f}  node9中心={mm_low[d9m].mean()*1e6:+.2f}")
 
 # ============ 3. 單點 vs 區域: 透明度框架檢驗 ============
@@ -134,6 +137,7 @@ out = {
     "node9_single_15deg": {"T": float(T_nodes[9]), "z_60nodes": float(z9)},
     "dist_to_coldspot": float(d_center_node0),
     "dist_to_node9": float(d_center_node9),
+    "crossmap_15deg": crossmap,
 }
 with open(os.path.join(DATA, "node9_synthesis.json"), "w") as f:
     json.dump(out, f, indent=2)

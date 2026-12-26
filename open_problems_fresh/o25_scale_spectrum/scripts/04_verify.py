@@ -22,7 +22,7 @@ from scipy import stats
 import os, json, sys
 
 BASE = "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh"
-CACHE = "/tmp/cache_o3"
+CACHE = os.path.join(BASE, "o25_scale_spectrum", "data", "smooth_cache_o3")  # 2026-12-26 路徑衛生: 原 "/tmp/cache_o3"
 OUT = os.path.join(BASE, "o25_scale_spectrum")
 DATA = os.path.join(OUT, "data")
 
