@@ -1,27 +1,33 @@
 # O17 — SN Ia 距離階梯第 2 Rung + Maser 第 3 Rung
 
-## 狀態： 距離階梯 100% 拓撲超閉合 (平均校準偏差 0.01%)
+## 狀態: 部分閉合（2026-12-26）
 
-SN Ia 峰值光度 M_B + Maser 幾何偏移 + 四大校準統一。
+完整距離階梯嘅 K_Chain 結構推導：第 2 Rung（SN Ia 峰值光度 `M_B` 零點 + Phillips 關係）＋ 第 3 Rung（Maser 幾何偏移），並將 H₀ 校準偏移統一至結構家族。
+
+第 2 Rung 已閉合（`M_B = −19.2724`，觀測 `−19.253±0.027`，0.10%）。第 3 Rung 之 Maser 候選 `φ⁻¹/34 = 73.9095` 原本對 P20 raw `73.9±3.0` 命中 0.01%；2026-12-25 接 O16／O186 上游更正：raw 值未修正 peculiar velocity，PV-corrected 中位 70.8，候選 4/4 較幾何 72.59 更遠，故經驗閉合撤回（代數 `34 = F₉ = N_d − 10` 保留）。三大恆星校準（TRGB／Miras／SH0ES）不受影響。
 
 ## 檔案
 
-| 檔案 | 說明 | 狀態 |
-|:----|:-----|:----:|
-| `01_problem_record.md` | 問題記錄 + 推導時序索引 | 🟢 |
-| `01_derivation.md` | SN Ia 推導文檔 | 🟢 |
-| `02_maser_closure.md` | Maser 閉合 + 四大校準統一 | 🟢 |
-| `final_result.md` | 結論摘要 (RESULT_TEMPLATE) | 🟢 |
-| `scripts/01_verify.py` | SN Ia 驗證 | ✅ 6/6 |
-| `scripts/02_maser_closure.py` | Maser 統一驗證 | ✅ 5/5 |
+| 檔案 | 描述 | 狀態 |
+|:----|:-----|:-----|
+| `problem_start.md` | 問題入口（原始陳述、閉合對照、殘留） | 部分閉合 |
+| `SESSION_START.md` | Session 路由入口（先讀 3 份、禁區） | 部分閉合 |
+| `01_problem_record.md` | 問題記錄 + 推導時序 + 文檔索引 | 部分閉合 |
+| `01_derivation.md` | 第 2 Rung 推導（M_B、Phillips；前設／判詞／檔案索引） | 閉合（M_B）；Phillips 部分 |
+| `02_maser_closure.md` | 第 3 Rung 推導（Maser、四大校準；含撤回附註） | Maser 撤回；三大校準閉合 |
+| `03_o16_handoff_adjudication.md` | O16 入向 handoff 裁定（2026-12-25） | 已處理 |
+| `04_audit_verify.md` | 全鏈 audit-verify 記錄（2026-12-26） | 全綠 |
+| `final_result.md` | 結論摘要（≤25 行） | 部分閉合 |
+| `scripts/01_verify.py` | 第 2 Rung 驗證 | 6/6 |
+| `scripts/02_maser_closure.py` | 第 3 Rung + 四大校準驗證 | 5/5 |
+| `scripts/03_maser_anchor_audit.py` | Maser 錨點獨立重算 | 7/7 |
+| `scripts/04_audit_verify.py` | 全鏈 audit-verify | 見 `04_audit_verify.md` |
 
-## 核心結果
+## 依賴
 
-1. **M_B = -2.5·log(λ_sync·κ·N_d) - 12 = -19.272** (0.10% ✅)
-2. **Maser = H₀_idcm × (1 + φ⁻¹/34) = 73.91** (0.01% ✅)
-3. **四大校準統一閉合** (平均 0.01% ✅)
-4. **距離階梯 3 Rung 全鏈閉合**
+上游：O73（`ω_ring=72.59`, `λ_sync=πR_world/44`）→ O16（Cepheid PL，第 1 Rung）→ **O17**。
+相關：O186（TRGB/Miras 校準家族；原 O17 duplicate，2026-10-04 搬移）｜P8（H₀ 張力帳本）。
 
-## 開放問題
+## 註冊
 
-- 🟡 Phillips α 精確結構
+pid `O17`（v10.0）— `state=partial`, `verdict=partial`（2026-12-25 `progress`）。

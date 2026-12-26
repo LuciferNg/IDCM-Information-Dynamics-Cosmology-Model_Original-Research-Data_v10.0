@@ -220,3 +220,32 @@ M_B = -2.5·log(λ_sync·κ·N_d) - 12 + ε·φ⁻¹·(x₁ - 1) - 2φ·c
 *框架：IDCM v10.0 (共震點宇宙學)*
 *狀態：🟢 M_B 零點閉合 (0.10%)*
 *日期：2026-08-20*
+
+---
+
+## 8. 前設（附來源，2026-12-26 補）
+
+| 前設 | 值 | 來源 |
+|:---|:---|:---|
+| `λ_sync` | 294.88 Mpc = `πR_world/44`（R_world=4129.94 Mpc）| O73／P3（`ℓ_sync = πR_H/λ_sync = 44`）|
+| `κ` | 1/16 | IDCM 耦合尺度（O186 證 `κφ⁻¹/n ≡ φ⁻¹/(16n)`）|
+| `N_d` | 44 | O95（K_Chain site 數唯一性）|
+| `γ₁` | `4sin²(π/88)` = 0.0050958 | 44-tone 譜（第 1 模）|
+| SN Ia 觀測零點 | `−19.253 ± 0.027` | Riess+2022（SH0ES）|
+| Phillips 觀測 | `α≈0.14`、`β≈3.1`（SALT3）| 文獻典型值（分散度大）|
+
+## 9. 判詞與殘留（2026-12-26）
+
+- 🟢 `M_B = −2.5·log₁₀(λ_sync·κ·N_d) − 12 = −19.2724`；dev 0.101% vs 觀測 → 閉合。
+- 🟡 Phillips `α = εφ⁻¹ ≈ 0.0955`（觀測 ~0.14，31%）；`β = 2φ = 3.236`（觀測 ~3.1，4.4%）。
+- 🟡 標準化殘差 `εφ⁻¹ ≈ 0.0955 mag` vs 觀測 ~0.10 mag（4.5%）— 定性吻合。
+- 殘留：Phillips `α` 精確結構（觀測分散 0.10–0.18）。
+- 本檔推導（M_B、Phillips）**零依賴 Maser H₀**；2026-12-25 上游 Maser 更正對本檔**零影響**（僅距離階梯一體化段落之第 3 Rung 狀態改變，見 `02_maser_closure.md` 附註）。
+
+## 10. 檔案索引（全路徑）
+
+- 推導：`open_problems_fresh/o17_snia_phillips/01_derivation.md`（本檔）
+- 驗證：`open_problems_fresh/o17_snia_phillips/scripts/01_verify.py`（6/6）
+- 全鏈審計：`open_problems_fresh/o17_snia_phillips/04_audit_verify.md`、`scripts/04_audit_verify.py`
+- 判詞摘要：`final_result.md`、`01_problem_record.md`
+- log：`logs/01_verify.txt`、`logs/04_audit_verify.txt`

@@ -1,0 +1,27 @@
+==============================================================================
+O17 scripts/03: Maser H0 anchor audit (upstream correction, 2026-12-25)
+==============================================================================
+  precision: mpmath dps=50
+  H_GEOM = 72.59  (c/R_world, O73)
+  H_CAND = 72.59 x (1 + phi^-1/34) = 73.909503
+
+[A] 逐值比較 (z = (pred - H)/sigma ; 2dlnL = z_cand^2 - z_geom^2)
+  data                                 H0   sig   z_geom   z_cand    2dlnL  closer
+  P20 raw (no PV correction)         73.9   3.0    -0.44    +0.00    -0.19    cand
+  C15 PV                             71.5   2.6    +0.42    +0.93    +0.68    geom
+  M25 PV (non-linear)                69.7   2.6    +1.11    +1.62    +1.39    geom
+  Manticore-Local PV                 71.6   3.7    +0.27    +0.62    +0.32    geom
+  2M++ (Boruah) PV                   70.1   2.9    +0.86    +1.31    +0.99    geom
+
+[B] 判定
+  ✅ T1 geom max|z| < 2 (compatible) — max|z_geom|=1.112
+  ✅ T2 4/4 PV: cand farther than geom — max|z_cand|=1.619
+  ✅ T3 2dlnL in (0, 3.84) all — range +0.32..+1.39
+  ✅ T4 median PV = 70.8; raw - median = +3.1 — median=70.8, raw-median=+3.1
+  ✅ T5 old 0.01% vs raw ok; vs PV median fails — dev_raw=0.0129%, dev_PVmedian=4.39%
+  ✅ T6 algebraic identity 34 = F9 = Nd - 10 retained — F9=34.000000000000, Nd-10=34
+  ✅ T7 SN Ia M_B unaffected 0.10% — M_B=-19.2724, dev=0.101%
+
+==============================================================================
+結果: 7/7 PASS
+==============================================================================

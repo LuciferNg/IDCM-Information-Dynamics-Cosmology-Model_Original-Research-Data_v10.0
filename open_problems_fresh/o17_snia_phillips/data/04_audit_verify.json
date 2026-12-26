@@ -1,0 +1,128 @@
+{
+ "script": "scripts/04_audit_verify.py",
+ "generated": "2026-12-26",
+ "total": 24,
+ "passed": 24,
+ "checks": [
+  {
+   "name": "A1 腳本清單齊",
+   "pass": true,
+   "detail": "actual=['01_verify.py', '02_maser_closure.py', '03_maser_anchor_audit.py', '04_audit_verify.py']"
+  },
+  {
+   "name": "A2 文檔清單齊",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "A3a 文檔→腳本零斷鏈",
+   "pass": true,
+   "detail": "dangling=[]"
+  },
+  {
+   "name": "A3b 腳本→文檔零孤兒",
+   "pass": true,
+   "detail": "orphan=[]"
+  },
+  {
+   "name": "A4 推導時序索引",
+   "pass": true,
+   "detail": "rows=9"
+  },
+  {
+   "name": "A5 時序索引引用檔存在",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "B1 01_verify 6/6",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "B2 02_maser_closure 5/5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "B3 03_maser_anchor_audit 7/7",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "B4 三支 exit 0",
+   "pass": true,
+   "detail": "{'01_verify.py': 0, '02_maser_closure.py': 0, '03_maser_anchor_audit.py': 0}"
+  },
+  {
+   "name": "C1 黃金比恆等式",
+   "pass": true,
+   "detail": "phi=1.6180339887498948482"
+  },
+  {
+   "name": "C2 λ_sync = πR_world/44 = 294.88",
+   "pass": true,
+   "detail": "λ=294.8770264"
+  },
+  {
+   "name": "C3 c/R_world = 72.5900",
+   "pass": true,
+   "detail": "c/R_world=72.59002746 vs H0_idcm=72.59"
+  },
+  {
+   "name": "C4 M_B = −19.2724（dev 0.10%）",
+   "pass": true,
+   "detail": "coupling=810.91182, M_B=-19.272434, dev=0.10094%"
+  },
+  {
+   "name": "C5 五個 H₀ 預言",
+   "pass": true,
+   "detail": "TRGB=69.7861 Miras=73.291 SH0ES=73.0386 Maser=73.909503"
+  },
+  {
+   "name": "C6 代數 34 = F₉ = N_d − 10",
+   "pass": true,
+   "detail": "F9=34.0"
+  },
+  {
+   "name": "C7 主文檔數值 token 一致",
+   "pass": true,
+   "detail": "01_derivation.md:miss=[]; 01_problem_record.md:miss=[]; final_result.md:miss=[]"
+  },
+  {
+   "name": "D1 Maser 0.01% 全帶撤回指針",
+   "pass": true,
+   "detail": "stale=[]"
+  },
+  {
+   "name": "D2 四件套狀態 = 部分閉合",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "D3 裁定文檔含 PV-corrected / 中位 70.8 / 4/4",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E1 register state/verdict=partial",
+   "pass": true,
+   "detail": "state=partial verdict=partial"
+  },
+  {
+   "name": "E2 check 對 O17 零命中",
+   "pass": true,
+   "detail": "hits=[]"
+  },
+  {
+   "name": "F1 final_result ≤25 行",
+   "pass": true,
+   "detail": "lines=19"
+  },
+  {
+   "name": "F2 README 無 emoji",
+   "pass": true,
+   "detail": "found=[]"
+  }
+ ]
+}
