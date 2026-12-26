@@ -114,7 +114,9 @@ raw_tt_peaks = raw_tt_peaks[raw_tt_peaks > 50]
 print(f"\n   CAMB raw TT 峰: {[f'{l:.0f}' for l in raw_tt_peaks]}")
 
 # ── Raw EE 峰檢測 ──
-raw_ee_peaks, raw_ee_idx, _ = detect_peaks(ell, raw_ee_dl, sigma=3, min_dist=30, min_height=10)
+# [修正 2026-12-26] 原 min_height=10（int）高於 raw EE D_ℓ 全譜極大 ≈5.95 μK² ⟹ 恆空集假象。
+# 依 scripts/02-04 驗證過之 canon 參數改 sigma=2、height=0.01、distance=20。備份見 scripts/_bak/20261226/。
+raw_ee_peaks, raw_ee_idx, _ = detect_peaks(ell, raw_ee_dl, sigma=2, min_dist=20, min_height=0.01)
 raw_ee_peaks = raw_ee_peaks[raw_ee_peaks > 50]
 print(f"   CAMB raw EE 峰: {[f'{l:.0f}' for l in raw_ee_peaks]}")
 

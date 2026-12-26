@@ -1,0 +1,290 @@
+{
+  "kind": "chain_rerun",
+  "total": 17,
+  "passed": 17,
+  "checks": [
+    {
+      "id": "RR01",
+      "name": "01_polarization_peaks.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "c4700dbfa41f424d",
+      "actual": "c4700dbfa41f424d"
+    },
+    {
+      "id": "RC01",
+      "name": "01_polarization_peaks.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR02",
+      "name": "02_raw_ee_analysis.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "d88be7cf0e81ee8e",
+      "actual": "d88be7cf0e81ee8e"
+    },
+    {
+      "id": "RC02",
+      "name": "02_raw_ee_analysis.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR03",
+      "name": "03_ee_structural_formula.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "ef98ea14760c9f87",
+      "actual": "ef98ea14760c9f87"
+    },
+    {
+      "id": "RC03",
+      "name": "03_ee_structural_formula.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR04",
+      "name": "04_final_closure.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "63234d0d69c02f16",
+      "actual": "63234d0d69c02f16"
+    },
+    {
+      "id": "RC04",
+      "name": "04_final_closure.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR05",
+      "name": "05_b_lensing.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "02097d3d4c186674",
+      "actual": "02097d3d4c186674"
+    },
+    {
+      "id": "RC05",
+      "name": "05_b_lensing.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR06",
+      "name": "06_phase_analysis.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "638059afab028543",
+      "actual": "638059afab028543"
+    },
+    {
+      "id": "RC06",
+      "name": "06_phase_analysis.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR07",
+      "name": "07_chiral_phase_closure.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "b00329eeaf4d4210",
+      "actual": "b00329eeaf4d4210"
+    },
+    {
+      "id": "RC07",
+      "name": "07_chiral_phase_closure.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR09",
+      "name": "09_canonical_state.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "b9ba49fc7ffbc1ac",
+      "actual": "b9ba49fc7ffbc1ac"
+    },
+    {
+      "id": "RC09",
+      "name": "09_canonical_state.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "DR1",
+      "name": "全鏈第二輪產物 JSON sha256 與第一輪相同（零漂移）",
+      "pass": true,
+      "expected": {},
+      "actual": {}
+    }
+  ],
+  "chain": [
+    "01_polarization_peaks.py",
+    "02_raw_ee_analysis.py",
+    "03_ee_structural_formula.py",
+    "04_final_closure.py",
+    "05_b_lensing.py",
+    "06_phase_analysis.py",
+    "07_chiral_phase_closure.py",
+    "09_canonical_state.py"
+  ],
+  "excluded": [
+    "98_independent_verify.py",
+    "99_master_verify.py",
+    "10_audit_verify.py",
+    "11_chain_rerun.py"
+  ],
+  "rows": [
+    {
+      "script": "01_polarization_peaks.py",
+      "stdout_sha_r1": "c4700dbfa41f424d",
+      "stdout_sha_r2": "c4700dbfa41f424d",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "02_raw_ee_analysis.py",
+      "stdout_sha_r1": "d88be7cf0e81ee8e",
+      "stdout_sha_r2": "d88be7cf0e81ee8e",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "03_ee_structural_formula.py",
+      "stdout_sha_r1": "ef98ea14760c9f87",
+      "stdout_sha_r2": "ef98ea14760c9f87",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "04_final_closure.py",
+      "stdout_sha_r1": "63234d0d69c02f16",
+      "stdout_sha_r2": "63234d0d69c02f16",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "05_b_lensing.py",
+      "stdout_sha_r1": "02097d3d4c186674",
+      "stdout_sha_r2": "02097d3d4c186674",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "06_phase_analysis.py",
+      "stdout_sha_r1": "638059afab028543",
+      "stdout_sha_r2": "638059afab028543",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "07_chiral_phase_closure.py",
+      "stdout_sha_r1": "b00329eeaf4d4210",
+      "stdout_sha_r2": "b00329eeaf4d4210",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "09_canonical_state.py",
+      "stdout_sha_r1": "b9ba49fc7ffbc1ac",
+      "stdout_sha_r2": "b9ba49fc7ffbc1ac",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    }
+  ],
+  "artifacts_before": {
+    "09_canonical_state.json": "3810fac42c89d667",
+    "b_lensing_peaks.json": "5dd86309a53b1352",
+    "ee_structural_formula.json": "178fbcbb2d68fec6",
+    "phase_analysis.json": "3d17dcef3b458081",
+    "phase_chiral_closure.json": "91c1e1652f55a813",
+    "polarization_final.json": "e03a6b6046c525a3",
+    "polarization_peaks.json": "9c4ab1eab8bc9b82"
+  },
+  "artifacts_after": {
+    "09_canonical_state.json": "3810fac42c89d667",
+    "b_lensing_peaks.json": "5dd86309a53b1352",
+    "ee_structural_formula.json": "178fbcbb2d68fec6",
+    "phase_analysis.json": "3d17dcef3b458081",
+    "phase_chiral_closure.json": "91c1e1652f55a813",
+    "polarization_final.json": "e03a6b6046c525a3",
+    "polarization_peaks.json": "9c4ab1eab8bc9b82"
+  }
+}

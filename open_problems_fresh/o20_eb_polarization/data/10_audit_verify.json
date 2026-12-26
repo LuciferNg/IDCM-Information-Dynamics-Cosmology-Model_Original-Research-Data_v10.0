@@ -1,0 +1,320 @@
+{
+  "kind": "audit_verify",
+  "total": 28,
+  "passed": 28,
+  "checks": [
+    {
+      "id": "AA1",
+      "name": "scripts/*.py 清冊 = 11 支（不含本審計支）",
+      "pass": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "AA2",
+      "name": "全部腳本可 ast.parse",
+      "pass": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "AA3",
+      "name": "全部腳本有 docstring",
+      "pass": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "AA4",
+      "name": "腳本編號無重複，缺號 ⊆ 白名單{8}（08=文檔層）",
+      "pass": true,
+      "expected": "gaps ⊆ [8]",
+      "actual": [
+        8
+      ]
+    },
+    {
+      "id": "AA5",
+      "name": "每個 data/*.json 有 producer（寫入支）",
+      "pass": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "AA7",
+      "name": "無 data/*.json 有多於一個 producer（防靜默覆寫）",
+      "pass": true,
+      "expected": {},
+      "actual": {}
+    },
+    {
+      "id": "AA6",
+      "name": "每個推導 data/*.json 至少被一份文檔具名引用",
+      "pass": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "BB1",
+      "name": "每個推導鏈腳本至少被一份文檔引用（script→doc）",
+      "pass": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "BB2",
+      "name": "文檔所引腳本編號全部存在（doc→script，斷鏈=0）",
+      "pass": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "CC1",
+      "name": "canon 檔存在",
+      "pass": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "CC2-fi",
+      "name": "final_result.md 含 canon token 7 個",
+      "pass": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "CC2-RE",
+      "name": "README.md 含 canon token 7 個",
+      "pass": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "CC2-pr",
+      "name": "problem_start.md 含 canon token 7 個",
+      "pass": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "CC2-04",
+      "name": "04_ee_integer_ladder.md 含 canon token 7 個",
+      "pass": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "CC2-05",
+      "name": "05_phase_chiral_closure.md 含 canon token 14 個",
+      "pass": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "CC2-03",
+      "name": "03_ee_peak_detection.md 含 canon token 12 個",
+      "pass": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "CC2-06",
+      "name": "06_te_pair_structure.md 含 canon token 6 個",
+      "pass": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "CC2-07",
+      "name": "07_b_lensing_residual.md 含 canon token 2 個",
+      "pass": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "CC3",
+      "name": "05 文檔含 Δ_chiral 全部代數身份",
+      "pass": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "DD1",
+      "name": "SESSION_START 原始段（append 節之前）無推導後發現之回溯污染",
+      "pass": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "DD2",
+      "name": "SESSION_START 保留原始啟動 prompt 與常見坑（未被改寫）",
+      "pass": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "DD3",
+      "name": "01_problem_record 時序表 9 行、步號連續",
+      "pass": true,
+      "expected": "1..9",
+      "actual": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "DD4",
+      "name": "時序表日期非遞減（無回溯倒填）",
+      "pass": true,
+      "expected": "sorted",
+      "actual": [
+        "2026-08-20",
+        "2026-08-20",
+        "2026-08-20",
+        "2026-08-20",
+        "2026-08-20",
+        "2026-08-20",
+        "2026-08-20",
+        "2026-08-20",
+        "2026-08-20"
+      ]
+    },
+    {
+      "id": "DD5",
+      "name": "推導文檔編號連續（8 份）",
+      "pass": true,
+      "expected": "01..08",
+      "actual": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "EE1",
+      "name": "新建文檔無新增單字母+數字內部碼",
+      "pass": true,
+      "expected": {},
+      "actual": {}
+    },
+    {
+      "id": "FF1",
+      "name": "canon 檔 total == passed == len(checks)",
+      "pass": true,
+      "expected": [
+        54,
+        54,
+        54
+      ],
+      "actual": [
+        54,
+        54,
+        54
+      ]
+    },
+    {
+      "id": "FF2",
+      "name": "階段快照 polarization_final.json 帶 stage 語義標籤",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "FF3",
+      "name": "08 文檔快照語義表列齊 5 份階段快照",
+      "pass": true,
+      "expected": [],
+      "actual": []
+    }
+  ],
+  "inventory": {
+    "scripts": [
+      "01_polarization_peaks.py",
+      "02_raw_ee_analysis.py",
+      "03_ee_structural_formula.py",
+      "04_final_closure.py",
+      "05_b_lensing.py",
+      "06_phase_analysis.py",
+      "07_chiral_phase_closure.py",
+      "09_canonical_state.py",
+      "11_chain_rerun.py",
+      "98_independent_verify.py",
+      "99_master_verify.py"
+    ],
+    "docs": [
+      "01_problem_record.md",
+      "02_complete_record.md",
+      "03_ee_peak_detection.md",
+      "04_ee_integer_ladder.md",
+      "05_phase_chiral_closure.md",
+      "06_te_pair_structure.md",
+      "07_b_lensing_residual.md",
+      "08_independent_verification_record.md",
+      "README.md",
+      "REGISTER_INBOUND_20261226.md",
+      "SESSION_START.md",
+      "final_result.md",
+      "problem_start.md"
+    ],
+    "data": [
+      "09_canonical_state.json",
+      "10_audit_verify.json",
+      "11_chain_rerun.json",
+      "b_lensing_peaks.json",
+      "ee_structural_formula.json",
+      "independent_verify_report.json",
+      "master_verify_report.json",
+      "phase_analysis.json",
+      "phase_chiral_closure.json",
+      "polarization_final.json",
+      "polarization_peaks.json"
+    ],
+    "producer": {
+      "09_canonical_state.json": [
+        "09_canonical_state.py"
+      ],
+      "10_audit_verify.json": [
+        "10_audit_verify.py"
+      ],
+      "11_chain_rerun.json": [
+        "11_chain_rerun.py"
+      ],
+      "b_lensing_peaks.json": [
+        "05_b_lensing.py"
+      ],
+      "ee_structural_formula.json": [
+        "03_ee_structural_formula.py"
+      ],
+      "independent_verify_report.json": [
+        "98_independent_verify.py"
+      ],
+      "master_verify_report.json": [
+        "99_master_verify.py"
+      ],
+      "phase_analysis.json": [
+        "06_phase_analysis.py"
+      ],
+      "phase_chiral_closure.json": [
+        "07_chiral_phase_closure.py"
+      ],
+      "polarization_final.json": [
+        "04_final_closure.py"
+      ],
+      "polarization_peaks.json": [
+        "01_polarization_peaks.py"
+      ]
+    }
+  }
+}

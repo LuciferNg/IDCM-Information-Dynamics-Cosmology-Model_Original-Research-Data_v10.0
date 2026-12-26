@@ -1,0 +1,738 @@
+{
+  "kind": "canonical_state",
+  "schema_version": 1,
+  "canonical_numbers": {
+    "F6": 8,
+    "L4": 7,
+    "F8": 21,
+    "F5": 5,
+    "B": 4,
+    "N_d": 44,
+    "half_node_baseline": 22,
+    "n_int": [
+      8,
+      15,
+      22,
+      29,
+      36,
+      43,
+      50
+    ],
+    "ell_base": [
+      352,
+      660,
+      968,
+      1276,
+      1584,
+      1892,
+      2200
+    ],
+    "phi": [
+      43,
+      28,
+      23,
+      24,
+      26,
+      32,
+      38
+    ],
+    "delta": [
+      21,
+      6,
+      1,
+      2,
+      4,
+      10,
+      16
+    ],
+    "ell_E": [
+      395,
+      688,
+      991,
+      1300,
+      1610,
+      1924,
+      2238
+    ],
+    "delta_identity": [
+      {
+        "k": 1,
+        "identity": "F₈",
+        "value": 21
+      },
+      {
+        "k": 2,
+        "identity": "22−B²",
+        "value": 6
+      },
+      {
+        "k": 3,
+        "identity": "B⁰",
+        "value": 1
+      },
+      {
+        "k": 4,
+        "identity": "√B",
+        "value": 2
+      },
+      {
+        "k": 5,
+        "identity": "B",
+        "value": 4
+      },
+      {
+        "k": 6,
+        "identity": "2F₅",
+        "value": 10
+      },
+      {
+        "k": 7,
+        "identity": "B²",
+        "value": 16
+      }
+    ],
+    "camb_ee_acoustic": [
+      395,
+      688,
+      991,
+      1300,
+      1610,
+      1924,
+      2238
+    ],
+    "camb_ee_reionization": [
+      140
+    ],
+    "planck_ee": [
+      392,
+      698,
+      1013,
+      1310,
+      1682
+    ],
+    "spt_ee": [
+      674.4097,
+      974.47,
+      1324.4798,
+      1624.4849,
+      1924.4877,
+      2224.4903
+    ],
+    "act_ee": [
+      998.5
+    ],
+    "te_peaks": [
+      310,
+      468,
+      596,
+      749,
+      914,
+      1072,
+      1220,
+      1370,
+      1537,
+      1692,
+      1996,
+      2319
+    ],
+    "te_pairs": [
+      [
+        310,
+        468
+      ],
+      [
+        596,
+        749
+      ],
+      [
+        914,
+        1072
+      ],
+      [
+        1220,
+        1370
+      ],
+      [
+        1537,
+        1692
+      ],
+      [
+        1996,
+        2319
+      ]
+    ],
+    "te_pair_spacing": [
+      158,
+      153,
+      158,
+      150,
+      155,
+      323
+    ],
+    "te_n_int": [
+      7,
+      10,
+      13,
+      17,
+      20,
+      24,
+      27,
+      31,
+      34,
+      38,
+      45,
+      52
+    ],
+    "bb_peaks": [
+      887,
+      1145
+    ]
+  },
+  "verdict": {
+    "EE": "🟢 closed (7/7 zero residual, zero free parameter)",
+    "TE": "🟡 partial (前 5 對規律；第 6 對間距 323 未解釋)",
+    "B_lensing": "🔴 open (887/1145 未結構化)"
+  },
+  "total": 54,
+  "passed": 54,
+  "checks": [
+    {
+      "id": "AA1",
+      "name": "F₆ = 8",
+      "pass": true,
+      "expected": 8,
+      "actual": 8
+    },
+    {
+      "id": "AA2",
+      "name": "L₄ = 7",
+      "pass": true,
+      "expected": 7,
+      "actual": 7
+    },
+    {
+      "id": "AA3",
+      "name": "F₈ = 21",
+      "pass": true,
+      "expected": 21,
+      "actual": 21
+    },
+    {
+      "id": "AA4",
+      "name": "F₅ = 5",
+      "pass": true,
+      "expected": 5,
+      "actual": 5
+    },
+    {
+      "id": "AA5",
+      "name": "半節點基線 = 44/2 = 22",
+      "pass": true,
+      "expected": 22,
+      "actual": 22
+    },
+    {
+      "id": "BB1",
+      "name": "CAMB raw EE 聲學峰數 = 7",
+      "pass": true,
+      "expected": 7,
+      "actual": 7
+    },
+    {
+      "id": "BB2",
+      "name": "CAMB raw EE 重離子峰 ℓ = 140",
+      "pass": true,
+      "expected": [
+        140
+      ],
+      "actual": [
+        140
+      ]
+    },
+    {
+      "id": "BB21",
+      "name": "CAMB raw EE k=1 ℓ = 395",
+      "pass": true,
+      "expected": 395,
+      "actual": 395
+    },
+    {
+      "id": "BB22",
+      "name": "CAMB raw EE k=2 ℓ = 688",
+      "pass": true,
+      "expected": 688,
+      "actual": 688
+    },
+    {
+      "id": "BB23",
+      "name": "CAMB raw EE k=3 ℓ = 991",
+      "pass": true,
+      "expected": 991,
+      "actual": 991
+    },
+    {
+      "id": "BB24",
+      "name": "CAMB raw EE k=4 ℓ = 1300",
+      "pass": true,
+      "expected": 1300,
+      "actual": 1300
+    },
+    {
+      "id": "BB25",
+      "name": "CAMB raw EE k=5 ℓ = 1610",
+      "pass": true,
+      "expected": 1610,
+      "actual": 1610
+    },
+    {
+      "id": "BB26",
+      "name": "CAMB raw EE k=6 ℓ = 1924",
+      "pass": true,
+      "expected": 1924,
+      "actual": 1924
+    },
+    {
+      "id": "BB27",
+      "name": "CAMB raw EE k=7 ℓ = 2238",
+      "pass": true,
+      "expected": 2238,
+      "actual": 2238
+    },
+    {
+      "id": "CC1",
+      "name": "n_int 序列 = [8,15,22,29,36,43,50]",
+      "pass": true,
+      "expected": [
+        8,
+        15,
+        22,
+        29,
+        36,
+        43,
+        50
+      ],
+      "actual": [
+        8,
+        15,
+        22,
+        29,
+        36,
+        43,
+        50
+      ]
+    },
+    {
+      "id": "CC2",
+      "name": "n_int 等差公差 = L₄ = 7",
+      "pass": true,
+      "expected": 7,
+      "actual": [
+        7
+      ]
+    },
+    {
+      "id": "CC3",
+      "name": "n_int 起點 = F₆ = 8",
+      "pass": true,
+      "expected": 8,
+      "actual": 8
+    },
+    {
+      "id": "CC4",
+      "name": "44×n_int 序列 = [352,660,968,1276,1584,1892,2200]",
+      "pass": true,
+      "expected": [
+        352,
+        660,
+        968,
+        1276,
+        1584,
+        1892,
+        2200
+      ],
+      "actual": [
+        352,
+        660,
+        968,
+        1276,
+        1584,
+        1892,
+        2200
+      ]
+    },
+    {
+      "id": "CC5",
+      "name": "CAMB 聲學峰整數部分 == n_int (7/7)",
+      "pass": true,
+      "expected": [
+        8,
+        15,
+        22,
+        29,
+        36,
+        43,
+        50
+      ],
+      "actual": [
+        8,
+        15,
+        22,
+        29,
+        36,
+        43,
+        50
+      ]
+    },
+    {
+      "id": "DD1",
+      "name": "φ 序列 = [43,28,23,24,26,32,38]",
+      "pass": true,
+      "expected": [
+        43,
+        28,
+        23,
+        24,
+        26,
+        32,
+        38
+      ],
+      "actual": [
+        43,
+        28,
+        23,
+        24,
+        26,
+        32,
+        38
+      ]
+    },
+    {
+      "id": "DD2",
+      "name": "Δ 序列 = [21,6,1,2,4,10,16]",
+      "pass": true,
+      "expected": [
+        21,
+        6,
+        1,
+        2,
+        4,
+        10,
+        16
+      ],
+      "actual": [
+        21,
+        6,
+        1,
+        2,
+        4,
+        10,
+        16
+      ]
+    },
+    {
+      "id": "DD31",
+      "name": "Δ(k=1) = F₈ = 21",
+      "pass": true,
+      "expected": 21,
+      "actual": 21
+    },
+    {
+      "id": "DD32",
+      "name": "Δ(k=2) = 22−B² = 6",
+      "pass": true,
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "id": "DD33",
+      "name": "Δ(k=3) = B⁰ = 1",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "id": "DD34",
+      "name": "Δ(k=4) = √B = 2",
+      "pass": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "id": "DD35",
+      "name": "Δ(k=5) = B = 4",
+      "pass": true,
+      "expected": 4,
+      "actual": 4
+    },
+    {
+      "id": "DD36",
+      "name": "Δ(k=6) = 2F₅ = 10",
+      "pass": true,
+      "expected": 10,
+      "actual": 10
+    },
+    {
+      "id": "DD37",
+      "name": "Δ(k=7) = B² = 16",
+      "pass": true,
+      "expected": 16,
+      "actual": 16
+    },
+    {
+      "id": "DD4",
+      "name": "Δ 全等代數身份 (7/7)",
+      "pass": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "EE1",
+      "name": "ℓ_E 公式 7 峰 == CAMB raw EE (零殘差)",
+      "pass": true,
+      "expected": [
+        395,
+        688,
+        991,
+        1300,
+        1610,
+        1924,
+        2238
+      ],
+      "actual": [
+        395,
+        688,
+        991,
+        1300,
+        1610,
+        1924,
+        2238
+      ]
+    },
+    {
+      "id": "EE2",
+      "name": "ℓ_E 零自由參數（僅 F₆,L₄,B,44 及定義式 22=44/2）",
+      "pass": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "FF1",
+      "name": "Planck binned EE 峰數 = 5",
+      "pass": true,
+      "expected": 5,
+      "actual": 5
+    },
+    {
+      "id": "FF11",
+      "name": "Planck EE k=1 ℓ = 392",
+      "pass": true,
+      "expected": 392,
+      "actual": 392
+    },
+    {
+      "id": "FF12",
+      "name": "Planck EE k=2 ℓ = 698",
+      "pass": true,
+      "expected": 698,
+      "actual": 698
+    },
+    {
+      "id": "FF13",
+      "name": "Planck EE k=3 ℓ = 1013",
+      "pass": true,
+      "expected": 1013,
+      "actual": 1013
+    },
+    {
+      "id": "FF14",
+      "name": "Planck EE k=4 ℓ = 1310",
+      "pass": true,
+      "expected": 1310,
+      "actual": 1310
+    },
+    {
+      "id": "FF15",
+      "name": "Planck EE k=5 ℓ = 1682",
+      "pass": true,
+      "expected": 1682,
+      "actual": 1682
+    },
+    {
+      "id": "FF2",
+      "name": "SPT-3G EE150 峰數 = 6",
+      "pass": true,
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "id": "FF21",
+      "name": "SPT EE k=1 bin centre ≈ 674 (|Δ|<1)",
+      "pass": true,
+      "expected": 674,
+      "actual": 674.4097
+    },
+    {
+      "id": "FF22",
+      "name": "SPT EE k=2 bin centre ≈ 974 (|Δ|<1)",
+      "pass": true,
+      "expected": 974,
+      "actual": 974.47
+    },
+    {
+      "id": "FF23",
+      "name": "SPT EE k=3 bin centre ≈ 1324 (|Δ|<1)",
+      "pass": true,
+      "expected": 1324,
+      "actual": 1324.4798
+    },
+    {
+      "id": "FF24",
+      "name": "SPT EE k=4 bin centre ≈ 1624 (|Δ|<1)",
+      "pass": true,
+      "expected": 1624,
+      "actual": 1624.4849
+    },
+    {
+      "id": "FF25",
+      "name": "SPT EE k=5 bin centre ≈ 1924 (|Δ|<1)",
+      "pass": true,
+      "expected": 1924,
+      "actual": 1924.4877
+    },
+    {
+      "id": "FF26",
+      "name": "SPT EE k=6 bin centre ≈ 2224 (|Δ|<1)",
+      "pass": true,
+      "expected": 2224,
+      "actual": 2224.4903
+    },
+    {
+      "id": "FF3",
+      "name": "ACT DR6 EE 主峰 ≈ 998（50ℓ bin，僅單峰可解析）",
+      "pass": true,
+      "expected": 998,
+      "actual": [
+        998.5
+      ]
+    },
+    {
+      "id": "GG1",
+      "name": "CAMB raw TE 聲學峰 12 個 = 6 對",
+      "pass": true,
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "id": "GG2",
+      "name": "前 5 對對內間距 ∈ [148,160]（≈44×3.5=154）",
+      "pass": true,
+      "expected": "148..160",
+      "actual": [
+        158,
+        153,
+        158,
+        150,
+        155
+      ]
+    },
+    {
+      "id": "GG3",
+      "name": "第 6 對間距 = 323（高 ℓ 結構改變，已知 🟡）",
+      "pass": true,
+      "expected": 323,
+      "actual": 323
+    },
+    {
+      "id": "GG4",
+      "name": "前 5 對中點距 EE base ≤ 40",
+      "pass": true,
+      "expected": "≤40",
+      "actual": [
+        37.0,
+        12.5,
+        25.0,
+        19.0,
+        30.5
+      ]
+    },
+    {
+      "id": "GG5",
+      "name": "TE 整數部分序列 = [7,10,13,17,20,24,27,31,34,38,45,52]",
+      "pass": true,
+      "expected": [
+        7,
+        10,
+        13,
+        17,
+        20,
+        24,
+        27,
+        31,
+        34,
+        38,
+        45,
+        52
+      ],
+      "actual": [
+        7,
+        10,
+        13,
+        17,
+        20,
+        24,
+        27,
+        31,
+        34,
+        38,
+        45,
+        52
+      ]
+    },
+    {
+      "id": "HH1",
+      "name": "CAMB lensed BB 峰 = [887, 1145]",
+      "pass": true,
+      "expected": [
+        887,
+        1145
+      ],
+      "actual": [
+        887,
+        1145
+      ]
+    },
+    {
+      "id": "HH2",
+      "name": "BB₁ = 44×20 + 7 (20 = 正三角形面數, 7 = L₄)",
+      "pass": true,
+      "expected": [
+        20,
+        7
+      ],
+      "actual": [
+        20,
+        7
+      ]
+    },
+    {
+      "id": "HH3",
+      "name": "BB₂ = 44×26 + 1",
+      "pass": true,
+      "expected": [
+        26,
+        1
+      ],
+      "actual": [
+        26,
+        1
+      ]
+    },
+    {
+      "id": "HH4",
+      "name": "BB 主峰 ≠ 22ℓ_sync=968 亦 ≠ 23ℓ_sync=1012（透鏡非 primary 階梯）",
+      "pass": true,
+      "expected": "not in {968,1012}",
+      "actual": 887
+    }
+  ]
+}

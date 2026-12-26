@@ -306,11 +306,16 @@ results = {
         'te_n_int': [int(l//44) for l in camb_te_ac],
     },
     'closure_summary': {
+        # [附註 2026-12-26] 本 dict 為「階段 4 狀態快照」，非現行水位。
+        # 現行 canon = data/09_canonical_state.json（scripts/09_canonical_state.py 生成）。
+        # 其中 phase_formula 於階段 4 確實未閉合（🔴），其後由 scripts/07 以
+        # φ(k)=22+Δ_chiral(k) 閉合 7/7 零殘差 ⟹ 原字面保留為歷史，唔改寫。
+        'stage': 'stage4_snapshot (非現行水位，現行見 09_canonical_state.json)',
         'camb_ee_vs_formula': '7/7 ✅',
         'planck_ee_vs_formula': '需更精確檢測 🟡',
         'spt_ee_vs_formula': '部分匹配 🟡',
         'te_structure': '成對包圍 EE 整數部分 🟢',
-        'phase_formula': '有待閉合 🔴',
+        'phase_formula': '有待閉合 🔴 (階段 4 狀態；已由 scripts/07 閉合 7/7)',
     }
 }
 with open(os.path.join(OUT_DIR, 'polarization_final.json'), 'w') as f:

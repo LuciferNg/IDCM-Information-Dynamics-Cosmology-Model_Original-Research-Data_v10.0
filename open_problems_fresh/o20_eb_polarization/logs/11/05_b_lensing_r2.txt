@@ -1,0 +1,32 @@
+================================================================================
+O20-E: B lensing 峰分析
+================================================================================
+
+1. CAMB lensed BB 譜:
+   BB D_ℓ 範圍: [0.00, 0.10] μK²
+   sigma=3: ['887', '1145']
+   sigma=5: ['887', '1145']
+   sigma=8: ['887', '1144']
+   sigma=12: ['887', '1144']
+
+2. BB 峰 (sigma=5): ['887', '1145']
+
+3. BB 主峰: ℓ ≈ 887
+   IDCM ℓ_sync = 44, 2ℓ_sync = 88
+   22ℓ_sync = 968, 23ℓ_sync = 1012
+   BB 主峰 vs 22ℓ_sync: dev=-8.37%
+   BB 主峰 vs 23ℓ_sync: dev=-12.35%
+
+4. BB 峰 mod 44:
+   ℓ=887 = 44×20 + 7
+   ℓ=1145 = 44×26 + 1
+
+5. BB 峰 vs EE 結構公式:
+   BB ℓ=887 (n_int=20) → nearest EE n=22
+   BB ℓ=1145 (n_int=26) → nearest EE n=29
+
+6. BB 峰間距: [258]
+   平均: 258.0
+   44 倍數: ['5.86']
+
+★ 結果已保存到: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o20_eb_polarization/data/b_lensing_peaks.json

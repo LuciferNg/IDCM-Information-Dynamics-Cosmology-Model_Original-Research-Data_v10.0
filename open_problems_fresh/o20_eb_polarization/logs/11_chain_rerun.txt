@@ -1,0 +1,26 @@
+==================================================================
+O20-11 全鏈重跑決定性核
+==================================================================
+鏈: 01_polarization_peaks.py, 02_raw_ee_analysis.py, 03_ee_structural_formula.py, 04_final_closure.py, 05_b_lensing.py, 06_phase_analysis.py, 07_chiral_phase_closure.py, 09_canonical_state.py
+排除（設計）: 98_independent_verify.py, 99_master_verify.py, 10_audit_verify.py, 11_chain_rerun.py
+[PASS] RR01 01_polarization_peaks.py 兩跑 stdout byte-identical | expected=c4700dbfa41f424d actual=c4700dbfa41f424d
+[PASS] RC01 01_polarization_peaks.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR02 02_raw_ee_analysis.py 兩跑 stdout byte-identical | expected=d88be7cf0e81ee8e actual=d88be7cf0e81ee8e
+[PASS] RC02 02_raw_ee_analysis.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR03 03_ee_structural_formula.py 兩跑 stdout byte-identical | expected=ef98ea14760c9f87 actual=ef98ea14760c9f87
+[PASS] RC03 03_ee_structural_formula.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR04 04_final_closure.py 兩跑 stdout byte-identical | expected=63234d0d69c02f16 actual=63234d0d69c02f16
+[PASS] RC04 04_final_closure.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR05 05_b_lensing.py 兩跑 stdout byte-identical | expected=02097d3d4c186674 actual=02097d3d4c186674
+[PASS] RC05 05_b_lensing.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR06 06_phase_analysis.py 兩跑 stdout byte-identical | expected=638059afab028543 actual=638059afab028543
+[PASS] RC06 06_phase_analysis.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR07 07_chiral_phase_closure.py 兩跑 stdout byte-identical | expected=b00329eeaf4d4210 actual=b00329eeaf4d4210
+[PASS] RC07 07_chiral_phase_closure.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR09 09_canonical_state.py 兩跑 stdout byte-identical | expected=b9ba49fc7ffbc1ac actual=b9ba49fc7ffbc1ac
+[PASS] RC09 09_canonical_state.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] DR1 全鏈第二輪產物 JSON sha256 與第一輪相同（零漂移） | expected={} actual={}
+    [info] 本輪開始時快照（腳本修訂前後可比對）: {'09_canonical_state.json': '3810fac42c89d667', 'b_lensing_peaks.json': '5dd86309a53b1352', 'ee_structural_formula.json': '178fbcbb2d68fec6', 'phase_analysis.json': '3d17dcef3b458081', 'phase_chiral_closure.json': '91c1e1652f55a813', 'polarization_final.json': 'e03a6b6046c525a3', 'polarization_peaks.json': '9c4ab1eab8bc9b82'}
+    [info] 第一輪全鏈後快照: {'09_canonical_state.json': '3810fac42c89d667', 'b_lensing_peaks.json': '5dd86309a53b1352', 'ee_structural_formula.json': '178fbcbb2d68fec6', 'phase_analysis.json': '3d17dcef3b458081', 'phase_chiral_closure.json': '91c1e1652f55a813', 'polarization_final.json': 'e03a6b6046c525a3', 'polarization_peaks.json': '9c4ab1eab8bc9b82'}
+------------------------------------------------------------------
+RERUN RESULT: 17/17 PASS

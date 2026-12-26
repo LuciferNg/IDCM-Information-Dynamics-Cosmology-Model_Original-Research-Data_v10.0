@@ -73,11 +73,17 @@ for l in camb_ee_peaks:
     print(f"   ℓ={l:.0f} = 44×{n_int:.0f} + {n_frac:.0f}")
 
 # 整數部分序列
-ee_int = [l // 44 for l in camb_ee_peaks]
-print(f"\n   整數部分序列: {ee_int}")
+# [修正 2026-12-26] 原碼用全 8 峰（含 ℓ=140 重離子峰，n_int=3），令「步長」印成 5（實為 3→8 之差）
+# 而 n_pred 檢查由 k=1 起對 n_actual=3 ⟹ 全 🔴 假陽性。重離子峰唔屬 44-site 聲學階梯，
+# 依 04/98/99 canon 一律排除（ℓ>150）後再驗。備份見 scripts/_bak/20261226/。
+camb_ee_acoustic = camb_ee_peaks[camb_ee_peaks > 150]
+print(f"\n   EE 聲學峰 (排除重離子 ℓ=140): {[f'{l:.0f}' for l in camb_ee_acoustic]}")
+
+ee_int = [int(l // 44) for l in camb_ee_acoustic]
+print(f"\n   聲學峰整數部分序列: {ee_int}")
 print(f"   間距: {np.diff(ee_int)}")
-print(f"   ★ 步長 = {np.diff(ee_int)[0]} = L₄ = {L[4]}")
-print(f"   ★ 起始 = {ee_int[0]} = F₆ = {F[6]}")
+print(f"   ★ 步長 = {np.diff(ee_int)[0]} ； L₄ = {L[4]} ； 一致 = {np.diff(ee_int)[0] == L[4]}")
+print(f"   ★ 起始 = {ee_int[0]} ； F₆ = {F[6]} ； 一致 = {ee_int[0] == F[6]}")
 
 # 公式: n_int(k) = F₆ + L₄·(k-1) = 8 + 7(k-1)
 print(f"\n   公式: n_int(k) = F₆ + L₄·(k-1) = {F[6]} + {L[4]}·(k-1)")
@@ -85,10 +91,6 @@ for k in range(1, len(ee_int)+1):
     n_pred = F[6] + L[4]*(k-1)
     n_actual = ee_int[k-1]
     print(f"   k={k}: n_pred={n_pred} vs actual={n_actual} {'✅' if n_pred==n_actual else '🔴'}")
-
-# ═══ 排除重離子峰 (140) ═══
-camb_ee_acoustic = camb_ee_peaks[camb_ee_peaks > 150]
-print(f"\n   EE 聲學峰 (排除重離子): {[f'{l:.0f}' for l in camb_ee_acoustic]}")
 
 # ══════════════════════════════════════════════
 # 3. 相位項 φ_E(k) 分析
@@ -143,9 +145,13 @@ planck_ee = np.loadtxt(os.path.join(O9_DATA, 'planck_ee.txt'))
 planck_ee_ell = planck_ee[:, 0]
 planck_ee_d = planck_ee[:, 1] * planck_ee_ell * (planck_ee_ell+1) / (2*np.pi)
 
-smooth_p = gaussian_filter1d(planck_ee_d, sigma=2)
-peaks_p, _ = find_peaks(smooth_p[50:], distance=20, height=1)
-planck_ee_peaks = peaks_p + 50
+smooth_p = gaussian_filter1d(planck_ee_d, sigma=1)
+# [修正 2026-12-26] 原 sigma=2 ＋ 只掃 [50:] ＋ height=1（D_ℓ 尺度）⟹ 只得 ℓ=178 一個假峰。
+# 依 04/98/99 驗證過之 canon 參數：sigma=1、全 range、height=0.5。備份見 scripts/_bak/20261226/。
+# ★同時修正 index→ℓ 映射 bug：原 `peaks_p + 50` 係「行索引 +50」，而 Planck binned 每行 Δℓ=5，
+#   行索引 ≠ ℓ 值 ⟹ 必須經 planck_ee_ell[p] 映射（04/98/99 做法）。
+peaks_p, _ = find_peaks(smooth_p, distance=15, height=0.5)
+planck_ee_peaks = np.array([planck_ee_ell[p] for p in peaks_p])
 planck_ee_peaks = planck_ee_peaks[planck_ee_peaks > 150]
 print(f"\n   Planck EE 峰 (排除重離子): {[f'{l:.0f}' for l in planck_ee_peaks]}")
 

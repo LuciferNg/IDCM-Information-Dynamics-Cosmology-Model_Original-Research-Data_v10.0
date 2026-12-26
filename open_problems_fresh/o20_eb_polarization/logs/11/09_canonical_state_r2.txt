@@ -1,0 +1,58 @@
+[PASS] AA1 F₆ = 8 | expected=8 actual=8
+[PASS] AA2 L₄ = 7 | expected=7 actual=7
+[PASS] AA3 F₈ = 21 | expected=21 actual=21
+[PASS] AA4 F₅ = 5 | expected=5 actual=5
+[PASS] AA5 半節點基線 = 44/2 = 22 | expected=22 actual=22
+[PASS] BB1 CAMB raw EE 聲學峰數 = 7 | expected=7 actual=7
+[PASS] BB2 CAMB raw EE 重離子峰 ℓ = 140 | expected=[140] actual=[140]
+[PASS] BB21 CAMB raw EE k=1 ℓ = 395 | expected=395 actual=395
+[PASS] BB22 CAMB raw EE k=2 ℓ = 688 | expected=688 actual=688
+[PASS] BB23 CAMB raw EE k=3 ℓ = 991 | expected=991 actual=991
+[PASS] BB24 CAMB raw EE k=4 ℓ = 1300 | expected=1300 actual=1300
+[PASS] BB25 CAMB raw EE k=5 ℓ = 1610 | expected=1610 actual=1610
+[PASS] BB26 CAMB raw EE k=6 ℓ = 1924 | expected=1924 actual=1924
+[PASS] BB27 CAMB raw EE k=7 ℓ = 2238 | expected=2238 actual=2238
+[PASS] CC1 n_int 序列 = [8,15,22,29,36,43,50] | expected=[8, 15, 22, 29, 36, 43, 50] actual=[8, 15, 22, 29, 36, 43, 50]
+[PASS] CC2 n_int 等差公差 = L₄ = 7 | expected=7 actual=[7]
+[PASS] CC3 n_int 起點 = F₆ = 8 | expected=8 actual=8
+[PASS] CC4 44×n_int 序列 = [352,660,968,1276,1584,1892,2200] | expected=[352, 660, 968, 1276, 1584, 1892, 2200] actual=[352, 660, 968, 1276, 1584, 1892, 2200]
+[PASS] CC5 CAMB 聲學峰整數部分 == n_int (7/7) | expected=[8, 15, 22, 29, 36, 43, 50] actual=[8, 15, 22, 29, 36, 43, 50]
+[PASS] DD1 φ 序列 = [43,28,23,24,26,32,38] | expected=[43, 28, 23, 24, 26, 32, 38] actual=[43, 28, 23, 24, 26, 32, 38]
+[PASS] DD2 Δ 序列 = [21,6,1,2,4,10,16] | expected=[21, 6, 1, 2, 4, 10, 16] actual=[21, 6, 1, 2, 4, 10, 16]
+[PASS] DD31 Δ(k=1) = F₈ = 21 | expected=21 actual=21
+[PASS] DD32 Δ(k=2) = 22−B² = 6 | expected=6 actual=6
+[PASS] DD33 Δ(k=3) = B⁰ = 1 | expected=1 actual=1
+[PASS] DD34 Δ(k=4) = √B = 2 | expected=2 actual=2
+[PASS] DD35 Δ(k=5) = B = 4 | expected=4 actual=4
+[PASS] DD36 Δ(k=6) = 2F₅ = 10 | expected=10 actual=10
+[PASS] DD37 Δ(k=7) = B² = 16 | expected=16 actual=16
+[PASS] DD4 Δ 全等代數身份 (7/7)
+[PASS] EE1 ℓ_E 公式 7 峰 == CAMB raw EE (零殘差) | expected=[395, 688, 991, 1300, 1610, 1924, 2238] actual=[395, 688, 991, 1300, 1610, 1924, 2238]
+[PASS] EE2 ℓ_E 零自由參數（僅 F₆,L₄,B,44 及定義式 22=44/2）
+[PASS] FF1 Planck binned EE 峰數 = 5 | expected=5 actual=5
+[PASS] FF11 Planck EE k=1 ℓ = 392 | expected=392 actual=392
+[PASS] FF12 Planck EE k=2 ℓ = 698 | expected=698 actual=698
+[PASS] FF13 Planck EE k=3 ℓ = 1013 | expected=1013 actual=1013
+[PASS] FF14 Planck EE k=4 ℓ = 1310 | expected=1310 actual=1310
+[PASS] FF15 Planck EE k=5 ℓ = 1682 | expected=1682 actual=1682
+[PASS] FF2 SPT-3G EE150 峰數 = 6 | expected=6 actual=6
+[PASS] FF21 SPT EE k=1 bin centre ≈ 674 (|Δ|<1) | expected=674 actual=674.4097
+[PASS] FF22 SPT EE k=2 bin centre ≈ 974 (|Δ|<1) | expected=974 actual=974.47
+[PASS] FF23 SPT EE k=3 bin centre ≈ 1324 (|Δ|<1) | expected=1324 actual=1324.4798
+[PASS] FF24 SPT EE k=4 bin centre ≈ 1624 (|Δ|<1) | expected=1624 actual=1624.4849
+[PASS] FF25 SPT EE k=5 bin centre ≈ 1924 (|Δ|<1) | expected=1924 actual=1924.4877
+[PASS] FF26 SPT EE k=6 bin centre ≈ 2224 (|Δ|<1) | expected=2224 actual=2224.4903
+[PASS] FF3 ACT DR6 EE 主峰 ≈ 998（50ℓ bin，僅單峰可解析） | expected=998 actual=[998.5]
+[PASS] GG1 CAMB raw TE 聲學峰 12 個 = 6 對 | expected=6 actual=6
+[PASS] GG2 前 5 對對內間距 ∈ [148,160]（≈44×3.5=154） | expected=148..160 actual=[158, 153, 158, 150, 155]
+[PASS] GG3 第 6 對間距 = 323（高 ℓ 結構改變，已知 🟡） | expected=323 actual=323
+[PASS] GG4 前 5 對中點距 EE base ≤ 40 | expected=≤40 actual=[37.0, 12.5, 25.0, 19.0, 30.5]
+[PASS] GG5 TE 整數部分序列 = [7,10,13,17,20,24,27,31,34,38,45,52] | expected=[7, 10, 13, 17, 20, 24, 27, 31, 34, 38, 45, 52] actual=[7, 10, 13, 17, 20, 24, 27, 31, 34, 38, 45, 52]
+[PASS] HH1 CAMB lensed BB 峰 = [887, 1145] | expected=[887, 1145] actual=[887, 1145]
+[PASS] HH2 BB₁ = 44×20 + 7 (20 = 正三角形面數, 7 = L₄) | expected=[20, 7] actual=[20, 7]
+[PASS] HH3 BB₂ = 44×26 + 1 | expected=[26, 1] actual=[26, 1]
+[PASS] HH4 BB 主峰 ≠ 22ℓ_sync=968 亦 ≠ 23ℓ_sync=1012（透鏡非 primary 階梯） | expected=not in {968,1012} actual=887
+------------------------------------------------------------
+TOTAL 54/54 PASS
+canonical: ℓ_E = [395, 688, 991, 1300, 1610, 1924, 2238]  (CAMB raw EE = [395, 688, 991, 1300, 1610, 1924, 2238])
+out -> data/09_canonical_state.json

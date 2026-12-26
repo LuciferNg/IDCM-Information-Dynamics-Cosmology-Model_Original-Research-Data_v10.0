@@ -72,3 +72,52 @@ data/                               — 結果 JSON 檔案
 
 - camb-cmb-verification (核心)
 - web-access-protocol (輔助)
+
+---
+
+## §索引 — 文檔 ↔ 腳本 ↔ 判詞 對照（append 2026-12-26）
+
+> 本節 append，原文以上不改（append-only）。文檔編號按**推導次序**；腳本編號按**寫作時序**，兩者刻意唔綁死，故須此表免下一手撈亂。
+
+| 文檔 | 對應腳本 | 判詞 |
+|:--|:--|:--|
+| `problem_start.md` | —（問題入口） | 🟡 部分閉合 |
+| `SESSION_START.md` | —（啟動原文＋審計節） | — |
+| `01_problem_record.md`（本檔） | —（時序索引） | — |
+| `02_complete_record.md` | `01`–`07`（綜合摘要） | 🟡（v2 綜合） |
+| `03_ee_peak_detection.md` | `01_polarization_peaks.py`、`02_raw_ee_analysis.py` | 🟢 中點假設否證 |
+| `04_ee_integer_ladder.md` | `03_ee_structural_formula.py`、`04_final_closure.py` | 🟢 7/7 零自由參數 |
+| `05_phase_chiral_closure.md` | `06_phase_analysis.py`、`07_chiral_phase_closure.py` | 🟢 數值 7/7；🟡 後驗配對（結構強制性未證）|
+| `06_te_pair_structure.md` | `04`（TE 段）、`09`（canon） | 🟡 前 5 對；第 6 對 🔴 |
+| `07_b_lensing_residual.md` | `05_b_lensing.py` | 🔴 未結構化 |
+| `08_independent_verification_record.md` | `98`、`99`、`09`、`10`、`11` | 🟢 三層核通過 |
+| `final_result.md` | —（結論摘要） | 🟡 |
+| `README.md` | —（檔索引／重跑指令） | 🟡 |
+| `AUDIT_VERIFY_20261226.md` | `10_audit_verify.py`、`11_chain_rerun.py` | 🟢 27/27 ＋ 17/17 |
+| `REGISTER_INBOUND_20261226.md` | —（register 入站裁定） | 入站 0／幽靈 0 |
+
+**canon 唯一來源**：`data/09_canonical_state.json`（`scripts/09_canonical_state.py`，54/54）。
+
+---
+
+## §Register 入站裁定（2026-12-26）
+
+- 入站（`target_pid == O20`）＝ **0 條**；出向（`pid == O20 & kind == handed_off`）＝ **0 條**；待承接 ＝ **0**。
+- O20 全部 register 事件只有 2 條：`registered`（2026-09-11）、`conclusion`（2026-10-24）。
+- **幽靈 handoff ＝ 0 條**（正向證據四件：mtime／塊標題／register／關鍵詞，見 `SESSION_START.md` §審計節處理狀況）。
+- 上游文檔指向（非 register 管道）：`o83 docs/02` §7 row 2（E/B 指派 → O20）、`o246 docs/03` line 105（狀態快照記 `open`）、`o110 docs/03` B4（記 `🟡 部分`，與本 O 一致）。處置與回執見 `REGISTER_INBOUND_20261226.md` §二–§四。
+- 狀態同步：register 原 `state=open`／`state_source=inferred` 與文檔 🟡 不符 ⟹ 本輪 `progress --verdict partial`（詳 `REGISTER_INBOUND_20261226.md` §3.2）。
+
+---
+
+## §審計輪更正（2026-12-26，append-only）
+
+| 碼 | 項 | 內容 |
+|:--|:--|:--|
+| CR1 | `scripts/01` 偵測器 | raw EE 用 `min_height=10` 高於全譜極大（≈5.95 μK²）⟹ 首輪空集假象；已改 σ=2／height=0.01／distance=20。備份 `scripts/_bak/20261226/01_polarization_peaks.py` |
+| CR2 | `scripts/03` 偵測器＋映射 | (a) Planck 段 σ=2／只掃 `[50:]`／height=1 ⟹ 只得假峰 178；(b) `peaks_p + 50` 係**行索引**加 50（binned 每行 Δℓ=5）⟹ index→ℓ 映射錯。已改 σ=1／全 range／height=0.5 ＋ `planck_ee_ell[p]`。另：聲學階梯檢查改為先排除 ℓ=140 重離子峰（原含入 ⟹ 步長印成 5、7 項全 🔴 假陽性）。備份 `scripts/_bak/20261226/03_ee_structural_formula.py` |
+| CR3 | `scripts/04` 產物語義 | `closure_summary.phase_formula` 原字面「有待閉合 🔴」屬階段 4 快照 ⟹ 加 `stage` 標籤並保留原字面（歷史不改）。備份 `data/_bak_20261226/` |
+
+**判詞影響**：零。CR1–CR3 只影響偵測器輸出與產物語義，EE 7/7 零殘差、TE 🟡、B 🔴 全部不變；canon 檔建立後，先前階段快照之 stale 欄位一律以 `09_canonical_state.json` 為準。
+
+**附註（同日同輪，append-only）**：CR1／CR2 修正後各支已重跑，故階段快照之兩個原 stale 欄位**已隨之更新** —— `data/polarization_peaks.json` 之 `camb_raw_ee_peaks` 由 `[]` 變為 [140, 395, 688, 991, 1300, 1610, 1924, 2238]；`data/ee_structural_formula.json` 之 `planck_ee.peaks` 由假峰 [178] 變為 [392, 698, 1013, 1310, 1682]。修正**前**版本留檔 `data/_bak_20261226/`。`data/polarization_final.json` 之 `phase_formula` 仍保留階段 4 原字面（已加 `stage` 標籤區分），此欄不動。
