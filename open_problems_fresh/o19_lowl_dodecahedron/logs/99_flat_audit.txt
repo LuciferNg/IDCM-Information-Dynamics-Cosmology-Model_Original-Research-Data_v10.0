@@ -4,11 +4,11 @@ O19 FLAT RECORD AUDIT
 
 [A] 清冊
   [PASS] A1 期望文檔全部存在 :: all present
-  [PASS] A2 scripts 集合 == 期望 :: n=17
-  [PASS] F2 編號連續 01..12（無缺號無重號） :: nums=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] exp=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  [PASS] A2 scripts 集合 == 期望 :: n=20
+  [PASS] F2 編號連續 01..14（無缺號無重號） :: nums=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] exp=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
 
 [B] 推導文檔層 F1–F7
-  [PASS] F1 推導文檔集合齊 :: n_expected=9
+  [PASS] F1 推導文檔集合齊 :: n_expected=11
   [PASS] F3 文檔引用腳本全部存在（斷鏈 0） :: 0 broken
        F4 排除審計層（自身，無推導文檔引用）: ['99_audit.py', '99_doc_audit.py', '99_flat_audit.py', '99_verify.py']
   [PASS] F4 每支生產支被至少一份推導文檔引用（孤兒 0） :: 0 orphan
@@ -17,10 +17,13 @@ O19 FLAT RECORD AUDIT
   [PASS] F7 每份推導文檔有檔案索引段 :: all present
 
 [C] data 溯源
-  [PASS] C1 每份 data 被至少一份文檔具名引用（孤兒 0） :: 0 orphan (n=18)
+  [PASS] C1 每份 data 被至少一份文檔具名引用（孤兒 0） :: 0 orphan (n=22)
        C2 排除本支自身產物（檢查後才寫）: ['99_flat_audit.json']
   [PASS] C2 文檔引用 data 全部存在（斷鏈 0） :: 0 broken
   [PASS] C3 data/ 無 .py 檔 :: clean
+  [PASS] C4 權威原始觀測檔在庫（E1 可回溯） :: n=2
+  [PASS] C4b COM_PowerSpect_CMB-TT-full_R3.01.txt 行數 > 1000 :: 2508 lines
+  [PASS] C4b COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt 行數 > 1000 :: 2508 lines
 
 [D] 數字獨立重算（首原理）
   [PASS] D1 δ = a/2π :: 4.152559
@@ -43,5 +46,5 @@ O19 FLAT RECORD AUDIT
   [PASS] E1 全鏈重跑 stdout byte-identical :: identical
 
 ======================================================================
-AUDIT RESULT: 27/27 PASS
+AUDIT RESULT: 30/30 PASS
 ======================================================================

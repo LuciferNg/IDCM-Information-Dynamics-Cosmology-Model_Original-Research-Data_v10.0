@@ -197,3 +197,33 @@ Planck 譜係跨 ℓ=3..10 之**平台**（無峰）⟹ 需要**尺度無關（s
   `open_problems_fresh/o19_lowl_dodecahedron/logs/12_residual_cl5_family_scan.txt`
 - 前輪：`open_problems_fresh/o19_lowl_dodecahedron/11_derivation_residual_attack.md`
 - 上層記錄：`open_problems_fresh/o19_lowl_dodecahedron/01_problem_record.md`
+
+---
+
+## 八、第四輪後之狀態更新（2026-12-26 同日 append；上文不動）
+
+### 8.1 E1 erratum 影響本 doc
+
+本 doc §4.3／§4.5 之 χ²_σ 與「對比度」皆以 O19 內嵌 Planck 值（誤當 C_ℓ）計算
+⟹ 具體數字 **superseded**。但**判詞不變**：所有族之譜皆為單尺度峰／完美相消谷，
+與「尺度無關平台」不相容（此結論由 D_ℓ 約定下更強：D_ℓ 峰更尖）。
+
+### 8.2 SO3 判死 → 改判「閘已立」
+
+第四輪 `scripts/14_so3_axis_gate.py` 把 SO3 寫成可執行閘並示範：
+
+| 軸 | G1 譜分離 ≥1e−3 | G2 擾動 median ≤3° | 判 |
+|:--|:--|:--|:--|
+| canon 慣量軸 | **FAIL**（2.2e−5） | **FAIL**（20.461°） | 🔴 不可用 |
+| ℓ=2 帶限圖最大功率方向 | 不適用（非特徵向量） | **PASS**（0.000°） | 🟢 可用 |
+
+G3（定向歧義）：同一 α=58.595°，「定向」p=0.2395、「未定向」p=0.4789 ⟹ 相差 2×。
+⟹ **SO3 🟢 閉（閘已立並示範）**；任何「幾何 vs 觀測軸對齊」命題須先過 G1／G2 並明示 G3。
+
+### 8.3 CL5 → CL6 之後續
+
+CL5（單尺度族 no-go）之結論併入 CL6：觀測譜係**尺度無關**（M0 χ²/dof=**0.492**，0 形狀參數），
+A₅ 二值模板差 **10.3×**；IDCM 零參數調製 ε = μ²/Σγ = 1/45 與觀測相容（χ²/dof **0.537**）
+但幅度僅 9.6% ≪ 宇宙方差 ⟹ 低 ℓ 不可證偽 ⟹ 新殘留 **CL7**（ℓ ≳ 100 檢驗）。
+
+全文：`open_problems_fresh/o19_lowl_dodecahedron/13_derivation_erratum_and_cl6.md`。

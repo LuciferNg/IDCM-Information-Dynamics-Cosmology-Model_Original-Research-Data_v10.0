@@ -1,6 +1,6 @@
 {
-  "total": 27,
-  "passed": 27,
+  "total": 30,
+  "passed": 30,
   "checks": [
     {
       "name": "A1 期望文檔全部存在",
@@ -10,17 +10,17 @@
     {
       "name": "A2 scripts 集合 == 期望",
       "pass": true,
-      "detail": "n=17"
+      "detail": "n=20"
     },
     {
-      "name": "F2 編號連續 01..12（無缺號無重號）",
+      "name": "F2 編號連續 01..14（無缺號無重號）",
       "pass": true,
-      "detail": "nums=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] exp=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+      "detail": "nums=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] exp=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]"
     },
     {
       "name": "F1 推導文檔集合齊",
       "pass": true,
-      "detail": "n_expected=9"
+      "detail": "n_expected=11"
     },
     {
       "name": "F3 文檔引用腳本全部存在（斷鏈 0）",
@@ -50,7 +50,7 @@
     {
       "name": "C1 每份 data 被至少一份文檔具名引用（孤兒 0）",
       "pass": true,
-      "detail": "0 orphan (n=18)"
+      "detail": "0 orphan (n=22)"
     },
     {
       "name": "C2 文檔引用 data 全部存在（斷鏈 0）",
@@ -61,6 +61,21 @@
       "name": "C3 data/ 無 .py 檔",
       "pass": true,
       "detail": "clean"
+    },
+    {
+      "name": "C4 權威原始觀測檔在庫（E1 可回溯）",
+      "pass": true,
+      "detail": "n=2"
+    },
+    {
+      "name": "C4b COM_PowerSpect_CMB-TT-full_R3.01.txt 行數 > 1000",
+      "pass": true,
+      "detail": "2508 lines"
+    },
+    {
+      "name": "C4b COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt 行數 > 1000",
+      "pass": true,
+      "detail": "2508 lines"
     },
     {
       "name": "D1 δ = a/2π",

@@ -1,0 +1,36 @@
+{
+  "gate": {
+    "G1_min_spectral_separation": 0.001,
+    "G2_max_scatter_deg": 3.0,
+    "G3_requires_orientation_declaration": true
+  },
+  "canon_inertia_axis": {
+    "icrs": [
+      332.25866363612914,
+      18.678369235666334
+    ],
+    "lambda": [
+      -0.3881355479823171,
+      0.19406561011937204,
+      0.19406993786294274
+    ],
+    "separation": 2.229991733062639e-05,
+    "amplification": 231067.29492234258,
+    "perturb_median": 20.4611762371539,
+    "perturb_p90": 149.3313254925249,
+    "G1": "FAIL",
+    "G2": "FAIL",
+    "usable": false
+  },
+  "band_l2_axis": {
+    "icrs": [
+      359.2105263157895,
+      -69.0509806793522
+    ],
+    "sharpness_max_over_p99": 1.0306087828177146,
+    "perturb_median": 0.0,
+    "perturb_p90": 0.0,
+    "G2": "PASS",
+    "usable": true
+  }
+}

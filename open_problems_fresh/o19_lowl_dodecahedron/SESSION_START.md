@@ -156,3 +156,54 @@ Planck 係跨 ℓ=3..10 之平台 ⟹ 需要**尺度無關**機制。
 **新腳本**：`scripts/11_axis_canonical_so2.py`、`scripts/12_residual_cl5_family_scan.py`。
 **新數據**：`data/axis_canonical_so2.json`、`data/cl5_family_scan.json`。
 **新增殘留**：CL6（尺度無關機制，🔴 最大）、SO3（軸良態性須事前證明，🟡 方法級）。
+
+---
+
+## ✓ 第四輪（觀測數據 erratum ＋ CL6 ＋ SO3 閘）節（2026-12-26 同日 append；上述內容不動）
+
+全文：`open_problems_fresh/o19_lowl_dodecahedron/13_derivation_erratum_and_cl6.md`。
+
+### ★ E1 erratum（本輪最上游發現，必須最先讀）
+
+本輪**實際下載** Planck 2018 R3.01 權威檔（`data/raw/` 兩份）後發現：
+
+1. **單位約定錯**：官方欄位為 **D_ℓ ≡ ℓ(ℓ+1)C_ℓ/2π（μK²）**；O19 全程當其為 **C_ℓ**。
+2. **數值來源錯**：O19 內嵌 9 值與權威檔最大差 **1.811×**（ℓ=6：1010 vs 557.611）。
+
+⟹ 記錄內全部 χ²（0.5079／25.303／2041.87／23.39／5.09…）**一律 superseded**。
+**但邏輯性判詞不變**（ℓ₀ 擬合、判據飽和、循環驗證、單尺度族 no-go）—— 那些係結構缺陷，非數據問題。
+
+### CL6 判死 ＋ 正面結構結論
+
+| 模型（權威 D_ℓ、非對稱誤差） | 參數 | χ²/dof |
+|:--|:--|:--|
+| M0 尺度無關（D_ℓ = const） | **0 形狀** | **0.492** |
+| M1 A₅ ±1 模板 | 1 | **5.09** |
+| M2 HZ ＋ ε·m_ℓ，ε = μ²/Σγ = 1/45 | 1 | **0.537** |
+
+- ℓ=2 虧缺 = 0.222×ΛCDM = **−2.38σ**；其餘 ℓ=3..10 全部 **|σ| ≤ 1.01**
+  ⟹ 「低 ℓ 異常」實際只剩**單一低四極**，奇偶交替無統計顯著性。
+- **尺度無關 ⟺ 無質量場** ⟹ 對應 IDCM W-field Goldstone 相位模（m_θ=0、零色散、
+  c = R_world·ω_ring 第一性原理）；A₅ 離散結構只能作 **ε = 1/45** 調製，
+  幅度 9.6% ≪ 宇宙方差 ⟹ **低 ℓ 不可證偽**。
+- 新殘留 **CL7**：把該調製推到 **ℓ ≳ 100** 作可證偽檢驗。
+
+### SO3 🟢 閉（軸良態閘）
+
+| 軸 | G1 譜分離 ≥1e−3 | G2 擾動 median ≤3° | 判 |
+|:--|:--|:--|:--|
+| canon 慣量軸 | **FAIL** 2.2e−5 | **FAIL** 20.461° | 🔴 |
+| ℓ=2 帶限圖最大功率方向 | n/a | **PASS** 0.000° | 🟢 |
+
+G3：同一 α 之 p 視「定向／未定向」相差 **2×**，必須明示。
+
+### 上游接口（UP1 收窄並已 handoff）
+
+- a = arccos(cos²δ − sin²δ/2) = **26.091357°**（**O1/edge-length，closed**，偏差 0.000011°）
+- r_node = 間距/2π = **4.1526°**（**O8，closed**）
+- 剩餘限制 = 節點座標只 4 位小數 ⟹ 邊長展開 0.288%、軸病態 ⟹ 已 register handoff → **P4**
+
+**新腳本**：`scripts/13_erratum_and_cl6.py`、`scripts/14_so3_axis_gate.py`。
+**新數據**：`data/erratum_and_cl6.json`、`data/so3_axis_gate.json`、
+`data/raw/COM_PowerSpect_CMB-TT-full_R3.01.txt`、
+`data/raw/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt`。

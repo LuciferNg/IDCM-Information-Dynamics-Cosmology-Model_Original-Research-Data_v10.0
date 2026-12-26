@@ -33,16 +33,23 @@ DERIV_DOCS = [
     "09_derivation_coldspot_crossscale.md",
     "11_derivation_residual_attack.md",
     "12_derivation_axis_and_class_nogo.md",
+    "13_derivation_erratum_and_cl6.md",
+    "14_derivation_qa7_ridge.md",
 ]
 NUMBERED_DOCS = ["01_problem_record.md"] + DERIV_DOCS[:3] + ["05_handover.md"] + DERIV_DOCS[3:7] + \
                 ["10_audit_verify_20261226.md"] + DERIV_DOCS[7:]
 FOUR_PIECE = ["problem_start.md", "SESSION_START.md", "README.md", "final_result.md"]
+RAW_DATA = [
+    "raw/COM_PowerSpect_CMB-TT-full_R3.01.txt",
+    "raw/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt",
+]
 SCRIPTS_EXPECTED = [
     "01_a5_node_analysis.py", "02_deep_analysis.py", "03_master_closure.py",
     "03_planck_comparison.py", "04_voronoi_closure.py", "05_final_closure.py",
     "06_feathering_closure.py", "07_probe_env.py", "08_residual_cl_zeroparam.py",
     "09_residual_so3_null.py", "10_residual_cs_theorems.py",
     "11_axis_canonical_so2.py", "12_residual_cl5_family_scan.py",
+    "13_erratum_and_cl6.py", "14_so3_axis_gate.py", "15_qa7_ridge_modes.py",
     "99_verify.py", "99_audit.py", "99_doc_audit.py", AUDIT_SELF,
 ]
 
@@ -116,6 +123,15 @@ print(f"       C2 排除本支自身產物（檢查後才寫）: {sorted(SELF_OU
 d_broken = sorted(dref - set(datas) - SELF_OUT)
 chk("C2 文檔引用 data 全部存在（斷鏈 0）", not d_broken, f"broken={d_broken}" if d_broken else "0 broken")
 chk("C3 data/ 無 .py 檔", not glob.glob("data/*.py"), "clean")
+# C4 權威原始數據在庫（E1 erratum 之可回溯性）
+raw_missing = [r for r in RAW_DATA if not os.path.exists(os.path.join("data", r))]
+chk("C4 權威原始觀測檔在庫（E1 可回溯）", not raw_missing,
+    f"missing={raw_missing}" if raw_missing else f"n={len(RAW_DATA)}")
+for r in RAW_DATA:
+    p = os.path.join("data", r)
+    if os.path.exists(p):
+        nline = sum(1 for _ in open(p, encoding="utf-8", errors="ignore"))
+        chk(f"C4b {os.path.basename(r)} 行數 > 1000", nline > 1000, f"{nline} lines")
 
 # ══ D. 數字獨立重算（首原理，唔讀 data）════════════════════
 print("\n[D] 數字獨立重算（首原理）")

@@ -150,6 +150,14 @@ A₅ 純幾何骨架**不含** CMB 物理分量（Sachs-Wolfe、ISW、reionisati
 > ⟹ CL4 判 **🔴 閉（no-go）**，並新開 **CL5**（須離開二值 tessellation 族）。
 > 詳見 `open_problems_fresh/o19_lowl_dodecahedron/11_derivation_residual_attack.md` §4.1–4.2。
 
+> **⚠ 附註 2（2026-12-26 第四輪追加，原文不動）—— 本 doc 全部 χ² 數字 superseded（E1 erratum）**：
+> 權威 Planck 2018 R3.01 檔（本輪實際下載）之欄位為 **D_ℓ ≡ ℓ(ℓ+1)C_ℓ/2π（μK²）**，
+> 而本 doc 全程當 Planck 值為 **C_ℓ**；且本 doc 內嵌之 9 個數值與權威檔最大差 **1.811×**。
+> ⟹ 本 doc §四之 χ²（0.5079 / 22.90 / 23.39 等）與 §六 CL1–CL3 之判詞數字**一律 superseded**；
+> **判詞本身（ℓ₀ 擬合、判據飽和、C₄₄/C₂ 循環）仍然成立**（屬邏輯性缺陷，不依賴具體數據）。
+> 新基準（權威 D_ℓ＋非對稱誤差）見
+> `open_problems_fresh/o19_lowl_dodecahedron/13_derivation_erratum_and_cl6.md` §四。
+
 ## 七、檔案索引（全路徑）
 
 - 腳本：`open_problems_fresh/o19_lowl_dodecahedron/scripts/06_feathering_closure.py`
