@@ -84,6 +84,8 @@
 | 3 | `05_geodesic_profile.md` | `scripts/02_full_analysis.py`（Phase 3） | `data/geodesic_{1.0,3.0,4.17}deg.json` | +78.3 μK 脊線 @1.0°/13.3° ⟹ 兩獨立冷結構 |
 | 4 | `06_cross_map_verify.md` | `scripts/03_cross_map_verify.py` | `data/cross_map_verified.json` | spread 2.58% 🟢🟢 ⟹ H3 🔴 排除前景 |
 | 5 | `07_transparency_framework.md` | `scripts/04_transparency_verify.py` | `data/transparency_verify.json` | frust gap 18.64 μK（p=0.0164）⟹ 透明框架 🟢 |
+| 6 | `09_geodesic_10deg.md` | `scripts/08_geodesic_10deg.py` | `data/geodesic_10.0deg.json` | 四尺度 ℓ_peak 釘死（≤1.31°）⟹ 幾何波腹 🟢（QA3 收） |
+| 7 | `10_nonplanck_verify.md` | `scripts/09_nonplanck_verify.py` | `data/nonplanck_verify.json` ＋ `data/maps/wmap_ilc_9yr_v5.fits` | WMAP rank 3=3、r=0.9860 ⟹ H3 🔴 完全否證 🟢（QA6 收） |
 | 總合 | `02_results.md` | —（第一輪總合報告） | — | 五步結果總表 ＋ 假說判決 |
 | 核對 | `05_hallucination_check.py` 15/15 · `06_doc_chain_verify.py` 70/70 | — | — | RAW 獨立重算全綠 |
 | 審計 | `08_audit_verify.md` | `scripts/07_audit_verify.py` | — | A–F 六層全鏈一致 |

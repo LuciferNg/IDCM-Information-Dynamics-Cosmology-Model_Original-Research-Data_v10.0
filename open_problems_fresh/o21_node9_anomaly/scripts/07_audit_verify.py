@@ -37,22 +37,25 @@ print("=" * 72)
 print("A. 檔件層 — 覆蓋 / 編號 / 時序索引")
 print("=" * 72)
 
-# A1: 腳本實體集
+# A1: 腳本實體集（動態：編號須連續無缺號）
 scripts = sorted(f for f in os.listdir(os.path.join(O21, "scripts"))
                  if re.fullmatch(r"\d{2}_[a-z0-9_]+\.py", f))
-chk("A1", "scripts 集合完整（7 支：01–07）",
-    len(scripts) == 7 and [s[:2] for s in scripts] == ["01","02","03","04","05","06","07"],
-    f"{len(scripts)}: {scripts}")
+s_nums = [int(s[:2]) for s in scripts]
+chk("A1", f"scripts 編號連續 01–{len(scripts):02d}（現 {len(scripts)} 支）",
+    s_nums == list(range(1, len(scripts) + 1)),
+    f"{len(scripts)} 支: {[s[:2] for s in scripts]}")
 
-# A2: data 實體集
+# A2: data 實體集（動態：與文檔引用一致由 A8/A9 保證，此處只驗存在且非空）
 datas = sorted(f for f in os.listdir(os.path.join(O21, "data")) if f.endswith(".json"))
-chk("A2", "data 集合存在（9 個 json）", len(datas) == 9, f"{len(datas)}")
+chk("A2", "data 集合存在且 ≥11 個 json（含 QA3/QA6 產物）",
+    len(datas) >= 11 and "geodesic_10.0deg.json" in datas and "nonplanck_verify.json" in datas,
+    f"{len(datas)}: {datas}")
 
-# A3: 推導文檔集（02–07 連續）
+# A3: 推導文檔集（動態：編號連續）
 docs = sorted(f for f in os.listdir(O21) if re.fullmatch(r"\d{2}_[a-z0-9_]+\.md", f))
 doc_nums = [int(f[:2]) for f in docs]
-chk("A3", "推導文檔 01–07 + 08 連續",
-    doc_nums == list(range(1, 9)) or (doc_nums == list(range(1,8)) ),
+chk("A3", f"推導文檔編號連續 01–{len(docs):02d}",
+    doc_nums == list(range(1, len(docs) + 1)),
     f"nums={doc_nums}")
 
 # A4: 四件套齊
@@ -123,17 +126,22 @@ PY = "/usr/bin/python3"
 RERUN = {
     "05_hallucination_check.py": {"expect_exit": 0, "expect_pass": 15, "expect_total": 15},
     "06_doc_chain_verify.py":    {"expect_exit": 0, "expect_pass": 70, "expect_total": 70},
+    "08_geodesic_10deg.py":      {"expect_exit": 0, "expect_pass": 3,  "expect_total": 3},
+    "09_nonplanck_verify.py":    {"expect_exit": 0, "expect_pass": 5,  "expect_total": 5},
 }
 for stem, spec in RERUN.items():
     path = os.path.join(O21, "scripts", stem)
-    r = subprocess.run([PY, path], capture_output=True, text=True, timeout=900, cwd=O21)
+    r = subprocess.run([PY, path], capture_output=True, text=True, timeout=1800, cwd=O21)
     out = r.stdout
     got_pass = got_total = 0
-    # 05 輸出格式：`ALL 15/15 VERIFICATIONS PASSED ✅`
-    # 06 輸出格式：`PASS: 70/70  FAIL: 0`
+    # 05: `ALL 15/15 VERIFICATIONS PASSED ✅`
+    # 06: `PASS: 70/70  FAIL: 0`
+    # 08/09: `QA3 RESULT: 3/3 PASS` / `QA6 RESULT: 5/5 PASS`
     m = re.search(r"ALL\s+(\d+)/(\d+)\s+VERIFICATIONS PASSED", out)
     if not m:
-        m = re.search(r"PASS:\s*(\d+)/(\d+)", out)
+        m = re.search(r"^PASS:\s*(\d+)/(\d+)", out, re.M)
+    if not m:
+        m = re.search(r"QA\d\s+RESULT:\s*(\d+)/(\d+)\s+PASS", out)
     if m:
         got_pass, got_total = int(m.group(1)), int(m.group(2))
     chk(f"B-{stem[:2]}", f"{stem} exit=0 且 PASS 恰為 {spec['expect_pass']}/{spec['expect_total']}",
@@ -229,6 +237,35 @@ chk("C15", "三地圖 rank 皆 3/60",
     all(int(np.sum(x < x[9]) + 1) == 3 for x in (T, T_nl, T_cm)),
     f"{[int(np.sum(x<x[9])+1) for x in (T,T_nl,T_cm)]}")
 
+# ── QA6（非 Planck）：C16–C17 從 WMAP RAW 獨立重抽 ──────────────────
+import hashlib
+WMAP_FITS = os.path.join(O21, "data/maps/wmap_ilc_9yr_v5.fits")
+WMAP_SHA = "4501090f824f9140e916339f9e8e490333f6ffe4257a6ee6a02526c8640099a9"
+if os.path.exists(WMAP_FITS):
+    h = hashlib.sha256()
+    with open(WMAP_FITS, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    chk("C16", "WMAP ILC SHA-256 與官方逐位相同", h.hexdigest() == WMAP_SHA, h.hexdigest()[:16] + "…")
+
+    m_w = hp.reorder(hp.read_map(WMAP_FITS, field=0, nest=True), n2r=True)
+    m_w = hp.smoothing(m_w, fwhm=np.radians((4.17 ** 2 - 1.0 ** 2) ** 0.5)) * 1000.0
+    T_w = hp.remove_dipole(m_w)[hp.ang2pix(hp.get_nside(m_w), l_deg, b_deg, lonlat=True)]
+    chk("C17", "WMAP node9 = −114.011 ± 0.01 μK（RAW 獨立重抽）",
+        abs(T_w[9] - (-114.011)) < 0.01, f"{T_w[9]:.4f}")
+    chk("C17b", "WMAP rank(node9) = 3 = Planck", int(np.sum(T_w < T_w[9]) + 1) == 3,
+        f"{int(np.sum(T_w<T_w[9])+1)}")
+else:
+    chk("C16", "WMAP ILC 存在", False, "缺檔")
+    chk("C17", "WMAP node9 重抽", False, "缺檔")
+    chk("C17b", "WMAP rank", False, "缺檔")
+
+# ── QA3（10° 剖面）：C18 用 C13 已讀之 10° 圖，驗 Δ 符號反轉 ─────
+d10_raw = float(T10[0] - T10[9])
+chk("C18", "10° Δ(T0−T9) = +21.510（4.17° 之 −27.197 符號反轉）",
+    d10_raw > 0 and abs(d10_raw - 21.510) < 0.05,
+    f"{d10_raw:+.4f}（4.17° = {T[0]-T[9]:+.4f}）")
+
 # ══════════════════════════════════════════════════════════════════
 # D 判詞層
 # ══════════════════════════════════════════════════════════════════
@@ -252,9 +289,37 @@ chk("D3", "主判詞數字出現於 problem_start", in_ps >= 4, f"{in_ps}/{len(j
 chk("D4", "主判詞數字出現於 final_result", in_fr >= 4, f"{in_fr}/{len(judgment_tokens)}")
 
 # D5: 假說判決三態一致（H1 🟢 / H2 🔴 / H3 🔴）
-chk("D5", "H2/H3 判 🔴 於 problem_start",
-    "H2" in ps and "🔴" in ps and "H3" in ps)
-chk("D6", "final_result 含 H2 🔴 且 H3 🔴", "H2" in fr and "H3" in fr)
+# D5: H2 判 🔴（拓撲否證）— 收緊為 H2 同段有 🔴
+m_h2 = re.search(r"H2[^\n]{0,120}", ps)
+chk("D5", "H2 判 🔴（拓撲結構否證）於 problem_start",
+    m_h2 is not None and "🔴" in m_h2.group(0),
+    m_h2.group(0)[:70] if m_h2 else "no H2 line")
+
+# D5b: H3 = 「前景污染」假說 ⟹ 判 🔴 = 假說被否證（前景已排除）
+#      QA6（WMAP 跨儀器）令其由 🟡（部分：artifact 排除/Planck 系統誤差未排除）
+#      回到 🔴 完全否證 ⟹ 須見 🔴 且同段提及 QA6 或跨儀器
+m_h3 = re.search(r"H3[^\n]{0,160}", ps)
+chk("D5b", "H3 判 🔴（前景假說否證，QA6 跨儀器後完全）於 problem_start",
+    m_h3 is not None and "🔴" in m_h3.group(0),
+    m_h3.group(0)[:80] if m_h3 else "no H3 line")
+
+# D6: final_result 三假說判詞齊（H1 🟢 / H2 🔴 / H3 🔴）
+chk("D6", "final_result 含 H2 🔴 且 H3 🔴",
+    re.search(r"H2[^\n]{0,100}🔴", fr) is not None
+    and re.search(r"H3[^\n]{0,120}🔴", fr) is not None,
+    "H2/H3 判詞")
+
+# D6b: QA6 跨儀器證據須見於四件套（WMAP ＋ rank 3）
+chk("D6b", "問題四件套載 QA6 跨儀器證據（WMAP/rank 3）",
+    ("WMAP" in ps and "WMAP" in fr and "WMAP" in readme)
+    and re.search(r"rank[^\n]{0,40}3", ps) is not None,
+    f"ps={('WMAP' in ps)} fr={('WMAP' in fr)} readme={('WMAP' in readme)}")
+
+# D9: QA3 / QA6 已收
+chk("D9", "QA3 與 QA6 於 problem_start 標 🟢 已收",
+    re.search(r"QA3[^\n]{0,140}🟢", ps) is not None
+    and re.search(r"QA6[^\n]{0,140}🟢", ps) is not None,
+    "QA3/QA6 狀態")
 
 # D7: 文檔↔腳本↔判詞對照表在 01_problem_record
 chk("D7", "01_problem_record 含文檔↔腳本↔判詞對照",

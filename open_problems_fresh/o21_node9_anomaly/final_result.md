@@ -3,7 +3,7 @@
 ## 狀態: 🟢 已閉合
 
 ## 結論
-Node 9（l=214.92°, b=-31.16°, hop=1, color=0）位於 A₅ 晶格**透明區域**（4 條 normal bichromatic edge）— 其 -106.99 μK（4.17° SMICA）為 CMB 穿過透明晶格之正常隨機漲落，**非拓撲產物**（H2 🔴）、**非前景**（H3 🔴，三地圖一致 🟢🟢）。
+Node 9（l=214.92°, b=-31.16°, hop=1, color=0）位於 A₅ 晶格**透明區域**（4 條 normal bichromatic edge）— 其 -106.99 μK（4.17° SMICA）為 CMB 穿過透明晶格之正常隨機漲落，**非拓撲產物**（H2 🔴）、**非前景**（H3 🔴：三地圖 🟢🟢 ＋ **WMAP 非 Planck 跨儀器 rank 3=3** 🟢🟢）。
 
 ## 關鍵公式
 - z = (T₉ − μ₂ₙₐ) / σ₂ₙₐ = (-106.99 + 86.09) / 14.35 = **-1.46σ**（4.17°, 10,000 GRF）
@@ -11,10 +11,11 @@ Node 9（l=214.92°, b=-31.16°, hop=1, color=0）位於 A₅ 晶格**透明區�
 - 10.0°: z = -0.65σ，P(T_coldest ≤ -90.3) = 23.2%（Node 9 全場最冷 rank 1/60 仍唔顯著）
 - 透明度判準: Frustration 邊 |ΔT| gap = 53.12 − 34.48 = **18.64 μK**（p=0.0164 🟢🟢）；Hop=1 集體 z=-0.56σ（p=0.28 🟩）；7/7 hop 層 GRF 全透明（p>0.05）
 - 三地圖 spread: SMICA -106.99 / NILC -107.21 / Commander -104.47 → **2.58%** 🟢🟢（rank 3/60 一致, corr ≥ 0.9951）
-- 測地線脊線 @1.0°: +78.3 μK @ 13.3°（兩個獨立冷結構間之正常過渡，非相位相消漏光證據）
+- **跨儀器 QA6**（WMAP 9yr ILC，**非 Planck**）: node9 **-114.01 μK**、rank **3/60 = Planck**、r(60節點)=**0.9860**、z差 0.194、|ΔT₉|/σ₆₀=0.153 → **5/5 PASS** ⟹ Planck 共同系統誤差**排除**
+- 測地線脊線: +78.3 μK @ 1.0°/13.3°；四尺度 ℓ_peak = 13.28/13.81/14.73/13.41° **釘死（≤1.31°）** ⟹ 幾何波腹，非平滑 artifact；Δ(T₀−T₉) 於 10° **符號反轉**（−27.2→+21.5）
 
 ## 依賴
-O3 → O21 → O26（node-57 區域, 同為 O3 閉環審計）
+O3 → O21 → O26（node-57 區域, 同為 O3 閉環審計）｜ 承接 O23 `XM3`（QA6，已收）
 
 ---
-驗證: `scripts/05_hallucination_check.py` 15/15 ✅ · `scripts/06_doc_chain_verify.py` 70/70 ✅ · `scripts/07_audit_verify.py` 46/46 ✅（見 `08_audit_verify.md`）
+驗證: `05_hallucination_check.py` 15/15 ✅ · `06_doc_chain_verify.py` 70/70 ✅ · `08_geodesic_10deg.py` 3/3 ✅ · `09_nonplanck_verify.py` 5/5 ✅ · `07_audit_verify.py` 55/55 ✅（見 `08_audit_verify.md`）
