@@ -17,4 +17,4 @@ Node 9（l=214.92°, b=-31.16°, hop=1, color=0）位於 A₅ 晶格**透明區�
 O3 → O21 → O26（node-57 區域, 同為 O3 閉環審計）
 
 ---
-驗證: scripts/05_hallucination_check.py 15/15 ✅ + scripts/06_doc_chain_verify.py 70/70 ✅
+驗證: `scripts/05_hallucination_check.py` 15/15 ✅ · `scripts/06_doc_chain_verify.py` 70/70 ✅ · `scripts/07_audit_verify.py` 46/46 ✅（見 `08_audit_verify.md`）

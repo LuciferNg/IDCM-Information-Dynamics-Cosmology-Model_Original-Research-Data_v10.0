@@ -69,3 +69,23 @@
 | 9 | 09-11 | repo 遷移 → BASE 路徑修正 (內容不變) + 文檔鏈核對 70/70 | scripts/06_doc_chain_verify.py | ✅ 70/70 |
 
 **最終判決**: Node 9 位於 A₅ 晶格透明區域（4 條 normal edge）— 其 -106.99 μK 為 CMB 穿過透明晶格之正常隨機漲落（H1 透明度框架 🟢），非拓撲產物（H2 🔴）、非前景（H3 🔴，三地圖一致）。
+
+---
+
+## 文檔 ↔ 腳本 ↔ 判詞對照表
+
+> 本節於 2026-12-26 收尾輪 append（append-only，上文原文未改）。
+> 推導文檔編號按**推導次序**，`scripts/NN` 按**寫作時序**，兩者刻意唔綁死 ⟹ 必須有此對照表。
+
+| 推導次序 | 推導文檔 | 腳本（寫作時序） | 數據產物 | 判詞 |
+|:---:|:---|:---|:---|:---|
+| 1 | `03_bootstrap_417.md` | `scripts/01_bootstrap_node9.py` | `data/bootstrap_results.json` | z = −1.456σ（p=8.2%）不顯著 ⟹ H2 🔴 |
+| 2 | `04_bootstrap_10deg.md` | `scripts/02_full_analysis.py`（Phase 2） | `data/bootstrap_10deg.json` | z = −0.650σ（p=23.2%）不顯著 ⟹ 同 4.17° |
+| 3 | `05_geodesic_profile.md` | `scripts/02_full_analysis.py`（Phase 3） | `data/geodesic_{1.0,3.0,4.17}deg.json` | +78.3 μK 脊線 @1.0°/13.3° ⟹ 兩獨立冷結構 |
+| 4 | `06_cross_map_verify.md` | `scripts/03_cross_map_verify.py` | `data/cross_map_verified.json` | spread 2.58% 🟢🟢 ⟹ H3 🔴 排除前景 |
+| 5 | `07_transparency_framework.md` | `scripts/04_transparency_verify.py` | `data/transparency_verify.json` | frust gap 18.64 μK（p=0.0164）⟹ 透明框架 🟢 |
+| 總合 | `02_results.md` | —（第一輪總合報告） | — | 五步結果總表 ＋ 假說判決 |
+| 核對 | `05_hallucination_check.py` 15/15 · `06_doc_chain_verify.py` 70/70 | — | — | RAW 獨立重算全綠 |
+| 審計 | `08_audit_verify.md` | `scripts/07_audit_verify.py` | — | A–F 六層全鏈一致 |
+
+**註**：`02_results.md` 為第一輪（2026-08-20）之總合報告，內容涵蓋全部五步結果；`03`–`07` 為 2026-12-26 收尾輪按七段格式（問題→前設→推導步驟→數值→驗證→判詞與殘留→檔案索引）細分之逐步推導文檔。**兩者數值逐位一致**（見 `08_audit_verify.md` C 段首原理重算）。
