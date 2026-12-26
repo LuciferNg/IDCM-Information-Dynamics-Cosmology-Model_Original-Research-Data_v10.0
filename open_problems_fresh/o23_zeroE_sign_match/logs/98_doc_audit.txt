@@ -1,0 +1,107 @@
+==================================================================
+O23 98_doc_audit — 首原理重算值
+==================================================================
+  匹配 9/12 vs 28/48, 整體 37/60
+  Fisher two-sided p=0.340422  one-sided p=0.235796  OR=2.142857
+  binom p=0.092461  hypergeom P(X>=9)=0.235796
+  Spearman rho=0.240596 p=0.064062
+  Welch t=-1.9126 p=0.060742  dT=-22.3144
+  BFS parity 100%: True
+  high-lat [10, 22, 25, 32]: match 3/4, zeroE 4/4, binom p=0.3125
+
+==================================================================
+A 段 — canonical token 覆蓋核（每份應含之數值）
+==================================================================
+  [PASS] A1 problem_start.md 必含 token  (5/5)
+  [PASS] A1 README.md 必含 token  (4/4)
+  [PASS] A1 final_result.md 必含 token  (4/4)
+  [PASS] A1 01_problem_record.md 必含 token  (4/4)
+  [PASS] A1 02_results.md 必含 token  (5/5)
+  [PASS] A1 03_derivation_statistical_significance.md 必含 token  (4/4)
+  [PASS] A1 04_derivation_extended_questions.md 必含 token  (4/4)
+  [PASS] A1 05_derivation_cross_map_verification.md 必含 token  (4/4)
+  [PASS] A1 06_derivation_coloring_structure.md 必含 token  (3/3)
+  [PASS] A1 08_derivation_residual_ck1.md 必含 token  (5/5)
+  [PASS] A1 09_derivation_residual_qa2_null.md 必含 token  (6/6)
+  [PASS] A1 10_derivation_residual_sa1_power.md 必含 token  (6/6)
+
+==================================================================
+B 段 — 退役值核（舊節點集 {0,4,7,31} 必須帶更正標記）
+==================================================================
+  [PASS] B1 problem_start.md 無退役節點集  (absent)
+  [PASS] B1 SESSION_START.md 無退役節點集  (absent)
+  [PASS] B1 README.md 無退役節點集  (absent)
+  [PASS] B1 final_result.md 無退役節點集  (absent)
+  [PASS] B1 01_problem_record.md 退役節點集帶更正標記  (hits=1)
+  [PASS] B1 02_results.md 退役節點集帶更正標記  (hits=1)
+  [PASS] B1 03_derivation_statistical_significance.md 退役節點集帶更正標記  (hits=2)
+  [PASS] B1 04_derivation_extended_questions.md 無退役節點集  (absent)
+  [PASS] B1 05_derivation_cross_map_verification.md 無退役節點集  (absent)
+  [PASS] B1 06_derivation_coloring_structure.md 無退役節點集  (absent)
+  [PASS] B1 08_derivation_residual_ck1.md 無退役節點集  (absent)
+  [PASS] B1 09_derivation_residual_qa2_null.md 無退役節點集  (absent)
+  [PASS] B1 10_derivation_residual_sa1_power.md 無退役節點集  (absent)
+
+==================================================================
+C 段 — 恆等式與交差核
+==================================================================
+  [PASS] C1 Fisher 單側 == 超幾何尾  (0.235796300 vs 0.235796300)
+  [PASS] C2 冷+熱 = 60  (30+30)
+  [PASS] C3 ΔE=0 不匹配數 == 3
+  [PASS] C4 不匹配節點 == {10,28,46}
+  [PASS] C5 BFS parity 全 60 符合
+  [PASS] C6 高緯 4 全屬 ΔE=0  (4/4)
+  [PASS] C7 OR = 180/84  (2.142857)
+  [PASS] C8 p_binom(Q1) == p_binom(Q6)  (反轉對稱：38.3% ↔ 61.7% 同 p)
+
+==================================================================
+D 段 — four-piece + 文檔集齊備
+==================================================================
+  [PASS] D1 四件套 problem_start.md 存在
+  [PASS] D1 四件套 SESSION_START.md 存在
+  [PASS] D1 四件套 README.md 存在
+  [PASS] D1 四件套 final_result.md 存在
+  [PASS] D2 推導文檔 ≥ 4 份  (7 份: ['03_derivation_statistical_significance.md', '04_derivation_extended_questions.md', '05_derivation_cross_map_verification.md', '06_derivation_coloring_structure.md', '08_derivation_residual_ck1.md', '09_derivation_residual_qa2_null.md', '10_derivation_residual_sa1_power.md'])
+  [PASS] D3 final_result ≤ 20 行  (20 lines)
+
+==================================================================
+E 段 — 歸屬措辭核
+==================================================================
+  [PASS] E1 06 文檔含「不宣稱新發現」
+  [PASS] E2 06 文檔含 ⚑ 出處聲明
+  [PASS] E3 02_results 含 C4 更正（coloring 非本 O 發現）
+  [PASS] E4 final_result 標「上游 O3」
+
+==================================================================
+F 段 — 殘留攻堅（08/09/10）跨文檔一致
+==================================================================
+  [PASS] F1 08 之 node0 Δρ 與 09 之引用同
+  [PASS] F2 n_eff 交差核（09↔10）  (n_eff=79.6917)
+  [PASS] F3 AUC 否證交差核（08↔09）
+  [PASS] F4 10 引用 sd=0.112729
+  [PASS] F5 08 標明精確座標 canonical
+  [PASS] F6 09 標明精確座標 canonical
+  [PASS] F7 08 累進刪除標「後驗」
+  [PASS] F8 10 撤回「永久 underpowered」
+  [PASS] F9 10 認「≥92%」正確
+
+==================================================================
+G 段 — 殘留攻堅腳本齊備
+==================================================================
+  [PASS] G 08_ck1_leave_one_out.py 存在
+  [PASS] G 09_qa2_joint_null.py 存在
+  [PASS] G 10_sa1_power_reexam.py 存在
+  [PASS] G 95_verify_node_set_120.py 存在
+  [PASS] G 96_verify_coord_rounding.py 存在
+  [PASS] G 08_ck1_leave_one_out.json 存在
+  [PASS] G 09_qa2_joint_null.json 存在
+  [PASS] G 10_sa1_power_reexam.json 存在
+  [PASS] G 95_verify_node_set_120.json 存在
+  [PASS] G 96_verify_coord_rounding.json 存在
+  [PASS] G SA4 取證結論 = 結構不可能
+  [PASS] G 120 檔不存在（files_with_ge_120 空）
+  [PASS] G 無殘留 _probe_ 腳本  ([])
+
+==================================================================
+AUDIT RESULT: 65/65 PASS, 0 FAIL
+==================================================================

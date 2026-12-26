@@ -104,6 +104,7 @@ res = minimize(ll, x0=[0, 0], args=(X, y), method='Nelder-Mead')
 beta = res.x
 
 # Bootstrap CI
+np.random.seed(42)  # 決定性: 令 audit 兩跑 byte-identical (2026-12-26 補)
 n_boot = 5000
 beta_boot = []
 for i in range(n_boot):
@@ -176,3 +177,25 @@ print("Q4: 匹配率 ~ |T| 趨勢 → 要睇")
 print("Q5: 冷/熱節點溫度分佈差異 → 要睇")
 print("Q6: Anti-matching 率 → 要睇")
 print("Q7: Power analysis → 資訊性")
+
+# === JSON 產物 (2026-12-26 補: 每支生產支各具 data JSON) ===
+import json
+_out = dict(
+    Q1_overall=dict(match=int(total_match), total=int(total_n),
+                    rate_pct=float(total_match/total_n*100), binom_p=float(p_binom)),
+    Q2_cold_hot=dict(cold_match=int(cold_match), cold_total=int(cold_total),
+                     hot_match=int(hot_match), hot_total=int(hot_total),
+                     fisher_p=float(p_cold_hot)),
+    Q3_spearman=dict(rho=float(rho), p=float(p_rho)),
+    Q4_absT_trend=dict(beta1=float(beta[1]), ci=[float(ci[0]), float(ci[1])]),
+    Q5_cold_hot_ttest=dict(cold_mean=float(cold_T.mean()), cold_std=float(cold_T.std()),
+                           hot_mean=float(hot_T.mean()), hot_std=float(hot_T.std()),
+                           t_p=float(p_ttest)),
+    Q6_anti_match=dict(anti=int(anti_match), total=int(total_n),
+                       rate_pct=float(anti_match/total_n*100), binom_p=float(p_anti)),
+    Q7_power=dict(p1=float(p1), p2=float(p2), n_per_group=float(n_needed),
+                  n_total=float(n_needed*2)),
+)
+with open('data/02_extended_questions.json', 'w') as f:
+    json.dump(_out, f, indent=2)
+print("\nSaved: data/02_extended_questions.json")

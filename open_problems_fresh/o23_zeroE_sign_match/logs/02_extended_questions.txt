@@ -1,0 +1,51 @@
+============================================================
+O23 延伸問題檢查
+============================================================
+
+--- Q1: 整體匹配率 61.7% vs 50% random? ---
+匹配: 37/60 = 61.7%
+Binomial test p = 0.0925
+顯著? NO
+
+--- Q2: 冷色 vs 熱色分開睇 ---
+冷色 (color=1) 匹配: 18/30 = 60.0%
+熱色 (color=0) 匹配: 19/30 = 63.3%
+Fisher cold vs hot p = 1.0000
+
+--- Q3: Predicted sign vs T (Spearman) ---
+ρ = 0.2406, p = 0.0641
+顯著? NO
+
+--- Q4: 匹配率 ~ |T| 趨勢 ---
+β₁ (|T|, std) = 0.2468 [-0.3039, 0.9704]
+趨勢顯著? NO
+
+--- Q5: 冷/熱節點溫度分佈 ---
+冷色節點 mean T = -12.41 ± 44.99
+熱色節點 mean T = 9.91 ± 43.86
+t-test p = 0.0607
+
+--- Q6: Anti-matching (反轉定義) ---
+Anti-match: 23/60 = 38.3%
+Binomial vs 50% p = 0.0925
+
+--- Q7: Power analysis ---
+n_ΔE=0=12, n_non=48, baseline match rate=61.7%
+At 80% power (α=0.05), detectable ΔE=0 match rate: >92% (estimated)
+Current ΔE=0 rate: 75% — need ~92%+ for significance with n=12
+Sample size needed (per group) for 80% power: ~124
+Total nodes needed: ~248
+Available: 60 (12 ΔE=0 + 48 non)
+
+============================================================
+SUMMARY: 開放問題判斷
+============================================================
+Q1: 整體 61.7% vs 50% → 要睇
+Q2: 冷色 vs 熱色匹配率差異 → 要睇
+Q3: Predicted sign vs T correlation → 要睇
+Q4: 匹配率 ~ |T| 趨勢 → 要睇
+Q5: 冷/熱節點溫度分佈差異 → 要睇
+Q6: Anti-matching 率 → 要睇
+Q7: Power analysis → 資訊性
+
+Saved: data/02_extended_questions.json

@@ -1,0 +1,49 @@
+{
+  "convention": "exact ICRS→Galactic vs node_temps 2dp l,b",
+  "nside": 2048,
+  "pixres_arcmin": 1.717743205908703,
+  "max_dl_deg": 0.004968978081194564,
+  "max_db_deg": 0.004986430337403647,
+  "n_pixel_diff": 9,
+  "pixel_diff_nodes": [
+    4,
+    6,
+    16,
+    25,
+    38,
+    44,
+    45,
+    47,
+    53
+  ],
+  "per_map": {
+    "SMICA": {
+      "max_dT": 0.4387969970703125,
+      "rms_dT": 0.07524188607931137,
+      "n_changed": 9,
+      "match_exact": 37,
+      "match_2dp": 37,
+      "sign_identical": true
+    },
+    "NILC": {
+      "max_dT": 0.43550872802734375,
+      "rms_dT": 0.07425274699926376,
+      "n_changed": 9,
+      "match_exact": 38,
+      "match_2dp": 38,
+      "sign_identical": true
+    },
+    "Commander": {
+      "max_dT": 0.4078369140625,
+      "rms_dT": 0.07337862998247147,
+      "n_changed": 9,
+      "match_exact": 37,
+      "match_2dp": 37,
+      "sign_identical": true
+    }
+  },
+  "T_nt_rms_vs_exact": 3.272699094124644,
+  "T_nt_rms_vs_2dp": 3.301580960022791,
+  "sign_identical_all_maps": true,
+  "canonical": "exact ICRS→Galactic (a5_nodes)"
+}

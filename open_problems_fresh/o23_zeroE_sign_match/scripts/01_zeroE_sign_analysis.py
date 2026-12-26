@@ -66,10 +66,14 @@ print(f"   [{table[1,0]}, {table[1,1]}]]")
 
 # === Fisher exact test ===
 odds_ratio, p_fisher = stats.fisher_exact(table)
+# ⚠️ 2026-12-26 更正: 此值係 scipy 預設 (two-sided)，舊版只印 "one-sided" 屬標籤誤植。
+#    單側 (H1: OR>1) 另以 alternative='greater' 顯式計算。
+_, p_fisher_one = stats.fisher_exact(table, alternative='greater')
 print(f"\n--- Fisher Exact Test ---")
 print(f"Odds ratio: {odds_ratio:.4f}")
-print(f"p-value (one-sided): {p_fisher:.4f}")
-print(f"Significant? {'YES' if p_fisher < 0.05 else 'NO'} (α=0.05)")
+print(f"p-value (two-sided, scipy 預設): {p_fisher:.4f}")
+print(f"p-value (one-sided greater): {p_fisher_one:.4f}")
+print(f"Significant? {'YES' if p_fisher < 0.05 else 'NO'} (α=0.05, two-sided)")
 
 # === 2. Bootstrap permutation test ===
 # Randomly sample 12 nodes from 60, measure match rate
@@ -173,16 +177,23 @@ print(f"β₁ (|T|, std): {beta[1]:.4f} [{ci_low[1]:.4f}, {ci_high[1]:.4f}]")
 print(f"β₂ (is_zeroE): {beta[2]:.4f} [{ci_low[2]:.4f}, {ci_high[2]:.4f}]")
 print(f"zeroE effect significant? {'YES' if np.sign(ci_low[2]) == np.sign(ci_high[2]) else 'NO'} (CI excludes 0)")
 
-# === 5. High-latitude 4 nodes ===
-high_lat_nodes = [0, 4, 7, 31]  # |b| > 60
+# === 5. High-latitude 4 ΔE=0 nodes ===
+# ⚠️ 2026-12-26 更正: 舊版用 {0,4,7,31}（誤標「|b|>60」，實查 b = −57.0/+37.2/+74.2/+76.5
+#    ⟹ 只有 2 個過 60°，且 4 個皆非 ΔE=0）。
+#    正典來源 = O3 `03_red_flag_galactic_plane.md` §建議修正 3：
+#    「改用高緯度 4 節點 (32, 25, 10, 22) 做零點證據」= ΔE=0 ∩ |b| ≥ 20°。
+high_lat_nodes = [10, 22, 25, 32]  # ΔE=0 ∩ |b|≥20° (O3 正典定義)
 high_lat_results = [r for r in results if r['idx'] in high_lat_nodes]
 hl_match = sum(1 for r in high_lat_results if r['matched'])
 hl_total = len(high_lat_results)
 hl_zeroE = sum(1 for r in high_lat_results if r['is_zeroE'])
+hl_p_binom = stats.binomtest(hl_match, hl_total, 0.5, alternative='greater').pvalue
 
-print(f"\n--- 高緯度 4 節點 ({high_lat_nodes}) ---")
+print(f"\n--- 高緯度 4 ΔE=0 節點 ({high_lat_nodes}) ---")
+print(f"定義: ΔE=0 ∩ |b|≥20° (O3 `03_red_flag_galactic_plane.md` §建議修正 3)")
 print(f"匹配: {hl_match}/{hl_total} = {hl_match/hl_total*100:.1f}%")
-print(f"ΔE=0 節點數: {hl_zeroE}")
+print(f"ΔE=0 節點數: {hl_zeroE}/{hl_total} (全部屬 ΔE=0 組 ⟹ 非獨立檢驗)")
+print(f"binomial p (vs 50%, one-sided): {hl_p_binom:.4f}")
 
 # === 6. Detailed listing ===
 print(f"\n--- ΔE=0 節點詳情 ---")
@@ -210,18 +221,26 @@ output = {
     'zeroE_total': int(zeroE_total),
     'nonE_match': int(nonE_match),
     'nonE_total': int(nonE_total),
-    'fisher_p': float(p_fisher),
+    'fisher_p_two_sided': float(p_fisher),
+    'fisher_p_one_sided_greater': float(p_fisher_one),
     'fisher_odds_ratio': float(odds_ratio),
+    'fisher_p': float(p_fisher),  # 舊鍵保留 (向下兼容; 值 = two-sided)
     'bootstrap_p_ge75': float(p_bootstrap),
     'hypergeometric_p_ge9': float(p_hyper),
+    'logistic_beta_absT': float(beta[1]),
+    'logistic_ci_absT': [float(ci_low[1]), float(ci_high[1])],
     'logistic_beta_zeroE': float(beta[2]),
     'logistic_ci_zeroE': [float(ci_low[2]), float(ci_high[2])],
     'high_lat_match': int(hl_match),
     'high_lat_total': int(hl_total),
+    'high_lat_nodes': [int(x) for x in high_lat_nodes],
+    'high_lat_zeroE_count': int(hl_zeroE),
+    'high_lat_binom_p': float(hl_p_binom),
+    'high_lat_definition': 'DeltaE=0 AND |b|>=20deg (O3 03_red_flag SS3 canon)',
     'significant': bool(p_fisher < 0.05)
 }
 
-with open('results/zeroE_sign_analysis.json', 'w') as f:
+with open('data/zeroE_sign_analysis.json', 'w') as f:
     json.dump(output, f, indent=2)
 
-print(f"\nResults saved to results/zeroE_sign_analysis.json")
+print(f"\nResults saved to data/zeroE_sign_analysis.json")

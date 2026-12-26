@@ -1,0 +1,110 @@
+==================================================================
+O23 獨立驗證: 從原始數據重新計算
+==================================================================
+
+--- 1. 原始數據驗證 ---
+  Total nodes loaded: 60
+  ✅ 60 nodes loaded correctly
+  ΔE=0 nodes: 12/12
+  ✅ All 12 ΔE=0 nodes verified in data
+
+--- 2. 匹配計數驗證 ---
+  ΔE=0 matched: 9/12 = 75.0%
+  Non-ΔE=0 matched: 28/48 = 58.3%
+  Overall matched: 37/60 = 61.7%
+  ✅ All match counts verified (9/12, 28/48, 37/60)
+
+--- 3. Fisher Exact Test 驗證 ---
+  Contingency table: [[9,3],[28,20]]
+  Odds ratio: 2.1429
+  p-value: 0.3404
+  scipy fisher_exact p (two-sided): 0.3404
+  Manual one-sided (P(X≥9)): 0.2358
+  ✅ Fisher p=0.3404 (two-sided) matches scipy output
+
+--- 4. Binomial Test 驗證 ---
+  Overall 37/60 vs 50%: p=0.0925
+  ✅ Binomial p=0.0925 verified
+
+--- 5. Spearman ρ 驗證 ---
+  ρ = 0.2406, p = 0.0641
+  ✅ Spearman ρ=0.2406, p=0.0641 verified
+
+--- 6. Cold/Hot t-test 驗證 ---
+  Cold: 30 nodes, mean=-12.41, std=44.99
+  Hot: 30 nodes, mean=9.91, std=43.86
+  t = -1.9126, p = 0.0607
+  ✅ t-test verified
+
+--- 7. BFS Parity Coloring 驗證 ---
+  BFS coloring pattern:
+    BFS=0:  1 nodes, cold%=100% (expected 100%) ✅
+    BFS=1:  4 nodes, cold%=0% (expected 0%) ✅
+    BFS=2:  8 nodes, cold%=100% (expected 100%) ✅
+    BFS=3: 11 nodes, cold%=0% (expected 0%) ✅
+    BFS=4: 12 nodes, cold%=100% (expected 100%) ✅
+    BFS=5: 11 nodes, cold%=0% (expected 0%) ✅
+    BFS=6:  8 nodes, cold%=100% (expected 100%) ✅
+    BFS=7:  4 nodes, cold%=0% (expected 0%) ✅
+    BFS=8:  1 nodes, cold%=100% (expected 100%) ✅
+  ✅ BFS parity coloring 100% verified
+
+--- 8. 高緯度 4 ΔE=0 節點驗證 ---
+  High-lat ΔE=0 nodes: [(10, 0, -11.6796, 60.42), (22, 1, -23.6316, -30.0), (25, 0, 10.3534, -62.66), (32, 1, -4.1348, 34.16)]
+  Match: 3/4 = 75%
+  ΔE=0 count: 4/4
+  ✅ High-lat 4 verified (3/4 match, 4/4 皆屬 ΔE=0 ⟹ 非獨立檢驗)
+
+--- 9. Cold/Hot Node Counts 驗證 ---
+  Cold nodes: 30, Hot nodes: 30
+  ✅ 30/30 split verified
+
+--- 10. ΔE=0 節點詳情驗證 ---
+  Idx    Color    T_uK       Match?   BFS   
+  10     熱        -11.680    ❌        5     
+  12     熱        10.796     ✅        3     
+  19     熱        7.602      ✅        3     
+  22     冷        -23.632    ✅        4     
+  23     熱        31.123     ✅        5     
+  25     熱        10.353     ✅        3     
+  28     冷        33.114     ❌        4     
+  32     冷        -4.135     ✅        4     
+  37     冷        -6.997     ✅        4     
+  40     熱        58.003     ✅        3     
+  45     熱        1.572      ✅        5     
+  46     熱        -29.535    ❌        5     
+
+  ΔE=0 mismatches: [10, 28, 46]
+  ✅ ΔE=0 mismatches verified (indices 10, 28, 46)
+
+--- 11. Power Analysis 驗證 ---
+  Sample size needed per group: ~124
+  Total nodes needed: ~248
+  ✅ Power analysis verified (~124 per group)
+
+--- 12. Cross-map JSON 結果驗證 ---
+  ✅ Cross-map JSON values verified
+
+--- 13. zeroE JSON 結果驗證 ---
+  ✅ zeroE JSON values verified
+
+==================================================================
+VERIFICATION SUMMARY
+==================================================================
+  ✅ Raw data (60 nodes, 12 ΔE=0)
+  ✅ Match counts (9/12, 28/48, 37/60)
+  ✅ Fisher exact (p=0.34)
+  ✅ Binomial test (p=0.09)
+  ✅ Spearman ρ (ρ=0.24, p=0.06)
+  ✅ Cold/Hot t-test (p=0.06)
+  ✅ BFS parity coloring (100% pattern)
+  ✅ High-lat 4 ΔE=0 (3/4 match, 4/4 subset)
+  ✅ Cold/Hot split (30/30)
+  ✅ ΔE=0 mismatches (10, 28, 46)
+  ✅ Power analysis (~124/group)
+  ✅ Cross-map JSON values
+  ✅ zeroE JSON values
+
+==================================================================
+🎉 ALL 13 CHECKS PASSED — 所有數字正確無誤!
+==================================================================

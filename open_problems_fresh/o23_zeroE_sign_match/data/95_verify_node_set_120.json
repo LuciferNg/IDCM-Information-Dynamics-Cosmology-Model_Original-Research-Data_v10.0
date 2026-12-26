@@ -1,0 +1,45 @@
+{
+  "verdict": "SA4 = structurally impossible (120-set exists but carries no BFS hop parity)",
+  "u1_satisfied": false,
+  "u2_satisfied": true,
+  "node_files": {
+    "a5_nodes.txt": {
+      "path": "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/cmb_cold_spot/data/a5_nodes.txt",
+      "n_rows": 60,
+      "n_cols": 2
+    },
+    "a5_nodes_rid.txt": {
+      "path": "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/cmb_cold_spot/data/a5_nodes_rid.txt",
+      "n_rows": 60,
+      "n_cols": 2
+    },
+    "a5_nodes_true.txt": {
+      "path": "/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/cmb_cold_spot/data/a5_nodes_true.txt",
+      "n_rows": 60,
+      "n_cols": 2
+    }
+  },
+  "files_with_ge_120": [],
+  "hop": {
+    "n": 60,
+    "min": 0,
+    "max": 8,
+    "integer": true,
+    "distribution": {
+      "0": 1,
+      "1": 4,
+      "2": 8,
+      "3": 11,
+      "4": 12,
+      "5": 11,
+      "6": 8,
+      "7": 4,
+      "8": 1
+    }
+  },
+  "parity_identity_ok": 60,
+  "upstream_O95_quote": "# 95 — 讀節點 vs 讀邊線\n\n節點 60, 中點 120；節點↔中點最近角距 13.05°（> 相關長度 2.67°）\n\n① 邊兩端平均 vs 中點值  r = +0.087\n② 節點 S7 = +12.48 μK, z = +1.86σ\n   中點環統計 = +4.19 μK, z = +0.85σ\n③ null 下兩者相關 r = -0.005\n",
+  "upstream_file_exists": true,
+  "upshot": "n_eff upper bound locked at n=60; ρ power ≤ 0.5692",
+  "note": "120 點集 = 邊中點環（O95：節點↔中點最近角距 13.05° > 相關長度 2.67°），中點 hop = k+0.5 ⟹ parity 未定義 ⟹ 不可作 parity 着色檢定"
+}

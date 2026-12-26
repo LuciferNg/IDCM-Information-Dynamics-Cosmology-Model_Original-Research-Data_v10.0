@@ -1,0 +1,19 @@
+==================================================================
+NILC vs SMICA: 差異節點分析
+==================================================================
+
+SMICA: 37/60
+NILC:  38/60
+差異節點數: 1
+
+  Node 48 (color=冷):
+    SMICA:      +1.306 μK → 熱 (match=❌)
+    NILC:       -0.443 μK → 冷 (match=✅)
+    Commander:   +0.800 μK → 熱
+
+NILC 額外匹配 (SMICA miss, NILC hit): [48]
+SMICA 額外匹配 (NILC miss, SMICA hit): []
+
+NILC 匹配率 63.3% = 38/60, 比 SMICA 61.7% = 37/60 多 1 個匹配
+差異來自 1 個節點 sign flip 令 NILC match 而 SMICA 唔 match
+✅ 完全合理 — 1/60 節點 sign flip 係正常 cross-map 差異

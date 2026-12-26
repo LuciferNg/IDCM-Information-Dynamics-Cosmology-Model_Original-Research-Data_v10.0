@@ -1,0 +1,52 @@
+==========================================================================
+O23 96_verify_coord_rounding — 座標捨入效應溯源（C6）
+==========================================================================
+
+① 座標差（精確 vs 2dp）
+  max|Δl| = 0.004969° = 0.2981 arcmin
+  max|Δb| = 0.004986° = 0.2992 arcmin
+  n(任一 >1e−6) = 60/60
+
+② pixel 一致性（nside=2048，resol=1.7177 arcmin）
+  pixel 不同之節點 = 9/60
+    idx= 4  pix_exact=  9952481  pix_2dp=  9944288  相距 8193
+    idx= 6  pix_exact= 12615570  pix_2dp= 12623762  相距 8192
+    idx=16  pix_exact= 27771836  pix_2dp= 27763644  相距 8192
+    idx=25  pix_exact= 47521660  pix_2dp= 47516917  相距 4743
+    idx=38  pix_exact= 15297525  pix_2dp= 15305716  相距 8191
+    idx=44  pix_exact= 18962774  pix_2dp= 18954582  相距 8192
+    idx=45  pix_exact= 28848058  pix_2dp= 28856250  相距 8192
+    idx=47  pix_exact= 28928989  pix_2dp= 28920797  相距 8192
+    idx=53  pix_exact= 39300198  pix_2dp= 39292005  相距 8193
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o23_zeroE_sign_match/scripts/96_verify_coord_rounding.py:78: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  m = hp.read_map(f'{SMOOTH}/{fn}', verbose=False)
+
+③ SMICA — T 差與符號敏感度
+  max|ΔT| = 0.438797 μK   RMS = 0.075242 μK
+  n(|ΔT|>0) = 9/60
+  符號匹配：精確 37/60   2dp 37/60   相同? True
+  std(|T|) 全 60 = 32.0504 μK ⟹ max|ΔT| 相對幅度 = 1.3691%
+
+③ NILC — T 差與符號敏感度
+  max|ΔT| = 0.435509 μK   RMS = 0.074253 μK
+  n(|ΔT|>0) = 9/60
+  符號匹配：精確 38/60   2dp 38/60   相同? True
+  std(|T|) 全 60 = 31.6947 μK ⟹ max|ΔT| 相對幅度 = 1.3741%
+
+③ Commander — T 差與符號敏感度
+  max|ΔT| = 0.407837 μK   RMS = 0.073379 μK
+  n(|ΔT|>0) = 9/60
+  符號匹配：精確 37/60   2dp 37/60   相同? True
+  std(|T|) 全 60 = 32.4590 μK ⟹ max|ΔT| 相對幅度 = 1.2565%
+
+④ node_temps 之 T 欄溯源（★ 必須用 SMICA 之 T，非迴圈末之 Commander）
+  RMS(T_nt − T_SMICA_exact) = 0.000027992 μK
+  RMS(T_nt − T_SMICA_2dp)   = 0.075240591 μK
+  逐點 max|T_nt − T_SMICA_exact| = 0.000048889 μK
+  ⟹ T 欄用**精確座標**抽出（差 ~1e−5 級 = JSON 儲存精度），精確座標為 canonical
+
+⑤ 判詞
+  C6 成立？ 捨入效應存在（9/60 換 pixel）但三圖符號匹配皆不變 = True
+  ⟹ C6 = 「已溯源之無害 artifact」，非 extraction bug
+
+  → /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o23_zeroE_sign_match/data/96_verify_coord_rounding.json

@@ -19,7 +19,7 @@ import os, json
 BASE = '/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh'
 NODES_FILE = f'{BASE}/cmb_cold_spot/data/a5_nodes.txt'
 SMOOTH_CACHE = f'{BASE}/o5_catalog_compare/data/smooth_cache'
-OUTDIR = f'{BASE}/o23_zeroE_sign_match/results'
+OUTDIR = f'{BASE}/o23_zeroE_sign_match/data'
 
 os.makedirs(OUTDIR, exist_ok=True)
 

@@ -1,0 +1,33 @@
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o23_zeroE_sign_match/scripts/_probe_coords2.py:31: HealpyDeprecationWarning: "verbose" was deprecated in version 1.15.0 and will be removed in a future version. 
+  m = hp.read_map(f'{SMOOTH}/smica2_smooth4.17.fits', verbose=False)
+=== nside 2048 pixel 一致性 ===
+  pixel 不同之節點數: 9/60
+  受影響節點: [4, 6, 16, 25, 38, 44, 45, 47, 53]
+    idx= 4  pix_calc=  9952481  pix_orig=  9944288
+    idx= 6  pix_calc= 12615570  pix_orig= 12623762
+    idx=16  pix_calc= 27771836  pix_orig= 27763644
+    idx=25  pix_calc= 47521660  pix_orig= 47516917
+    idx=38  pix_calc= 15297525  pix_orig= 15305716
+    idx=44  pix_calc= 18962774  pix_orig= 18954582
+    idx=45  pix_calc= 28848058  pix_orig= 28856250
+    idx=47  pix_calc= 28928989  pix_orig= 28920797
+    idx=53  pix_calc= 39300198  pix_orig= 39292005
+  pixel size @nside2048 = 1.7177 arcmin
+  最大座標偏移 = 0.2981 arcmin (l), 0.2992 arcmin (b)
+
+=== SMICA T 差（calc vs orig 座標）===
+  max|ΔT| = 0.438797 μK
+  RMS     = 0.075242 μK
+  n(|ΔT|>0) = 9/60
+  T range   = [-134.1893, 111.9971] μK
+
+=== 符號匹配（color 判準）===
+  calc 座標: 37/60 匹配
+  orig 座標: 37/60 匹配
+  兩者相同? True   不同之節點: []
+
+=== node_temps 內 T 欄 vs 重算 ===
+  max|T_nt - T_calc| = 0.000049 μK
+  max|T_nt - T_orig| = 0.438803 μK
+  RMS(T_nt - T_calc) = 0.000028 μK
+  RMS(T_nt - T_orig) = 0.075241 μK

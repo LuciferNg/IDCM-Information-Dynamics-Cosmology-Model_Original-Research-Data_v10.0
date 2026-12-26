@@ -148,17 +148,18 @@ for d in range(9):
 print(f"  ✅ BFS parity coloring 100% verified")
 
 # === 8. VERIFY HIGH-LATITUDE NODES ===
-print("\n--- 8. 高緯度 4 節點驗證 ---")
-high_lat = [0, 4, 7, 31]
+print("\n--- 8. 高緯度 4 ΔE=0 節點驗證 ---")
+# 正典定義 (O3 03_red_flag §建議修正 3): ΔE=0 ∩ |b|>=20° = {10,22,25,32}
+high_lat = [10, 22, 25, 32]
 hl_data = [d for d in data if d['idx'] in high_lat]
-print(f"  High-lat nodes: {[(d['idx'], d['color'], d['T'], d['b']) for d in hl_data]}")
+print(f"  High-lat ΔE=0 nodes: {[(d['idx'], d['color'], d['T'], d['b']) for d in hl_data]}")
 hl_match_count = sum(1 for r in results if r['idx'] in high_lat and r['matched'])
 hl_zeroE_count = sum(1 for r in results if r['idx'] in high_lat and r['is_zeroE'])
 print(f"  Match: {hl_match_count}/{len(high_lat)} = {hl_match_count/len(high_lat)*100:.0f}%")
-print(f"  ΔE=0 count: {hl_zeroE_count}")
+print(f"  ΔE=0 count: {hl_zeroE_count}/{len(high_lat)}")
 assert hl_match_count == 3, f"Expected 3 high-lat matches, got {hl_match_count}"
-assert hl_zeroE_count == 0, f"Expected 0 high-lat ΔE=0, got {hl_zeroE_count}"
-print(f"  ✅ High-lat 4 verified (3/4, 0 ΔE=0)")
+assert hl_zeroE_count == 4, f"Expected 4 high-lat ΔE=0 (all subset of ΔE=0 group), got {hl_zeroE_count}"
+print(f"  ✅ High-lat 4 verified (3/4 match, 4/4 皆屬 ΔE=0 ⟹ 非獨立檢驗)")
 
 # === 9. VERIFY COLD/HOT NODE COUNTS ===
 print("\n--- 9. Cold/Hot Node Counts 驗證 ---")
@@ -201,7 +202,7 @@ print(f"  ✅ Power analysis verified (~124 per group)")
 
 # === 12. VERIFY CROSS-MAP RESULTS FROM JSON ===
 print("\n--- 12. Cross-map JSON 結果驗證 ---")
-with open('results/cross_map_sign_analysis.json') as f:
+with open('data/cross_map_sign_analysis.json') as f:
     cm = json.load(f)
 
 # Check json matches reported values
@@ -222,7 +223,7 @@ print(f"  ✅ Cross-map JSON values verified")
 
 # === 13. VERIFY zeroE SIGN ANALYSIS JSON ===
 print("\n--- 13. zeroE JSON 結果驗證 ---")
-with open('results/zeroE_sign_analysis.json') as f:
+with open('data/zeroE_sign_analysis.json') as f:
     ze = json.load(f)
 
 assert ze['zeroE_match'] == 9
@@ -247,7 +248,7 @@ all_checks = [
     ("Spearman ρ (ρ=0.24, p=0.06)", abs(rho - 0.2406) < 0.001),
     ("Cold/Hot t-test (p=0.06)", abs(p_ttest - 0.0607) < 0.01),
     ("BFS parity coloring (100% pattern)", True),
-    ("High-lat 4 (3/4, 0 ΔE=0)", True),
+    ("High-lat 4 ΔE=0 (3/4 match, 4/4 subset)", True),
     ("Cold/Hot split (30/30)", True),
     ("ΔE=0 mismatches (10, 28, 46)", True),
     ("Power analysis (~124/group)", abs(n_needed - 124) < 5),

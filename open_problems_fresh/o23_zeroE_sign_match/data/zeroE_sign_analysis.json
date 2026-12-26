@@ -1,0 +1,34 @@
+{
+  "zeroE_match": 9,
+  "zeroE_total": 12,
+  "nonE_match": 28,
+  "nonE_total": 48,
+  "fisher_p_two_sided": 0.3404219881195024,
+  "fisher_p_one_sided_greater": 0.23579629993041207,
+  "fisher_odds_ratio": 2.142857142857143,
+  "fisher_p": 0.3404219881195024,
+  "bootstrap_p_ge75": 0.23575,
+  "hypergeometric_p_ge9": 0.235796299930412,
+  "logistic_beta_absT": 0.3228431706588562,
+  "logistic_ci_absT": [
+    -0.24965736592701263,
+    1.1154115424187347
+  ],
+  "logistic_beta_zeroE": 0.9279573207253567,
+  "logistic_ci_zeroE": [
+    -0.5059514010832092,
+    34.740974220718385
+  ],
+  "high_lat_match": 3,
+  "high_lat_total": 4,
+  "high_lat_nodes": [
+    10,
+    22,
+    25,
+    32
+  ],
+  "high_lat_zeroE_count": 4,
+  "high_lat_binom_p": 0.3125,
+  "high_lat_definition": "DeltaE=0 AND |b|>=20deg (O3 03_red_flag SS3 canon)",
+  "significant": false
+}

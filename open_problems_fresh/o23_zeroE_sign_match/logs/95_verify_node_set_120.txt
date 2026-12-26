@@ -1,0 +1,44 @@
+==========================================================================
+O23 95_verify_node_set_120 — 殘留 SA4 取證
+==========================================================================
+
+① 正典目錄下之節點座標檔（尋找 120 點集）
+  a5_nodes.txt           rows=  60 cols=2
+  a5_nodes_rid.txt       rows=  60 cols=2
+  a5_nodes_true.txt      rows=  60 cols=2
+  nodes_vs_edges.txt: 讀取失敗 could not convert string '節點' to float64 at row 0, column 1.
+  ⟹ 存在 rows ≥ 120 之節點座標檔：無
+
+② hop 整數性（parity 良定義之前提）
+  n = 60  hop 範圍 [0, 8]
+  全為整數？ True
+  分佈：{0: 1, 1: 4, 2: 8, 3: 11, 4: 12, 5: 11, 6: 8, 7: 4, 8: 1}
+  Σ = 60（= 60 ⟹ 每點恰好一個整數 hop）
+
+③ parity 身份核（color == 1 − hop%2）
+  符合 60/60
+
+④ 上游 O95 `nodes_vs_edges.txt`（唯讀引用，非本 O 推導）
+  | # 95 — 讀節點 vs 讀邊線
+  | 
+  | 節點 60, 中點 120；節點↔中點最近角距 13.05°（> 相關長度 2.67°）
+  | 
+  | ① 邊兩端平均 vs 中點值  r = +0.087
+  | ② 節點 S7 = +12.48 μK, z = +1.86σ
+  |    中點環統計 = +4.19 μK, z = +0.85σ
+  | ③ null 下兩者相關 r = -0.005
+  檔案存在：True
+
+⑤ R-SA4 判詞
+  存在 ≥120 點之座標檔：False
+  該類檔案是否帶 hop 欄（parity 標籤）：False（只有 node_temps 帶 hop，且恰 60 點）
+  node_temps 之 hop 為整數且點數 = 60 ⟹ parity 只定義於此 60 點
+
+  ⟹ 判準 U2 觸發：120 點集**無 parity 標籤**（中點落喺 hop k ↔ k+1 之邊上，hop = k+0.5 ⟹ parity 未定義）
+  ⟹ **SA4 結構不可能**，🔴 閉合；功效上限鎖死於 n = 60（ρ 功效 ≤ 0.5692）
+
+⑥ 附：若 n=120 曾可達之功效（現已證不可達，僅供對照）
+  n=60: ρ[iid]=0.4559 (sd 0.130123)  ρ[rot]=0.5692 (sd 0.112729)  REACHABLE（正典）
+  n=120: ρ[iid]=0.7473 (sd 0.091624)  ρ[rot]=0.8572 (sd 0.079459)  **UNREACHABLE（本支證明）**
+
+  → /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o23_zeroE_sign_match/data/95_verify_node_set_120.json

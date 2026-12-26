@@ -1,17 +1,20 @@
 # O23 — ΔE=0 節點符號匹配率
 
-## 狀態: 🟢 已閉合
+## 狀態: 🟢 已閉合（殘留第二輪攻堅後）
 
 ## 結論
-ΔE=0 節點符號匹配率 75% vs 非 ΔE=0 58% 無統計顯著差異 (Fisher p=0.34)，差異係隨機波動 + 低 |T| 集中假象。Coloring 係 BFS parity 完美 bipartite 2-coloring（圖論性質），唔係 temperature prediction；弱信號 ρ~0.24 (p~0.06) 反映 CMB 大尺度微弱 spatial correlation，非地圖 artifact。
+ΔE=0 符號匹配率 75% vs 非 ΔE=0 58% 無統計顯著差異（Fisher two-sided p=0.340，one-sided 0.236）。三地圖一致 75.0% ⟹ 非地圖 artifact。著色 = BFS parity 係**上游 O3 §5** 已閉合結果（本 O 只重算 60/60），故「匹配率」測嘅係圖論標籤與溫度之巧合程度，**唔係** IDCM 溫度預言能力。弱信號（ρ=0.2406）經三重置換虛無 ＋ max-z FWER 校正後為 **0.0918／0.0537／0.1508（全部 > 0.05，但亦不可講「完全無信號」）**；留一法證非單點 artifact；「永久 underpowered」已撤回（統計量選擇 artifact）。
 
 ## 關鍵公式
-- Fisher exact: 列聯表 [[9,3],[28,20]], OR = (9×20)/(3×28) = 2.14, p = 0.34 (two-sided) ❌
-- Bootstrap: P(匹配率 ≥75% | 隨機抽 12) = 0.24 ❌
-- Logistic: z = β₀ + β₁|T|_std + β₂·zeroE, β₂ = 0.93 [-0.51, 34.7] ❌
-- Spearman: ρ = 0.241 (p = 0.064) ❌
-- Power: detect 75% vs 58% 需 ~248 節點 (得 60, underpowered)
-- BFS parity: even→cold, odd→hot, 100% 交替 ✅
+- Fisher exact: [[9,3],[28,20]], OR = 180/84 = 2.142857, p_two = 0.340422, p_one = 0.235796 ❌
+- Bootstrap 置換: P(rate ≥ 0.75) = 0.235750（mean 0.6168 ± 0.1265）❌
+- Logistic: β₂ = 0.9280 [−0.5060, 34.7410] ❌；Spearman ρ = 0.240596（p = 0.064062）；Welch t = −1.912597（p = 0.060745）
+- FWER（4 統計量 max-z）: i.i.d. 0.091799 ｜ 旋轉 SO(3) 0.053695 ｜ 經度-only 0.150785 ❌
+- 功效 @ n=60: Fisher 2×2 **0.1075**｜ρ 0.4559–0.5692｜Welch 0.4686（二分化損失 77.1%）
+- 留一法: |Δρ| 中位 0.014234 < 0.02；LOO Fisher 顯著 **0/60**（三圖）✅ 非單點
+- n_eff（旋轉虛無）= 1/sd² + 1 = 79.6917 @ n=60 ⟹ A₅ 剛性 **1.328×** 信息增益
+- BFS parity: color = 1 − (hop mod 2)，60/60；高緯 4 ΔE=0 = {10,22,25,32}, 3/4（binom p=0.3125）
+- 否證: 後驗「低 |T| 易 match」AUC = 0.540541 > 0.5（方向相反，p = 0.70）🔴
 
 ## 依賴
-O3 → O23
+O3 → O23（上游 `03_red_flag_galactic_plane.md` 定高緯 4 節點正典；`02_results.md` §5 定 parity）｜ 下游：無 ｜ 已發還：XM3 → O21（QA6）｜ 殘留：SA5（n_eff 一般式）🟡 開放 ｜ SA4 🔴 閉合（120 點集＝邊中點環，無 parity 標籤 ⟹ 功效鎖死 n=60、ρ ≤ 0.5692）
