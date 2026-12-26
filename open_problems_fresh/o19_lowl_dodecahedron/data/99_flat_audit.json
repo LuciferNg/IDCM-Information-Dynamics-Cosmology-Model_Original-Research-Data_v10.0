@@ -1,0 +1,141 @@
+{
+  "total": 27,
+  "passed": 27,
+  "checks": [
+    {
+      "name": "A1 期望文檔全部存在",
+      "pass": true,
+      "detail": "all present"
+    },
+    {
+      "name": "A2 scripts 集合 == 期望",
+      "pass": true,
+      "detail": "n=11"
+    },
+    {
+      "name": "F2 編號連續 01..10",
+      "pass": true,
+      "detail": "nums=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+    },
+    {
+      "name": "F1 推導文檔集合齊",
+      "pass": true,
+      "detail": "n_expected=7"
+    },
+    {
+      "name": "F3 文檔引用腳本全部存在（斷鏈 0）",
+      "pass": true,
+      "detail": "0 broken"
+    },
+    {
+      "name": "F4 每支生產支被至少一份推導文檔引用（孤兒 0）",
+      "pass": true,
+      "detail": "0 orphan"
+    },
+    {
+      "name": "F5 全部文檔列於 README 索引",
+      "pass": true,
+      "detail": "all indexed"
+    },
+    {
+      "name": "F6 全部文檔列於 01_problem_record §索引",
+      "pass": true,
+      "detail": "all indexed"
+    },
+    {
+      "name": "F7 每份推導文檔有檔案索引段",
+      "pass": true,
+      "detail": "all present"
+    },
+    {
+      "name": "C1 每份 data 被至少一份文檔具名引用（孤兒 0）",
+      "pass": true,
+      "detail": "0 orphan (n=13)"
+    },
+    {
+      "name": "C2 文檔引用 data 全部存在（斷鏈 0）",
+      "pass": true,
+      "detail": "0 broken"
+    },
+    {
+      "name": "C3 data/ 無 .py 檔",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "name": "D1 δ = a/2π",
+      "pass": true,
+      "detail": "4.152559"
+    },
+    {
+      "name": "D2 球面三角形內角",
+      "pass": true,
+      "detail": "61.7607"
+    },
+    {
+      "name": "D3 球面超額 = 3A−180",
+      "pass": true,
+      "detail": "5.2820"
+    },
+    {
+      "name": "D4 60° = 180/3（平面）",
+      "pass": true,
+      "detail": "60.0"
+    },
+    {
+      "name": "D5 60°/63.4349 比",
+      "pass": true,
+      "detail": "0.945852"
+    },
+    {
+      "name": "D6 ℓ(r_node) = 180/δ",
+      "pass": true,
+      "detail": "43.3468"
+    },
+    {
+      "name": "D7 44+16 = 60",
+      "pass": true,
+      "detail": "60"
+    },
+    {
+      "name": "D8 20+30+12 = 62",
+      "pass": true,
+      "detail": "62"
+    },
+    {
+      "name": "D9 Euler 60−120+62",
+      "pass": true,
+      "detail": "2"
+    },
+    {
+      "name": "D10 阻挫 20Δ+12⬠",
+      "pass": true,
+      "detail": "32"
+    },
+    {
+      "name": "D11 ℓ₀=4 下 w(44) ≈ 0（循環性）",
+      "pass": true,
+      "detail": "w(44)=1.343e-27"
+    },
+    {
+      "name": "D12 理論 ℓ₀ ≈ 13.8 ≠ 4（ℓ₀ 屬擬合）",
+      "pass": true,
+      "detail": "ℓ₀_theory=13.80 vs used 4"
+    },
+    {
+      "name": "D13 判據飽和項 ≥3（χ² 上限效應）",
+      "pass": true,
+      "detail": "4/9 項 |dev|>0.9"
+    },
+    {
+      "name": "D14 Planck σ 加權 χ²/dof ≈ 23.4",
+      "pass": true,
+      "detail": "χ²/dof=23.39"
+    },
+    {
+      "name": "E1 全鏈重跑 stdout byte-identical",
+      "pass": true,
+      "detail": "identical"
+    }
+  ]
+}

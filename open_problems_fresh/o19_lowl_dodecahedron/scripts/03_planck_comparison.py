@@ -270,7 +270,8 @@ print("\n" + "=" * 65)
 print("冷斑-低ℓ連接: 統一框架")
 print("=" * 65)
 
-# The cold spot is at ℓ≈44 scale (2N_d)
+# The cold spot is at ℓ≈44 scale
+# ⚠ 標籤更正（2026-12-26 審計）：ℓ=44 = N_d（O95 已證 N_d=44、88=2N_d）；舊標籤「2N_d」係誤植。
 # The low-ℓ anomaly is at ℓ≈2-5 scale
 # The A₅ lattice provides the connection
 

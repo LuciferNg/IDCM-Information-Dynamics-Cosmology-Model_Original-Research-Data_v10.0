@@ -42,3 +42,36 @@ IDCM: 60 節點網絡 = 拓撲結構 → 可能解釋
 2. 60° 異常同 dodecahedron 63.435° 有 5% 差 — 要解釋
 3. 點場 C_ℓ 同溫度場 C_ℓ 唔同 — 要清楚做邊個
 4. 對齊異常有爭議 (look-elsewhere effect)
+
+---
+
+## ✓ 審計節處理狀況（2026-12-26 append；原文上述內容不動）
+
+**本輪 audit-verify 結論：O19 由 🟢 降為 🟡 partial。** 裁定全文見
+`open_problems_fresh/o19_lowl_dodecahedron/10_audit_verify_20261226.md`。
+
+### 幽靈 handoff 檢查（本檔）
+
+- 掃描關鍵詞 `[ ]`／移交／handoff／處置／待處理／待辦／TODO／未核對／未重驗 ⟹ **0 命中**。
+- 正向證據三件：① 本檔 mtime ≤ 本輪前最後寫入時間（無他人 append）；
+  ② 全文塊標題逐個對得上本記錄自身輪次，無 `## ★ …審計註記`／`### 處置（本節只記移交）` 型外來段；
+  ③ `register.py status --pid O19` incoming = 0，ledger 內 `target_pid == O19` 事件 0 條。
+- ⟹ **幽靈 handoff 0 條**（已核，非「掃過冇命中」）。
+
+### 本輪判詞變動（四項否證）
+
+1. **CL1** 羽化 ℓ₀ = 4 係掃描擬合參數（理論 180/(πδ) = 13.80，偏離 71%），非結構導出。
+2. **CL2** χ²/dof = 0.5079 之判據在 r→0 時單項飽和於 1（9 項中 4 項 |dev|>0.9）⟹ 非吻合證據。
+3. **CL3** C₄₄/C₂ ≈ 2.07e−30 係 ℓ₀=4 窗 w(44)=1.34e−27 強制 ⟹ 循環驗證，該讀法永久作廢。
+4. **CL4** Planck 宇宙方差加權 χ²/dof = **23.39**（ℓ5 −4.82σ／ℓ7 −5.90σ／ℓ9 −7.13σ／ℓ10 −8.16σ）
+   ⟹ 絕對 μK² 幅度未閉合。
+
+**標籤更正**：本主題舊文／舊 log 之「ℓ≈44 = 2N_d」係誤植 —— O95 已證 N_d=44、88=2N_d
+⟹ 正確為 **ℓ = 44 = N_d**（腳本已加 docstring 附註，stdout 不變）。
+
+### 下一輪入口
+
+- 殘留台帳：`10_audit_verify_20261226.md` §七（10 項：CL1–CL4／SO1／CS1–CS3／VN1／UP1）
+- 四件套：`problem_start.md`／`SESSION_START.md`（本檔）／`README.md`／`final_result.md`
+- 推導文檔：02／03／04／06／07／08／09（七段式，root 平排）
+- 重跑：`for s in scripts/*.py; do /usr/bin/python3 "$s"; done` 然後 `scripts/99_flat_audit.py --rerun`

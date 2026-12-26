@@ -517,7 +517,9 @@ print(f"冷斑對蹠點: 最近節點 {closest_antipode[0]} 距離 {closest_anti
 # This would mean low-ℓ anomalies and cold spot are DIFFERENT manifestations
 # of the same A₅ lattice structure
 
-# Cold spot angular scale: 4.17° (R8) → ℓ = 180/4.17 ≈ 43 ≈ 44 = 2N_d
+# Cold spot angular scale: 4.17° (R8) → ℓ = 180/4.17 ≈ 43 ≈ 44
+    # ⚠ 標籤更正（2026-12-26 審計）：ℓ=44 = **N_d**（O95 已證 N_d=44、88=2N_d）；
+#   下方 print 之「= 2N_d」係舊誤植，stdout 保留作歷史，以 O95 之 N_d 為正典。
 # Low-ℓ deficit: ℓ<10 → angular scale >18°
 # These are different scales of the same lattice!
 

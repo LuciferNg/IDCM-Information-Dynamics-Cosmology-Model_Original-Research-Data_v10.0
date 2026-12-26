@@ -389,6 +389,8 @@ print("=" * 60)
 # triangle faces projected onto the sphere.
 
 print(f"\n冷斑-低ℓ連接:")
+# ⚠ 標籤更正（2026-12-26 審計）：ℓ=44 = **N_d**（O95：N_d=44、88=2N_d）。
+#   下列 print 之「2N_d」係舊誤植；stdout 保留作歷史，正典標籤為 N_d。
 print(f"  - 冷斑 = 單個 A₅ 節點 (ℓ≈44 = 2N_d)")
 print(f"  - 60° 異常 = 三角形面角 (20個三角形)")
 print(f"  - 低ℓ功率低 = 60節點點場離散性")

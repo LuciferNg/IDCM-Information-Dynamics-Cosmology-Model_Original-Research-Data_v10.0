@@ -1,81 +1,76 @@
-# O19 — 低 ℓ 異常 (60° Dodecahedron 尺度)
+# O19 — 低 ℓ 異常 (60° 尺度, A₅ 節點網絡)
+
+## 狀態: 🟡 部分閉合（幾何拓撲層 🟢；C_ℓ 絕對幅度層 🔴）
+
+PID v10.0/O19 ｜ 建立 2026-08-16 ｜ 最後同步 2026-12-26
 
 ## 問題陳述
 
-Planck 低 ℓ CMB 有異常：
-- **大尺度功率偏低**：ℓ=2 四極功率只有 ΛCDM 預測嘅 ~14%
-- **四極/八極對齊**：ℓ=2 同 ℓ=3 喺同一方向 (Axis of Evil)
-- **60° 尺度異常**：CMB 低 ℓ 功率谷嘅特徵尺度
-- **冷斑**：ℓ≈44 尺度 (已閉合)
+Planck 低 ℓ CMB (ℓ<10) 異常：大尺度功率偏低、四極/八極對齊 (Axis of Evil)、
+約 60° 特徵尺度、冷斑 ℓ≈44（上游已閉合）。
+IDCM 假設：皆為 A₅ 60 節點網絡（V=60 / E=120 / F=62 / 4-regular，邊長 **26.09°**（a=26.0913°），
+斜二十面體 Rhombicosidodecahedron）之拓撲後果。
 
-IDCM 嘅 A₅ 節點網絡 (60 節點, 邊長 26.09°) 可能解釋呢啲異常。
+## 一頁摘要
 
-## 主要發現
+**已閉合（幾何／拓撲）**：60° = 20 個正三角形面之歐幾里得內角（精確 60.0000°，球面 61.7607°，
+超額 5.2820°）；與 dodecahedron 面-面距 **63.435°**（63.4349°）屬**兩個唔同幾何量**
+⟹ 所謂「5.4% 殘差」係範疇錯配。A₅ 圖 = Rhombicosidodecahedron，χ=2；30+30 著色，
+32 阻挫邊 (=20Δ+12⬠)。奇偶相消機制存在（even/odd = 6.33×，Voronoi raw C₂/C₃=0.282）。
+四極-八極對齊之 SO(3) 歐拉角 ≈ (γ=**144°**, α=**108°**, β=**120°**)（實算 145.03°/106.84°/122.74°）。
 
-### 🔬 發現 1: 60° 異常 = 三角形面角 (新發現!)
-- 60° 異常 **唔係** dodecahedron 面距 (63.435°)
-- 60° = Rhombicosidodecahedron **三角形面內角** (20 個三角形)
-- 球面三角形內角: 61.76° (球面超額 5.28°)
-- ⇨ 60° 異常係 A₅ 晶格三角形面嘅幾何印記
+**未閉合（C_ℓ 絕對幅度）**：羽化參數 ℓ₀=4 係**掃描擬合值**（理論 180/(πδ)=13.80，偏離 71%）；
+χ² 判據在 r→0 時飽和（9 項中 4 項 |dev|>0.9）；C₄₄/C₂≈0 係窗強制（w(44)=1.34e−27）⟹ 循環；
+Planck σ 加權 χ²/dof = **23.39**（ℓ5 −4.82σ、ℓ7 −5.90σ、ℓ9 −7.13σ、ℓ10 −8.16σ）。
 
-### 🔬 發現 2: A₅ 節點場 C_ℓ 交替奇偶模式 ✅
-- A₅ 節點場自然抑制 ℓ=2,3,5,7,9 (奇數低 ℓ)
-- 增強 ℓ=4,6,8,10 (偶數)
-- **測地線羽化閉合**: δ=a/2π=4.15°, ℓ₀=4 → χ²/dof=0.5079, C₂/C₃=0.570
+## 判詞對照
 
-### 🔬 發現 3: 四極-八極對齊 = 結構性投影 ✅
-- SO(3) 歐拉角 (γ,α,β) ≈ (144°, 108°, 120°)
-  - γ = 144° = 5-fold 對稱軸 (2×72°)
-  - α = 108° = 正五邊形內角
-  - β = 120° = 3-fold 對稱軸 (360°/3)
-- 偏差全部 < 3° → 四極-八極對齊係 A₅ 晶格結構性投影
+| 項 | 判 | 文檔 |
+|:--|:--|:--|
+| 圖拓撲（V/E/F/χ/著色/阻挫） | 🟢 | `02_derivation_a5_graph_topology.md` |
+| 60° = 三角形面內角 | 🟢 | `03_derivation_60deg_triangle_identity.md` |
+| 低 ℓ 譜**形態**（奇偶交替） | 🟢 | `04_derivation_cl_pointfield.md` |
+| 四極-八極對齊（144°/108°/120°，未做 MC null） | 🟡 | `06_derivation_so3_alignment.md` |
+| Voronoi 零參數連續場（C₂/C₃=0.57 級） | 🟢 機制 / 🔴 定量 | `07_derivation_voronoi_partition.md` |
+| 測地線羽化 C_ℓ 定量 | 🔴 三項否證 | `08_derivation_geodesic_feathering.md` |
+| 冷斑跨尺度同源 | 🟡 | `09_derivation_coldspot_crossscale.md` |
 
-### 🔬 發現 4: 冷斑同源 ✅
-- 冷斑 (ℓ=44) = 單個 A₅ 節點尺度 (a/2π = 4.15°)
-- 低 ℓ (ℓ=2-5) = 20 個三角形面集體效應
-- ⇨ **同一 A₅ 晶格嘅唔同尺度表現** ✅
+## 檔案索引（全路徑：`open_problems_fresh/o19_lowl_dodecahedron/`）
 
-## 狀態 (最終閉合)
+**四件套＋索引**：`problem_start.md`、`SESSION_START.md`、`README.md`（本文）、`final_result.md`、
+`01_problem_record.md`（append-only 時序＋§索引）、`05_handover.md`（交接）、
+`10_audit_verify_20261226.md`（本輪審計裁定）
 
-| 路徑 | 狀態 | 說明 |
-|:----|:----:|:-----|
-| 1. 60° vs 63.435° | ✅ 閉合 | 60° = 三角形面角, 5.4% 差已解釋 |
-| 2. 低 ℓ C_ℓ 預測 | ✅ 閉合 | 測地線羽化 δ=a/2π, ℓ₀=4, χ²/dof=0.51 |
-| 3. 四極/八極對齊 | ✅ 閉合 | SO(3)=(144°,108°,120°) 結構性投影 |
-| 4. 冷斑連結 | ✅ 閉合 | 同源確立 |
+**推導文檔（7 份）**：`02_derivation_a5_graph_topology.md`、
+`03_derivation_60deg_triangle_identity.md`、`04_derivation_cl_pointfield.md`、
+`06_derivation_so3_alignment.md`、`07_derivation_voronoi_partition.md`、
+`08_derivation_geodesic_feathering.md`、`09_derivation_coldspot_crossscale.md`
 
-## 檔案結構
+**腳本（11 支）**：`scripts/01_a5_node_analysis.py`、`scripts/02_deep_analysis.py`、
+`scripts/03_master_closure.py`、`scripts/03_planck_comparison.py`、
+`scripts/04_voronoi_closure.py`、`scripts/05_final_closure.py`、
+`scripts/06_feathering_closure.py`、`scripts/99_verify.py`（23/23）、
+`scripts/99_audit.py`（85 項）、`scripts/99_doc_audit.py`、`scripts/99_flat_audit.py`（F1–F7＋決定性）
 
-```
-o19_lowl_dodecahedron/
-├── SESSION_START.md          # Session 啟動文件
-├── 01_problem_record.md      # 問題記錄 (含推導時序索引)
-├── README.md                 # 本檔案
-├── 05_handover.md            # 交接文件
-├── final_result.md           # 最終結論 (RESULT_TEMPLATE 格式)
-├── scripts/
-│   ├── 01_a5_node_analysis.py    # 基礎分析 (路徑 1-4 初步)
-│   ├── 02_deep_analysis.py       # 深度分析 + Planck 對比
-│   ├── 03_master_closure.py      # Master 閉合管線 (O19-A/B)
-│   ├── 03_planck_comparison.py   # Planck 2018 低 ℓ 定量比較
-│   ├── 04_voronoi_closure.py     # Voronoi 連續分塊
-│   ├── 05_final_closure.py       # 最終定量閉合
-│   ├── 06_feathering_closure.py  # 測地線羽化 (最終閉合)
-│   ├── 99_verify.py              # 23/23 驗證
-│   ├── 99_audit.py               # 85 項全面審計
-│   └── 99_doc_audit.py           # 文檔內容獨立核對
-└── data/
-    ├── a5_nodes.txt              # 60 個 A₅ 節點 (RA, Dec)
-    ├── cl_feathered.json         # 最終 C_ℓ 譜
-    ├── map_feathered.npy         # 羽化溫度場地圖
-    ├── alm_matrix.npy            # a_ℓm 矩陣
-    ├── rotation_params.json      # SO(3) 旋轉參數
-    └── ...                       # 其他中間結果
+**數據（13 份）**：`data/a5_nodes.txt`、`data/results.json`、`data/deep_results.json`、
+`data/planck_comparison.json`、`data/rotation_params.json`、`data/alm_matrix.npy`、
+`data/cl_spectrum.json`、`data/voronoi_map.npy`、`data/cl_final_voronoi.json`、
+`data/cl_final.json`、`data/cl_feathered.json`、`data/map_feathered.npy`、
+`data/99_flat_audit.json`
+
+**Log**：`logs/<script>.txt`（每支一份）
+
+## 重跑指令
+
+```bash
+cd open_problems_fresh/o19_lowl_dodecahedron
+for s in scripts/*.py; do /usr/bin/python3 "$s" > "logs/$(basename $s .py).txt" 2>&1; echo "$s rc=$?"; done
+/usr/bin/python3 scripts/99_flat_audit.py --rerun
 ```
 
-## 引用
+## 依賴
 
-- Planck 2018: 1807.06209 (低 ℓ 異常)
-- Vielva 2004: astro-ph/0310273 (冷斑)
-- Luminet 2003: Nature (Poincaré dodecahedron)
-- IDCM 冷斑項目: `main_problems/p4_cmb_cold_spot/`
+上游：`p4_cmb_cold_spot`（冷斑位置＋`data/a5_nodes.txt`）／O95（N_d=44 唯一性, closed）
+下游：`p3_cmb_cl`（峰位）；**任何引用本記錄「χ²/dof=0.51 已閉合」之記錄須改述**（本輪已降級）
+
+★ 本 README 唔作狀態權威；狀態以 `final_result.md` 與 register 為準。

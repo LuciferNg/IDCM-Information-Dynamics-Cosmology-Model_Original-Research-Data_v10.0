@@ -141,3 +141,48 @@ data/
 
 - `main_problems/p4_cmb_cold_spot/` — 冷斑 A₅ 節點分析
 - `main_problems/p3_cmb_cl/` — CMB C_ℓ 峰位閉合
+
+---
+
+## §索引 — 文檔 ↔ 腳本 ↔ 判詞（2026-12-26 建立）
+
+★ **文檔編號按推導次序，`scripts/NN` 按寫作時序，兩者刻意唔綁死**；對照以本表為準。
+編號 05 由交接文件佔用，故推導文檔由 06 續 —— 屬命名事實，非缺號。
+
+| 文檔 | 對應腳本 | 判詞 |
+|:--|:--|:--|
+| `01_problem_record.md`（本檔，append-only 時序索引） | — | — |
+| `02_derivation_a5_graph_topology.md` | `scripts/01_a5_node_analysis.py` | 🟢 圖拓撲 |
+| `03_derivation_60deg_triangle_identity.md` | `scripts/01_a5_node_analysis.py`、`scripts/02_deep_analysis.py` | 🟢 60° 身份 |
+| `04_derivation_cl_pointfield.md` | `scripts/01_…`、`scripts/02_…`、`scripts/03_planck_comparison.py` | 🟢 形態／🟡 幅度 |
+| `05_handover.md`（交接文件，非推導） | — | — |
+| `06_derivation_so3_alignment.md` | `scripts/02_…`、`scripts/03_master_closure.py` | 🟡 |
+| `07_derivation_voronoi_partition.md` | `scripts/04_voronoi_closure.py`、`scripts/05_final_closure.py` | 🟢 機制／🔴 定量 |
+| `08_derivation_geodesic_feathering.md` | `scripts/06_feathering_closure.py` | 🔴（三項否證） |
+| `09_derivation_coldspot_crossscale.md` | `scripts/01_…`、`scripts/02_…` | 🟡 |
+| `10_audit_verify_20261226.md` | `scripts/99_verify.py`、`scripts/99_audit.py`、`scripts/99_doc_audit.py`、`scripts/99_flat_audit.py` | 審計裁定 |
+| `problem_start.md` | — | 問題入口（四件套） |
+| `SESSION_START.md` | — | 啟動文件（四件套） |
+| `README.md` | — | 索引（四件套） |
+| `final_result.md` | — | 結論（四件套） |
+
+## §審計更正（2026-12-26，append-only；原文不動）
+
+本節記錄 `10_audit_verify_20261226.md` 之四項否證。**上文本檔 §2「低 ℓ C_ℓ 定量閉合 ✅」已撤回**：
+
+1. **CL1** ℓ₀ = 4 係掃描擬合參數（理論值 180/(πδ) = 13.80，偏離 71.0%），非結構導出
+   ⟹ 該「閉合」實為單自由參數擬合，違反零參數要求。
+2. **CL2** χ²/dof = 0.5079 之判據在 r_ℓ→0 時單項飽和於 1；9 項中 4 項 |dev|>0.9
+   ⟹ 屬飽和產物，不構成吻合證據。
+3. **CL3** C₄₄/C₂ ≈ 2.07e−30 係 ℓ₀=4 窗 w(44)=1.34e−27 直接造成 ⟹ **循環驗證**；
+   「ℓ=44 自然截斷」之讀法永久作廢。
+4. **CL4** 以 Planck 宇宙方差誤差棒加權之正確統計為 **χ²/dof = 23.39**，
+   奇 ℓ 偏離 ℓ5 −4.82σ、ℓ7 −5.90σ、ℓ9 −7.13σ、ℓ10 −8.16σ
+   ⟹ 絕對 μK² 幅度**未**閉合。
+
+**標籤更正**：上文件及 `scripts/01`／`scripts/02`／`scripts/03_planck_comparison` 之
+「ℓ≈44 = 2N_d」係誤植 —— O95 已證明 **N_d = 44、88 = 2N_d**，正確為 **ℓ = 44 = N_d**。
+數值無誤，只係標籤名錯。
+
+**總判詞變動**：O19 由 🟢 → **🟡 partial**（幾何拓撲層 🟢；C_ℓ 絕對幅度層 🔴）。
+殘留台帳見 `10_audit_verify_20261226.md` §七。

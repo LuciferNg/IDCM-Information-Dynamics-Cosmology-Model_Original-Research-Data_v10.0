@@ -1,0 +1,75 @@
+# O19 — 問題入口（problem_start）
+
+## 狀態: 🟡 部分閉合（幾何拓撲層 🟢；C_ℓ 絕對幅度層 🔴）
+
+- PID：v10.0/O19
+- 建立：2026-08-16
+- 最後同步：2026-12-26（本輪 audit-verify ＋ 推導文檔層補齊）
+- 目錄：`open_problems_fresh/o19_lowl_dodecahedron/`
+
+## 一、問題陳述（原始）
+
+Planck 低 ℓ CMB 異常（ℓ<10）：大尺度功率偏低、四極/八極對齊（Axis of Evil）、
+約 60° 特徵尺度、以及冷斑（ℓ≈44，上游已閉合）。
+IDCM 假設：此四項皆為 A₅ 60 節點網絡（V=60 / E=120 / F=62 / 4-regular，
+斜二十面體 Rhombicosidodecahedron）之拓撲後果。
+
+### 起始事實表
+
+| 項 | 起始值 | 來源 |
+|:--|:--|:--|
+| A₅ 節點數 | 60 | 群論 \|A₅\|；= 44 (K_Chain) + 16 (K_Tree) |
+| A₅ 邊長 | a = 26.0913° | 上游冷斑記錄 `data/a5_nodes.txt`（60 節點 true 檔） |
+| dodecahedron 面-面距角 | 63.4349° | 立體幾何（文獻） |
+| Planck 低 ℓ C_ℓ | C₂=168 … C₁₀=900 μK² | arXiv:1807.06209（外部） |
+
+### 起始缺口
+
+1. 60° 異常 vs 63.435° 之 5.4% 差未解釋。
+2. 低 ℓ C_ℓ 無零參數定量預測。
+3. 四極-八極對齊之軸與 A₅ 軸關係未定。
+4. 冷斑與低 ℓ 是否同源未證。
+
+## 二、閉合結果對照表
+
+| # | 缺口 | 判詞 | 證據文檔 |
+|:--|:--|:--|:--|
+| 1 | 60° vs 63.435° | 🟢 60° = 20Δ 之**三角形面內角**（精確 60.0000°）；63.4349° 係面-面距，屬另一幾何量 ⟹ 5.4% 非殘差 | `03_derivation_60deg_triangle_identity.md` |
+| 2 | 低 ℓ C_ℓ 定量 | 🔴 **不閉合**：ℓ₀=4 為掃描擬合參數（距理論 13.80 達 71%）；判據飽和；C₄₄/C₂ 循環；Planck σ 加權 χ²/dof=23.39（奇 ℓ −4.8…−8.2σ） | `08_derivation_geodesic_feathering.md` §六 |
+| 3 | 四極-八極對齊 | 🟡 歐拉角 (145.03°, 106.84°, 122.74°) 距多面體角 (144°,108°,120°) <3°，**但未做 MC null test** | `06_derivation_so3_alignment.md` §六 |
+| 4 | 冷斑同源 | 🟡 冷斑 ℓ=44=**N_d** 與 a/2π=4.1526° 差 1.49%；但「同源」未證（a/2π 為定義選擇、15 倍比值未導出、A₅ 非中心對稱） | `09_derivation_coldspot_crossscale.md` §六 |
+| — | 圖拓撲（前置） | 🟢 V=60/E=120/F=62(20Δ+30□+12⬠)/4-regular/χ=2/30+30/32 阻挫 | `02_derivation_a5_graph_topology.md` |
+| — | 低 ℓ 譜**形態**（奇偶交替） | 🟢 奇 ℓ 結構性壓制、偶數增強（機制存在，幅度偏小 1–2 個數量級） | `04_derivation_cl_pointfield.md` |
+| — | Voronoi 連續場 | 🟢 零參數 C₂/C₃=0.282、even/odd=9.07（nside 64→512 穩健 Δ<3%） | `07_derivation_voronoi_partition.md` |
+
+## 三、驗證與文檔
+
+- **腳本**：10 支，全 rc=0（`scripts/01_a5_node_analysis.py` … `scripts/99_doc_audit.py`）。計數見 `logs/`。
+- **審計**：
+  - `scripts/99_verify.py` — 23/23 通過
+  - `scripts/99_audit.py` — 0 errors（85 項獨立重算）
+  - `scripts/99_doc_audit.py` — 0 errors（四份記錄文檔數值核對）
+  - `scripts/99_flat_audit.py` — 推導文檔層 F1–F7 ＋ 全鏈重跑決定性
+- **數據零漂移**：重跑前後 `data/*` sha256 逐檔相同。
+- **register**：v10.0/O19 state=partial（verdict=partial），入站 0。
+- **四件套**：`problem_start.md`（本文）、`SESSION_START.md`、`README.md`、`final_result.md`；
+  `01_problem_record.md` 為 append-only 時序索引（含 doc↔script 對照表）。
+- **推導文檔**：02 / 03 / 04 / 06 / 07 / 08 / 09（7 份，root 平排編號）；
+  `05_handover.md` 為交接文件（佔編號 05，非推導文檔）。
+
+## 四、殘留（未推完 + 新開放）
+
+| 碼 | 項 | 狀態 |
+|:--|:--|:--|
+| CL1 | ℓ₀ 自由參數擬合（距理論 71%） | 🔴 本記錄內部，未解 |
+| CL2 | χ² 判據飽和 | 🔴 判據設計，未解 |
+| CL3 | C₄₄/C₂ 循環驗證 | 🔴 已判死該讀法 |
+| CL4 | A₅ 奇 ℓ 幅度比 Planck 小 1–2 數量級 | 🔴 **本主題最大未解項** |
+| SO1 | SO(3) 對齊未做 MC null test | 🟡 內部可解 |
+| CS1 | a/2π 係定義選擇非群結構導出 | 🟡 內部可解 |
+| CS2 | 60° 與 a/2π 之 15 倍比值未導出 | 🟡 內部可解 |
+| CS3 | A₅ 60 節點非中心對稱（對蹠距 5.34°） | 🟡 內部可解 |
+| VN1 | Voronoi 硬邊界 Gibbs（已由羽化處理） | 🟢 已處理 |
+| UP1 | 節點天球座標表屬上游給定 | ⚪ 上游域（不代處理） |
+
+詳見 `10_audit_verify_20261226.md` §殘留台帳。
