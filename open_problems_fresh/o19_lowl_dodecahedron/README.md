@@ -38,6 +38,8 @@ Planck σ 加權 χ²/dof = **23.39**（ℓ5 −4.82σ、ℓ7 −5.90σ、ℓ9 �
 | 第三輪（SO1/SO2 判死、CL5 no-go） | 2 🔴 判死 + 1 🔴 no-go | `12_derivation_axis_and_class_nogo.md` |
 | 第四輪（E1 erratum、CL6、SO3 閘） | 1 🔴 erratum + 1 🔴 no-go + 1 🟢 閉 | `13_derivation_erratum_and_cl6.md` |
 | 承接 O21 QA7（脊線 ℓ≤20 模分解） | 位置 🟡／形狀+幅度 🔴 | `14_derivation_qa7_ridge.md` |
+| 第五輪（CL7：ε 窗口為空） | 🔴 閉 —— **C_ℓ 路線終結** | `15_derivation_cl7_high_ell.md` |
+| 第五輪（QA7-1：脊線機制） | 🟢 閉 —— **脊線 = ℓ∈[61,120]，非 A₅ 非低 ℓ** | `16_derivation_qa7_ridge_mechanism.md` |
 
 ## 檔案索引（全路徑：`open_problems_fresh/o19_lowl_dodecahedron/`）
 
@@ -45,14 +47,15 @@ Planck σ 加權 χ²/dof = **23.39**（ℓ5 −4.82σ、ℓ7 −5.90σ、ℓ9 �
 `01_problem_record.md`（append-only 時序＋§索引）、`05_handover.md`（交接）、
 `10_audit_verify_20261226.md`（本輪審計裁定）
 
-**推導文檔（10 份）**：`02_derivation_a5_graph_topology.md`、
+**推導文檔（12 份）**：`02_derivation_a5_graph_topology.md`、
 `03_derivation_60deg_triangle_identity.md`、`04_derivation_cl_pointfield.md`、
 `06_derivation_so3_alignment.md`、`07_derivation_voronoi_partition.md`、
 `08_derivation_geodesic_feathering.md`、`09_derivation_coldspot_crossscale.md`、
 `11_derivation_residual_attack.md`、`12_derivation_axis_and_class_nogo.md`、
-`13_derivation_erratum_and_cl6.md`、`14_derivation_qa7_ridge.md`
+`13_derivation_erratum_and_cl6.md`、`14_derivation_qa7_ridge.md`、
+`15_derivation_cl7_high_ell.md`、`16_derivation_qa7_ridge_mechanism.md`
 
-**腳本（19 支）**：`scripts/01_a5_node_analysis.py`、`scripts/02_deep_analysis.py`、
+**腳本（24 支）**：`scripts/01_a5_node_analysis.py`、`scripts/02_deep_analysis.py`、
 `scripts/03_master_closure.py`、`scripts/03_planck_comparison.py`、
 `scripts/04_voronoi_closure.py`、`scripts/05_final_closure.py`、
 `scripts/06_feathering_closure.py`、`scripts/07_probe_env.py`、
@@ -60,16 +63,20 @@ Planck σ 加權 χ²/dof = **23.39**（ℓ5 −4.82σ、ℓ7 −5.90σ、ℓ9 �
 `scripts/10_residual_cs_theorems.py`、`scripts/11_axis_canonical_so2.py`、
 `scripts/12_residual_cl5_family_scan.py`、`scripts/13_erratum_and_cl6.py`、
 `scripts/14_so3_axis_gate.py`、`scripts/15_qa7_ridge_modes.py`、`scripts/99_verify.py`（23/23）、
+`scripts/16_cl7_high_ell_detectability.py`、`scripts/17_qa7_low_ell_map.py`、
+`scripts/18_qa7_ridge_band_localization.py`
 `scripts/99_audit.py`（91 項）、`scripts/99_doc_audit.py`、
 `scripts/99_flat_audit.py`（F1–F7＋決定性）
 
-**數據（20 份＋raw 2 份）**：`data/a5_nodes.txt`、`data/results.json`、`data/deep_results.json`、
+**數據（23 份＋raw 2 份）**：`data/a5_nodes.txt`、`data/results.json`、`data/deep_results.json`、
 `data/planck_comparison.json`、`data/rotation_params.json`、`data/alm_matrix.npy`、
 `data/cl_spectrum.json`、`data/voronoi_map.npy`、`data/cl_final_voronoi.json`、
 `data/cl_final.json`、`data/cl_feathered.json`、`data/map_feathered.npy`、
 `data/cl_zeroparam_residual.json`、`data/so3_null_test.json`、`data/cs_theorems.json`、
 `data/axis_canonical_so2.json`、`data/cl5_family_scan.json`、`data/erratum_and_cl6.json`、
 `data/so3_axis_gate.json`、`data/qa7_ridge_modes.json`、`data/99_flat_audit.json`；
+`data/cl7_high_ell_detectability.json`、`data/qa7_low_ell_map.json`、
+`data/qa7_ridge_band_localization.json`；
 raw：`data/raw/COM_PowerSpect_CMB-TT-full_R3.01.txt`、
 `data/raw/COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt`
 

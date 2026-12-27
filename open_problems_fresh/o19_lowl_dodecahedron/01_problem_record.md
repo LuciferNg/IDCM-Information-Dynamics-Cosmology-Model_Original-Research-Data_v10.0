@@ -165,6 +165,8 @@ data/
 | `12_derivation_axis_and_class_nogo.md` | `scripts/11_axis_canonical_so2.py`、`scripts/12_residual_cl5_family_scan.py` | 第三輪（SO1/SO2 判死、CL5 no-go） |
 | `13_derivation_erratum_and_cl6.md` | `scripts/13_erratum_and_cl6.py`、`scripts/14_so3_axis_gate.py` | 第四輪（E1 erratum、CL6、SO3 閘） |
 | `14_derivation_qa7_ridge.md` | `scripts/15_qa7_ridge_modes.py` | 承接 O21 QA7（脊線模分解） |
+| `15_derivation_cl7_high_ell.md` | `scripts/16_cl7_high_ell_detectability.py` | 第五輪（CL7：窗口為空） |
+| `16_derivation_qa7_ridge_mechanism.md` | `scripts/17_qa7_low_ell_map.py`、`scripts/18_qa7_ridge_band_localization.py` | 第五輪（QA7-1：脊線機制） |
 | `problem_start.md` | — | 問題入口（四件套） |
 | `SESSION_START.md` | — | 啟動文件（四件套） |
 | `README.md` | — | 索引（四件套） |

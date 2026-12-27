@@ -1,0 +1,112 @@
+{
+  "map_source": "/home/wsl/data/planck/COM_CMB_IQU-smica-nosz_2048_R3.00_full.fits",
+  "nside": 512,
+  "lmax": 400,
+  "npt": 501,
+  "geodesic_deg": 26.166418110530678,
+  "o21_positions": {
+    "1.0": 13.28,
+    "3.0": 13.81,
+    "4.17": 14.73,
+    "10.0": 13.41
+  },
+  "o21_amp_uk": 78.322,
+  "smoothing_profiles": {
+    "1.0": {
+      "window_max_uk": 74.970078918254,
+      "theta_deg": 13.187874727707461,
+      "is_local_max": true,
+      "o21_theta": 13.28,
+      "delta_deg": -0.09212527229253809,
+      "profile_max_uk": 74.970078918254,
+      "profile_min_uk": -221.65352269915863
+    },
+    "3.0": {
+      "window_max_uk": -7.360141761811915,
+      "theta_deg": 13.815868762360198,
+      "is_local_max": true,
+      "o21_theta": 13.81,
+      "delta_deg": 0.005868762360197621,
+      "profile_max_uk": -7.360141761811915,
+      "profile_min_uk": -158.04889755432296
+    },
+    "4.17": {
+      "window_max_uk": -12.987961813817261,
+      "theta_deg": 14.548528469455057,
+      "is_local_max": true,
+      "o21_theta": 14.73,
+      "delta_deg": -0.18147153054494325,
+      "profile_max_uk": -12.987961813817261,
+      "profile_min_uk": -139.85201548122234
+    },
+    "10.0": {
+      "window_max_uk": -26.967451756851492,
+      "theta_deg": 13.397206072591707,
+      "is_local_max": true,
+      "o21_theta": 13.41,
+      "delta_deg": -0.01279392740829266,
+      "profile_max_uk": -26.967451756851492,
+      "profile_min_uk": -91.48974027561543
+    }
+  },
+  "band_profiles": {
+    "2-20": {
+      "window_max_uk": -15.241071606025445,
+      "theta_deg": 13.763535926139138,
+      "is_local_max": true,
+      "band_rms_uk": 42.13507782295614
+    },
+    "21-60": {
+      "window_max_uk": 23.159508591442236,
+      "theta_deg": 16.746507590739633,
+      "is_local_max": true,
+      "band_rms_uk": 33.652468209040045
+    },
+    "61-120": {
+      "window_max_uk": 59.82642354718791,
+      "theta_deg": 12.664546365496848,
+      "is_local_max": true,
+      "band_rms_uk": 31.757940988773722
+    },
+    "121-250": {
+      "window_max_uk": 53.258859840832756,
+      "theta_deg": 13.187874727707461,
+      "is_local_max": true,
+      "band_rms_uk": 25.52842193831042
+    },
+    "251-400": {
+      "window_max_uk": 9.092073721631596,
+      "theta_deg": 10.832897097759702,
+      "is_local_max": true,
+      "band_rms_uk": 4.036096085030679
+    }
+  },
+  "bands": [
+    [
+      2,
+      20
+    ],
+    [
+      21,
+      60
+    ],
+    [
+      61,
+      120
+    ],
+    [
+      121,
+      250
+    ],
+    [
+      251,
+      400
+    ]
+  ],
+  "Q1": true,
+  "Q1_threshold_uk": 50.0,
+  "Q3_position_ok": true,
+  "Q3_tol_deg": 2.0,
+  "ridge_band": "61-120",
+  "verdict": "ridge_in_band_61_120"
+}

@@ -35,6 +35,8 @@ DERIV_DOCS = [
     "12_derivation_axis_and_class_nogo.md",
     "13_derivation_erratum_and_cl6.md",
     "14_derivation_qa7_ridge.md",
+    "15_derivation_cl7_high_ell.md",
+    "16_derivation_qa7_ridge_mechanism.md",
 ]
 NUMBERED_DOCS = ["01_problem_record.md"] + DERIV_DOCS[:3] + ["05_handover.md"] + DERIV_DOCS[3:7] + \
                 ["10_audit_verify_20261226.md"] + DERIV_DOCS[7:]
@@ -50,6 +52,8 @@ SCRIPTS_EXPECTED = [
     "09_residual_so3_null.py", "10_residual_cs_theorems.py",
     "11_axis_canonical_so2.py", "12_residual_cl5_family_scan.py",
     "13_erratum_and_cl6.py", "14_so3_axis_gate.py", "15_qa7_ridge_modes.py",
+    "16_cl7_high_ell_detectability.py",
+    "17_qa7_low_ell_map.py", "18_qa7_ridge_band_localization.py",
     "99_verify.py", "99_audit.py", "99_doc_audit.py", AUDIT_SELF,
 ]
 
@@ -113,7 +117,10 @@ print("\n[C] data 溯源")
 datas = sorted(os.path.basename(p) for p in glob.glob("data/*"))
 dref = set()
 for d in all_docs:
-    dref |= set(re.findall(r"data/([A-Za-z0-9_.]+)", open(d, encoding="utf-8").read()))
+    # 只計**相對**引用（`data/xxx`）；外部絕對路徑（如 /home/wsl/data/planck/… 之 .fits
+    # 按政策留碟唔入庫）不得計入，故用 negative lookbehind 排除 "/" 與詞字元
+    dref |= set(re.findall(r"(?<![/\w])data/([A-Za-z0-9_.]+)",
+                           open(d, encoding="utf-8").read()))
 d_orphans = sorted(set(datas) - dref)
 chk("C1 每份 data 被至少一份文檔具名引用（孤兒 0）", not d_orphans,
     f"orphans={d_orphans}" if d_orphans else f"0 orphan (n={len(datas)})")
