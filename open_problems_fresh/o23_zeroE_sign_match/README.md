@@ -69,16 +69,17 @@ O23 只作 60/60 獨立重算，**不宣稱新發現**。⟹ `color` 係圖論�
 `08_derivation_residual_ck1.md`、`09_derivation_residual_qa2_null.md`、
 `10_derivation_residual_sa1_power.md`、`12_derivation_residual_sa5_neff.md`
 
-**腳本（15 支）**：`scripts/01_zeroE_sign_analysis.py`、`scripts/02_extended_questions.py`、
+**腳本（16 支）**：`scripts/01_zeroE_sign_analysis.py`、`scripts/02_extended_questions.py`、
 `scripts/03_cross_map_push_all.py`、`scripts/08_ck1_leave_one_out.py`、
 `scripts/09_qa2_joint_null.py`、`scripts/10_sa1_power_reexam.py`、`scripts/12_sa5_neff_structural.py`、
+`scripts/13_qa6_beam_robustness.py`、
 `scripts/95_verify_node_set_120.py`、`scripts/96_verify_coord_rounding.py`、
 `scripts/97_verify_extraction.py`、
-`scripts/98_verify_nilc_diff.py`、`scripts/98_doc_audit.py`（65/65）、
+`scripts/98_verify_nilc_diff.py`、`scripts/98_doc_audit.py`（97/97）、
 `scripts/99_verify_all.py`（13/13）、`scripts/99_final_crosscheck.py`（44/44）、
-`scripts/99_flat_audit.py`（28/28 ＋ `--rerun` 41/41 決定性）
+`scripts/99_flat_audit.py`（29/29 ＋ `--rerun` 43/43 決定性）
 
-**數據（9 份）**：`data/zeroE_sign_analysis.json`、`data/02_extended_questions.json`、
+**數據（10 份）**：`data/zeroE_sign_analysis.json`、`data/02_extended_questions.json`、
 `data/cross_map_sign_analysis.json`、`data/08_ck1_leave_one_out.json`、
 `data/09_qa2_joint_null.json`、`data/10_sa1_power_reexam.json`、
 `data/12_sa5_neff_structural.json`、`data/95_verify_node_set_120.json`、`data/96_verify_coord_rounding.json`

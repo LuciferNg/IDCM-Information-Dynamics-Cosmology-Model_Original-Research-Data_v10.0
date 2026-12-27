@@ -94,12 +94,14 @@ G 段 — 殘留攻堅腳本齊備
   [PASS] G 09_qa2_joint_null.py 存在
   [PASS] G 10_sa1_power_reexam.py 存在
   [PASS] G 12_sa5_neff_structural.py 存在
+  [PASS] G 13_qa6_beam_robustness.py 存在
   [PASS] G 95_verify_node_set_120.py 存在
   [PASS] G 96_verify_coord_rounding.py 存在
   [PASS] G 08_ck1_leave_one_out.json 存在
   [PASS] G 09_qa2_joint_null.json 存在
   [PASS] G 10_sa1_power_reexam.json 存在
   [PASS] G 12_sa5_neff_structural.json 存在
+  [PASS] G 13_qa6_beam_robustness.json 存在
   [PASS] G 95_verify_node_set_120.json 存在
   [PASS] G 96_verify_coord_rounding.json 存在
   [PASS] G SA4 取證結論 = 結構不可能
@@ -131,5 +133,19 @@ I 段 — XM3→O21 QA6 結案回執 ＋ 陳舊開放標記
   [PASS] I6 02_results 記 5/5 PASS
 
 ==================================================================
-AUDIT RESULT: 85/85 PASS, 0 FAIL
+J 段 — QA6 獨立復現 ＋ beam 魯棒性（13_qa6_beam_robustness）
+==================================================================
+  [PASS] J1 逐位復現 T9_WMAP（±0.01 μK）  (-114.011430)
+  [PASS] J2 逐位復現 rank=3  (3)
+  [PASS] J3 逐位復現 r(60)=0.985992（±1e−4）  (0.985992)
+  [PASS] J4 beam 魯棒性 verdict = ROBUST
+  [PASS] J5 8 個 beam 假設下 rank 恆為 3  ([3])
+  [PASS] J6 |ΔT9|/σ60 最大 < 1.0  (0.1616)
+  [PASS] J7 r(60) 最小 > 0.70  (0.985785)
+  [PASS] J8 T9 spread < 1 μK（beam 敏感度極低）  (0.1891)
+  [PASS] J9 不補償 beam 時 rank 變 4（補償為必要）  (4)
+  [PASS] J10 02_results 記 13 之數字（114.011430／ROBUST）
+
+==================================================================
+AUDIT RESULT: 97/97 PASS, 0 FAIL
 ==================================================================

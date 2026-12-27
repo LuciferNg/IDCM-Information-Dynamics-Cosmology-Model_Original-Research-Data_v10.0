@@ -48,16 +48,17 @@ O3（60 節點溫度統計）衍生問題 **O3-3**：
 
 ## 三、驗證與文檔
 
-- **腳本（15 支）**，全 rc=0：
+- **腳本（16 支）**，全 rc=0：
   `scripts/01_zeroE_sign_analysis.py`、`02_extended_questions.py`、`03_cross_map_push_all.py`、
   `08_ck1_leave_one_out.py`、`09_qa2_joint_null.py`、`10_sa1_power_reexam.py`、`12_sa5_neff_structural.py`、
+  `13_qa6_beam_robustness.py`、
   `95_verify_node_set_120.py`、`96_verify_coord_rounding.py`、`97_verify_extraction.py`、
   `98_verify_nilc_diff.py`、
   `98_doc_audit.py`、`99_verify_all.py`、`99_final_crosscheck.py`、`99_flat_audit.py`。
 - **審計**（2026-12-26 第二輪後）：
   - `scripts/99_verify_all.py` — **13/13 通過**（首原理獨立重算）
   - `scripts/99_final_crosscheck.py` — **44/44 通過**（文檔↔計算逐項交叉；邊界檢查已改為真靜態掃描）
-  - `scripts/98_doc_audit.py` — **65/65 通過**（A–G 七段：文檔溯源＋殘留交差核）
+  - `scripts/98_doc_audit.py` — **97/97 通過**（A–J 十段：文檔溯源＋殘留交差核＋SA5 專核＋QA6 復現）
   - `scripts/99_flat_audit.py` — **F1–F7 結構層**；`--rerun` 加全鏈決定性
 - **數據零漂移**：`cross_map_sign_analysis.json` **byte-identical**；
   `zeroE_sign_analysis.json` hash 變但舊 13 鍵值**逐位相同**（純 schema 擴展，見 `07_audit_verify` §二）。

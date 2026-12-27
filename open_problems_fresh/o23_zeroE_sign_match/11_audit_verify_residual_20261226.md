@@ -396,6 +396,37 @@ I5 `problem_start` XM3 標 ✅；I6 記 5/5 PASS。
 99_flat_audit  29/29 PASS
 ```
 
+### 12.7 QA6 之獨立復現 ＋ beam 魯棒性（`scripts/13_qa6_beam_robustness.py`，本 O 自做）
+
+本 O 以**獨立重寫**（唯讀讀 O21 原始 FITS，不寫 O21 任何檔案）復現 QA6：
+
+- **逐位復現 8 個量**（T9_WMAP −114.011430、T9_Planck −106.992346、T0_WMAP −132.905344、
+  rank 3、r(60) 0.985992、z −2.502465、|ΔT9|/σ₆₀ 0.153234、σ₆₀ 45.8064）⟹ 全 ✅
+- ★ **v1 曾漏 `hp.remove_dipole`**（O21 `extract()` L85）⟹ T9 得 −108.738（差 5.27 μK）；
+  補回後逐位一致 ⟹ 差異係**我漏步**，非 O21 之誤。此為**自捕**第 3 例。
+- **O21 未做之 beam 敏感度**：beam_intrinsic ∈ [0.7°, 1.4°]（8 值）⟹ rank 恆 3、
+  T9 spread 僅 0.1891 μK、|ΔT9|/σ₆₀ ≤ 0.1616、r(60) ≥ 0.985785 ⟹ **ROBUST**。
+- **對照**：完全不補償 beam ⟹ rank 變 4、r 0.738 ⟹ 補償必要；但 beam 取值不影響結論。
+
+數據 `data/13_qa6_beam_robustness.json`。
+
+⟹ QA6 之 5/5 PASS 不依賴 WMAP 有效 beam 之精確假設。`98_doc_audit` J 段 10 項專核
+（J1–J9 讀 json 斷言，J10 交差核文檔）。
+
+### 12.8 目前總計（截至本輪）
+
+```
+腳本                 16 支，全 rc=0（含新增 13_qa6_beam_robustness.py）
+99_verify_all        13/13   PASS
+99_final_crosscheck  44/44   PASS
+98_doc_audit         97/97   PASS（A–J 十段）
+99_flat_audit        29/29   PASS
+--rerun              43/43   PASS（1 self-SKIP）
+```
+
+★ 註：§11.6 之 `79/79`／`28/28`／`43/43` 為**第三輪快照**，保留不改（append-only）；
+**當前值**以本節為準。
+
 ### 12.6 register gate 逃生（本輪）
 
 本輪 commit 被 gate 擋：`HARD DRIFT 19 = [STATUS-DRIFT] 1 + [REF-MISSING] 16 +

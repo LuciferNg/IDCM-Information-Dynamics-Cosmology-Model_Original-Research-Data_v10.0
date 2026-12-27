@@ -239,11 +239,11 @@ print('\n' + '=' * 66)
 print('G 段 — 殘留攻堅腳本齊備')
 print('=' * 66)
 for f in ['08_ck1_leave_one_out.py', '09_qa2_joint_null.py',
-          '10_sa1_power_reexam.py', '12_sa5_neff_structural.py', '95_verify_node_set_120.py',
+          '10_sa1_power_reexam.py', '12_sa5_neff_structural.py', '13_qa6_beam_robustness.py', '95_verify_node_set_120.py',
           '96_verify_coord_rounding.py']:
     chk(f'G {f} 存在', (BASE / 'scripts' / f).exists())
 for f in ['08_ck1_leave_one_out.json', '09_qa2_joint_null.json',
-          '10_sa1_power_reexam.json', '12_sa5_neff_structural.json', '95_verify_node_set_120.json',
+          '10_sa1_power_reexam.json', '12_sa5_neff_structural.json', '13_qa6_beam_robustness.json', '95_verify_node_set_120.json',
           '96_verify_coord_rounding.json']:
     chk(f'G {f} 存在', (BASE / 'data' / f).exists())
 chk('G SA4 取證結論 = 結構不可能',
@@ -300,6 +300,30 @@ chk('I4 02_results 含 O21 回執數字 0.9860／1.00000000',
 chk('I5 problem_start XM3 行標 ✅ 已結案',
     '✅ **O21 QA6 已結案**' in DOCS['problem_start.md'])
 chk('I6 02_results 記 5/5 PASS', '5/5 PASS' in DOCS['02_results.md'])
+
+# ============ 10. J 段 — QA6 獨立復現 ＋ beam 魯棒性 ============
+print('\n' + '=' * 66)
+print('J 段 — QA6 獨立復現 ＋ beam 魯棒性（13_qa6_beam_robustness）')
+print('=' * 66)
+_j13 = json.loads((BASE / 'data' / '13_qa6_beam_robustness.json').read_text())
+_rep = _j13['reproduce']
+chk('J1 逐位復現 T9_WMAP（±0.01 μK）', abs(_rep['T9_WMAP'] + 114.011430) < 0.01,
+    f"{_rep['T9_WMAP']:.6f}")
+chk('J2 逐位復現 rank=3', _rep['rank'] == 3, str(_rep['rank']))
+chk('J3 逐位復現 r(60)=0.985992（±1e−4）', abs(_rep['r60'] - 0.985992) < 1e-4,
+    f"{_rep['r60']:.6f}")
+chk('J4 beam 魯棒性 verdict = ROBUST', _j13['verdict'] == 'ROBUST')
+chk('J5 8 個 beam 假設下 rank 恆為 3', _j13['rank_set'] == [3], str(_j13['rank_set']))
+chk('J6 |ΔT9|/σ60 最大 < 1.0', _j13['max_dT_over_sig60'] < 1.0,
+    f"{_j13['max_dT_over_sig60']:.4f}")
+chk('J7 r(60) 最小 > 0.70', _j13['min_r60'] > 0.70, f"{_j13['min_r60']:.6f}")
+chk('J8 T9 spread < 1 μK（beam 敏感度極低）', _j13['T9_spread_uK'] < 1.0,
+    f"{_j13['T9_spread_uK']:.4f}")
+chk('J9 不補償 beam 時 rank 變 4（補償為必要）',
+    _j13['no_compensation']['rank'] == 4, str(_j13['no_compensation']['rank']))
+chk('J10 02_results 記 13 之數字（114.011430／ROBUST）',
+    '114.011430' in DOCS['02_results.md'] and 'ROBUST' in DOCS['02_results.md'])
+# ★ 註：原文用 Unicode 減號 U+2212（−114.011430）⟹ 判據只查數字串，不綁字形
 
 # ============ 結果 ============
 print('\n' + '=' * 66)

@@ -3,8 +3,8 @@ O23 99_flat_audit — 推導文檔層審計
 ==================================================================
 
   文檔 (16): ['01_problem_record.md', '02_results.md', '03_derivation_statistical_significance.md', '04_derivation_extended_questions.md', '05_derivation_cross_map_verification.md', '06_derivation_coloring_structure.md', '07_audit_verify_20261226.md', '08_derivation_residual_ck1.md', '09_derivation_residual_qa2_null.md', '10_derivation_residual_sa1_power.md', '11_audit_verify_residual_20261226.md', '12_derivation_residual_sa5_neff.md', 'README.md', 'SESSION_START.md', 'final_result.md', 'problem_start.md']
-  腳本 (15): ['01_zeroE_sign_analysis.py', '02_extended_questions.py', '03_cross_map_push_all.py', '08_ck1_leave_one_out.py', '09_qa2_joint_null.py', '10_sa1_power_reexam.py', '12_sa5_neff_structural.py', '95_verify_node_set_120.py', '96_verify_coord_rounding.py', '97_verify_extraction.py', '98_doc_audit.py', '98_verify_nilc_diff.py', '99_final_crosscheck.py', '99_flat_audit.py', '99_verify_all.py']
-  數據 (9): ['02_extended_questions.json', '08_ck1_leave_one_out.json', '09_qa2_joint_null.json', '10_sa1_power_reexam.json', '12_sa5_neff_structural.json', '95_verify_node_set_120.json', '96_verify_coord_rounding.json', 'cross_map_sign_analysis.json', 'zeroE_sign_analysis.json']
+  腳本 (16): ['01_zeroE_sign_analysis.py', '02_extended_questions.py', '03_cross_map_push_all.py', '08_ck1_leave_one_out.py', '09_qa2_joint_null.py', '10_sa1_power_reexam.py', '12_sa5_neff_structural.py', '13_qa6_beam_robustness.py', '95_verify_node_set_120.py', '96_verify_coord_rounding.py', '97_verify_extraction.py', '98_doc_audit.py', '98_verify_nilc_diff.py', '99_final_crosscheck.py', '99_flat_audit.py', '99_verify_all.py']
+  數據 (10): ['02_extended_questions.json', '08_ck1_leave_one_out.json', '09_qa2_joint_null.json', '10_sa1_power_reexam.json', '12_sa5_neff_structural.json', '13_qa6_beam_robustness.json', '95_verify_node_set_120.json', '96_verify_coord_rounding.json', 'cross_map_sign_analysis.json', 'zeroE_sign_analysis.json']
 
 ==================================================================
 F1 — 文檔集合齊
@@ -27,10 +27,10 @@ F2 — 文檔編號連續
 ==================================================================
 F3 — 腳本雙向覆蓋
 ==================================================================
-  [PASS] F3a 引用→實體 斷鏈為 0  (cited=18)
-  [PASS] F3b 實體→引用 孤兒為 0  (15/15)
-  [PASS] F3c 數據 JSON 全部被引用  (9 份)
-  [PASS] F3d 每支腳本有對應 log  (15/15)
+  [PASS] F3a 引用→實體 斷鏈為 0  (cited=19)
+  [PASS] F3b 實體→引用 孤兒為 0  (16/16)
+  [PASS] F3c 數據 JSON 全部被引用  (10 份)
+  [PASS] F3d 每支腳本有對應 log  (16/16)
 
 ==================================================================
 F4 — 推導文檔含「檔案索引」段
