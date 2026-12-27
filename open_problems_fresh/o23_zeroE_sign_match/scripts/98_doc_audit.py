@@ -283,6 +283,24 @@ chk('H9 02_results 分清線性／秩兩個 n_eff',
     '86.1851' in DOCS['02_results.md'] and '79.6917' in DOCS['02_results.md'])
 chk('H10 problem_start 記 C12', 'C12' in DOCS['problem_start.md'])
 
+# ============ 9. I 段 — 入站回執（O21 QA6 結案）＋ 陳舊開放標記防護 ============
+print('\n' + '=' * 66)
+print('I 段 — XM3→O21 QA6 結案回執 ＋ 陳舊開放標記')
+print('=' * 66)
+# I1 ★ 閘口盲點修補：final_result 曾殘留「SA5 🟡 開放」（已閉合後未同步），
+#    舊閘只查行數與 token，捉唔到陳舊狀態 ⟹ 新增：不得含開放標記
+chk('I1 final_result 無陳舊「🟡 開放」標記',
+    '🟡 開放' not in DOCS['final_result.md'],
+    [l for l in DOCS['final_result.md'].splitlines() if '🟡 開放' in l][:1])
+chk('I2 final_result 記 SA5 已閉合', 'SA5 ✅ 已閉合' in DOCS['final_result.md'])
+chk('I3 final_result 記 XM3 已結案（O21 QA6）',
+    'XM3' in DOCS['final_result.md'] and 'QA6' in DOCS['final_result.md'])
+chk('I4 02_results 含 O21 回執數字 0.9860／1.00000000',
+    '0.9860' in DOCS['02_results.md'] and '1.00000000' in DOCS['02_results.md'])
+chk('I5 problem_start XM3 行標 ✅ 已結案',
+    '✅ **O21 QA6 已結案**' in DOCS['problem_start.md'])
+chk('I6 02_results 記 5/5 PASS', '5/5 PASS' in DOCS['02_results.md'])
+
 # ============ 結果 ============
 print('\n' + '=' * 66)
 print(f'AUDIT RESULT: {checks - len(fails)}/{checks} PASS, {len(fails)} FAIL')

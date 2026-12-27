@@ -17,4 +17,4 @@
 - 否證: 後驗「低 |T| 易 match」AUC = 0.540541 > 0.5（方向相反，p = 0.70）🔴
 
 ## 依賴
-O3 → O23（上游 `03_red_flag_galactic_plane.md` 定高緯 4 節點正典；`02_results.md` §5 定 parity）｜ 下游：無 ｜ 已發還：XM3 → O21（QA6）｜ 殘留：SA5（n_eff 一般式）🟡 開放 ｜ SA4 🔴 閉合（120 點集＝邊中點環，無 parity 標籤 ⟹ 功效鎖死 n=60、ρ ≤ 0.5692）
+O3 → O23（上游 `03_red_flag_galactic_plane.md` 定高緯 4 節點正典；`02_results.md` §5 定 parity）｜ 下游：無 ｜ 已結案：XM3 → O21 QA6（WMAP 非 Planck 5/5 PASS）｜ 殘留：SA5 ✅ 已閉合（C12）｜ SA4 🔴 閉合（120 點集＝邊中點環，無 parity 標籤 ⟹ 功效鎖死 n=60、ρ ≤ 0.5692）
