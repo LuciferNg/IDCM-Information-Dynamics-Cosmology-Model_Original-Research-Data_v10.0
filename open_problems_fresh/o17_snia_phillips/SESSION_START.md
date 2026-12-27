@@ -26,7 +26,7 @@
 | 第 3 Rung: Maser 經驗錨 | 🔴 撤回（raw 73.9 未 PV 修正）| `scripts/03_maser_anchor_audit.py` 7/7；PV-corrected 中位 70.8 |
 | 第 3 Rung: 代數身份 | 🟡 保留（純代數，無經驗依據）| `34 = F₉ = N_d−10` |
 | 三大校準（TRGB/Miras/SH0ES）| 🟢 不受影響 | `scripts/02_maser_closure.py` 5/5 |
-| Phillips（α/β）| 🟡 α 31%、β 4.4% | `01_derivation.md` §3 |
+| Phillips（α/β）| 🔴 α 排除 65.5σ、β 張力 3.87σ（原式失效）| `01_derivation.md` §11 |
 | 幾何 72.59 vs PV-corrected | 🟡 max\|z\|=1.11σ 相容，未正面確認 | `03_o16_handoff_adjudication.md` |
 
 - **四件套**: `problem_start.md`／`SESSION_START.md`（本檔）／`README.md`／`final_result.md`；另 `01_problem_record.md` 為 append-only 時序索引。
@@ -48,7 +48,7 @@
 
 ## 下一步（殘留）
 
-1. 🟡 Phillips `α` 精確結構（觀測分散 0.10–0.18，SALT3 ~0.14）。
+1. 🔴 Phillips `α/β` 無結構公式（原式 `φ⁻²/4`／`2φ` 已排除／張力；DES-SN5YR 2024）。
 2. 🟡 幾何 `72.59` 對 4 個 PV-corrected 值相容但未獲正面確認（等 erratum 最終距離／更大樣本）。
 3. 🔴 Maser 候選 `φ⁻¹/34` 無經驗支持；代數身份保留。
 

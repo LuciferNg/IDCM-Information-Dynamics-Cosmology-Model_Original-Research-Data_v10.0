@@ -43,7 +43,8 @@ def norm(s):
 print("\n[A] 檔件層")
 actual_scripts = sorted(p.name for p in (ROOT / "scripts").glob("[0-9][0-9]_*.py"))
 expected_scripts = ["01_verify.py", "02_maser_closure.py",
-                    "03_maser_anchor_audit.py", "04_audit_verify.py"]
+                    "03_maser_anchor_audit.py", "04_audit_verify.py",
+                    "05_phillips_modern_audit.py"]
 ck("A1 腳本清單齊", actual_scripts == expected_scripts,
    f"actual={actual_scripts}")
 
@@ -75,7 +76,8 @@ print("\n[B] 重跑層（scripts 01/02/03）")
 run = {}
 for stem, needle in [("01_verify.py", r"通過:\s*(\d+)/(\d+)"),
                      ("02_maser_closure.py", r"通過:\s*(\d+)/(\d+)"),
-                     ("03_maser_anchor_audit.py", r"結果:\s*(\d+)/(\d+)")]:
+                     ("03_maser_anchor_audit.py", r"結果:\s*(\d+)/(\d+)"),
+                     ("05_phillips_modern_audit.py", r"通過:\s*(\d+)/(\d+)")]:
     r = subprocess.run([sys.executable, str(ROOT / "scripts" / stem)],
                        capture_output=True, text=True, encoding="utf-8", timeout=300)
     m = re.search(needle, r.stdout)
@@ -87,6 +89,8 @@ ck("B2 02_maser_closure 5/5", run["02_maser_closure.py"]["pass"] == "5" and run[
 ck("B3 03_maser_anchor_audit 7/7", run["03_maser_anchor_audit.py"]["pass"] == "7" and run["03_maser_anchor_audit.py"]["total"] == "7")
 ck("B4 三支 exit 0", all(v["rc"] == 0 for v in run.values()),
    f"{ {k: v['rc'] for k, v in run.items()} }")
+ck("B5 05_phillips_modern 7/7",
+   run["05_phillips_modern_audit.py"]["pass"] == "7" and run["05_phillips_modern_audit.py"]["total"] == "7")
 
 # ---------------------------------------------------------------- C 數值層
 print("\n[C] 數值層（首原理獨立重算，mpmath 50 dps）")
@@ -151,6 +155,9 @@ for d, toks in {
     detail.append(f"{d}:miss={miss}")
 ck("C7 主文檔數值 token 一致", tok_ok, "; ".join(detail))
 
+phil = [t for t in ["0.161", "3.12", "65.5", "φ⁻²/4"] if t not in docs["01_derivation.md"]]
+ck("C8 Phillips 現代值 token（01_derivation §11）", not phil, f"miss={phil}")
+
 # ---------------------------------------------------------------- D 判詞層
 print("\n[D] 判詞層")
 desc = ["README.md", "final_result.md", "01_problem_record.md",
@@ -162,6 +169,14 @@ for d in desc:
             if not any(k in ln for k in ("撤回", "失效", "只對", "raw", "★2026-12-25")):
                 bad.append((d, ln.strip()[:80]))
 ck("D1 Maser 0.01% 全帶撤回指針", not bad, f"stale={bad[:3]}")
+
+bad_ph = []
+for d in desc:
+    for ln in docs[d].splitlines():
+        if "α" in ln and ("0.096" in ln or "0.0955" in ln):
+            if not any(k in ln for k in ("排除", "2026-12-28", "🔴", "作廢")):
+                bad_ph.append((d, ln.strip()[:80]))
+ck("D4 Phillips α 舊值全帶排除指針", not bad_ph, f"stale={bad_ph[:3]}")
 
 status_ok = True
 for d in ["README.md", "final_result.md", "problem_start.md", "SESSION_START.md"]:

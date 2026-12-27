@@ -22,14 +22,14 @@
 | SH0ES | +φ⁻¹/100 | 0.00% |
 | Maser | +φ⁻¹/F₉ = +φ⁻¹/34 | 0.01% ★撤回 |
 
-### 🟡 4. Phillips 關係
-- α = ε·φ⁻¹ = 0.096, β = 2φ = 3.236
+### 🟡 4. Phillips 關係 — ★2026-12-28 重判：α 🔴 排除（DES 65.5σ）、β 🔴 3.87σ 張力、殘差失效（見 `01_derivation.md` §11）
+- α = ε·φ⁻¹ = 0.096, β = 2φ = 3.236（★原判 🟡 作廢）
 
 ## 推導時序索引
 
 | 序 | 時間 (HKT) | 檔案 | 內容 / 發現 | 驗證 |
 |:-:|:----------|:-----|:------------|:----:|
-| 1 | 2026-08-20 13:14 | `01_derivation.md` | SN Ia 第 2 Rung 推導：M_B = −2.5·log(λ_sync·κ·N_d) − 12 = −19.272（0.10% ✅）；Phillips α = εφ⁻¹ ≈ 0.096, β = 2φ = 3.236（🟡） | — |
+| 1 | 2026-08-20 13:14 | `01_derivation.md` | SN Ia 第 2 Rung 推導：M_B = −2.5·log(λ_sync·κ·N_d) − 12 = −19.272（0.10% ✅）；Phillips α = εφ⁻¹ ≈ 0.096, β = 2φ = 3.236（🟡 ★2026-12-28 α 排除／β 張力） | — |
 | 2 | 2026-08-20 13:14 | `scripts/01_verify.py` | M_B 零點 + Phillips + 距離階梯一體化驗證 | ✅ 6/6 |
 | 3 | 2026-08-20 13:16 | `02_maser_closure.md` | Maser 第 3 Rung：φ⁻¹/34 = 1.818%，H₀ = 73.91（0.01% ✅ ★2026-12-25 撤回）；四大校準統一 | — |
 | 4 | 2026-08-20 13:17 | `scripts/02_maser_closure.py` | Maser + 四大校準驗證（2026-09-11 修正 F₉ Binet 奇數項符號） | ✅ 5/5 |
@@ -38,8 +38,9 @@
 | 7 | 2026-12-25 06:14 | `03_o16_handoff_adjudication.md` | O16 上游更正（12-06 入站）：Maser H₀ 錨點 PV-corrected → Maser 經驗閉合撤回 🔴；M_B 不受影響 | ✅ scripts/03 7/7 |
 | 8 | 2026-12-26 09:47 | `03_o16_handoff_adjudication.md` | O16 回執確認：獨立重算 4/4 全對（不取我方數字）；符號約定差異註明；無需行動 | ✅ 互證① |
 | 9 | 2026-12-26 16:20 | `04_audit_verify.md` | 全鏈 audit-verify：4 支腳本、9 份文檔、數值／判詞／register 全檢 | ✅ scripts/04 |
+| 10 | 2026-12-28 03:40 | `01_derivation.md` §11 | Phillips α/β 現代值重判（DES-SN5YR α=0.161±0.001、β=3.12±0.03；Pantheon+ 0.148±0.004、3.09±0.04）：α 🔴 65.5σ 排除；β 🔴 3.87σ 張力；殘差失效；ε=φ⁻¹/4 溯源為 O10 CMB 參數 | ✅ scripts/05 7/7 |
 
-**驗證總計（2026-12-26 現算）：6/6 + 5/5 + 7/7 + 04 全綠**
+**驗證總計（2026-12-28 現算）：6/6 + 5/5 + 7/7 + 7/7 + 04 全鏈**
 
 ## 文檔 ↔ 腳本 ↔ 判詞索引（2026-12-26）
 
@@ -47,7 +48,8 @@
 
 | 文檔 | 推導內容 | 腳本 | 判詞 | 驗證 |
 |:---|:---|:---|:---|:---:|
-| `01_derivation.md` | 第 2 Rung：`M_B`、Phillips | `scripts/01_verify.py` | `M_B` 🟢 0.10%；Phillips 🟡（α 31%、β 4.4%）| 6/6 |
+| `01_derivation.md` | 第 2 Rung：`M_B`、Phillips | `scripts/01_verify.py` | `M_B` 🟢 0.10%；Phillips 🔴（α 排除 65.5σ、β 3.87σ 張力；§11）| 6/6 |
+| 追加 | Phillips α/β 現代值重判 | `scripts/05_phillips_modern_audit.py` | α 🔴 排除、β 🔴 張力、殘差失效 | 7/7 |
 | `02_maser_closure.md` | 第 3 Rung：Maser、四大校準 | `scripts/02_maser_closure.py` | Maser 經驗 🔴 撤回；代數 🟡；三大校準 🟢 | 5/5 |
 | `03_o16_handoff_adjudication.md` | 上游更正裁定（PV-corrected）| `scripts/03_maser_anchor_audit.py` | 接受更正；Maser 候選退場；`M_B` 不受影響 | 7/7 |
 | `04_audit_verify.md` | 全鏈審計記錄 | `scripts/04_audit_verify.py` | 全鏈一致、零漂移 | 見報告 |

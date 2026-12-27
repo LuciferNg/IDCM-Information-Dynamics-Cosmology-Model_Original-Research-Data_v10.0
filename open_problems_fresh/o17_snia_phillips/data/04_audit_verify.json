@@ -1,13 +1,13 @@
 {
  "script": "scripts/04_audit_verify.py",
  "generated": "2026-12-26",
- "total": 24,
- "passed": 24,
+ "total": 27,
+ "passed": 27,
  "checks": [
   {
    "name": "A1 腳本清單齊",
    "pass": true,
-   "detail": "actual=['01_verify.py', '02_maser_closure.py', '03_maser_anchor_audit.py', '04_audit_verify.py']"
+   "detail": "actual=['01_verify.py', '02_maser_closure.py', '03_maser_anchor_audit.py', '04_audit_verify.py', '05_phillips_modern_audit.py']"
   },
   {
    "name": "A2 文檔清單齊",
@@ -27,7 +27,7 @@
   {
    "name": "A4 推導時序索引",
    "pass": true,
-   "detail": "rows=9"
+   "detail": "rows=10"
   },
   {
    "name": "A5 時序索引引用檔存在",
@@ -52,7 +52,12 @@
   {
    "name": "B4 三支 exit 0",
    "pass": true,
-   "detail": "{'01_verify.py': 0, '02_maser_closure.py': 0, '03_maser_anchor_audit.py': 0}"
+   "detail": "{'01_verify.py': 0, '02_maser_closure.py': 0, '03_maser_anchor_audit.py': 0, '05_phillips_modern_audit.py': 0}"
+  },
+  {
+   "name": "B5 05_phillips_modern 7/7",
+   "pass": true,
+   "detail": ""
   },
   {
    "name": "C1 黃金比恆等式",
@@ -90,7 +95,17 @@
    "detail": "01_derivation.md:miss=[]; 01_problem_record.md:miss=[]; final_result.md:miss=[]"
   },
   {
+   "name": "C8 Phillips 現代值 token（01_derivation §11）",
+   "pass": true,
+   "detail": "miss=[]"
+  },
+  {
    "name": "D1 Maser 0.01% 全帶撤回指針",
+   "pass": true,
+   "detail": "stale=[]"
+  },
+  {
+   "name": "D4 Phillips α 舊值全帶排除指針",
    "pass": true,
    "detail": "stale=[]"
   },
@@ -117,7 +132,7 @@
   {
    "name": "F1 final_result ≤25 行",
    "pass": true,
-   "detail": "lines=19"
+   "detail": "lines=22"
   },
   {
    "name": "F2 README 無 emoji",

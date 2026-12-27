@@ -39,8 +39,8 @@ TRGB = 72.59×(1−κφ⁻¹) = 69.786（0.02%）｜Miras = 73.291（0.01%）｜
 | 子問題 | 起始狀態 | 現行判詞（2026-12-26）| 證據 |
 |:---|:---|:---|:---|
 | SN Ia `M_B` 零點 | 無公式 | 🟢 閉合 0.10% | `scripts/01_verify.py` 6/6 |
-| Phillips `α` | 無來源 | 🟡 預測 0.0955 vs 觀測 ~0.14（31%）| `01_derivation.md` §3.2 |
-| Phillips `β` | 無來源 | 🟡 預測 2φ=3.236 vs ~3.1（4.4%）| `01_derivation.md` §3.3 |
+| Phillips `α` | 無來源 | 🔴 原式 0.0955 **排除**：DES `0.161±0.001`（65.5σ）、Pantheon+ `0.148±0.004`（13.1σ）| `01_derivation.md` §11 |
+| Phillips `β` | 無來源 | 🔴 原式 2φ=3.236 **張力** 3.87σ（DES 3.12±0.03）| `01_derivation.md` §11 |
 | Maser 1.80% 偏移 | 無公式 | 🔴 經驗閉合撤回；代數 34=F₉ 保留 | `scripts/03_maser_anchor_audit.py` 7/7 |
 | 四大校準統一 | 未統一 | 🟢 三大恆星校準不變；Maser 行撤回 | `02_maser_closure.md` §3＋附註 |
 | 距離階梯 3 Rung | 未一體化 | 🟡 第 1–2 Rung 閉合；第 3 Rung 經驗錨失效 | `SESSION_START.md` |
@@ -53,7 +53,7 @@ TRGB = 72.59×(1−κφ⁻¹) = 69.786（0.02%）｜Miras = 73.291（0.01%）｜
 
 ## 三、驗證與文檔（最新 2026-12-26）
 
-- **驗證**: `scripts/01_verify.py` **6/6** ｜ `scripts/02_maser_closure.py` **5/5** ｜ `scripts/03_maser_anchor_audit.py` **7/7** ｜ `scripts/04_audit_verify.py` **24/24**（全鏈審計）
+- **驗證**: `scripts/01_verify.py` **6/6** ｜ `scripts/02_maser_closure.py` **5/5** ｜ `scripts/03_maser_anchor_audit.py` **7/7** ｜ `scripts/05_phillips_modern_audit.py` **7/7** ｜ `scripts/04_audit_verify.py`（全鏈審計）
 - **外部核對**: O16 於 2026-12-26 09:47 獨立重算（不取本 O 數字作輸入）4/4 全對：max|z_geom|=1.112、max|z_cand|=1.619、|2ΔlnL|=0.683/1.386/0.318/0.988、候選 73.9095、PV 中位 70.8、dev 4.39% → **互證級 ①**（符號約定差異已註明）。
 - **審計報告**: `04_audit_verify.md`；產物 `data/04_audit_verify.json`；logs `logs/01_verify.txt`、`logs/02_maser_closure.txt`、`logs/03_maser_anchor_audit.txt`、`logs/04_audit_verify.txt`
 - **推導文檔**: `01_derivation.md`（第 2 Rung）、`02_maser_closure.md`（第 3 Rung＋四大校準）、`03_o16_handoff_adjudication.md`（上游更正裁定）
@@ -67,8 +67,8 @@ TRGB = 72.59×(1−κφ⁻¹) = 69.786（0.02%）｜Miras = 73.291（0.01%）｜
 | # | 項 | 判定 | 歸屬 |
 |:-:|:--|:--|:--|
 | R1 | Maser 候選 `φ⁻¹/34` 經驗依據 | 🔴 撤回（只對 raw 73.9；PV-corrected 4/4 利幾何）| 本 O（代數保留 🟡）|
-| R2 | Phillips `α` 精確結構 | 🟡 觀測分散 0.10–0.18，結構預測 0.0955 | 本 O |
-| R3 | Phillips `β` 精確值 | 🟡 4.4%（消光系統誤差）| 本 O |
+| R2 | Phillips `α` 結構 | 🔴 原式 `φ⁻²/4` **排除**（DES 65.5σ / Pantheon+ 13.1σ）；無結構公式 | 本 O（重開）|
+| R3 | Phillips `β` 結構 | 🔴 原式 `2φ` **張力** 3.87σ；無結構公式 | 本 O（重開）|
 | R4 | 幾何 `72.59` 正面確認 | 🟡 相容但未確認（max 1.11σ）| 本 O＋外部數據 |
 | R5 | MCP erratum 最終距離 | 🟡 待文獻（O186 已標 transcribed）| O186／外部 |
 | R6 | O127/O170/O148/P8 引用 MCP H₀ | 🟡 屬他主題；O186 已 handoff P8，其餘未見 | 他主題（不代推）|

@@ -1,20 +1,22 @@
 
 [A] 檔件層
-  ✅ A1 腳本清單齊 — actual=['01_verify.py', '02_maser_closure.py', '03_maser_anchor_audit.py', '04_audit_verify.py']
+  ✅ A1 腳本清單齊 — actual=['01_verify.py', '02_maser_closure.py', '03_maser_anchor_audit.py', '04_audit_verify.py', '05_phillips_modern_audit.py']
   ✅ A2 文檔清單齊 — missing=[]
   ✅ A3a 文檔→腳本零斷鏈 — dangling=[]
   ✅ A3b 腳本→文檔零孤兒 — orphan=[]
-  ✅ A4 推導時序索引 — rows=9
+  ✅ A4 推導時序索引 — rows=10
   ✅ A5 時序索引引用檔存在 — missing=[]
 
 [B] 重跑層（scripts 01/02/03）
     01_verify.py: rc=0 pass=6/6
     02_maser_closure.py: rc=0 pass=5/5
     03_maser_anchor_audit.py: rc=0 pass=7/7
+    05_phillips_modern_audit.py: rc=0 pass=7/7
   ✅ B1 01_verify 6/6
   ✅ B2 02_maser_closure 5/5
   ✅ B3 03_maser_anchor_audit 7/7
-  ✅ B4 三支 exit 0 — {'01_verify.py': 0, '02_maser_closure.py': 0, '03_maser_anchor_audit.py': 0}
+  ✅ B4 三支 exit 0 — {'01_verify.py': 0, '02_maser_closure.py': 0, '03_maser_anchor_audit.py': 0, '05_phillips_modern_audit.py': 0}
+  ✅ B5 05_phillips_modern 7/7
 
 [C] 數值層（首原理獨立重算，mpmath 50 dps）
   ✅ C1 黃金比恆等式 — phi=1.6180339887498948482
@@ -24,9 +26,11 @@
   ✅ C5 五個 H₀ 預言 — TRGB=69.7861 Miras=73.291 SH0ES=73.0386 Maser=73.909503
   ✅ C6 代數 34 = F₉ = N_d − 10 — F9=34.0
   ✅ C7 主文檔數值 token 一致 — 01_derivation.md:miss=[]; 01_problem_record.md:miss=[]; final_result.md:miss=[]
+  ✅ C8 Phillips 現代值 token（01_derivation §11） — miss=[]
 
 [D] 判詞層
   ✅ D1 Maser 0.01% 全帶撤回指針 — stale=[]
+  ✅ D4 Phillips α 舊值全帶排除指針 — stale=[]
   ✅ D2 四件套狀態 = 部分閉合
   ✅ D3 裁定文檔含 PV-corrected / 中位 70.8 / 4/4
 
@@ -35,10 +39,10 @@
   ✅ E2 check 對 O17 零命中 — hits=[]
 
 [F] 版式層
-  ✅ F1 final_result ≤25 行 — lines=19
+  ✅ F1 final_result ≤25 行 — lines=22
   ✅ F2 README 無 emoji — found=[]
 
 ==============================================================================
-AUDIT RESULT: 24/24 PASS
+AUDIT RESULT: 27/27 PASS
 data → data/04_audit_verify.json
 ==============================================================================

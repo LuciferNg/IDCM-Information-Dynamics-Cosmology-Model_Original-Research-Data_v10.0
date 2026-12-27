@@ -1,0 +1,92 @@
+{
+ "script": "scripts/05_phillips_modern_audit.py",
+ "generated": "2026-12-26",
+ "alpha_pred": 0.09549150281252627,
+ "beta_pred": 3.23606797749979,
+ "eps": 0.1545084971874737,
+ "z": {
+  "alpha_des": 65.50849718747372,
+  "alpha_pp": 13.127124296868429,
+  "alpha_des_lo": 5.188562148434217,
+  "beta_des": 3.8689325833263233,
+  "beta_pp": 3.6516994374947487
+ },
+ "res": {
+  "pred": 0.09549150281252627,
+  "des_rms": 0.168,
+  "des_sgray": 0.04,
+  "dev_rms_pct": 43.15981975444865,
+  "ratio_sgray": 2.387287570313157
+ },
+ "verdict": {
+  "alpha": "refuted (z>=5)",
+  "beta": "tension (3<=z<5)",
+  "residual": "refuted"
+ },
+ "inputs": {
+  "DES-SN5YR": {
+   "cite": "Abbott+2024 arXiv:2401.02929",
+   "alpha": [
+    0.161,
+    0.001
+   ],
+   "beta": [
+    3.12,
+    0.03
+   ],
+   "sigma_gray": 0.04,
+   "rms": 0.168
+  },
+  "Pantheon+": {
+   "cite": "Brout+2022 ApJ 938 110 Table 2 (BS21)",
+   "alpha": [
+    0.148,
+    0.004
+   ],
+   "beta": [
+    3.09,
+    0.04
+   ],
+   "rms": 0.171
+  }
+ },
+ "checks": [
+  {
+   "name": "T1 α vs DES-SN5YR",
+   "pass": true,
+   "detail": "|0.09549−0.161±0.001| = 65.5σ ⟹ 排除 (z≥5)"
+  },
+  {
+   "name": "T2 α vs Pantheon+",
+   "pass": true,
+   "detail": "|0.09549−0.148±0.004| = 13.1σ ⟹ 排除"
+  },
+  {
+   "name": "T3 α vs DES 系統變體最低",
+   "pass": true,
+   "detail": "|0.09549−0.137±0.008| = 5.2σ ⟹ 變體亦排除"
+  },
+  {
+   "name": "T4 β vs DES-SN5YR",
+   "pass": true,
+   "detail": "|3.2361−3.12±0.03| = 3.87σ ⟹ 張力 (3≤z<5)"
+  },
+  {
+   "name": "T5 β vs Pantheon+",
+   "pass": true,
+   "detail": "|3.2361−3.09±0.04| = 3.65σ ⟹ 張力"
+  },
+  {
+   "name": "T6 殘差 vs DES RMS/σ_gray",
+   "pass": true,
+   "detail": "pred=0.0955 vs RMS=0.168 (dev 43.2%) ; vs σ_gray=0.04 (×2.39)"
+  },
+  {
+   "name": "T7 ε 溯源 = O10 CMB 參數",
+   "pass": true,
+   "detail": "ε=φ⁻¹/4=0.154508；O17 內無 ε 推導（只出現在 α 式）⟹ α 式非結構推導"
+  }
+ ],
+ "passed": 7,
+ "total": 7
+}
