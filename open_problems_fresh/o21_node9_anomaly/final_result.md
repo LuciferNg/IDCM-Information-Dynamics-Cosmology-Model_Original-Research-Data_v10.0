@@ -13,9 +13,11 @@ Node 9（l=214.92°, b=-31.16°, hop=1, color=0）位於 A₅ 晶格**透明區�
 - 三地圖 spread: SMICA -106.99 / NILC -107.21 / Commander -104.47 → **2.58%** 🟢🟢（rank 3/60 一致, corr ≥ 0.9951）
 - **跨儀器 QA6**（WMAP 9yr ILC，**非 Planck**）: node9 **-114.01 μK**、rank **3/60 = Planck**、r(60節點)=**0.9860**、z差 0.194、|ΔT₉|/σ₆₀=0.153 → **5/5 PASS** ⟹ Planck 共同系統誤差**排除**
 - 測地線脊線: +78.3 μK @ 1.0°/13.3°；四尺度 ℓ_peak = 13.28/13.81/14.73/13.41° **釘死（≤1.31°）** ⟹ 幾何波腹，非平滑 artifact；Δ(T₀−T₉) 於 10° **符號反轉**（−27.2→+21.5）
+- **樣本外盲測 QA4**（WMAP，從未參與框架建立）: frust gap **+19.432** vs Planck 18.641（差 4.2%）、perm p **0.0140** vs 0.0164、邊層 Spearman **ρ=0.9520** ⟹ **4/4 PASS** 🟢🟢 框架非 Planck-only 後驗
+- **QA8 node0 抬升分解**: 卷積半群律 4.17°⊗G(9.0891°)≡10° cache，**max|Δ|=0.0000 μK（60/60 節點）** ⟹ +65.36 μK 抬升**純幾何**；「脊線混入」假設 🔴 否證（L3/L4 誠實負）
 
 ## 依賴
-O3 → O21 → O26（node-57 區域, 同為 O3 閉環審計）｜ 承接 O23 `XM3`（QA6，已收）
+O3 → O21 → O26（node-57 區域, 同為 O3 閉環審計）｜ 承接 O23 `XM3`（QA6，已收）｜ 發還 O19 `QA7`（脊線物理身份）
 
 ---
-驗證: `05_hallucination_check.py` 15/15 ✅ · `06_doc_chain_verify.py` 70/70 ✅ · `08_geodesic_10deg.py` 3/3 ✅ · `09_nonplanck_verify.py` 5/5 ✅ · `07_audit_verify.py` 55/55 ✅（見 `08_audit_verify.md`）
+驗證: `05_hallucination_check.py` 15/15 ✅ · `06_doc_chain_verify.py` 70/70 ✅ · `08_geodesic_10deg.py` 3/3 ✅ · `09_nonplanck_verify.py` 5/5 ✅ · `10_transparency_blind_test.py` 4/4 ✅ · `11_node0_lift_source.py` 2/4（核心 L1/L2 精確 ✅）· `07_audit_verify.py` 見 `08_audit_verify.md`

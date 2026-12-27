@@ -47,8 +47,10 @@ chk("A1", f"scripts 編號連續 01–{len(scripts):02d}（現 {len(scripts)} �
 
 # A2: data 實體集（動態：與文檔引用一致由 A8/A9 保證，此處只驗存在且非空）
 datas = sorted(f for f in os.listdir(os.path.join(O21, "data")) if f.endswith(".json"))
-chk("A2", "data 集合存在且 ≥11 個 json（含 QA3/QA6 產物）",
-    len(datas) >= 11 and "geodesic_10.0deg.json" in datas and "nonplanck_verify.json" in datas,
+chk("A2", "data 集合存在且 ≥13 個 json（含 QA3/QA4/QA6/QA8 產物）",
+    len(datas) >= 13 and all(x in datas for x in
+    ["geodesic_10.0deg.json", "nonplanck_verify.json",
+     "transparency_blind_test.json", "node0_lift_source.json"]),
     f"{len(datas)}: {datas}")
 
 # A3: 推導文檔集（動態：編號連續）
@@ -128,6 +130,9 @@ RERUN = {
     "06_doc_chain_verify.py":    {"expect_exit": 0, "expect_pass": 70, "expect_total": 70},
     "08_geodesic_10deg.py":      {"expect_exit": 0, "expect_pass": 3,  "expect_total": 3},
     "09_nonplanck_verify.py":    {"expect_exit": 0, "expect_pass": 5,  "expect_total": 5},
+    "10_transparency_blind_test.py": {"expect_exit": 0, "expect_pass": 4, "expect_total": 4},
+    # QA8：核心 L1/L2 精確通過，輔助 L3/L4 誠實否證 ⟹ 2/4 為**預期值**（非缺陷）
+    "11_node0_lift_source.py":       {"expect_exit": 0, "expect_pass": 2, "expect_total": 4},
 }
 for stem, spec in RERUN.items():
     path = os.path.join(O21, "scripts", stem)
@@ -266,6 +271,24 @@ chk("C18", "10° Δ(T0−T9) = +21.510（4.17° 之 −27.197 符號反轉）",
     d10_raw > 0 and abs(d10_raw - 21.510) < 0.05,
     f"{d10_raw:+.4f}（4.17° = {T[0]-T[9]:+.4f}）")
 
+# ── QA4（透明度框架樣本外）：C19 從 WMAP RAW 重算 frust gap ────────
+if "T_w" in globals():
+    f_w = np.array([abs(T_w[i] - T_w[j]) for i, j in edges if color_arr[i] == color_arr[j]])
+    n_w = np.array([abs(T_w[i] - T_w[j]) for i, j in edges if color_arr[i] != color_arr[j]])
+    gap_w = n_w.mean() - f_w.mean()
+    chk("C19", "QA4 WMAP frust=32.080 ∧ gap=+19.432 μK（樣本外獨立重算）",
+        abs(f_w.mean() - 32.080) < 0.05 and abs(gap_w - 19.432) < 0.05,
+        f"frust={f_w.mean():.4f} normal={n_w.mean():.4f} gap={gap_w:+.4f}")
+else:
+    chk("C19", "QA4 WMAP frust gap", False, "T_w 未定義（缺 WMAP 圖）")
+
+# ── QA8（node0 抬升）：C20 卷積半群律 —— 4.17° ⊗ G(9.0891°) ≡ 10° cache
+m_pred10 = hp.smoothing(m, fwhm=np.radians((10.0 ** 2 - 4.17 ** 2) ** 0.5))
+T_pred10 = m_pred10[pix] * 1e6
+dmax = float(np.abs(T_pred10 - T10).max())
+chk("C20", "QA8 卷積半群律 max|Δ| = 0.0000 μK（60 節點 ⟹ 抬升純幾何）",
+    dmax < 0.01, f"max|Δ|={dmax:.6f} μK")
+
 # ══════════════════════════════════════════════════════════════════
 # D 判詞層
 # ══════════════════════════════════════════════════════════════════
@@ -320,6 +343,13 @@ chk("D9", "QA3 與 QA6 於 problem_start 標 🟢 已收",
     re.search(r"QA3[^\n]{0,140}🟢", ps) is not None
     and re.search(r"QA6[^\n]{0,140}🟢", ps) is not None,
     "QA3/QA6 狀態")
+
+# D10: QA4 / QA8 已收（本輪）
+chk("D10", "QA4 與 QA8 於 problem_start 標 🟢 已收",
+    re.search(r"QA4[^\n]{0,180}🟢", ps) is not None
+    and re.search(r"QA8[^\n]{0,180}🟢", ps) is not None,
+    f"QA4={re.search(r'QA4[^\\n]{0,180}🟢', ps) is not None} "
+    f"QA8={re.search(r'QA8[^\\n]{0,180}🟢', ps) is not None}")
 
 # D7: 文檔↔腳本↔判詞對照表在 01_problem_record
 chk("D7", "01_problem_record 含文檔↔腳本↔判詞對照",

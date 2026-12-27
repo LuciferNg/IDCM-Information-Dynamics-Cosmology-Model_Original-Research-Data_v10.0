@@ -86,6 +86,8 @@
 | 5 | `07_transparency_framework.md` | `scripts/04_transparency_verify.py` | `data/transparency_verify.json` | frust gap 18.64 μK（p=0.0164）⟹ 透明框架 🟢 |
 | 6 | `09_geodesic_10deg.md` | `scripts/08_geodesic_10deg.py` | `data/geodesic_10.0deg.json` | 四尺度 ℓ_peak 釘死（≤1.31°）⟹ 幾何波腹 🟢（QA3 收） |
 | 7 | `10_nonplanck_verify.md` | `scripts/09_nonplanck_verify.py` | `data/nonplanck_verify.json` ＋ `data/maps/wmap_ilc_9yr_v5.fits` | WMAP rank 3=3、r=0.9860 ⟹ H3 🔴 完全否證 🟢（QA6 收） |
+| 8 | `11_transparency_blind_test.md` | `scripts/10_transparency_blind_test.py` | `data/transparency_blind_test.json` | WMAP 樣本外 gap +19.432（差 4.2%）、ρ=0.9520 ⟹ 框架非 Planck-only 後驗 🟢（QA4 收） |
+| 9 | `12_node0_lift_source.md` | `scripts/11_node0_lift_source.py` | `data/node0_lift_source.json` | 卷積半群律 max\|Δ\|=0.0000 μK（60/60）⟹ +65.36 μK 抬升純幾何 🟢；脊線假設 🔴 否證（QA8 收） |
 | 總合 | `02_results.md` | —（第一輪總合報告） | — | 五步結果總表 ＋ 假說判決 |
 | 核對 | `05_hallucination_check.py` 15/15 · `06_doc_chain_verify.py` 70/70 | — | — | RAW 獨立重算全綠 |
 | 審計 | `08_audit_verify.md` | `scripts/07_audit_verify.py` | — | A–F 六層全鏈一致 |

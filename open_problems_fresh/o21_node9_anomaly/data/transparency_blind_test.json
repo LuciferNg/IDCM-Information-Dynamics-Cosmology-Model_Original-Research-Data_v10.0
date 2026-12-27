@@ -1,0 +1,56 @@
+{
+ "task": "QA4 — transparency framework out-of-sample blind test (WMAP, never used for framework)",
+ "note": "WMAP 於 QA6 只用於 node9 溫度，從未算邊統計 ⟹ 對框架而言為真樣本外",
+ "seed": 20261227,
+ "n_perm": 10000,
+ "edges": {
+  "total": 120,
+  "frustration": 32,
+  "normal": 88
+ },
+ "planck": {
+  "frust_mean": 34.47724281357978,
+  "normal_mean": 53.11857522501255,
+  "gap_uK": 18.64133241143277
+ },
+ "wmap": {
+  "frust_mean": 32.08026728671533,
+  "normal_mean": 51.512316516371044,
+  "gap_uK": 19.43204922965571,
+  "perm_p": 0.014,
+  "perm_count": 140
+ },
+ "cross_map_spearman": {
+  "rho": 0.9519549968747828,
+  "p": 1.742016886512149e-62
+ },
+ "checks": [
+  {
+   "id": "B1",
+   "name": "sign(gap_WMAP)=sign(gap_Planck) 且 gap_WMAP>0",
+   "pass": true,
+   "detail": "gap_W=+19.432, gap_P=+18.641"
+  },
+  {
+   "id": "B2",
+   "name": "gap_WMAP > 10.0 μK（Planck 值之 54%）",
+   "pass": true,
+   "detail": "19.432 μK"
+  },
+  {
+   "id": "B3",
+   "name": "permutation p_WMAP < 0.05",
+   "pass": true,
+   "detail": "p=0.0140（Planck p=0.0164）"
+  },
+  {
+   "id": "B4",
+   "name": "邊層 Spearman ρ(Planck,WMAP) > 0.50",
+   "pass": true,
+   "detail": "ρ=0.9520"
+  }
+ ],
+ "n_pass": 4,
+ "n_total": 4,
+ "verdict": "🟢 通過樣本外前瞻檢驗（QA4 可收）"
+}
