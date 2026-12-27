@@ -1,0 +1,43 @@
+{
+  "quaternions_2I": 120,
+  "rotation_matrices": 60,
+  "order_distribution": {
+    "1": 1,
+    "2": 15,
+    "3": 20,
+    "5": 24
+  },
+  "a5_expected": {
+    "1": 1,
+    "2": 15,
+    "3": 20,
+    "5": 24
+  },
+  "orthogonality_violations": 0,
+  "det_violations": 0,
+  "closure_checked_products": 1200,
+  "G1_group_exact": true,
+  "orbit_vs_file": {
+    "max_dev_deg": 21.40356030413673,
+    "median_dev_deg": 7.048971147560913,
+    "G2": false
+  },
+  "edge_stats_file": {
+    "n_edges": 120,
+    "min_deg": 26.09131943022442,
+    "max_deg": 26.166418110530607,
+    "spread": 0.0028741655995513475
+  },
+  "edge_stats_orbit": {
+    "n_edges": 110,
+    "min_deg": 19.468188878198223,
+    "max_deg": 29.964923226757705,
+    "spread": 0.4200487638548045
+  },
+  "G3_intrinsic_spread": true,
+  "identity": {
+    "combinatorial": "rhombicosidodecahedron skeleton (deg 4, 60 V, 120 E)",
+    "metric": "NOT uniform (intrinsic edge spread 42.0049%)"
+  },
+  "upstream_request_revision": "群層唔需上游；只求 seed（冷斑方向）更高精度座標即可延精度"
+}

@@ -1,0 +1,33 @@
+{
+  "tol_deg": 0.1,
+  "candidates": 960,
+  "sym_order": 60,
+  "sym_order_distribution": {
+    "1": 1,
+    "5": 24,
+    "3": 20,
+    "2": 15
+  },
+  "closure_checked_products": 600,
+  "closure_ok": true,
+  "max_match_residual_deg": 0.00016360851707724526,
+  "median_match_residual_deg": 0.0001234241948706678,
+  "T1_is_single_a5_orbit": true,
+  "T2_optimal_seed": {
+    "min_spread": 8.944968922139317e-06,
+    "offset_deg": 1.912,
+    "offset_du_dv": [
+      -1.912,
+      0.0
+    ],
+    "edge_min_deg": 25.899584795431462,
+    "edge_max_deg": 25.8998164674072,
+    "exists_equilateral_limit": true
+  },
+  "file_edge_spread": 0.0028741655995513475,
+  "file_n_edges": 120,
+  "identity": {
+    "group": "single A5 orbit (proved frame-independently)",
+    "metric": "NOT exact rhombicosidodecahedron; equilateral limit off by 1.9120 deg"
+  }
+}

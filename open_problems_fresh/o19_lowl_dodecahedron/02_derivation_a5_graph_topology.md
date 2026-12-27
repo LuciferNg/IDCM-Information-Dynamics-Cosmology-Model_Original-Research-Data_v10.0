@@ -112,3 +112,19 @@ Planck CMB 低 ℓ 異常（60° 尺度、奇偶缺失、四極-八極對齊、�
 - Log：`open_problems_fresh/o19_lowl_dodecahedron/logs/01_a5_node_analysis.txt`
 - 驗證支：`open_problems_fresh/o19_lowl_dodecahedron/scripts/99_verify.py`、`open_problems_fresh/o19_lowl_dodecahedron/scripts/99_audit.py`
 - 上層記錄：`open_problems_fresh/o19_lowl_dodecahedron/01_problem_record.md`
+
+---
+
+## 附註（2026-12-27 第六輪 append；上文不動）—— 身份判詞重判
+
+`17_derivation_up1_a5_orbit_identity.md`（`scripts/19`、`scripts/20`）以**框架無關**判據
+（節點集自身之轉動對稱群）得：
+
+| 層 | 判 |
+|:--|:--|
+| 群層 | ✅ 節點集 = **單一 A₅ 軌道**（置換去重 \|Sym\| = **60**、階分佈 **{1,15,20,24}**、封閉、殘差 **0.0002°**）；A₅ 另可由 ℚ(√5) 之 120 個單位四元數精確構造 |
+| 組合層 | ✅ 與 rhombicosidodecahedron 骨架同型（60 頂點／度 4／120 邊） |
+| **度量層** | 🔴 **原「= Rhombicosidodecahedron」降為「≈」**：精確等邊軌道存在，但需 seed 偏離冷斑方向 **1.9120°**；實測邊長離散 **0.2874%**（26.091319–26.166418°） |
+
+⟹ 節點集係 A₅ 軌道之**一般位置取樣**（seed = 冷斑方向），近似但唔等於均勻立體。
+「斜二十面體／Rhombicosidodecahedron」只可作組合／近似身份，**不可作精確身份**。

@@ -37,6 +37,7 @@ DERIV_DOCS = [
     "14_derivation_qa7_ridge.md",
     "15_derivation_cl7_high_ell.md",
     "16_derivation_qa7_ridge_mechanism.md",
+    "17_derivation_up1_a5_orbit_identity.md",
 ]
 NUMBERED_DOCS = ["01_problem_record.md"] + DERIV_DOCS[:3] + ["05_handover.md"] + DERIV_DOCS[3:7] + \
                 ["10_audit_verify_20261226.md"] + DERIV_DOCS[7:]
@@ -54,6 +55,7 @@ SCRIPTS_EXPECTED = [
     "13_erratum_and_cl6.py", "14_so3_axis_gate.py", "15_qa7_ridge_modes.py",
     "16_cl7_high_ell_detectability.py",
     "17_qa7_low_ell_map.py", "18_qa7_ridge_band_localization.py",
+    "19_up1_exact_a5_orbit.py", "20_up1b_symmetry_group.py",
     "99_verify.py", "99_audit.py", "99_doc_audit.py", AUDIT_SELF,
 ]
 

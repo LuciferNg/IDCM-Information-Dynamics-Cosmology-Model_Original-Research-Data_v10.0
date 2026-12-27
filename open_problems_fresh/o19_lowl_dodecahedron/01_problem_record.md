@@ -167,6 +167,7 @@ data/
 | `14_derivation_qa7_ridge.md` | `scripts/15_qa7_ridge_modes.py` | 承接 O21 QA7（脊線模分解） |
 | `15_derivation_cl7_high_ell.md` | `scripts/16_cl7_high_ell_detectability.py` | 第五輪（CL7：窗口為空） |
 | `16_derivation_qa7_ridge_mechanism.md` | `scripts/17_qa7_low_ell_map.py`、`scripts/18_qa7_ridge_band_localization.py` | 第五輪（QA7-1：脊線機制） |
+| `17_derivation_up1_a5_orbit_identity.md` | `scripts/19_up1_exact_a5_orbit.py`、`scripts/20_up1b_symmetry_group.py` | 第六輪（UP1：群精確＋身份重判） |
 | `problem_start.md` | — | 問題入口（四件套） |
 | `SESSION_START.md` | — | 啟動文件（四件套） |
 | `README.md` | — | 索引（四件套） |
