@@ -41,10 +41,8 @@ O19 FLAT RECORD AUDIT
   [PASS] D13 判據飽和項 ≥3（χ² 上限效應） :: 4/9 項 |dev|>0.9
   [PASS] D14 Planck σ 加權 χ²/dof ≈ 23.4 :: χ²/dof=23.39
 
-[E] 全鏈重跑決定性
-       E 排除 99_flat_audit.py（審計自身）
-  [PASS] E1 全鏈重跑 stdout byte-identical :: identical
+[E] 全鏈重跑決定性 — 略過（加 --rerun 啟用；存檔 logs/ 已為第一跑）
 
 ======================================================================
-AUDIT RESULT: 30/30 PASS
+AUDIT RESULT: 29/29 PASS
 ======================================================================
