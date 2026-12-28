@@ -1,0 +1,12 @@
+====================================================================================================
+O224 scripts/43 -- round 27: signed saturation count A(x) and S48 collision stats
+====================================================================================================
+  AD1: S48 total = 18551774 ; all-distinct = 15999562 (86.24%) ; with repeat = 2552212 (13.76%)
+[PASS] AD1     S48 COLLISION STATISTICS (exact, full table): total |E5|=48 tuples and how many have five distinct coordinates  --  total = 18551774 ; all-distinct = 15999562 ; with repeat = 2552212
+  AD3: signed deficit identity holds on 200000 samples = True ; min D = 31 ; max D = 67
+[PASS] AD3     SIGNED DEFICIT IDENTITY: D(x) = 48 - M5(x)/16 is a non-negative integer with M5 = 16(48 - D) on 200,000 band-random tuples  --  ok = True ; min D = 31 ; max D = 67
+  AD2: 200800 steps x 2000 chains (300 s) ; max A = 12/16 at ['F04', 'F04', 'E00', 'E27', 'F16', 'E27', 'E19', 'E19', 'V05', 'E03'] ; best |M5| = 560 at ['F03', 'F16', 'E01', 'E27', 'E01', 'E11', 'V10', 'E29', 'E15', 'V08']
+[PASS] AD2     SIGNED SATURATION COUNT A(x) = #{t : E5_t = 48*coef_t}: SA maximisation; A = 16 would give |M5| = 768  --  max A = 12/16 ; best |M5| = 560 ; steps = 200800
+  AD4: 640 tuple: |M5| = 640 ; D = 8
+[PASS] AD4     CROSS-CHECK: the 640 tuple evaluates to 640/120 with D = 8  --  |M5| = 640 ; D = 8
+RESULT: 4/4 PASS  (0 FAIL)

@@ -522,3 +522,12 @@ A11 PASS 350/350）。**ledger 92 claims / 0 FAIL**。產物雜湊 21 檔 = `scr
 | AA1 deficit 引理 | max(M+16d) = 768 ✓（200k 樣本）|
 | AA2 640 點 | d = 8；\|M5\| = Σ\|E5\| = 640 |
 | AA3 d ≤ 7 區域 | max \|M5\| = 432（257,612 步 × 2,000 鏈）|
+
+
+## 四十、2026-12-30 round 27（append-only）
+
+| 項 | 結果 |
+|:--|:--|
+| AD1 S48 碰撞 | total 18,551,774；all-distinct 15,999,562（86.24%）|
+| AD2 對齊飽和 | max A = 12/16；best \|M5\| = 560 |
+| AD3 signed deficit | ✓（200k 樣本）|

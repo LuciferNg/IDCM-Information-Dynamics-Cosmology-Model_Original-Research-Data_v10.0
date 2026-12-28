@@ -59,3 +59,5 @@ Four groups, all inside this folder (nothing needed from outside except `data/` 
 - **2026-12-30 round 25**：`41_e5_round25.py`（外層 SA 88M 提案 → 608；飽和集 S=16 max 384；Z3 FAIL 照錄；`docs/15` §13）。
 
 - **2026-12-30 round 26**：`42_e5_round26.py`（deficit 引理；640 = d=8 飽和對齊；d≤7 區域 max 432；`docs/15` §14）。
+
+- **2026-12-30 round 27**：`43_e5_round27.py`（S48 碰撞統計 86.24% 全相異；對齊飽和 A max 12/16；signed deficit 恆等；`docs/15` §15）。

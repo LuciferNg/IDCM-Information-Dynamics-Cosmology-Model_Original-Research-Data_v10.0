@@ -1,0 +1,72 @@
+{
+ "AD1": {
+  "total": 18551774,
+  "all_distinct": 15999562,
+  "with_repeat": 2552212
+ },
+ "AD2": {
+  "maxA": 12,
+  "bestM": 560,
+  "steps": 200800,
+  "chains": 2000,
+  "seconds": 300.0008704662323,
+  "tupleA": [
+   "F04",
+   "F04",
+   "E00",
+   "E27",
+   "F16",
+   "E27",
+   "E19",
+   "E19",
+   "V05",
+   "E03"
+  ],
+  "tupleM": [
+   "F03",
+   "F16",
+   "E01",
+   "E27",
+   "E01",
+   "E11",
+   "V10",
+   "E29",
+   "E15",
+   "V08"
+  ]
+ },
+ "AD3": {
+  "ok": true,
+  "minD": 31,
+  "maxD": 67
+ },
+ "script": "43_e5_round27",
+ "claims": [
+  {
+   "tag": "AD1",
+   "name": "S48 COLLISION STATISTICS (exact, full table): total |E5|=48 tuples and how many have five distinct coordinates",
+   "ok": true,
+   "detail": "total = 18551774 ; all-distinct = 15999562 ; with repeat = 2552212"
+  },
+  {
+   "tag": "AD3",
+   "name": "SIGNED DEFICIT IDENTITY: D(x) = 48 - M5(x)/16 is a non-negative integer with M5 = 16(48 - D) on 200,000 band-random tuples",
+   "ok": true,
+   "detail": "ok = True ; min D = 31 ; max D = 67"
+  },
+  {
+   "tag": "AD2",
+   "name": "SIGNED SATURATION COUNT A(x) = #{t : E5_t = 48*coef_t}: SA maximisation; A = 16 would give |M5| = 768",
+   "ok": true,
+   "detail": "max A = 12/16 ; best |M5| = 560 ; steps = 200800"
+  },
+  {
+   "tag": "AD4",
+   "name": "CROSS-CHECK: the 640 tuple evaluates to 640/120 with D = 8",
+   "ok": true,
+   "detail": "|M5| = 640 ; D = 8"
+  }
+ ],
+ "n_pass": 4,
+ "n_claims": 4
+}
