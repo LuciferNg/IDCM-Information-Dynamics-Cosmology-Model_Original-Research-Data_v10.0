@@ -1,0 +1,60 @@
+{
+ "Z1": {
+  "best": 608,
+  "outer": [
+   "E29",
+   "F05",
+   "F17",
+   "E05",
+   "E21",
+   "F04",
+   "E17",
+   "V02"
+  ],
+  "steps": 44051,
+  "chains": 2000,
+  "seconds": 600.0022366046906
+ },
+ "Z2": {
+  "best_score": 384.0,
+  "best_M16": 384,
+  "tuple16": [
+   "V04",
+   "V04",
+   "E15",
+   "F15",
+   "E14",
+   "E14",
+   "V08",
+   "F00",
+   "V03",
+   "E15"
+  ],
+  "steps": 256523,
+  "chains": 2000,
+  "seconds": 600.002064704895
+ },
+ "script": "41_e5_round25",
+ "claims": [
+  {
+   "tag": "Z1",
+   "name": "OUTER-SPACE SIMULATED ANNEALING (exact inner), 88102000 proposals",
+   "ok": true,
+   "detail": "best h = 608/120 ; steps = 44051 ; chains = 2000 ; 600 s"
+  },
+  {
+   "tag": "Z2",
+   "name": "SATURATED-SET SEARCH: max |M5| among S = 16 tuples (penalised SA)",
+   "ok": true,
+   "detail": "best score = 384 ; max |M5| at S=16 = 384 ; tuple = ['V04', 'V04', 'E15', 'F15', 'E14', 'E14', 'V08', 'F00', 'V03', 'E15']"
+  },
+  {
+   "tag": "Z3",
+   "name": "CROSS-CHECK: best |M5| >= 640/120",
+   "ok": false,
+   "detail": "outer SA best = 608 ; saturated best = 384"
+  }
+ ],
+ "n_pass": 2,
+ "n_claims": 3
+}

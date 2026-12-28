@@ -55,3 +55,5 @@ Four groups, all inside this folder (nothing needed from outside except `data/` 
 - **2026-12-30 round 23**：`39_symmetry_tiebreak.py`（2I 軸作用 60 個相異置換；tie 1200/7440；等變 mismatch 72000/892800；orbit 640 只 4/120；`docs/15` §11）。
 
 - **2026-12-30 round 24**：`40_e5_round24.py`（vertex-outer 8 軸池 16.7M → 528；飽和 S 可達 16/16 但 |M5|=192；640 剖面 F=304,G=336；`docs/15` §12）。
+
+- **2026-12-30 round 25**：`41_e5_round25.py`（外層 SA 88M 提案 → 608；飽和集 S=16 max 384；Z3 FAIL 照錄；`docs/15` §13）。

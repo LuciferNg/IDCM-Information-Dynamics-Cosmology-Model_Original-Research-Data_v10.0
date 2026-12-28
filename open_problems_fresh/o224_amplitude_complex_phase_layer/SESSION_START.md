@@ -515,3 +515,10 @@ cron `e36152fbb3a2` 2027-02-28 10:00 檢查。
 ## 三十三、2026-12-30 round 24：vertex-outer 池 ＋ 飽和計數 ＋ 640 剖面（append-only）
 
 `40_e5_round24.py` 4/4 PASS：Y1 vertex-outer 8 軸池 16,777,216 → 528/120；Y2 飽和 S 可達 16/16 但該點 |M5| = 192（符號相消）⟹ 768 之障礙係符號對齊非飽和；Y3 640 = F 304 + G 336；docs/15 §12。
+
+
+---
+
+## 三十四、2026-12-30 round 25：外層 SA ＋ 飽和集搜索（append-only）
+
+`41_e5_round25.py` 2/3 PASS（1 FAIL 照錄）：Z1 外層 SA 88,102,000 提案 → 608/120；Z2 飽和集 S=16 max |M5| = 384；Z3 FAIL = heuristic 未及 640（非反證）。docs/15 §13。
