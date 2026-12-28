@@ -13,3 +13,31 @@ Four groups, all inside this folder (nothing needed from outside except `data/` 
 * Full chain map, round table and known limits: `../docs/07_script_chain.md`.
 * Probes are CWD-dependent (they `sys.path.insert(0,'scripts')`): run them from the O224 root,
   e.g. `/usr/bin/python3 scripts/probe_r4.py`.
+
+
+**2026-12-28 新增**：`19_doc_drift_audit.py`（文檔數字／引用漂移審計：C1–C5）、
+`20_sq1_sequential_bound.py`（SQ1：SO 序貫模型族古典界 — C0／C_seq／C_mem(m)／C_2I；`docs/09`）。
+
+- **2026-12-28 再加**：`21_sq2_c2i_exact.py`（SQ2：C_2I 之 GF(2) 精確判 — argmax/first8 UNSAT；隨機軸 1/20 SAT 見證 M4=960/120=8；ILS 下界 784/120；`docs/10`）。
+
+- **2026-12-28 再加**：`22_sq3_fixed_axis_search.py`（SQ3 固定軸組：rank 599／codim 361、ILS K=80→M4=800/120、syndrome MITM wt≤4 無；`docs/11`；歸檔 `22_…_v1.py` = SA 初版）。
+
+- **2026-12-28 再加**：`23_sq3_cpsat.py`（SQ3 CP-SAT：obj 80、dual bound 26；`docs/12`）。
+
+- **2026-12-28 再加**：`24_sq3_cpsat_decision.py`（SQ3 判決式 CP-SAT；`docs/13`）。
+
+- **2026-12-28 再加**：`25_sq3_gauge_reduction.py`（SQ3 gauge 化約：ker(A) 361 維 → 599 變數系統；奇偶引理 K 恆偶；CP-SAT 60 s dual bound 65；`docs/14`）。
+
+- **2026-12-28 再加**：`26_sq3_lp_bound.py`（SQ3 壓縮系統之 parity-polytope LP 鬆弛：最優值 1.5 ⟹ 鬆弛近乎無效；`docs/14` §4）。
+
+- **2026-12-28 再加**：`27_sq3_sat_probe.py`（SQ3 SAT 探針：parity clauses＋totalizer，Cadical195；`docs/14` §5）。
+
+- **2026-12-28 再加**：`28_sq3_cms_probe.py`（SQ3 CryptoMiniSat XOR-native 探針：T=80 150 s 無果；`docs/14` §7）。
+
+- **2026-12-28 再加**：`29_sq3_obstruction_packing.py`（SQ3 對偶證書檢查：obstruction 120 條、min wt 14、packing 7；`docs/14` §8）。
+
+- **2026-12-28 再加**：`30_sq3_daemon.py`（SQ3 長期 CP-SAT daemon＋checkpoint；systemd user service `o224-sq3.service`；`docs/14` §9）。
+
+- **2026-12-28 再加**：`31_sq3_z3_probe.py`（SQ3 z3 Optimize 探針正式化 → unknown 300 s；`docs/14` §10）。
+
+- **2026-12-28 round 16–17**：`32_e5_global_attack.py`（n=5 攻擊：E5 表、分離恆等、池內精確、heuristic 560/120）· `33_e5_deep_search.py`（深搜 → 640/120；2-flip 局部最優）；`10_e5.py` 更正（E5 read-then-advance；`docs/15`）。

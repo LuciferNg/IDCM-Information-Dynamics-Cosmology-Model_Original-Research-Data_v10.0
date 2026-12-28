@@ -1,0 +1,8 @@
+T1 argmax  -> unsat {"status": "unsat"}
+T1 first8  -> unsat {"status": "unsat"}
+T3 random axis tuples: 1/20 sat
+T3 first sat axes = [28, 17, 29, 45, 12, 14, 44, 9] -> M4 = 960/120 (per-term [120, -120, -120, -120, -120, -120, -120, 120])
+T4[argmax] ILS best = 784/120 = 6.533333 (restarts=30, perturb tours=40)
+T4[first8] ILS best = 744/120 = 6.200000 (restarts=30, perturb tours=40)
+T2 witness M4 == 960 anywhere: True
+wrote /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o224_amplitude_complex_phase_layer/data/21_sq2_c2i_exact.json

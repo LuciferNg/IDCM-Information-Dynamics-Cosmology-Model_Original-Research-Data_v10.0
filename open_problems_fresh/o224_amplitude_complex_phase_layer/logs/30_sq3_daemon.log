@@ -1,0 +1,19 @@
+2026-12-28 22:11:55 daemon start: rank=599 M=960 chunk=20s workers=4
+2026-12-28 22:11:55 checkpoint seeded (bound 71, witness 80)
+2026-12-28 22:11:55 checkpoint loaded: {"bound": 71, "objective": 80, "best_obj": 80, "chunks": 0, "init": "seeded from docs/14 (bound 71, witness K=80)"}
+2026-12-28 22:12:04 daemon start: rank=599 M=960 chunk=20s workers=4
+2026-12-28 22:12:04 checkpoint seeded (bound 71, witness 80)
+2026-12-28 22:12:04 checkpoint loaded: {"bound": 71, "objective": 80, "best_obj": 80, "chunks": 0, "init": "seeded from docs/14 (bound 71, witness K=80)"}
+2026-12-28 22:12:04 solution obj=80 bound=71 wall=0
+2026-12-28 22:12:24 chunk 1 done: status=FEASIBLE bound=71 obj=80 wall=20
+2026-12-28 22:12:29 max chunks reached
+2026-12-28 22:13:06 daemon start: rank=599 M=960 chunk=1209600s workers=10
+2026-12-28 22:13:06 checkpoint seeded (bound 71, witness 80)
+2026-12-28 22:13:06 checkpoint loaded: {"bound": 71, "objective": 80, "best_obj": 80, "chunks": 0, "init": "seeded from docs/14 (bound 71, witness K=80)"}
+2026-12-28 22:13:06 solution obj=80 bound=71 wall=0
+2026-12-28 22:14:45 daemon start: rank=599 M=960 chunk=1209600s workers=10
+2026-12-28 22:14:45 checkpoint loaded: {"best_obj": 80, "bound": 71, "chunks": 1, "last_solution_at": 1798467186.429071, "objective": 80, "pid": 76699, "started_at": 1798467186.3811061}
+2026-12-28 22:14:45 solution obj=80 bound=71 wall=0
+2026-12-28 22:29:44 daemon start: rank=599 M=960 chunk=1209600s workers=5
+2026-12-28 22:29:44 checkpoint loaded: {"best_obj": 80, "bound": 71, "chunks": 2, "last_solution_at": 1798467285.945216, "objective": 80, "pid": 77101, "started_at": 1798467285.9201071}
+2026-12-28 22:29:44 solution obj=80 bound=71 wall=0

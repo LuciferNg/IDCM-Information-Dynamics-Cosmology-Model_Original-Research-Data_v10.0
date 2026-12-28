@@ -253,3 +253,216 @@ memory/latency-bound、唔食 tensor core，3 GB VRAM 又逼細 chunk。實測 2
 
 **對判定值影響：零**（五窗極值、覆蓋、得勝配置與成本表無關）。首跑之 VRAM 行印錯檔已保留為
 `logs/18_engine_measure_firstrun_vram_mislabel.out`（加註「無被引用」）。
+
+
+---
+
+## 九、2026-12-28 收尾輪（append-only）：register 入站裁定 ＋ 四件套補建 ＋ 文檔漂移審計（裁決輪，零新數值推導）
+
+**入站（register，pid=O224，5 條 handed_off）**：O222×3 已回應（2026-09-30）；**O227**（2026-10-02T04:50:01）
+與 **O220**（2026-10-02T20:14:52）懸空至今 ⟹ 本輪以 `handoff` 回執清零（ref = `docs/08_handoff_adjudication_20261228.md`）。
+幽靈 handoff 掃描（`SESSION_START.md`＋`01_problem_record.md` 關鍵詞）＝ **0 條**。
+
+**裁定**（詳 `docs/08`）：
+- **O220 §H2**（(c) 語意層）：n=3 維持 🔴（22/15<2）；n=4「靜態 LHV 界 480/120 被超越」為真（512/120，五窗一致），
+  但**非**非古典共享結構 —— M₄ 原係**序貫** correlator（`E4` 含 `s←s·h` 設定依賴更新）非 Bell scenario，
+  480 之界不適用；(a)🔴(b)🔴 ⟹ 無相位、無張量因子。**⟹ (c) 🔴 → 🟡 partial**；新殘留 **`SQ1`**。
+- **O227 3c 預言**：sign-blind 上限 `log₂60 = 5.906891` **一致**（本 O 60 軌道、類大小 2）；「若引入
+  sign-sensitive 複相位層 ⟹ log₂120」在凍結庫存**前提不成立**（(a)🔴，須開門 (C)）⟹ 不可測；
+  反事實下 log₂120 為計數恆等。**無矛盾**。
+
+**審計（2026-12-28 重跑）**：`07_audit` **19/21 PASS**（FAIL = A1／A11 環境儀器）；`chain_audit` **CHAIN COMPLETE（0 failed）**；
+`16_r5_manifest.sha256` 全 OK；新增 `scripts/19_doc_drift_audit.py` → **C1–C5（854 token、0 不可溯；95 引用 0 未解析）**。
+
+**修正（append-only）**：`docs/04` 1212 → **1200**（ties）；`docs/07` ①MANIFEST.json 屬 O222 非本 O frozen
+②`logs/17_check_g1.out` 補跑生成（exit 0，G1 ALL OK）。`docs/05` 之「\|E4\|=120 出現 9,450 次」本輪以
+`build_e4` 重算確認 = 9450 ✓。
+
+**四件套**：`problem_start.md`（新建）· `README.md`（新建）· 本檔 §九 · `final_result.md` §六；`01_problem_record.md` §十三。
+狀態：🟡 partial（(a)🔴 (b)🔴 (c)🟡 (d)✅ (e)✅）；register 待承接 **0**。
+
+
+---
+
+## 十、2026-12-28 第六輪（append-only）：SQ1 序貫界（`docs/09`；腳本 `20_sq1_sequential_bound.py`）
+
+**SQ1 問**：序貫模型族（同樣 causal order、響應可依賴較早設定之確定性 λ-模型）之正確古典界？
+
+| # | 族 | 結果 |
+|:-:|:--|:--|
+| S1 | C0 static LHV（256 策略）| **480/120 = 4**（重算 ✓）|
+| S2 | C_seq（記憶不限之序貫確定性）| **960/120 = 8 = 代數最大**（見證：r1=r2=r3=+1，r4 = +1 於 (0000)/(1111)，其餘 −1）；上界 8 項 × \|E4\| ≤ 1 |
+| S3 | C_mem(m) 門檻 | **m\* = 2**（m=1 UNSAT、m=2 SAT；z3 5.0.0；見證獨立重算 M4 = 8 ✓）|
+| S4 | C_2I（凍結 120 態群記憶、均勻 s、任意響應表）| K 基線 512/120 ✓ → 座標上升 **744/120 = 6.2**（argmax 軸；first8 軸 652/120）；**下界 only** |
+
+**解讀**：序貫界 = 8（vacuous）⟹ 512/120 唔係違反；只需 1 bit 記憶（2 態）已飽和 ⟹ 超越靜態界純屬
+「響應可依賴前面設定」之效應；K 非其自身記憶結構之最優（744 > 512）。
+**判詞**：**(c) 🟡 → 🔴**（無多體非古典關聯；`docs/01` §九 第四筆 cross-ref）。**新殘留 SQ2**（C_2I 精確 max）。
+
+
+---
+
+## 十一、2026-12-28 第七輪（append-only）：SQ2 — C_2I 精確 max（`docs/10`；`21_sq2_c2i_exact.py`）
+
+**化約**：±1 變數取 GF(2) 對數 ⟹ 「8 項全等於 coef」⟺ 960 條 GF(2) 線性方程（8×120；未知 960）⟹
+SAT ⟺ M4 = 8 = 代數最大（整數 bitset 高斯消元，精確）。
+
+| 項 | 結果 |
+|:--|:--|
+| T1 凍結軸 `argmax` | **UNSAT**（8 不可達）|
+| T1 凍結軸 `first8` | **UNSAT** |
+| T3 隨機軸 20 個 | **1/20 SAT** → 軸 **`[28,17,29,45,12,14,44,9]`** 見證 M4 = **960/120 = 8**（per-term ±120 ✓）|
+| T4 ILS 固定軸下界 | argmax **784/120 = 6.5333**；first8 **744/120 = 6.2** |
+
+**SQ2 答**：類界（軸可選）= **8（代數最大）** ⟹ ✅ 閉合；固定軸組 8 不可達（GF(2) UNSAT）⟹ **新殘留 SQ3**
+（argmax：784/120 ≤ max < 8）。判詞不變：(a)🔴 (b)🔴 (c)🔴 (d)✅ (e)✅。
+
+
+---
+
+## 十二、2026-12-28 第八輪（append-only）：SQ3 — 固定軸組精確 max（`docs/11`；`22_sq3_fixed_axis_search.py`）
+
+**化約**：`K(x) = wt(Ax+c)`（960 方程）、`M4_num = 960 − 2K`；rank(A)=**599**（兩個軸組）⟹ 餘維 361
+⟹ SQ3 = coset-leader（syndrome decoding）。
+
+| 項 | 結果 |
+|:--|:--|
+| U1 | rank 599／codim 361（argmax、first8 同）|
+| U2 | 貪心＋ILS：**K = 80 ⟹ M4 = 800/120 = 20/3 = 6.666667**（兩軸組）；per-term 違反 argmax `[7,11,18,8,5,15,10,6]` |
+| U3 | z3 PbLe：T=88/80/70 各 120 s 皆 unknown ⟹ 唔可行 |
+| U4 | sy ndrome MITM wt≤4 無 ⟹ **K\* ≥ 5 ⟹ M4 ≤ 950/120** |
+| 界 | **800/120 = 6.6667 ≤ max < 950/120 = 7.9167**（K*∈[5,80]）|
+
+**SQ3 仍開放**（80 極可能 = K*，未證）。判詞不變：(a)🔴 (b)🔴 (c)🔴 (d)✅ (e)✅。
+
+
+---
+
+## 十三、2026-12-28 第八輪續（append-only）：SQ3 CP-SAT 雙界（`docs/12`；`23_sq3_cpsat.py`）
+
+OR-tools CP-SAT：960 BoolVar ＋ 960 violation，`AddBoolXOr` 編碼，`Minimize(sum v)`，hint = K=80 見證。
+
+| wall | obj | dual bound |
+|--:|--:|--:|
+| 300 s | 80 | 23 |
+| 420 s | 80 | 23 |
+| 540 s | 80 | **26** |
+
+⟹ **K\* ∈ [26, 80]** ⟹ **M₄ ∈ [800/120, 908/120] = [6.6667, 7.5667]**（docs/11 之前為 [5,80]）。
+判詞不變：(a)🔴 (b)🔴 (c)🔴 (d)✅ (e)✅；SQ3 🟡 仍開放。
+
+
+---
+
+## 十四、2026-12-28 SQ3 續（二）：判決查詢（`docs/13`；`24_sq3_cpsat_decision.py`）
+
+判決式 CP-SAT（同 docs/12 編碼 ＋ `sum(v) ≤ T`）：`--bound 79 --time 540` → **UNKNOWN**。
+背景長跑 3000 s（`proc_d2e3505f5e92`，logs/24_sq3_decision_T79_long.out）已啟動：
+INFEASIBLE ⟹ K\*=80 ⟹ SQ3 閉合；FEASIBLE ⟹ 新見證 K≤79。K\*∈[26,80] 不變。
+
+
+---
+
+## 十五、2026-12-28 入站檢查（append-only）：register 推送至 O224 之發還／回執
+
+`register.py status --pid O224`：**incoming 6、待承接 0**（5 條 handed_off 已回應；1 條 O222 handoff_receipt
+2026-12-28T04:51:31 收悉）。近 14 日無新 handed_off 入站、無待承發還。
+**處置**：O222 之 04:51 回執係接納 docs/08 之 (c)🟡 partial 並更新憲章 §7；但 SQ1（docs/09）後 (c) 已回 **🔴** ⟹
+已發 handoff O224→O222（ref docs/01）：告知 (c)🔴、SQ1 閉（=8）、SQ2（類界 8）、SQ3（800/120 ≤ max ≤ 908/120）、
+並請對賬憲章 §7（SQ1 已閉；B2 之離散值集子項=(d)✅）。無跨主題寫檔。
+
+
+---
+
+## 十六、2026-12-28 16:17 SQ3 長跑結果（append-only）
+
+`24_sq3_cpsat_decision.py --bound 79 --time 3000` → **UNKNOWN**（wall 3000.5 s）。K*∈[26,80] 不變；SQ3 🟡 仍開放。
+`s/data/24_sq3_decision.json` 已更新（time_limit_s 3000、wall_s 3000.5）。O222 R53 回執（15:40:53）收悉：(c)🔴 已對賬、
+§7 更新、B2 收口 negative ⟹ 入站 7、待承接 0。
+
+
+---
+
+## 十七、2026-12-28 SQ3 續（三）：gauge 化約（`docs/14`；`25_sq3_gauge_reduction.py`）
+
+GF(2) 消元：rank 599、nullity 361、120 條 `0=1`；`ker(A) → GF(2)^F` 同構 ⟹ 每個 x 有唯一 `x*_F=0` 代表，
+`K` 不變 ⟹ min K = min over 599 變數系統（支撐 ≤4：`{1:121,2:361,3:359,4:119}`）。
+奇偶引理：`A^T·1 = 0`、Σc=720≡0 ⟹ **K 恆偶**。
+CP-SAT 599 變數 60 s：objective 80、**dual bound 65** ⟹ **K\* ∈ [65,80]**、M₄ ∈ [800/120, 830/120]（之前 26）。
+1800 s 長跑背景中（logs/25_sq3_gauge_reduction_1800.out）。
+
+
+---
+
+## 十八、2026-12-28 晚 SQ3 gauge 化約長跑（append-only）
+
+`25 --time 1800` → FEASIBLE、obj 80、**bound 70** ⟹ **K\* ∈ [70,80]**、M₄ ∈ [800/120, 820/120]。
+因子圖單一連通分量、每變數 degree 4、min-fill treewidth ≤ 34；z3 300 s unknown。
+
+
+---
+
+## 十九、2026-12-28 晚 鬆弛檢查（append-only）
+
+`26_sq3_lp_bound.py`：parity-polytope LP 最優值 **1.5**（12924 行，0.1 s）⟹ 鬆弛近乎無效；
+CP-SAT 之 bound 65／70 係 SAT 式推理（唔係 LP/cut）。3600 s 長跑背景中。
+
+
+---
+
+## 二十、2026-12-28 晚 SQ3 3600 s 長跑（append-only）
+
+`25 --time 3600 --workers 12` → FEASIBLE、obj 80、**bound 71** ⟹ K\* ∈ [71,80]、M₄ ∈ [800/120, 818/120]。
+SAT 探針（Cadical195 + totalizer）T=79 背景跑。
+
+
+---
+
+## 二十一、2026-12-28 晚 SAT 探針結果（append-only）
+
+`27 --bound 79`（Cadical195，6462 parity clauses ＋ totalizer → 476319 clauses）→ timeout 420，無決（exit 124）。
+`--bound 80` 200 s 內亦搵唔到見證；`--enc seqcounter` 背景試中。
+
+
+---
+
+## 二十二、2026-12-28 晚 SAT／CMS 探針收尾（append-only）
+
+`27 --bound 79 --enc seqcounter`（146462 clauses）→ timeout 480 無決；`28 --bound 80`（CMS，XOR native）→ timeout 150 無決。
+⟹ 純 SAT 與 XOR-native 都唔掂；K\*∈[71,80] 不變。
+
+
+---
+
+## 二十三、2026-12-28 晚 由結論反推證書檢查（append-only）
+
+`29`：ker(A^T) obstruction 120 條、min wt 14、不交 packing = 7（K ≥ 7）⟹ 對偶證書弱（LP 1.5、packing 7）。
+
+
+---
+
+## 二十四、2026-12-28 晚 SQ3 長期 daemon（append-only）
+
+`scripts/30_sq3_daemon.py` ＋ systemd user service `o224-sq3.service`（enabled、Restart=always、`--chunk 1209600 --workers 10`）；
+checkpoint `data/30_sq3_daemon_checkpoint.json`（bound 71 seeded）；開機自啟：Startup\wsl-start.vbs → systemd。
+cron `e36152fbb3a2` 2027-02-28 10:00 檢查。
+
+- 2026-12-28 22:30：`o224-sq3.service` workers 10 → **5**（已 reload/restart，log 顯示 workers=5）。
+
+
+---
+
+## 二十五、2026-12-28 深夜 收尾（append-only）
+
+`31_sq3_z3_probe.py`（z3 正式化）→ unknown 300.0 s；`16_r5_manifest.sha256` 之 `scripts/README.md` 條目 re-baseline（sha256sum -c 全 OK）；
+`07_audit` **19/21**（A1/A11 環境；A15/A16 復綠）。
+
+
+---
+
+## 二十六、2026-12-28 round 16–17：E5 更正 ＋ n = 5 攻擊（append-only）
+
+- 更正：`10_e5.py` E5 loop 對 d、e 各多推一步 `h`（probe 空洞）；改正 → 2/2 PASS；`max|E5|` 仍 48/120、argmax 改 `(V00,V00,V01,V02,V00)`；`11_determinism` 3/3 PASS。
+- `32_e5_global_attack.py` 5/5：分離恆等 12/12；池 k=3 272、k=4 336；heuristic 560/120；exact 一致。
+- `33_e5_deep_search.py` 3/3：深搜 640/120；2-flip 局部最優。
+- ⟹ `max|M5| ∈ [640, 768]/120`（未閉合）。docs/15。

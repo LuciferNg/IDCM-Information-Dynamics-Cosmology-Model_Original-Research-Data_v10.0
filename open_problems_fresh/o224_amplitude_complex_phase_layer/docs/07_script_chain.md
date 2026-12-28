@@ -83,3 +83,34 @@ bash scripts/run_chain.sh                    # dry-run: 印出全鏈 49 條調�
 - 2026-10-01（同日稍後）：**合併入 `scripts/`**（16 腳本）；新增 `scripts/README.md`、
   `scripts/MIRROR_PROVENANCE.md`（逐檔 sha256，A 組 16/16 與來源一致）；`run_chain.sh` 路徑更新；
   `scratch/probes/` 移除；A16 加 consolidation 斷言；審計 19/21（A1／A11 環境儀器）。
+
+
+---
+
+## 更正註（2026-12-28，append-only；文檔漂移審計 C1／C4 抓到）
+
+1. **§4「唯一外部依賴」**：原文把 `MANIFEST.json` 列於本 O 之 `data/frozen/*` —— **錯**。O224 之
+   `data/frozen/` 只有 4 檔：`04_b2_settings.json`、`08_a2_h_table.json`、`09_a2_correlation.json`、
+   `o222_snapshot.sha256`。`MANIFEST.json` 係 **O222** 之 `data/frozen/MANIFEST.json`（A11 讀者；
+   本 O 無此檔）。
+2. **§1 表 script 17 之 log**：`logs/17_check_g1.out` 當時**未有該檔** ⟹ 已於 2026-12-28 補跑
+   `scripts/17_windows_global_gpu.py --check` 生成：exit 0、`G1 engine agreement on 12 declared groups: ALL OK`、
+   `G5 no float in this engine: dtypes used = int16/int32/int64/bool only`。
+3. **新增腳本**：`scripts/19_doc_drift_audit.py`（2026-12-28，文檔數字／引用漂移審計；`logs/19_doc_drift_audit.out`）。
+
+
+---
+
+## 追加（2026-12-28）：新腳本
+
+- `scripts/19_doc_drift_audit.py` — 文檔數字／引用漂移審計（C1–C5）；`logs/19_doc_drift_audit.out`。
+- `scripts/20_sq1_sequential_bound.py` — SQ1 序貫界（C0 480／C_seq 960／C_mem(m) m*=2／C_2I ≥744）；
+  `data/20_sq1_sequential_bound.json`、`logs/20_sq1.out`（`docs/09`）。
+
+- `scripts/21_sq2_c2i_exact.py` — SQ2：C_2I 之 GF(2) 精確判（`data/21_sq2_c2i_exact.json`、`logs/21_sq2.out`、`docs/10`）。
+
+- `scripts/22_sq3_fixed_axis_search.py`（＋歸檔 `22_sq3_fixed_axis_search_v1.py`）— SQ3：固定軸組之 coset-leader 搜索（`data/22_sq3_fixed_axis_search.json`、`logs/22_sq3.out`、`docs/11`）。
+
+- `scripts/23_sq3_cpsat.py` — SQ3 CP-SAT 雙界（`data/23_sq3_cpsat.json`、`logs/23_sq3_cpsat*.out`、`docs/12`）。
+
+- `scripts/24_sq3_cpsat_decision.py` — SQ3 判決式 CP-SAT（`data/24_sq3_decision.json`、`logs/24_sq3_decision_T79*.out`、`docs/13`）。

@@ -1,0 +1,9 @@
+argmax: rank 599, codim 361
+  greedy from K: K=108 -> M4=744/120
+  mixed search: K=80 -> M4=800/120 = 6.666667 ; per-term violations [7, 11, 18, 8, 5, 15, 10, 6] (39s)
+  small-weight check (<=4): none (K* >= 5)
+first8: rank 599, codim 361
+  greedy from K: K=200 -> M4=560/120
+  mixed search: K=80 -> M4=800/120 = 6.666667 ; per-term violations [12, 2, 9, 17, 17, 9, 4, 10] (39s)
+  small-weight check (<=4): none (K* >= 5)
+wrote /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o224_amplitude_complex_phase_layer/data/22_sq3_fixed_axis_search.json

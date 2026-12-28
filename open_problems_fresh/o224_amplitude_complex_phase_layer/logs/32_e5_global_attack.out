@@ -1,0 +1,14 @@
+====================================================================================================
+O224 scripts/32 -- round 16: n = 5 (E5) global attack
+====================================================================================================
+  table: max|E5| = 48 at ('V00', 'V00', 'V01', 'V02', 'V00') ; |values| = [0, 16, 32, 48] ; off-grid = 0 ; 10.7 s (build 328.3 s)
+[PASS] P1      E5 TABLE REBUILD (canonical E_n definition): max|E5| = 48 at (V00,V00,V01,V02,V00), value set {0,16,32,48}, off-grid 0 over all 62^5 = 916,132,832 numerators (same as corrected data/10_e5.json)  --  max=48 arg=('V00', 'V00', 'V01', 'V02', 'V00') vals=[0, 16, 32, 48] offgrid=0
+[PASS] P5      n = 5 SEPARATION IDENTITY: M5 = F5(e) + G5(e') and the two-extremum identity max_{e,e'} |M5| = max(|max F5 + max G5|, |min F5 + min G5|) on 12 declared outers by full 62 x 62 enumeration  --  pairs (lhs,rhs) = [[80, 80], [96, 96], [144, 144], [112, 112]]
+  pool k=3: N=59049 max|M5| = 272/120 at ['V01', 'V02', 'V01', 'V02', 'V00', 'V02', 'V00', 'V01', 'V00', 'V00'] ; >=480: 0
+  pool k=4: N=1048576 max|M5| = 336/120 at ['V01', 'V01', 'V02', 'V03', 'V00', 'V02', 'V00', 'V01', 'V03', 'V00'] ; >=480: 0
+[PASS] P2      POOL EXACT: |M5| fully enumerated on pools of the first k vertex axes (k=3: 3^10, k=4: 4^10), exact integers  --  k=3 max=272 ; k=4 max=336 ; count>=480: k3=0 k4=0
+  random sample N=400000: max|M5|=304 ; P(|M5|>=480)=0
+  search: best |M5| = 560/120 = 4.666667 at ['V08', 'E07', 'E27', 'E12', 'E28', 'E11', 'V06', 'E03', 'F15', 'V09'] (4.1 s)
+[PASS] P4      EXACT RE-EVALUATION of the best candidate (direct 120-state integer sum of the 16 Mermin terms) equals the table value  --  table = -560 ; exact = -560 ; |M5| = 560/120 = 4.666667
+[PASS] P3      GLOBAL HEURISTIC SEARCH over 62^10: multi-start coordinate ascent (600 starts) + 400 kicks; best |M5| = 560/120 (LHV bound 480/120) ; exceeds LHV = True  --  best=560 at ['V08', 'E07', 'E27', 'E12', 'E28', 'E11', 'V06', 'E03', 'F15', 'V09'] ; random sample max=304 (N=400000) ; counted>=480 in sample=0 ; search 4.1 s
+RESULT: 5/5 PASS  (0 FAIL)

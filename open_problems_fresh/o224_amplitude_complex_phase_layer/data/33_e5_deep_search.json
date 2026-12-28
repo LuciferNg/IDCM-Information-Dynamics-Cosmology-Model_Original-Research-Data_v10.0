@@ -1,0 +1,50 @@
+{
+ "Q1": {
+  "best": 640,
+  "tuple": [
+   "E03",
+   "V05",
+   "F02",
+   "V08",
+   "F01",
+   "E18",
+   "V09",
+   "E18",
+   "V01",
+   "F04"
+  ],
+  "n_restarts": 168914,
+  "restart_s": 600.0024540424347,
+  "n_kicks": 117437,
+  "kick_s": 400.00378036499023,
+  "exact": -640,
+  "table": -640
+ },
+ "Q2": {
+  "improved": false,
+  "best2": 640
+ },
+ "script": "33_e5_deep_search",
+ "claims": [
+  {
+   "tag": "Q1",
+   "name": "DEEP SEARCH: coordinate ascent with 168914 restarts (600 s) + 117437 kicks (400 s) gives best |M5| = 640/120 ; exact integer re-evaluation matches the table",
+   "ok": true,
+   "detail": "tuple = ['E03', 'V05', 'F02', 'V08', 'F01', 'E18', 'V09', 'E18', 'V01', 'F04'] ; exact = -640 ; table = -640"
+  },
+  {
+   "tag": "Q2",
+   "name": "2-FLIP LOCAL OPTIMALITY of the best tuple: all 45 coordinate pairs x 62^2 values enumerated exactly, no strict improvement found",
+   "ok": true,
+   "detail": "improved = False ; best2 = 640"
+  },
+  {
+   "tag": "Q3",
+   "name": "CROSS-CHECK: best |M5| >= round-16 value (560/120)",
+   "ok": true,
+   "detail": "round17 = 640 ; round16 = 560"
+  }
+ ],
+ "n_pass": 3,
+ "n_claims": 3
+}

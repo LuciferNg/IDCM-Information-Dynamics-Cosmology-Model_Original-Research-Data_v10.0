@@ -5,9 +5,9 @@
   "argmax": [
    "V00",
    "V00",
-   "V00",
    "V01",
-   "V02"
+   "V02",
+   "V00"
   ],
   "abs_values_sample": [
    0,
@@ -15,7 +15,7 @@
    32,
    48
   ],
-  "seconds": 395.77420592308044
+  "seconds": 525.9450504779816
  },
  "n5": {
   "terms": 16,
@@ -33,7 +33,7 @@
    "tag": "E1",
    "name": "E5 IN FULL: the exact maximum of |E5| over ALL 62^5 = 916,132,832 setting tuples is computed (integer arithmetic only), and the off-grid count covers every one of the 916,132,832 numerators, so the 1/15 grid is confirmed for the 5-party object as well. The numpy integer accelerator is validated against exact Fraction/int arithmetic on a declared tuple",
    "ok": true,
-   "detail": "max|E5| = 48/120 = 0.400000 at ('V00', 'V00', 'V00', 'V01', 'V02') ; off-grid numerators = 0 / 916132832 ; accelerator probe (0,1,0,1,0) exact = True ; max |E5| value set (|.| up to 400 values) = [0, 16, 32, 48] ; time = 395.8 s"
+   "detail": "max|E5| = 48/120 = 0.400000 at ('V00', 'V00', 'V01', 'V02', 'V00') ; off-grid numerators = 0 / 916132832 ; accelerator probe tuples (3) exact = True ; max |E5| value set (|.| up to 400 values) = [0, 16, 32, 48] ; time = 525.9 s"
   },
   {
    "tag": "E2",

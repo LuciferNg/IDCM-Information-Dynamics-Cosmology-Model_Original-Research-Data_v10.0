@@ -1,0 +1,113 @@
+# docs/15 — 第十六至十七輪（2026-12-28）：E5 定義更正 ＋ n = 5（M5）全域攻擊
+
+**腳本**：`scripts/10_e5.py`（更正後）、`scripts/32_e5_global_attack.py`、`scripts/33_e5_deep_search.py`
+**產物**：`data/10_e5.json`（更正）、`data/11_determinism.json`（重驗）、`data/32_e5_global_attack.json`、`data/33_e5_deep_search.json`
+**日誌**：`logs/10_e5.out`、`logs/11_determinism.out`、`logs/32_e5_global_attack.out`、`logs/33_e5_deep_search.out`
+
+---
+
+## 0. 摘要
+
+1. **更正**：第三輪 `10_e5.py` 之 E5 加速器 loop 偏離 `E_n` 正典（d、e 兩因子各多推一步 `h`）。當時之 probe tuple `(0,1,0,1,0)` 在正確／錯誤兩式**皆取 0**，故 probe PASS 係空洞。修正後 `max|E5| = 48/120`（argmax 改為 `(V00,V00,V01,V02,V00)`）；值集、off-grid、三角界數字不變 ⟹ n = 5 判詞不變。
+2. **n = 5 攻擊**：`M5 = F5(e) + G5(e')` 分離恆等 12/12 驗證；池內精確（k = 3 → 272/120；k = 4 → 336/120）；全域 heuristic 下界 **560 → 640/120**，2-flip 局部最優，exact 整數覆核一致。LHV 界 480/120 被超（與 n = 4 之 512/120 同一語意 caveat，見 docs/08）。
+
+---
+
+## 1. 更正：第三輪 E5 之定義偏差
+
+### 1.1 正典定義
+
+`docs/01` L65／`docs/04` L99 之 `E_n` 定義（先讀後進位）：
+
+```
+E_n(a_1..a_n) = (1/120) Σ_s Π_{j=1..n} K[ s · h_{a_1}···h_{a_{j−1}} ][ a_j ]
+```
+
+對照 `scripts/09_global_n.py`（E3／E4 實作，L108–110／L431–432）確認其為 read-then-advance。
+
+### 1.2 第三輪 `10_e5.py` loop 之實際算式
+
+舊 loop（原文已於本輪更正，備份 `~/.hermes/cache/scratch/10_e5.py.bak_20261228`）：
+
+```
+s4   = NMUL[s4c, hxa[d]]      # 先推 h_d
+W4   = W3 * KA[s4, d]         # 再讀 d
+D4   = signed bincount(s4)
+V    = D4 @ T                 # T[s',e] = K[s' · h_e][e]  → e 也多推一步
+```
+
+即舊式為
+
+```
+E5_old = (1/120) Σ_s K[s][a] K[s h_a][b] K[s h_a h_b][c] K[s h_a h_b h_c h_d][d] K[s h_a h_b h_c h_d h_e][e]
+```
+
+（d、e 兩因子各多推一步 `h`）。
+
+### 1.3 為何未被捉
+
+- probe tuple `(0,1,0,1,0)` 在**兩式**都 = 0 ⟹ probe PASS 恆真（空洞）。
+- `07_audit` A10 只核結構欄位（`off_grid`、`absmax_num` 存在、`decisive` 一致），不核算式。
+
+### 1.4 修法與重跑
+
+- loop 改正為 read-then-advance：`W4 = W3*KA[s4c,d]`、`s5 = NMUL[s4c,hxa[d]]`、`V = D5 @ KA`；
+- probe 改為 3 tuples：`(0,1,0,1,0)`、`(0,0,0,1,2)`、`(0,0,0,0,0)`；其中 `(0,0,0,1,2)` 係**鑑別性** tuple（舊式 48、正典 0）；
+- `10_e5.py` 重跑：**2/2 PASS**；`max|E5| = 48/120` at `(V00,V00,V01,V02,V00)`；off-grid 0；值集 `{0,16,32,48}`；
+- `11_determinism.py` 重跑：**3/3 PASS**（D1/D2/D3）。
+
+### 1.5 影響表
+
+| 量 | round 3 舊 | 更正後 |
+|---|---|---|
+| max\|E5\| | 48/120 | 48/120 |
+| argmax | (V00,V00,V00,V01,V02) | (V00,V00,V01,V02,V00) |
+| 值集 | {0,16,32,48} | {0,16,32,48} |
+| off-grid | 0 | 0 |
+| 16·max\|E5\| | 768/120 = 6.4 | 768/120 = 6.4 |
+| n = 5 判詞 | OPEN | OPEN |
+
+⟹ **無下游數字改動**（唯一改動：argmax 字串）。
+
+---
+
+## 2. `scripts/32_e5_global_attack.py`（round 16）— n = 5 攻擊
+
+預註冊 P1–P5；**5/5 PASS**。
+
+| claim | 內容 | 結果 |
+|---|---|---|
+| P1 | E5 表重建（正典定義；62⁵ = 916,132,832 項） | max 48 at (V00,V00,V01,V02,V00)；值集 {0,16,32,48}；off-grid 0 |
+| P5 | `M5 = F5(e) + G5(e')` 兩極值恆等；12 個 outers 全 62×62 枚舉 | 全部 lhs = rhs |
+| P2 | 池內精確：前 k 個 vertex 軸（k=3：59,049；k=4：1,048,576） | 272/120、336/120；≥480 者 0 |
+| P3 | 全域 heuristic（600 restarts ＋ 400 kicks） | **560/120 = 4.6667** at `(V08,E07,E27,E12,E28,E11,V06,E03,F15,V09)`；random 400,000 樣本 max 304 |
+| P4 | 最佳 tuple 之 exact 整數重算 | table = −560 = exact |
+
+---
+
+## 3. `scripts/33_e5_deep_search.py`（round 17）— 深搜
+
+預註冊 Q1–Q3；**3/3 PASS**。
+
+| claim | 內容 | 結果 |
+|---|---|---|
+| Q1 | 深搜：168,914 restarts（600 s）＋ 117,437 kicks（400 s） | **640/120** at `(E03,V05,F02,V08,F01,E18,V09,E18,V01,F04)`；exact = −640（與表一致）|
+| Q2 | 2-flip 局部最優（45 對 × 62² 全枚舉） | 無改進（best2 = 640）|
+| Q3 | 交叉核對 ≥ round 16 之 560 | 640 ≥ 560 ✓ |
+
+---
+
+## 4. 判定與含意
+
+- **(c) 判詞不變**：n = 4 全域 = 512/120（docs/06）；n = 5 現時 **下界 640/120**、**上界 768/120 = 6.4**（三角界 16·max|E5|） ⟹ `max|M5| ∈ [640, 768]/120`，**未閉合**。
+- 超過 LHV 界 480/120（= 4）——與 n = 4 之 512/120 同語意：`E_n` 係**序貫 correlator**（`s←s·h`），並非 Bell setting；docs/08 已裁此語意。
+- 下界係**heuristic**（非證明 max）；2-flip 局部最優只屬局部性質。
+- 下一步（未做）：exact 全域（分離後 62⁸ 外層，成本 ≈ n = 4 之 62⁶ 再 ×62²）；或更緊放鬆界；或結構定理。
+
+---
+
+## 5. 方法學新增（33–35）
+
+33. **對稱 probe 漏洞**：probe tuple 在正確／錯誤式子都取 0 ⟹ 該 probe 無鑑別力。probe 集合至少要有一個 tuple 在兩式**取值不同**（此處 `(0,0,0,1,2)`：舊 48、正典 0）。
+34. **同族算式要對照上游實作**：E5 之 fetch 次序直接比對 `09` 之 E4 loop（read-then-advance），唔可以只信自己 docstring 一致。
+35. **更正影響評估**：更正後要列出「舊值／新值／判詞」三欄；此處 max、值集、off-grid、16·max 全同，只有 argmax 改 ⟹ 無下游重算。

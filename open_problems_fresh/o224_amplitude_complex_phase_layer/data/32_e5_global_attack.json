@@ -1,0 +1,205 @@
+{
+ "P1": {
+  "max": 48,
+  "argmax": [
+   "V00",
+   "V00",
+   "V01",
+   "V02",
+   "V00"
+  ],
+  "values": [
+   0,
+   16,
+   32,
+   48
+  ],
+  "off_grid": 0
+ },
+ "P2": {
+  "3": {
+   "max": 272,
+   "argmax": [
+    "V01",
+    "V02",
+    "V01",
+    "V02",
+    "V00",
+    "V02",
+    "V00",
+    "V01",
+    "V00",
+    "V00"
+   ],
+   "count_ge_480": 0,
+   "hist": {
+    "0": 17139,
+    "16": 6457,
+    "32": 15187,
+    "48": 3778,
+    "64": 8241,
+    "80": 1681,
+    "96": 3425,
+    "112": 685,
+    "128": 1494,
+    "144": 198,
+    "160": 406,
+    "176": 49,
+    "192": 251,
+    "208": 14,
+    "224": 38,
+    "240": 1,
+    "256": 4,
+    "272": 1
+   }
+  },
+  "4": {
+   "max": 336,
+   "argmax": [
+    "V01",
+    "V01",
+    "V02",
+    "V03",
+    "V00",
+    "V02",
+    "V00",
+    "V01",
+    "V03",
+    "V00"
+   ],
+   "count_ge_480": 0,
+   "hist": {
+    "0": 197804,
+    "16": 148387,
+    "32": 263636,
+    "48": 98914,
+    "64": 153489,
+    "80": 49552,
+    "96": 66469,
+    "112": 20101,
+    "128": 27437,
+    "144": 6767,
+    "160": 8964,
+    "176": 1941,
+    "192": 3422,
+    "208": 544,
+    "224": 743,
+    "240": 161,
+    "256": 173,
+    "272": 26,
+    "288": 36,
+    "304": 5,
+    "336": 2,
+    "320": 3
+   }
+  }
+ },
+ "P3": {
+  "best": 560,
+  "best_tuple": [
+   "V08",
+   "E07",
+   "E27",
+   "E12",
+   "E28",
+   "E11",
+   "V06",
+   "E03",
+   "F15",
+   "V09"
+  ],
+  "random_max": 304,
+  "random_N": 400000,
+  "random_ge480": 0,
+  "seconds": 4.0848963260650635
+ },
+ "P4": {
+  "table": -560,
+  "exact": -560
+ },
+ "P5": [
+  [
+   80,
+   80
+  ],
+  [
+   96,
+   96
+  ],
+  [
+   144,
+   144
+  ],
+  [
+   112,
+   112
+  ],
+  [
+   160,
+   160
+  ],
+  [
+   128,
+   128
+  ],
+  [
+   240,
+   240
+  ],
+  [
+   160,
+   160
+  ],
+  [
+   160,
+   160
+  ],
+  [
+   128,
+   128
+  ],
+  [
+   112,
+   112
+  ],
+  [
+   160,
+   160
+  ]
+ ],
+ "script": "32_e5_global_attack",
+ "claims": [
+  {
+   "tag": "P1",
+   "name": "E5 TABLE REBUILD (canonical E_n definition): max|E5| = 48 at (V00,V00,V01,V02,V00), value set {0,16,32,48}, off-grid 0 over all 62^5 = 916,132,832 numerators (same as corrected data/10_e5.json)",
+   "ok": true,
+   "detail": "max=48 arg=('V00', 'V00', 'V01', 'V02', 'V00') vals=[0, 16, 32, 48] offgrid=0"
+  },
+  {
+   "tag": "P5",
+   "name": "n = 5 SEPARATION IDENTITY: M5 = F5(e) + G5(e') and the two-extremum identity max_{e,e'} |M5| = max(|max F5 + max G5|, |min F5 + min G5|) on 12 declared outers by full 62 x 62 enumeration",
+   "ok": true,
+   "detail": "pairs (lhs,rhs) = [[80, 80], [96, 96], [144, 144], [112, 112]]"
+  },
+  {
+   "tag": "P2",
+   "name": "POOL EXACT: |M5| fully enumerated on pools of the first k vertex axes (k=3: 3^10, k=4: 4^10), exact integers",
+   "ok": true,
+   "detail": "k=3 max=272 ; k=4 max=336 ; count>=480: k3=0 k4=0"
+  },
+  {
+   "tag": "P4",
+   "name": "EXACT RE-EVALUATION of the best candidate (direct 120-state integer sum of the 16 Mermin terms) equals the table value",
+   "ok": true,
+   "detail": "table = -560 ; exact = -560 ; |M5| = 560/120 = 4.666667"
+  },
+  {
+   "tag": "P3",
+   "name": "GLOBAL HEURISTIC SEARCH over 62^10: multi-start coordinate ascent (600 starts) + 400 kicks; best |M5| = 560/120 (LHV bound 480/120) ; exceeds LHV = True",
+   "ok": true,
+   "detail": "best=560 at ['V08', 'E07', 'E27', 'E12', 'E28', 'E11', 'V06', 'E03', 'F15', 'V09'] ; random sample max=304 (N=400000) ; counted>=480 in sample=0 ; search 4.1 s"
+  }
+ ],
+ "n_pass": 5,
+ "n_claims": 5
+}

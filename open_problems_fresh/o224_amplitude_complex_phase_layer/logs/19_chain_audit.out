@@ -46,16 +46,28 @@ O224 CHAIN COMPLETENESS AUDIT   root = /home/wsl/Projects/IDCM-Original/IDCM-v10
   data/16_shard_10of12.json                <- scripts/16_windows_global.py,scripts/17_windows_global_gpu.py,scripts/18_windows_global_jit.py
   data/16_shard_11of12.json                <- scripts/16_windows_global.py,scripts/17_windows_global_gpu.py,scripts/18_windows_global_jit.py
   data/16_windows_global.json              <- scripts/16_windows_global.py
+  data/20_sq1_sequential_bound.json        <- scripts/20_sq1_sequential_bound.py
+  data/21_sq2_c2i_exact.json               <- scripts/21_sq2_c2i_exact.py
+  data/22_sq3_fixed_axis_search.json       <- scripts/22_sq3_fixed_axis_search.py,scripts/22_sq3_fixed_axis_search_v1.py
+  data/23_sq3_cpsat.json                   <- scripts/23_sq3_cpsat.py
+  data/24_sq3_decision.json                <- scripts/24_sq3_cpsat_decision.py
+  data/25_sq3_gauge_reduction.json         <- scripts/25_sq3_gauge_reduction.py
+  data/26_sq3_lp_bound.json                <- scripts/26_sq3_lp_bound.py
+  data/29_sq3_obstruction_packing.json     <- scripts/29_sq3_obstruction_packing.py
+  data/30_sq3_daemon_checkpoint.json       <- scripts/30_sq3_daemon.py
+  data/31_sq3_z3_probe.json                <- scripts/31_sq3_z3_probe.py
+  data/32_e5_global_attack.json            <- scripts/32_e5_global_attack.py
+  data/33_e5_deep_search.json              <- scripts/33_e5_deep_search.py
   data/frozen/04_b2_settings.json          <- DOCUMENTED: frozen INPUT from O222 (round-1 re-lock)
   data/frozen/08_a2_h_table.json           <- DOCUMENTED: frozen INPUT from O222
   data/frozen/09_a2_correlation.json       <- DOCUMENTED: frozen INPUT from O222
   data/frozen/o222_snapshot.sha256         <- DOCUMENTED: frozen INPUT: O222 source snapshot manifest
   data/smoke/16_shard_01of3844.json        <- DOCUMENTED: ARCHIVED round-5 smoke artefact (moved here, kept)
-  [ok]   every data/** artefact is attributed: 41 producer-matched, 7 documented external/archive/pattern, 0 ORPHAN []
+  [ok]   every data/** artefact is attributed: 53 producer-matched, 7 documented external/archive/pattern, 0 ORPHAN []
 
 --- 2. CONSUMPTION
   artefacts no script reads (they are all glob-read by 07_audit/16 --aggregate, and the
-  round-5 shards are read by 16 through a glob): 38
+  round-5 shards are read by 16 through a glob): 47
   ['data/01_relock.json', 'data/02_phase.json', 'data/03_tensor.json', 'data/04_multiparty.json', 'data/05_valueset.json', 'data/06_escape.json']
 
 --- 3. DRIVER (scripts/run_chain.sh)
@@ -93,6 +105,22 @@ O224 CHAIN COMPLETENESS AUDIT   root = /home/wsl/Projects/IDCM-Original/IDCM-v10
   scripts/16_windows_global.py               -> data/16_shard_%02dof%02d.json, data/16_windows_global.json
   scripts/17_windows_global_gpu.py           -> data/16_shard_%02dof%02d.json
   scripts/18_windows_global_jit.py           -> data/16_shard_%02dof%02d.json, scratch/r5_part_%s.npz
+  scripts/19_doc_drift_audit.py              -> (launcher / reader only)
+  scripts/20_sq1_sequential_bound.py         -> data/20_sq1_sequential_bound.json
+  scripts/21_sq2_c2i_exact.py                -> data/21_sq2_c2i_exact.json
+  scripts/22_sq3_fixed_axis_search.py        -> data/22_sq3_fixed_axis_search.json
+  scripts/22_sq3_fixed_axis_search_v1.py     -> data/22_sq3_fixed_axis_search.json
+  scripts/23_sq3_cpsat.py                    -> data/23_sq3_cpsat.json
+  scripts/24_sq3_cpsat_decision.py           -> data/24_sq3_decision.json
+  scripts/25_sq3_gauge_reduction.py          -> data/25_sq3_gauge_reduction.json
+  scripts/26_sq3_lp_bound.py                 -> data/26_sq3_lp_bound.json
+  scripts/27_sq3_sat_probe.py                -> data/27_sq3_sat_probe.json
+  scripts/28_sq3_cms_probe.py                -> data/28_sq3_cms_probe.json
+  scripts/29_sq3_obstruction_packing.py      -> data/29_sq3_obstruction_packing.json
+  scripts/30_sq3_daemon.py                   -> data/30_sq3_daemon_checkpoint.json, data/30_sq3_daemon_checkpoint.json.tmp, logs/30_sq3_daemon.log
+  scripts/31_sq3_z3_probe.py                 -> data/31_sq3_z3_probe.json
+  scripts/32_e5_global_attack.py             -> data/32_e5_global_attack.json
+  scripts/33_e5_deep_search.py               -> data/33_e5_deep_search.json
   scripts/bench_r5.py                        -> (launcher / reader only)
   scripts/chain_audit.py                     -> (launcher / reader only)
   scripts/chain_audit_v1.py                  -> (launcher / reader only)

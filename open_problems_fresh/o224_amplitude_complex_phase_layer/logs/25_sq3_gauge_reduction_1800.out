@@ -1,0 +1,8 @@
+G1 rank 599 nullity 361
+G1 null-ok True weight-profile {'4': 120, '6': 120, '8': 119, '476': 1, '480': 1}
+G4 A^T u = 0: True  sum(c) mod 2: 0
+G3 reduced support histogram {'1': 121, '2': 361, '3': 359, '4': 119}
+G2 True G3 True G4 True
+witness K 80 canonical 80 reduced 80
+{"script": "25_sq3_gauge_reduction", "rank": 599, "nullity": 361, "null_basis_weight_profile": {"4": 120, "6": 120, "8": 119, "476": 1, "480": 1}, "inconsistent_rows": 120, "A_T_ones_zero": true, "sum_c_mod2": 0, "reduced_support_hist": {"1": 121, "2": 361, "3": 359, "4": 119}, "checks": {"G2": true, "G3": true, "G4": true, "witness_K": 80}, "time_limit_s": 1800, "status": "FEASIBLE", "wall_s": 1800.1, "objective_K": 80, "bound_K": 70, "M4_num_at_bound": 820}
+wrote /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o224_amplitude_complex_phase_layer/data/25_sq3_gauge_reduction.json

@@ -1,0 +1,33 @@
+{
+ "A_T_ones_zero": true,
+ "M4_num_at_bound": 818,
+ "bound_K": 71,
+ "checks": {
+  "G2": true,
+  "G3": true,
+  "G4": true,
+  "witness_K": 80
+ },
+ "inconsistent_rows": 120,
+ "null_basis_weight_profile": {
+  "4": 120,
+  "476": 1,
+  "480": 1,
+  "6": 120,
+  "8": 119
+ },
+ "nullity": 361,
+ "objective_K": 80,
+ "rank": 599,
+ "reduced_support_hist": {
+  "1": 121,
+  "2": 361,
+  "3": 359,
+  "4": 119
+ },
+ "script": "25_sq3_gauge_reduction",
+ "status": "FEASIBLE",
+ "sum_c_mod2": 0,
+ "time_limit_s": 3600,
+ "wall_s": 3600.1
+}

@@ -1,0 +1,10 @@
+====================================================================================================
+O224 scripts/33 -- round 17: deep heuristic search for |M5| (n = 5)
+====================================================================================================
+  restarts: 168914 in 600.0 s ; best = 640/120
+  kicks: 117437 in 400.0 s ; best = 640/120 at ['E03', 'V05', 'F02', 'V08', 'F01', 'E18', 'V09', 'E18', 'V01', 'F04']
+  2-flip: any improvement over 640 = False (best2 = 640)
+[PASS] Q1      DEEP SEARCH: coordinate ascent with 168914 restarts (600 s) + 117437 kicks (400 s) gives best |M5| = 640/120 ; exact integer re-evaluation matches the table  --  tuple = ['E03', 'V05', 'F02', 'V08', 'F01', 'E18', 'V09', 'E18', 'V01', 'F04'] ; exact = -640 ; table = -640
+[PASS] Q2      2-FLIP LOCAL OPTIMALITY of the best tuple: all 45 coordinate pairs x 62^2 values enumerated exactly, no strict improvement found  --  improved = False ; best2 = 640
+[PASS] Q3      CROSS-CHECK: best |M5| >= round-16 value (560/120)  --  round17 = 640 ; round16 = 560
+RESULT: 3/3 PASS  (0 FAIL)

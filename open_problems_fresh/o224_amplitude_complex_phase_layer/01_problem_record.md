@@ -262,3 +262,183 @@ A11 PASS 350/350）。**ledger 92 claims / 0 FAIL**。產物雜湊 21 檔 = `scr
 | 防再散 | **A16 加 `SCRIPT CONSOLIDATION` 斷言**（`scratch/probes` 不存在＋probe ≥14＋tool ≥2＋launcher ≥4）|
 | 現況 | `chain_audit` **CHAIN COMPLETE（0 failed）**；`07_audit` **19/21 PASS**（A1／A11 環境）；manifest **80 條 OK**；driver dry-run **49 條**|
 | tripwire | 改審計/工具或 provenance 表列檔後：①重生成表 ②刷新 manifest 行 ③才跑審計（本輪撞 3 次並修好，已寫入 docs/07）|
+
+
+## 十三、2026-12-28 收尾輪（append-only）：入站裁定 ＋ 四件套補建 ＋ 文檔漂移審計
+
+| 項 | 結果 |
+|:--|:--|
+| 入站 | 5 條 handed_off（O222×3 已回應）；**O227／O220 兩條待承接** 自 2026-10-02 懸空（當時只以 note 回，未發 handoff）⟹ 本輪 `handoff` 回執清零，**待承接 0** |
+| 幽靈 handoff | 關鍵詞掃 `SESSION_START.md`／本檔 → **0 條**（命中皆本 O 自有「處置」字）|
+| 裁定（O220 §H2）| (c)：n=3 🔴 維持（22/15<2）；n=4 靜態 LHV 界 480/120 被超越（512/120，五窗一致）**為真**，但 M₄ 係**序貫** correlator（`E4` 含 `s←s·h`）非 Bell scenario ⟹ **非非古典共享結構** ⟹ **(c) 🔴 → 🟡 partial**；新殘留 **`SQ1`** |
+| 裁定（O227 3c）| sign-blind 上限 log₂60 = 5.906891 **一致**；「若引入 sign-sensitive 層 ⟹ log₂120」在凍結域**前提不成立**（(a)🔴，須門 (C)）⟹ 不可測；反事實計數恆等 ⟹ **無矛盾** |
+| 審計 | `07_audit` **19/21**（A1／A11 環境）；`chain_audit` **CHAIN COMPLETE**；新增 `scripts/19_doc_drift_audit.py` **C1–C5 PASS**（854 token／0 不可溯、95 引用／0 未解析）；manifest 全 OK |
+| 修正 | `docs/04` 1212 → **1200**；`docs/07` MANIFEST.json 屬 O222；`logs/17_check_g1.out` 補跑；9450 重算確認 |
+| 四件套 | `problem_start.md`（新建）· `README.md`（新建）· `SESSION_START.md` §九 · `final_result.md` §六 |
+| 正典 | `docs/08_handoff_adjudication_20261228.md` |
+
+
+## 十四、2026-12-28 第六輪（append-only）：SQ1 序貫界
+
+| 項 | 結果 |
+|:--|:--|
+| SQ1 問 | 序貫模型族（響應可依賴較早設定之確定性 λ-模型）之正確古典界？ |
+| S1 C0 | static LHV 256 策略 → **480/120 = 4** ✓ |
+| S2 C_seq | **960/120 = 8 = 代數最大**（顯式見證；上界 8×1）；序貫界 **vacuous** |
+| S3 C_mem(m) | **m\* = 2**（m=1 UNSAT、m=2 SAT，z3；見證重算 8 ✓）⟹ 1 bit 記憶已飽和 |
+| S4 C_2I | 凍結 h、120 態、均勻 s、任意響應表：K 基線 512/120 → 座標上升 **744/120 = 6.2**（下界；first8 軸 652/120）|
+| 判詞 | **(c) 🟡 → 🔴**（n=3 22/15<2；n=4 靜態界超但序貫界 8 未超 ⟹ 無多體非古典關聯）；`docs/01` §九 |
+| 新殘留 | **SQ2**：C_2I 精確 max ∈ [744/120, 8]（下界 only）|
+| 產物 | `scripts/20_sq1_sequential_bound.py` · `data/20_sq1_sequential_bound.json` · `logs/20_sq1.out` · `docs/09` |
+
+
+## 十五、2026-12-28 第七輪（append-only）：SQ2 — C_2I 精確 max
+
+| 項 | 結果 |
+|:--|:--|
+| 化約 | GF(2)：960 方程／960 未知；SAT ⟺ M4 = 8（代數最大）|
+| T1 argmax 軸 | UNSAT ⟹ 8 不可達 |
+| T1 first8 軸 | UNSAT |
+| T3 隨機軸 | 1/20 SAT；軸 [28,17,29,45,12,14,44,9] 見證 **M4 = 960/120 = 8** |
+| T4 ILS | argmax **784/120**；first8 **744/120**（下界）|
+| 答 | **SQ2 類界 = 8（閉合）**；**SQ3** = 固定軸組精確 max（🟡 新）|
+| 產物 | `scripts/21_sq2_c2i_exact.py` · `data/21_sq2_c2i_exact.json` · `logs/21_sq2.out` · `docs/10` |
+
+
+## 十六、2026-12-28 第八輪（append-only）：SQ3 — 固定軸組精確 max
+
+| 項 | 結果 |
+|:--|:--|
+| 化約 | K(x)=wt(Ax+c)，M4_num = 960−2K；rank(A)=599／codim 361 ⟹ coset-leader |
+| U2 | 貪心＋ILS（K 響應起點）→ **K=80 ⟹ M4 = 800/120 = 20/3 = 6.666667**（argmax 與 first8 皆）|
+| U3 | z3 PbLe unknown ×3（120 s each）|
+| U4 | syndrome MITM wt≤4 無 ⟹ K* ≥ 5 ⟹ M4 ≤ 950/120 |
+| 界 | **800/120 ≤ max < 950/120**（K*∈[5,80]，未閉合）|
+| 產物 | `scripts/22_sq3_fixed_axis_search.py`（＋v1）· `data/22_sq3_fixed_axis_search.json` · `logs/22_sq3.out` · `docs/11` |
+
+
+## 十七、2026-12-28 第八輪續（append-only）：SQ3 CP-SAT 雙界
+
+| 項 | 結果 |
+|:--|:--|
+| 方法 | OR-tools CP-SAT（960 BoolVar＋960 violation；AddBoolXOr；Minimize sum；hint K=80）|
+| 300 s / 420 s / 540 s | obj 80；dual bound **23 / 23 / 26** |
+| 界 | **K\* ∈ [26, 80] ⟹ M₄ ∈ [800/120, 908/120]** |
+| 產物 | `scripts/23_sq3_cpsat.py` · `data/23_sq3_cpsat.json` · `logs/23_sq3_cpsat*.out` · `docs/12` |
+
+
+## 十八、2026-12-28 SQ3 續（二）：判決查詢
+
+| 項 | 結果 |
+|:--|:--|
+| 判決式 | CP-SAT ＋ `sum(v) ≤ 79`（IS the response）|
+| 540 s | **UNKNOWN** |
+| 背景 3000 s | 已啟動（proc_d2e3505f5e92）|
+| 產物 | `scripts/24_sq3_cpsat_decision.py` · `data/24_sq3_decision.json` · `logs/24_sq3_decision_T79*.out` · `docs/13` |
+
+
+## 十九、2026-12-28 入站檢查（append-only）
+
+| 項 | 結果 |
+|:--|:--|
+| status | incoming 6、待承接 **0**（5 handed_off 已回應；1 handoff_receipt O222 04:51:31）|
+| 新發還 | 0 |
+| 處置 | handoff O224→O222：告知 (c) 已回 🔴（docs/01 §九）、SQ1 閉（8）、SQ2（類界 8）、SQ3（[800/120, 908/120]）；請更新憲章 §7 |
+
+
+## 二十、2026-12-28 16:17 SQ3 長跑結果（append-only）
+
+| 項 | 結果 |
+|:--|:--|
+| 24_sq3_cpsat_decision (T=79, 3000 s) | **UNKNOWN**，wall 3000.5 s |
+| K* 界 | [26, 80] 不變（docs/12）|
+| SQ3 | 🟡 仍開放 |
+| 入站 | 7、待承接 0（O222 R53 回執 15:40:53 收悉，已對賬）|
+
+
+## 二十一、2026-12-28 SQ3 續（三）：gauge 化約（`docs/14`）
+
+| 項 | 結果 |
+|:--|:--|
+| G1 | rank 599／nullity 361／inconsistent rows 120 |
+| G2/G3 | gauge 化約等價（200 隨機樣本＋K=80 見證）：`K(x*)=K(x)`、`K_red(z)=K(x)`；支撐 hist `{1:121,2:361,3:359,4:119}` |
+| G4 | `A^T·1=0`、Σc mod 2 = 0 ⟹ **K 恆偶**（所有 x）|
+| G5 | CP-SAT（599 變數，60 s）：obj 80、**dual bound 65** ⟹ K\* ∈ [65,80]、M₄ ∈ [800/120, 830/120] |
+
+
+## 二十二、2026-12-28 晚 SQ3 gauge 化約長跑（append-only）
+
+| 項 | 結果 |
+|:--|:--|
+| 25 --time 1800 | FEASIBLE、obj 80、bound **70**（wall 1800.1 s）|
+| K* | [70, 80]；M₄ ∈ [800/120, 820/120] |
+| 因子圖 | 單一連通分量；每 z 變數 degree 4；min-fill treewidth ≤ 34 |
+
+
+## 二十三、2026-12-28 晚 鬆弛檢查（append-only）
+
+| 項 | 結果 |
+|:--|:--|
+| 26_sq3_lp_bound | parity-polytope LP（12924 行）→ 最優值 **1.5** |
+| 解讀 | 鬆弛近乎無效；CP-SAT bound 65／70 來自 SAT 式推理 |
+
+
+## 二十四、2026-12-28 晚 SQ3 3600 s 長跑（append-only）
+
+| 項 | 結果 |
+|:--|:--|
+| 25 --time 3600 --workers 12 | FEASIBLE、obj 80、bound **71**（wall 3600.1 s）|
+| K* | [71, 80]；M₄ ∈ [800/120, 818/120] |
+
+
+## 二十五、2026-12-28 晚 SAT 探針結果（append-only）
+
+| 項 | 結果 |
+|:--|:--|
+| 27 --bound 79 --enc totalizer | Cadical195 → timeout 420，無決（476319 clauses）|
+| 27 --bound 80 | 200 s 內搵唔到見證 |
+| 27 --enc seqcounter | 背景試中 |
+
+
+## 二十六、2026-12-28 晚 SAT／CMS 探針收尾（append-only）
+
+| 項 | 結果 |
+|:--|:--|
+| 27 --bound 79 --enc seqcounter | timeout 480 無決（146462 clauses）|
+| 28 --bound 80 --enc seqcounter（CMS）| timeout 150 無決（141600 clauses）|
+
+
+## 二十七、2026-12-28 晚 由結論反推證書檢查（append-only）
+
+| 項 | 結果 |
+|:--|:--|
+| 29_sq3_obstruction_packing | obstruction 120、min wt 14、packing 7 |
+
+
+## 二十八、2026-12-28 晚 SQ3 長期 daemon（append-only）
+
+| 項 | 內容 |
+|:--|:--|
+| script | 30_sq3_daemon.py |
+| service | ~/.config/systemd/user/o224-sq3.service（enabled）|
+| checkpoint | data/30_sq3_daemon_checkpoint.json |
+| cron check | e36152fbb3a2（2027-02-28）|
+
+
+## 二十九、2026-12-28 深夜 收尾（append-only）
+
+| 項 | 結果 |
+|:--|:--|
+| 31_sq3_z3_probe | z3 unknown（wall 300.0 s）|
+| 16_r5_manifest | scripts/README.md re-baseline；sha256sum -c 全 OK |
+| 07_audit | 19/21（A1／A11 環境；A15／A16 復綠）|
+
+
+## 三十、2026-12-28 round 16–17（append-only）
+
+| 項 | 結果 |
+|:--|:--|
+| E5 更正 | `10_e5.py`：d/e 多推一步 h；修後 2/2 PASS；max 48/120 at (V00,V00,V01,V02,V00) |
+| 32 | 5/5：分離 12/12；k3 272、k4 336；heuristic 560/120；exact 一致 |
+| 33 | 3/3：deep 640/120；2-flip 無改進 |
+| 界 | max\|M5\| ∈ [640, 768]/120；LHV 480 被超（序貫語意，docs/08） |

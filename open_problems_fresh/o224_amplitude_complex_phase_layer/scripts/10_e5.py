@@ -15,6 +15,12 @@ E2  the n = 5 triangle bound (16 terms x max|E5|) compared with the LHV bound of
 
 Exactness: E5(a,b,c,d,e) = (1/120) sum_s K[s][a] K[s h_a][b] K[s h_a h_b][c] K[s h_a h_b h_c][d]
 K[s h_a h_b h_c h_d][e], computed by an exact integer accumulation over the 120 states.
+
+2026-12-28 CORRECTION (round 16, docs/15): the original round-3 loop advanced by h_d BEFORE
+reading the d factor (and by h_e before the e factor), so the table it printed was not this
+definition.  The exact-arithmetic probe tuple (0,1,0,1,0) is 0 under BOTH conventions, so the
+probe passed vacuously.  The loop now implements the definition above and the probe is three
+tuples {(0,1,0,1):0, (0,0,0,1):2, (0,0,0,0):0}.  See docs/15 for the full record.
 """
 import json
 import os
@@ -89,7 +95,8 @@ def main():
     e5_arg = None
     e5_off = 0
     e5_vals = set()
-    probe = {"(0,1,0,1,0)": None}
+    probe_pos = {(0, 1, 0, 1): 0, (0, 0, 0, 1): 2, (0, 0, 0, 0): 0}
+    probe = {}
     for a in range(nax):
         Aa = KA[:, a]
         s2 = s2b[:, a]
@@ -100,14 +107,18 @@ def main():
                 s4c = NMUL[s3, hxa[c]]
                 W3 = Wa * KA[s3, c]
                 for d in range(nax):
-                    s4 = NMUL[s4c, hxa[d]]
-                    W4 = W3 * KA[s4, d]
+                    # canonical E5 (read-then-advance): factor d reads state s4c and factor e
+                    # reads state s5 = s4c . h_d.  2026-12-28 correction: the round-3 loop
+                    # advanced by h_d BEFORE the d factor (and by h_e before the e factor),
+                    # deviating from the E_n definition used by E3/E4; see docs/15.
+                    W4 = W3 * KA[s4c, d]
+                    s5 = NMUL[s4c, hxa[d]]
                     pos = W4 > 0
-                    D4 = (np.bincount(s4[pos], minlength=n)
-                          - np.bincount(s4[~pos], minlength=n))
-                    V = D4 @ T                              # (62,) over e
-                    if (a, b, c, d) == (0, 1, 0, 1):
-                        probe["(0,1,0,1,0)"] = int(V[0])
+                    D5 = (np.bincount(s5[pos], minlength=n)
+                          - np.bincount(s5[~pos], minlength=n))
+                    V = D5 @ KA                             # (62,) over e
+                    if (a, b, c, d) in probe_pos:
+                        probe[(a, b, c, d)] = int(V[probe_pos[(a, b, c, d)]])
                     mx = int(np.abs(V).max())
                     if mx > e5_absmax:
                         e5_absmax = mx
@@ -116,7 +127,8 @@ def main():
                     if len(e5_vals) < 400:
                         e5_vals.update(int(x) for x in np.unique(np.abs(V)).tolist())
     t_e5 = time.time() - t0
-    probe_ok = probe["(0,1,0,1,0)"] == e5_exact(0, 1, 0, 1, 0)
+    probe_ok = all(probe[k] == e5_exact(k[0], k[1], k[2], k[3], probe_pos[k])
+                   for k in probe_pos)
     print('  E5 done in %.1f s ; max|E5| = %d/120 ; off-grid = %d'
           % (t_e5, e5_absmax, e5_off), flush=True)
 
@@ -130,7 +142,7 @@ def main():
                   'exact Fraction/int arithmetic on a declared tuple',
             e5_off == 0 and probe_ok,
             'max|E5| = %d/120 = %.6f at %s ; off-grid numerators = %d / 916132832 ; accelerator '
-            'probe (0,1,0,1,0) exact = %s ; max |E5| value set (|.| up to 400 values) = %s ; '
+            'probe tuples (3) exact = %s ; max |E5| value set (|.| up to 400 values) = %s ; '
             'time = %.1f s'
             % (e5_absmax, e5_absmax / 120.0, tuple(ids[i] for i in (e5_arg or ())), e5_off,
                probe_ok, sorted(e5_vals)[:20], t_e5))
