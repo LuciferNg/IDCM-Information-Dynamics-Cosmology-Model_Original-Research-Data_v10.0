@@ -45,3 +45,5 @@ Four groups, all inside this folder (nothing needed from outside except `data/` 
 - **2026-12-29 round 18**：`34_e5_search_round18.py`（池 k=5 → 384；長搜 640 不變；3-flip 局部最優；`docs/15` §6）。
 
 - **2026-12-29 round 19**：`35_e5_block5_exact.py`（精確 5-塊極大化：兩個方向全 62^5 枚舉，皆 640/120；`docs/15` §7）。
+
+- **2026-12-29 round 20**：`36_e5_round20.py`（池 k=6 → 400；4-flip 全 210 子集精確枚舉，無改進；`docs/15` §8）。

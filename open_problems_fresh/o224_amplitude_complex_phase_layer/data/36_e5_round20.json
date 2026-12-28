@@ -1,0 +1,51 @@
+{
+ "T1": {
+  "k": 6,
+  "N": 60466176,
+  "max": 400,
+  "argmax": [
+   "V02",
+   "V03",
+   "V01",
+   "V05",
+   "V04",
+   "V00",
+   "V00",
+   "V00",
+   "V04",
+   "V00"
+  ],
+  "count_ge_480": 0,
+  "seconds": 29.067604780197144
+ },
+ "T2": {
+  "improved": false,
+  "best4": 640,
+  "subsets": 210,
+  "N4": 14776336,
+  "seconds": 1931.2326817512512
+ },
+ "script": "36_e5_round20",
+ "claims": [
+  {
+   "tag": "T1",
+   "name": "POOL EXACT k = 6: |M5| fully enumerated on the first 6 vertex axes (6^10 = 60,466,176 tuples), exact integers",
+   "ok": true,
+   "detail": "max = 400/120 at ['V02', 'V03', 'V01', 'V05', 'V04', 'V00', 'V00', 'V00', 'V04', 'V00'] ; count>=480 = 0 ; 29.1 s"
+  },
+  {
+   "tag": "T2",
+   "name": "4-FLIP EXACT: all C(10,4) = 210 coordinate 4-subsets x 62^4 values enumerated exactly; no strict improvement over 640/120",
+   "ok": true,
+   "detail": "improved = False ; best4 = 640 ; 1931 s"
+  },
+  {
+   "tag": "T3",
+   "name": "CROSS-CHECK: best >= 640/120",
+   "ok": true,
+   "detail": "best0 = 640 ; best4 = 640"
+  }
+ ],
+ "n_pass": 3,
+ "n_claims": 3
+}

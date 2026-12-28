@@ -1,0 +1,9 @@
+====================================================================================================
+O224 scripts/36 -- round 20: 4-flip exact + pool k = 6
+====================================================================================================
+  pool k=6: N=60466176 max|M5| = 400/120 at ['V02', 'V03', 'V01', 'V05', 'V04', 'V00', 'V00', 'V00', 'V04', 'V00'] ; >=480: 0 (29.1 s)
+[PASS] T1      POOL EXACT k = 6: |M5| fully enumerated on the first 6 vertex axes (6^10 = 60,466,176 tuples), exact integers  --  max = 400/120 at ['V02', 'V03', 'V01', 'V05', 'V04', 'V00', 'V00', 'V00', 'V04', 'V00'] ; count>=480 = 0 ; 29.1 s
+  4-flip: 210 subsets x 62^4 = 3103030560 ; improved = False ; best4 = 640 (1931 s)
+[PASS] T2      4-FLIP EXACT: all C(10,4) = 210 coordinate 4-subsets x 62^4 values enumerated exactly; no strict improvement over 640/120  --  improved = False ; best4 = 640 ; 1931 s
+[PASS] T3      CROSS-CHECK: best >= 640/120  --  best0 = 640 ; best4 = 640
+RESULT: 3/3 PASS  (0 FAIL)
