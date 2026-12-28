@@ -1,0 +1,12 @@
+====================================================================================================
+O224 scripts/37 -- round 21: outer-space search with exact inner maximisation
+====================================================================================================
+  U1 separation identity: checked 24 random outers, agree = True
+[PASS] U1      SEPARATION IDENTITY: h(outer) = max(|max F + max G|, |min F + min G|) agrees with brute-force over the extremal (e, e') pairs on 24 random outers  --  checked = 24 ; agree = True
+  incumbent outer: ['E03', 'V05', 'F02', 'V08', 'F01', 'E18', 'V09', 'E18'] -> h = 640/120
+  outer restarts: 102912 in 900 s ; best h = 640/120 at ['E03', 'V05', 'F02', 'V08', 'F01', 'E18', 'V09', 'E18']
+[PASS] U2      OUTER COORDINATE ASCENT WITH EXACT INNER: 102912 random outer restarts (900 s) -> best h = 640/120  --  restarts = 102912 ; best = 640 ; outer = ['E03', 'V05', 'F02', 'V08', 'F01', 'E18', 'V09', 'E18']
+  outer local optimality: improvement = False ; best3 = 640
+[PASS] U3      OUTER LOCAL OPTIMALITY: at the best outer, all 8 coordinates x 62 values with exact inner; no single change improves  --  improved = False ; best3 = 640
+[PASS] U4      CROSS-CHECK: final best |M5| >= 640/120  --  best = 640 ; incumbent h = 640
+RESULT: 4/4 PASS  (0 FAIL)

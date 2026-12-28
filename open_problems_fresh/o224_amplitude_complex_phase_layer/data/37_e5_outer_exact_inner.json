@@ -1,0 +1,67 @@
+{
+ "U1": {
+  "checked": 24,
+  "agree": true
+ },
+ "incumbent": {
+  "outer": [
+   "E03",
+   "V05",
+   "F02",
+   "V08",
+   "F01",
+   "E18",
+   "V09",
+   "E18"
+  ],
+  "h": 640
+ },
+ "U2": {
+  "restarts": 102912,
+  "seconds": 900.0084755420685,
+  "best": 640,
+  "outer": [
+   "E03",
+   "V05",
+   "F02",
+   "V08",
+   "F01",
+   "E18",
+   "V09",
+   "E18"
+  ]
+ },
+ "U3": {
+  "improved": false,
+  "best3": 640
+ },
+ "script": "37_e5_outer_exact_inner",
+ "claims": [
+  {
+   "tag": "U1",
+   "name": "SEPARATION IDENTITY: h(outer) = max(|max F + max G|, |min F + min G|) agrees with brute-force over the extremal (e, e') pairs on 24 random outers",
+   "ok": true,
+   "detail": "checked = 24 ; agree = True"
+  },
+  {
+   "tag": "U2",
+   "name": "OUTER COORDINATE ASCENT WITH EXACT INNER: 102912 random outer restarts (900 s) -> best h = 640/120",
+   "ok": true,
+   "detail": "restarts = 102912 ; best = 640 ; outer = ['E03', 'V05', 'F02', 'V08', 'F01', 'E18', 'V09', 'E18']"
+  },
+  {
+   "tag": "U3",
+   "name": "OUTER LOCAL OPTIMALITY: at the best outer, all 8 coordinates x 62 values with exact inner; no single change improves",
+   "ok": true,
+   "detail": "improved = False ; best3 = 640"
+  },
+  {
+   "tag": "U4",
+   "name": "CROSS-CHECK: final best |M5| >= 640/120",
+   "ok": true,
+   "detail": "best = 640 ; incumbent h = 640"
+  }
+ ],
+ "n_pass": 4,
+ "n_claims": 4
+}
