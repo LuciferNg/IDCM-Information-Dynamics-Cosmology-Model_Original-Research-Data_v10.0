@@ -61,3 +61,5 @@ Four groups, all inside this folder (nothing needed from outside except `data/` 
 - **2026-12-30 round 26**：`42_e5_round26.py`（deficit 引理；640 = d=8 飽和對齊；d≤7 區域 max 432；`docs/15` §14）。
 
 - **2026-12-30 round 27**：`43_e5_round27.py`（S48 碰撞統計 86.24% 全相異；對齊飽和 A max 12/16；signed deficit 恆等；`docs/15` §15）。
+
+- **2026-12-30 round 28**：`44_e5_round28.py`（碰撞假說否證：無碰撞 d=0；無碰撞 max 592；d≤7 座標上升 560；`docs/15` §16）。

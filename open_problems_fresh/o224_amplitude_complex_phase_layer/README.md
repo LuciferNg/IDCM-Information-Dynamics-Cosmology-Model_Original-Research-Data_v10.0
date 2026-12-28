@@ -25,16 +25,16 @@
 
 **四件套**：`problem_start.md` · `SESSION_START.md` · `README.md`（本檔）· `final_result.md` ｜ 時序索引：`01_problem_record.md`
 
-**scripts/**（68 支 py/sh，全鏈自足；詳 `scripts/README.md`）
+**scripts/**（69 支 py/sh，全鏈自足；詳 `scripts/README.md`）
 - 判定鏈（20）：`lib2i.py` · `00_contract` `01_relock` `02_phase` `03_tensor` `04_multiparty` `04b_window` `05_valueset`
   `06_escape` `07_audit`（A1–A16）`08_residuals` `09_global_n` `10_e5` `11_determinism` `12_n4_global` `13_party_window`
   `14_census_exact` `15_anti_convention` `16_windows_global` `17_windows_global_gpu` `18_windows_global_jit`
 - driver（4）：`run_chain.sh`（dry-run 預設，49 條調用）· `run_r4_shards.sh` · `run_r4_closeout.sh` · `run_r5_ranges.sh`
 - 探針（14）：`probe_quant` `probe_a4b` `probe_axisfamily` `probe_e4mask` `probe_relax` `probe_r7a_fix` `probe_v8_debug`
   `probe_anti_dbg` `probe_r4` `probe_r5` `bench_r5` `prof_r5` `probe_gpu` `probe_gpu2`
-- 工具（4＋1）：`measure_engines.py` · `chain_audit.py` · `chain_audit_v1.py`（歸檔）· `19_doc_drift_audit.py`（文檔數字／引用審計）· `20_sq1_sequential_bound.py`（SQ1 序貫界）· `21_sq2_c2i_exact.py`（SQ2：C_2I GF(2) 精確）· `22_sq3_fixed_axis_search.py`（SQ3 固定軸組；＋歸檔 `_v1`）· `23_sq3_cpsat.py`（SQ3 CP-SAT 雙界）· `24_sq3_cpsat_decision.py`（SQ3 判決查詢）· `25_sq3_gauge_reduction.py`（SQ3 gauge 化約：599 變數系統）· `26_sq3_lp_bound.py`（SQ3 parity-polytope LP 鬆弛 → 1.5）· `27_sq3_sat_probe.py`（SQ3 Cadical SAT 探針）· `28_sq3_cms_probe.py`（SQ3 CryptoMiniSat 探針）· `29_sq3_obstruction_packing.py`（SQ3 obstruction packing 檢查）· `30_sq3_daemon.py`（SQ3 長期 daemon／checkpoint）· `31_sq3_z3_probe.py`（SQ3 z3 探針）· `32_e5_global_attack.py`（n=5 攻擊）· `33_e5_deep_search.py`（n=5 深搜 → 640/120）· `34_e5_search_round18.py`（k=5 池、長搜、3-flip）· `35_e5_block5_exact.py`（精確 5-塊極大化）· `36_e5_round20.py`（4-flip 精確、池 k=6）· `37_e5_outer_exact_inner.py`（外層 8 維＋精確內層）· `38_e5_outer_block23.py`（外層 2/3-塊精確）· `39_symmetry_tiebreak.py`（tie rule 破對稱）· `40_e5_round24.py`（vertex-outer 池、飽和計數、640 剖面）· `41_e5_round25.py`（外層 SA、飽和集搜索）· `42_e5_round26.py`（deficit 引理、d≤7 區域）· `43_e5_round27.py`（對齊飽和 A(x)、S48 碰撞統計）
+- 工具（4＋1）：`measure_engines.py` · `chain_audit.py` · `chain_audit_v1.py`（歸檔）· `19_doc_drift_audit.py`（文檔數字／引用審計）· `20_sq1_sequential_bound.py`（SQ1 序貫界）· `21_sq2_c2i_exact.py`（SQ2：C_2I GF(2) 精確）· `22_sq3_fixed_axis_search.py`（SQ3 固定軸組；＋歸檔 `_v1`）· `23_sq3_cpsat.py`（SQ3 CP-SAT 雙界）· `24_sq3_cpsat_decision.py`（SQ3 判決查詢）· `25_sq3_gauge_reduction.py`（SQ3 gauge 化約：599 變數系統）· `26_sq3_lp_bound.py`（SQ3 parity-polytope LP 鬆弛 → 1.5）· `27_sq3_sat_probe.py`（SQ3 Cadical SAT 探針）· `28_sq3_cms_probe.py`（SQ3 CryptoMiniSat 探針）· `29_sq3_obstruction_packing.py`（SQ3 obstruction packing 檢查）· `30_sq3_daemon.py`（SQ3 長期 daemon／checkpoint）· `31_sq3_z3_probe.py`（SQ3 z3 探針）· `32_e5_global_attack.py`（n=5 攻擊）· `33_e5_deep_search.py`（n=5 深搜 → 640/120）· `34_e5_search_round18.py`（k=5 池、長搜、3-flip）· `35_e5_block5_exact.py`（精確 5-塊極大化）· `36_e5_round20.py`（4-flip 精確、池 k=6）· `37_e5_outer_exact_inner.py`（外層 8 維＋精確內層）· `38_e5_outer_block23.py`（外層 2/3-塊精確）· `39_symmetry_tiebreak.py`（tie rule 破對稱）· `40_e5_round24.py`（vertex-outer 池、飽和計數、640 剖面）· `41_e5_round25.py`（外層 SA、飽和集搜索）· `42_e5_round26.py`（deficit 引理、d≤7 區域）· `43_e5_round27.py`（對齊飽和 A(x)、S48 碰撞統計）· `44_e5_round28.py`（碰撞假說否證、無碰撞上限）
 
-**data/**：`00_contract.json` … `16_windows_global.json`、`20`–`43`（SQ1–SQ3／E5；64 份 json；含 `12_shard_KKof12`、`16_shard_KKof12`、`smoke/`、`frozen/`〔O222 凍結輸入 4 檔〕）· `16_r5_manifest.sha256`（80 條雜湊）
+**data/**：`00_contract.json` … `16_windows_global.json`、`20`–`44`（SQ1–SQ3／E5；65 份 json；含 `12_shard_KKof12`、`16_shard_KKof12`、`smoke/`、`frozen/`〔O222 凍結輸入 4 檔〕）· `16_r5_manifest.sha256`（80 條雜湊）
 **logs/**：`00_…`–`18_…`（各輪）· `17_check_g1.out` · `18_engine_measure.out` · `19_chain_audit.out` · `19_doc_drift_audit.out`
 **scratch/**：`manifests/`（round manifests ＋ revA 分片，附 PROVENANCE）· `r5_part_*.npz`（8 個 checkpoint）
 

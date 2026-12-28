@@ -536,3 +536,10 @@ cron `e36152fbb3a2` 2027-02-28 10:00 檢查。
 ## 三十六、2026-12-30 round 27：對齊飽和計數 A(x)、S48 碰撞統計（append-only）
 
 `43_e5_round27.py` 4/4 PASS：AD1 S48 total 18,551,774、all-distinct 15,999,562（86.24%）；AD2 對齊飽和 A max = 12/16；AD3 signed deficit 恆等 ✓；AD4 640 D=8 ✓。docs/15 §15。
+
+
+---
+
+## 三十七、2026-12-30 round 28：碰撞假說否證、無碰撞上限（append-only）
+
+`44_e5_round28.py` 4/4 PASS：AE4 640 tuple distinct 9/10；AE1 無碰撞 |M5| 上限 592；AE2 無碰撞 d=0（全 16 飽和、10 個全相異）⟹ 碰撞假說否證；AE3 d≤7 座標上升 560,d=13。docs/15 §16。

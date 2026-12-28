@@ -1,0 +1,12 @@
+====================================================================================================
+O224 scripts/44 -- round 28: collisions, collision-free ceilings, ascent in d <= 7
+====================================================================================================
+  AE4: 640 tuple |M5|=640 ; distinct settings = 9/10
+[PASS] AE4     CROSS-CHECK: 640 tuple has |M5| = 640 and at least one repeated setting  --  |M5| = 640 ; distinct = 9
+  AE1: max (|M5| - 96*collisions) = 592 ; tuple ['E08', 'F19', 'E07', 'F08', 'E23', 'E21', 'E04', 'E12', 'E18', 'V05'] ; distinct=10 ; |M5|=592
+[PASS] AE1     COLLISION-FREE |M5| CEILING estimate (penalised SA)  --  best penalised score = 592 ; |M5| there = 592 ; distinct = 10
+  AE2: max (sum|E5| - 96*collisions) = 768 ; sum|E5| = 768 (units 48) ; d = 0
+[PASS] AE2     COLLISION-FREE DEFICIT CEILING: can a collision-free tuple reach d <= 7 (sum|E5| >= 656)?  --  best penalised score = 768 ; sum|E5| = 768 ; d = 0
+  AE3: coordinate ascent: 18211 climbs (150 s) ; best score = 464 ; |M5| = 560 ; d = 13
+[PASS] AE3     DETERMINISTIC COORDINATE ASCENT inside d <= 7  --  climbs = 18211 ; best score = 464 ; |M5| = 560 ; d = 13 ; tuple = ['F16', 'E06', 'E11', 'E28', 'E11', 'E01', 'E21', 'F12', 'V08', 'V08']
+RESULT: 4/4 PASS  (0 FAIL)

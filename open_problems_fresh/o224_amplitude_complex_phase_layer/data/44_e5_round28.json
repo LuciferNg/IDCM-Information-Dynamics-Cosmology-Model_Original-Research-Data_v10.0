@@ -1,0 +1,89 @@
+{
+ "AE4": {
+  "absM5": 640,
+  "distinct": 9
+ },
+ "AE1": {
+  "best_score": 592.0,
+  "absM5": 592,
+  "distinct": 10,
+  "tuple": [
+   "E08",
+   "F19",
+   "E07",
+   "F08",
+   "E23",
+   "E21",
+   "E04",
+   "E12",
+   "E18",
+   "V05"
+  ],
+  "steps": 103284
+ },
+ "AE2": {
+  "best_score": 768.0,
+  "sum_abs": 768,
+  "d": 0,
+  "tuple": [
+   "E27",
+   "E28",
+   "V01",
+   "E22",
+   "V06",
+   "F12",
+   "F05",
+   "E07",
+   "V02",
+   "E08"
+  ],
+  "steps": 98102
+ },
+ "AE3": {
+  "best_score": 464,
+  "absM5": 560,
+  "d": 13,
+  "climbs": 18211,
+  "tuple": [
+   "F16",
+   "E06",
+   "E11",
+   "E28",
+   "E11",
+   "E01",
+   "E21",
+   "F12",
+   "V08",
+   "V08"
+  ]
+ },
+ "script": "44_e5_round28",
+ "claims": [
+  {
+   "tag": "AE4",
+   "name": "CROSS-CHECK: 640 tuple has |M5| = 640 and at least one repeated setting",
+   "ok": true,
+   "detail": "|M5| = 640 ; distinct = 9"
+  },
+  {
+   "tag": "AE1",
+   "name": "COLLISION-FREE |M5| CEILING estimate (penalised SA)",
+   "ok": true,
+   "detail": "best penalised score = 592 ; |M5| there = 592 ; distinct = 10"
+  },
+  {
+   "tag": "AE2",
+   "name": "COLLISION-FREE DEFICIT CEILING: can a collision-free tuple reach d <= 7 (sum|E5| >= 656)?",
+   "ok": true,
+   "detail": "best penalised score = 768 ; sum|E5| = 768 ; d = 0"
+  },
+  {
+   "tag": "AE3",
+   "name": "DETERMINISTIC COORDINATE ASCENT inside d <= 7",
+   "ok": true,
+   "detail": "climbs = 18211 ; best score = 464 ; |M5| = 560 ; d = 13 ; tuple = ['F16', 'E06', 'E11', 'E28', 'E11', 'E01', 'E21', 'F12', 'V08', 'V08']"
+  }
+ ],
+ "n_pass": 4,
+ "n_claims": 4
+}

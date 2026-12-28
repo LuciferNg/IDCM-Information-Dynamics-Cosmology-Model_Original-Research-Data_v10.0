@@ -531,3 +531,13 @@ A11 PASS 350/350）。**ledger 92 claims / 0 FAIL**。產物雜湊 21 檔 = `scr
 | AD1 S48 碰撞 | total 18,551,774；all-distinct 15,999,562（86.24%）|
 | AD2 對齊飽和 | max A = 12/16；best \|M5\| = 560 |
 | AD3 signed deficit | ✓（200k 樣本）|
+
+
+## 四十一、2026-12-30 round 28（append-only）
+
+| 項 | 結果 |
+|:--|:--|
+| AE4 640 tuple | distinct 9/10（E18 重複）|
+| AE1 無碰撞上限 | 592 |
+| AE2 無碰撞飽和 | d = 0（16 全飽和、10 全相異）⟹ 碰撞假說否證 |
+| AE3 d≤7 座標上升 | 560（d=13）|
