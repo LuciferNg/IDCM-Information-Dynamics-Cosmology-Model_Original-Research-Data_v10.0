@@ -1,0 +1,90 @@
+{
+ "Y1": {
+  "N": 16777216,
+  "max": 528,
+  "outer": [
+   "V02",
+   "V07",
+   "V03",
+   "V06",
+   "V01",
+   "V00",
+   "V03",
+   "V00"
+  ],
+  "e": "F12",
+  "ep": "V00",
+  "seconds": 117.80636644363403
+ },
+ "Y2": {
+  "maxS": 16,
+  "restarts": 83986,
+  "seconds": 300.00248289108276,
+  "tuple": [
+   "V03",
+   "V06",
+   "F04",
+   "F04",
+   "E11",
+   "E11",
+   "F00",
+   "F00",
+   "V05",
+   "E03"
+  ],
+  "m5": 192
+ },
+ "Y3": {
+  "terms_units16": [
+   3,
+   2,
+   3,
+   3,
+   1,
+   3,
+   2,
+   2,
+   3,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2
+  ],
+  "Fmax": 304,
+  "Fmin": -304,
+  "Gmax": 336,
+  "Gmin": -336
+ },
+ "script": "40_e5_round24",
+ "claims": [
+  {
+   "tag": "Y1",
+   "name": "VERTEX-OUTER POOL EXACT: outer in first 8 vertex axes (8^8 = 16,777,216), (e, e') free with exact inner",
+   "ok": true,
+   "detail": "max = 528/120 ; outer = ['V02', 'V07', 'V03', 'V06', 'V01', 'V00', 'V03', 'V00'] ; e = F12 ; e' = V00 ; 118 s"
+  },
+  {
+   "tag": "Y2",
+   "name": "SATURATION COUNT: local search max of S(x) = #{|E5_t| = 48} over 16 terms",
+   "ok": true,
+   "detail": "max S = 16/16 ; restarts = 83986 ; |M5| at max-S tuple = 192"
+  },
+  {
+   "tag": "Y3",
+   "name": "STRUCTURAL PROFILE of the 640 optimum: 16 term magnitudes (units 16), F5/G5 extrema over 62 settings",
+   "ok": true,
+   "detail": "terms = [3, 2, 3, 3, 1, 3, 2, 2, 3, 2, 2, 3, 3, 3, 3, 2] ; Fmax=304 Fmin=-304 Gmax=336 Gmin=-336 |M5|=640"
+  },
+  {
+   "tag": "Y4",
+   "name": "CROSS-CHECK: the 640 tuple evaluates to 640/120",
+   "ok": true,
+   "detail": "|M5| = 640"
+  }
+ ],
+ "n_pass": 4,
+ "n_claims": 4
+}

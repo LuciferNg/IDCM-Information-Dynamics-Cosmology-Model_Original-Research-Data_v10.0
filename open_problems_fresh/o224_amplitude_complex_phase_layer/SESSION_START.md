@@ -508,3 +508,10 @@ cron `e36152fbb3a2` 2027-02-28 10:00 檢查。
 ## 三十二、2026-12-30 round 23：對稱被 tie rule 破壞（append-only）
 
 `39_symmetry_tiebreak.py` 5/5 PASS：2I 軸作用 60 相異置換；tie 1,200/7,440；等變 mismatch 72,000/892,800（只有 10/120 g 有精確 τ）；最佳 tuple 之 120 個影像 count640 = 4/120、min 0 ⟹ 無對稱可用。docs/15 §11。
+
+
+---
+
+## 三十三、2026-12-30 round 24：vertex-outer 池 ＋ 飽和計數 ＋ 640 剖面（append-only）
+
+`40_e5_round24.py` 4/4 PASS：Y1 vertex-outer 8 軸池 16,777,216 → 528/120；Y2 飽和 S 可達 16/16 但該點 |M5| = 192（符號相消）⟹ 768 之障礙係符號對齊非飽和；Y3 640 = F 304 + G 336；docs/15 §12。
