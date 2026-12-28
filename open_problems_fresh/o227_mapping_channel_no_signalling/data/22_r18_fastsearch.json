@@ -1,0 +1,45 @@
+{
+ "claims": [
+  {
+   "detail": "witness #2 [('F02', 'E05'), ('F17', 'E11'), ('F00', 'V01')] profile depth1..3 = [4, 16, 48]",
+   "ok": true,
+   "tag": "X1"
+  },
+  {
+   "detail": "fast vs standard on 3000 random hit-free designs: mismatches 0 ; a hit design with fast != std exists: True",
+   "ok": true,
+   "tag": "X2"
+  },
+  {
+   "detail": "search record: 260 full 1-opt restarts (fast, 300 s) best 48 ; random sample of 576446 depth-3 designs best 48 -> depth-3 best still 48 (N-f open)",
+   "ok": true,
+   "tag": "X3"
+  }
+ ],
+ "n_pass": 3,
+ "n_total": 3,
+ "rules": "o227-r18-fastsearch-v1",
+ "values": {
+  "hit_diff_found": true,
+  "hitfree_checked": 3000,
+  "profile": [
+   4,
+   16,
+   48
+  ],
+  "witness2": [
+   [
+    "F02",
+    "E05"
+   ],
+   [
+    "F17",
+    "E11"
+   ],
+   [
+    "F00",
+    "V01"
+   ]
+  ]
+ }
+}

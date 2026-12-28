@@ -1,0 +1,5 @@
+[PASS] F1 -- greedy design: pairs=[['V00', 'V01'], ['V00', 'V02'], ['F08', 'F00'], ['F03', 'V00'], ['V01', 'V05']] ; classes=60 ; canonical reads=15 (budget 44)
+[PASS] F2 -- the 60 classes are the {s,-s} cosets: True ; sizes [2]
+[PASS] F3 -- frozen run_pair chain from state 0: accepted=True ; charged reads=15
+[PASS] F4 -- ERRATUM (R3): "one tick resolves at most 59 classes" holds for the frozen lex/block orders only; this designed order reaches 60 in 15 reads -> the general statement is retracted (docs/06; docs/05 appended note)
+R4-DESIGN: 4/4 PASS

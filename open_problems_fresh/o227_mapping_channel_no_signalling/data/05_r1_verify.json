@@ -1,0 +1,47 @@
+{
+ "checks": [
+  {
+   "check": "1 four-piece set",
+   "detail": "missing = none",
+   "ok": true
+  },
+  {
+   "check": "2 script inventory",
+   "detail": "missing = none",
+   "ok": true
+  },
+  {
+   "check": "3 machine JSON",
+   "detail": "tags=26 n_pass=24/26 tally={'✅': 19, '🟡': 1, '🔴': 6}",
+   "ok": true
+  },
+  {
+   "check": "4 doc number needles",
+   "detail": "checked 14 ; missing = none",
+   "ok": true
+  },
+  {
+   "check": "5 MANIFEST hashes",
+   "detail": "files=107 mismatches=none",
+   "ok": true
+  },
+  {
+   "check": "6 gate log",
+   "detail": "GATE: 10/10 PASS -> OPEN",
+   "ok": true
+  },
+  {
+   "check": "7 audit JSON",
+   "detail": "audit 5/5 ; a3 divergences = 2 disclosed ; refuted record = True",
+   "ok": true
+  },
+  {
+   "check": "8 status word",
+   "detail": "{'problem_start.md': 'partial', 'SESSION_START.md': 'partial', 'README.md': 'partial', 'final_result.md': 'partial', '01_problem_record.md': 'partial'}",
+   "ok": true
+  }
+ ],
+ "n_pass": 8,
+ "n_total": 8,
+ "rules": "o227-r1-verify-v1"
+}

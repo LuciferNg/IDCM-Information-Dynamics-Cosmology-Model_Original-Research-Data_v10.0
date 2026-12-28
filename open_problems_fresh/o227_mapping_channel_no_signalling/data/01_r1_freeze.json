@@ -6,7 +6,7 @@
    "tag": "C1",
    "name": "frozen-input hash pins (11 objects from docs/01 section 1)",
    "ok": true,
-   "detail": "mismatches = 0 "
+   "detail": "mismatches = 0  ; disclosed re-pins = 1 ['CH45: 7dbdbeaad03f -> 523524b18bcd (disclosed, docs/03 §2)']"
   },
   {
    "tag": "C2",
@@ -66,6 +66,6 @@
  "n_pass": 10,
  "n_total": 10,
  "contract_sha256": "074f5053209695141d8ce6a2bb3cbf50f852ddf6b96db8365260bf8078102021",
- "finished_at": "2026-10-02T04:09:57+0800",
- "elapsed_s": 0.03511500358581543
+ "finished_at": "2026-12-28T18:14:32+0800",
+ "elapsed_s": 0.29738283157348633
 }

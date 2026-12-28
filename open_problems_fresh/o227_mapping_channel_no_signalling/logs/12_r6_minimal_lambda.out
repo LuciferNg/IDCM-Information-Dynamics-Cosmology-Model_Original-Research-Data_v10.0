@@ -1,0 +1,7 @@
+[PASS] I1 -- rows = 12 ; row class sizes = [10] (= 5 phases x Z2)
+[PASS] I2 -- distinct two-read pairs over 120 states: {2: 56, 4: 3788} (pairs)
+[PASS] I3 -- pairs splitting inside a row class: 3100 / 3844
+[PASS] I4 -- split multiplicities over 46128 (pair,row-class) cases: {'(4, 6)': 25000, '(2, 8)': 9000} ; non-split = 12128
+[PASS] I5 -- first read is constant on each row class (True) -> every split is in the second read: the phase C5 = N/Z2 is visible only through the state advance h_a
+[PASS] I6 -- 2I/{+-1} cosets = 60 = |A5| = 12 x 5 -> behaviour class <-> A5 element
+R6-MINLAMBDA: 6/6 PASS

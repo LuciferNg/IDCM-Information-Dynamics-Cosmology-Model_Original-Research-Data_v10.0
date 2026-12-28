@@ -1,0 +1,5 @@
+[PASS] M1 -- trichotomy = f(a in special, b in F): special x all -> (0,0,12) True ; splittable x F -> (6,6,0) True ; splittable x (not F) -> (10,0,2) True ; |special|=12 |F|=30 -> 744/1500/1600
+[PASS] M2 -- per-b (2,8) counts among the 50 splittable a: {"('edge', 0)": 20, "('edge', 50)": 10, "('face', 50)": 20, "('vertex', 0)": 12}
+[PASS] M3 -- F hx-set intersections with the 12 cosets of N: [0, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4] -> not a coset (criterion of the 10 edge b open, N-i')
+[PASS] M4 -- the R7 J4 order asymmetry is a b-effect: (2,8) depends on b alone (all splittable a behave the same) -> J4 re-attributed
+R9-BCONTROL: 4/4 PASS

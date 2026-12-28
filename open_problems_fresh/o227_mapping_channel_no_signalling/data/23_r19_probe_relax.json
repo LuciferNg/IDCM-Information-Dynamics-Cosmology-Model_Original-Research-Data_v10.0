@@ -1,0 +1,33 @@
+{
+ "claims": [
+  {
+   "detail": "60 cosets; 744 probes (62 axes x 12 vertices); distinct columns = 192; K[-s] = K[s] sample-consistent = True",
+   "ok": true,
+   "tag": "Z1"
+  },
+  {
+   "detail": "relaxed hill-climb maxima n=4..8: [16, 32, 48, 60, 60]",
+   "ok": true,
+   "tag": "Z2"
+  },
+  {
+   "detail": "relaxed n=6 max 48 == design depth-3 best 48 -> the obstruction is in the probe family; 7 probes reach 60 (the k=4 design uses 8 probes)",
+   "ok": true,
+   "tag": "Z3"
+  }
+ ],
+ "n_pass": 3,
+ "n_total": 3,
+ "rules": "o227-r19-probe-relax-v1",
+ "values": {
+  "distinct_cols": 192,
+  "n_probes_744": 744,
+  "relaxed_max": {
+   "4": 16,
+   "5": 32,
+   "6": 48,
+   "7": 60,
+   "8": 60
+  }
+ }
+}

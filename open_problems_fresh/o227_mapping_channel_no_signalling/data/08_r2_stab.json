@@ -1,0 +1,71 @@
+{
+ "claims": [
+  {
+   "detail": "distinct images of u0 under 2I = 12 (expected 12)",
+   "ok": true,
+   "tag": "D1"
+  },
+  {
+   "detail": "distinct read rows of K = 12 (expected 12)",
+   "ok": true,
+   "tag": "D1b"
+  },
+  {
+   "detail": "rows coincide <=> directions coincide over 120^2 pairs: mismatches = 0",
+   "ok": true,
+   "tag": "D2"
+  },
+  {
+   "detail": "N == {z : R(z)u0 = u0} ; |N| = 10 ; the preimage of the point stabiliser (2 x 5)",
+   "ok": true,
+   "tag": "D3"
+  },
+  {
+   "detail": "N subgroup=True centre in N=True ; row class sizes=[10] ; behaviour classes per row class={5: 12}",
+   "ok": true,
+   "tag": "D4"
+  },
+  {
+   "detail": "the 12 images equal the 12 vertex-type axes of the 62-axis family (vertex axes = 12)",
+   "ok": true,
+   "tag": "D5"
+  },
+  {
+   "detail": "per-axis column right-stabiliser sizes (type, order) -> count: {('vertex', 10): 12, ('face', 10): 20, ('edge', 10): 30}",
+   "ok": true,
+   "tag": "D6"
+  }
+ ],
+ "n_pass": 7,
+ "n_total": 7,
+ "note": "N = preimage of the point stabiliser of the reference axis (2 x 5); the 12 rows are the 12 vertex positions (the classical 12-point quotient of the commuting algebra); the behaviour cap (60) is the kernel of the trajectory action ({+-1}), NOT this row stabiliser -- that distinction is the B5c correction.",
+ "rules": "o227-r2-stab-v1",
+ "values": {
+  "N": [
+   0,
+   21,
+   30,
+   36,
+   43,
+   75,
+   99,
+   106,
+   108,
+   117
+  ],
+  "N_order": 10,
+  "behaviour_classes_per_row_class": {
+   "5": 12
+  },
+  "column_stab": {
+   "edge:10": 30,
+   "face:10": 20,
+   "vertex:10": 12
+  },
+  "distinct_images": 12,
+  "distinct_rows": 12,
+  "row_class_sizes": [
+   10
+  ]
+ }
+}

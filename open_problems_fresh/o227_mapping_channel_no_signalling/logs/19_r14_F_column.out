@@ -1,0 +1,5 @@
+[PASS] T1 -- distinct read columns = 32 ; class sizes {2: 15, 1: 11, 3: 5, 6: 1}
+[PASS] T2 -- column classes mixing F and non-F: 0 -> F is a function of the read column
+[PASS] T3 -- F == {b : col(b) = col(f) for some face f} : True (|F| = 30)
+[PASS] T4 -- F classes = 20 : sizes {1: 10, 2: 10} ; type-composition {"('face',)": 10, "('edge', 'face')": 10}
+R14-FCOLUMN: 4/4 PASS

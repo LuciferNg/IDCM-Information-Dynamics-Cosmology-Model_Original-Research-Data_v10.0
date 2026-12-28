@@ -1,0 +1,143 @@
+{
+ "claims": [
+  {
+   "detail": "greedy design: pairs=[['V00', 'V01'], ['V00', 'V02'], ['F08', 'F00'], ['F03', 'V00'], ['V01', 'V05']] ; classes=60 ; canonical reads=15 (budget 44)",
+   "ok": true,
+   "tag": "F1"
+  },
+  {
+   "detail": "the 60 classes are the {s,-s} cosets: True ; sizes [2]",
+   "ok": true,
+   "tag": "F2"
+  },
+  {
+   "detail": "frozen run_pair chain from state 0: accepted=True ; charged reads=15",
+   "ok": true,
+   "tag": "F3"
+  },
+  {
+   "detail": "ERRATUM (R3): \"one tick resolves at most 59 classes\" holds for the frozen lex/block orders only; this designed order reaches 60 in 15 reads -> the general statement is retracted (docs/06; docs/05 appended note)",
+   "ok": true,
+   "tag": "F4"
+  }
+ ],
+ "n_pass": 4,
+ "n_total": 4,
+ "rules": "o227-r4-design-v1",
+ "values": {
+  "classes": 60,
+  "erratum": "R3 general statement retracted; per-order 59 unchanged",
+  "reads": 15,
+  "sequence": [
+   [
+    "V00",
+    "V01"
+   ],
+   [
+    "V00",
+    "V02"
+   ],
+   [
+    "F08",
+    "F00"
+   ],
+   [
+    "F03",
+    "V00"
+   ],
+   [
+    "V01",
+    "V05"
+   ]
+  ],
+  "sequence_idx": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    20,
+    12
+   ],
+   [
+    15,
+    0
+   ],
+   [
+    1,
+    5
+   ]
+  ],
+  "trace": [
+   {
+    "classes": 4,
+    "ids": [
+     "V00",
+     "V01"
+    ],
+    "pair": [
+     0,
+     1
+    ],
+    "reads": 3,
+    "step": 0
+   },
+   {
+    "classes": 16,
+    "ids": [
+     "V00",
+     "V02"
+    ],
+    "pair": [
+     0,
+     2
+    ],
+    "reads": 6,
+    "step": 1
+   },
+   {
+    "classes": 42,
+    "ids": [
+     "F08",
+     "F00"
+    ],
+    "pair": [
+     20,
+     12
+    ],
+    "reads": 9,
+    "step": 2
+   },
+   {
+    "classes": 57,
+    "ids": [
+     "F03",
+     "V00"
+    ],
+    "pair": [
+     15,
+     0
+    ],
+    "reads": 12,
+    "step": 3
+   },
+   {
+    "classes": 60,
+    "ids": [
+     "V01",
+     "V05"
+    ],
+    "pair": [
+     1,
+     5
+    ],
+    "reads": 15,
+    "step": 4
+   }
+  ]
+ }
+}

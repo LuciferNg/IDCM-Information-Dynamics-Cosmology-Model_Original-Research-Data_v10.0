@@ -1,0 +1,50 @@
+{
+ "claims": [
+  {
+   "detail": "exit codes: {'08_r2_stabiliser.py': 0, '09_r3_resolution.py': 0, '10_r4_design_order.py': 0, '11_r5_minimality.py': 0, '12_r6_minimal_lambda.py': 0, '13_r7_split_parity.py': 0, '14_r8_normaliser.py': 0, '15_r9_b_control.py': 0, '16_r10_structure.py': 0, '17_r12_minpairs.py': 0}",
+   "ok": true,
+   "tag": "Q1"
+  },
+  {
+   "detail": "artefacts compared = 30 ; changed = [] ; new = []",
+   "ok": true,
+   "tag": "Q2"
+  },
+  {
+   "detail": "terminal PASS line vs json n_pass/n_total: all match",
+   "ok": true,
+   "tag": "Q3"
+  }
+ ],
+ "n_pass": 3,
+ "n_total": 3,
+ "rules": "o227-r13-repro-v1",
+ "values": {
+  "diffs": [],
+  "exit_codes": {
+   "08_r2_stabiliser.py": 0,
+   "09_r3_resolution.py": 0,
+   "10_r4_design_order.py": 0,
+   "11_r5_minimality.py": 0,
+   "12_r6_minimal_lambda.py": 0,
+   "13_r7_split_parity.py": 0,
+   "14_r8_normaliser.py": 0,
+   "15_r9_b_control.py": 0,
+   "16_r10_structure.py": 0,
+   "17_r12_minpairs.py": 0
+  },
+  "new": [],
+  "scripts": [
+   "08_r2_stabiliser.py",
+   "09_r3_resolution.py",
+   "10_r4_design_order.py",
+   "11_r5_minimality.py",
+   "12_r6_minimal_lambda.py",
+   "13_r7_split_parity.py",
+   "14_r8_normaliser.py",
+   "15_r9_b_control.py",
+   "16_r10_structure.py",
+   "17_r12_minpairs.py"
+  ]
+ }
+}

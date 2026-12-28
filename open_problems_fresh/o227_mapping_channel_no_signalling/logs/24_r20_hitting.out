@@ -1,0 +1,4 @@
+[PASS] W1 -- distinct columns 192 ; multiplicities {5: 60, 7: 12, 3: 120} ; axis-set classes 16 each x [12]
+[PASS] W2 -- LP pair-hitting = 3.000 ; LP triple-hitting = 2.000 (both <= 5: LP cannot certify)
+[PASS] W3 -- local search (80 restarts, seed 4242) min over = 8 ; block histogram {4: 4, 1: 8, 2: 18}
+R20-HITTING: 3/3 PASS

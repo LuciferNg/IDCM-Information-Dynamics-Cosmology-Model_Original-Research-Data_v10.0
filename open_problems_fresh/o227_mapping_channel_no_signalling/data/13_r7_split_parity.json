@@ -1,0 +1,61 @@
+{
+ "claims": [
+  {
+   "detail": "K[-s]==K[s]: True ; K[(-s).h_a][b]==K[s.h_a][b] (all 120x62x62): True -> even multiplicities -> on 5 phases only 0/5, 1/4, 2/3 -> (4,6)=2/3 and (2,8)=1/4 are the only non-trivial splits",
+   "ok": true,
+   "tag": "J1"
+  },
+  {
+   "detail": "pair-level trichotomy (n46, n28, n10): {'(0, 0, 12)': 744, '(6, 6, 0)': 1500, '(10, 0, 2)': 1600}",
+   "ok": true,
+   "tag": "J2"
+  },
+  {
+   "detail": "never-splitting a: 12 (2 vertex + 10 edge) = ['V00', 'V11', 'E01', 'E02', 'E11', 'E12', 'E14', 'E15', 'E17', 'E18', 'E27', 'E28'] ; x all 62 b = 744 pairs",
+   "ok": true,
+   "tag": "J3"
+  },
+  {
+   "detail": "(2,8)-pairs by ordered type: {\"('edge', 'edge')\": 200, \"('edge', 'face')\": 400, \"('face', 'edge')\": 200, \"('face', 'face')\": 400, \"('vertex', 'edge')\": 100, \"('vertex', 'face')\": 200} (face->edge 200 vs edge->face 400: order asymmetry)",
+   "ok": true,
+   "tag": "J4"
+  },
+  {
+   "detail": "total pairs = 3844",
+   "ok": true,
+   "tag": "J5"
+  }
+ ],
+ "n_pass": 5,
+ "n_total": 5,
+ "rules": "o227-r7-split-parity-v1",
+ "values": {
+  "by_type_28": {
+   "('edge', 'edge')": 200,
+   "('edge', 'face')": 400,
+   "('face', 'edge')": 200,
+   "('face', 'face')": 400,
+   "('vertex', 'edge')": 100,
+   "('vertex', 'face')": 200
+  },
+  "special_a": [
+   "V00",
+   "V11",
+   "E01",
+   "E02",
+   "E11",
+   "E12",
+   "E14",
+   "E15",
+   "E17",
+   "E18",
+   "E27",
+   "E28"
+  ],
+  "trichotomy": {
+   "(0, 0, 12)": 744,
+   "(10, 0, 2)": 1600,
+   "(6, 6, 0)": 1500
+  }
+ }
+}

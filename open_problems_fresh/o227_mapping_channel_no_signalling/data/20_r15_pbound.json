@@ -1,0 +1,39 @@
+{
+ "claims": [
+  {
+   "detail": "frozen CHSH max from data/02 P4b (block, E1_all4) = 16/15",
+   "ok": true,
+   "tag": "U1"
+  },
+  {
+   "detail": "p_max = S/(2*sqrt2) ; p_max^2 = 32/225 = (4*sqrt2/15)^2 = 32/225",
+   "ok": true,
+   "tag": "U2"
+  },
+  {
+   "detail": "p* = S_LHV/(2*sqrt2) with S_LHV = 2 -> p*^2 = 1/2 = 1/2",
+   "ok": true,
+   "tag": "U3"
+  },
+  {
+   "detail": "p*/p_max squared = 225/64 = (15/8)^2",
+   "ok": true,
+   "tag": "U4"
+  },
+  {
+   "detail": "p_max = 4*sqrt2/15 = 0.37712 < p* = 1/sqrt2 = 0.70711 -> no frozen-domain correlation reaches p*; p* is the LHV boundary in this normalisation (convention), not an independent IDCM number",
+   "ok": true,
+   "tag": "U5"
+  }
+ ],
+ "n_pass": 5,
+ "n_total": 5,
+ "rules": "o227-r15-pbound-v1",
+ "values": {
+  "S_max": "16/15",
+  "pmax_sq": "32/225",
+  "pstar_sq": "1/2",
+  "ratio": "15/8",
+  "ratio_sq": "225/64"
+ }
+}

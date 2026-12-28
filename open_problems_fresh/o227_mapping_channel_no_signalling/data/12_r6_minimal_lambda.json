@@ -1,0 +1,50 @@
+{
+ "claims": [
+  {
+   "detail": "rows = 12 ; row class sizes = [10] (= 5 phases x Z2)",
+   "ok": true,
+   "tag": "I1"
+  },
+  {
+   "detail": "distinct two-read pairs over 120 states: {2: 56, 4: 3788} (pairs)",
+   "ok": true,
+   "tag": "I2"
+  },
+  {
+   "detail": "pairs splitting inside a row class: 3100 / 3844",
+   "ok": true,
+   "tag": "I3"
+  },
+  {
+   "detail": "split multiplicities over 46128 (pair,row-class) cases: {'(4, 6)': 25000, '(2, 8)': 9000} ; non-split = 12128",
+   "ok": true,
+   "tag": "I4"
+  },
+  {
+   "detail": "first read is constant on each row class (True) -> every split is in the second read: the phase C5 = N/Z2 is visible only through the state advance h_a",
+   "ok": true,
+   "tag": "I5"
+  },
+  {
+   "detail": "2I/{+-1} cosets = 60 = |A5| = 12 x 5 -> behaviour class <-> A5 element",
+   "ok": true,
+   "tag": "I6"
+  }
+ ],
+ "n_pass": 6,
+ "n_total": 6,
+ "rules": "o227-r6-min-lambda-v1",
+ "values": {
+  "cases_total": 46128,
+  "distinct_two_read_overall": {
+   "2": 56,
+   "4": 3788
+  },
+  "quotient_order": 60,
+  "split_pairs": 3100,
+  "split_pat": {
+   "(2, 8)": 9000,
+   "(4, 6)": 25000
+  }
+ }
+}

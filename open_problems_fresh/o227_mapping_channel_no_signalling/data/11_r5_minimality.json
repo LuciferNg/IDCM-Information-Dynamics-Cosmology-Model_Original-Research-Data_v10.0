@@ -1,0 +1,43 @@
+{
+ "claims": [
+  {
+   "detail": "k=1 exhaustive over 3844 pairs: {2: 106, 4: 3738}",
+   "ok": true,
+   "tag": "G1"
+  },
+  {
+   "detail": "third (reconcile) value equals the second for 461280/461280 (pair,state) cases -> <= 2 fresh bits per pair -> classes <= 4^k -> k >= 3 for 60 (4^3 = 64)",
+   "ok": true,
+   "tag": "G2"
+  },
+  {
+   "detail": "seeded randomised beam: best classes by depth {1: 4, 2: 16, 3: 42, 4: 57, 5: 60} ; no 60 at depth <= 4",
+   "ok": true,
+   "tag": "G3"
+  },
+  {
+   "detail": "minimum pair count is in {3,4,5}; 5 pairs / 15 reads (R4) is the best known; k=4 not excluded exhaustively (search only) -- N-f stays OPEN (narrowed)",
+   "ok": true,
+   "tag": "G4"
+  }
+ ],
+ "n_pass": 4,
+ "n_total": 4,
+ "rules": "o227-r5-minimality-v1",
+ "values": {
+  "beam_best_by_depth": {
+   "1": 4,
+   "2": 16,
+   "3": 42,
+   "4": 57,
+   "5": 60
+  },
+  "bound": "classes <= 4^k (2 fresh bits per pair) -> k>=3 for 60",
+  "k1_dist": {
+   "2": 106,
+   "4": 3738
+  },
+  "open": "N-f: 3<=k<=5; best known 5 pairs/15 reads",
+  "same23": 461280
+ }
+}

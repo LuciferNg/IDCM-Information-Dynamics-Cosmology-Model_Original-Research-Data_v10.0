@@ -1,0 +1,7 @@
+[PASS] N1 -- column sums of the 12-row table: {0: 62}
+[PASS] N2 -- hx distinct=62 ; orders by type: {'vertex': {5: 12}, 'face': {3: 20}, 'edge': {4: 30}}
+[PASS] N3 -- hx conjugation-equivariant under the reference C5 rotation: 62/62
+[PASS] N4 -- trichotomy equivariant pairs under the reference C5: 3044/3844 (800 disagree)
+[PASS] N5 -- edge hx conjugacy-class sizes: {30: 30} (single class of size 30)
+[PASS] N6 -- the 10 F-edges radial values <u_b,u_0> take 5 distinct values: {1.0: 2, 0.0: 4, -0.618034: 1, 0.618034: 1, -1.0: 2}
+R10-STRUCTURE: 6/6 PASS

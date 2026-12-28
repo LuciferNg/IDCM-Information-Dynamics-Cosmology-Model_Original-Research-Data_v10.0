@@ -1,0 +1,53 @@
+{
+ "claims": [
+  {
+   "detail": "no-split <=> every row class maps into a single row class (well-defined 12-row map): True (12=12)",
+   "ok": true,
+   "tag": "K1"
+  },
+  {
+   "detail": "|N|=10 |N_2I(N)|=20 ; {a: hx[a] in normaliser} = 12 (2 vertex + 10 edge) == no-split set: True",
+   "ok": true,
+   "tag": "K2"
+  },
+  {
+   "detail": "of the 12, hx[a] in N itself: ['V00', 'V11'] (the other 10 in Nnorm \\ N)",
+   "ok": true,
+   "tag": "K3"
+  },
+  {
+   "detail": "splitting pairs = 3844 - 744 = 3100 (matches R6 I3)",
+   "ok": true,
+   "tag": "K4"
+  }
+ ],
+ "n_pass": 4,
+ "n_total": 4,
+ "rules": "o227-r8-normaliser-v1",
+ "values": {
+  "N_order": 10,
+  "in_N": [
+   "V00",
+   "V11"
+  ],
+  "norm_order": 20,
+  "special_a": [
+   "V00",
+   "V11",
+   "E01",
+   "E02",
+   "E11",
+   "E12",
+   "E14",
+   "E15",
+   "E17",
+   "E18",
+   "E27",
+   "E28"
+  ],
+  "special_types": {
+   "edge": 10,
+   "vertex": 2
+  }
+ }
+}

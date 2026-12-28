@@ -1,0 +1,41 @@
+{
+ "claims": [
+  {
+   "detail": "3600 group elements act on the 192 columns (missing 0); orbits [72, 120]",
+   "ok": true,
+   "tag": "V1"
+  },
+  {
+   "detail": "orbit counts reps1..4 = [2, 26, 491, 16560]",
+   "ok": true,
+   "tag": "V2"
+  },
+  {
+   "detail": "every probe leaves [8120] of 34220 triples constant",
+   "ok": true,
+   "tag": "V3"
+  },
+  {
+   "detail": "of the 16560 4-subset orbit reps, 0 admit a 5th column separating all triples -> no 5 probes separate all triples -> no 6 probes give 60 codes -> N-f closed (k_min = 4)",
+   "ok": true,
+   "tag": "V4"
+  }
+ ],
+ "n_pass": 4,
+ "n_total": 4,
+ "rules": "o227-r22-orbit-exhaust-v1",
+ "values": {
+  "hits": 0,
+  "orbit_counts": {
+   "1": 2,
+   "2": 26,
+   "3": 491,
+   "4": 16560
+  },
+  "orbits": [
+   72,
+   120
+  ],
+  "triples": 34220
+ }
+}

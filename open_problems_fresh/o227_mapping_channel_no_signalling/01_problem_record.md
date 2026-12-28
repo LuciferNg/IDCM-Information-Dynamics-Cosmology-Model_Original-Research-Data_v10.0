@@ -118,3 +118,203 @@ source:  O222 完整性 closeout 分流（調律者指令 2026-09-30：「開新
 | S4a-orig | 🔴 | {"history_classes": 644, "unbalanced": 634, "of_classes": 644} |
 | S4b | ✅ | {"three_party_tensor_entries": 238328, "tensor_denominator": 120, "marginal_zero_triples": 3844, "of_triples": |
 | S4c | ✅ | {"claim": "no channel for multipartite non-classical correlations", "boundary": "within this protocol every mu |
+
+---
+
+## 2026-12-28 同步記錄（入站＋上游漂移＋四件套）
+
+- 入站 4 條（O222 register 遷移通知／O224 3c 回執＋更正／O220 H1）已處理，詳 `docs/03_r1_sync_20261228.md`。
+- 上游 `CH45` 漂移（`7dbdbeaa…` → `523524b1…`，O222 加 §7）→ **1 項 disclosed re-pin**；影響零。
+- 四件套補齊（`problem_start.md`、`README.md` 新建）；`scripts/` 補存 05/06/07 ＋ 新 05_r1_verify.py。
+- **AG1 歸檔缺口**：探針 1–3 原文不可救（scratch 24h 清除）；結果已在 docs/01 §2 且由 B5a/B5b 重算同物。
+- gate 10/10 PASS（含 1 re-pin）；verify 見 `logs/05_r1_verify.out`。
+
+---
+
+## R2（2026-12-28）推導時序索引 — N-c 收窄
+
+| # | 工件 | 結果 |
+|:-:|:--|:--|
+| 1 | `scripts/08_r2_stabiliser.py` | 7/7 PASS（D1–D6）|
+| 2 | `data/08_r2_stab.json`、`logs/08_r2_stab.out` | 記錄 |
+| 3 | `docs/04_r2_stabiliser_structure.md` | 判決＋推導 |
+
+---
+
+## R3（2026-12-28）推導時序索引 — 解析度側寫
+
+| # | 工件 | 結果 |
+|:-:|:--|:--|
+| 1 | `scripts/09_r3_resolution.py` | 4/4 PASS（E1–E4）|
+| 2 | `data/09_r3_resolution.json`、`logs/09_r3_resolution.out` | 記錄 |
+| 3 | `docs/05_r3_resolution_profile.md` | 判決 |
+
+---
+
+## R4（2026-12-28）推導時序索引 — 設計次序（N-e）＋ R3 更正
+
+| # | 工件 | 結果 |
+|:-:|:--|:--|
+| 1 | `scripts/10_r4_design_order.py` | 4/4 PASS（F1–F4）|
+| 2 | `data/10_r4_design_order.json`、`logs/10_r4_design_order.out` | 記錄 |
+| 3 | `docs/06_r4_design_order.md`；`docs/05` 附註更正 | 判決／更正 |
+
+---
+
+## R5（2026-12-28）推導時序索引 — N-f 最小對數（部分）
+
+| # | 工件 | 結果 |
+|:-:|:--|:--|
+| 1 | `scripts/11_r5_minimality.py` | 4/4 PASS（G1–G4）|
+| 2 | `data/11_r5_minimality.json`、`logs/11_r5_minimality.out` | 記錄 |
+| 3 | `docs/07_r5_minimality.md` | 判決 |
+
+---
+
+## R6（2026-12-28）推導時序索引 — 隱變量最小性
+
+| # | 工件 | 結果 |
+|:-:|:--|:--|
+| 1 | `scripts/12_r6_minimal_lambda.py` | 6/6 PASS（I1–I6）|
+| 2 | `data/12_r6_minimal_lambda.json`、`logs/12_r6_minimal_lambda.out` | 記錄 |
+| 3 | `docs/08_r6_minimal_lambda.md` | 判決 |
+
+---
+
+## R7（2026-12-28）推導時序索引 — 分裂重數奇偶性（N-g 關）
+
+| # | 工件 | 結果 |
+|:-:|:--|:--|
+| 1 | `scripts/13_r7_split_parity.py` | 5/5 PASS（J1–J5）|
+| 2 | `data/13_r7_split_parity.json`、`logs/13_r7_split_parity.out` | 記錄 |
+| 3 | `docs/09_r7_split_parity.md` | 判決 |
+
+---
+
+## R8（2026-12-28）推導時序索引 — 無分裂判準（N-h 關）
+
+| # | 工件 | 結果 |
+|:-:|:--|:--|
+| 1 | `scripts/14_r8_normaliser.py` | 4/4 PASS（K1–K4）|
+| 2 | `data/14_r8_normaliser.json`、`logs/14_r8_normaliser.out` | 記錄 |
+| 3 | `docs/10_r8_normaliser.md` | 判決 |
+
+---
+
+## R9（2026-12-28）推導時序索引 — (2,8) 之 b 控制
+
+| # | 工件 | 結果 |
+|:-:|:--|:--|
+| 1 | `scripts/15_r9_b_control.py` | 4/4 PASS（M1–M4）|
+| 2 | `data/15_r9_b_control.json`、`logs/15_r9_b_control.out` | 記錄 |
+| 3 | `docs/11_r9_b_control.md` | 判決 |
+
+---
+
+## R10（2026-12-28）推導時序索引 — F 判準四否證
+
+| # | 工件 | 結果 |
+|:-:|:--|:--|
+| 1 | `scripts/16_r10_structure.py` | 6/6 PASS（N1–N6）|
+| 2 | `data/16_r10_structure.json`、`logs/16_r10_structure.out` | 記錄 |
+| 3 | `docs/12_r10_structure.md` | 判決 |
+
+---
+
+## R12（2026-12-28）推導時序索引 — 4 對/12 讀 達 60
+
+| # | 工件 | 結果 |
+|:-:|:--|:--|
+| 1 | `scripts/17_r12_minpairs.py` | 5/5 PASS（P1–P5）|
+| 2 | `data/17_r12_minpairs.json`、`logs/17_r12_minpairs.out` | 記錄 |
+| 3 | `docs/14_r12_minpairs.md` | 判決 |
+
+---
+
+## R13（2026-12-28）推導時序索引 — 可重現性審計
+
+| # | 工件 | 結果 |
+|:-:|:--|:--|
+| 1 | `scripts/18_r13_repro.py` | 3/3 PASS（Q1–Q3）|
+| 2 | `data/18_r13_repro.json`、`logs/18_r13_repro.out` | 記錄 |
+| 3 | `docs/15_r13_repro.md` | 判決 |
+
+---
+
+## R14–R15（2026-12-28）推導時序索引 — N-i′ 關；N-b 關
+
+| # | 工件 | 結果 |
+|:-:|:--|:--|
+| 1 | `scripts/19_r14_F_column.py` | 4/4 PASS（T1–T4）|
+| 2 | `scripts/20_r15_pbound.py` | 5/5 PASS（U1–U5）|
+| 3 | `docs/16_r14_F_column.md`、`docs/17_r15_pbound.md` | 判決 |
+
+---
+
+## R17（2026-12-28）推導時序索引 — depth-3 搜尋記錄
+
+| # | 工件 | 結果 |
+|:-:|:--|:--|
+| 1 | `scripts/21_r17_depth3.py` | 3/3 PASS（V1–V3）|
+| 2 | `data/21_r17_depth3.json`、`logs/21_r17_depth3.out` | 記錄 |
+| 3 | `docs/18_r17_depth3.md` | 判決 |
+
+---
+
+## R18（2026-12-28）推導時序索引 — 快速搜尋記錄
+
+| # | 工件 | 結果 |
+|:-:|:--|:--|
+| 1 | `scripts/22_r18_fastsearch.py` | 3/3 PASS（X1–X3）|
+| 2 | `data/22_r18_fastsearch.json`、`logs/22_r18_fastsearch.out` | 記錄 |
+| 3 | `docs/19_r18_fastsearch.md` | 判決 |
+
+---
+
+## R19（2026-12-28）推導時序索引 — 放寬 probe 上限
+
+| # | 工件 | 結果 |
+|:-:|:--|:--|
+| 1 | `scripts/23_r19_probe_relax.py` | 3/3 PASS（Z1–Z3）|
+| 2 | `data/23_r19_probe_relax.json`、`logs/23_r19_probe_relax.out` | 記錄 |
+| 3 | `docs/20_r19_probe_relax.md` | 判決 |
+
+---
+
+## R20（2026-12-28）推導時序索引 — 三重覆蓋化歸
+
+| # | 工件 | 結果 |
+|:-:|:--|:--|
+| 1 | `scripts/24_r20_hitting.py` | 3/3 PASS（W1–W3）|
+| 2 | `data/24_r20_hitting.json`、`logs/24_r20_hitting.out` | 記錄 |
+| 3 | `docs/21_r20_hitting.md` | 判決（N-f 未決，化歸）|
+
+---
+
+## R21（2026-12-28）推導時序索引 — 欄結構解剖
+
+| # | 工件 | 結果 |
+|:-:|:--|:--|
+| 1 | `scripts/25_r21_classes.py` | 4/4 PASS（X0–X3）|
+| 2 | `data/25_r21_classes.json`、`logs/25_r21_classes.out` | 記錄 |
+| 3 | `docs/22_r21_classes.md` | 判決 |
+
+---
+
+## R22（2026-12-28）推導時序索引 — N-f 關（orbit 窮舉）
+
+| # | 工件 | 結果 |
+|:-:|:--|:--|
+| 1 | `scripts/26_r22_orbit_exhaust.py` | 4/4 PASS（V1–V4）|
+| 2 | `data/26_r22_orbit_exhaust.json`、`logs/26_r22_orbit_exhaust.out` | 記錄 |
+| 3 | `docs/23_r22_orbit_exhaust.md` | 判決（N-f 關）|
+
+---
+
+## R23（2026-12-28）推導時序索引 — 全鏈 audit-verify（收尾輪）
+
+| # | 工件 | 結果 |
+|:-:|:--|:--|
+| 1 | `scripts/27_r23_audit_verify.py` | AA1–AA9 全鏈 audit-verify |
+| 2 | `data/27_r23_audit_verify.json`、`logs/27_r23_audit_verify.out` | 記錄 |
+| 3 | `docs/24_r23_audit_verify.md` | 審計報告（四件套同步）|

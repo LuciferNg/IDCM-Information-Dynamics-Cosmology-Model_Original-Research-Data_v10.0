@@ -1,0 +1,8 @@
+[PASS] D1 -- distinct images of u0 under 2I = 12 (expected 12)
+[PASS] D1b -- distinct read rows of K = 12 (expected 12)
+[PASS] D2 -- rows coincide <=> directions coincide over 120^2 pairs: mismatches = 0
+[PASS] D3 -- N == {z : R(z)u0 = u0} ; |N| = 10 ; the preimage of the point stabiliser (2 x 5)
+[PASS] D4 -- N subgroup=True centre in N=True ; row class sizes=[10] ; behaviour classes per row class={5: 12}
+[PASS] D5 -- the 12 images equal the 12 vertex-type axes of the 62-axis family (vertex axes = 12)
+[PASS] D6 -- per-axis column right-stabiliser sizes (type, order) -> count: {('vertex', 10): 12, ('face', 10): 20, ('edge', 10): 30}
+R2-STAB: 7/7 PASS

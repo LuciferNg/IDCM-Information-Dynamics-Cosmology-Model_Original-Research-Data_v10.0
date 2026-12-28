@@ -1,0 +1,65 @@
+{
+ "claims": [
+  {
+   "detail": "witness profile depth1..3 = [4, 16, 48] (48 = 16 x 3)",
+   "ok": true,
+   "tag": "V1"
+  },
+  {
+   "detail": "exhaustive third-pair scan from 20 max depth-2 designs (seed 4242): best depth-3 values [39, 39, 39, 40, 40, 41, 41, 41, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 43, 43]",
+   "ok": true,
+   "tag": "V2"
+  },
+  {
+   "detail": "depth-3 best remains 48 (beam 42, hill 48, 2-opt 48); k=4 reaches 60 (R12) -> N-f open (k_min in {3,4})",
+   "ok": true,
+   "tag": "V3"
+  }
+ ],
+ "n_pass": 3,
+ "n_total": 3,
+ "rules": "o227-r17-depth3-v1",
+ "values": {
+  "profile": [
+   4,
+   16,
+   48
+  ],
+  "scan": [
+   39,
+   39,
+   39,
+   40,
+   40,
+   41,
+   41,
+   41,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42,
+   43,
+   43
+  ],
+  "witness": [
+   [
+    "F13",
+    "E11"
+   ],
+   [
+    "F14",
+    "F06"
+   ],
+   [
+    "F13",
+    "V01"
+   ]
+  ]
+ }
+}

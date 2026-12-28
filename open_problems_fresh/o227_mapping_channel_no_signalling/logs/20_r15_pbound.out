@@ -1,0 +1,6 @@
+[PASS] U1 -- frozen CHSH max from data/02 P4b (block, E1_all4) = 16/15
+[PASS] U2 -- p_max = S/(2*sqrt2) ; p_max^2 = 32/225 = (4*sqrt2/15)^2 = 32/225
+[PASS] U3 -- p* = S_LHV/(2*sqrt2) with S_LHV = 2 -> p*^2 = 1/2 = 1/2
+[PASS] U4 -- p*/p_max squared = 225/64 = (15/8)^2
+[PASS] U5 -- p_max = 4*sqrt2/15 = 0.37712 < p* = 1/sqrt2 = 0.70711 -> no frozen-domain correlation reaches p*; p* is the LHV boundary in this normalisation (convention), not an independent IDCM number
+R15-PBOUND: 5/5 PASS

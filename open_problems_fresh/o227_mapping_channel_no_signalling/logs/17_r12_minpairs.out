@@ -1,0 +1,6 @@
+[PASS] P1 -- design [('F18', 'E29'), ('F05', 'E17'), ('F13', 'E02'), ('E24', 'F10')] -> 60 classes
+[PASS] P2 -- 60 classes == {s,-s} cosets: True
+[PASS] P3 -- canonical reads (lambda=0 path) = 12 (3 per pair)
+[PASS] P4 -- depth-3 witness [('F02', 'F03'), ('F02', 'E05'), ('F16', 'F03')] -> 48 classes ; search record: depth-3 beam max 42, hill climbing (10 restarts, seed 11) max 48 -> no 3-pair design reached 60 in these searches
+[PASS] P5 -- => k_min in {3,4}; best known 4 pairs / 12 reads (supersedes R4 5 pairs / 15 reads)
+R12-MINPAIRS: 5/5 PASS

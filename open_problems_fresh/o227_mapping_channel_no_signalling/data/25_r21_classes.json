@@ -1,0 +1,34 @@
+{
+ "claims": [
+  {
+   "detail": "antipodal map via column negation covers all 62 axes (vertex 12, edge 30, face 20)",
+   "ok": true,
+   "tag": "X0"
+  },
+  {
+   "detail": "16 classes = 6 vertex-pair + 10 face-pair (antipodal: V True, F True)",
+   "ok": true,
+   "tag": "X1"
+  },
+  {
+   "detail": "V-type columns 72 = 6 x 12 ; F-type 120 = 10 x 12 ; orbit sizes divide |A5 x A5| = 3600 (3600/72 = 50, 3600/120 = 30)",
+   "ok": true,
+   "tag": "X2"
+  },
+  {
+   "detail": "triple separator size: min 90, mean 146.4 of 192 probes ; greedy disjoint packing = 1",
+   "ok": true,
+   "tag": "X3"
+  }
+ ],
+ "n_pass": 4,
+ "n_total": 4,
+ "rules": "o227-r21-classes-v1",
+ "values": {
+  "nF": 10,
+  "nV": 6,
+  "packing": 1,
+  "sep_mean": 146.4406779661017,
+  "sep_min": 90
+ }
+}

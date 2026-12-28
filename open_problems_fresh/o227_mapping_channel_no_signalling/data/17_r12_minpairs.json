@@ -1,0 +1,58 @@
+{
+ "claims": [
+  {
+   "detail": "design [('F18', 'E29'), ('F05', 'E17'), ('F13', 'E02'), ('E24', 'F10')] -> 60 classes",
+   "ok": true,
+   "tag": "P1"
+  },
+  {
+   "detail": "60 classes == {s,-s} cosets: True",
+   "ok": true,
+   "tag": "P2"
+  },
+  {
+   "detail": "canonical reads (lambda=0 path) = 12 (3 per pair)",
+   "ok": true,
+   "tag": "P3"
+  },
+  {
+   "detail": "depth-3 witness [('F02', 'F03'), ('F02', 'E05'), ('F16', 'F03')] -> 48 classes ; search record: depth-3 beam max 42, hill climbing (10 restarts, seed 11) max 48 -> no 3-pair design reached 60 in these searches",
+   "ok": true,
+   "tag": "P4"
+  },
+  {
+   "detail": "=> k_min in {3,4}; best known 4 pairs / 12 reads (supersedes R4 5 pairs / 15 reads)",
+   "ok": true,
+   "tag": "P5"
+  }
+ ],
+ "n_pass": 5,
+ "n_total": 5,
+ "rules": "o227-r12-minpairs-v1",
+ "values": {
+  "classes": 60,
+  "depth3_search": {
+   "beam_max": 42,
+   "hill_max": 48
+  },
+  "design": [
+   [
+    "F18",
+    "E29"
+   ],
+   [
+    "F05",
+    "E17"
+   ],
+   [
+    "F13",
+    "E02"
+   ],
+   [
+    "E24",
+    "F10"
+   ]
+  ],
+  "reads": 12
+ }
+}

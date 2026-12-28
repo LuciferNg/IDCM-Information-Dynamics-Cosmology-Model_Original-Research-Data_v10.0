@@ -1,0 +1,4 @@
+[PASS] V1 -- witness profile depth1..3 = [4, 16, 48] (48 = 16 x 3)
+[PASS] V2 -- exhaustive third-pair scan from 20 max depth-2 designs (seed 4242): best depth-3 values [39, 39, 39, 40, 40, 41, 41, 41, 42, 42, 42, 42, 42, 42, 42, 42, 42, 42, 43, 43]
+[PASS] V3 -- depth-3 best remains 48 (beam 42, hill 48, 2-opt 48); k=4 reaches 60 (R12) -> N-f open (k_min in {3,4})
+R17-DEPTH3: 3/3 PASS

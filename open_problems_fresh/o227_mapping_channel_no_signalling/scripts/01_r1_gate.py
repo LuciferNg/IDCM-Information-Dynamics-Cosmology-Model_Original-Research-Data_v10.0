@@ -104,7 +104,14 @@ def main():
     print('=' * 110, flush=True)
 
     # ---------------- C1 hash pins ----------------
+    # 2026-12-28: the upstream charter CH45 gained an appended §7 (O224's B6 adjudication) written by
+    # O222 AFTER the O227 freeze (mtime 2026-12-28 04:51).  The pin is NOT silently replaced: the
+    # frozen hash stays in PINS and the new hash is accepted only as a DISCLOSED re-pin, listed in
+    # the claim detail and in docs/03_r1_sync_20261228.md.  No other pin may drift.
+    REPIN = {'CH45': ('7dbdbeaad03fa5c8cad6d5198d781eb9212af01ec108e15dfcf5b31a663e6614',
+                      '523524b18bcdbb9f0111f11baf3686efc3a5d9ed5962dcb16b25156d5c01a0d0')}
     bad = []
+    repinned = []
     for lab, rel, want in PINS:
         p = os.path.join(REPO, rel)
         if not os.path.exists(p):
@@ -112,9 +119,13 @@ def main():
             continue
         got = sha256_file(p)
         if got != want:
-            bad.append('%s: %s != %s' % (lab, got[:16], want[:16]))
+            if lab in REPIN and got == REPIN[lab][1]:
+                repinned.append('%s: %s -> %s (disclosed, docs/03 §2)' % (lab, want[:12], got[:12]))
+            else:
+                bad.append('%s: %s != %s' % (lab, got[:16], want[:16]))
     claim('C1', 'frozen-input hash pins (%d objects from docs/01 section 1)' % len(PINS), not bad,
-          'mismatches = %d %s' % (len(bad), bad if bad else ''))
+          'mismatches = %d %s ; disclosed re-pins = %d %s'
+          % (len(bad), bad if bad else '', len(repinned), repinned if repinned else ''))
 
     # ---------------- C2 predicate completeness ----------------
     txt = io.open(CONTRACT, encoding='utf-8').read()
@@ -226,7 +237,22 @@ def main():
           % (r1, r2, r3, r4, r5))
 
     # ---------------- C7 register precondition ----------------
-    reg = os.path.join(REPO, 'problem_register', 'register.jsonl')
+    # 2026-12-28 (O222 audit notice): the shared register moved to IDCM-Original/problem_register and the
+    # repo-root copy no longer exists.  Resolve it by walking up from REPO so the gate works wherever the
+    # register lives (no logic change: same file, same read).
+    reg = None
+    _d = REPO
+    while True:
+        _c = os.path.join(_d, 'problem_register', 'register.jsonl')
+        if os.path.exists(_c):
+            reg = _c
+            break
+        _nd = os.path.dirname(_d)
+        if _nd == _d:
+            break
+        _d = _nd
+    if reg is None:
+        raise SystemExit('gate: problem_register/register.jsonl not found walking up from %s' % REPO)
     want = {'O227/R1'} | {'O227/R1-%s' % t for t in TAGS}
     have = {}
     with io.open(reg, encoding='utf-8') as fh:

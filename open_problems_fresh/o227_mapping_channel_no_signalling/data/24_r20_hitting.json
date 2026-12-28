@@ -1,0 +1,39 @@
+{
+ "claims": [
+  {
+   "detail": "distinct columns 192 ; multiplicities {5: 60, 7: 12, 3: 120} ; axis-set classes 16 each x [12]",
+   "ok": true,
+   "tag": "W1"
+  },
+  {
+   "detail": "LP pair-hitting = 3.000 ; LP triple-hitting = 2.000 (both <= 5: LP cannot certify)",
+   "ok": true,
+   "tag": "W2"
+  },
+  {
+   "detail": "local search (80 restarts, seed 4242) min over = 8 ; block histogram {4: 4, 1: 8, 2: 18}",
+   "ok": true,
+   "tag": "W3"
+  }
+ ],
+ "n_pass": 3,
+ "n_total": 3,
+ "rules": "o227-r20-hitting-v1",
+ "values": {
+  "axset_classes": 16,
+  "local_best_hist": {
+   "1": 8,
+   "2": 18,
+   "4": 4
+  },
+  "local_best_over": 8,
+  "lp_pair": 2.9999999999999996,
+  "lp_triple": 1.9999999999999871,
+  "mult": {
+   "3": 120,
+   "5": 60,
+   "7": 12
+  },
+  "n_cols": 192
+ }
+}

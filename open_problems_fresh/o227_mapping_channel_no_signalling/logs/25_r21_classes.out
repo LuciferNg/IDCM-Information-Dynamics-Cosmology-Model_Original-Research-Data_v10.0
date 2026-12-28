@@ -1,0 +1,5 @@
+[PASS] X0 -- antipodal map via column negation covers all 62 axes (vertex 12, edge 30, face 20)
+[PASS] X1 -- 16 classes = 6 vertex-pair + 10 face-pair (antipodal: V True, F True)
+[PASS] X2 -- V-type columns 72 = 6 x 12 ; F-type 120 = 10 x 12 ; orbit sizes divide |A5 x A5| = 3600 (3600/72 = 50, 3600/120 = 30)
+[PASS] X3 -- triple separator size: min 90, mean 146.4 of 192 probes ; greedy disjoint packing = 1
+R21-CLASSES: 4/4 PASS

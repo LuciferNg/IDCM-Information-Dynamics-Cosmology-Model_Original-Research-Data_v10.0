@@ -1,0 +1,77 @@
+{
+ "claims": [
+  {
+   "detail": "column sums of the 12-row table: {0: 62}",
+   "ok": true,
+   "tag": "N1"
+  },
+  {
+   "detail": "hx distinct=62 ; orders by type: {'vertex': {5: 12}, 'face': {3: 20}, 'edge': {4: 30}}",
+   "ok": true,
+   "tag": "N2"
+  },
+  {
+   "detail": "hx conjugation-equivariant under the reference C5 rotation: 62/62",
+   "ok": true,
+   "tag": "N3"
+  },
+  {
+   "detail": "trichotomy equivariant pairs under the reference C5: 3044/3844 (800 disagree)",
+   "ok": true,
+   "tag": "N4"
+  },
+  {
+   "detail": "edge hx conjugacy-class sizes: {30: 30} (single class of size 30)",
+   "ok": true,
+   "tag": "N5"
+  },
+  {
+   "detail": "the 10 F-edges radial values <u_b,u_0> take 5 distinct values: {1.0: 2, 0.0: 4, -0.618034: 1, 0.618034: 1, -1.0: 2}",
+   "ok": true,
+   "tag": "N6"
+  }
+ ],
+ "n_pass": 6,
+ "n_total": 6,
+ "rules": "o227-r10-structure-v1",
+ "values": {
+  "F_edges": [
+   "E05",
+   "E06",
+   "E11",
+   "E12",
+   "E13",
+   "E16",
+   "E17",
+   "E18",
+   "E23",
+   "E24"
+  ],
+  "column_sums": {
+   "0": 62
+  },
+  "edge_class": {
+   "30": 30
+  },
+  "equiv_hx": 62,
+  "equiv_trich": 3044,
+  "orders": {
+   "edge": {
+    "4": 30
+   },
+   "face": {
+    "3": 20
+   },
+   "vertex": {
+    "5": 12
+   }
+  },
+  "radial": {
+   "-1.0": 2,
+   "-0.618034": 1,
+   "0.0": 4,
+   "0.618034": 1,
+   "1.0": 2
+  }
+ }
+}

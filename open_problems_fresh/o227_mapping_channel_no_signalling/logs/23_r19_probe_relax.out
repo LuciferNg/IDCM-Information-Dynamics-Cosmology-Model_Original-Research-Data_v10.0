@@ -1,0 +1,4 @@
+[PASS] Z1 -- 60 cosets; 744 probes (62 axes x 12 vertices); distinct columns = 192; K[-s] = K[s] sample-consistent = True
+[PASS] Z2 -- relaxed hill-climb maxima n=4..8: [16, 32, 48, 60, 60]
+[PASS] Z3 -- relaxed n=6 max 48 == design depth-3 best 48 -> the obstruction is in the probe family; 7 probes reach 60 (the k=4 design uses 8 probes)
+R19-PROBE-RELAX: 3/3 PASS

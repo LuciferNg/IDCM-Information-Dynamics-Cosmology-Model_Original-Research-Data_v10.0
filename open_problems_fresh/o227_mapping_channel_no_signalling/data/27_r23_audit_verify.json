@@ -1,0 +1,66 @@
+{
+ "checks": [
+  {
+   "detail": "scripts on disk = 28 ; unreferenced = none",
+   "ok": true,
+   "tag": "AA1"
+  },
+  {
+   "detail": "docs on disk = 24 ; numbering continuous = True ; unreferenced = none",
+   "ok": true,
+   "tag": "AA2"
+  },
+  {
+   "detail": "data JSON n_pass==n_total (02_r1_results = declared 24/26) ; bad = none",
+   "ok": true,
+   "tag": "AA3"
+  },
+  {
+   "detail": "log tail == JSON n_pass/n_total for 19 rounds ; bad = none",
+   "ok": true,
+   "tag": "AA4"
+  },
+  {
+   "detail": "{'problem_start.md': True, 'SESSION_START.md': True, 'README.md': True, 'final_result.md': True, '01_problem_record.md': True}",
+   "ok": true,
+   "tag": "AA5"
+  },
+  {
+   "detail": "MANIFEST files=107 mismatches=none",
+   "ok": true,
+   "tag": "AA6"
+  },
+  {
+   "detail": "GATE: 10/10 PASS -> OPEN",
+   "ok": true,
+   "tag": "AA7"
+  },
+  {
+   "detail": "incoming (8 addressed to O227, **待承接 0**):",
+   "ok": true,
+   "tag": "AA8"
+  },
+  {
+   "detail": "ghost-handoff keyword hits (informational, all are this session's own records): 12",
+   "ok": true,
+   "tag": "AA9"
+  }
+ ],
+ "ghost_keyword_hits": [
+  "SESSION_START.md:29:handoff",
+  "SESSION_START.md:71:handoff",
+  "SESSION_START.md:72:handoff",
+  "SESSION_START.md:88:待辦",
+  "SESSION_START.md:240:handoff",
+  "SESSION_START.md:243:handoff",
+  "SESSION_START.md:248:handoff",
+  "SESSION_START.md:251:handoff",
+  "SESSION_START.md:278:handoff",
+  "SESSION_START.md:281:handoff",
+  "SESSION_START.md:284:handoff",
+  "01_problem_record.md:69:handoff"
+ ],
+ "n_pass": 9,
+ "n_total": 9,
+ "rules": "o227-r23-audit-verify-v1"
+}

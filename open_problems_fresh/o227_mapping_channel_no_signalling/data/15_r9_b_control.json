@@ -1,0 +1,93 @@
+{
+ "claims": [
+  {
+   "detail": "trichotomy = f(a in special, b in F): special x all -> (0,0,12) True ; splittable x F -> (6,6,0) True ; splittable x (not F) -> (10,0,2) True ; |special|=12 |F|=30 -> 744/1500/1600",
+   "ok": true,
+   "tag": "M1"
+  },
+  {
+   "detail": "per-b (2,8) counts among the 50 splittable a: {\"('edge', 0)\": 20, \"('edge', 50)\": 10, \"('face', 50)\": 20, \"('vertex', 0)\": 12}",
+   "ok": true,
+   "tag": "M2"
+  },
+  {
+   "detail": "F hx-set intersections with the 12 cosets of N: [0, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4] -> not a coset (criterion of the 10 edge b open, N-i')",
+   "ok": true,
+   "tag": "M3"
+  },
+  {
+   "detail": "the R7 J4 order asymmetry is a b-effect: (2,8) depends on b alone (all splittable a behave the same) -> J4 re-attributed",
+   "ok": true,
+   "tag": "M4"
+  }
+ ],
+ "n_pass": 4,
+ "n_total": 4,
+ "rules": "o227-r9-bcontrol-v1",
+ "values": {
+  "F": [
+   "F00",
+   "F01",
+   "F02",
+   "F03",
+   "F04",
+   "F05",
+   "F06",
+   "F07",
+   "F08",
+   "F09",
+   "F10",
+   "F11",
+   "F12",
+   "F13",
+   "F14",
+   "F15",
+   "F16",
+   "F17",
+   "F18",
+   "F19",
+   "E05",
+   "E06",
+   "E11",
+   "E12",
+   "E13",
+   "E16",
+   "E17",
+   "E18",
+   "E23",
+   "E24"
+  ],
+  "coset_inter": [
+   0,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   4,
+   4,
+   4,
+   4
+  ],
+  "edge_hit": [
+   "E05",
+   "E06",
+   "E11",
+   "E12",
+   "E13",
+   "E16",
+   "E17",
+   "E18",
+   "E23",
+   "E24"
+  ],
+  "per_b": {
+   "('edge', 0)": 20,
+   "('edge', 50)": 10,
+   "('face', 50)": 20,
+   "('vertex', 0)": 12
+  }
+ }
+}
