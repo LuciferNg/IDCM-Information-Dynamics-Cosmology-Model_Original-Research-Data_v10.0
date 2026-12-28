@@ -127,3 +127,20 @@ E5_old = (1/120) Σ_s K[s][a] K[s h_a][b] K[s h_a h_b][c] K[s h_a h_b h_c h_d][d
 | R4 | 交叉核對 ≥ 640 | 640 ✓ |
 
 小結：池內趨勢 k=3 → 272、k=4 → 336、k=5 → 384；全域下界 640 未再推進（再 357,832 restarts ＋ 290,164 kicks），3-flip 局部最優。界不變：`max|M5| ∈ [640, 768]/120`。
+
+
+---
+
+## 7. 第十九輪（2026-12-29）：精確 5-塊極大化（exact block maximisation）
+
+`scripts/35_e5_block5_exact.py`（預註冊 S1–S4；**4/4 PASS**；`data/35_e5_block5_exact.json`）。
+
+| claim | 內容 | 結果 |
+|---|---|---|
+| S1 | 固定五個 primed 設定（p = (E03,V05,F02,V08,F01,E18,V09,E18,V01,F04) 之奇位），全枚舉 62^5 = 916,132,832 個 unprimed 組合 | max **640/120**（162 s）；improved = False |
+| S2 | 對稱：固定五個 unprimed，全枚舉 62^5 個 primed 組合 | max **640/120**（163 s）；improved = False |
+| S3 | 交替塊極大化（如改進則迭代） | 0 次迭代（無改進）|
+| S4 | 交叉核對 ≥ 640 | 640 ✓ |
+
+小結： incumbent tuple 喺**兩個 5-塊方向**都係精確最優（唔係抽樣、唔係 heuristic）⟹ 5-block local optimality 證畢。
+連同 round 17–18 之 2-flip／3-flip 局部最優，下界 640/120 已冇局部可推嘅餘地；界不變 `max|M5| ∈ [640, 768]/120`。

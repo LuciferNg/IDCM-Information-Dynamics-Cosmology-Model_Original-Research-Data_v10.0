@@ -473,3 +473,10 @@ cron `e36152fbb3a2` 2027-02-28 10:00 檢查。
 ## 二十七、2026-12-29 round 18：E5 續推（append-only）
 
 `34_e5_search_round18.py` 4/4 PASS：池 k=5 → 384/120；長搜 357,832 restarts ＋ 290,164 kicks → 仍 640/120；3-flip 局部最優。界不變 [640, 768]/120。docs/15 §6。
+
+
+---
+
+## 二十八、2026-12-29 round 19：E5 精確 5-塊極大化（append-only）
+
+`35_e5_block5_exact.py` 4/4 PASS：固定 primed 全枚舉 unprimed 62^5 → max 640/120；對稱 → 640/120；無改進、0 迭代。5-block 局部最優。docs/15 §7。

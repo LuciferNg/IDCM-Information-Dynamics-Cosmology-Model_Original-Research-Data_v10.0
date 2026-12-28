@@ -43,3 +43,5 @@ Four groups, all inside this folder (nothing needed from outside except `data/` 
 - **2026-12-28 round 16–17**：`32_e5_global_attack.py`（n=5 攻擊：E5 表、分離恆等、池內精確、heuristic 560/120）· `33_e5_deep_search.py`（深搜 → 640/120；2-flip 局部最優）；`10_e5.py` 更正（E5 read-then-advance；`docs/15`）。
 
 - **2026-12-29 round 18**：`34_e5_search_round18.py`（池 k=5 → 384；長搜 640 不變；3-flip 局部最優；`docs/15` §6）。
+
+- **2026-12-29 round 19**：`35_e5_block5_exact.py`（精確 5-塊極大化：兩個方向全 62^5 枚舉，皆 640/120；`docs/15` §7）。

@@ -1,0 +1,12 @@
+====================================================================================================
+O224 scripts/35 -- round 19: exact 5-block maximisation for M5
+====================================================================================================
+  incumbent: ['E03', 'V05', 'F02', 'V08', 'F01', 'E18', 'V09', 'E18', 'V01', 'F04'] -> |M5| = 640/120
+  S1 fix primed, enumerate unprimed: max = 640/120 in 162 s
+  S2 fix unprimed, enumerate primed: max = 640/120 in 163 s
+  final: |M5| = 640/120 at ['E03', 'V05', 'F02', 'V08', 'F01', 'E18', 'V09', 'E18', 'V01', 'F04'] (exact 640)
+[PASS] S1      EXACT 5-BLOCK (primed fixed): all 62^5 = 916,132,832 unprimed assignments enumerated exactly  --  max = 640/120 ; improved = False ; 162 s
+[PASS] S2      EXACT 5-BLOCK (unprimed fixed): all 62^5 primed assignments enumerated exactly  --  max = 640/120 ; improved = False ; 163 s
+[PASS] S3      ALTERNATING EXACT BLOCK MAXIMISATION: number of improvement iterations = 0  --  iterations = 0 ; rounds = []
+[PASS] S4      CROSS-CHECK: final best |M5| >= 640/120  --  final = 640 ; exact = 640
+RESULT: 4/4 PASS  (0 FAIL)

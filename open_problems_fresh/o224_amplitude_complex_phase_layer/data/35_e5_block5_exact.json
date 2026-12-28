@@ -1,0 +1,73 @@
+{
+ "incumbent_start": [
+  "E03",
+  "V05",
+  "F02",
+  "V08",
+  "F01",
+  "E18",
+  "V09",
+  "E18",
+  "V01",
+  "F04"
+ ],
+ "S1": {
+  "max": 640,
+  "seconds": 162.33147764205933,
+  "improved": false
+ },
+ "S2": {
+  "max": 640,
+  "seconds": 163.00851964950562,
+  "improved": false
+ },
+ "S3": {
+  "iterations": 0,
+  "rounds": []
+ },
+ "final": {
+  "best": 640,
+  "tuple": [
+   "E03",
+   "V05",
+   "F02",
+   "V08",
+   "F01",
+   "E18",
+   "V09",
+   "E18",
+   "V01",
+   "F04"
+  ],
+  "exact": 640
+ },
+ "script": "35_e5_block5_exact",
+ "claims": [
+  {
+   "tag": "S1",
+   "name": "EXACT 5-BLOCK (primed fixed): all 62^5 = 916,132,832 unprimed assignments enumerated exactly",
+   "ok": true,
+   "detail": "max = 640/120 ; improved = False ; 162 s"
+  },
+  {
+   "tag": "S2",
+   "name": "EXACT 5-BLOCK (unprimed fixed): all 62^5 primed assignments enumerated exactly",
+   "ok": true,
+   "detail": "max = 640/120 ; improved = False ; 163 s"
+  },
+  {
+   "tag": "S3",
+   "name": "ALTERNATING EXACT BLOCK MAXIMISATION: number of improvement iterations = 0",
+   "ok": true,
+   "detail": "iterations = 0 ; rounds = []"
+  },
+  {
+   "tag": "S4",
+   "name": "CROSS-CHECK: final best |M5| >= 640/120",
+   "ok": true,
+   "detail": "final = 640 ; exact = 640"
+  }
+ ],
+ "n_pass": 4,
+ "n_claims": 4
+}
