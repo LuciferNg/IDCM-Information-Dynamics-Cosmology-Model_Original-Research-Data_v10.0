@@ -1,0 +1,77 @@
+{
+ "R1": {
+  "k": 5,
+  "N": 9765625,
+  "max": 384,
+  "argmax": [
+   "V04",
+   "V01",
+   "V04",
+   "V02",
+   "V02",
+   "V02",
+   "V01",
+   "V01",
+   "V01",
+   "V04"
+  ],
+  "count_ge_480": 0,
+  "seconds": 4.467142105102539
+ },
+ "R2": {
+  "best": 640,
+  "tuple": [
+   "E03",
+   "V05",
+   "F02",
+   "V08",
+   "F01",
+   "E18",
+   "V09",
+   "E18",
+   "V01",
+   "F04"
+  ],
+  "n_restarts": 357832,
+  "restart_s": 1200.0000712871552,
+  "n_kicks": 290164,
+  "kick_s": 900.0035209655762,
+  "exact": -640,
+  "table": -640
+ },
+ "R3": {
+  "improved": false,
+  "best3": 640,
+  "triples": 120,
+  "seconds": 10.461935758590698
+ },
+ "script": "34_e5_search_round18",
+ "claims": [
+  {
+   "tag": "R1",
+   "name": "POOL EXACT k = 5: |M5| fully enumerated on the first 5 vertex axes (5^10 = 9,765,625 tuples), exact integers",
+   "ok": true,
+   "detail": "max = 384/120 at ['V04', 'V01', 'V04', 'V02', 'V02', 'V02', 'V01', 'V01', 'V01', 'V04'] ; count>=480 = 0 ; 4.5 s"
+  },
+  {
+   "tag": "R2",
+   "name": "EXTENDED SEARCH: 357832 restarts (1200 s) + 290164 kicks (900 s) -> best |M5| = 640/120 ; exact re-evaluation matches the table",
+   "ok": true,
+   "detail": "tuple = ['E03', 'V05', 'F02', 'V08', 'F01', 'E18', 'V09', 'E18', 'V01', 'F04'] ; exact = -640 ; table = -640"
+  },
+  {
+   "tag": "R3",
+   "name": "3-FLIP LOCAL OPTIMALITY of the best tuple: all 120 coordinate triples x 62^3 values enumerated exactly, no strict improvement found",
+   "ok": true,
+   "detail": "triples = 120 ; improved = False ; best3 = 640"
+  },
+  {
+   "tag": "R4",
+   "name": "CROSS-CHECK: best |M5| >= round-17 value (640/120)",
+   "ok": true,
+   "detail": "round18 = 640 ; round17 = 640"
+  }
+ ],
+ "n_pass": 4,
+ "n_claims": 4
+}

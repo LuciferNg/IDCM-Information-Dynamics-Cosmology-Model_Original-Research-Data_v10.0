@@ -1,0 +1,12 @@
+====================================================================================================
+O224 scripts/34 -- round 18: continued n = 5 (M5) push
+====================================================================================================
+  pool k=5: N=9765625 max|M5| = 384/120 at ['V04', 'V01', 'V04', 'V02', 'V02', 'V02', 'V01', 'V01', 'V01', 'V04'] ; >=480: 0 (4.5 s)
+[PASS] R1      POOL EXACT k = 5: |M5| fully enumerated on the first 5 vertex axes (5^10 = 9,765,625 tuples), exact integers  --  max = 384/120 at ['V04', 'V01', 'V04', 'V02', 'V02', 'V02', 'V01', 'V01', 'V01', 'V04'] ; count>=480 = 0 ; 4.5 s
+  restarts: 357832 in 1200.0 s ; best = 640/120
+  kicks: 290164 in 900.0 s ; best = 640/120 at ['E03', 'V05', 'F02', 'V08', 'F01', 'E18', 'V09', 'E18', 'V01', 'F04']
+[PASS] R2      EXTENDED SEARCH: 357832 restarts (1200 s) + 290164 kicks (900 s) -> best |M5| = 640/120 ; exact re-evaluation matches the table  --  tuple = ['E03', 'V05', 'F02', 'V08', 'F01', 'E18', 'V09', 'E18', 'V01', 'F04'] ; exact = -640 ; table = -640
+  3-flip: triples = 120 ; improvement = False (best3 = 640) in 10.5 s
+[PASS] R3      3-FLIP LOCAL OPTIMALITY of the best tuple: all 120 coordinate triples x 62^3 values enumerated exactly, no strict improvement found  --  triples = 120 ; improved = False ; best3 = 640
+[PASS] R4      CROSS-CHECK: best |M5| >= round-17 value (640/120)  --  round18 = 640 ; round17 = 640
+RESULT: 4/4 PASS  (0 FAIL)

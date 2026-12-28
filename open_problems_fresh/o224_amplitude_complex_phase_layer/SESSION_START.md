@@ -466,3 +466,10 @@ cron `e36152fbb3a2` 2027-02-28 10:00 檢查。
 - `32_e5_global_attack.py` 5/5：分離恆等 12/12；池 k=3 272、k=4 336；heuristic 560/120；exact 一致。
 - `33_e5_deep_search.py` 3/3：深搜 640/120；2-flip 局部最優。
 - ⟹ `max|M5| ∈ [640, 768]/120`（未閉合）。docs/15。
+
+
+---
+
+## 二十七、2026-12-29 round 18：E5 續推（append-only）
+
+`34_e5_search_round18.py` 4/4 PASS：池 k=5 → 384/120；長搜 357,832 restarts ＋ 290,164 kicks → 仍 640/120；3-flip 局部最優。界不變 [640, 768]/120。docs/15 §6。
