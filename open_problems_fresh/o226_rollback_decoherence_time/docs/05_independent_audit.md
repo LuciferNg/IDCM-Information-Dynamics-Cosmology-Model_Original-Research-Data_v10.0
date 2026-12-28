@@ -1,7 +1,7 @@
 # O226 第 1 輪 — 獨立審計（`scripts/07`）
 
 > **規則**: 合約 §6 item 1 — `scripts/07` 為獨立審計，**唔 import** `scripts/02–06`。
-> **結果**: `RESULT: 10/10 PASS`（`logs/07_independent_audit.out`）
+> **結果**: `RESULT: 10/10 PASS`（`logs/07_o226_independent_audit.out`）
 > **方法差異（刻意的）**: ① `2I` 以獨立 Hurwitz 單位 ＋ BFS 重組；② 預算以 **θ 整數單位**（`B = 88`、`c = 2`、`θ = 1`）核算，唔用 Fraction 比較；③ hits 以**顯式帳本棧**逐格比較，唔用閉式；④ 對映／核結構以獨立代碼重算，再與 `data/*.json` 對照。
 
 ---

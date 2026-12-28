@@ -17,5 +17,5 @@ O226 scripts/09 -- R2 INDEPENDENT audit (self-contained; rebuilds 2I and the ker
 [PASS] A12  the R2 machine JSON (data/07_class_machine.json) records the same class count, stabiliser order, orbit sizes, agreement set and weights as this audit  --  classes = 12 ; |H| = 10 ; orbit = {'vertex': [12], 'face': [20], 'edge': [30]} ; agreement = [0, 11, 12, 19, 20, 31]
 [PASS] A13  null (8 random axis sets, splitmix64, declared draws) contrasted with the lattice kernel: lattice = 12 classes, random kernels differ  --  null class counts = [1, 12, 20, 30] ; lattice = 12
 ========================================================================================================
-RESULT: 14/15 PASS (independent R2 audit)   elapsed 3.6 s
+RESULT: 14/15 PASS (independent R2 audit)   elapsed 7.4 s
 ========================================================================================================

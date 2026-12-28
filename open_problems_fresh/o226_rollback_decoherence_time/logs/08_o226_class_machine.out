@@ -30,5 +30,5 @@ O226 scripts/08 -- R2 kernel-class source (rules: o226-r2-contract-v1)
 [PASS] U18     null (32 random axis sets, splitmix64, declared draws): the lattice kernel (12 classes, all of size 10) contrasted with random kernels  --  lattice = 12 (sizes [10]) ; null class counts = [1, 12, 20, 30] ; null size sets = [(4,), (6,), (10,), (120,)]
 [PASS] U19     rigidity: the 12 x 12 distance table is independent of the choice of class representatives (first vs last member of each class)  --  identical = True
 ========================================================================================================
-RESULT: 22/28 PASS   elapsed 6.3 s
+RESULT: 22/28 PASS   elapsed 12.6 s
 ========================================================================================================

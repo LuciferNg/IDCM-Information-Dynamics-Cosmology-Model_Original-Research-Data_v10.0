@@ -11,5 +11,5 @@ O226 scripts/11 -- R3 INDEPENDENT audit (self-contained)
 [PASS] A7   convention test (independent): under an equivariant tie-break the multiplicities differ from the frozen ones, so the value set / multiplicities are convention-relative while the geometric part is not  --  frozen = [(0, 12), (22, 40), (24, 20), (38, 20), (40, 40), (62, 12)] ; equivariant = [(0, 12), (22, 60), (38, 60), (52, 12)]
 [PASS] A8   the R3 machine JSON records the same value set and multiplicities as this audit  --  machine D multiplicities = [[0, 12], [22, 40], [24, 20], [38, 20], [40, 40], [62, 12]]
 ========================================================================================================
-RESULT: 9/9 PASS (independent R3 audit)   elapsed 27.9 s
+RESULT: 9/9 PASS (independent R3 audit)   elapsed 63.8 s
 ========================================================================================================

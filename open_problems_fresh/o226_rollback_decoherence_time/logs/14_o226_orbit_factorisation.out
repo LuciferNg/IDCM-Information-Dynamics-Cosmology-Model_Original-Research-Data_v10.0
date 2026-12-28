@@ -13,5 +13,5 @@ O226 scripts/14 -- R5 C5-orbit factorisation / value-blindness / convention impa
 [PASS] V4      Pv-5: the upstream F3 fidelity relation C1[a][b] = sum_s x_a(s).x_b(s.h(a)) is reproduced ONLY by the frozen convention; the equivariant convention breaks it, so the tie-break is PINNED by the upstream frozen data  --  mismatches vs F3 C1_num (of 3844): frozen = 0 ; equivariant = 2038
 [PASS] V4b     the equivariant fidelity breakdown is concentrated on the axes whose entries change (the perpendicular-to-u_0 columns), not on the others  --  equivariant mismatches by type of a = {'vertex': 232, 'face': 480, 'edge': 1326}
 ========================================================================================================
-RESULT: 11/11 PASS   elapsed 7.7 s
+RESULT: 11/11 PASS   elapsed 18.8 s
 ========================================================================================================

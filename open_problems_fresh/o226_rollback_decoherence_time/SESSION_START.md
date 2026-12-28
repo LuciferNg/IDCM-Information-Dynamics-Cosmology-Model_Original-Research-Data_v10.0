@@ -347,3 +347,94 @@ V10／V11（H2／H3 非函數）。**命中者**：Pr-6.2、Pr-6.5、Pr-6.6、Pr
 `logs/06_o226_staleness.out` 與正典 `logs/06_staleness.out` **md5 相同**（`cf97ad5a…bdfe`；`RESULT: 11/16`）⟹ 早期命名之同一副本，保留作 provenance；正典名以 R1 記錄為準（15/17 個正典日誌為 `NN_o226_*.out`，06 係唯一例外，已於 `C15` 清單明文標註）。
 
 **產物**：`docs/20_o226_chain_completeness.md`｜`scripts/01`（＋4 檢查）｜`scripts/16`（＋K1／K2、R2 逐 tag、R3b、變數改名、死碼清理）｜本文 §十三｜`01_problem_record.md §十一`｜`README.md` O226 行｜register note。
+
+---
+
+## §十四、全面審計輪（2026-12-28）：handoff 處理 ＋ 全鏈 audit-verify ＋ 四件套同步
+
+**觸發**：調律者指令（本對話＝O226 專用）七項：腳本齊備／audit-verify／數字無漂移斷鏈／register 發還回執＋幽靈 handoff／handoff 影響範圍重算／四件套同步／殘留清單。**性質**：零新推導（修復全屬工具／審計儀器層）。詳 `docs/21_o226_full_audit_2026-12-28.md`。
+
+### 14.1 入站事件（closeout 後 2 條）
+1. **`handoff_receipt`（O222）**：收悉 closeout 交回（憲章 §5 時間側），對口 = B5，無新動作 → 已收悉（register note）。
+2. **`handed_off`（O222 audit，2026-12-28T04:16）**：**register 已遷至 `IDCM-Original/problem_register`**（repo 根內已無）；本 O `scripts/17_o226_closeout_verify.py` 舊形仍讀 repo 內路徑 ⟹ 會 crash → **已修**（`_REG_CANDS` 兩候選 fallback，印出實際路徑）＋ 回 `handoff_receipt`。
+- **幽靈 handoff = 0**（全文掃 3 命中全屬原文制度說明）；**發還 = 0**；§十二 標題「18/20」係 closeout 過程中嘅快照（後續 pass 已由 §十三、本節及 `docs/21` 覆蓋，原文不改）。
+
+### 14.2 audit-verify 結果（真實執行）
+- `scripts/01` → **25/25 PASS｜GATE OPEN**｜`scripts/16` → **23/23 PASS**（全鏈 15 支重跑 deviations=[]、決策投影逐 claim-tag 零改動、C1–C10 重算全中）｜`scripts/17` → **8/8 PASS**（M1／A1／D1／U1／R1／L1／L2／S1）
+- `_probe_smoke.py`、`_probe_j4.py` → 重跑 EXIT 0；輸出存 `logs/_probe_smoke.out`、`logs/_probe_j4.out`
+- **數字零漂移、文檔斷鏈 0、data→doc 覆蓋 0 缺** ⟹ **下游零重算**（handoff 只影響審計工具資料源路徑）
+
+### 14.3 儀器修復（4 項，詳細 `docs/21` §4）
+1. `17` 崩潰（scratch 快照被 24 h 規則清掉）→ **A1 改為耐久段hash基線** `data/12_append_only_sections.json`（`scripts/16` P 段安裝；50＋16 段；舊段必須同 index 同 hash）；CUT 加 fallback
+2. `16` S1 命中 O224 同名概念（marker 過通用）→ 收緊
+3. `17` S1 命中 O224 之**合法引用**（路徑串 marker）→ 改**逐字長行（≥60 字元）**判準（16 同式）
+4. 新增 **L1**（文檔連結斷鏈，70 links，0 斷）＋ **L2**（data→doc 覆蓋，0 缺）＋ `16` **P1**
+
+### 14.4 四件套（本輪）
+`README.md`（新）｜`problem_start.md`（新）｜`final_result.md`（新，正典）｜`SESSION_START.md` 本節 ＋ `01_problem_record.md §十二`｜`RESULT.md` 加指向行。
+**殘餘**：沿用 4 項（`docs/19`）；本輪新增 3 條全屬工具層（R-1 已清、R-2 段hash基線已建、R-3 洩漏判準已收緊）。
+
+### 14.5 更正（同日，第二次修訂）
+
+§14.3 第 2–3 項之後仲有第三版：**逐字長行判準一樣假 FAIL**（O224／O225 記錄直接引用本 O 文字）。最終形：**S1 = README 帶本輪 token（正面核）＋ 靜態寫入範圍（C4f 無 `../`）；跨 O 重疊只列 INFO（`S2`）**。
+另 `docs/02`、`docs/05` 斷鏈（`logs/07_independent_audit.out`）已改為正典名；`docs/09`（凍結合約）之 typo 記 known erratum。詳 `docs/21` §4b。
+
+---
+
+## §十五、R6 殘留攻堅（2026-12-28）：`k = 2` 之身份／錨之 gauge no-go／T9「5」之定理化
+
+**合約**：`docs/22_o226_r6_contract.md`（`o226-r6-contract-v1`，sha256 `d1d28f216dd80aa037adf695cb6d4abc050146de8d60624dcf447ee85533897a`，**見數前**凍結）；預註冊 W1–W9；register `O226/R6`。
+
+### 15.1 結果
+- `scripts/18_o226_residual_attack.py` → **11/11 PASS**（A1–A4／B1–B3／C1–C4）｜`scripts/19_o226_residual_audit.py`（自足、自建 2I）→ **6/6 PASS**（S1–S6）
+
+### 15.2 判決（詳 `docs/23`）
+| 殘餘 | 判 | 依據 |
+|:--|:--|:--|
+| #1 `k=2` 選定 | ✅ **閉合（上游身份）** | `COST/E_MIN = 2` 精確 ⟹ `k = c/θ = ΔE_read/E_min = 2` 係恒等式；`B/θ = 88`、`B/c = 44 = N_d`、`m* = 44`、`Σ = B` 全中；耗盡集 = `k \| 88`（8 值）→ 判準零判別力（仍成立），判別源 = 恒等式 |
+| #2 絕對時間錨 | 🔴 **in-scope no-go** | λ ∈ {2, 3/2, 7/5, 11/3}：(B,c,θ)→λ× 下 `m*`／讀/tick／耗盡集／整 pass tick 全不變；Gyr 只經 F7 進入（docs/01 中 Gyr 恰 2 次）⟹ 錨 = 一維標度 gauge |
+| #4 T9「5」 | 🔴 **定理** | `H = Stab⁺(v₀)`（階 10）在每類 5 個 ±對上**傳遞**（12/12 類）⟹ 任何 H-不變量在 5 上常數；元素階簽名候選量 11/12 類可變 ⟹ 更細「觀測量」存在但非結構細分；軸軌道 vertex 1+5 / face 5+5 / edge 5+5+5，逐軸垂直數常數 |
+| #3 T8 | 🚫 不變（上游 F1）| 範圍外 |
+
+**⟹ 本 O in-scope 可推殘留 = 0**（4 項殘餘全數判定完畢）。
+
+### 15.3 水位
+GATE 25 → **29** 檢查（＋C16 合約 sha、C17 標籤、C4g AST、C5g 載入）；`16` chain 表 ＋R6（18/19 重跑、CONTRACTS ＋R6 sha、K1/K2 ＋R6；P1 基線可自動延伸新段）。
+
+---
+
+## §十六、register 入站核（2026-12-28，R6 之後）：入站 5 條全已回應；O222「B5 → O226」通報（`--receipt`）
+
+**觸發**：調律者指令「檢查並處理 register 推送至 O226 的發還和回執」。**性質**：零新推導、零新數字。
+
+### 16.1 入站賬目（`status --pid O226` 實測）
+`incoming` **5 條、待承接 0**（全 `[已回應]`）：O222 分流 ×3（09-30，closeout 已覆）｜O222 `handoff_receipt`（12-25 18:06）｜O222 audit 通知（12-28 04:16，register 遷移；`scripts/17` 已修 ＋ 回執 06:27）。
+⇒ **本輪零新入站、零發還**。四類掃描全 0：子 pid 入站 0｜污染 note 0｜幽靈 append 0｜發還關鍵詞（觸及本 O）1 條（自己 12-28 06:27 note）。
+
+### 16.2 第三掃（時間窗；cutoff = 本 O 最後事件 14:45:28）→ 一項未了
+- O222 R51 note（14:20:13，`docs/71`）表列「`B5` open — 已分流 **O226**」；R52 note（15:20:26，`docs/72`）：「餘 Q4、B2、B4、B5 全屬外部」⟹ O222 帳上 `O222/B5`（τ_deco = 2 tick）記為**等 O226**。
+- R6 判決即最終答覆：成本律 `k = 2` 係 F6 恒等式（D6-1 閉合）＋ 錨 `tick` 係一維標度 gauge（D6-2 in-scope no-go，屬上游 O126）⟹ `τ_deco = 2 tick` = **條件唯一**；本 O 側對 B5 **零未決**。
+- 已發 `handoff --receipt`（`O226 → O222`，15:29:00，receipt 類不開新待承接）：請 O222 以最終裁決者身份收束 `O222/B5`。
+
+### 16.3 通報（非請求）
+O222 憲章 `docs/45` §5 列「O227 ← B4、B5」 vs R51 表「B5 → O226」 vs 12-25 回執「O222 對口 = O222/B5」——三處不一致（O227 入向未見 B5 之 handoff）⟹ 只通報，本 O **未改對方任何檔**。
+
+**核實**：`status --pid O226` → 待承接 0 ✓；`status --pid O222` → incoming 25、待承接 **0**（新條標 `[回執類]`、不計 pending ✓）；jsonl 讀回 note 長度 664／477 逐字完整 ✓。落帳 `docs/19` §5、`01_problem_record` §十四。
+
+---
+
+## §十七、全面審計輪（2026-12-28 夜；七項檢查）：全綠、零新殘留
+
+> 指令：七項（腳本覆蓋／audit-verify／數字無漂移斷鏈／register 發還回執＋幽靈 handoff／handoff 影響範圍／四件套同步／殘留整理）。**性質**：零新推導、零新數字。**禁 git** ✓。
+
+### 17.1 逐項結果
+1. **腳本覆蓋**：`scripts/` **21 .py**（01–19 正典 ＋ `_probe_smoke.py`／`_probe_j4.py` 診斷）；`01` C14：磁碟 == CHAIN 表（unlisted = []、absent = []）；C15：17 本正典日誌齊、`data/*.json` 14 件皆有 producer ✓。舊 `__pycache__`（10-02 位元碼）已清（本就不入 MANIFEST）✓。
+2. **audit-verify**：`01` **29/29 OPEN**；`16` **23/23**（17 支正典重跑，deviations = []、RESULT 對 pin 全中）；`18` 11/11、`19` 6/6 含於重跑 ✓。
+3. **數字無漂移／斷鏈**：`16` D2／K1／K2／P1 ✓；`17` L1（連結 85 條，broken = []）、L2（data 14 件全有文檔引用）✓；無下游需重算（見 4.3）。
+4. **register**：`status --pid O226` → incoming **5**、待承接 **0**；cutoff（15:29:08）後新事件 52 條，提本 O **2** 條 —— O222/B5 **R55 收口**（依本 O 15:29 receipt：D6-1 閉、D6-2 in-scope no-go、O226 時間側零未決 ⟹ **B5 closed**）＋ O222 **R55 憲章更正**（§5「O227←B4、B5」有誤：B5 於 09-30 已 handoff O226）。**發還 0**；**幽靈 append 0**（`SESSION_START`／`01_problem_record` 關鍵詞 3 命中全屬自述）；子 pid 入站 0；污染 note 0 ✓。
+5. **handoff 影響範圍**：本輪無新 handoff 需承接（只有 O222 之收口通知）；R55 內容與 `docs/23` 判決**逐項一致**（k=2 恆等式／錨 gauge no-go）⟹ 本 O 下游**零重算**；錨之絕對值屬上游 O126（非本 O 範圍）✓。
+6. **四件套同步**：`README`（register 行：5 條待承接 0、B5 closed）、`final_result`（＋register 入站核 row）、`problem_start`（＋B5 closed 註）、`SESSION_START`（本節 §十七）✓。
+7. **殘留**：in-scope 可推 = **0**（四項殘餘全判定：✅／🔴 no-go／🔴 定理／🚫 範圍外）；**新開放問題 = 0**；外部在手 = **0**（`O222/B5` closed；O222 本體亦 closed，R57 18:30）✓。
+
+### 17.2 水位
+`01` 29/29｜`16` 23/23｜`17` 8/8｜`MANIFEST` 重建｜`data/12` 基線自動延伸（P1）｜register 零新動作（無待承接）。

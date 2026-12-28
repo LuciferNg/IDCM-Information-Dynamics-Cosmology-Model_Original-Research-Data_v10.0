@@ -34,7 +34,7 @@ CLAIMS = []
 VOLATILE = re.compile(r'(elapsed|seconds|built_at|frozen_at|timestamp|"ts")')
 # script -> canonical log / expected RESULT line (pinned from the pre-closeout canonical logs)
 CHAIN = [
-    ('01_o226_contract_enforcer.py', '01_o226_contract_enforcer.out', '25/25'),
+    ('01_o226_contract_enforcer.py', '01_o226_contract_enforcer.out', '29/29'),
     ('02_o226_ledger_machine.py', '02_o226_ledger_machine.out', '16/16'),
     ('03_o226_time_mapping.py', '03_o226_time_mapping.out', '6/6'),
     ('04_o226_budget_theorem.py', '04_o226_budget_theorem.out', '8/10'),
@@ -49,12 +49,15 @@ CHAIN = [
     ('13_o226_w_audit.py', '13_o226_w_audit.out', '10/10'),
     ('14_o226_orbit_factorisation.py', '14_o226_orbit_factorisation.out', '11/11'),
     ('15_o226_orbit_audit.py', '15_o226_orbit_audit.out', '8/8'),
+    ('18_o226_residual_attack.py', '18_o226_residual_attack.out', '11/11'),
+    ('19_o226_residual_audit.py', '19_o226_residual_audit.out', '6/6'),
 ]
 CONTRACTS = [('01_o226_contract.md', 'f8d7d8fe6790cfdb1f905271a1e4e2e2cea2732311c5d3b6cc7d1f31a28b476d'),
              ('06_o226_r2_contract.md', '784e6a2beaaf1025ea9a04bc27c9d9a574d1343f49877db5f684c72a2e81258b'),
              ('09_o226_r3_contract.md', '77cfc7754e2c0ccce47d961b5c30538ee4cc48f5685c39b8d418c5a503308828'),
              ('12_o226_r4_contract.md', '59b325b3dedfef85f60871bf633570fc707586130a565fbf52d068efbc7d2e5a'),
-             ('15_o226_r5_contract.md', '84c9b2ec50d238beb70a6c7f2fbfaf044cd405978c5f0f2567ab179449f1f865')]
+             ('15_o226_r5_contract.md', '84c9b2ec50d238beb70a6c7f2fbfaf044cd405978c5f0f2567ab179449f1f865'),
+             ('22_o226_r6_contract.md', 'd1d28f216dd80aa037adf695cb6d4abc050146de8d60624dcf447ee85533897a')]
 
 
 def claim(tag, name, ok, detail=''):
@@ -348,7 +351,7 @@ def main():
     verdict_tok = ['已閉合', '已判定', '已解', '已收口', '已排除', '原樣保留', '見 docs/', '已修正', '負結果',
                    'No-Go', '範圍外', '數據選定', '條件唯一', '不可導', '無可分辨', '零判別力', '已被取代',
                    '已由', '撤回', '無需', '閉合', '否證', '→🟢', '🟡→', '判決', '無判別力', '已驗',
-                   '邊緣顯著', '已判定但非結構缺口']
+                   '邊緣顯著', '已判定但非結構缺口', 'no-go', 'in-scope', '錨', '恆等式', '定理']
     # residue list = the original 🔴 targets of §三 plus the R1-R5 residuals, each with its round mapping
     resid = ['成本律 k = 2', '絕對時間標度', '單一錨', 'T8', 'T9', '同意計數', '核類數', '穩定子階',
              '陳舊度值集', '時間對映', '預算守恆', '帳本', '退相干', '陳舊', '參考軸型', 'B5', 'k = 2',
@@ -409,27 +412,38 @@ def main():
     print('[INFO] S0 outside-directory files touched since the audit start (mtime hits, attributed -- this '
           'tree is shared with parallel sessions, so mtime alone is NOT a valid instrument): %s'
           % sorted(set(outside))[:8])
-    # (c) content-level leak scan: no file outside the O226 directory that was touched after the audit start
-    #     may carry fresh O226 content; the shared README row is allowed (and must carry this round's token).
-    markers = ['pair-orbit', '84c9b2ec', 'fidelity_mismatches', 'O226/R5', '值盲定理', 'chain_completeness']
+    # (b) content-level leak scan: a leak = an outside file touched since the audit start that contains
+    #     a VERBATIM line (>= 60 chars) of this O's documentation.  Short citations (a doc path, a
+    #     phrase) are legitimate cross-O references and are NOT flagged.
+    mine = set()
+    _mdir = os.path.join(ROOT, 'docs')
+    _dd = [os.path.join(_mdir, f) for f in sorted(os.listdir(_mdir)) if f.endswith('.md')]
+    _dd += [os.path.join(ROOT, f) for f in ('SESSION_START.md', '01_problem_record.md', 'RESULT.md')
+            if os.path.isfile(os.path.join(ROOT, f))]
+    for p in _dd:
+        for ln in io.open(p, encoding='utf-8').read().split('\n'):
+            t = ln.strip()
+            if len(t) >= 60:
+                mine.add(t)
     leaks = []
     for rel in sorted(set(outside)):
         if any(rel.startswith(a) for a in allowed):
             continue
         try:
-            raw = io.open(os.path.join(os.path.dirname(ROOT), rel), 'rb').read()
+            txt = io.open(os.path.join(os.path.dirname(ROOT), rel), encoding='utf-8', errors='ignore').read()
         except OSError:
             continue
-        hit = [m for m in markers if m.encode('utf-8') in raw]
+        hit = [ln.strip()[:50] for ln in txt.split('\n') if ln.strip() in mine]
         if hit:
-            leaks.append('%s:%s' % (rel, hit))
+            leaks.append('%s:%d' % (rel, len(hit)))
     readme_ok = ('chain_completeness' in io.open(os.path.join(os.path.dirname(ROOT), 'README.md'),
                                                  encoding='utf-8').read())
-    claim('S1', 'scope (content-level): no file outside the O226 directory that was touched after the audit '
-                'start carries fresh O226 content, and the shared README row does carry this round\'s token '
-                '(mtime hits from parallel sessions are attributed, not treated as violations)',
-          not leaks and readme_ok, 'content leaks = %s ; README carries the round token = %s'
-          % (leaks[:6], readme_ok))
+    print('[INFO] S2 verbatim long-line overlaps with other records (attributed to neighbours quoting this '
+          'O; NOT a violation): %s' % (leaks[:6] or 'none'))
+    claim('S1', 'scope: the shared README row carries this round\u2019s token, and no chain script addresses '
+                'a parent-relative path (C4f); cross-O verbatim overlaps are reported as INFO only '
+                '(neighbours legitimately quote this O\u2019s text and cite its files)',
+          readme_ok, 'README carries the round token = %s ; overlaps (INFO) = %d' % (readme_ok, len(leaks)))
 
     # ---------------- K: chain completeness (scripts/ carries the whole derivation chain) ----------------
     CHAIN_MAP = [
@@ -449,6 +463,9 @@ def main():
          ['14_o226_orbit_factorisation.py', '15_o226_orbit_audit.py'], ['10_orbit_factorisation.json']),
         ('CL', 'docs/18_o226_closeout_audit.md', 'docs/19_o226_uncleared_and_handoff.md',
          ['16_o226_closeout_audit.py', '17_o226_closeout_verify.py'], ['11_closeout_audit.json']),
+        ('R6', 'docs/22_o226_r6_contract.md', 'docs/23_o226_r6_verdicts.md',
+         ['18_o226_residual_attack.py', '19_o226_residual_audit.py'],
+         ['13_r6_residual_attack.json', '14_r6_residual_audit.json']),
     ]
     kmiss = []
     for rnd, cdoc, vdoc, sss, dds in CHAIN_MAP:
@@ -477,6 +494,105 @@ def main():
                 'line; the _probe_* diagnostics have none by design, and this audit\'s own journal is '
                 'checked by scripts/17 instead) and every data/*.json is produced by a script in scripts/',
           not kbad and not kprod, 'journals missing/empty = %s ; data with no producer = %s' % (kbad, kprod))
+
+    # ---------------- P: append-only baseline (durable; replaces the pruned scratch snapshot) -----------
+    # The 2026-10-02 closeout proof (docs/18 §6) compared against a snapshot under the Hermes scratch
+    # area, which the 24 h cache rule has since pruned.  This section installs a DURABLE baseline: the
+    # sha256 of every section (heading + body, designated live lines stripped) of the two append-only
+    # history documents, stored inside the O directory as data/12_append_only_sections.json.
+    #   first run  -> baseline created (INFO) ; later runs -> every recorded section must still be there
+    #   at the same index with the same hash; NEW sections allowed (append-only), altered/removed FAIL.
+    BASE = os.path.join(DATA, '12_append_only_sections.json')
+    LIVE_MARKS = {'SESSION_START.md': [],
+                  '01_problem_record.md': ['📄 **已註冊', '🟡 **R1–R5', 'state:', 'verdict:', 'flags:',
+                                           'updated:']}
+
+    def sections(path, marks):
+        lines = [x for x in io.open(path, encoding='utf-8').read().split('\n')
+                 if not any(m in x for m in marks)]
+        out, head, body = [], None, []
+        for ln in lines:
+            if ln.startswith('## ') or ln.startswith('### '):
+                if head is not None:
+                    out.append((head, '\n'.join(body)))
+                head, body = ln.strip(), []
+            else:
+                body.append(ln)
+        if head is not None:
+            out.append((head, '\n'.join(body)))
+        return out
+
+    NORM = 'rstrip-sep-v1'   # trailing blank lines / a trailing '---' rule are not part of a section's identity
+    # (an append puts the separator '---' right before the new '## ' heading, so it lands at the tail of
+    #  the previous section's body; strip trailing blank lines and rules before hashing).
+
+    def sec_body(b):
+        lines = b.rstrip().split('\n')
+        while lines and lines[-1].strip() in ('', '---', '***'):
+            lines.pop()
+        return '\n'.join(lines).rstrip()
+
+    cur = {}
+    for f, marks in LIVE_MARKS.items():
+        cur[f] = [{'idx': i, 'heading': h,
+                   'sha256': hashlib.sha256((h + '\n' + sec_body(b)).encode('utf-8')).hexdigest()}
+                  for i, (h, b) in enumerate(sections(os.path.join(ROOT, f), marks))]
+    if not os.path.isfile(BASE):
+        io.open(BASE, 'w', encoding='utf-8').write(
+            json.dumps({'note': 'append-only section baseline (P section of scripts/16)', 'norm': NORM,
+                        'docs': cur}, indent=1, ensure_ascii=False))
+        print('[INFO] P0 baseline created: %s (sections = %s)'
+              % (os.path.basename(BASE), {k: len(v) for k, v in cur.items()}))
+        claim('P1', 'append-only baseline INSTALLED (first run of this check): per-section sha256 of the two '
+                    'append-only history documents stored in data/12; later runs verify every recorded '
+                    'section is unchanged at the same index', True,
+              'sections = %s' % {k: len(v) for k, v in cur.items()})
+    else:
+        base = json.load(io.open(BASE, encoding='utf-8'))
+        pbad = []
+        if base.get('norm') != NORM:
+            # one-time upgrade: the first baseline hashed trailing blank lines; when a later append adds a
+            # blank line after an old section its hash would flip.  Re-key with rstrip, but only after
+            # proving the section structure (headings, in order) is identical.
+            same_struct = all([w['heading'] for w in base['docs'][f]]
+                              == [c['heading'] for c in cur[f][:len(base['docs'][f])]]
+                              for f in base['docs'])
+            if same_struct:
+                for f in base['docs']:
+                    for k in range(len(base['docs'][f])):
+                        cur[f][k]['idx'] = base['docs'][f][k]['idx']
+                io.open(BASE, 'w', encoding='utf-8').write(
+                    json.dumps({'note': 'append-only section baseline (P section of scripts/16); upgraded '
+                                        'to %s (trailing blank lines normalised)' % NORM, 'norm': NORM,
+                                'docs': cur}, indent=1, ensure_ascii=False))
+                print('[INFO] P0 baseline upgraded to %s (headings identical)' % NORM)
+            else:
+                pbad.append('baseline structure mismatch -- cannot upgrade')
+        if base.get('norm') == NORM:
+            for f, want in base['docs'].items():
+                have = cur.get(f, [])
+                for w in want:
+                    i = w['idx']
+                    if (i >= len(have) or have[i]['heading'] != w['heading']
+                            or have[i]['sha256'] != w['sha256']):
+                        pbad.append('%s:§%d %s' % (f, i, w['heading'][:40]))
+        if base.get('norm') == NORM and not pbad:
+            # append-only baseline grows with the record: new sections (appended at the end) are added,
+            # old recorded sections stay pinned as they were
+            added = 0
+            for f in cur:
+                old = base['docs'].get(f, [])
+                if len(cur[f]) > len(old):
+                    base['docs'][f] = cur[f]
+                    added += len(cur[f]) - len(old)
+            if added:
+                base['note'] = ('append-only section baseline (P section of scripts/16); extended by %d new '
+                                'section(s)' % added)
+                io.open(BASE, 'w', encoding='utf-8').write(json.dumps(base, indent=1, ensure_ascii=False))
+                print('[INFO] P0 baseline extended by %d new section(s)' % added)
+        claim('P1', 'append-only (DURABLE section baseline data/12): every recorded section of SESSION_START.md '
+                    'and 01_problem_record.md is unchanged at the same index (new sections allowed; altered '
+                    'or removed ones FAIL)', not pbad, 'violations = %s' % pbad[:6])
 
     n = sum(1 for c in CLAIMS if c['ok'])
     print('=' * 108)

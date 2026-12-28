@@ -12,5 +12,5 @@ O226 scripts/13 -- R4 INDEPENDENT audit (self-contained)
 [PASS] A8   equivariant convention: still 12 classes of size 10 and the SAME partition as the frozen kernel  --  classes = 12 ; same partition = True
 [PASS] A9   concurrence with the R4 machine JSON (W table and D_eq multiplicities)  --  W table identical = True ; D_eq multiplicities = [(0, 12), (22, 60), (38, 60), (52, 12)]
 ========================================================================================================
-RESULT: 10/10 PASS (independent R4 audit)   elapsed 2.1 s
+RESULT: 10/10 PASS (independent R4 audit)   elapsed 4.6 s
 ========================================================================================================

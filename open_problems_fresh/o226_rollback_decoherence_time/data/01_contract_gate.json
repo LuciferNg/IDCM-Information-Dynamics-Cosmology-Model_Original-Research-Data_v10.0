@@ -151,6 +151,30 @@
    "name": "closeout load restrictions: 16/17 perform no non-permitted dynamic load and no sys.path mutation (they re-read frozen data only) -- additive check",
    "ok": true,
    "detail": "offenders = []"
+  },
+  {
+   "tag": "C16",
+   "name": "R6 contract docs/22_o226_r6_contract.md is frozen: sha256 matches the pinned value",
+   "ok": true,
+   "detail": "sha256 = d1d28f216dd80aa037adf695cb6d4abc050146de8d60624dcf447ee85533897a"
+  },
+  {
+   "tag": "C17",
+   "name": "R6 contract carries every judgement item, pre-registration tag and item tag literally",
+   "ok": true,
+   "detail": "required = 26 ; missing = []"
+  },
+  {
+   "tag": "C4g",
+   "name": "R6 AST scan (scripts 18-19 obey the exact-arithmetic ban; both 0 float literals) -- additive",
+   "ok": true,
+   "detail": "18:18_o226_residual_attack.py imports=[] names=[] float_lits=0 | 19:19_o226_residual_audit.py imports=[] names=[] float_lits=0"
+  },
+  {
+   "tag": "C5g",
+   "name": "R6 engines: 18 may load only the local R1 machine, 19 must be self-contained; no upstream code, no sys.path mutation",
+   "ok": true,
+   "detail": "offenders = []"
   }
  ],
  "gate": "OPEN"

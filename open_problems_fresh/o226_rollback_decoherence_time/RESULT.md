@@ -1,5 +1,7 @@
 # O226 — 回滾與退相干之時間結構（Rollback & Decoherence Time Structure）
 
+> 正典結果檔 = `final_result.md`（2026-12-28 起）；本檔保留為**活摘要**（歷史全文）。
+
 ## 狀態: 🟡 部分閉合 — R1–R5 已判決 ＋ closeout 審計完成（2026-10-02；殘餘 4 項見 `docs/19`）
 
 ## 結論

@@ -406,6 +406,8 @@ def main():
          ['14_o226_orbit_factorisation.py', '15_o226_orbit_audit.py']),
         ('CL', 'docs/18_o226_closeout_audit.md', 'docs/19_o226_uncleared_and_handoff.md',
          'data/11_closeout_audit.json', ['16_o226_closeout_audit.py', '17_o226_closeout_verify.py']),
+        ('R6', 'docs/22_o226_r6_contract.md', 'docs/23_o226_r6_verdicts.md', 'data/13_r6_residual_attack.json',
+         ['18_o226_residual_attack.py', '19_o226_residual_audit.py']),
     ]
     miss = []
     for rnd, cdoc, vdoc, dfile, scripts in CHAIN:
@@ -425,7 +427,8 @@ def main():
            '07_o226_independent_audit.out', '08_o226_class_machine.out', '09_o226_class_audit.out',
            '10_o226_value_closed_form.out', '11_o226_value_audit.out', '12_o226_w_closed_form.out',
            '13_o226_w_audit.out', '14_o226_orbit_factorisation.out', '15_o226_orbit_audit.out',
-           '16_o226_closeout_audit.out', '17_o226_closeout_verify.out']
+           '16_o226_closeout_audit.out', '17_o226_closeout_verify.out',
+           '18_o226_residual_attack.out', '19_o226_residual_audit.out']
     badlog, nodata = [], []
     for lg in JRN:
         lp = os.path.join(ROOT, 'logs', lg)
@@ -483,6 +486,64 @@ def main():
     claim('C5f', 'closeout load restrictions: 16/17 perform no non-permitted dynamic load and no sys.path '
                  'mutation (they re-read frozen data only) -- additive check', not badf,
           'offenders = %s' % badf)
+
+    # ================= R6 additions (C16/C17/C4g/C5g): earlier checks left untouched ================
+    R6_SHA = 'd1d28f216dd80aa037adf695cb6d4abc050146de8d60624dcf447ee85533897a'
+    r6p = os.path.join(ROOT, 'docs', '22_o226_r6_contract.md')
+    ok_r6 = os.path.isfile(r6p)
+    h6 = hashlib.sha256(io.open(r6p, 'rb').read()).hexdigest() if ok_r6 else '-'
+    claim('C16', 'R6 contract docs/22_o226_r6_contract.md is frozen: sha256 matches the pinned value',
+          ok_r6 and h6 == R6_SHA, 'sha256 = %s' % h6)
+    # the contract states the item ranges (A1-A4 / B1-B3 / C1-C4 / S1-S6) rather than each name, so the
+    # literal-tag check lists the tags that literally appear (range endpoints + everything else)
+    tags6 = ['D6-1', 'D6-2', 'D6-3', 'W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8', 'W9',
+             'I35', 'I36', 'I37', 'I38', 'I39', 'I40', 'A1', 'A4', 'B1', 'B3', 'C1', 'C4', 'S1', 'S6']
+    body6 = io.open(r6p, encoding='utf-8').read() if ok_r6 else ''
+    miss6 = [t for t in tags6 if t not in body6]
+    claim('C17', 'R6 contract carries every judgement item, pre-registration tag and item tag literally',
+          ok_r6 and not miss6, 'required = %d ; missing = %s' % (len(tags6), miss6))
+    rows6, ok6 = [], True
+    for n in (18, 19):
+        cands = [f for f in sorted(os.listdir(HERE)) if f.startswith('%02d_' % n) and f.endswith('.py')]
+        if not cands:
+            rows6.append((n, 'NOT FOUND'))
+            ok6 = False
+            continue
+        bi, bn, fl = scan(os.path.join(HERE, cands[0]))
+        bad = bool(bi) or bool(bn) or fl > 0
+        ok6 = ok6 and not bad
+        rows6.append((n, '%s imports=%s names=%s float_lits=%d' % (cands[0], bi, bn, fl)))
+    claim('C4g', 'R6 AST scan (scripts 18-19 obey the exact-arithmetic ban; both 0 float literals) -- additive',
+          ok6, ' | '.join('%02d:%s' % r for r in rows6))
+    PERMIT6 = {18: {'02_o226_ledger_machine.py'}, 19: set()}
+    bad6 = []
+    for n in (18, 19):
+        cands = [f for f in sorted(os.listdir(HERE)) if f.startswith('%02d_' % n) and f.endswith('.py')]
+        if not cands:
+            continue
+        src = io.open(os.path.join(HERE, cands[0]), encoding='utf-8').read()
+        for node in ast.walk(ast.parse(src)):
+            if isinstance(node, ast.Import):
+                for al in node.names:
+                    if al.name.split('.')[0] == 'subprocess':
+                        bad6.append('%02d:import %s' % (n, al.name))
+            if isinstance(node, ast.Call):
+                nm = getattr(node.func, 'attr', None)
+                if nm == 'spec_from_file_location':
+                    tgt = node.args[1] if len(node.args) > 1 else None
+                    ok = (isinstance(tgt, ast.Call) and isinstance(tgt.func, ast.Attribute) and
+                          tgt.func.attr == 'join' and len(tgt.args) > 1 and
+                          isinstance(tgt.args[1], ast.Constant) and tgt.args[1].value in PERMIT6[n])
+                    if not ok:
+                        bad6.append('%02d:non-permitted dynamic load' % n)
+                if nm == 'insert' and isinstance(node.func, ast.Attribute) and getattr(node.func.value, 'id', '') == 'path':
+                    bad6.append('%02d:sys.path mutation' % n)
+        for ln in src.split('\n'):
+            low = ln.lower()
+            if 'o222' in low and 'os.path.join' not in low and 'O222' not in ln:
+                bad6.append('%02d:%s' % (n, ln.strip()[:70]))
+    claim('C5g', 'R6 engines: 18 may load only the local R1 machine, 19 must be self-contained; no upstream '
+                 'code, no sys.path mutation', not bad6, 'offenders = %s' % bad6)
 
     gate = all(c['ok'] for c in CLAIMS)
     out = {'rules_version': RULES, 'contract_sha256': sha, 'claims': CLAIMS, 'gate': 'OPEN' if gate else 'CLOSED'}

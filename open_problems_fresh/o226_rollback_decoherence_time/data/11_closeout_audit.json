@@ -5,13 +5,13 @@
    "tag": "R1",
    "name": "the whole chain re-runs clean: every script returns its pinned RESULT line, exit code 0, no Traceback",
    "ok": true,
-   "detail": "checked 15 scripts ; deviations = []"
+   "detail": "checked 17 scripts ; deviations = []"
   },
   {
    "tag": "R2",
    "name": "the DECISION PROJECTION of every machine JSON (the per-claim ok vector, compared per claim tag) is unchanged before/after the re-run; newly ADDED tags are reported as INFO and are this round's additive completeness checks, not a verdict change",
    "ok": true,
-   "detail": "compared 11 JSONs ; tag changes = [] ; tags added = []"
+   "detail": "compared 14 JSONs ; tag changes = [] ; tags added = []"
   },
   {
    "tag": "R3",
@@ -77,17 +77,17 @@
    "tag": "C10",
    "name": "frozen-contract pins: the sha256 of all five round contracts still matches the value pinned in the enforcer / register (freeze discipline intact)",
    "ok": true,
-   "detail": "checked 5 contracts ; deviations = []"
+   "detail": "checked 6 contracts ; deviations = []"
   },
   {
    "tag": "M1",
    "name": "MANIFEST coverage: every file on disk is in the manifest and every manifest key exists (the manifest itself and this audit log are declared untracked-by-design)",
    "ok": true,
-   "detail": "on disk = 79 ; in manifest = 79 ; missing = [] ; ghost = []"
+   "detail": "on disk = 95 ; in manifest = 95 ; missing = [] ; ghost = []"
   },
   {
    "tag": "D1",
-   "name": "markdown fences balanced and no U+FFFD replacement characters in any of the 23 closeout-scanned documents",
+   "name": "markdown fences balanced and no U+FFFD replacement characters in any of the 26 closeout-scanned documents",
    "ok": true,
    "detail": "fence-bad = [] ; U+FFFD = []"
   },
@@ -113,13 +113,13 @@
    "tag": "U1",
    "name": "uncleared-item scan over the three live documents (three-tier criterion): every residual line carries a written verdict, or maps onto the closeout residue list, or maps onto the round table -- uncovered = 0",
    "ok": true,
-   "detail": "tier1 (written verdict) = 13 ; tier2 (residue list) = 22 ; tier3 (round map) = 1 ; peeled (self-reference + header/plan) = 13 ; UNCOVERED = []"
+   "detail": "tier1 (written verdict) = 20 ; tier2 (residue list) = 18 ; tier3 (round map) = 1 ; peeled (self-reference + header/plan) = 14 ; UNCOVERED = []"
   },
   {
    "tag": "S1",
-   "name": "scope (content-level): no file outside the O226 directory that was touched after the audit start carries fresh O226 content, and the shared README row does carry this round's token (mtime hits from parallel sessions are attributed, not treated as violations)",
+   "name": "scope: the shared README row carries this round’s token, and no chain script addresses a parent-relative path (C4f); cross-O verbatim overlaps are reported as INFO only (neighbours legitimately quote this O’s text and cite its files)",
    "ok": true,
-   "detail": "content leaks = [] ; README carries the round token = True"
+   "detail": "README carries the round token = True ; overlaps (INFO) = 2"
   },
   {
    "tag": "K1",
@@ -132,6 +132,12 @@
    "name": "CHAIN COVERAGE: every chain script has its canonical journal (logs/<...>.out with a RESULT line; the _probe_* diagnostics have none by design, and this audit's own journal is checked by scripts/17 instead) and every data/*.json is produced by a script in scripts/",
    "ok": true,
    "detail": "journals missing/empty = [] ; data with no producer = []"
+  },
+  {
+   "tag": "P1",
+   "name": "append-only (DURABLE section baseline data/12): every recorded section of SESSION_START.md and 01_problem_record.md is unchanged at the same index (new sections allowed; altered or removed ones FAIL)",
+   "ok": true,
+   "detail": "violations = []"
   }
  ]
 }

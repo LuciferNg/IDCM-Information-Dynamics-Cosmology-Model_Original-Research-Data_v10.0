@@ -10,5 +10,5 @@ O226 scripts/15 -- R5 INDEPENDENT audit (self-contained)
 [PASS] A6   the upstream F3 fidelity is a SHARP discriminator: only the frozen tie-break gives 0 mismatches; the equivariant (perpendicular = +1) and the perpendicular = -1 conventions both break it  --  mismatches of 3844: {'frozen': 0, 'equivariant': 2038, 'neg': 2038}
 [PASS] A7   concurrence with the R5 machine JSON (orbit tables and the fidelity mismatches)  --  orbit table identical = True ; machine fidelity = {'frozen': 0, 'equivariant': 2038}
 ========================================================================================================
-RESULT: 8/8 PASS (independent R5 audit)   elapsed 1.8 s
+RESULT: 8/8 PASS (independent R5 audit)   elapsed 3.5 s
 ========================================================================================================

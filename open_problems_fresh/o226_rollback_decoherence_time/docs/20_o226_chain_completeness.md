@@ -65,4 +65,11 @@
 
 ## §6 本輪產物
 
-`docs/20_o226_chain_completeness.md`（本文）｜`scripts/01`（＋C14／C15／C4f／C5f）｜`scripts/16`（＋K1／K2、R2 逐 tag 比對、R3 宣告式 pin 更新、`exp`→`want` 變數改名、死碼清理、01 pin `21/21`→`25/25`）｜`SESSION_START.md §十三`｜`01_problem_record.md §十一`｜`README.md` O226 行（GATE 21/21→25/25）｜register note｜`MANIFEST.json` 重建。
+`docs/20_o226_chain_completeness.md`（本文）｜`scripts/01`（＋C14／C15／C4f／C5f）｜`scripts/16`（＋K1／K2、R2 逐 tag 比對、R3 宣告式 pin 更新、`exp`→`want` 變數改名、死碼清理、01 pin `21/21`→`25/25`）｜`SESSION_START.md §十三`｜`01_problem_record.md §十一`｜`README.md` O226 行｜register note｜`MANIFEST.json` 重建。
+
+---
+
+## §7 附註（2026-12-28 全面審計輪；原文不改）
+
+- 腳本數、鏈完整判定**不變**（19 `.py`）✓；`scripts/16` 現 **23/23**（＋P1）、`scripts/17` 現 **8/8**（＋L1／L2，A1 改段hash基線）。
+- §5 之「20 份文檔 ＋ 11 份 data」→ 現為 **21 份文檔 ＋ 12 份 data**（新增 `docs/21`、`data/12_append_only_sections.json`）；`README.md`／`problem_start.md`／`final_result.md` 亦已建立。詳 `docs/21`。

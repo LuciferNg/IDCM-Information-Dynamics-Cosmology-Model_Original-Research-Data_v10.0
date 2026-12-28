@@ -18,5 +18,5 @@ O226 scripts/02 -- frozen ledger machine + pass accounting (rules: o226-r1-contr
 [PASS] F1   pop cost eps > 0 leaves B_rem = -15*eps at the terminal (no exact exhaustion) and shortens the feasible prefix once eps >= c/8  =>  eps = 0 is FORCED by the recorded zero remainder (contract I4 charges reads only, now derived rather than assumed)  --  eps=0 -> pairs 15 reads 44 B_rem 0 | eps=123/7744 -> pairs 15 reads 44 B_rem -1845/7744 | eps=41/880 -> pairs 15 reads 44 B_rem -123/176 | eps=123/704 -> pairs 14 reads 42 B_rem 123/704 | eps=123/176 -> pairs 13 reads 38 B_rem -123/176 | eps=123/88 -> pairs 11 reads 33 B_rem -123/88
 [PASS] F2   carry semantics disclosed: the carried entry stores the placeholder value 0, so the first read of exactly N = 62 pairs (those with prev-b == a) returns 0, not the recorded sign  --  pairs whose first read hits the carried entry = 62 = N
 ========================================================================================================
-RESULT: 16/16 PASS   elapsed 6.1 s
+RESULT: 16/16 PASS   elapsed 14.5 s
 ========================================================================================================

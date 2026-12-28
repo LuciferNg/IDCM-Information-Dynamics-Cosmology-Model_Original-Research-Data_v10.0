@@ -1,0 +1,12 @@
+========================================================================================================
+O226 scripts/19 -- R6 INDEPENDENT audit (self-contained)
+========================================================================================================
+[PASS] S1  the frozen inputs B = 123/2, E_min = 123/176, dE_read = 123/88 appear in the O222 B5 contract text; dE_read/E_min = 2, B/E_min = 88, B/dE_read = 44  --  literals present = True ; ratios = 2, 88, 44
+[PASS] S2  independent sweep: exhaustion (Sigma = B) iff k | 88 (8 values: [1, 2, 4, 8, 11, 22, 44, 88])  --  exhaust = [1, 2, 4, 8, 11, 22, 44, 88]
+[PASS] S3  independent gauge test: lambda in {2, 3/2, 7/5} leaves m* and the exhaustion set identical  --  gauge invariance = True
+[PASS] S4  rebuild: |2I| = 120, #classes = 12, |Stab^+(v0)| = 10  --  |G| = 120 ; classes = 12 ; |H| = 10
+[PASS] S5  independent: in all 12 classes the 5 +-pairs form ONE H-orbit (transitive); and the element-order observable varies inside the 5 (not H-invariant)  --  transitive = True ; exactly-5-pairs = True ; classes with varying order-signature = 11
+[PASS] S6  independent axis orbits: vertex 1+5 / face 5+5 / edge 5+5+5, per-axis perpendicular count constant on each orbit  --  orbits = {'vertex': [1, 5], 'face': [5, 5], 'edge': [5, 5, 5]} ; perp-const = True
+========================================================================================================
+RESULT: 6/6 PASS   elapsed 1.0 s
+========================================================================================================

@@ -26,6 +26,10 @@ O226 scripts/01 -- contract enforcer (rules: o226-r1-contract-v1)
 [PASS] C15  chain coverage: every chain script has its canonical journal (logs/<...>.out carrying a RESULT line; the _probe_* diagnostics have none by design) and every data/*.json has at least one producing script  --  journals missing/empty = [] ; data with no producer = []
 [PASS] C4f  closeout AST scan: 16 and 17 obey the exact-arithmetic ban (0 float literals, no banned imports/names) and never address a parent-relative path; only 16 (the chain re-runner) may import subprocess, 17 stays read-only -- additive check  --  16_o226_closeout_audit.py imports=[] names=[] float_lits=0 "../"=0 subprocess=True | 17_o226_closeout_verify.py imports=[] names=[] float_lits=0 "../"=0 subprocess=False
 [PASS] C5f  closeout load restrictions: 16/17 perform no non-permitted dynamic load and no sys.path mutation (they re-read frozen data only) -- additive check  --  offenders = []
+[PASS] C16  R6 contract docs/22_o226_r6_contract.md is frozen: sha256 matches the pinned value  --  sha256 = d1d28f216dd80aa037adf695cb6d4abc050146de8d60624dcf447ee85533897a
+[PASS] C17  R6 contract carries every judgement item, pre-registration tag and item tag literally  --  required = 26 ; missing = []
+[PASS] C4g  R6 AST scan (scripts 18-19 obey the exact-arithmetic ban; both 0 float literals) -- additive  --  18:18_o226_residual_attack.py imports=[] names=[] float_lits=0 | 19:19_o226_residual_audit.py imports=[] names=[] float_lits=0
+[PASS] C5g  R6 engines: 18 may load only the local R1 machine, 19 must be self-contained; no upstream code, no sys.path mutation  --  offenders = []
 ========================================================================================================
-RESULT: 25/25 PASS   GATE = OPEN
+RESULT: 29/29 PASS   GATE = OPEN
 ========================================================================================================

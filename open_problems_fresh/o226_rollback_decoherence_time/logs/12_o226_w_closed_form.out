@@ -15,5 +15,5 @@ O226 scripts/12 -- R4 W-factorisation / convention theorem (rules: o226-r4-contr
 [PASS] U6      closed forms: frozen convention A = 2W + tie with tie in {0,8,10}; equivariant convention A_eq = 2W + 10  --  frozen tie values = [0, 8, 10] ; equivariant tie = 10
 [PASS] U7      null (16 random axis sets, splitmix64, declared draws): W on the lattice takes the 4 rigid values {26,15,7,0} while random axis sets spread over many values  --  lattice W value set = [0, 7, 15, 26] ; null W value sets = [(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27), (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 27), (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 17, 18, 19, 22, 23, 24, 25), (0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 24, 25)]
 ========================================================================================================
-RESULT: 13/13 PASS   elapsed 6.0 s
+RESULT: 13/13 PASS   elapsed 9.9 s
 ========================================================================================================

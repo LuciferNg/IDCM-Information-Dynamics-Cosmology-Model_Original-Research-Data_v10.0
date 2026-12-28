@@ -169,3 +169,51 @@ source:  O222 完整性 closeout 分流（調律者指令 2026-09-30：「開新
 | 32 | 02:5x | 活文檔同步：`SESSION_START §十三`、`README` O226 行（GATE 21/21→25/25）、register note、`MANIFEST` 重建 | `MANIFEST.json`、`logs/17` |
 
 **性質聲明**：本輪**零新推導、零數字改動**；唯一 pin 變動 = `scripts/01` 之 RESULT（`21/21 → 25/25`，因新增 4 項加性檢查），已由 `scripts/16` 之 `R2`（逐 claim-tag 比對，證實無 verdict 改動）＋ `R3b`（宣告式 pin 更新）雙重記錄。
+
+### 十二、全面審計輪時序（2026-12-28；handoff 處理 ＋ 四件套）
+
+| # | 步驟 | 產物 |
+|:-:|:--|:--|
+| 33 | 入站 register 掃描：O222 `handoff_receipt`（無新動作）＋ O222 audit 通知（**register 遷至 `IDCM-Original/problem_register`**、`scripts/17` 舊路徑會 crash）；`SESSION_START.md` 幽靈 handoff 掃 = 0 | （讀取）|
+| 34 | 修 `scripts/17`：`_REG_CANDS` 兩候選 fallback ＋ 印路徑；`17` 崩潰（scratch 快照被清）→ **A1 改耐久段hash基線**（`scripts/16` P 段寫 `data/12`，50＋16 段）＋ CUT fallback | `scripts/17`、`scripts/16`、`data/12_append_only_sections.json` |
+| 35 | 儀器收緊：S1 洩漏判準（通用 marker／路徑串 → **逐字長行 ≥60 字元**，16 同式）；新增 `17` **L1**（連結斷鏈）／**L2**（data→doc 覆蓋） | `scripts/16`、`scripts/17`、`logs/17` |
+| 36 | 全鏈 audit-verify：`01` **25/25**、`16` **23/23**、`17` **8/8**；`_probe_smoke`／`_probe_j4` 重跑 EXIT 0；決策投影零改動、C1–C10 全中 | `logs/01`、`logs/16`、`logs/17`、`logs/_probe_*` |
+| 37 | 四件套：`README.md`／`problem_start.md`／`final_result.md` 新建 ＋ `SESSION_START §十四` ＋ 本節 ＋ `RESULT.md` 指向行 ＋ `docs/21` | `README.md`、`problem_start.md`、`final_result.md`、`docs/21` |
+| 38 | register：`handoff_receipt`（回 O222，已修 17）＋ `note`（本輪審計）；`MANIFEST` 重建（88 件）；`17` 重跑確認 | register、`MANIFEST.json` |
+
+**性質聲明**：本輪**零新推導**；所有改動屬**工具／審計儀器**（路徑 fallback、段hash基線、洩漏判準、連結／覆蓋檢查）；R1–R5 之數字與判決**一字未改**（`scripts/16` R2 決策投影逐 claim-tag 零改動為證）。
+
+### 十三、R6 殘留攻堅時序（2026-12-28；殘留判定）
+
+| # | 步驟 | 產物 |
+|:-:|:--|:--|
+| 39 | 合約 `docs/22`（`o226-r6-contract-v1`，見數前）＋ register `O226/R6` open ＋ 預註冊 W1–W9 | `docs/22`、register |
+| 40 | `scripts/18`（A1–A4／B1–B3／C1–C4）：三跑修錯（`hvec` 長度誤用 → 改元素階候選量；`m.ONE` 非四元數 → `IDQ`；型別字面 vertex/face/edge）→ **11/11 PASS** | `scripts/18`、`data/13`、`logs/18` |
+| 41 | `scripts/19` 獨立審計（自建 2I、零動態載入）→ **6/6 PASS** | `scripts/19`、`data/14`、`logs/19` |
+| 42 | 判決 `docs/23`：#1 ✅ 閉合（`COST/E_MIN = 2` 身份）｜#2 🔴 in-scope no-go（λ-gauge）｜#4 🔴 定理（H-傳遞）｜#3 🚫 不變 | `docs/23` |
+| 43 | 機器強制：`scripts/01` ＋C16／C17／C4g／C5g（GATE **25 → 29**）；`scripts/16` ＋R6（chain 表、CONTRACTS、K1/K2、P1 基線可延伸） | `scripts/01`、`scripts/16` |
+| 44 | 文檔：`SESSION_START §十五`、本節、`docs/19` 附註、`README`／`final_result`／`problem_start` 更新；`MANIFEST` 重建；register `O226/R6` close | 四件套、`MANIFEST`、register |
+
+**性質聲明**：R6 **零新參數**；判定用嘅全係 F1–F7 凍結輸入 ＋ 群結構；預註冊 W1–W9 全部實測（W8 判「可變」= 11/12 類）✓
+
+### 十四、register 入站核（2026-12-28；R6 之後）
+
+| # | 步驟 | 產物 |
+|:-:|:--|:--|
+| 45 | 入站賬目（`status --pid O226`）：incoming 5、待承接 0；子 pid 0、污染 0、幽靈 0、發還 0 | `docs/19` §5 |
+| 46 | 第三掃（cutoff 14:45:28）：O222 R51／R52 列「B5 → O226」為外部等待 ⟹ R6 判決即最終答覆（k=2 恒等式；錨 gauge no-go ⟹ τ_deco = 2 tick 條件唯一） | `docs/19` §5 |
+| 47 | `handoff --receipt`（O226 → O222，15:29:00，receipt 類）：本 O 側對 B5 零未決、請 O222 收束 O222/B5；通報憲章 vs R51 vs 回執三處不一致（未改對方檔）＋ `note` 落自己 pid | register |
+| 48 | 核實：O226 待承接 0 ✓；O222 incoming 25／待承接 0（新條 `[回執類]`）✓；note 長度 664／477 逐字完整 ✓ | register jsonl |
+
+**性質聲明**：本輪零新推導、零新數字；只 register 通報 ＋ 文檔附註。
+
+### 十五、全面審計輪（2026-12-28 夜）
+
+| # | 步驟 | 產物 |
+|:-:|:--|:--|
+| 49 | 腳本覆蓋核：`scripts/` 21 `.py`；C14/C15 全過；清舊 `__pycache__` | `01` 29/29、`logs/01` |
+| 50 | 全鏈重跑：`16` 23/23（17 支；deviations = []）；`18` 11/11、`19` 6/6 | `logs/16` |
+| 51 | register 覆核：incoming 5／待承接 0；新事件 52 條提本 O 2 條（O222/B5 R55 收 B5 closed；O222 R55 憲章 §5 更正）；發還 0；幽靈 0 | `docs/19` §5、本節 |
+| 52 | 四件套同步（README／final_result／problem_start／SESSION_START §十七）＋ `MANIFEST` 重建 ＋ `17` 8/8 | 四件套、`MANIFEST`、`logs/17` |
+
+**性質聲明**：零新推導；`O222/B5` closed 與 `docs/23` 判決一致 ⟹ 下游零重算。

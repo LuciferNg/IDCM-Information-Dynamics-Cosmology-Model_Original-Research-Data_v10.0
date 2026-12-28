@@ -123,3 +123,11 @@
 `data/11_closeout_audit.json`｜`logs/16_o226_closeout_audit.out`｜`logs/17_o226_closeout_verify.out`｜
 `01_problem_record.md` §九／§十（水位 ＋ 時序索引）｜`SESSION_START.md` §十二｜`RESULT.md`（模板段序重排）｜
 `MANIFEST.json`（重建，76 件）｜register（`O226` close／handoff／note）｜README O226 行同步。
+
+---
+
+## §11 附註（2026-12-28 全面審計輪；原文不改）
+
+- `scripts/16` 現為 **23/23**（本檔 §2 表之 19/20 係 2026-10-02 收尾當刻 pass）；新增 **P1**（append-only 耐久段hash基線 `data/12_append_only_sections.json`）＋ S1 洩漏判準改**逐字長行**。詳 `docs/21`。
+- `scripts/17` 現為 **8/8**；§6 之 append-only 前綴證明所用前置快照（scratch）已被 24 h 規則清掉 ⟹ A1 改以 `data/12` 段hash基線續核（形式等價：舊段同 index 同 hash 才算）；新增 **L1**（連結斷鏈）／**L2**（data→doc 覆蓋）。
+- 原 §6 之 10-02 前綴證明記錄**仍然有效**（當時已 PASS）；本 O 期間所有改動為**純 append**（A1 現證）。
