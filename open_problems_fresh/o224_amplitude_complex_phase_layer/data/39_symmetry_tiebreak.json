@@ -1,0 +1,76 @@
+{
+ "W1": {
+  "bijective": true,
+  "distinct_perms": 60
+ },
+ "W2": {
+  "ties": 1200,
+  "entries": 7440
+ },
+ "W3": {
+  "mismatch": 72000,
+  "total": 892800,
+  "exact_tau_g": 10
+ },
+ "W4": {
+  "count640": 4,
+  "min": 0,
+  "max": 640,
+  "hist": {
+   "0": 4,
+   "16": 30,
+   "32": 14,
+   "48": 16,
+   "64": 8,
+   "80": 10,
+   "96": 6,
+   "112": 4,
+   "128": 2,
+   "144": 4,
+   "160": 2,
+   "272": 4,
+   "304": 2,
+   "336": 2,
+   "352": 2,
+   "464": 2,
+   "512": 2,
+   "560": 2,
+   "640": 4
+  }
+ },
+ "script": "39_symmetry_tiebreak",
+ "claims": [
+  {
+   "tag": "W1",
+   "name": "AXIS ACTION: all 120 rotations of 2I permute the 62 frozen axes bijectively",
+   "ok": true,
+   "detail": "bijective = True ; distinct = 60"
+  },
+  {
+   "tag": "W2",
+   "name": "TIE COUNT in frozen readout K",
+   "ok": true,
+   "detail": "ties = 1200 of 7440 entries"
+  },
+  {
+   "tag": "W3",
+   "name": "EQUIVARIANCE of the frozen K under the icosahedral axis action (natural tau)",
+   "ok": true,
+   "detail": "mismatch = 72000/892800 ; exact tau exists for 10 of 120 g"
+  },
+  {
+   "tag": "W4",
+   "name": "ORBIT VALUES: |M5| of the 120 axis-permuted copies of the best tuple",
+   "ok": true,
+   "detail": "count640 = 4 ; min = 0 ; max = 640"
+  },
+  {
+   "tag": "W5",
+   "name": "SANITY: identity permutation gives 640/120",
+   "ok": true,
+   "detail": "g=0 value = 640"
+  }
+ ],
+ "n_pass": 5,
+ "n_claims": 5
+}

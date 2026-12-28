@@ -1,0 +1,13 @@
+====================================================================================================
+O224 scripts/39 -- round 23: icosahedral symmetry vs frozen tie rule
+====================================================================================================
+  W1: all axis maps bijective = True ; distinct perms = 60
+[PASS] W1      AXIS ACTION: all 120 rotations of 2I permute the 62 frozen axes bijectively  --  bijective = True ; distinct = 60
+  W2: tie entries = 1200 / 7440
+[PASS] W2      TIE COUNT in frozen readout K  --  ties = 1200 of 7440 entries
+  W3: mismatch = 72000 / 892800 ; g with exact row-permutation tau = 10
+[PASS] W3      EQUIVARIANCE of the frozen K under the icosahedral axis action (natural tau)  --  mismatch = 72000/892800 ; exact tau exists for 10 of 120 g
+  W4: orbit |M5| values: count640 = 4 ; min = 0 ; max = 640
+[PASS] W4      ORBIT VALUES: |M5| of the 120 axis-permuted copies of the best tuple  --  count640 = 4 ; min = 0 ; max = 640
+[PASS] W5      SANITY: identity permutation gives 640/120  --  g=0 value = 640
+RESULT: 5/5 PASS  (0 FAIL)
