@@ -522,3 +522,10 @@ cron `e36152fbb3a2` 2027-02-28 10:00 檢查。
 ## 三十四、2026-12-30 round 25：外層 SA ＋ 飽和集搜索（append-only）
 
 `41_e5_round25.py` 2/3 PASS（1 FAIL 照錄）：Z1 外層 SA 88,102,000 提案 → 608/120；Z2 飽和集 S=16 max |M5| = 384；Z3 FAIL = heuristic 未及 640（非反證）。docs/15 §13。
+
+
+---
+
+## 三十五、2026-12-30 round 26：deficit 引理 ＋ d ≤ 7 區域（append-only）
+
+`42_e5_round26.py` 4/4 PASS：AA1 deficit 引理（200k 樣本 max(M+16d)=768）；AA2 640 點 d=8 且 |M5|=Σ|E5|=640（完全對齊）；AA3 d≤7 區域 257,612 步×2,000 鏈 → max |M5|=432。⟹ >640 必須 d≤7。docs/15 §14。

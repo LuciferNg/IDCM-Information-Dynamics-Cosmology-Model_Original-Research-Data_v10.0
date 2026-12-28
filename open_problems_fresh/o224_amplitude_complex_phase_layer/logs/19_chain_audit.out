@@ -66,16 +66,17 @@ O224 CHAIN COMPLETENESS AUDIT   root = /home/wsl/Projects/IDCM-Original/IDCM-v10
   data/39_symmetry_tiebreak.json           <- scripts/39_symmetry_tiebreak.py
   data/40_e5_round24.json                  <- scripts/40_e5_round24.py
   data/41_e5_round25.json                  <- scripts/41_e5_round25.py
+  data/42_e5_round26.json                  <- scripts/42_e5_round26.py
   data/frozen/04_b2_settings.json          <- DOCUMENTED: frozen INPUT from O222 (round-1 re-lock)
   data/frozen/08_a2_h_table.json           <- DOCUMENTED: frozen INPUT from O222
   data/frozen/09_a2_correlation.json       <- DOCUMENTED: frozen INPUT from O222
   data/frozen/o222_snapshot.sha256         <- DOCUMENTED: frozen INPUT: O222 source snapshot manifest
   data/smoke/16_shard_01of3844.json        <- DOCUMENTED: ARCHIVED round-5 smoke artefact (moved here, kept)
-  [ok]   every data/** artefact is attributed: 61 producer-matched, 7 documented external/archive/pattern, 0 ORPHAN []
+  [ok]   every data/** artefact is attributed: 62 producer-matched, 7 documented external/archive/pattern, 0 ORPHAN []
 
 --- 2. CONSUMPTION
   artefacts no script reads (they are all glob-read by 07_audit/16 --aggregate, and the
-  round-5 shards are read by 16 through a glob): 54
+  round-5 shards are read by 16 through a glob): 55
   ['data/01_relock.json', 'data/02_phase.json', 'data/03_tensor.json', 'data/04_multiparty.json', 'data/05_valueset.json', 'data/06_escape.json']
 
 --- 3. DRIVER (scripts/run_chain.sh)
@@ -137,6 +138,7 @@ O224 CHAIN COMPLETENESS AUDIT   root = /home/wsl/Projects/IDCM-Original/IDCM-v10
   scripts/39_symmetry_tiebreak.py            -> data/39_symmetry_tiebreak.json
   scripts/40_e5_round24.py                   -> data/40_e5_round24.json
   scripts/41_e5_round25.py                   -> data/41_e5_round25.json
+  scripts/42_e5_round26.py                   -> data/42_e5_round26.json
   scripts/bench_r5.py                        -> (launcher / reader only)
   scripts/chain_audit.py                     -> (launcher / reader only)
   scripts/chain_audit_v1.py                  -> (launcher / reader only)

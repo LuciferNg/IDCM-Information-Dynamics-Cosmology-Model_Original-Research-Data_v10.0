@@ -1,0 +1,12 @@
+====================================================================================================
+O224 scripts/42 -- round 26: deficit lemma and the d <= 7 region
+====================================================================================================
+  AA1 samples: n=200000 ; max(M+16d) = 768 (bound 768) ; ok = True
+[PASS] AA1     DEFICIT LEMMA: |M5| <= 768/120 - 16*d(x) on 200,000 band-random tuples  --  max |M5|+16d = 768 ; ok = True
+  AA2: d(640 tuple) = 8 ; |M5| = 640 ; sum|E5| = 640
+[PASS] AA2     THE 640 OPTIMUM SATURATES ITS DEFICIT BOUND: d = 8 and |M5| = sum|E5| = 40 units  --  d = 8 ; |M5| = 640 ; sum|E5| = 640
+  AA3: 257612 steps x 2000 chains (600 s) ; best score = 496 ; best |M5| (d<=7) = 432
+     d<=7 witness: ['E19', 'E04', 'E14', 'E02', 'E28', 'F17', 'E21', 'F05', 'F14', 'F14']  (d=7)
+[PASS] AA3     RESTRICTED SEARCH on d <= 7: best |M5| found (penalised parallel SA)  --  best score = 496 ; best |M5| at d<=7 = 432 ; steps = 257612
+[PASS] AA4     CROSS-CHECK: best |M5| among d <= 7 tuples <= 640  --  best_M7 = 432
+RESULT: 4/4 PASS  (0 FAIL)

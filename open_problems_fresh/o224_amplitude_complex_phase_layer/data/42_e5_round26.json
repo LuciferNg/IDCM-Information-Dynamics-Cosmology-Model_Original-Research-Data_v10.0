@@ -1,0 +1,60 @@
+{
+ "AA1": {
+  "n": 200000,
+  "max_lhs": 768,
+  "ok": true
+ },
+ "AA2": {
+  "d": 8,
+  "absM5": 640,
+  "sum_abs": 640
+ },
+ "AA3": {
+  "best_score": 496.0,
+  "best_M7": 432,
+  "steps": 257612,
+  "chains": 2000,
+  "seconds": 600.0021209716797,
+  "tuple7": [
+   "E19",
+   "E04",
+   "E14",
+   "E02",
+   "E28",
+   "F17",
+   "E21",
+   "F05",
+   "F14",
+   "F14"
+  ]
+ },
+ "script": "42_e5_round26",
+ "claims": [
+  {
+   "tag": "AA1",
+   "name": "DEFICIT LEMMA: |M5| <= 768/120 - 16*d(x) on 200,000 band-random tuples",
+   "ok": true,
+   "detail": "max |M5|+16d = 768 ; ok = True"
+  },
+  {
+   "tag": "AA2",
+   "name": "THE 640 OPTIMUM SATURATES ITS DEFICIT BOUND: d = 8 and |M5| = sum|E5| = 40 units",
+   "ok": true,
+   "detail": "d = 8 ; |M5| = 640 ; sum|E5| = 640"
+  },
+  {
+   "tag": "AA3",
+   "name": "RESTRICTED SEARCH on d <= 7: best |M5| found (penalised parallel SA)",
+   "ok": true,
+   "detail": "best score = 496 ; best |M5| at d<=7 = 432 ; steps = 257612"
+  },
+  {
+   "tag": "AA4",
+   "name": "CROSS-CHECK: best |M5| among d <= 7 tuples <= 640",
+   "ok": true,
+   "detail": "best_M7 = 432"
+  }
+ ],
+ "n_pass": 4,
+ "n_claims": 4
+}

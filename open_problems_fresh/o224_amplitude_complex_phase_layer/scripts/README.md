@@ -57,3 +57,5 @@ Four groups, all inside this folder (nothing needed from outside except `data/` 
 - **2026-12-30 round 24**：`40_e5_round24.py`（vertex-outer 8 軸池 16.7M → 528；飽和 S 可達 16/16 但 |M5|=192；640 剖面 F=304,G=336；`docs/15` §12）。
 
 - **2026-12-30 round 25**：`41_e5_round25.py`（外層 SA 88M 提案 → 608；飽和集 S=16 max 384；Z3 FAIL 照錄；`docs/15` §13）。
+
+- **2026-12-30 round 26**：`42_e5_round26.py`（deficit 引理；640 = d=8 飽和對齊；d≤7 區域 max 432；`docs/15` §14）。
