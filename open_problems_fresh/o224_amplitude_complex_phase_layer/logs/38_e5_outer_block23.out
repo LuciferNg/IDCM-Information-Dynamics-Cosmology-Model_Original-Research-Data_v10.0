@@ -1,0 +1,10 @@
+====================================================================================================
+O224 scripts/38 -- round 22: exact outer 2-block and 3-block maximisation
+====================================================================================================
+  incumbent outer: ['E03', 'V05', 'F02', 'V08', 'F01', 'E18', 'V09', 'E18'] -> h = 640/120
+  outer 2-block: pairs=28 N=107632 best=640 ties=28 improved=False (0.4 s)
+[PASS] V1      OUTER 2-BLOCK EXACT: all 28 outer coordinate pairs x 62^2 values, exact inner  --  best2 = 640 ; ties640 = 28 ; improved = False ; 0.4 s
+  outer 3-block: triples=56 N=13346368 best=640 ties640=56 improved=False (80 s)
+[PASS] V2      OUTER 3-BLOCK EXACT: all 56 outer coordinate triples x 62^3 values, exact inner  --  best3 = 640 ; ties640 = 56 ; improved = False ; 80 s
+[PASS] V3      CROSS-CHECK: best |M5| >= 640/120  --  best = 640 ; base = 640
+RESULT: 3/3 PASS  (0 FAIL)

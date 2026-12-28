@@ -1,0 +1,52 @@
+{
+ "incumbent": {
+  "outer": [
+   "E03",
+   "V05",
+   "F02",
+   "V08",
+   "F01",
+   "E18",
+   "V09",
+   "E18"
+  ],
+  "h": 640
+ },
+ "V1": {
+  "pairs": 28,
+  "best": 640,
+  "ties": 28,
+  "improved": false,
+  "seconds": 0.415433406829834
+ },
+ "V2": {
+  "triples": 56,
+  "best": 640,
+  "ties": 56,
+  "improved": false,
+  "seconds": 80.15707397460938
+ },
+ "script": "38_e5_outer_block23",
+ "claims": [
+  {
+   "tag": "V1",
+   "name": "OUTER 2-BLOCK EXACT: all 28 outer coordinate pairs x 62^2 values, exact inner",
+   "ok": true,
+   "detail": "best2 = 640 ; ties640 = 28 ; improved = False ; 0.4 s"
+  },
+  {
+   "tag": "V2",
+   "name": "OUTER 3-BLOCK EXACT: all 56 outer coordinate triples x 62^3 values, exact inner",
+   "ok": true,
+   "detail": "best3 = 640 ; ties640 = 56 ; improved = False ; 80 s"
+  },
+  {
+   "tag": "V3",
+   "name": "CROSS-CHECK: best |M5| >= 640/120",
+   "ok": true,
+   "detail": "best = 640 ; base = 640"
+  }
+ ],
+ "n_pass": 3,
+ "n_claims": 3
+}
