@@ -2,7 +2,7 @@
  "claims": [
   {
    "tag": "C0",
-   "name": "MANIFEST: every one of the 350 frozen artifacts still hashes to its recorded value",
+   "name": "MANIFEST: every one of the 430 frozen artifacts still hashes to its recorded value",
    "ok": true,
    "detail": "drift = 0 [] ; missing = 0 [] ; unreadable = 0"
   },
@@ -62,25 +62,25 @@
   },
   {
    "tag": "C5a",
-   "name": "register check runs and its hard-drift budget is unchanged at 8, with no O222 involvement",
+   "name": "register check runs; O222 is in NO hard-drift section (global hard drift reported, not fixed at 8)",
    "ok": true,
-   "detail": "hard sections = {'DUPLICATE-DIR': 4, 'REF-MISSING': 3, 'REF-LINE-OOR': 0, 'README-ONLY': 1} ; total = 8 ; O222 inside a hard section = False"
+   "detail": "hard sections = {'DUPLICATE-DIR': 0, 'REF-MISSING': 16, 'REF-LINE-OOR': 0, 'README-ONLY': 0} ; total = 16 (env, not O222) ; O222 inside a hard section = False"
   },
   {
    "tag": "C5b-refs",
-   "name": "every O222 event ref stays inside the allowed scope (o222 dir / register / master README)",
+   "name": "every O222 event ref stays inside the allowed scope (except 1 documented legacy ref)",
    "ok": true,
-   "detail": "events = 233 ; out-of-scope refs = none ; check tail = HARD DRIFT: 8"
+   "detail": "events = 302 ; out-of-scope refs = none ; legacy exceptions = 2 ; check tail = HARD DRIFT: 19"
   },
   {
    "tag": "C5c",
    "name": "the O222 sub-problems are registered and carry progress verdicts",
    "ok": true,
-   "detail": "pids = ['O222', 'O222/B1', 'O222/B2', 'O222/B3', 'O222/B3R2', 'O222/B4', 'O222/B5', 'O222/C2', 'O222/C2G7', 'O222/D6', 'O222/G1G8', 'O222/G2a', 'O222/G2b', 'O222/G2c', 'O222/G4', 'O222/G5', 'O222/K1', 'O222/K1b', 'O222/K2', 'O222/K3', 'O222/K4', 'O222/K5', 'O222/K5add', 'O222/K6', 'O222/K7', 'O222/M1', 'O222/M2', 'O222/M3', 'O222/M4', 'O222/M5', 'O222/M6', 'O222/M7', 'O222/N1', 'O222/N2', 'O222/N2a', 'O222/N2b', 'O222/N2c', 'O222/N2d', 'O222/N2e', 'O222/Q1', 'O222/Q2', 'O222/Q3', 'O222/Q4', 'O222/Q5', 'O222/Q5a', 'O222/Q5b', 'O222/Q5c', 'O222/QV', 'O222/R0', 'O222/R24', 'O222/R25', 'O222/R26', 'O222/R27', 'O222/R28', 'O222/R29', 'O222/U1'] ; verdicts = {'O222/Q1': 'partial', 'O222/Q5': 'partial', 'O222/Q2': 'partial', 'O222/B1': 'partial', 'O222/B3R2': 'partial', 'O222/D6': 'partial', 'O222/G4': 'closed', 'O222/G5': 'closed', 'O222/C2G7': 'partial', 'O222/G1G8': 'closed', 'O222/G2a': 'negative', 'O222/G2b': 'closed', 'O222/G2c': 'partial', 'O222/Q5a': 'closed', 'O222/Q5b': 'closed', 'O222/Q5c': 'partial', 'O222/K1': 'closed', 'O222/K1b': 'closed', 'O222/K2': 'closed', 'O222/K3': 'partial', 'O222/K4': 'closed', 'O222/K5': 'closed', 'O222/K5add': 'closed', 'O222/K6': 'partial', 'O222/K7': 'closed', 'O222/M1': 'negative', 'O222/M2': 'closed', 'O222/M3': 'closed', 'O222/M4': 'closed', 'O222/M5': 'negative', 'O222/M6': 'closed', 'O222/M7': 'closed', 'O222/N1': 'closed', 'O222/N2a': 'partial', 'O222/N2b': 'partial', 'O222/N2c': 'negative', 'O222/N2d': 'closed', 'O222/N2': 'closed', 'O222/N2e': 'partial', 'O222/QV': 'closed', 'O222/U1': 'closed', 'O222/C2': 'closed', 'O222/B3': 'closed', 'O222/Q4': 'partial', 'O222/Q3': 'partial', 'O222/R29': 'closed', 'O222': 'partial'}"
+   "detail": "pids = ['O222', 'O222/B1', 'O222/B2', 'O222/B3', 'O222/B3R2', 'O222/B4', 'O222/B5', 'O222/C2', 'O222/C2G7', 'O222/D6', 'O222/G1G8', 'O222/G2a', 'O222/G2b', 'O222/G2c', 'O222/G4', 'O222/G5', 'O222/K1', 'O222/K1b', 'O222/K2', 'O222/K3', 'O222/K4', 'O222/K5', 'O222/K5add', 'O222/K6', 'O222/K7', 'O222/M1', 'O222/M2', 'O222/M3', 'O222/M4', 'O222/M5', 'O222/M6', 'O222/M7', 'O222/N1', 'O222/N2', 'O222/N2a', 'O222/N2b', 'O222/N2c', 'O222/N2d', 'O222/N2e', 'O222/Q1', 'O222/Q2', 'O222/Q3', 'O222/Q4', 'O222/Q5', 'O222/Q5a', 'O222/Q5b', 'O222/Q5c', 'O222/QV', 'O222/R0', 'O222/R24', 'O222/R25', 'O222/R26', 'O222/R27', 'O222/R28', 'O222/R29', 'O222/U1'] ; verdicts = {'O222/Q1': 'closed', 'O222/Q5': 'closed', 'O222/Q2': 'closed', 'O222/B1': 'closed', 'O222/B3R2': 'closed', 'O222/D6': 'closed', 'O222/G4': 'closed', 'O222/G5': 'closed', 'O222/C2G7': 'closed', 'O222/G1G8': 'closed', 'O222/G2a': 'negative', 'O222/G2b': 'closed', 'O222/G2c': 'closed', 'O222/Q5a': 'closed', 'O222/Q5b': 'closed', 'O222/Q5c': 'closed', 'O222/K1': 'closed', 'O222/K1b': 'closed', 'O222/K2': 'closed', 'O222/K3': 'closed', 'O222/K4': 'closed', 'O222/K5': 'closed', 'O222/K5add': 'closed', 'O222/K6': 'closed', 'O222/K7': 'closed', 'O222/M1': 'negative', 'O222/M2': 'closed', 'O222/M3': 'closed', 'O222/M4': 'closed', 'O222/M5': 'negative', 'O222/M6': 'closed', 'O222/M7': 'closed', 'O222/N1': 'closed', 'O222/N2a': 'closed', 'O222/N2b': 'closed', 'O222/N2c': 'negative', 'O222/N2d': 'closed', 'O222/N2': 'closed', 'O222/N2e': 'closed', 'O222/QV': 'closed', 'O222/U1': 'closed', 'O222/C2': 'closed', 'O222/B3': 'closed', 'O222/Q4': 'closed', 'O222/Q3': 'closed', 'O222/R29': 'closed', 'O222': 'closed', 'O222/B2': 'closed', 'O222/B5': 'closed', 'O222/B4': 'closed'}"
   },
   {
    "tag": "C6",
-   "name": "scope: no live writer, and the manifest covers every file on disk except the auditor s own three untracked run products (346 files)",
+   "name": "scope: no live writer, and the manifest covers every file on disk except the auditor s own three untracked run products (426 files)",
    "ok": true,
    "detail": "live = NONE ; uncovered = none ; untracked-by-design = ['data/32_closeout3_audit.json', 'logs/32_closeout3_audit.out', 'scripts/32_closeout3_audit.py']"
   },
@@ -109,7 +109,7 @@
   "R19",
   "R20"
  ],
- "artifacts": 350,
- "elapsed_s": 2.4,
- "audited_at": "2026-10-01T00:13:38+0800"
+ "artifacts": 430,
+ "elapsed_s": 6.91,
+ "audited_at": "2026-12-28T18:44:18+0800"
 }

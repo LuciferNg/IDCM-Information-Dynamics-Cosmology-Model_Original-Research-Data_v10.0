@@ -1,0 +1,9 @@
+[PASS] V0   MANIFEST integrity: 430 artifacts  --  drift=0 [] ; missing=0
+[PASS] V1   numbering: docs 01..78 and scripts 01..93 contiguous (one 67b variant)  --  docs=78 [1..78] ; scripts=94 [1..93] ; 67b=True
+[PASS] V2   coverage: every file on disk is in the MANIFEST (except own 3 products)  --  on_disk=429 ; uncovered=[]
+[PASS] V3   rounds R21..R29 docs present (docs 30..43)  --  missing=none
+[PASS] V4   headline numbers (data -> docs) agree  --  data checks 15/15 ; tokens missing from docs: none
+[PASS] V5   register: pending handoffs addressed to O222 == 0  --  pending=0
+[PASS] V6   out-of-scope O222 refs: only the 2 documented legacy/external ones  --  n=2 allowed=2 extra=[]
+--------------------------------------------------------------------------------------------------------------
+AUDIT-VERIFY 2026-12-25: 7/7 PASS

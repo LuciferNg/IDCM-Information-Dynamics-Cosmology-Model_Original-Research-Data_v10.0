@@ -1,0 +1,18 @@
+{
+ "type_pair_mismatch": {
+  "edge|edge": 230,
+  "edge|face": 160,
+  "edge|vertex": 120,
+  "face|edge": 160,
+  "face|face": 0,
+  "face|vertex": 0,
+  "vertex|edge": 120,
+  "vertex|face": 0,
+  "vertex|vertex": 0
+ },
+ "nonedge_block_mismatch": 0,
+ "nonedge_pairs": 1024,
+ "edge_cocycle_exists": false
+}
+[PASS] twist localised to edge (non-edge block 0/1024)
+[PASS] edge sign-cocycle refuted

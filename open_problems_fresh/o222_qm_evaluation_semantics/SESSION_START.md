@@ -549,3 +549,196 @@ B3: CHSH 盲測；B5: 接 D5 回滾
 - **R25**：K1b 收束（`sign_rank = 3 ≪ 6` ⟹ amplitude 缺口非 rank 現象 ✅）+ 缺口定位（複相位層 + 二分張量層；核 = 2I ⊆ SU(2) 單系統）+ 可證偽判準 F1/F2。
 - **R26**：G1 語義形式化（override = D5 觸發之值級翻轉；**`hits = 2N` 對全部 120 初始態恆定**；override ∈ [52,80]）+ G8 冗餘 no-go（決定性協定 ⟹ `R_indep = 1` 定理）。
 - 資產：MANIFEST 302 件（drift 0）；closeout 15/15（14 輪）；register drift 0。
+
+
+## Session 20 — 2026-12-25：R27–R29 收束 ＋ final closeout ＋ 憲章 ＋ 幽靈交接審計 ＋ audit-verify
+
+- **R27**（`docs/41`）：Gemini P1–P6 對賬 — RT3 最小性否證（判準唔崩）；最小分離幀 = **4**（12,645 個）；判準響應矩陣秩 = **1**；互補性 50/3700 違反 ⟹（R28 後）D≡0 空洞；17 NOWHERE；回滾 1/44 tick（類型錯配）。
+- **R28**（`docs/42`）：4 條最小分離幀 12,645（EEEE 625）；秩-6 最小 6（V00–V05）；RT1 態側 57/120 多義（重數 41）；D≡0；回滾深度 1 類型錯配；`V²+D²≤1` 空洞。
+- **R29**（`docs/43`）：RT1 典範單射 120/120；字長 `{0:1,1:62,2:57}`；62 個長度-2 關係（EE30/FF20/VV12）；**120→60 行為（log₂60=5.9069 bits）**；K ±1 3720/3720、120/120 列和≠1；R7 預言改寫 P1–P7。
+- **final closeout**（`docs/44`）：**15/15 PASS（14 輪）**；MANIFEST 350→**354**；分流 O224–O228。
+- **憲章**（`docs/45`）：no-go 邊界 B1–B6（條件性；對凍結協定）。
+- **幽靈交接審計**（`docs/46`，2026-12-25）：**0 ghost**；register note 23:08:03 ＋ 更正 note 23:08:37。
+- **register**：incoming 19 → **待承接 0**（10 條 `handoff_receipt` 18:06:13–18:06:24）。
+- **audit-verify 2026-12-25**：`07` drift 0／missing 0；`32` **15/15 PASS**；`79` **7/7 PASS**；register path repair（`REGDIR` fallback，5 contract scripts ＋ 32）＋ C5a／C5b amendments（記錄於 docs/44 增補）。
+
+
+## Session 21 — 2026-12-28：R30 Q5c 殘差精確閉式
+
+- **閉式**：`E_bottleneck = 53/2 − sin(3π/8)/sin(π/88)` = `53/2 − √(2+√2)/(2 sin(π/88))`（`docs/48`，`scripts/80`，5/5 PASS）。
+- 推導：`γ_n = 2 − 2cos(2πn/88)` ⟹ `Σ_{28}^{44} γ_n = 34 − 2C`；`C = Σ_{28}^{44} cos(nπ/44) = −½ − sin(3π/8)/(2 sin(π/88))` ⟹ `Σγ = 35 + r`，`r = sin(3π/8)/sin(π/88)`；`E = 123/2 − 35 − r = 53/2 − r`。
+- 驗證：mpmath 70 位 diff 0；ℚ(ζ176) 精確 `(G+1)(η+η⁸⁷)+(η³³+η⁵⁵) ≡ 0 mod Φ176`（餘式 0）；對 `data/34` 存值差 1.8e−20；`8/13` 偏差 = `673/26 − r` = 7.8478758e−5 ⟹ 唔係 8/13（閉式級）。
+- **register**：`O222/Q5c` → **closed**（R30）。
+- 另：register path 通知 9 個 O 已發（O121,O210,O221,O225,O226,O227,O228,O244,O246）。
+- 同步：MANIFEST → 361 件；`07` drift 0；`32` 15/15；`79` 7/7（V1 改為一般連續性）。
+
+
+## Session 22 — 2026-12-28：R31 殘留台賬 + Q5／K3 收口（無新計算）
+
+- **`O222/Q5` → closed**（Q5a 符號碰撞 · Q5b 三重身份 · Q5c R30 閉式三子項全閉 ⟹ 身份統一）。
+- **`O222/K3` → closed**（G1 語義修訂形式化已由 R26 完成，docs/40 §一；R19 預測否證屬記錄更正）。
+- 新增 `docs/49_r31_residual_ledger.md`：55 子項全台賬（真開放 18、已判 37）、按 A（Q1–Q4 本體）／B（已分流 O224–O228）／C（阻塞）分類。
+- register：`O222/Q5`、`O222/K3` 兩條 progress(closed)。登記後：`O222` 子項 closed 增。
+
+- **2026-12-28 追加**：O224 入站（docs/08 (c) 語意裁定）已回執；憲章 `docs/45 §7` 追補（B6 由 🟡→✅；n=3 22/15<2；n=4 64/15 為序貫 correlator 非 Bell scenario；新殘留 SQ1 留 O224）。
+
+
+## Session 23 — 2026-12-28：R32 G2c 界端點閉式
+
+- `S ≡ Σ_{1}^{44} ω_n = √2 sin(45π/176)/sin(π/176)`（57.0165898559）；`n_max(c_n) = ⌊87S/(88ω_n)⌋+1`；
+  端點 29／790；uniform 44 = N_d。`scripts/81` 4/4 PASS（`docs/50` 合約、`docs/51` 結果、`data/81`、`logs/81`）。
+- `O222/G2c` 仍 **partial**（`read↦mode` 未定義 ⟹ 只報界）。
+
+
+## Session 24 — 2026-12-28：R33 殘留複核收口（C2G7、B3R2 → closed）
+
+- `O222/C2G7` → closed：docs/19 §5 全部殘留已被後續輪次覆蓋（amplitude→O224/憲章B2；窗內|S|≤2→K7；sign-rank→M7=3 EXACT；G4→K6/M6；G1→R26；G2→G2a/b；G8→R26；C2→K2；F_proj→Q5）。
+- `O222/B3R2` → closed：docs/11 §9 殘留 G4（→K6/M6）、G5（→docs/16–17 closed）。
+- 餘：`D6` 仍 partial（🟡 P1c = 𝒯 維數，O210 上游）。
+
+
+## Session 25 — 2026-12-28：R34 D6 收口（P1c 由 O210 維數 2904 補齊）
+
+- D6 唯一 🟡 P1c（`𝒯` 無載維數）→ O210 現載 `dim 𝒯 = 88×33 = 2904`（`docs/02:32`、`docs/09:37`；晶格 2992 角色分離）⟹ P1c ✅
+- D6 13 格 → **10✅ / 3🔴**（3🔴＝機制層缺席，已由憲章 B1/B3 + R26 G8 量化）⟹ `O222/D6` closed
+
+
+## Session 26 — 2026-12-28：盤點（docs/54 腳本↔文檔索引）＋ R35（K6 隨機次序 null）
+
+- 盤點：scripts 82 全有 log（81/82 有 data）、全入 MANIFEST；文檔具名引用 66/82，餘 16 支由 `docs/54` 索引補登。
+- **R35**（`scripts/82`，3/3 PASS）：K6 之「最小總讀數 42 唯一由 block」在隨機 300 次序下 **不成立**（188/300 亦 42；min 42，無 <42）⟹ 僅五族內成立；K6 維持 partial（約定）。
+
+
+## Session 27 — 2026-12-28：R36 K6 下界探測（3,000 隨機次序）
+
+- 3,000 隨機次序：`{42:1925, 43:211, 44:864}`，min 42 無 < 42（累計 3,300）；猜想 C-42（全次序下界 42，未證）。
+
+
+## Session 28 — 2026-12-28：R37 C-42 證明（K6）
+
+- 定理：成本律 ⟹ 准讀 m ≤ 43、miss 上限 44；`run_pair` 3 reads ⟹ 中止對隱藏 ≤2 ⟹ **counted ≥ 42**（尖銳：block=42）。
+- `scripts/84` **9/9 PASS**；`docs/57`；K6 維持 partial（「最小總讀數」證明不能選代表）。
+
+
+## Session 29 — 2026-12-28：R38（N2e「vsign 由什麼釘住」候選測試）
+
+- `scripts/85`：vsign vs `sgn(KᵀK)` 一致率 0.7503（獨立基線 0.496）；**恆等否**（≠1）；r=3 前 20 候選 vsign 全同（20/20）。
+- 判：vsign 不能簡化為態側 Gram；有 0.75 結構關聯未識別 ⟹ N2e 維持 partial（`docs/58`）。
+
+
+## Session 30 — 2026-12-28：R39（N2e 三個 V 側候選排除）
+
+- `scripts/86`：Galois 共軛 0.4303／h-Gram 0.6821／u·h 0.4495（基線 0.5007）→ 三者皆非恆等 ⟹ 否證。
+- `docs/59`；N2e 維持 partial。
+
+
+## Session 31 — 2026-12-28：R40（vsign 扭結局部化 → edge 軸）
+
+- `scripts/87`：非 edge 32 軸（1024 對）**0 誤差**；誤差全係涉 edge：ee 230/900、ef 160/600、ev 120/360；edge ±cocycle 不存在。
+- ⟹ V 側扭結 = edge(30) 軸之真結構 twist。`docs/60`；N2e 維持 partial。
+
+
+## Session 32 — 2026-12-28：R41（edge block 非同構）
+
+- `scripts/88`：2-cover 圖 is_isomorphic = **False** ⟹ edge 扭結唔係（置換×號差）重新標籤。`docs/61`；N2e partial。
+
+
+## Session 33 — 2026-12-28：R42（對偶邊候選）
+
+- `scripts/89`：edge 用對偶邊 norm(f1+f2) → 一致率 0.8486（582 錯，原 790）；f1−f2 → 0.5973。非恆等；N2e partial。
+
+
+## Session 34 — 2026-12-28：R43（R40 分解精化：600 零 + 190 真號差）
+
+- `scripts/90`：軸 Gram 恰 0 = 600（全涉 edge）、真號差 190（ee 110, fe 40×2, vertex 0）；非零對一致率 0.9414。
+- `docs/63`（補正 R40 讀法，原文不改）；N2e partial。
+
+
+## Session 35 — 2026-12-28：R44（對偶邊分解）
+
+- `scripts/91`：對偶邊 零 184／真號差 398（軸 600／190）；混合仍 582 ⟹ 無淨增益。`docs/64`；N2e partial。
+
+
+## Session 36 — 2026-12-28：R45（N2a/N2b/N2e 收口）
+
+- 三項 partial 由 R23/U2（`docs/37`：vsign = sgn(KᵀG_frozenK) 0/3844、rank G=3）＋ N2e CERTIFIED（docs/34：0/144、0/3844、0/744）覆蓋 ⟹ 全部 closed。
+- `docs/65`；R38–R44 為補充刻畫，不動 V 側 canonical 判。
+
+
+## Session 37 — 2026-12-28：R46（K6 closed，negative）
+
+- 以 R35–R37 補強原「零個代表選擇鍵」：最小總讀數恆為下界 42（定理 C-42）⟹ 無選擇子 ⟹ 代表＝協定。`docs/66`。
+
+
+## Session 38 — 2026-12-28：R47（B1 closed，否定）
+
+- `scripts/92`：461,280 三元組中 250,400（54.28%）次序依賴 ⟹ 反事實值唔齊一 ⟹ CF 不成立。`docs/67`。
+
+
+## Session 39 — 2026-12-28：R48（G2c closed）
+
+- 界已閉式（R32）；read↦mode 屬 D2 讀取算子之自由參數（目標模式集）⟹ 無正典值。`docs/68`。
+
+
+## Session 40 — 2026-12-28：R49（對賬 O224 回報）
+
+- O224 五判詞 (a)🔴(b)🔴(c)🟡(d)✅(e)✅ 與 O222 §6 一致、無矛盾；新增多體界語意未裁定（n=4 Mermin 512/120>4，超額 6.667%）；Q4 維持 partial（待 O225）。`docs/69`。
+
+
+## Session 41 — 2026-12-28：R50（Q1/Q2/Q3 closed；Q4 維持 partial）
+
+- 依 docs/44 §2「已收束」表收口三項：Q1（判準／R7 預言 P1–P7；V²+D² 空洞）、Q2（RT1–RT3）、Q3（回滾類型錯配 no-go）。
+- Q4 維持 partial（待 O225 Born 層）。`docs/70`。
+
+
+## Session 42 — 2026-12-28：R51（殘留總覽）
+
+- incoming 22、待承接 0（新到 O226 回執 06:27:12）；餘 4 項皆外部等待：Q4→O225、B2→O224、B4→O227、B5→O226。`docs/71`。
+
+
+## Session 43 — 2026-12-28：R52（回執盤點 ＋ 本輪總結 ＋ 向 O225 發 Q4 對賬請求）
+
+- incoming 24、待承接 0（新回執：O221 04:27、O226 06:27、O225 14:26）。
+- 總結表見 `docs/72`；已 closed 子項 13 項（Q5c/C2G7/B3R2/D6/K6/N2a/N2b/N2e/B1/G2c/Q1/Q2/Q3）。
+- register handoff O222 → O225：Q4 對賬請求（Born 層判詞＋ref）。
+
+
+## Session 44 — 2026-12-28：R53（回執缺口＝1：O224 15:30；已回執；B2 closed）
+
+- incoming 26、待承接 1（O224 15:30:14 對賬更新）→ 已發 receipt。
+- O224 五判項更新 (a)🔴(b)🔴(c)🔴(d)✅(e)✅（(c) 🟡→🔴：序貫界 8 未破 ⟹ 無多體非古典關聯）。
+- `B2` → closed（negative）：共存層古典、C≠−cosθ（634/3844 平凡）、C 取 7 值；(d)✅ 值集量化。`docs/73`。
+
+
+## Session 45 — 2026-12-28：R54（PHYS-1 三問裁決 → Q4 closed）
+
+- 裁決 PHYS-1：① M-b 1 bit = 讀出約定（重申）② 不裁決欄義（O225 內部；憲章 B3 正文不變，S_TT 記附註）③ 接受 B3 以此水位結案（結構層五項全閉）。
+- Q4 阻塞解除 → **Q4 closed**。`docs/74`；餘 B4、B5。
+
+
+## Session 46 — 2026-12-28：R55（B5 closed；憲章 §5 更正）
+
+- 依 O226 terminal receipt：D6-1 閉（k=2 = F6 恆等式）、D6-2 in-scope no-go ⟹ B5 時間側零未決 ⟹ **B5 closed**。
+- 更正：憲章 §5「O227←B4、B5」有誤 ⟹ B5 係 O226（09-30 已 handoff）。`docs/75`。
+- 餘 1：B4→O227。
+
+
+## Session 47 — 2026-12-28：R56（handoff 檢查；向 O227 發 B4 對賬請求）
+
+- incoming 28、待承接 0；新到 2 條回執（O225 15:51 已 closed；O227 18:14）。
+- 餘 1 項 B4 → 已發 O227 handoff 請求現行判詞。`docs/76`。
+
+
+## Session 48 — 2026-12-28：R57（O227 回執 → B4 closed → O222 本體 closed）
+
+- O227 回執 18:22:28：B4 = ✅ 終局性（E 類內）B4a✅ 0/3844、B4b✅、B4c✅ 3844/3844 S_ent=0、B4d🔴 帳本熵、B4e✅；邊界：值層依賴 92% 但邊際 1/2。
+- `O222/B4` → closed；**`O222` 本體 → closed**（全子項 closed/negative；Q1–Q4 closed；incoming 0 pending）。
+
+
+## Session 49 — 2026-12-28：R58 最終 audit-verify（八點指令）
+
+- 盤點：docs 78／scripts 93／data 126／logs 126；MANIFEST 430。
+- `93_final_audit_20261228.py` **10/10 PASS**；`07` drift 0；`32` 15/15；`79` 7/7（校 79 自指漂移：加 SELF79 排除）。
+- docs/54 補登 scripts 82–93；README 更新為 closed 狀態；四件套同步。
+- register：incoming 29、待承接 0；子項 56 全 closed/negative。
+- 下一步：commit ＋ push（點 8）。

@@ -1,0 +1,48 @@
+{
+ "claims": [
+  {
+   "tag": "V0",
+   "name": "MANIFEST integrity: 430 artifacts",
+   "ok": true,
+   "detail": "drift=0 [] ; missing=0"
+  },
+  {
+   "tag": "V1",
+   "name": "numbering: docs 01..78 and scripts 01..93 contiguous (one 67b variant)",
+   "ok": true,
+   "detail": "docs=78 [1..78] ; scripts=94 [1..93] ; 67b=True"
+  },
+  {
+   "tag": "V2",
+   "name": "coverage: every file on disk is in the MANIFEST (except own 3 products)",
+   "ok": true,
+   "detail": "on_disk=429 ; uncovered=[]"
+  },
+  {
+   "tag": "V3",
+   "name": "rounds R21..R29 docs present (docs 30..43)",
+   "ok": true,
+   "detail": "missing=none"
+  },
+  {
+   "tag": "V4",
+   "name": "headline numbers (data -> docs) agree",
+   "ok": true,
+   "detail": "data checks 15/15 ; tokens missing from docs: none"
+  },
+  {
+   "tag": "V5",
+   "name": "register: pending handoffs addressed to O222 == 0",
+   "ok": true,
+   "detail": "pending=0"
+  },
+  {
+   "tag": "V6",
+   "name": "out-of-scope O222 refs: only the 2 documented legacy/external ones",
+   "ok": true,
+   "detail": "n=2 allowed=2 extra=[]"
+  }
+ ],
+ "n_pass": 7,
+ "n_total": 7
+}

@@ -29,6 +29,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, 'data')
 REPO = os.path.abspath(os.path.join(ROOT, '..', '..'))
+REG_CANDS = [os.path.join(REPO, 'problem_register'), os.path.join(os.path.dirname(REPO), 'problem_register')]  # 2026-12-25 path repair: shared register moved to IDCM-Original/problem_register
+REGDIR = next((p for p in REG_CANDS if os.path.isdir(p)), REG_CANDS[0])
 CLAIMS = []
 BANNED_MODS = {'numpy', 'scipy', 'math', 'random', 'cmath', 'statistics'}
 BANNED_NAMES = {'cos', 'sin', 'tan', 'acos', 'asin', 'atan', 'atan2', 'pi', 'sqrt', 'exp', 'log',
@@ -91,7 +93,7 @@ def main():
     ok3 = all(('**%s ' % c) in doc for c in CELLS) and all(('**T%d' % k) in doc for k in (1, 2, 3))
     claim('C3', 'contract declares the six cells and the three theorems', ok3)
 
-    reg = io.open(os.path.join(REPO, 'problem_register', 'register.jsonl'), encoding='utf-8').read()
+    reg = io.open(os.path.join(REGDIR, 'register.jsonl'), encoding='utf-8').read()
     sub = all(('G4-%s' % s) in reg for s in ('P1', 'P2', 'P3', 'P4', 'P5', 'P6'))
     claim('C4', 'register: O222/G4 registered with its six pre-numbered sub-questions before any number',
           '"O222/G4"' in reg and sub, 'sub-questions registered = %s' % sub)

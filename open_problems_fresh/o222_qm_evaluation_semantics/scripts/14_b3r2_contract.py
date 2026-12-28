@@ -25,6 +25,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, 'data')
 REPO = os.path.abspath(os.path.join(ROOT, '..', '..'))
+REG_CANDS = [os.path.join(REPO, 'problem_register'), os.path.join(os.path.dirname(REPO), 'problem_register')]  # 2026-12-25 path repair: shared register moved to IDCM-Original/problem_register
+REGDIR = next((p for p in REG_CANDS if os.path.isdir(p)), REG_CANDS[0])
 CLAIMS = []
 BANNED_MODS = {'numpy', 'scipy', 'math', 'random', 'cmath', 'statistics'}
 BANNED_NAMES = {'cos', 'sin', 'tan', 'acos', 'asin', 'atan', 'atan2', 'pi', 'sqrt', 'exp', 'log',
@@ -167,7 +169,7 @@ def main():
           all(hit), 'per-file = %s' % hit)
 
     # C13: register has this round registered BEFORE numbers
-    reg = io.open(os.path.join(REPO, 'problem_register', 'register.jsonl'), encoding='utf-8').read()
+    reg = io.open(os.path.join(REGDIR, 'register.jsonl'), encoding='utf-8').read()
     claim('C13', 'register: O222/B3R2 registered (pre-number registration discipline)',
           'O222/B3R2' in reg, 'found=%s' % ('O222/B3R2' in reg))
 

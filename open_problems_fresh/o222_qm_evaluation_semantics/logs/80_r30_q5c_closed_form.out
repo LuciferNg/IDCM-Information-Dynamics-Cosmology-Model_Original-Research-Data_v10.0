@@ -1,0 +1,7 @@
+[PASS] V1 mpmath 70d: 53/2 - sin(3pi/8)/sin(pi/88) == 123/2 - sum gamma(28..44) -- diff = 0.0
+[PASS] V2a agrees with stored E_bottleneck (data/34) to 1e-18 -- diff = 1.8181e-20
+[PASS] V2 exact Z[zeta_176]: (G+1)(eta+eta^87) + (eta^33+eta^55) == 0 mod Phi_176 (rem is zero) -- deg Phi=80 ; deg lhs=207
+[PASS] V3 8/13 deviation == |673/26 - sin(3pi/8)/sin(pi/88)| == 7.848e-5 -- dev = 7.8478758e-5
+[PASS] V4 equivalent form 53/2 - sqrt(2+sqrt2)/(2 sin(pi/88)) -- diff=0.0
+------------------------------------------------------------------------------------------
+R30 Q5c closed form: 5/5 PASS

@@ -1,0 +1,6 @@
+[PASS] W0 S = sqrt(2) sin(45pi/176)/sin(pi/176) -- S = 57.0165898558709402353523 ; diff = 4.978e-60
+[PASS] W1 endpoints: n_max(c_44)=29 and n_max(c_1)=790 (formula == direct) -- c_44->29  c_1->790
+[PASS] W2 uniform n_max(123/88) = 44 = N_d (matches B5) -- uni=44
+[PASS] W3 closed sum integers: floor(87S/(88 w_44)) = 28 ; floor(87S/(88 w_1)) = 789 -- 28 / 789
+------------------------------------------------------------------------------------------
+R32 G2c bound closed form: 4/4 PASS

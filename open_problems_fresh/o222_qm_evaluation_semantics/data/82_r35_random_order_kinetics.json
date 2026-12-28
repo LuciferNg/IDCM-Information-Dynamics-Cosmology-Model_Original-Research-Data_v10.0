@@ -1,0 +1,38 @@
+{
+ "claims": [
+  {
+   "tag": "C1",
+   "name": "calibration: five frozen orders reproduce [43,44,44,42,44]",
+   "ok": true,
+   "detail": "{'lex': 43, 'diag': 44, 'antidiag': 44, 'block': 42, 'stride': 44}"
+  },
+  {
+   "tag": "R1",
+   "name": "random orders: none reaches < 42 (min stays 42)",
+   "ok": true,
+   "detail": "n=300 ; dist=[(42, 188), (43, 29), (44, 83)]"
+  },
+  {
+   "tag": "R2",
+   "name": "random orders achieving 42 are common => 42 is NOT unique to block",
+   "ok": true,
+   "detail": "at42=188/300 = 62.7%"
+  }
+ ],
+ "n_pass": 3,
+ "n_total": 3,
+ "n_random": 300,
+ "dist": {
+  "42": 188,
+  "43": 29,
+  "44": 83
+ },
+ "five": {
+  "lex": 43,
+  "diag": 44,
+  "antidiag": 44,
+  "block": 42,
+  "stride": 44
+ },
+ "seed": 20261228
+}

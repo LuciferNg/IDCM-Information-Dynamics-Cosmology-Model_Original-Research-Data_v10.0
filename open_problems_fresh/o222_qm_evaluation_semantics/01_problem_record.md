@@ -624,3 +624,157 @@ R22 收尾（docs/35 補節）→ R23/U1 更正（docs/36）→ R23/U2 典範化
 - 交叉掃全 `open_problems_fresh/*/*.md` 提 O222 且含交接字樣 74 命中 → 全部有 register 事件。
 - 無他方 append 之移交節；`📌` 唯一 1 處 = O138（2026-09-29T18:17:57 已交接 ✓）。
 - 結論：**幽靈交接 = 0**；無對應 handoff 事件可回執，故無 register 回執發（回執必須對應真實事件）。register note：2026-12-25T23:08:03（＋23:08:37 更正筆誤 19→15）。
+
+
+## 2026-12-25 補記（audit-verify ＋ register path repair）
+
+- `scripts/79_audit_verify_20261225.py`（新，7/7 PASS）：V0 MANIFEST、V1 編號、V2 覆蓋、V3 R21–R29 docs、V4 headline 數字（data↔docs）、V5 register 待承接=0、V6 legacy out-of-scope ref = 1（已記錄）。
+- Register path migration repair：5 支 contract 腳本（13/14/17/20/23）＋32 加 `REGDIR` fallback（register 已搬 `IDCM-Original/problem_register`）；MANIFEST 更新至 **354** 件。
+- Amendment：`32` 之 C5a 改「O222 零硬漂移涉入」（全域 hard drift 已非 8）；C5b 容許 1 條 legacy ref。
+
+
+## 2026-12-28 R30（Q5c closed）
+
+- 閉式 `53/2 − sin(3π/8)/sin(π/88)`，精密驗證雙路（mpmath 70 位 diff 0；ℚ(ζ176) 餘式 0）。
+- `O222/Q5c` verdict closed；register path 通知 9 個 O。
+
+
+## 2026-12-28 R31（Q5、K3 closed）
+
+- Q5 → closed（Q5a/Q5b/Q5c）；K3 → closed（docs/40 §一 G1 完成）。
+- 殘留台賬 docs/49（55 子項、真開放 18、A/B/C 分類）。
+
+
+## 2026-12-28 R32（G2c 界端點閉式）
+
+- `Σω = √2 sin(45π/176)/sin(π/176)`；`n_max(c_n) = ⌊87S/(88ω_n)⌋+1`；29／790；4/4 PASS。
+
+
+## 2026-12-28 R33（C2G7、B3R2 closed）
+
+- 殘留複核：C2G7、B3R2 → closed（`docs/52`）。
+
+
+## 2026-12-28 R34（D6 closed）
+
+- P1c 由 O210 之 dim 𝒯 = 2904 補齊；D6 closed（`docs/53`）。
+
+
+## 2026-12-28 R35（K6 隨機次序 null）
+
+- 188/300 隨機次序亦 42 ⟹ 「最小總讀數唯一」不成立（僅五族內）；`docs/55`。
+
+
+## 2026-12-28 R36（K6 下界探測）
+
+- 3,000 隨機次序 min 42 無 <42；猜想 C-42；`docs/56`。
+
+
+## 2026-12-28 R37（C-42 定理）
+
+- 下界 42 已證（成本律）；`docs/57`、`scripts/84` 9/9。
+
+
+## 2026-12-28 R38（vsign 測試）
+
+- `docs/58`，`scripts/85`：一致率 0.7503 ≠ 1。
+
+
+## 2026-12-28 R39（V 側候選排除）
+
+- `docs/59`，`scripts/86`：三候選皆否證。
+
+
+## 2026-12-28 R40（扭結局部化）
+
+- `docs/60`、`scripts/87`：非 edge 0 誤差；edge ±cocycle 不存在。
+
+
+## 2026-12-28 R41（edge block 非同構）
+
+- `docs/61`、`scripts/88`。
+
+
+## 2026-12-28 R42（對偶邊候選）
+
+- `docs/62`、`scripts/89`：0.8486。
+
+
+## 2026-12-28 R43（R40 分解精化）
+
+- `docs/63`、`scripts/90`：600 零 + 190 真號差。
+
+
+## 2026-12-28 R44（對偶邊分解）
+
+- `docs/64`、`scripts/91`。
+
+
+## 2026-12-28 R45（N2a/N2b/N2e closed）
+
+- `docs/65`。
+
+
+## 2026-12-28 R46（K6 closed）
+
+- `docs/66`。
+
+
+## 2026-12-28 R47（B1 closed）
+
+- `docs/67`、`scripts/92`。
+
+
+## 2026-12-28 R48（G2c closed）
+
+- `docs/68`。
+
+
+## 2026-12-28 R49（O224 對賬）
+
+- `docs/69`。
+
+
+## 2026-12-28 R50（Q1/Q2/Q3 closed）
+
+- `docs/70`。
+
+
+## 2026-12-28 R51（狀態總覽）
+
+- `docs/71`。
+
+
+## 2026-12-28 R52（總結）
+
+- `docs/72`。
+
+
+## 2026-12-28 R53（回執缺口＋B2 closed）
+
+- `docs/73`。
+
+
+## 2026-12-28 R54（PHYS-1 裁決，Q4 closed）
+
+- `docs/74`。
+
+
+## 2026-12-28 R55（B5 closed）
+
+- `docs/75`。
+
+
+## 2026-12-28 R56（handoff 檢查）
+
+- `docs/76`。
+
+
+## 2026-12-28 R57（B4 closed；本體 closed）
+
+- `docs/77`。
+
+
+## 2026-12-28 R58（最終 audit-verify；O222 closed）
+
+- `docs/78`、`scripts/93`。

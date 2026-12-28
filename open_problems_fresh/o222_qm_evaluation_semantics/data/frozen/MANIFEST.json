@@ -1,6 +1,6 @@
 {
  "note": "O222 frozen-round artifact manifests: B2 (R11 + final gate + GPU) and A2 (sequential/rollback, full 62^4 enumeration). canonical sha256 recorded from the frozen round; copy = immutable restoration source. | D6: docs/12-13, scripts/17-19, data/17-19, logs/17-19 (2026-09-30)",
- "round": "B2: R11 + final gate + GPU 500 draws ; A2: full 62^4 enumeration ; B5: resource-bound round (2026-09-29) ; closeout: docs/09 + scripts/13 + data/13 + logs/13 (2026-09-29) + B3R2: docs/10-11, scripts/14-16, data/14-16, logs/15-16 (2026-09-29) ; D6: mapping table operationalised (2026-09-30) + G4: docs/14-15, scripts/20-22, data/20-22, logs/20-22 (2026-09-30) + G5: docs/16-17, scripts/23-25, data/23-25, logs/23-25 (2026-09-30) + C2G7: docs/18-19, scripts/26-28, data/26-28, logs/26-28 (2026-09-30) + G1G8: docs/20-21, scripts/29-31, data/29-31, logs/29-31 + 首跑 log 4 件 (2026-09-30) + closeout3: docs/22 + scripts/32 (15/15 PASS) + coverage repair: backfilled 43 previously uncovered R0/B2 artifacts (docs/01-04, scripts/01-04+07+08, data/01-04 & 08/09/11, logs/01-04 + gate logs) (2026-09-30) + G2Q5 (docs/23-24, scripts/33-35, 6 cells 6/6, audit 8/8) + R19 未閉合結構收束輪 (2026-09-30): docs/25-26, scripts/36-38, data/36-38 & 4 freeze 副本, logs/36-38 & 3 中段跑 log (8 格 4✅/4🔴 + K5add ✅, 審計 9/9)",
+ "round": "B2: R11 + final gate + GPU 500 draws ; A2: full 62^4 enumeration ; B5: resource-bound round (2026-09-29) ; closeout: docs/09 + scripts/13 + data/13 + logs/13 (2026-09-29) + B3R2: docs/10-11, scripts/14-16, data/14-16, logs/15-16 (2026-09-29) ; D6: mapping table operationalised (2026-09-30) + G4: docs/14-15, scripts/20-22, data/20-22, logs/20-22 (2026-09-30) + G5: docs/16-17, scripts/23-25, data/23-25, logs/23-25 (2026-09-30) + C2G7: docs/18-19, scripts/26-28, data/26-28, logs/26-28 (2026-09-30) + G1G8: docs/20-21, scripts/29-31, data/29-31, logs/29-31 + 首跑 log 4 件 (2026-09-30) + closeout3: docs/22 + scripts/32 (15/15 PASS) + coverage repair: backfilled 43 previously uncovered R0/B2 artifacts (docs/01-04, scripts/01-04+07+08, data/01-04 & 08/09/11, logs/01-04 + gate logs) (2026-09-30) + G2Q5 (docs/23-24, scripts/33-35, 6 cells 6/6, audit 8/8) + R19 未閉合結構收束輪 (2026-09-30): docs/25-26, scripts/36-38, data/36-38 & 4 freeze 副本, logs/36-38 & 3 中段跑 log (8 格 4✅/4🔴 + K5add ✅, 審計 9/9) + 2026-12-25: register path migration repair (5 contract scripts REGDIR fallback) + docs/46 ghost-handoff audit + 01_problem_record append",
  "artifacts": {
   "logs/05_b2_correlation.out": {
    "sha256": "9d693c9c5a174a7acf65c62232d98f83e3dcb537e2e02a264a913798a18b69e4",
@@ -153,9 +153,10 @@
    "round_src": "closeout audit 2026-09-29 (scripts/13); docs/05,06 = appended correction notes"
   },
   "scripts/13_closeout_audit.py": {
-   "sha256": "9b5cc03da82a7cb65797cc4c7e9ab558028c4db12635d484a955005084f75e28",
+   "sha256": "b4bd21426f6e3af7a746af209ed5a2c14125cf850d9aad353a37fc39603d8f6c",
    "copy": "data/frozen/13_closeout_audit_IMPL.py",
-   "round_src": "closeout audit 2026-09-29 (scripts/13); docs/05,06 = appended correction notes"
+   "round_src": "closeout audit 2026-09-29 (scripts/13); docs/05,06 = appended correction notes",
+   "patched_20261225": "register path migration repair / append-only ghost-audit section"
   },
   "data/13_closeout_audit.json": {
    "sha256": "46e3014bffc6ab1aa16da62d92772b5009220028b1101ea00039975d5b4138c9",
@@ -178,9 +179,10 @@
    "round_src": "B3R2"
   },
   "scripts/14_b3r2_contract.py": {
-   "sha256": "2e242751a93be2aeb33d7ee4058c3d6c0f25be85f234f75cfb8a3192e8487adc",
+   "sha256": "a3f47e3400b0a2a9edeaeab67794021d11f9cc23e1e2ba7473ac541e03761983",
    "copy": "data/frozen/14_b3r2_contract_IMPL.py",
-   "round_src": "B3R2"
+   "round_src": "B3R2",
+   "patched_20261225": "register path migration repair / append-only ghost-audit section"
   },
   "data/14_b3r2_freeze.json": {
    "sha256": "ab6eba4e1507db26b7f618c7aab4fc274f793d3ac51633382a1d0f6f7ace1864",
@@ -228,15 +230,16 @@
    "round_src": "B3R2"
   },
   "01_problem_record.md": {
-   "sha256": "3486db02d1e7126f126d10aab23d69e3acbf46a8220dd28ac32965dda93f8db2",
+   "sha256": "a0455f4eb516ffbaa4b462c009db7c9d4a7a26f7d73e0a2c9259111fc765c85e",
    "copy": "docs/frozen/01_problem_record.md",
    "frozen_at": "2026-09-30T21:22:48+0800",
    "round": "O222-final-closeout",
    "appended": "registry block synced (state=partial)",
-   "prev_copy": "docs/frozen/01_problem_record_pre_Scloseout.md"
+   "prev_copy": "docs/frozen/01_problem_record_pre_Scloseout.md",
+   "patched_20261225": "register path migration repair / append-only ghost-audit section"
   },
   "SESSION_START.md": {
-   "sha256": "d550f7557117bb600859b59aa9ffc78540c042659bb3aa8758fa2420f535a849",
+   "sha256": "c8d2efaa3f0ca2c6b2d5500589e17fcaee24f1a31549a012eb9172a634714dad",
    "copy": "docs/frozen/SESSION_START.md",
    "frozen_at": "2026-09-30T21:22:48+0800",
    "round": "O222-final-closeout",
@@ -244,7 +247,7 @@
    "prev_copy": "docs/frozen/SESSION_START_pre_Scloseout.md"
   },
   "final_result.md": {
-   "sha256": "ddc91cef2560c7cb470a94a8c62f70b214dff5d64d87bf64cd205be18e10c55b",
+   "sha256": "2d8e417f6202a510535ecb8786f9d68ddf6a0a6fa09f5f2dc44180fa56897d08",
    "copy": "docs/frozen/final_result.md",
    "frozen_at": "2026-09-30T14:37:10+0800",
    "append_only_refresh": true,
@@ -264,9 +267,10 @@
    "round_src": "D6"
   },
   "scripts/17_d6_contract.py": {
-   "sha256": "f63c8d6218404896ac3303cf7c9d1aa492a4c22d922c4abbf6670d01a3eb16bc",
+   "sha256": "d447643627c4b87f19afa210e017b163056af19f37e4064c360fb1000bd3cfb2",
    "copy": "data/frozen/17_d6_contract_IMPL_f63c8d62.py",
-   "round_src": "D6"
+   "round_src": "D6",
+   "patched_20261225": "register path migration repair / append-only ghost-audit section"
   },
   "scripts/18_d6_mapping.py": {
    "sha256": "a681ae8cf6bcfd69b50a9a3c776f8c43011c3b6c52149bc1f1f565abbe797cf7",
@@ -329,9 +333,10 @@
    "frozen_at": "2026-09-30T09:42:20+0800"
   },
   "scripts/20_g4_contract.py": {
-   "sha256": "4133240bc4dc3aa12639b3f34af8b52405947624007264ddc0a0689a96ab5f6f",
+   "sha256": "5bdd41611762b8eb0369c0afb95e1064b4117419e08a2dee9d7e3e24b0faaeda",
    "copy": "data/frozen/20_g4_contract.py",
-   "frozen_at": "2026-09-30T09:42:20+0800"
+   "frozen_at": "2026-09-30T09:42:20+0800",
+   "patched_20261225": "register path migration repair / append-only ghost-audit section"
   },
   "scripts/21_g4_eulerian.py": {
    "sha256": "efa6aaded922a959eb9a7a5a711b8a99f72051e401b4ef4a83ecd73ab8b3deba",
@@ -404,9 +409,10 @@
    "frozen_at": "2026-09-30T10:02:27+0800"
   },
   "scripts/23_g5_contract.py": {
-   "sha256": "fa8a0377ba84fb29ee8b2c0fb776676964910af6cdb43bf276d9dd1a97059dca",
+   "sha256": "de45cd5ea9ede1359fcc06d3e0c3a721f8f59bbc065de6742018aef5a15dab9a",
    "copy": "data/frozen/23_g5_contract.py",
-   "frozen_at": "2026-09-30T10:02:27+0800"
+   "frozen_at": "2026-09-30T10:02:27+0800",
+   "patched_20261225": "register path migration repair / append-only ghost-audit section"
   },
   "scripts/24_g5_criterion.py": {
    "sha256": "fb9072e4b22e03deacceb37c7c40f5bcf2ea6ae65b8ccae927a4786a7847cad9",
@@ -1967,7 +1973,7 @@
    "note": "pre-§9 copy"
   },
   "docs/45_no_go_boundary_charter.md": {
-   "sha256": "7dbdbeaad03fa5c8cad6d5198d781eb9212af01ec108e15dfcf5b31a663e6614",
+   "sha256": "523524b18bcdbb9f0111f11baf3686efc3a5d9ed5962dcb16b25156d5c01a0d0",
    "copy": "docs/frozen/45_no_go_boundary_charter.md",
    "frozen_at": "2026-09-30T21:54:40+0800",
    "round": "O222-no-go-charter"
@@ -1978,6 +1984,333 @@
    "frozen_at": "2026-09-30T22:53:59+0800",
    "round": "O222-final-closeout",
    "note": "pre-§10 copy"
+  },
+  "docs/46_ghost_handoff_audit_20261225.md": {
+   "sha256": "2a6a48d50c62a704d13481906a2906dcf68cc691d40ec8e2a76efe740bbf8e12",
+   "copy": "docs/frozen/46_ghost_handoff_audit_20261225.md",
+   "frozen_at": "2026-12-25T23:30:00+0800",
+   "round": "O222-ghost-audit-2026-12-25"
+  },
+  "scripts/79_audit_verify_20261225.py": {
+   "sha256": "0e68e510d4d062738d9defd3ba4f3d5e77c56ada589dd1d74d0078dc09e5bc07",
+   "round": "O222-audit-verify-2026-12-25"
+  },
+  "logs/79_audit_verify_20261225.out": {
+   "sha256": "72540653bc07872c8313c3351bf9de8873129fe4ce3319303c2ee827628cfcf7",
+   "round": "O222-audit-verify-2026-12-25"
+  },
+  "data/79_audit_verify_20261225.json": {
+   "sha256": "1e42cd1687b26b0cadf159b581efdfcef0d09d360306fe095eb593e05569a9d4",
+   "round": "O222-audit-verify-2026-12-25"
+  },
+  "README.md": {
+   "sha256": "3609bce42adb91bf5d294eb8643e46faf25e186ba4504c320ff9aa0a1cf08266",
+   "round": "O222-fourpiece-sync-2026-12-25"
+  },
+  "problem_start.md": {
+   "sha256": "b31f18a94919e277ebbccaa0776b0d5ee7864205b808ab6b61cc470f4fac39e1",
+   "round": "O222-fourpiece-sync-2026-12-25"
+  },
+  "docs/47_r30_q5c_closed_form_contract.md": {
+   "sha256": "68b1fe1f98e38f42f3c10e7edffc149d204f842ec5be878f8f025a9da054dbb2",
+   "round": "O222-R30-2026-12-28",
+   "sha256_note": "hash frozen after writing"
+  },
+  "docs/48_r30_q5c_closed_form_results.md": {
+   "sha256": "2f864fbd647d2b555bc6e38fab6bfde6b44b95597be2fa34d9ed1797f1458379",
+   "round": "O222-R30-2026-12-28",
+   "sha256_note": "hash frozen after writing"
+  },
+  "scripts/80_r30_q5c_closed_form.py": {
+   "sha256": "dda344f4d8ae0849687b5f2ed41beb68530ab883c6f511836ede9af7e942fb12",
+   "round": "O222-R30-2026-12-28",
+   "sha256_note": "hash frozen after writing"
+  },
+  "data/80_r30_q5c_closed_form.json": {
+   "sha256": "83fa08948119ed46f505cbad48af4ef6cf2890bfac3857381fef9c67248d7f61",
+   "round": "O222-R30-2026-12-28",
+   "sha256_note": "hash frozen after writing"
+  },
+  "logs/80_r30_q5c_closed_form.out": {
+   "sha256": "d96ae0ba9b2d83d5667ddae04a449ac3c3b7a3037ec5a21449975b296c859db3",
+   "round": "O222-R30-2026-12-28",
+   "sha256_note": "hash frozen after writing"
+  },
+  "docs/49_r31_residual_ledger.md": {
+   "sha256": "388b018529cd8468541d673beec9c1ed89fe74979ce93cf3b3575f51151c188d",
+   "round": "O222-R31-2026-12-28"
+  },
+  "docs/50_r32_g2c_bound_contract.md": {
+   "sha256": "b98796c8d0607a35b76473a604bcdf6093c4fef49ce14bfb27ad9272a06e8461",
+   "round": "O222-R32-2026-12-28"
+  },
+  "docs/51_r32_g2c_bound_results.md": {
+   "sha256": "011d3388c164a47b36a56c1f42d153bb13fef589147fea4d2b0e6a016b7c70ec",
+   "round": "O222-R32-2026-12-28"
+  },
+  "scripts/81_r32_g2c_bound.py": {
+   "sha256": "d0f45cec70048d47b799e1418e967cdbd6a6750d0dae13283700ee01a34ec37e",
+   "round": "O222-R32-2026-12-28"
+  },
+  "data/81_r32_g2c_bound.json": {
+   "sha256": "0e560255f6d187b857c10a1b222a6000b4d7731b9729aa466b50205fef479aa4",
+   "round": "O222-R32-2026-12-28"
+  },
+  "logs/81_r32_g2c_bound.out": {
+   "sha256": "c93b7242bb030dfba1497bef818c3e9b0d2400e3708544745c0f6b3751f31115",
+   "round": "O222-R32-2026-12-28"
+  },
+  "docs/52_r33_reconciliation.md": {
+   "sha256": "a9b07d8377a73426361714a1963e2c3f07bfc653ccb18e7d353d74adbe36bcbb",
+   "round": "O222-R33-2026-12-28"
+  },
+  "docs/53_r34_d6_closure.md": {
+   "sha256": "d1bd59df55c04cbe02c482beeed125b8a9dea2b6eb88e32f6fb4fe886fd161cd",
+   "round": "O222-R34-2026-12-28"
+  },
+  "docs/54_script_doc_index.md": {
+   "sha256": "3e53e409255675d80508a750aea125e64a9409fa54984495228898bfb3482f0d",
+   "round": "O222-R58-2026-12-28"
+  },
+  "scripts/82_r35_random_order_kinetics.py": {
+   "sha256": "a47ee96bf9396e59ade59bba6a4769444b9c30e04263ed406e442ef4448b4905",
+   "round": "O222-R35-2026-12-28"
+  },
+  "data/82_r35_random_order_kinetics.json": {
+   "sha256": "3b2010c0c1920fc09d5d374c1a0eff8dd7f721cf95ee2cc938600aca1824de34",
+   "round": "O222-R35-2026-12-28"
+  },
+  "logs/82_r35_random_order_kinetics.out": {
+   "sha256": "e29395246eebd1692ef7d3e25c59a070489550666c8a3e56ea5131b508c4782f",
+   "round": "O222-R35-2026-12-28"
+  },
+  "docs/55_r35_k6_random_order_test.md": {
+   "sha256": "a5b1f938a89e8a37df3d3952c63bd8aa7ab55565ee758ae9624208d98e71b650",
+   "round": "O222-R35-2026-12-28"
+  },
+  "scripts/83_r36_random_order_3000.py": {
+   "sha256": "f494ede78cff63e487b62a317e3821d6637578624b679f3e9807b77482a7a3d6",
+   "round": "O222-R36-2026-12-28"
+  },
+  "data/83_r36_random_order_3000.json": {
+   "sha256": "227d94e8d67f5b897081befd663b9db38155078d9c0581d8d84537c1a27c2f53",
+   "round": "O222-R36-2026-12-28"
+  },
+  "logs/83_r36_random_order_3000.out": {
+   "sha256": "a4321c34ddecbe35c6a72dd3d30b6bfb59bd4b76af69cbffb9527b969b21bdd4",
+   "round": "O222-R36-2026-12-28"
+  },
+  "docs/56_r36_k6_lower_bound_probe.md": {
+   "sha256": "e259f10ab00117da824375d65aebe1747a6057652ec443417e5a152d4fcff864",
+   "round": "O222-R36-2026-12-28"
+  },
+  "scripts/84_r37_c42_proof.py": {
+   "sha256": "c7338c39a43fe1df50ec3377cb0eaa5b6976f906f61ad6f6b30d42e76fe21e16",
+   "round": "O222-R37-2026-12-28"
+  },
+  "data/84_r37_c42_proof.json": {
+   "sha256": "180d3960dd7b7a606f709ff080fc075575923f3d7a9c51ebdbb93b63e1e59165",
+   "round": "O222-R37-2026-12-28"
+  },
+  "logs/84_r37_c42_proof.out": {
+   "sha256": "ae3a3fa2e6e42dc0e15d20d8be7e56166f0dc2a8b6055f87f65be8770a7af156",
+   "round": "O222-R37-2026-12-28"
+  },
+  "docs/57_r37_c42_proof.md": {
+   "sha256": "8edbce34e2c86d71617f9f65c820c76770c82b521866e1100edba000f8a3925d",
+   "round": "O222-R37-2026-12-28"
+  },
+  "scripts/85_r38_vsign_gram_test.py": {
+   "sha256": "4c6a80f92f9fd7746346a8ab42fe200b0fe4d412c5d10bd464f13b130cc4e11e",
+   "round": "O222-R38-2026-12-28"
+  },
+  "data/85_r38_vsign_gram_test.json": {
+   "sha256": "3590397602ffdaf4daa49a24dbf0ea40906299eedb8713fe2ae14ac14c877553",
+   "round": "O222-R38-2026-12-28"
+  },
+  "logs/85_r38_vsign_gram_test.out": {
+   "sha256": "3982c8aad961c699b0f726da61ddc22af3d45a78e0fc96aa3e1214044a62151a",
+   "round": "O222-R38-2026-12-28"
+  },
+  "docs/58_r38_vsign_gram_test.md": {
+   "sha256": "954c63ff91b00f8f24e3eebde68c5d446549c62ffa2f3572b4e219421ff1543d",
+   "round": "O222-R38-2026-12-28"
+  },
+  "scripts/86_r39_vside_candidates.py": {
+   "sha256": "e7f602b58ef4b940c5c6df089dddbc95fcc4dd6c4b11fc209919a8027784fe5c",
+   "round": "O222-R39-2026-12-28"
+  },
+  "data/86_r39_vside_candidates.json": {
+   "sha256": "3d1720e5b105eeaaf4c1721384b0d49100efa2ff794e5126ffc7ca4dacc75ce8",
+   "round": "O222-R39-2026-12-28"
+  },
+  "logs/86_r39_vside_candidates.out": {
+   "sha256": "20a8eb11c93bd01221ab186f0a48bf4b4da027e9e07b129880b4683796f81f9e",
+   "round": "O222-R39-2026-12-28"
+  },
+  "docs/59_r39_vside_candidates.md": {
+   "sha256": "5dff467ccfebba1c943be39d0466551ddc03a5fe37c006f0dba6761f873d65ac",
+   "round": "O222-R39-2026-12-28"
+  },
+  "scripts/87_r40_twist_localisation.py": {
+   "sha256": "b5ea707dd875a6e81b021cc0ed3902f74beb97ba5151cd8da83ac54edfb4ad4c",
+   "round": "O222-R40-2026-12-28"
+  },
+  "data/87_r40_twist_localisation.json": {
+   "sha256": "429a91564ef4331839834520e2986691b85648ac299c62d19be95e66e4d5e033",
+   "round": "O222-R40-2026-12-28"
+  },
+  "logs/87_r40_twist_localisation.out": {
+   "sha256": "064483f935fffe059a17a21826d998376ade6ee7f883fee0017a0ad7cf5c106f",
+   "round": "O222-R40-2026-12-28"
+  },
+  "docs/60_r40_twist_localisation.md": {
+   "sha256": "6de36a8dac37d43047832b2ae840a00df63337eaeb5ae6cfd616aced56979140",
+   "round": "O222-R40-2026-12-28"
+  },
+  "scripts/88_r41_edge_block_isomorphism.py": {
+   "sha256": "1e8b9cc3df98d9a2bea5814cf60acb3e50e0cb2e20065ea2935d6614959d2944",
+   "round": "O222-R41-2026-12-28"
+  },
+  "data/88_r41_edge_block_isomorphism.json": {
+   "sha256": "6f8a040347d46b5219d4f23ac0ed2220cf87d7e0c99271ce2d61d56e7e22515f",
+   "round": "O222-R41-2026-12-28"
+  },
+  "logs/88_r41_edge_block_isomorphism.out": {
+   "sha256": "0c8339d54cdaf311ce613f499208303a720d0281ab4cd0e7e9bcfe59f026b6e3",
+   "round": "O222-R41-2026-12-28"
+  },
+  "docs/61_r41_edge_block_isomorphism.md": {
+   "sha256": "e1dd3e5b54728690f869c84b8f922f182df4f3560b070ef897c4db776df24fc5",
+   "round": "O222-R41-2026-12-28"
+  },
+  "scripts/89_r42_dual_edge.py": {
+   "sha256": "49c9d4ec415b1d13455851892b17d750133075be676d108aea169fbf90050072",
+   "round": "O222-R42-2026-12-28"
+  },
+  "data/89_r42_dual_edge.json": {
+   "sha256": "c79ebc30bbd61c8734a99dac5abb7c8bd7fe52c164364f1ed6d52612ae30369f",
+   "round": "O222-R42-2026-12-28"
+  },
+  "logs/89_r42_dual_edge.out": {
+   "sha256": "0976509cfbb49ab15743af45cc9dafceefb2ee35d10c907fe243f0d4979af21e",
+   "round": "O222-R42-2026-12-28"
+  },
+  "docs/62_r42_dual_edge_candidate.md": {
+   "sha256": "236ed87fcfe508c0e68cdf0cbfe24a26641a3d0d277329e3b5ef6cc3a22dc96b",
+   "round": "O222-R42-2026-12-28"
+  },
+  "scripts/90_r43_zero_vs_strict.py": {
+   "sha256": "2ca06f85173f46a57b2280a9d88d5dabf33083a67e78892d5586b0bbc4b9c9cb",
+   "round": "O222-R43-2026-12-28"
+  },
+  "data/90_r43_zero_vs_strict.json": {
+   "sha256": "eb1c010553f9931a1a9ada6441f3d483f0cea67cec41d2a8a368da1ca80838c1",
+   "round": "O222-R43-2026-12-28"
+  },
+  "logs/90_r43_zero_vs_strict.out": {
+   "sha256": "6a86e681645f577fd6c66e64d454fd1c9dc7a2aefd22baa18c1931c65a4ee6de",
+   "round": "O222-R43-2026-12-28"
+  },
+  "docs/63_r43_zero_vs_strict.md": {
+   "sha256": "98b6d18e49ad36f070c02c5c145ef28f90bf76aaa82248a7daaeedb0340a75ac",
+   "round": "O222-R43-2026-12-28"
+  },
+  "scripts/91_r44_dual_decomposition.py": {
+   "sha256": "7379162c96893325b314d08d595055db41b7c635d2f0848db746fc23fa09ce55",
+   "round": "O222-R44-2026-12-28"
+  },
+  "data/91_r44_dual_decomposition.json": {
+   "sha256": "8b51855248490213da13662db5898afdd92cd20ff06aa891719d8eb7f9fc5f23",
+   "round": "O222-R44-2026-12-28"
+  },
+  "logs/91_r44_dual_decomposition.out": {
+   "sha256": "34babe20edaa1b3be382400cf55d2f63a728ee19106c22db109bc1c3de9dc4f2",
+   "round": "O222-R44-2026-12-28"
+  },
+  "docs/64_r44_dual_decomposition.md": {
+   "sha256": "ca28baeac9e3d28071a1cea64b02afa872b2ab6e30a090abebf36c6a6bfe1105",
+   "round": "O222-R44-2026-12-28"
+  },
+  "docs/65_r45_n2_closeout.md": {
+   "sha256": "513b4bc4aeb011d7646819cac8a29835cbe7addcb8a94ba7ee87aed2b3f220db",
+   "round": "O222-R45-2026-12-28"
+  },
+  "docs/66_r46_k6_closeout.md": {
+   "sha256": "a1a21b985ddbd79a107aef0ef66b45949ba7e742ce2088e3117744cda034e83c",
+   "round": "O222-R46-2026-12-28"
+  },
+  "scripts/92_r47_counterfactual_control.py": {
+   "sha256": "c8fd304074457b854ca814b2bd0bd52ca4c7f16547e4d3379de3ea9fd04f54d2",
+   "round": "O222-R47-2026-12-28"
+  },
+  "data/92_r47_counterfactual_control.json": {
+   "sha256": "bbed6017772459cf7469611372bff7fbacacd3861963c5476020cf50d881ca24",
+   "round": "O222-R47-2026-12-28"
+  },
+  "logs/92_r47_counterfactual_control.out": {
+   "sha256": "a8d30ad3280e19066bea5d6e36f9c7eca9766e40246162a19a8ad99c7f1b323a",
+   "round": "O222-R47-2026-12-28"
+  },
+  "docs/67_r47_b1_counterfactual.md": {
+   "sha256": "99de40138b96c27b6477bc84300116e07e32ff4395189b02b92a2c4c3327b3ed",
+   "round": "O222-R47-2026-12-28"
+  },
+  "docs/68_r48_g2c_closeout.md": {
+   "sha256": "28cd9f2560f9c6d492e17e29bf80ee504bbecf31b129f9ec84f10ab448f394e8",
+   "round": "O222-R48-2026-12-28"
+  },
+  "docs/69_r49_o224_reconciliation.md": {
+   "sha256": "6716398b4669bbc8715478c760e35b846a8396308c110d6211264277356d8eb1",
+   "round": "O222-R49-2026-12-28"
+  },
+  "docs/70_r50_q123_closeout.md": {
+   "sha256": "7f9e512e4a5f85321ec566c4a7ae7cdc1e3f651a62fa4a26f7efe3f733d27a47",
+   "round": "O222-R50-2026-12-28"
+  },
+  "docs/71_r51_remaining_status.md": {
+   "sha256": "708355319efc7e56f55a073771b92b70cb4d2418a606d1b820c1c9fbe850601b",
+   "round": "O222-R51-2026-12-28"
+  },
+  "docs/72_r52_session_summary.md": {
+   "sha256": "499e4027f484be23c25ef7cc46e17168b7e002398fddfa508b0a8b1ef84e7792",
+   "round": "O222-R52-2026-12-28"
+  },
+  "docs/73_r53_receipt_gap_and_o224.md": {
+   "sha256": "60ea4e83f2b70bdb4ce5bee2c8236c1ab6cdc58f298021579c2a7e81902dd970",
+   "round": "O222-R53-2026-12-28"
+  },
+  "docs/74_r54_phys1_adjudication.md": {
+   "sha256": "e756f87942685b2921233f85ef48e30e35d1a8fb1fe4182c3850bdaaef8f5632",
+   "round": "O222-R54-2026-12-28"
+  },
+  "docs/75_r55_b5_closeout.md": {
+   "sha256": "2d77a36fa66cf213f22328a7ab843a9816e3ced12db482a97325c4ff35a17a77",
+   "round": "O222-R55-2026-12-28"
+  },
+  "docs/76_r56_handoff_check.md": {
+   "sha256": "50adaa242565d6e362cfbaf0c871840c9e57791fd03133f83c76e7f488ff560e",
+   "round": "O222-R56-2026-12-28"
+  },
+  "docs/77_r57_o227_receipt_b4_closeout.md": {
+   "sha256": "a191f883d081315eb0e74596a69b4222f5982869fa3b828ecf67a8fa996ab7c0",
+   "round": "O222-R57-2026-12-28"
+  },
+  "docs/78_r58_final_audit.md": {
+   "sha256": "e82b88fcc20e59103d9c52e6a70c5f8091144a611f344aac8cade24159c551b1",
+   "round": "O222-R58-2026-12-28"
+  },
+  "scripts/93_final_audit_20261228.py": {
+   "sha256": "bd24d05c7697329defe017bc53fca4d409f76cdf08bff67dcfbadbda4908557b",
+   "round": "O222-R58-2026-12-28"
+  },
+  "logs/93_final_audit_20261228.out": {
+   "sha256": "a2b6855214bbe0ce7838d1fa246efd3484aa20a98d3dcfcc93b4e8192a061ca9",
+   "round": "O222-R58-2026-12-28"
+  },
+  "data/93_final_audit_20261228.json": {
+   "sha256": "0d57b2db050befc77a677bbb0fbf8ff97a5c19e823f44b2acd50a9e4264d16ca",
+   "round": "O222-R58-2026-12-28"
   }
  }
 }

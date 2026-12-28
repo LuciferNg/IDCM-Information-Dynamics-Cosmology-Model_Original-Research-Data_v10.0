@@ -1,0 +1,66 @@
+{
+ "claims": [
+  {
+   "tag": "V0",
+   "name": "MANIFEST integrity (430 artifacts)",
+   "ok": true,
+   "detail": "drift=0 missing=0"
+  },
+  {
+   "tag": "V1",
+   "name": "numbering docs 01..78 / scripts 01..93 contiguous (one 67b)",
+   "ok": true,
+   "detail": "docs=78 scripts=94"
+  },
+  {
+   "tag": "V2",
+   "name": "coverage: every disk file in MANIFEST",
+   "ok": true,
+   "detail": "on_disk=429 uncovered=[]"
+  },
+  {
+   "tag": "V3",
+   "name": "R30..R57 round docs present (docs 47..78)",
+   "ok": true,
+   "detail": "missing=none"
+  },
+  {
+   "tag": "V4",
+   "name": "R30..R57 headline numbers data->docs",
+   "ok": true,
+   "detail": "checks=22/22 missing_tokens=none"
+  },
+  {
+   "tag": "V5",
+   "name": "register pending addressed to O222 == 0",
+   "ok": true,
+   "detail": "pending=0"
+  },
+  {
+   "tag": "V6",
+   "name": "every incoming handoff addressed to O222 is answered/receipt-class",
+   "ok": true,
+   "detail": "incoming=29 unans=0 []"
+  },
+  {
+   "tag": "V7",
+   "name": "script<->doc index covers all 94 scripts",
+   "ok": true,
+   "detail": "uncovered=[]"
+  },
+  {
+   "tag": "V8",
+   "name": "all O222 pids verdict in {closed, negative}",
+   "ok": true,
+   "detail": "n=56 bad=[]"
+  },
+  {
+   "tag": "V9",
+   "name": "four-piece: SESSION_START records Session 48+",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "n_pass": 10,
+ "n_total": 10
+}

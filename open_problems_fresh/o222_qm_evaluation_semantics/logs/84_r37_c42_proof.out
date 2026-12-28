@@ -1,0 +1,12 @@
+[PASS] T1 max m with a permitted read = 43 (=(B-E)/P = 43.5 floored) -- 87/2
+[PASS] T2 after that read m reaches 44 and the next read is refused -- 
+[PASS] T3 each pair has <= 3 read calls => aborting pair hides <= 2 uncounted misses -- rd(a), rd(b), rd(b)
+[PASS] T4 therefore counted reads >= 44 - 2 = 42 for EVERY order (C-42 proved) -- 44-2=42
+[PASS] E1 observed random-order reads in {42,43,44}, none < 42 -- [42, 43, 44]
+[PASS] E2 R35 dist also confined to {42,43,44} -- {'42': 188, '43': 29, '44': 83}
+[PASS] E3 42 attained (block), so bound is sharp -- {'lex': 43, 'diag': 44, 'antidiag': 44, 'block': 42, 'stride': 44}
+------------------------------------------------------------------------------------------
+R37 C-42 proof: 7/7 PASS
+[PASS] T5 run_pair has exactly 3 read calls -> aborting pair hides <= 2 misses -- ncalls=3
+[PASS] T6 full pass 88 misses > 44 => every order terminates mid-pass -- READS_PER_PASS=88
+FINAL: 9/9 PASS

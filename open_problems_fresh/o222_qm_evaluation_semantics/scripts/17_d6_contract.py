@@ -28,6 +28,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, 'data')
 REPO = os.path.abspath(os.path.join(ROOT, '..', '..'))
+REG_CANDS = [os.path.join(REPO, 'problem_register'), os.path.join(os.path.dirname(REPO), 'problem_register')]  # 2026-12-25 path repair: shared register moved to IDCM-Original/problem_register
+REGDIR = next((p for p in REG_CANDS if os.path.isdir(p)), REG_CANDS[0])
 CLAIMS = []
 BANNED_MODS = {'numpy', 'scipy', 'math', 'random', 'cmath', 'statistics'}
 BANNED_NAMES = {'cos', 'sin', 'tan', 'acos', 'asin', 'atan', 'atan2', 'pi', 'sqrt', 'exp', 'log',
@@ -108,7 +110,7 @@ def main():
     claim('C7', 'frozen read operator is a pure function of (state, setting) with locality scope read(G, ctx)',
           'def read(G, ctx)' in s9 and 'KERNEL_TAB[G][ctx]' in s9, 'read(G, ctx) present')
 
-    reg = io.open(os.path.join(REPO, 'problem_register', 'register.jsonl'), encoding='utf-8').read()
+    reg = io.open(os.path.join(REGDIR, 'register.jsonl'), encoding='utf-8').read()
     claim('C8', 'register: O222/D6 registered before any number (pre-number discipline)',
           '"O222/D6"' in reg, 'found=%s' % ('"O222/D6"' in reg))
 

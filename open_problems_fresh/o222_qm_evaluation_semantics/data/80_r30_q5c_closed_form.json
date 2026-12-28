@@ -1,0 +1,39 @@
+{
+ "claims": [
+  {
+   "tag": "V1",
+   "name": "mpmath 70d: 53/2 - sin(3pi/8)/sin(pi/88) == 123/2 - sum gamma(28..44)",
+   "ok": true,
+   "detail": "diff = 0.0"
+  },
+  {
+   "tag": "V2a",
+   "name": "agrees with stored E_bottleneck (data/34) to 1e-18",
+   "ok": true,
+   "detail": "diff = 1.8181e-20"
+  },
+  {
+   "tag": "V2",
+   "name": "exact Z[zeta_176]: (G+1)(eta+eta^87) + (eta^33+eta^55) == 0 mod Phi_176 (rem is zero)",
+   "ok": true,
+   "detail": "deg Phi=80 ; deg lhs=207"
+  },
+  {
+   "tag": "V3",
+   "name": "8/13 deviation == |673/26 - sin(3pi/8)/sin(pi/88)| == 7.848e-5",
+   "ok": true,
+   "detail": "dev = 7.8478758e-5"
+  },
+  {
+   "tag": "V4",
+   "name": "equivalent form 53/2 - sqrt(2+sqrt2)/(2 sin(pi/88))",
+   "ok": true,
+   "detail": "diff=0.0"
+  }
+ ],
+ "n_pass": 5,
+ "n_total": 5,
+ "E_bottleneck_closed": "0.61546309414220175201818061312189473541025571246155",
+ "sum_gamma_28_44": "60.884536905857798247981819386878105264589744287538",
+ "dev_8_13": "0.000078478757586367402796"
+}

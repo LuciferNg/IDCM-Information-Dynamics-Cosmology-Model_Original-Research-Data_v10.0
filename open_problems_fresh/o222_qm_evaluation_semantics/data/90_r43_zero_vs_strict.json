@@ -1,0 +1,20 @@
+{
+ "zeros": 600,
+ "mismatch_total": 790,
+ "strict_flips": 190,
+ "nonzero_pairs": 3244,
+ "agree_on_nonzero": 3054,
+ "rate_nonzero": 0.9414303329223181,
+ "zero_by_type": {
+  "vertex|edge": 120,
+  "face|edge": 120,
+  "edge|vertex": 120,
+  "edge|face": 120,
+  "edge|edge": 120
+ },
+ "strict_by_type": {
+  "face|edge": 40,
+  "edge|face": 40,
+  "edge|edge": 110
+ }
+}

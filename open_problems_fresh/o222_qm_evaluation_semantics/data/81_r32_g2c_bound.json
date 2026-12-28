@@ -1,0 +1,33 @@
+{
+ "claims": [
+  {
+   "tag": "W0",
+   "name": "S = sqrt(2) sin(45pi/176)/sin(pi/176)",
+   "ok": true,
+   "detail": "S = 57.0165898558709402353523 ; diff = 4.978e-60"
+  },
+  {
+   "tag": "W1",
+   "name": "endpoints: n_max(c_44)=29 and n_max(c_1)=790 (formula == direct)",
+   "ok": true,
+   "detail": "c_44->29  c_1->790"
+  },
+  {
+   "tag": "W2",
+   "name": "uniform n_max(123/88) = 44 = N_d (matches B5)",
+   "ok": true,
+   "detail": "uni=44"
+  },
+  {
+   "tag": "W3",
+   "name": "closed sum integers: floor(87S/(88 w_44)) = 28 ; floor(87S/(88 w_1)) = 789",
+   "ok": true,
+   "detail": "28 / 789"
+  }
+ ],
+ "n_pass": 4,
+ "n_total": 4,
+ "S": "57.01658985587094023535230465207642144142",
+ "n_max_1": 790,
+ "n_max_44": 29
+}

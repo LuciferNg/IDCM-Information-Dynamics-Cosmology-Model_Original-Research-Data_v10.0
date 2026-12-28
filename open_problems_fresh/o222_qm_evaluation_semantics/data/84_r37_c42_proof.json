@@ -1,0 +1,62 @@
+{
+ "claims": [
+  {
+   "tag": "T1",
+   "name": "max m with a permitted read = 43 (=(B-E)/P = 43.5 floored)",
+   "ok": true,
+   "detail": "87/2"
+  },
+  {
+   "tag": "T2",
+   "name": "after that read m reaches 44 and the next read is refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "tag": "T3",
+   "name": "each pair has <= 3 read calls => aborting pair hides <= 2 uncounted misses",
+   "ok": true,
+   "detail": "rd(a), rd(b), rd(b)"
+  },
+  {
+   "tag": "T4",
+   "name": "therefore counted reads >= 44 - 2 = 42 for EVERY order (C-42 proved)",
+   "ok": true,
+   "detail": "44-2=42"
+  },
+  {
+   "tag": "E1",
+   "name": "observed random-order reads in {42,43,44}, none < 42",
+   "ok": true,
+   "detail": "[42, 43, 44]"
+  },
+  {
+   "tag": "E2",
+   "name": "R35 dist also confined to {42,43,44}",
+   "ok": true,
+   "detail": "{'42': 188, '43': 29, '44': 83}"
+  },
+  {
+   "tag": "E3",
+   "name": "42 attained (block), so bound is sharp",
+   "ok": true,
+   "detail": "{'lex': 43, 'diag': 44, 'antidiag': 44, 'block': 42, 'stride': 44}"
+  },
+  {
+   "tag": "T5",
+   "name": "run_pair has exactly 3 read calls -> aborting pair hides <= 2 misses",
+   "ok": true,
+   "detail": "ncalls=3"
+  },
+  {
+   "tag": "T6",
+   "name": "full pass 88 misses > 44 => every order terminates mid-pass",
+   "ok": true,
+   "detail": "READS_PER_PASS=88"
+  }
+ ],
+ "n_pass": 9,
+ "n_total": 9,
+ "bound": 42,
+ "lim": "87/2"
+}

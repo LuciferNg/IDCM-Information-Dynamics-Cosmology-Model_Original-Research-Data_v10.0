@@ -1,0 +1,5 @@
+[PASS] C1 calibration: five frozen orders reproduce [43,44,44,42,44] -- {'lex': 43, 'diag': 44, 'antidiag': 44, 'block': 42, 'stride': 44}
+[PASS] R1 random orders: none reaches < 42 (min stays 42) -- n=300 ; dist=[(42, 188), (43, 29), (44, 83)]
+[PASS] R2 random orders achieving 42 are common => 42 is NOT unique to block -- at42=188/300 = 62.7%
+------------------------------------------------------------------------------------------
+R35 K6 random-order null: 3/3 PASS

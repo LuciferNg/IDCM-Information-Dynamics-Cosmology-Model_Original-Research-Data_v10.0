@@ -28,6 +28,8 @@ from itertools import product
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 REPO = os.path.dirname(os.path.dirname(ROOT))
+REG_CANDS = [os.path.join(REPO, 'problem_register'), os.path.join(os.path.dirname(REPO), 'problem_register')]  # 2026-12-25 path repair: shared register moved to IDCM-Original/problem_register
+REGDIR = next((p for p in REG_CANDS if os.path.isdir(p)), REG_CANDS[0])
 DATA = os.path.join(ROOT, 'data')
 FROZEN = os.path.join(DATA, 'frozen')
 LOGS = os.path.join(ROOT, 'logs')
@@ -166,8 +168,8 @@ corpus_files = []
 for root_, _d, fs in os.walk(ROOT):
     for f in fs:
         corpus_files.append(os.path.join(root_, f))
-corpus_files += [os.path.join(REPO, 'problem_register', 'register.jsonl'),
-                 os.path.join(REPO, 'problem_register', 'README.md'),
+corpus_files += [os.path.join(REGDIR, 'register.jsonl'),
+                 os.path.join(REGDIR, 'README.md'),
                  os.path.join(REPO, 'open_problems_fresh', 'README.md')]
 blob = ''.join(read(p) for p in corpus_files)
 NUM = re.compile(r'\d[\d,]*\.?\d*')
