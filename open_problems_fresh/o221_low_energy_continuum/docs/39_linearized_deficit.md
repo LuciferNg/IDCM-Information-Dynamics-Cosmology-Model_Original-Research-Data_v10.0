@@ -32,3 +32,4 @@ R31-N0 稱 raw 扇區響應 interaction/二階主導。R32 目標：① 檢驗 f
 - 另：cube 精確零＝「零響應家族」本身係結構事實——殘餘⑤ 嘅「deficit 階梯」最底層唔係 0 而係 **底層消失**（響應身份 vanish）。
 
 **支援**：`scripts/42_linearized_deficit.py`（9 ck：4 PASS + 5 記錄 FAIL）、docs/37（R31 + 附註更正）、docs/38（fold 盲測 + O246 handoff 未接納）、docs/20（判準）。
+**附註（2026-12-28，R32b docs/40）**：vert FD deficit −0.0511 對窗口敏感（六窗 σ 0.0110；log-LS 0.1426），『差 0.05 門檻 2%』不宜過讀；判詞（未閉合）不變。

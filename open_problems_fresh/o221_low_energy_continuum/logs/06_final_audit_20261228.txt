@@ -1,0 +1,262 @@
+==============================================================================
+O221 / scripts/06 - doc crosscheck (read-only)
+==============================================================================
+
+[H] document hygiene
+  [PASS] H1 01_problem_record.md : no U+FFFD corruption count = 0
+  [PASS] H2 01_problem_record.md : fence count even fences = 20
+  [PASS] H3 01_problem_record.md : no broken table rows offending lines = []
+  [PASS] H4 01_problem_record.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 SESSION_START.md : no U+FFFD corruption count = 0
+  [PASS] H2 SESSION_START.md : fence count even fences = 6
+  [PASS] H3 SESSION_START.md : no broken table rows offending lines = []
+  [PASS] H4 SESSION_START.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 final_result.md : no U+FFFD corruption count = 0
+  [PASS] H2 final_result.md : fence count even fences = 0
+  [PASS] H3 final_result.md : no broken table rows offending lines = []
+  [PASS] H4 final_result.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/01_limit_program.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/01_limit_program.md : fence count even fences = 2
+  [PASS] H3 docs/01_limit_program.md : no broken table rows offending lines = []
+  [PASS] H4 docs/01_limit_program.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/02_gr_qm_reduction.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/02_gr_qm_reduction.md : fence count even fences = 0
+  [PASS] H3 docs/02_gr_qm_reduction.md : no broken table rows offending lines = []
+  [PASS] H4 docs/02_gr_qm_reduction.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/03_dimension_source.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/03_dimension_source.md : fence count even fences = 4
+  [PASS] H3 docs/03_dimension_source.md : no broken table rows offending lines = []
+  [PASS] H4 docs/03_dimension_source.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/04_observable_gate.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/04_observable_gate.md : fence count even fences = 4
+  [PASS] H3 docs/04_observable_gate.md : no broken table rows offending lines = []
+  [PASS] H4 docs/04_observable_gate.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/05_closeout_audit.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/05_closeout_audit.md : fence count even fences = 0
+  [PASS] H3 docs/05_closeout_audit.md : no broken table rows offending lines = []
+  [PASS] H4 docs/05_closeout_audit.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/06_u3_three_directions.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/06_u3_three_directions.md : fence count even fences = 0
+  [PASS] H3 docs/06_u3_three_directions.md : no broken table rows offending lines = []
+  [PASS] H4 docs/06_u3_three_directions.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/07_u5_exchange.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/07_u5_exchange.md : fence count even fences = 0
+  [PASS] H3 docs/07_u5_exchange.md : no broken table rows offending lines = []
+  [PASS] H4 docs/07_u5_exchange.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/08_u3_nonlocal_obstruction.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/08_u3_nonlocal_obstruction.md : fence count even fences = 0
+  [PASS] H3 docs/08_u3_nonlocal_obstruction.md : no broken table rows offending lines = []
+  [PASS] H4 docs/08_u3_nonlocal_obstruction.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/09_three_routes.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/09_three_routes.md : fence count even fences = 0
+  [PASS] H3 docs/09_three_routes.md : no broken table rows offending lines = []
+  [PASS] H4 docs/09_three_routes.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/10_regge_route.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/10_regge_route.md : fence count even fences = 0
+  [PASS] H3 docs/10_regge_route.md : no broken table rows offending lines = []
+  [PASS] H4 docs/10_regge_route.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/11_route1_regge_from_t.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/11_route1_regge_from_t.md : fence count even fences = 2
+  [PASS] H3 docs/11_route1_regge_from_t.md : no broken table rows offending lines = []
+  [PASS] H4 docs/11_route1_regge_from_t.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/12_route2_regge_4d.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/12_route2_regge_4d.md : fence count even fences = 2
+  [PASS] H3 docs/12_route2_regge_4d.md : no broken table rows offending lines = []
+  [PASS] H4 docs/12_route2_regge_4d.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/13_mu_vs_graviton_dof.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/13_mu_vs_graviton_dof.md : fence count even fences = 0
+  [PASS] H3 docs/13_mu_vs_graviton_dof.md : no broken table rows offending lines = []
+  [PASS] H4 docs/13_mu_vs_graviton_dof.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/14_gap1_momentum_dof.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/14_gap1_momentum_dof.md : fence count even fences = 0
+  [PASS] H3 docs/14_gap1_momentum_dof.md : no broken table rows offending lines = []
+  [PASS] H4 docs/14_gap1_momentum_dof.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/15_gap2_tt_amplitude.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/15_gap2_tt_amplitude.md : fence count even fences = 4
+  [PASS] H3 docs/15_gap2_tt_amplitude.md : no broken table rows offending lines = []
+  [PASS] H4 docs/15_gap2_tt_amplitude.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/16_gap1_gauge_fixed.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/16_gap1_gauge_fixed.md : fence count even fences = 0
+  [PASS] H3 docs/16_gap1_gauge_fixed.md : no broken table rows offending lines = []
+  [PASS] H4 docs/16_gap1_gauge_fixed.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/17_residual3_tt_drift.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/17_residual3_tt_drift.md : fence count even fences = 0
+  [PASS] H3 docs/17_residual3_tt_drift.md : no broken table rows offending lines = []
+  [PASS] H4 docs/17_residual3_tt_drift.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/18_residual45_closure.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/18_residual45_closure.md : fence count even fences = 0
+  [PASS] H3 docs/18_residual45_closure.md : no broken table rows offending lines = []
+  [PASS] H4 docs/18_residual45_closure.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/19_residual5_premise_and_shape.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/19_residual5_premise_and_shape.md : fence count even fences = 0
+  [PASS] H3 docs/19_residual5_premise_and_shape.md : no broken table rows offending lines = []
+  [PASS] H4 docs/19_residual5_premise_and_shape.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/20_residual5_confirmation.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/20_residual5_confirmation.md : fence count even fences = 0
+  [PASS] H3 docs/20_residual5_confirmation.md : no broken table rows offending lines = []
+  [PASS] H4 docs/20_residual5_confirmation.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/21_boundary_layer_separation.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/21_boundary_layer_separation.md : fence count even fences = 0
+  [PASS] H3 docs/21_boundary_layer_separation.md : no broken table rows offending lines = []
+  [PASS] H4 docs/21_boundary_layer_separation.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/22_lorentz_emergence_subproblem.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/22_lorentz_emergence_subproblem.md : fence count even fences = 0
+  [PASS] H3 docs/22_lorentz_emergence_subproblem.md : no broken table rows offending lines = []
+  [PASS] H4 docs/22_lorentz_emergence_subproblem.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/23_lorentz_breaking_spectrum.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/23_lorentz_breaking_spectrum.md : fence count even fences = 0
+  [PASS] H3 docs/23_lorentz_breaking_spectrum.md : no broken table rows offending lines = []
+  [PASS] H4 docs/23_lorentz_breaking_spectrum.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/24_fsr_to_sr_design.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/24_fsr_to_sr_design.md : fence count even fences = 0
+  [PASS] H3 docs/24_fsr_to_sr_design.md : no broken table rows offending lines = []
+  [PASS] H4 docs/24_fsr_to_sr_design.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/25_lorentz_irrep_convergence_round2.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/25_lorentz_irrep_convergence_round2.md : fence count even fences = 0
+  [PASS] H3 docs/25_lorentz_irrep_convergence_round2.md : no broken table rows offending lines = []
+  [PASS] H4 docs/25_lorentz_irrep_convergence_round2.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/26_fsr2sr_a1_a2_anchor.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/26_fsr2sr_a1_a2_anchor.md : fence count even fences = 0
+  [PASS] H3 docs/26_fsr2sr_a1_a2_anchor.md : no broken table rows offending lines = []
+  [PASS] H4 docs/26_fsr2sr_a1_a2_anchor.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/27_quotient_blind_pre.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/27_quotient_blind_pre.md : fence count even fences = 0
+  [PASS] H3 docs/27_quotient_blind_pre.md : no broken table rows offending lines = []
+  [PASS] H4 docs/27_quotient_blind_pre.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/28_eta_displacement_charge.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/28_eta_displacement_charge.md : fence count even fences = 0
+  [PASS] H3 docs/28_eta_displacement_charge.md : no broken table rows offending lines = []
+  [PASS] H4 docs/28_eta_displacement_charge.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/29_eta_generator_refinement.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/29_eta_generator_refinement.md : fence count even fences = 0
+  [PASS] H3 docs/29_eta_generator_refinement.md : no broken table rows offending lines = []
+  [PASS] H4 docs/29_eta_generator_refinement.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/30_wave_packet_continuum.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/30_wave_packet_continuum.md : fence count even fences = 0
+  [PASS] H3 docs/30_wave_packet_continuum.md : no broken table rows offending lines = []
+  [PASS] H4 docs/30_wave_packet_continuum.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/31_quotient_blind2_pre.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/31_quotient_blind2_pre.md : fence count even fences = 0
+  [PASS] H3 docs/31_quotient_blind2_pre.md : no broken table rows offending lines = []
+  [PASS] H4 docs/31_quotient_blind2_pre.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/32_eta_ladder_continuum.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/32_eta_ladder_continuum.md : fence count even fences = 0
+  [PASS] H3 docs/32_eta_ladder_continuum.md : no broken table rows offending lines = []
+  [PASS] H4 docs/32_eta_ladder_continuum.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/33_poincare_algebra_ladder.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/33_poincare_algebra_ladder.md : fence count even fences = 0
+  [PASS] H3 docs/33_poincare_algebra_ladder.md : no broken table rows offending lines = []
+  [PASS] H4 docs/33_poincare_algebra_ladder.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/34_dual_cell_weights.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/34_dual_cell_weights.md : fence count even fences = 0
+  [PASS] H3 docs/34_dual_cell_weights.md : no broken table rows offending lines = []
+  [PASS] H4 docs/34_dual_cell_weights.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/35_quadrature_ladder.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/35_quadrature_ladder.md : fence count even fences = 0
+  [PASS] H3 docs/35_quadrature_ladder.md : no broken table rows offending lines = []
+  [PASS] H4 docs/35_quadrature_ladder.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/36_diagonal_k_dual.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/36_diagonal_k_dual.md : fence count even fences = 0
+  [PASS] H3 docs/36_diagonal_k_dual.md : no broken table rows offending lines = []
+  [PASS] H4 docs/36_diagonal_k_dual.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/37_mc_null_5sigma.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/37_mc_null_5sigma.md : fence count even fences = 0
+  [PASS] H3 docs/37_mc_null_5sigma.md : no broken table rows offending lines = []
+  [PASS] H4 docs/37_mc_null_5sigma.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/38_fold_language_blind_pre.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/38_fold_language_blind_pre.md : fence count even fences = 0
+  [PASS] H3 docs/38_fold_language_blind_pre.md : no broken table rows offending lines = []
+  [PASS] H4 docs/38_fold_language_blind_pre.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/39_linearized_deficit.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/39_linearized_deficit.md : fence count even fences = 0
+  [PASS] H3 docs/39_linearized_deficit.md : no broken table rows offending lines = []
+  [PASS] H4 docs/39_linearized_deficit.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/40_linear_close_audit.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/40_linear_close_audit.md : fence count even fences = 0
+  [PASS] H3 docs/40_linear_close_audit.md : no broken table rows offending lines = []
+  [PASS] H4 docs/40_linear_close_audit.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/41_linear_window_scaling_pre.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/41_linear_window_scaling_pre.md : fence count even fences = 0
+  [PASS] H3 docs/41_linear_window_scaling_pre.md : no broken table rows offending lines = []
+  [PASS] H4 docs/41_linear_window_scaling_pre.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/42_candidate3_gate.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/42_candidate3_gate.md : fence count even fences = 0
+  [PASS] H3 docs/42_candidate3_gate.md : no broken table rows offending lines = []
+  [PASS] H4 docs/42_candidate3_gate.md : no stray master-status row ('| **O...' at line start) offending lines = []
+  [PASS] H1 docs/43_round35_open_o268_closeout.md : no U+FFFD corruption count = 0
+  [PASS] H2 docs/43_round35_open_o268_closeout.md : fence count even fences = 0
+  [PASS] H3 docs/43_round35_open_o268_closeout.md : no broken table rows offending lines = []
+  [PASS] H4 docs/43_round35_open_o268_closeout.md : no stray master-status row ('| **O...' at line start) offending lines = []
+
+[I] inventory (declared outputs vs actual files)
+     scripts: ['01_limit_program.py', '02_gr_qm_side.py', '03_gr_dimension_source.py', '04_sinc_observable_gate.py', '05_audit_independent.py', '06_doc_crosscheck.py', '07_u3_three_chain.py', '08_u5_exchange.py', '09_u3_nonseparable.py', '10_link_structure.py', '11_three_origin.py', '12_signature.py', '13_regge_calculus.py', '14_regge_from_t.py', '15_regge_4d.py', '16_mu_vs_graviton_dof.py', '17_momentum_dof.py', '18_gap1_summary.py', '19_audit_increment.py', '20_tt_amplitude_diagnosis.py', '21_gauge_fixed_quotient.py', '22_tt_drift_attribution.py', '23_residual45_closure.py', '24_residual5_shape_extended.py', '25_residual5_confirmation.py', '26_boundary_layer_separation.py', '27_lorentz_breaking_spectrum.py', '28_lorentz_irrep_convergence.py', '29_fsr2sr_inertia_anchor.py', '30_quotient_blind.py', '31_eta_displacement_charge.py', '33_eta_generator_refinement.py', '34_wave_packet_continuum.py', '35_quotient_blind2.py', '36_eta_ladder_continuum.py', '37_poincare_algebra_ladder.py', '38_dual_cell_weights.py', '39_quadrature_ladder.py', '40_diagonal_k_dual.py', '41_mc_null_5sigma.py', '42_linearized_deficit.py', '43_linear_close_audit.py', '44_audit_verify.py', '45_linear_window_scaling.py', '46_candidate3_gate.py', '__pycache__']
+     data   : ['01_limit_program.txt', '02_gr_qm_side.txt', '03_gr_dimension_source.txt', '04_sinc_observable_gate.txt', '05_audit_independent.txt', '06_doc_crosscheck.txt', '07_u3_three_chain.txt', '08_u5_exchange.txt', '09_u3_nonseparable.txt', '10_link_structure.txt', '11_three_origin.txt', '12_signature.txt', '13_regge_calculus.txt', '14_regge_from_t.txt', '15_regge_4d.txt', '16_mu_vs_graviton_dof.txt', '17_momentum_dof.txt', '18_gap1_summary.txt', '19_audit_increment.txt', '20_tt_amplitude_diagnosis.txt', '21_gauge_fixed_quotient.txt', '22_tt_drift_attribution.txt', '23_residual45_closure.txt', '24_residual5_shape_extended.txt', '25_residual5_confirmation.txt', '26_boundary_layer_separation.txt', '27_lorentz_breaking_spectrum.txt', '28_lorentz_irrep_convergence.txt', '29_fsr2sr_inertia_anchor.txt', '30_quotient_blind.txt', '31_eta_displacement_charge.txt']
+  [PASS] I1 01_limit_program.py <-> data/01_limit_program.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 02_gr_qm_side.py <-> data/02_gr_qm_side.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 03_gr_dimension_source.py <-> data/03_gr_dimension_source.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 04_sinc_observable_gate.py <-> data/04_sinc_observable_gate.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 05_audit_independent.py <-> data/05_audit_independent.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 06_doc_crosscheck.py <-> data/06_doc_crosscheck.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 07_u3_three_chain.py <-> data/07_u3_three_chain.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 08_u5_exchange.py <-> data/08_u5_exchange.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 09_u3_nonseparable.py <-> data/09_u3_nonseparable.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 10_link_structure.py <-> data/10_link_structure.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 11_three_origin.py <-> data/11_three_origin.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 12_signature.py <-> data/12_signature.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 13_regge_calculus.py <-> data/13_regge_calculus.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 14_regge_from_t.py <-> data/14_regge_from_t.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 15_regge_4d.py <-> data/15_regge_4d.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 16_mu_vs_graviton_dof.py <-> data/16_mu_vs_graviton_dof.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 17_momentum_dof.py <-> data/17_momentum_dof.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 18_gap1_summary.py <-> data/18_gap1_summary.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 19_audit_increment.py <-> data/19_audit_increment.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 20_tt_amplitude_diagnosis.py <-> data/20_tt_amplitude_diagnosis.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 21_gauge_fixed_quotient.py <-> data/21_gauge_fixed_quotient.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 22_tt_drift_attribution.py <-> data/22_tt_drift_attribution.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 23_residual45_closure.py <-> data/23_residual45_closure.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 24_residual5_shape_extended.py <-> data/24_residual5_shape_extended.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 25_residual5_confirmation.py <-> data/25_residual5_confirmation.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 26_boundary_layer_separation.py <-> data/26_boundary_layer_separation.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 27_lorentz_breaking_spectrum.py <-> data/27_lorentz_breaking_spectrum.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 28_lorentz_irrep_convergence.py <-> data/28_lorentz_irrep_convergence.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 29_fsr2sr_inertia_anchor.py <-> data/29_fsr2sr_inertia_anchor.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 30_quotient_blind.py <-> data/30_quotient_blind.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 31_eta_displacement_charge.py <-> data/31_eta_displacement_charge.txt (naming convention or documented stdout-only) present = True
+  [PASS] I1 33_eta_generator_refinement.py <-> data/33_eta_generator_refinement.txt (naming convention or documented stdout-only) present = False
+  [PASS] I1 34_wave_packet_continuum.py <-> data/34_wave_packet_continuum.txt (naming convention or documented stdout-only) present = False
+  [PASS] I1 35_quotient_blind2.py <-> data/35_quotient_blind2.txt (naming convention or documented stdout-only) present = False
+  [PASS] I1 36_eta_ladder_continuum.py <-> data/36_eta_ladder_continuum.txt (naming convention or documented stdout-only) present = False
+  [PASS] I1 37_poincare_algebra_ladder.py <-> data/37_poincare_algebra_ladder.txt (naming convention or documented stdout-only) present = False
+  [PASS] I1 38_dual_cell_weights.py <-> data/38_dual_cell_weights.txt (naming convention or documented stdout-only) present = False
+  [PASS] I1 39_quadrature_ladder.py <-> data/39_quadrature_ladder.txt (naming convention or documented stdout-only) present = False
+  [PASS] I1 40_diagonal_k_dual.py <-> data/40_diagonal_k_dual.txt (naming convention or documented stdout-only) present = False
+  [PASS] I1 41_mc_null_5sigma.py <-> data/41_mc_null_5sigma.txt (naming convention or documented stdout-only) present = False
+  [PASS] I1 42_linearized_deficit.py <-> data/42_linearized_deficit.txt (naming convention or documented stdout-only) present = False
+  [PASS] I1 43_linear_close_audit.py <-> data/43_linear_close_audit.txt (naming convention or documented stdout-only) present = False
+  [PASS] I1 44_audit_verify.py <-> data/44_audit_verify.txt (naming convention or documented stdout-only) present = False
+  [PASS] I1 45_linear_window_scaling.py <-> data/45_linear_window_scaling.txt (naming convention or documented stdout-only) present = False
+  [PASS] I1 46_candidate3_gate.py <-> data/46_candidate3_gate.txt (naming convention or documented stdout-only) present = False
+  [PASS] I3 no orphan data files (every data/*.txt has its script) orphans = []
+  [PASS] I4 no stray backup files in the folder 
+  [PASS] I5 doc inventory complete (all 43 docs present) found = 43
+  [PASS] I6 watermark section present in 01_problem_record.md 
+
+[C] coverage: every headline number appears in the docs
+     checked 214 headline numbers ; missing = ['16 zero', 'generating set', '{12, 16, 20}', 'layer rule']
+  [PASS] C1 headline-number coverage >= 90%% 210/214 present
+  [PASS] C2 doc set mentions 'O221' 
+  [PASS] C2 doc set mentions 'S1' 
+  [PASS] C2 doc set mentions 'L_world' 
+  [PASS] C2 doc set mentions 'x =' 
+  [PASS] C2 doc set mentions 'd_s' 
+
+[S] status-line consistency (live field, three files must agree)
+     01_problem_record.md     : 🟡 **部分閉合**（2026-09-28 首次推導：R1 ✅ / R2 ✅ / 
+     SESSION_START.md         : 🟡 **部分閉合**（live field，2026-09-29 更新）— Ses
+     final_result.md          : 🟡 部分閉合（階段性 close-out 2026-09-29 + **缺口 ① 
+  [PASS] S1 all three status lines carry an emoji state 
+  [PASS] S2 no file claims full closure while others say partial {'01_problem_record.md': '🟡 **部分閉合**（2026-09-28 首次', 'SESSION_START.md': '🟡 **部分閉合**（live field，20', 'final_result.md': '🟡 部分閉合（階段性 close-out 202'}
+
+==============================================================================
+RESULT: 241/241 PASS
+==============================================================================

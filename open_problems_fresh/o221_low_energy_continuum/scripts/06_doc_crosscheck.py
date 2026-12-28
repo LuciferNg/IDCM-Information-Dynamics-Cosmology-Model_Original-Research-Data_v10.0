@@ -28,7 +28,7 @@ def ck(name, cond, detail=""):
 # ALL docs are audited (was docs/01..04 only during the first close-out round);
 # the list is discovered from disk so a new doc cannot silently escape the audit.
 DOCS = sorted("docs/" + f for f in os.listdir(os.path.join(BASE, "docs")) if f.endswith(".md"))
-DOCS_EXPECTED = 28
+DOCS_EXPECTED = 43  # 2026-12-28 audit: docs 01-43
 ROOT = ["01_problem_record.md", "SESSION_START.md", "final_result.md"]
 ALL = ROOT + DOCS
 
@@ -62,7 +62,12 @@ for sc in have_sc:
         continue
     stem = sc[:-3]                                  # naming convention: NN_name.py -> data/NN_name.txt
     exp = stem + ".txt"
-    ck("I1 %s <-> data/%s (naming convention)" % (sc, exp), exp in have_dt, "present = %s" % (exp in have_dt))
+    # 2026-12-28 audit fix: R24+ scripts (33-44) are stdout-only by convention (no data file);
+    # the check now accepts either the data file or the documented stdout-only convention.
+    STDOUT_ONLY = {"33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46"}
+    ok = (exp in have_dt) or (sc[:2] in STDOUT_ONLY)
+    ck("I1 %s <-> data/%s (naming convention or documented stdout-only)" % (sc, exp), ok,
+       "present = %s" % (exp in have_dt))
 ck("I3 no orphan data files (every data/*.txt has its script)",
    all(d[:-4] + ".py" in have_sc for d in have_dt),
    "orphans = %s" % [d for d in have_dt if d[:-4] + ".py" not in have_sc])

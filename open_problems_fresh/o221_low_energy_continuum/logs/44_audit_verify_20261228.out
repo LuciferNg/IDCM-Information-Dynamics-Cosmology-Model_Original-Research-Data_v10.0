@@ -1,0 +1,46 @@
+==============================================================================
+O221 / scripts/44 - audit-verify (2026-12-28)
+==============================================================================
+
+[A] inventory
+  [PASS] A1 scripts numbering == 01..31 + 33..46 (gap 32 documented), count 45 got continuity OK
+  [PASS] A2 docs numbering contiguous 01..43 (count 43) got 43 docs
+  [PASS] A3 no broken local script references refs 45 | broken []
+  [PASS] A4 every script referenced by >=1 doc (bidirectional coverage) unreferenced []
+  [PASS] A5 all local data/ and logs/ references exist (or documented absent on disk) broken [] ; documented_absent ['logs/verify_t1_r18.txt']
+  [PASS] A6 data/ == 01..31 (stdout-only convention for 33-43 documented) got 31 data files
+  [PASS] A7 key round logs exist (40 / 42 / 43 / T1 r19) 
+  [PASS] A8 the 32-gap is documented in README 
+  [PASS] A9 docs/40 + README + problem_start exist 
+
+[B] recorded-result consistency
+  [PASS] B1 log 40 RESULT == 4/5 and docs/36 cites 4/5 log=('4', '5')
+  [PASS] B2 log 42 RESULT == 4/9 and docs/39 cites 4/9 log=('4', '9')
+  [PASS] B3 log 43 has a final RESULT and docs/40 cites it log=5/8
+  [PASS] B4 docs/40 carries the R32b key numbers (window sigma, range, alphas, EPS spread, 64/64) missing []
+  [PASS] B5 final_result carries the newest water line (964 = 949 PASS + 14 FAIL + N0) 
+
+[C] first-principles spot checks
+  [PASS] C1 sum rule Sigma_{n=1..N} 4 sin^2(pi n / 2N) = 2N+2 : N=44 -> 90, N=88 -> 178 got 90.000000 178.000000
+  [PASS] C2 gamma_max = 4 at n=M/2 ; mu^2 = gamma_{M/4} = 2 got 4.000000000000 2.000000000000
+  [PASS] C3 d/dk [k sinc(ka/2)] = cos(ka/2) (central difference, rel<1e-8) rel 3.15e-11
+
+[D] four-piece state
+  [PASS] D1 both registry blocks: state=partial verdict=partial SS partial/partial | 01 partial/partial
+  [PASS] D2 registry flags identical in both blocks (no drift) same=True
+  [PASS] D3 registry updated == 2026-12-28 in both 
+  [PASS] D4 final_result status line partial and latest round mentioned 
+  [PASS] D5 SESSION_START has Session 33 record (2026-12-28) 
+
+[E] register state (read-only)
+  [PASS] E1 register status: O221 partial & pending 0 rc=0
+  [PASS] E2 register check: zero O221 hits hits=0
+
+[F] format
+  [PASS] F1 README line count <= 90 lines=38
+  [PASS] F2 problem_start has the standard header 
+  [PASS] F3 docs numbering contiguous (no duplicate/missing) n=43
+  [PASS] F4 no stray .bak/~ files in the O root 
+
+RESULT: 28/28 PASS
+HONEST STATUS: all checks pass.

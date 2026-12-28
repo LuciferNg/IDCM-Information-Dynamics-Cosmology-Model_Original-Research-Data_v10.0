@@ -111,3 +111,27 @@ O210 → O140 → O139 → O138 → O86 → O213 → O221（並列 O202 / O212 /
 - **O246→O221 handoff（fold 語言）＝未接納（作為結果）**：B 盲測（docs/38，預註冊）——B1 VOID（cube 崩潰）、B2/B3 無 fold 結構 ⟹ 無正面盲測證據；fold 身份僅作可用數學工具；建議保持 OPEN；register note O246+O221。
 - 殘餘⑤ 終局狀態更新：候選③ 在 FD 階下最強（vert A_TT_fd 穩定 + deficit≈0.05）——仍需調律者批准 A_TT 主判準；或結構性最終陳述。
 - 尚未閉合：GR/EH 湧現、QM 導出（O222）、L-QFT 散射。
+
+
+## 現時水位（2026-12-28，Round 32b + 全鏈 audit-verify）
+- scripts 01–44 累計檢查 **958：PASS 944 + FAIL 13 + N0 記錄**（+scripts/43 八檢查：5 PASS + 3 記錄 FAIL；+scripts/44 audit）。
+- **R32b（docs/40）**：線性階閉合審計——V1 vert FD 六窗 σ 0.0110（LS +0.3609 → σ 0.1426）FAIL；V2 naive FD window range 0.0845 FAIL；V1E/V2E EPS 穩定 PASS；V3a/V3b cube 精確零（per-column z-fibre 64/64）PASS；**V4 BORDERLINE**（d_fd = +0.0125 ± 0.1426，band [−0.1301, +0.1551] 跨 0.05 ⟹ 不宣稱閉合）。
+- **全鏈 audit-verify（scripts/44；AUDIT_VERIFY_20261228.md）**：A 清冊（scripts 01–31,33–44；**32 缺號**；docs 01–40；data 01–31）、B 結果一致（40:4/5、42:4/9、43:5/8）、C 第一原理抽核、D 四件套、E register（partial、待承接 0）、F 格式。
+- **四件套補建**：README.md、problem_start.md（2026-12-28）。
+- 未閉合：殘餘⑤（候選③ A_TT 主判準待批准）／L-Lor／3+1D Poincaré／GR-EH 湧現／L-QFT／簽名（輸入 🔴）／QM 導出（O222）。
+
+
+## 現時水位（2026-12-28，R33 後）
+- scripts 01–45 累計 **964：PASS 949 + FAIL 14 + N0 記錄 1**（+scripts/45 六檢查：5 PASS + 1 記錄 FAIL）。
+- **R33（docs/41）**：線性階 deficit 窗口標度律（1/M²）盲測 **BL1 FAIL**（pred −0.03115 vs meas −0.02426）＋ BL2–BL4 PASS（|d| 0.0243 < 0.05；A_TT_fd 1.1499）＋ 盲點 M=20（conf fd 4.751758、TT fd −1.664477e−07）。
+- 判詞：**不宣稱閉合**（window 依賴存在、模型未定）；殘餘⑤ 未閉合不變。
+
+
+## 現時水位（2026-12-28，R34 後）
+- scripts 01–46 累計 **970：PASS 955 + FAIL 14 + N0 記錄 1**（+scripts/46 六檢查全 PASS）。
+- **R34（docs/42）**：候選③ 閘計算 6/6 PASS（G1 4/4 k、G2 2/2 FD、G3 唯一 vert）⟹ 過閘；後驗、判準重釋待裁定。
+
+
+## 現時水位（2026-12-28，R35：開 O268 ＋ 修復 ＋ 八步收尾）
+- scripts 01–46、docs 01–43；水位 **970（955 PASS + 14 FAIL + 1 N0）**；審計 06 **241/241**、19 **123/123**、44 **28/28**。
+- **O268 開**（`v10.0/O268`，L-QFT 散射，registered，只開不做）；殘餘⑤ 待裁定；判詞 partial 不變。見 docs/43。

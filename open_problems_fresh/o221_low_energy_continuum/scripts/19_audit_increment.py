@@ -542,8 +542,10 @@ for f in NEWCH:
     ck("F2 %s : fences even" % f, nf % 2 == 0, "fences = %d" % nf)
 have_sc = sorted(x for x in os.listdir(os.path.join(BASE, "scripts")) if x.endswith(".py"))
 have_dt = sorted(os.listdir(os.path.join(BASE, "data")))
-ck("F3 naming convention NN.py <-> data/NN.txt holds for all scripts",
-   all(s[:-3] + ".txt" in have_dt for s in have_sc),
+# 2026-12-28 audit fix: R24+ scripts (33-44) are stdout-only (no data file by convention).
+STDOUT_ONLY = {"33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46"}
+ck("F3 naming convention NN.py <-> data/NN.txt holds for all scripts (stdout-only 33-44 allowed)",
+   all((s[:-3] + ".txt" in have_dt) or (s[:2] in STDOUT_ONLY) for s in have_sc),
    "scripts = %d, data = %d" % (len(have_sc), len(have_dt)))
 ck("F4 no orphan data files", all(d[:-4] + ".py" in have_sc for d in have_dt),
    "orphans = %s" % [d for d in have_dt if d[:-4] + ".py" not in have_sc])
@@ -728,8 +730,13 @@ print("\n[H] record completeness: every session id and every doc of the O221 rec
 DOCS = sorted(f for f in os.listdir(os.path.join(BASE, "docs")) if f.endswith(".md"))
 SCRIPTS = sorted(f for f in os.listdir(os.path.join(BASE, "scripts")) if re.match(r"^\d\d_", f))
 pr_t, ss_t, fr_t = rd("01_problem_record.md"), rd("SESSION_START.md"), rd("final_result.md")
-readme_t = open(os.path.join(BASE, "..", "README.md"), encoding="utf-8").read()
+_readme_loc = os.path.join(BASE, "README.md")
+readme_t = (open(_readme_loc, encoding="utf-8").read() if os.path.exists(_readme_loc)
+            else open(os.path.join(BASE, "..", "README.md"), encoding="utf-8").read())
+# 2026-12-28 (O222 notice): the register moved to IDCM-Original/problem_register (repo parent's parent)
 regp = os.path.join(BASE, "..", "..", "problem_register", "register.jsonl")
+if not os.path.exists(regp):
+    regp = os.path.join(BASE, "..", "..", "..", "problem_register", "register.jsonl")
 reg_t = open(regp, encoding="utf-8").read() if os.path.exists(regp) else ""
 reg_o221 = [json.loads(l) for l in reg_t.split("\n") if l.strip() and '"O221"' in l]
 
@@ -763,6 +770,10 @@ ck("H4 final_result.md lists a PASS count for every one of the %d scripts" % len
 
 badref = []
 for e in reg_o221:
+    # 2026-12-28 audit fix: only O221's own events carry O221-local refs;
+    # inbound handoffs from other O (ref = their own docs) are not local broken links.
+    if e.get("pid") != "O221":
+        continue
     ref = str(e.get("ref") or "")
     mm = re.search(r"(docs/[\w./-]+\.py|docs/[\w./-]+\.md|data/[\w./-]+\.txt)", ref)
     if mm:

@@ -198,9 +198,10 @@ def main():
     k0b = base @ k4v
     c0, s0 = np.cos(k0b), np.sin(k0b)
     acc = np.zeros_like(k0b)
+    _OFFS4 = np.array([[a, b, c, d] for a in (0, 1) for b in (0, 1)
+                       for c in (0, 1) for d in (0, 1)], float)
     for oi in range(16):
-        kb = float(np.array([a, b, c, d] for a in (0, 1) for b in (0, 1)
-                    for c in (0, 1) for d in (0, 1))[oi] @ k4v)
+        kb = float(_OFFS4[oi] @ k4v)
         acc += c0 * np.cos(kb) - s0 * np.sin(kb)
     ph_cube = (acc / 16.0)[:, None]      # (n_s, 1) uniform per simplex
     dl = 0.5 * L * pr * ph_cube

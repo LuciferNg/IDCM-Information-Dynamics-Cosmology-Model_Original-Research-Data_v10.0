@@ -1,0 +1,30 @@
+==============================================================================
+O221 / scripts/45 - R33: window-scaling law (1/M^2) + blind M=20 (docs/41)
+==============================================================================
+
+  [A] R32b vert FD window values (parsed from logs/43):
+      M=4->8 : -0.06518
+      M=8->16 : -0.03701
+      M=6->12 : -0.04725
+      M=12->16 : -0.03061
+      M=4->16 : -0.05110
+      M=6->16 : -0.04237
+  [PASS] A1 six R32b window values parsed n=6
+      fit: d_inf = -0.02692  a = -0.3297  b = -1.1796  resid_std = 1.991e-03
+  [PASS] A2 post-hoc fit reproduces the pre-registered numbers (d_inf -0.0269, resid 1.99e-3) d_inf=-0.02692 resid=1.99e-03
+      frozen predictions (docs/41): d(8->20)=-0.03502 d(12->20)=-0.03215 d(16->20)=-0.03115
+
+  [B] blind runs (vert family)
+      M=16: conf fd 2.461863e+00  TT fd -8.577025e-08  A_fd TT 0.00000
+      M=20: conf fd 4.751758e+00  TT fd -1.664477e-07  A_fd TT 0.00000
+      d(16->20) = -0.02426  (pred -0.03115)
+      A_TT_fd(16->20) = 1.1499
+  [FAIL] BL1 blind d(16->20) within 3*resid_std of the frozen prediction d=-0.02426 pred=-0.03115 |diff|=0.00690 band=0.0060
+  [PASS] BL2 d(16->20) negative (sign) d=-0.02426
+  [PASS] BL3 |d(16->20)| < 0.05 (docs/20 first axis, blind window) |d|=0.02426
+  [PASS] BL4 A_TT_fd(16->20) in [0.8, 1.25] (docs/20 second axis) A_TT_fd=1.1499
+
+  BL5 (declaration): if BL1-BL4 all pass, the vert FD family satisfies the docs/20 two-axis criterion at the blind window (16->20).  Promotion to CLOSED is the 調律者's ruling (not claimed here).
+
+RESULT: 5/6 PASS
+HONEST STATUS: 1 FAIL - no threshold relaxed.

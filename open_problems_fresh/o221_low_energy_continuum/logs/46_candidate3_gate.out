@@ -1,0 +1,27 @@
+==============================================================================
+O221 / scripts/46 - R34: candidate-3 gate (A_TT primary criterion)
+==============================================================================
+
+  [P1] vert A_TT ratios (raw / A-scale) at the four k:
+      k=pi/2   A_TT = 0.9649
+      k=pi/4   A_TT = 1.0308
+      k=2pi/5  A_TT = 1.0016
+      k=3pi/5  A_TT = 1.1047
+  [P2] k=pi/2 ladder (deficit, A_TT): {'naive': (0.883, 5.0511), 'cell': (-0.479, 0.7619), 'vert': (-0.311, 0.9649), 'cube': (0.001, 5.0661)}
+  [P3] FD-level A_TT_fd: {'12->16': 1.1651, '16->20': 1.1499}
+  [PASS] G1 vert A_TT is M-stable at ALL FOUR k (|ln A_TT| < ln 1.25) ratios=[0.9649, 1.0016, 1.0308, 1.1047] ; max|ln|=0.09957 < 0.22314
+  [PASS] G2 FD-level A_TT_fd in [0.8, 1.25] at both measured windows (12->16, 16->20) values={'12->16': 1.1651, '16->20': 1.1499}
+  [PASS] G3 selectivity: exactly ONE of naive/cell/vert/cube passes at k=pi/2 (it is vert) passing=1 of 4 ; ladder={'naive': 5.0511, 'cell': 0.7619, 'vert': 0.9649, 'cube': 5.0661}
+  [PASS] C4 gate margin: max |ln A_TT| over all 6 measurements < ln 1.25 max|ln|=0.15281 ; limit=0.22314 ; margin=0.07034
+
+  [S] secondary (reported, NOT a gate):
+      raw deficit (vert): pi/2 -0.311 ; pi/4 -0.350 ; 2pi/5 -0.363 ; 3pi/5 -0.433
+      FD deficits (7 windows): ['-0.06518', '-0.03701', '-0.04725', '-0.03061', '-0.05110', '-0.04237', '-0.02426']
+      FD |d| < 0.05 in 5/7 windows ; raw |d| < 0.4 in 3/4 k (3pi/5 0.433 out)
+  [PASS] S1 secondary report: vert raw deficit <= 0.4 at 3 of 4 k (3pi/5 -0.433 documented) 
+  [PASS] S2 secondary report: FD |d|<0.05 in 5 of 7 windows (2 windows above: 4->8, 4->16) in-band windows=5
+
+  VERDICT: candidate 3 gate -> G1 PASS, G2 PASS, G3 PASS
+
+RESULT: 6/6 PASS
+HONEST STATUS: all checks pass.
