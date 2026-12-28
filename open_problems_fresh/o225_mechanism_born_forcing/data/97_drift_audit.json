@@ -1,10 +1,12 @@
 {
  "script": "97_drift_audit",
  "summary": {
-  "match_log": 83,
+  "match_log": 81,
   "match_gate": 3,
-  "drift_vs_log": 1,
-  "no_result": 1
+  "no_result": 5,
+  "match_frozen": 4,
+  "drift_counts": 5,
+  "drift_vs_log": 15
  },
  "rows": [
   {
@@ -47,10 +49,7 @@
   {
    "script": "03_r1_barrier",
    "run": {
-    "res": [
-     19,
-     19
-    ],
+    "res": null,
     "fails": []
    },
    "frozen": null,
@@ -62,7 +61,7 @@
     ],
     "fails": []
    },
-   "class": "match_log"
+   "class": "no_result"
   },
   {
    "script": "04_r1_audit",
@@ -157,6 +156,221 @@
    "class": "match_log"
   },
   {
+   "script": "100_register_sync",
+   "run": {
+    "res": [
+     5,
+     5
+    ],
+    "fails": []
+   },
+   "frozen": {
+    "file": "10_r2_freeze.json",
+    "res": [
+     5,
+     5
+    ],
+    "fails": []
+   },
+   "hist": null,
+   "class": "match_frozen"
+  },
+  {
+   "script": "101_audit_index",
+   "run": {
+    "res": null,
+    "fails": []
+   },
+   "frozen": {
+    "file": "10_r2_freeze.json",
+    "res": [
+     5,
+     5
+    ],
+    "fails": []
+   },
+   "hist": null,
+   "class": "no_result"
+  },
+  {
+   "script": "102_r27_contract",
+   "run": {
+    "res": [
+     5,
+     5
+    ],
+    "fails": []
+   },
+   "frozen": {
+    "file": "10_r2_freeze.json",
+    "res": [
+     5,
+     5
+    ],
+    "fails": []
+   },
+   "hist": null,
+   "class": "match_frozen"
+  },
+  {
+   "script": "103_r27_machine",
+   "run": {
+    "res": [
+     7,
+     10
+    ],
+    "fails": [
+     "O2",
+     "P4",
+     "Q1"
+    ]
+   },
+   "frozen": {
+    "file": "10_r2_freeze.json",
+    "res": [
+     5,
+     5
+    ],
+    "fails": []
+   },
+   "hist": null,
+   "class": "drift_counts"
+  },
+  {
+   "script": "104_r27_audit",
+   "run": {
+    "res": [
+     5,
+     6
+    ],
+    "fails": [
+     "A4"
+    ]
+   },
+   "frozen": {
+    "file": "10_r2_freeze.json",
+    "res": [
+     5,
+     5
+    ],
+    "fails": []
+   },
+   "hist": null,
+   "class": "drift_counts"
+  },
+  {
+   "script": "105_r28_contract",
+   "run": {
+    "res": [
+     5,
+     5
+    ],
+    "fails": []
+   },
+   "frozen": {
+    "file": "10_r2_freeze.json",
+    "res": [
+     5,
+     5
+    ],
+    "fails": []
+   },
+   "hist": null,
+   "class": "match_frozen"
+  },
+  {
+   "script": "106_r28_machine",
+   "run": {
+    "res": [
+     8,
+     13
+    ],
+    "fails": [
+     "F1",
+     "F2",
+     "F3",
+     "F3-c",
+     "G5"
+    ]
+   },
+   "frozen": {
+    "file": "10_r2_freeze.json",
+    "res": [
+     5,
+     5
+    ],
+    "fails": []
+   },
+   "hist": null,
+   "class": "drift_counts"
+  },
+  {
+   "script": "107_r28_audit",
+   "run": {
+    "res": [
+     9,
+     9
+    ],
+    "fails": []
+   },
+   "frozen": {
+    "file": "10_r2_freeze.json",
+    "res": [
+     5,
+     5
+    ],
+    "fails": []
+   },
+   "hist": null,
+   "class": "drift_counts"
+  },
+  {
+   "script": "108_r29_contract",
+   "run": {
+    "res": [
+     5,
+     5
+    ],
+    "fails": []
+   },
+   "frozen": {
+    "file": "10_r2_freeze.json",
+    "res": [
+     5,
+     5
+    ],
+    "fails": []
+   },
+   "hist": null,
+   "class": "match_frozen"
+  },
+  {
+   "script": "109_r29_machine",
+   "run": {
+    "res": [
+     6,
+     11
+    ],
+    "fails": [
+     "P2",
+     "P3",
+     "P5",
+     "Q2",
+     "Q4"
+    ]
+   },
+   "frozen": {
+    "file": "10_r2_freeze.json",
+    "res": [
+     5,
+     5
+    ],
+    "fails": []
+   },
+   "hist": null,
+   "class": "drift_counts"
+  },
+  {
    "script": "10_r2_contract",
    "run": {
     "res": null,
@@ -172,6 +386,256 @@
    },
    "hist": null,
    "class": "match_gate"
+  },
+  {
+   "script": "110_r29_audit",
+   "run": {
+    "res": [
+     4,
+     5
+    ],
+    "fails": [
+     "A3"
+    ]
+   },
+   "frozen": null,
+   "hist": {
+    "file": "11_r2_g1_table.out",
+    "res": [
+     14,
+     16
+    ],
+    "fails": [
+     "P5pre",
+     "P7"
+    ]
+   },
+   "class": "drift_vs_log"
+  },
+  {
+   "script": "111_r30_contract",
+   "run": {
+    "res": [
+     5,
+     5
+    ],
+    "fails": []
+   },
+   "frozen": null,
+   "hist": {
+    "file": "11_r2_g1_table.out",
+    "res": [
+     14,
+     16
+    ],
+    "fails": [
+     "P5pre",
+     "P7"
+    ]
+   },
+   "class": "drift_vs_log"
+  },
+  {
+   "script": "112_r30_machine",
+   "run": {
+    "res": [
+     5,
+     11
+    ],
+    "fails": [
+     "P1",
+     "P2",
+     "P3",
+     "P5",
+     "Q2",
+     "Q3"
+    ]
+   },
+   "frozen": null,
+   "hist": {
+    "file": "11_r2_g1_table.out",
+    "res": [
+     14,
+     16
+    ],
+    "fails": [
+     "P5pre",
+     "P7"
+    ]
+   },
+   "class": "drift_vs_log"
+  },
+  {
+   "script": "113_r30_audit",
+   "run": {
+    "res": [
+     4,
+     4
+    ],
+    "fails": []
+   },
+   "frozen": null,
+   "hist": {
+    "file": "11_r2_g1_table.out",
+    "res": [
+     14,
+     16
+    ],
+    "fails": [
+     "P5pre",
+     "P7"
+    ]
+   },
+   "class": "drift_vs_log"
+  },
+  {
+   "script": "114_r31_contract",
+   "run": {
+    "res": [
+     5,
+     5
+    ],
+    "fails": []
+   },
+   "frozen": null,
+   "hist": {
+    "file": "11_r2_g1_table.out",
+    "res": [
+     14,
+     16
+    ],
+    "fails": [
+     "P5pre",
+     "P7"
+    ]
+   },
+   "class": "drift_vs_log"
+  },
+  {
+   "script": "115_r31_machine",
+   "run": {
+    "res": [
+     6,
+     10
+    ],
+    "fails": [
+     "P1",
+     "P2",
+     "Q2",
+     "R2"
+    ]
+   },
+   "frozen": null,
+   "hist": {
+    "file": "11_r2_g1_table.out",
+    "res": [
+     14,
+     16
+    ],
+    "fails": [
+     "P5pre",
+     "P7"
+    ]
+   },
+   "class": "drift_vs_log"
+  },
+  {
+   "script": "116_r31_audit",
+   "run": {
+    "res": [
+     4,
+     5
+    ],
+    "fails": [
+     "A1"
+    ]
+   },
+   "frozen": null,
+   "hist": {
+    "file": "11_r2_g1_table.out",
+    "res": [
+     14,
+     16
+    ],
+    "fails": [
+     "P5pre",
+     "P7"
+    ]
+   },
+   "class": "drift_vs_log"
+  },
+  {
+   "script": "117_r32_contract",
+   "run": {
+    "res": [
+     5,
+     5
+    ],
+    "fails": []
+   },
+   "frozen": null,
+   "hist": {
+    "file": "11_r2_g1_table.out",
+    "res": [
+     14,
+     16
+    ],
+    "fails": [
+     "P5pre",
+     "P7"
+    ]
+   },
+   "class": "drift_vs_log"
+  },
+  {
+   "script": "118_r32_machine",
+   "run": {
+    "res": [
+     4,
+     7
+    ],
+    "fails": [
+     "P2",
+     "P3",
+     "Q2"
+    ]
+   },
+   "frozen": null,
+   "hist": {
+    "file": "11_r2_g1_table.out",
+    "res": [
+     14,
+     16
+    ],
+    "fails": [
+     "P5pre",
+     "P7"
+    ]
+   },
+   "class": "drift_vs_log"
+  },
+  {
+   "script": "119_r32_audit",
+   "run": {
+    "res": [
+     4,
+     4
+    ],
+    "fails": []
+   },
+   "frozen": null,
+   "hist": {
+    "file": "11_r2_g1_table.out",
+    "res": [
+     14,
+     16
+    ],
+    "fails": [
+     "P5pre",
+     "P7"
+    ]
+   },
+   "class": "drift_vs_log"
   },
   {
    "script": "11_r2_g1_table",
@@ -198,6 +662,95 @@
     ]
    },
    "class": "match_log"
+  },
+  {
+   "script": "120_r33_contract",
+   "run": {
+    "res": [
+     5,
+     5
+    ],
+    "fails": []
+   },
+   "frozen": null,
+   "hist": {
+    "file": "12_r2_dyn17.out",
+    "res": [
+     7,
+     9
+    ],
+    "fails": [
+     "P11",
+     "P14"
+    ]
+   },
+   "class": "drift_vs_log"
+  },
+  {
+   "script": "121_r33_machine",
+   "run": {
+    "res": [
+     7,
+     7
+    ],
+    "fails": []
+   },
+   "frozen": null,
+   "hist": {
+    "file": "12_r2_dyn17.out",
+    "res": [
+     7,
+     9
+    ],
+    "fails": [
+     "P11",
+     "P14"
+    ]
+   },
+   "class": "drift_vs_log"
+  },
+  {
+   "script": "122_r33_audit",
+   "run": {
+    "res": [
+     4,
+     4
+    ],
+    "fails": []
+   },
+   "frozen": null,
+   "hist": {
+    "file": "12_r2_dyn17.out",
+    "res": [
+     7,
+     9
+    ],
+    "fails": [
+     "P11",
+     "P14"
+    ]
+   },
+   "class": "drift_vs_log"
+  },
+  {
+   "script": "123_r33_register_batch",
+   "run": {
+    "res": null,
+    "fails": []
+   },
+   "frozen": null,
+   "hist": {
+    "file": "12_r2_dyn17.out",
+    "res": [
+     7,
+     9
+    ],
+    "fails": [
+     "P11",
+     "P14"
+    ]
+   },
+   "class": "no_result"
   },
   {
    "script": "12_r2_dyn17",
@@ -813,14 +1366,12 @@
    "hist": {
     "file": "37_closeout_docs.out",
     "res": [
-     9,
+     10,
      10
     ],
-    "fails": [
-     "CO1"
-    ]
+    "fails": []
    },
-   "class": "match_log"
+   "class": "drift_vs_log"
   },
   {
    "script": "38_r10_contract",
@@ -1052,11 +1603,10 @@
    "script": "47_chain_index",
    "run": {
     "res": [
-     6,
+     7,
      8
     ],
     "fails": [
-     "C2",
      "C5"
     ]
    },
@@ -2118,6 +2668,16 @@
   },
   {
    "script": "95_doc_binding",
+   "run": {
+    "res": null,
+    "fails": []
+   },
+   "frozen": null,
+   "hist": null,
+   "class": "no_result"
+  },
+  {
+   "script": "96_audit_report",
    "run": {
     "res": null,
     "fails": []

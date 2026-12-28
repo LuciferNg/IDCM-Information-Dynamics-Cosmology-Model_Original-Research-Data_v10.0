@@ -2,7 +2,8 @@
  "script": "98_round_claim_check",
  "summary": {
   "gate_ok": 3,
-  "match": 77,
+  "no_result": 1,
+  "match": 76,
   "diverge": 5,
   "no_claim": 1,
   "no_script": 2
@@ -56,10 +57,7 @@
     {
      "num": "03",
      "script": "03_r1_barrier",
-     "run": [
-      19,
-      19
-     ],
+     "run": null,
      "cands": [
       [
        2,
@@ -90,7 +88,7 @@
        200
       ]
      ],
-     "status": "match",
+     "status": "no_result",
      "fails": [],
      "fails_documented": {},
      "docs": [
@@ -2031,17 +2029,15 @@
      "num": "47",
      "script": "47_chain_index",
      "run": [
-      6,
+      7,
       8
      ],
      "cands": [],
      "status": "no_claim",
      "fails": [
-      "C2",
       "C5"
      ],
      "fails_documented": {
-      "C2": false,
       "C5": false
      },
      "docs": [

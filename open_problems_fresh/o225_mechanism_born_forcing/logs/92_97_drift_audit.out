@@ -1,0 +1,41 @@
+================================================================================================================
+O225 scripts/97 -- 三方對帳（凍結 JSON ↔ 當日重跑 ↔ 歷史日誌）；共 113 支
+================================================================================================================
+分類 = {'match_log': 81, 'match_gate': 3, 'no_result': 5, 'match_frozen': 4, 'drift_counts': 5, 'drift_vs_log': 15}
+match（重跑↔歷史日誌 n/m 及 FAIL tag 集全同，或合約閘 PASS 標籤對齊凍結 JSON）= 84 支
+
+[drift_counts] 5 支：
+  103_r27_machine            重跑=(7, 10) 凍結=(5, 5) 日誌=None
+  104_r27_audit              重跑=(5, 6) 凍結=(5, 5) 日誌=None
+  106_r28_machine            重跑=(8, 13) 凍結=(5, 5) 日誌=None
+  107_r28_audit              重跑=(9, 9) 凍結=(5, 5) 日誌=None
+  109_r29_machine            重跑=(6, 11) 凍結=(5, 5) 日誌=None
+
+[drift_vs_log] 15 支：
+  110_r29_audit              重跑=(4, 5) 凍結=None 日誌=(14, 16)
+  111_r30_contract           重跑=(5, 5) 凍結=None 日誌=(14, 16)
+  112_r30_machine            重跑=(5, 11) 凍結=None 日誌=(14, 16)
+  113_r30_audit              重跑=(4, 4) 凍結=None 日誌=(14, 16)
+  114_r31_contract           重跑=(5, 5) 凍結=None 日誌=(14, 16)
+  115_r31_machine            重跑=(6, 10) 凍結=None 日誌=(14, 16)
+  116_r31_audit              重跑=(4, 5) 凍結=None 日誌=(14, 16)
+  117_r32_contract           重跑=(5, 5) 凍結=None 日誌=(14, 16)
+  118_r32_machine            重跑=(4, 7) 凍結=None 日誌=(14, 16)
+  119_r32_audit              重跑=(4, 4) 凍結=None 日誌=(14, 16)
+  120_r33_contract           重跑=(5, 5) 凍結=None 日誌=(7, 9)
+  121_r33_machine            重跑=(7, 7) 凍結=None 日誌=(7, 9)
+  122_r33_audit              重跑=(4, 4) 凍結=None 日誌=(7, 9)
+  37_closeout_docs           重跑=(9, 10) 凍結=None 日誌=(10, 10)
+  47_chain_index             重跑=(7, 8) 凍結=None 日誌=(8, 8)
+
+[match_gate] 3 支：
+  02_r1_contract             重跑=None 凍結=(5, 5) 日誌=None
+  10_r2_contract             重跑=None 凍結=(5, 5) 日誌=None
+  14_r3_contract             重跑=None 凍結=(5, 5) 日誌=None
+
+[no_result] 5 支：
+  03_r1_barrier              重跑=None 凍結=None 日誌=(19, 19)
+  101_audit_index            重跑=None 凍結=(5, 5) 日誌=None
+  123_r33_register_batch     重跑=None 凍結=None 日誌=(7, 9)
+  95_doc_binding             重跑=None 凍結=None 日誌=None
+  96_audit_report            重跑=None 凍結=None 日誌=None

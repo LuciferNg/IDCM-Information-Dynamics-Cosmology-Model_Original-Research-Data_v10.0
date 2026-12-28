@@ -2,7 +2,7 @@
  "01_recon_invariants": {
   "exit": 0,
   "timeout": false,
-  "sec": 2.3,
+  "sec": 5.5,
   "res": [
    15,
    15
@@ -15,7 +15,7 @@
  "02_r1_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    null,
    null
@@ -28,20 +28,21 @@
  "03_r1_barrier": {
   "exit": 0,
   "timeout": false,
-  "sec": 465.9,
+  "sec": 828.0,
   "res": [
    19,
    19
   ],
   "fails": [],
-  "pass_tags": 17,
+  "pass_tags": 0,
   "traceback": false,
-  "bytes": 8205
+  "bytes": 15,
+  "note": "2026-12-28 獨立重跑（timeout 900s）：19/19 PASS；sweep 內 600s 逾時屬耗時邊界（曾 465.9s）"
  },
  "04_r1_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 1.3,
+  "sec": 2.8,
   "res": [
    11,
    11
@@ -54,7 +55,7 @@
  "05_r1_null_analysis": {
   "exit": 1,
   "timeout": false,
-  "sec": 23.0,
+  "sec": 52.3,
   "res": [
    2,
    4
@@ -70,7 +71,7 @@
  "06_r1_axis_sign_structure": {
   "exit": 1,
   "timeout": false,
-  "sec": 1.3,
+  "sec": 2.8,
   "res": [
    2,
    4
@@ -86,7 +87,7 @@
  "07_r1_tie_mechanism": {
   "exit": 0,
   "timeout": false,
-  "sec": 1.3,
+  "sec": 2.7,
   "res": [
    6,
    6
@@ -99,7 +100,7 @@
  "10_r2_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    null,
    null
@@ -112,7 +113,7 @@
  "11_r2_g1_table": {
   "exit": 1,
   "timeout": false,
-  "sec": 3.5,
+  "sec": 8.8,
   "res": [
    14,
    16
@@ -128,7 +129,7 @@
  "12_r2_dyn17": {
   "exit": 1,
   "timeout": false,
-  "sec": 9.9,
+  "sec": 25.7,
   "res": [
    7,
    9
@@ -144,7 +145,7 @@
  "13_r2_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 2.3,
+  "sec": 5.0,
   "res": [
    11,
    11
@@ -157,7 +158,7 @@
  "14_r3_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    null,
    null
@@ -170,7 +171,7 @@
  "15_r3_centre_theorem": {
   "exit": 0,
   "timeout": false,
-  "sec": 8.4,
+  "sec": 20.7,
   "res": [
    11,
    11
@@ -183,7 +184,7 @@
  "16_r3_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 3.3,
+  "sec": 7.9,
   "res": [
    8,
    8
@@ -196,7 +197,7 @@
  "17_r4_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    7,
    7
@@ -209,7 +210,7 @@
  "18_r4_tie_parity": {
   "exit": 0,
   "timeout": false,
-  "sec": 40.1,
+  "sec": 90.1,
   "res": [
    14,
    14
@@ -222,7 +223,7 @@
  "19_r4_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 10.6,
+  "sec": 26.2,
   "res": [
    6,
    6
@@ -235,7 +236,7 @@
  "20_r5_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    7,
    7
@@ -248,7 +249,7 @@
  "21_r5_tie_global": {
   "exit": 1,
   "timeout": false,
-  "sec": 12.3,
+  "sec": 30.3,
   "res": [
    12,
    14
@@ -264,7 +265,7 @@
  "22_r5_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 2.7,
+  "sec": 6.6,
   "res": [
    7,
    7
@@ -277,7 +278,7 @@
  "23_r6_contract": {
   "exit": 1,
   "timeout": false,
-  "sec": 0.1,
+  "sec": 0.2,
   "res": [
    7,
    8
@@ -287,12 +288,12 @@
   ],
   "pass_tags": 7,
   "traceback": false,
-  "bytes": 1533
+  "bytes": 1469
  },
  "24_r6_mechanism": {
   "exit": 1,
   "timeout": false,
-  "sec": 17.8,
+  "sec": 45.9,
   "res": [
    9,
    10
@@ -307,7 +308,7 @@
  "25_r6_geometry": {
   "exit": 1,
   "timeout": false,
-  "sec": 3.0,
+  "sec": 7.7,
   "res": [
    11,
    12
@@ -322,7 +323,7 @@
  "26_r6_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 3.5,
+  "sec": 8.6,
   "res": [
    6,
    6
@@ -335,7 +336,7 @@
  "27_r7_contract": {
   "exit": 1,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.3,
   "res": [
    7,
    8
@@ -350,7 +351,7 @@
  "28_r7_mechanism2": {
   "exit": 1,
   "timeout": false,
-  "sec": 8.8,
+  "sec": 21.5,
   "res": [
    6,
    11
@@ -369,7 +370,7 @@
  "29_r7_audit": {
   "exit": 1,
   "timeout": false,
-  "sec": 5.7,
+  "sec": 14.1,
   "res": [
    5,
    7
@@ -385,7 +386,7 @@
  "30_r8_contract": {
   "exit": 1,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.2,
   "res": [
    7,
    8
@@ -395,12 +396,12 @@
   ],
   "pass_tags": 7,
   "traceback": false,
-  "bytes": 1430
+  "bytes": 1429
  },
  "31_r8_group": {
   "exit": 1,
   "timeout": false,
-  "sec": 5.6,
+  "sec": 14.4,
   "res": [
    7,
    11
@@ -418,7 +419,7 @@
  "32_r8_audit": {
   "exit": 1,
   "timeout": false,
-  "sec": 11.0,
+  "sec": 27.7,
   "res": [
    7,
    8
@@ -433,7 +434,7 @@
  "33_r9_contract": {
   "exit": 1,
   "timeout": false,
-  "sec": 0.1,
+  "sec": 0.4,
   "res": [
    7,
    10
@@ -450,7 +451,7 @@
  "34_r9_pairing": {
   "exit": 1,
   "timeout": false,
-  "sec": 4.2,
+  "sec": 11.4,
   "res": [
    12,
    23
@@ -475,7 +476,7 @@
  "35_r9_audit": {
   "exit": 1,
   "timeout": false,
-  "sec": 2.7,
+  "sec": 7.1,
   "res": [
    6,
    8
@@ -491,7 +492,7 @@
  "36_closeout_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 2.7,
+  "sec": 7.7,
   "res": [
    32,
    32
@@ -504,7 +505,7 @@
  "37_closeout_docs": {
   "exit": 1,
   "timeout": false,
-  "sec": 0.1,
+  "sec": 0.2,
   "res": [
    9,
    10
@@ -514,12 +515,12 @@
   ],
   "pass_tags": 9,
   "traceback": true,
-  "bytes": 2178
+  "bytes": 2056
  },
  "38_r10_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    6,
    6
@@ -532,7 +533,7 @@
  "39_r10_universal": {
   "exit": 1,
   "timeout": false,
-  "sec": 5.7,
+  "sec": 15.6,
   "res": [
    19,
    21
@@ -548,7 +549,7 @@
  "40_r10_audit": {
   "exit": 1,
   "timeout": false,
-  "sec": 10.4,
+  "sec": 28.0,
   "res": [
    17,
    18
@@ -563,7 +564,7 @@
  "41_r11_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    5,
    5
@@ -576,7 +577,7 @@
  "42_r11_machine": {
   "exit": 1,
   "timeout": false,
-  "sec": 8.1,
+  "sec": 21.6,
   "res": [
    20,
    29
@@ -599,7 +600,7 @@
  "43_r11_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 6.9,
+  "sec": 19.4,
   "res": [
    11,
    11
@@ -612,7 +613,7 @@
  "44_r12_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    5,
    5
@@ -625,7 +626,7 @@
  "45_r12_machine": {
   "exit": 1,
   "timeout": false,
-  "sec": 3.1,
+  "sec": 7.5,
   "res": [
    17,
    24
@@ -646,7 +647,7 @@
  "46_r12_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 2.7,
+  "sec": 6.4,
   "res": [
    8,
    8
@@ -659,23 +660,22 @@
  "47_chain_index": {
   "exit": 1,
   "timeout": false,
-  "sec": 0.1,
+  "sec": 0.2,
   "res": [
-   6,
+   7,
    8
   ],
   "fails": [
-   "C2",
    "C5"
   ],
-  "pass_tags": 6,
+  "pass_tags": 7,
   "traceback": false,
-  "bytes": 1159
+  "bytes": 1176
  },
  "48_r13_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    5,
    5
@@ -688,7 +688,7 @@
  "49_r13_machine": {
   "exit": 1,
   "timeout": false,
-  "sec": 3.3,
+  "sec": 7.7,
   "res": [
    23,
    38
@@ -717,7 +717,7 @@
  "50_r13_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 2.6,
+  "sec": 6.8,
   "res": [
    10,
    10
@@ -730,7 +730,7 @@
  "51_r14_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    5,
    5
@@ -743,7 +743,7 @@
  "52_r14_machine": {
   "exit": 1,
   "timeout": false,
-  "sec": 3.1,
+  "sec": 7.1,
   "res": [
    6,
    14
@@ -765,7 +765,7 @@
  "53_r14_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 3.4,
+  "sec": 8.7,
   "res": [
    8,
    8
@@ -778,7 +778,7 @@
  "54_r15_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    5,
    5
@@ -791,7 +791,7 @@
  "55_r15_machine": {
   "exit": 1,
   "timeout": false,
-  "sec": 3.1,
+  "sec": 8.2,
   "res": [
    13,
    18
@@ -810,7 +810,7 @@
  "56_r15_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 2.5,
+  "sec": 6.7,
   "res": [
    6,
    6
@@ -823,7 +823,7 @@
  "57_r16_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    5,
    5
@@ -836,7 +836,7 @@
  "58_r16_machine": {
   "exit": 1,
   "timeout": false,
-  "sec": 3.5,
+  "sec": 8.2,
   "res": [
    9,
    12
@@ -853,7 +853,7 @@
  "59_r16_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 2.5,
+  "sec": 6.4,
   "res": [
    7,
    7
@@ -879,7 +879,7 @@
  "61_r17_machine": {
   "exit": 1,
   "timeout": false,
-  "sec": 3.7,
+  "sec": 9.0,
   "res": [
    11,
    18
@@ -900,7 +900,7 @@
  "62_r17_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 3.8,
+  "sec": 9.2,
   "res": [
    7,
    7
@@ -913,7 +913,7 @@
  "63_r18_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    5,
    5
@@ -926,7 +926,7 @@
  "64_r18_machine": {
   "exit": 1,
   "timeout": false,
-  "sec": 3.1,
+  "sec": 7.5,
   "res": [
    9,
    14
@@ -945,7 +945,7 @@
  "65_r18_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 3.1,
+  "sec": 7.6,
   "res": [
    5,
    5
@@ -958,7 +958,7 @@
  "66_r19_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    5,
    5
@@ -971,7 +971,7 @@
  "67_r19_machine": {
   "exit": 1,
   "timeout": false,
-  "sec": 3.1,
+  "sec": 7.2,
   "res": [
    12,
    14
@@ -987,7 +987,7 @@
  "68_r19_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 3.1,
+  "sec": 7.2,
   "res": [
    7,
    7
@@ -1000,7 +1000,7 @@
  "69_r20_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    5,
    5
@@ -1013,7 +1013,7 @@
  "70_r20_machine": {
   "exit": 1,
   "timeout": false,
-  "sec": 3.1,
+  "sec": 7.7,
   "res": [
    8,
    11
@@ -1030,7 +1030,7 @@
  "71_r20_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 3.0,
+  "sec": 6.9,
   "res": [
    6,
    6
@@ -1043,7 +1043,7 @@
  "72_r21_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    5,
    5
@@ -1056,7 +1056,7 @@
  "73_r21_machine": {
   "exit": 1,
   "timeout": false,
-  "sec": 3.3,
+  "sec": 8.1,
   "res": [
    3,
    12
@@ -1079,7 +1079,7 @@
  "74_r21_audit": {
   "exit": 1,
   "timeout": false,
-  "sec": 3.4,
+  "sec": 8.3,
   "res": [
    3,
    4
@@ -1094,7 +1094,7 @@
  "75_r22_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    5,
    5
@@ -1107,7 +1107,7 @@
  "76_r22_machine": {
   "exit": 1,
   "timeout": false,
-  "sec": 3.3,
+  "sec": 7.4,
   "res": [
    7,
    10
@@ -1124,7 +1124,7 @@
  "77_r22_audit": {
   "exit": 1,
   "timeout": false,
-  "sec": 3.2,
+  "sec": 8.6,
   "res": [
    3,
    4
@@ -1139,7 +1139,7 @@
  "78_r23_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    5,
    5
@@ -1152,7 +1152,7 @@
  "79_r23_machine": {
   "exit": 1,
   "timeout": false,
-  "sec": 4.1,
+  "sec": 10.1,
   "res": [
    10,
    13
@@ -1169,7 +1169,7 @@
  "80_r23_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 3.3,
+  "sec": 7.5,
   "res": [
    4,
    4
@@ -1182,7 +1182,7 @@
  "83_r24_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    5,
    5
@@ -1195,7 +1195,7 @@
  "84_r24_machine": {
   "exit": 1,
   "timeout": false,
-  "sec": 4.6,
+  "sec": 10.6,
   "res": [
    10,
    11
@@ -1210,7 +1210,7 @@
  "85_r24_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 2.5,
+  "sec": 5.6,
   "res": [
    4,
    4
@@ -1223,7 +1223,7 @@
  "86_r25_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    5,
    5
@@ -1236,7 +1236,7 @@
  "87_r25_machine": {
   "exit": 1,
   "timeout": false,
-  "sec": 3.4,
+  "sec": 7.8,
   "res": [
    10,
    14
@@ -1254,7 +1254,7 @@
  "88_r25_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 2.4,
+  "sec": 6.5,
   "res": [
    4,
    4
@@ -1267,7 +1267,7 @@
  "89_r26_contract": {
   "exit": 0,
   "timeout": false,
-  "sec": 0.0,
+  "sec": 0.1,
   "res": [
    5,
    5
@@ -1280,7 +1280,7 @@
  "90_r26_machine": {
   "exit": 0,
   "timeout": false,
-  "sec": 2.6,
+  "sec": 6.1,
   "res": [
    11,
    17
@@ -1300,7 +1300,7 @@
  "91_r26_audit": {
   "exit": 0,
   "timeout": false,
-  "sec": 2.5,
+  "sec": 5.7,
   "res": [
    4,
    4
@@ -1310,7 +1310,20 @@
   "traceback": false,
   "bytes": 776
  },
- "95_doc_binding": {
+ "100_register_sync": {
+  "exit": 0,
+  "timeout": false,
+  "sec": 0.3,
+  "res": [
+   5,
+   5
+  ],
+  "fails": [],
+  "pass_tags": 5,
+  "traceback": false,
+  "bytes": 1108
+ },
+ "101_audit_index": {
   "exit": 0,
   "timeout": false,
   "sec": 0.1,
@@ -1321,6 +1334,395 @@
   "fails": [],
   "pass_tags": 0,
   "traceback": false,
-  "bytes": 954
+  "bytes": 1427
+ },
+ "102_r27_contract": {
+  "exit": 0,
+  "timeout": false,
+  "sec": 0.1,
+  "res": [
+   5,
+   5
+  ],
+  "fails": [],
+  "pass_tags": 5,
+  "traceback": false,
+  "bytes": 703
+ },
+ "103_r27_machine": {
+  "exit": 1,
+  "timeout": false,
+  "sec": 7.2,
+  "res": [
+   7,
+   10
+  ],
+  "fails": [
+   "O2",
+   "P4",
+   "Q1"
+  ],
+  "pass_tags": 7,
+  "traceback": false,
+  "bytes": 1104
+ },
+ "104_r27_audit": {
+  "exit": 1,
+  "timeout": false,
+  "sec": 9.9,
+  "res": [
+   5,
+   6
+  ],
+  "fails": [
+   "A4"
+  ],
+  "pass_tags": 5,
+  "traceback": false,
+  "bytes": 1078
+ },
+ "105_r28_contract": {
+  "exit": 0,
+  "timeout": false,
+  "sec": 0.1,
+  "res": [
+   5,
+   5
+  ],
+  "fails": [],
+  "pass_tags": 5,
+  "traceback": false,
+  "bytes": 707
+ },
+ "106_r28_machine": {
+  "exit": 1,
+  "timeout": false,
+  "sec": 18.7,
+  "res": [
+   8,
+   13
+  ],
+  "fails": [
+   "F1",
+   "F2",
+   "F3",
+   "F3-c",
+   "G5"
+  ],
+  "pass_tags": 8,
+  "traceback": false,
+  "bytes": 3078
+ },
+ "107_r28_audit": {
+  "exit": 0,
+  "timeout": false,
+  "sec": 5.9,
+  "res": [
+   9,
+   9
+  ],
+  "fails": [],
+  "pass_tags": 9,
+  "traceback": false,
+  "bytes": 1913
+ },
+ "108_r29_contract": {
+  "exit": 0,
+  "timeout": false,
+  "sec": 0.1,
+  "res": [
+   5,
+   5
+  ],
+  "fails": [],
+  "pass_tags": 5,
+  "traceback": false,
+  "bytes": 661
+ },
+ "109_r29_machine": {
+  "exit": 1,
+  "timeout": false,
+  "sec": 6.1,
+  "res": [
+   6,
+   11
+  ],
+  "fails": [
+   "P2",
+   "P3",
+   "P5",
+   "Q2",
+   "Q4"
+  ],
+  "pass_tags": 6,
+  "traceback": false,
+  "bytes": 2499
+ },
+ "110_r29_audit": {
+  "exit": 1,
+  "timeout": false,
+  "sec": 6.5,
+  "res": [
+   4,
+   5
+  ],
+  "fails": [
+   "A3"
+  ],
+  "pass_tags": 4,
+  "traceback": false,
+  "bytes": 1033
+ },
+ "111_r30_contract": {
+  "exit": 0,
+  "timeout": false,
+  "sec": 0.1,
+  "res": [
+   5,
+   5
+  ],
+  "fails": [],
+  "pass_tags": 5,
+  "traceback": false,
+  "bytes": 671
+ },
+ "112_r30_machine": {
+  "exit": 1,
+  "timeout": false,
+  "sec": 5.9,
+  "res": [
+   5,
+   11
+  ],
+  "fails": [
+   "P1",
+   "P2",
+   "P3",
+   "P5",
+   "Q2",
+   "Q3"
+  ],
+  "pass_tags": 5,
+  "traceback": false,
+  "bytes": 2084
+ },
+ "113_r30_audit": {
+  "exit": 0,
+  "timeout": false,
+  "sec": 6.5,
+  "res": [
+   4,
+   4
+  ],
+  "fails": [],
+  "pass_tags": 4,
+  "traceback": false,
+  "bytes": 798
+ },
+ "114_r31_contract": {
+  "exit": 0,
+  "timeout": false,
+  "sec": 0.1,
+  "res": [
+   5,
+   5
+  ],
+  "fails": [],
+  "pass_tags": 5,
+  "traceback": false,
+  "bytes": 657
+ },
+ "115_r31_machine": {
+  "exit": 1,
+  "timeout": false,
+  "sec": 5.8,
+  "res": [
+   6,
+   10
+  ],
+  "fails": [
+   "P1",
+   "P2",
+   "Q2",
+   "R2"
+  ],
+  "pass_tags": 6,
+  "traceback": false,
+  "bytes": 2143
+ },
+ "116_r31_audit": {
+  "exit": 1,
+  "timeout": false,
+  "sec": 0.1,
+  "res": [
+   4,
+   5
+  ],
+  "fails": [
+   "A1"
+  ],
+  "pass_tags": 4,
+  "traceback": false,
+  "bytes": 937
+ },
+ "117_r32_contract": {
+  "exit": 0,
+  "timeout": false,
+  "sec": 0.1,
+  "res": [
+   5,
+   5
+  ],
+  "fails": [],
+  "pass_tags": 5,
+  "traceback": false,
+  "bytes": 653
+ },
+ "118_r32_machine": {
+  "exit": 1,
+  "timeout": false,
+  "sec": 7.0,
+  "res": [
+   4,
+   7
+  ],
+  "fails": [
+   "P2",
+   "P3",
+   "Q2"
+  ],
+  "pass_tags": 4,
+  "traceback": false,
+  "bytes": 1651
+ },
+ "119_r32_audit": {
+  "exit": 0,
+  "timeout": false,
+  "sec": 0.1,
+  "res": [
+   4,
+   4
+  ],
+  "fails": [],
+  "pass_tags": 4,
+  "traceback": false,
+  "bytes": 824
+ },
+ "120_r33_contract": {
+  "exit": 0,
+  "timeout": false,
+  "sec": 0.1,
+  "res": [
+   5,
+   5
+  ],
+  "fails": [],
+  "pass_tags": 5,
+  "traceback": false,
+  "bytes": 657
+ },
+ "121_r33_machine": {
+  "exit": 0,
+  "timeout": false,
+  "sec": 6.4,
+  "res": [
+   7,
+   7
+  ],
+  "fails": [],
+  "pass_tags": 7,
+  "traceback": false,
+  "bytes": 1605
+ },
+ "122_r33_audit": {
+  "exit": 0,
+  "timeout": false,
+  "sec": 6.5,
+  "res": [
+   4,
+   4
+  ],
+  "fails": [],
+  "pass_tags": 4,
+  "traceback": false,
+  "bytes": 729
+ },
+ "123_r33_register_batch": {
+  "exit": 0,
+  "timeout": false,
+  "sec": 0.2,
+  "res": [
+   null,
+   null
+  ],
+  "fails": [],
+  "pass_tags": 0,
+  "traceback": false,
+  "bytes": 598
+ },
+ "95_doc_binding": {
+  "exit": 0,
+  "timeout": false,
+  "sec": 0.2,
+  "res": [
+   null,
+   null
+  ],
+  "fails": [],
+  "pass_tags": 0,
+  "traceback": false,
+  "bytes": 878
+ },
+ "96_audit_report": {
+  "exit": 0,
+  "timeout": false,
+  "sec": 0.1,
+  "res": [
+   null,
+   null
+  ],
+  "fails": [],
+  "pass_tags": 0,
+  "traceback": false,
+  "bytes": 158
+ },
+ "97_drift_audit": {
+  "exit": 0,
+  "timeout": false,
+  "sec": 0.2,
+  "res": [
+   null,
+   null
+  ],
+  "fails": [],
+  "pass_tags": 0,
+  "traceback": false,
+  "bytes": 2143
+ },
+ "98_round_claim_check": {
+  "exit": 0,
+  "timeout": false,
+  "sec": 0.1,
+  "res": [
+   null,
+   null
+  ],
+  "fails": [],
+  "pass_tags": 0,
+  "traceback": false,
+  "bytes": 2098
+ },
+ "99_gap_blind": {
+  "exit": 0,
+  "timeout": false,
+  "sec": 5.7,
+  "res": [
+   11,
+   11
+  ],
+  "fails": [],
+  "pass_tags": 11,
+  "traceback": false,
+  "bytes": 1469
  }
 }

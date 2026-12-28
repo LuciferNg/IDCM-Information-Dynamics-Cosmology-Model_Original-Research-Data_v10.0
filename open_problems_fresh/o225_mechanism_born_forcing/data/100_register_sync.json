@@ -17,7 +17,7 @@
    "tag": "S3",
    "name": "記錄之輪次集合 ⊇ register 之輪次集合（無單邊缺漏）",
    "ok": true,
-   "detail": "記錄 = ['CLOSEOUT-2', 'CHAIN', 'CLOSEOUT-1', 'R1', 'R2', 'R3'] …（36）"
+   "detail": "記錄 = ['CLOSEOUT-2', 'CLOSEOUT-1', 'CHAIN', 'R1', 'R2', 'R3'] …（36）"
   },
   {
    "tag": "S4",
@@ -84,8 +84,8 @@
  ],
  "rounds_rec": [
   "CLOSEOUT-2",
-  "CHAIN",
   "CLOSEOUT-1",
+  "CHAIN",
   "R1",
   "R2",
   "R3",

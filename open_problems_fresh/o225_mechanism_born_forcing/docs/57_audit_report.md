@@ -1,6 +1,6 @@
 # O225 全鏈盲測審計報告（`o225-blind-audit-v1`）
 
-> **生成**：`scripts/96_audit_report.py`（可重跑；本檔由 `data/92–95` 之 JSON 生成，時間 2026-12-28 18:09）
+> **生成**：`scripts/96_audit_report.py`（可重跑；本檔由 `data/92–95` 之 JSON 生成，時間 2026-12-28 18:42）
 > **對象**：`scripts/`（全部有編號腳本＋審計引擎 92–96）、`docs/00–57`、`01_problem_record.md`（逐步重建版）
 > **唯讀聲明**：本輪審計不修改任何輪次之推導腳本與 docs；重建僅動 `01_problem_record.md`（已備份 `.bak`）。
 
@@ -13,15 +13,24 @@
 | **C 盲測重算** | 由**定義**自行實作（不 import 本 o 推導腳本、不讀輪次答案），另路重算關鍵量 | `93_audit_blind.py` | `data/93_audit_blind.json` |
 | **D 精確 null** | 以**精確組合計數**（非抽樣）評估結構之顯著性 | `93_audit_blind.py` | 同上 || **A2 漂移** | 凍結 `data/*.json` ↔ 當日重跑 ↔ 歷史日誌三方對帳 | `97_drift_audit.py` | `data/97_drift_audit.json` |
 
-## 二、A 段：重現（完成 88 支）
+## 二、A 段：重現（完成 112 支）
 
-- 完成支數 = **88**；逾時 = 0；含 Traceback = 1
-- 逾時清單 = 無
+- 完成支數 = **112**；逾時 = 1；含 Traceback = 1
+- 逾時清單 = ['03_r1_barrier']
 - Traceback 清單 = ['37_closeout_docs']（**誤報**：該支輸出本身含「Traceback 日誌…」清單字樣，非崩潰）
-- 含 FAIL 之支 = 39 支；**其 FAIL tag 集與歷史日誌逐支相同者 = 83 支**（見 A2 段）
+- 含 FAIL 之支 = 48 支；**其 FAIL tag 集與歷史日誌逐支相同者 = 83 支**（見 A2 段）
 - 說明：本項目採「被否證之預註冊原樣保留 FAIL」制度，故 FAIL 存在 ≠ 缺陷；判別標準 = **重跑是否復現同一組 FAIL tag**。
   - `05_r1_null_analysis`：FAIL = Q1,Q4
   - `06_r1_axis_sign_structure`：FAIL = S1,S2
+  - `103_r27_machine`：FAIL = O2,P4,Q1
+  - `104_r27_audit`：FAIL = A4
+  - `106_r28_machine`：FAIL = F1,F2,F3,F3-c,G5
+  - `109_r29_machine`：FAIL = P2,P3,P5,Q2,Q4
+  - `110_r29_audit`：FAIL = A3
+  - `112_r30_machine`：FAIL = P1,P2,P3,P5,Q2,Q3
+  - `115_r31_machine`：FAIL = P1,P2,Q2,R2
+  - `116_r31_audit`：FAIL = A1
+  - `118_r32_machine`：FAIL = P2,P3,Q2
   - `11_r2_g1_table`：FAIL = P5pre,P7
   - `12_r2_dyn17`：FAIL = P11,P14
   - `21_r5_tie_global`：FAIL = Q1,Q3
@@ -42,7 +51,7 @@
   - `40_r10_audit`：FAIL = E1
   - `42_r11_machine`：FAIL = T3,U1,V1,V3,V4,W1,W2,W3
   - `45_r12_machine`：FAIL = Y2,Y3,Y5,Q1,Q3,X7-c（量測律）,Z2g（預註冊子猜測）
-  - `47_chain_index`：FAIL = C2,C5
+  - `47_chain_index`：FAIL = C5
   - `49_r13_machine`：FAIL = A3,B1,B2,B3,B4,C2,C3,C4
   - `52_r14_machine`：FAIL = E1,E2,F2,F3,G3,E4,E5,E6
   - `55_r15_machine`：FAIL = G1,G2,G3,E5,E6
@@ -67,12 +76,12 @@
   - `47_chain_index`：重跑 [6, 8]；凍結 None
 - 已知**時間序敏感**之審計器（非缺陷，屬設計）：
   - `37_closeout_docs`：CO1 要求 MANIFEST 為最後寫入（§28.5 唯讀收口）；掃描期間 MANIFEST 尚未刷新故 FAIL （**MANIFEST 刷新後複驗 = 10/10**）
-  - `47_chain_index`：C2 要求每支劇本皆有日誌、C5 要求 MANIFEST 覆蓋且 sha 當前；掃描期間新引擎尚未有日誌／MANIFEST 未刷新故 FAIL （**MANIFEST 刷新後複驗 = 7/8**）
+  - `47_chain_index`：C2 要求每支劇本皆有日誌、C5 要求 MANIFEST 覆蓋且 sha 當前；掃描期間新引擎尚未有日誌／MANIFEST 未刷新故 FAIL （**MANIFEST 刷新後複驗 = 8/8**）
 - 無凍結 JSON 可對（僅日誌承載）= 0 支。
 
 ## 四、B 段：宣稱 ↔ 證據綁定
 
-- 有日誌之腳本判決數 = **128**；已綁定 = **128**；未綁定 = **0**
+- 有日誌之腳本判決數 = **143**；已綁定 = **143**；未綁定 = **0**
 - 未綁定清單 = 無 🔴
 
 ## 四-b、Q1 段：逐輪文檔聲稱 ↔ 重跑（`98`）

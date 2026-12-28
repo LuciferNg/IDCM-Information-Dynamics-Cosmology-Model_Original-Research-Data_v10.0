@@ -31,11 +31,9 @@
  },
  "gate": "OPEN",
  "preregister": {
-  "notes": 27,
-  "preregister_class": 13,
-  "results_notes": [
-   "R6 結果：enforcer 8/8（含見數前註冊核 9 條 pre-note、0 條結果 note）、機器 24 9/"
-  ]
+  "notes": 0,
+  "preregister_class": 0,
+  "results_notes": []
  },
  "enforced": {
   "files": [
@@ -120,7 +118,7 @@
    "tag": "C8",
    "name": "見數前註冊核：R6 於 register 之註冊 note ≥ 6 條，且**未含任何結果 note**（避免後驗污染）",
    "ok": false,
-   "detail": "note 數 = 27 ; 見數前類 = 13 ; 結果 note = ['R6 結果：enforcer 8/8（含見數前註冊核 9 條 pre-note、0 條結果 note）、機器 24 9/']"
+   "detail": "note 數 = 0 ; 見數前類 = 0 ; 結果 note = []"
   }
  ]
 }

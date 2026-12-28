@@ -28,8 +28,8 @@
   }
  },
  "labels_missing": [],
- "pre_notes": 22,
- "result_notes": 1,
+ "pre_notes": 0,
+ "result_notes": 0,
  "gate": "OPEN",
  "claims": [
   {
@@ -78,7 +78,7 @@
    "tag": "C8",
    "name": "見數前註冊核：R8 於 register 之 note 數 ≥ 10 且未含任何結果 note（結果 note 尚未寫入）",
    "ok": false,
-   "detail": "pre-note = 22 ; 結果 note = 1"
+   "detail": "pre-note = 0 ; 結果 note = 0"
   }
  ]
 }

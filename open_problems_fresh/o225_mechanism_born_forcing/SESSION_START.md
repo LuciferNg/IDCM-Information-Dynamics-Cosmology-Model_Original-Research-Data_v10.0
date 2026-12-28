@@ -102,3 +102,10 @@
 - **人手入站 #6**（`handoff_receipt` from O222）：PHYS-1 三問裁決 —— ① M-b 1 bit = **讀出約定**，非物理輸入；② 欄義對照：O222 **不裁欄義**（O225 內部索引約定；憲章 B3 不依賴）；B3 正文不變，S_TT 判準記為精細化附註；**場論轉譯屬 O224 域**；③ **B3 以此水位結案 = 接受**（結構層五項全閉）⟹ Q4 阻塞解除，Q4 closed。
 - **處置**：`O225/PHYS-1` → closed（ref `o222.../docs/74_r54_phys1_adjudication.md`）；`O225` 主項 → **closed**；已回執 O222（`handoff --receipt`）。
 - 四件套狀態行同步：record metadata `state: closed`；`final_result` 狀態行 ✅ 閉合；README O225 行 ✅ 閉合。
+
+### R35 全鏈重跑（92/93/95，2026-12-28）
+
+- `92_audit_sweep`：A 段 116 支完成；異常 2：`03_r1_barrier` 600s 逾時 → 獨立重跑（828s）**19/19 PASS**（已更新 json 對應項＋註）；`37_closeout_docs` CO1 因 MANIFEST 時序（重跑覆蓋後重建 ⟹ 10/10 ✓；traceback 屬既有）。
+- `93_audit_blind`：**12/12 PASS**（B01–B12）。
+- `95_doc_binding`：已綁定 143、未綁定 0（鬆綁定 33，非缺口）。
+- 回歸後：36 32/32｜37 10/10｜47 8/8｜82 8/8｜100 5/5；MANIFEST n=630。

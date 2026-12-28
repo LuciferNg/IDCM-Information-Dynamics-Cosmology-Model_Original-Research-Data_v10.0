@@ -7,19 +7,19 @@
    "tag": "T0",
    "name": "水位表建立：列出全部檔案之 mtime／上次 closed-out；「從未 closed-out」者全檔驗（本輪）",
    "ok": true,
-   "detail": "檔案數 = 603 ; 從未 closed-out = 0 ; 上次 closed-out 後有變更 = 3"
+   "detail": "檔案數 = 634 ; 從未 closed-out = 0 ; 上次 closed-out 後有變更 = 0"
   },
   {
    "tag": "CO1",
    "name": "MANIFEST 覆蓋（§39）：磁碟檔案 − MANIFEST 鍵 = 0（缺者僅新增收錄）",
    "ok": true,
-   "detail": "磁碟 = 594 ; MANIFEST = 599 ; 未收錄 = 0 []"
+   "detail": "磁碟 = 625 ; MANIFEST = 630 ; 未收錄 = 0 []"
   },
   {
    "tag": "CO2",
    "name": "MANIFEST 內容漂移：非預期漂移 = 0（活文檔與本輪自身產物之漂移屬預期，詳見 data/37 之 refreshed 清單）",
    "ok": true,
-   "detail": "漂移 = 10（其中非預期 = 0 []）"
+   "detail": "漂移 = 3（其中非預期 = 0 []）"
   },
   {
    "tag": "CO3",
@@ -64,7 +64,7 @@
    "detail": "missing = []"
   }
  ],
- "watermark_files": 603,
+ "watermark_files": 634,
  "firstrun_logs": [
   "04_r1_audit_firstrun_crudesgn.out",
   "07_r1_tie_mechanism_firstrun_factor2.out",
@@ -401,16 +401,9 @@
   }
  ],
  "refreshed": [
-  "data/100_register_sync.json",
-  "data/101_audit_index.json",
   "data/47_chain_index.json",
-  "data/92_audit_sweep.json",
-  "docs/57_audit_report.md",
-  "logs/100_register_sync.out",
-  "logs/101_audit_index.out",
-  "logs/47_chain_index.out",
-  "logs/92_audit_sweep.out",
-  "logs/96_audit_report.out"
+  "logs/37_closeout_docs.out",
+  "logs/47_chain_index.out"
  ],
- "now": "2026-12-28 18:14"
+ "now": "2026-12-28 18:58"
 }
