@@ -18,7 +18,11 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(HERE)
 REPO = os.path.abspath(os.path.join(BASE, '..', '..'))
-REG = os.path.join(REPO, 'problem_register', 'register.jsonl')
+_RGD = os.path.join(REPO, 'problem_register')
+if not os.path.isdir(_RGD):
+    _RGD = os.path.join(os.path.dirname(REPO), 'problem_register')
+# 2026-12-28 fallback（O222 audit 通知）：register 已遷至 IDCM-Original/problem_register
+REG = os.path.join(_RGD, 'register.jsonl')
 REC = os.path.join(BASE, '01_problem_record.md')
 RES = []
 
@@ -53,7 +57,7 @@ def main():
     check('S3', '記錄之輪次集合 ⊇ register 之輪次集合（無單邊缺漏）',
           set(rounds_rec) >= set(r for r in rounds_reg if r.startswith('R')),
           '記錄 = %s …（%d）' % (rounds_rec[:6], len(rounds_rec)))
-    inv_rec = set(re.findall(r'\*\*(MECH-\d|Z10-\d|STT-\d|CRIT-\d|MISC-\d|PHYS-\d)\*\*', rec))
+    inv_rec = set(re.findall(r'\*\*(MECH-\d|Z10-\d|STT-\d|CRIT-\d|MISC-\d|PHYS-\d|RB-\d)\*\*', rec))  # 2026-12-28：加 RB-1（R34 審計-驗新項；append-only）
     cmp_reg = set(i for i in items_reg if i != 'CLOSEOUT-2')
     check('S4', '記錄 §三十七 清冊項 ↔ register 非輪次項互相覆蓋（CLOSEOUT-2 屬輪次不計）',
           inv_rec == cmp_reg, '記錄清冊 = %s；register = %s' % (sorted(inv_rec), sorted(cmp_reg)))

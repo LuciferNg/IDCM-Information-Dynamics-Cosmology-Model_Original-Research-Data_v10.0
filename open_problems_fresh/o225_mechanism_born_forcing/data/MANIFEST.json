@@ -1,11 +1,11 @@
 {
  "rules": "o225-manifest-v10",
- "n_files": 594,
+ "n_files": 599,
  "files": [
   {
    "path": "01_problem_record.md",
-   "bytes": 118660,
-   "sha256": "8a52685f77eadf7e33b59fad149c1ec1ce8f88b622d9e1cc2672195f5a737442",
+   "bytes": 120939,
+   "sha256": "3d29d443863e7258bd51bff9fb347aaef889e311fc0178248c663350221b70aa",
    "refreshed_by": "closeout-v1"
   },
   {
@@ -123,6 +123,30 @@
    "refreshed_by": "closeout-v1"
   },
   {
+   "path": "01_problem_record.md.pre_rebuild2_20261228_0450.bak",
+   "bytes": 118660,
+   "sha256": "8a52685f77eadf7e33b59fad149c1ec1ce8f88b622d9e1cc2672195f5a737442",
+   "refreshed_by": "closeout-v1"
+  },
+  {
+   "path": "01_problem_record.md.pre_rebuild2_20261228_0604.bak",
+   "bytes": 118692,
+   "sha256": "e6d58ba589b85e752a1bb00733843589019fb4cb9a1101fe2dd3005be92dfa9f",
+   "refreshed_by": "closeout-v1"
+  },
+  {
+   "path": "01_problem_record.md.pre_rebuild2_20261228_1528.bak",
+   "bytes": 118692,
+   "sha256": "e6d58ba589b85e752a1bb00733843589019fb4cb9a1101fe2dd3005be92dfa9f",
+   "refreshed_by": "closeout-v1"
+  },
+  {
+   "path": "01_problem_record.md.pre_rebuild2_20261228_1530.bak",
+   "bytes": 119627,
+   "sha256": "debb036bbdb1b5f9fef4f986303b24ee20682a9ee8a61d9fb3c16dad79bc5b77",
+   "refreshed_by": "closeout-v1"
+  },
+  {
    "path": "01_problem_record.md.pre_rebuild_2026-10-01.bak",
    "bytes": 49707,
    "sha256": "20b15f950b06587195775a7ce6307ceb2f91b28de22eed71f3e550106bbb0a26",
@@ -130,8 +154,8 @@
   },
   {
    "path": "SESSION_START.md",
-   "bytes": 4091,
-   "sha256": "dc39de0b604b6179907b429c14a734429823f6cadd46920627fb377812fec88e",
+   "bytes": 8494,
+   "sha256": "64df93a2f01db9bc9b02a6bab82a54ae40a9b27f99f1236317060dd4c1b760be",
    "refreshed_by": "closeout-v1"
   },
   {
@@ -178,8 +202,8 @@
   },
   {
    "path": "data/100_register_sync.json",
-   "bytes": 2304,
-   "sha256": "2ac85e727ac043cd1a5754ebd804ea2e8f93a7257d90f961850ddb4ef069ba86",
+   "bytes": 2348,
+   "sha256": "9d0e29ebdafa47aa0e9e690c383ccc3e3295bdc1c64b0cf5ebb1e2c0d33697aa",
    "refreshed_by": "closeout-v1"
   },
   {
@@ -587,7 +611,7 @@
   {
    "path": "data/47_chain_index.json",
    "bytes": 1918,
-   "sha256": "f81fd0eacbc885378532ac589226f80366135b422cfca1e145c022413a4dbe1a",
+   "sha256": "7fdf041de62bc80af74d7342bb4409c85764400af5d8a11d48b4b064a07f60c6",
    "refreshed_by": "closeout-v1"
   },
   {
@@ -791,7 +815,7 @@
   {
    "path": "data/82_o225_closeout2_docs.json",
    "bytes": 5762,
-   "sha256": "e13d2b47b53d7764b77929d9742cea1e24a68476f2a98bebb4aa82f822b2e3e0",
+   "sha256": "6ac30ee94b0bef1a438bb0fe726982d2865dcc4099ab2996c91e05e8d2c323ab",
    "refreshed_by": "closeout-v1"
   },
   {
@@ -1042,8 +1066,8 @@
   },
   {
    "path": "docs/26_script_chain_index.md",
-   "bytes": 9564,
-   "sha256": "0092d3e9e7a61d37297d059f24b404210f18b6304bb78d0a4e1c854ea9967327",
+   "bytes": 9673,
+   "sha256": "332a15888ba52a09d0c178c9142f6dca923fec8af242850f116644835187956c",
    "refreshed_by": "closeout-v1"
   },
   {
@@ -1229,7 +1253,7 @@
   {
    "path": "docs/57_audit_report.md",
    "bytes": 10472,
-   "sha256": "1bd0a3d3d4f8d28217ca5dafc00f383f6cbd8be37d46aebce32fab86a441150d",
+   "sha256": "d5cefe62c01df6dd8e57dc1eb34452c9780357e7f9041e7ec64e186b1122c517",
    "refreshed_by": "closeout-v1"
   },
   {
@@ -1318,8 +1342,8 @@
   },
   {
    "path": "final_result.md",
-   "bytes": 13459,
-   "sha256": "d60058b8d77c9160f3e8e3aec365c11e0ffddef13fada695f92429920573d5ab",
+   "bytes": 14987,
+   "sha256": "d81c896e22d82dcede9bae05929925bccb500a4e2da352309b0bfb8e60a5e194",
    "refreshed_by": "closeout-v1"
   },
   {
@@ -1378,8 +1402,8 @@
   },
   {
    "path": "logs/100_register_sync.out",
-   "bytes": 1325,
-   "sha256": "0cf29fb63cdf570b1abe55cbf7823f48678526b504e6fee797c5aacf797b3540",
+   "bytes": 1349,
+   "sha256": "42c744bb4777a77ede00739dd2c33ed9b097d30129b01e4affc5134280f7798d",
    "refreshed_by": "closeout-v1"
   },
   {
@@ -1534,8 +1558,8 @@
   },
   {
    "path": "logs/123_r33_register_batch.out",
-   "bytes": 270,
-   "sha256": "ba06dae9035cccfe5545e207857c227c5d1d9470f6c7a04f0217974a5156964c",
+   "bytes": 634,
+   "sha256": "a7dbc8c5aa4c47fcacad1a89c0aea6cf6f3e3b5f2e27dfdaeb5d0b05aed4e7a1",
    "refreshed_by": "closeout-v1"
   },
   {
@@ -1834,8 +1858,8 @@
   },
   {
    "path": "logs/37_closeout_docs.out",
-   "bytes": 0,
-   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 2702,
+   "sha256": "b178ba71c01abf7d719f8a7c0c018052d0a29097b1d5c8b1e951cf519a337e77",
    "refreshed_by": "closeout-v1"
   },
   {
@@ -1961,7 +1985,7 @@
   {
    "path": "logs/47_chain_index.out",
    "bytes": 1500,
-   "sha256": "8873956ac833fb6184ad629131537ffedc6907ede67d5397b69e470350876fac",
+   "sha256": "159d99f53ebaa364584c140c59dabe47d990e8093541ed5e2f500aef689c25cf",
    "refreshed_by": "closeout-v1"
   },
   {
@@ -2195,7 +2219,7 @@
   {
    "path": "logs/82_o225_closeout2_docs.out",
    "bytes": 1313,
-   "sha256": "d74c66b4b9cc90fb66ac7a8e46ad86f8ed93aef112054fb29265976b0f07755c",
+   "sha256": "1857faad5b4acf2670beb7c6da6e5c273a47792a3007c16adbf6ca2eeda31641",
    "refreshed_by": "closeout-v1"
   },
   {
@@ -2795,7 +2819,13 @@
   {
    "path": "logs/94_record_rebuild.out",
    "bytes": 295,
-   "sha256": "bb146d2eacc991362de6edaeba237560cf2cb12f336a9d7e79631dcc831cb4d6",
+   "sha256": "e6ac41d0b2ac77f1d68539ff87a505719bf01b2e4811b414f1e698839b50ec22",
+   "refreshed_by": "closeout-v1"
+  },
+  {
+   "path": "logs/94_record_rebuild_force.out",
+   "bytes": 295,
+   "sha256": "5f8282e2edfc1805d2e615e9aec357d8bc17e72955cec5a88c247460d5747ee1",
    "refreshed_by": "closeout-v1"
   },
   {
@@ -2878,8 +2908,8 @@
   },
   {
    "path": "scripts/100_register_sync.py",
-   "bytes": 4907,
-   "sha256": "cd72ac2d6ae24a2b17225ef82f2be7ba512584e84108d20068e57c31f52e6cb6",
+   "bytes": 5196,
+   "sha256": "bdbad501966e2ea8c671b46528393dc717c7b2dc8cbeb265685406738dfe746d",
    "refreshed_by": "closeout-v1"
   },
   {
@@ -3028,8 +3058,8 @@
   },
   {
    "path": "scripts/123_r33_register_batch.py",
-   "bytes": 3451,
-   "sha256": "d15ef4382e7eb7d923febee2a5fe9feab308715d8aa4880334d516aa8e44f738",
+   "bytes": 3825,
+   "sha256": "02e41d3358ce69366d148a2a5f57faefd718b3b12f98be639fddb82cc464c527",
    "refreshed_by": "closeout-v1"
   },
   {
@@ -3124,8 +3154,8 @@
   },
   {
    "path": "scripts/27_r7_contract.py",
-   "bytes": 6400,
-   "sha256": "0487585aaa2a66fe2812607416574b8026e0ca139d2c17359098ffd45f5d3911",
+   "bytes": 6621,
+   "sha256": "b49042685e110dd77c670ea0ceabd1f1d177f84181b821a9e477efe9e310cd8e",
    "refreshed_by": "closeout-v1"
   },
   {
@@ -3160,8 +3190,8 @@
   },
   {
    "path": "scripts/33_r9_contract.py",
-   "bytes": 7311,
-   "sha256": "bf173912927027bd4e952fb4866a1f6286a784886b387fa4eeb366a7503b6577",
+   "bytes": 7532,
+   "sha256": "fdbd04fa28856a6e7c41256a28e9c90fd9c4ea66a460db851f09623e04eaf2f3",
    "refreshed_by": "closeout-v1"
   },
   {
@@ -3526,8 +3556,8 @@
   },
   {
    "path": "scripts/94_record_rebuild.py",
-   "bytes": 20034,
-   "sha256": "9f9a41162d40b34d050eb96e8ef6f329e4d145e715d8b07a23db7a52e5d7f326",
+   "bytes": 22124,
+   "sha256": "f73a64c84971d6323a05deca80060982de2b311ce6417cb7d496da5242dfc5ae",
    "refreshed_by": "closeout-v1"
   },
   {
@@ -3573,7 +3603,7 @@
   "data/81_o225_closeout2_audit.json",
   "data/MANIFEST.json"
  ],
- "note": "2026-10-09：block-state 更正後重建。",
+ "note": "2026-12-28 R35：92/93/95 重跑前之 commit（92 json 還原至 HEAD）",
  "rounds": {
   "closeout-v1": []
  }

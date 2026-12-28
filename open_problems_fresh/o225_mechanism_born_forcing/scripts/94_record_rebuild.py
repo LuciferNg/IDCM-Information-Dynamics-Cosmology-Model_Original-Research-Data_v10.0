@@ -109,6 +109,7 @@ def headline(docfile, limit=1500):
 
 def main():
     dry = '--dry' in sys.argv
+    out_path = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else None
     sweep_p = os.path.join(DATA, '92_audit_sweep.json')
     blind_p = os.path.join(DATA, '93_audit_blind.json')
     sweep = json.load(io.open(sweep_p, encoding='utf-8')) if os.path.exists(sweep_p) else {}
@@ -122,6 +123,10 @@ def main():
 
     reg_notes = {}
     regp = os.path.join(os.path.abspath(os.path.join(BASE, '..', '..')), 'problem_register', 'register.jsonl')
+    if not os.path.exists(regp):  # 2026-12-28 fallback：register 已遷至 IDCM-Original/problem_register（O222 audit 通知）
+        _alt = os.path.join(os.path.dirname(os.path.abspath(os.path.join(BASE, '..', '..'))), 'problem_register', 'register.jsonl')
+        if os.path.exists(_alt):
+            regp = _alt
     if os.path.exists(regp):
         for ln in io.open(regp, encoding='utf-8'):
             if not ln.strip():
@@ -256,6 +261,10 @@ def main():
                  '校正：R31 P2 ✗ = 88-子域假象；凍結 T3 0/50 = 全欄域判準（三者自洽）。'
                  '~ 新 🔴 0 項見 `docs/71_r33_results.md` §三；餘 PHYS-1（跨 O 待下游裁決，書面判定見 `docs/71_r33_results.md` §三；已 handoff O222）。')
     extra.append('')
+    extra.append('> **R34 增量（append-only，2026-12-28）**：**RB-1** ✅ closed —— `94` 重建縮水根因：`regp` 讀 repo 根 '
+                 '`problem_register`（已遷 `IDCM-Original/problem_register`）⟹ `reg_notes` 空 ⟹ 各輪「register 記載」行流失'
+                 '（118,692→116,392 bytes）；已加 fallback ＋ 兩道守衛（pre-backup exit 2／shrink exit 3）；重建 119,627 bytes。')
+    extra.append('')
     extra.append('> **新 🔴 3 項見 `docs/65_r30_results.md`**（殘餘 Z10-1／Z10-2 ＋ MECH-1；各有書面判定，承 docs/65 §四 清冊更新）。')
     extra.append('')
     extra.append('**register 條目（`O225/*`）**：R1–R26 逐輪 27 條 ＋ CLOSEOUT-2 ＋ MECH-1／MECH-2／Z10-1／Z10-2／STT-1（R24–R26 已閉）＋ CRIT-1（R27 閉）／CRIT-2（R28 閉）／MISC-1（R28 partial）／CRIT-3／MISC-2／PHYS-1（未閉）。')
@@ -297,14 +306,32 @@ def main():
     ls = rec.split('\n')
     for i, l in enumerate(ls):
         if l.startswith('> **狀態'):
-            if 'R1–R23' not in l:
+            if '水位' not in l:
                 ls[i] = l.rstrip() + '｜**水位：R1–R23 全 DONE；R24–R26 已閉**'
             break
     rec = '\n'.join(ls)
     print('重建後 bytes = %d（原 %d）｜節數 = %d' % (len(rec.encode()), len(cur.encode()), len(parts)))
+    if out_path:
+        io.open(out_path, 'w', encoding='utf-8').write(rec)
+        print('（--out：已寫 %s）' % out_path); return 0
     if dry:
         print('（--dry：未寫入）'); return 0
     bak = recp + '.pre_rebuild2_%s.bak' % time.strftime('%Y%m%d_%H%M')
+    # 【AUDIT 2026-12-21 發還·自家】pre-backup 檢查：
+    #   目標存在且新過最新備份 ⟹ 目標於備份後有改動 ⟹ 拒寫（逃生：--force）
+    import glob as _glob
+    _prev = sorted(_glob.glob(recp + '.pre_rebuild2_*.bak'), key=os.path.getmtime)
+    if os.path.exists(recp) and _prev and os.path.getmtime(recp) > os.path.getmtime(_prev[-1]) \
+            and '--force' not in sys.argv:
+        print('REFUSE(pre-backup)：目標 mtime 新過最新備份 %s —— 備份後目標有改動，拒寫（逃生：--force）'
+              % os.path.basename(_prev[-1]))
+        return 2
+    # 附加守衛（2026-12-28 事故：重跑後記錄 118660→116340 bytes，R1 節「1/72」等丟失）：
+    #   重建文本短於現檔 ⟹ 疑內容流失 ⟹ 拒寫（逃生：--force）
+    if len(rec.encode()) < len(cur.encode()) and '--force' not in sys.argv:
+        print('REFUSE(shrink)：重建文本 %d bytes < 現檔 %d bytes —— 疑內容流失，拒寫（逃生：--force）'
+              % (len(rec.encode()), len(cur.encode())))
+        return 3
     shutil.copy(recp, bak)
     io.open(recp, 'w', encoding='utf-8').write(rec)
     print('已寫入 %s（備份 %s）' % (recp, os.path.basename(bak)))

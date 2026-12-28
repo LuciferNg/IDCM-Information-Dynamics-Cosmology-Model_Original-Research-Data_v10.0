@@ -9,7 +9,9 @@ import subprocess
 import sys
 
 R0 = '/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat'
-P = R0 + '/problem_register/register.py'
+_RGD = os.path.join(R0, 'problem_register') if os.path.isdir(os.path.join(R0, 'problem_register')) else os.path.join(os.path.dirname(R0), 'problem_register')
+# 2026-12-28 fallback（O222 audit 通知）：register 已遷至 IDCM-Original/problem_register
+P = os.path.join(_RGD, 'register.py')
 REF = 'open_problems_fresh/o225_mechanism_born_forcing/docs/71_r33_results.md'
 N1 = '閘 120=5/5 OPEN；機器 121=7/7；審計 122=4/4。MECH-1 否定閉合（512 完備類全測）；STT-1 正面閉合（S_TT為0 ⟺ 階2 centralizer 對合；50/50 且非零 0/12）；Z10-1 正面閉合（Z10 = φ-聯集；5 對純類）；Z10-2 閉合（F2 複核）；MISC-2 否定閉合（4 元組混合格）。校正：R31 P2 ✗ = 88-子域假象；凍結 T3 0/50 = 全欄判準。'
 N2 = '否定閉合：512 完備候選類（7 符號分量子集乘積 × 零/型別過濾）全 30 T-欄無一與 const8 相符 ⟹ dind 於 V(a) 恆定不由 u 之符號結構（本類）決定。'
@@ -19,7 +21,7 @@ N5 = '閉合：F2 複核 const8=[39,40,41,42,51,52,53,54]（30 T-欄）⟹ W_a �
 N6 = '否定閉合：混合 orbit 內 4 元組簽名格含混合型別格（例 (1,-1,-1,1) 含 edge/face/vertex）⟹ 4 元組之任何函數不可分型別。'
 
 
-_LEDGER = os.path.join(R0, 'problem_register', 'register.jsonl')
+_LEDGER = os.path.join(_RGD, 'register.jsonl')
 
 
 def _seen(pid, kind, ref):
@@ -37,8 +39,11 @@ def _seen(pid, kind, ref):
 
 
 def run(args):
-    pid = args[1] if len(args) > 1 else ''
-    kind = args[0]
+    pid = ''
+    for i, x in enumerate(args):
+        if x == '--pid' and i + 1 < len(args):
+            pid = args[i + 1]
+    kind = {'close': 'closed', 'register': 'registered'}.get(args[0], args[0])
     ref = None
     for i, a in enumerate(args):
         if a == '--ref' and i + 1 < len(args):

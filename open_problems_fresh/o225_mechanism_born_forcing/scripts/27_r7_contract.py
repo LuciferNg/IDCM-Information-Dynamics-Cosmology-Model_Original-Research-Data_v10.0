@@ -19,7 +19,11 @@ REPO = '/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat'
 DATA = os.path.join(ROOT, 'data')
 DOCS = os.path.join(ROOT, 'docs')
 O222 = os.path.join(REPO, 'open_problems_fresh/o222_qm_evaluation_semantics')
-REG = os.path.join(REPO, 'problem_register/register.jsonl')
+_RGD = os.path.join(REPO, 'problem_register')
+if not os.path.isdir(_RGD):
+    _RGD = os.path.join(os.path.dirname(REPO), 'problem_register')
+# 2026-12-28 fallback（O222 audit 通知）：register 已遷至 IDCM-Original/problem_register
+REG = os.path.join(_RGD, 'register.jsonl')
 RULES = 'r7-delta-as-parity-count-v1'
 FORBIDDEN = ('math', 'random', 'numpy', 'scipy', 'statistics', 'cmath', 'decimal', 'secrets', 'mpmath')
 LABELS = ['A1', 'A2', 'A3', 'A5', 'A6', 'A7', 'B1', 'B2', 'B3']

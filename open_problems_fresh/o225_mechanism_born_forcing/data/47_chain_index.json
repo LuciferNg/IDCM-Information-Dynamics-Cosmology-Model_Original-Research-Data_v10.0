@@ -13,7 +13,7 @@
    "tag": "C2",
    "name": "每劇本皆有 ≥1 執行日誌（依編號前綴）",
    "ok": true,
-   "detail": "無 log 之劇本 = 無 ; logs/ = 252"
+   "detail": "無 log 之劇本 = 無 ; logs/ = 253"
   },
   {
    "tag": "C3",
@@ -25,7 +25,7 @@
    "tag": "C4",
    "name": "docs 對映：docs/*.md ≥ 26 件且 01_problem_record 引用 scripts/ 之數 ≥ 43",
    "ok": true,
-   "detail": "docs = 72 ; 引用數 = 250"
+   "detail": "docs = 72 ; 引用數 = 256"
   },
   {
    "tag": "C5",
@@ -37,19 +37,19 @@
    "tag": "C7",
    "name": "文檔內 scripts/ 引用全部解析（O225 自身 or O222 凍結輸入；範圍／簡寫另計）",
    "ok": true,
-   "detail": "可解析 = 310 ; 簡寫（範圍／純數字）= 106 個 ; 未解析 = 無"
+   "detail": "可解析 = 318 ; 簡寫（範圍／純數字）= 106 個 ; 未解析 = 無"
   },
   {
    "tag": "C8",
    "name": "每輪皆可由鏈表自足重跑（鏈表列明合約→機器→審計指令）",
    "ok": true,
-   "detail": "輪次指令數 = 28 ; scratch 探針登錄 = 0 件"
+   "detail": "輪次指令數 = 28 ; scratch 探針登錄 = 2 件"
   },
   {
    "tag": "C6",
    "name": "鏈表已生成 docs/26_script_chain_index.md（26_script_chain_index.md）",
    "ok": true,
-   "detail": "行數 = 133"
+   "detail": "行數 = 136"
   }
  ],
  "declared_gaps": [
@@ -57,7 +57,7 @@
   9
  ],
  "n_scripts": 121,
- "n_logs": 252,
+ "n_logs": 253,
  "n_data": 129,
  "rounds": [
   "R0",

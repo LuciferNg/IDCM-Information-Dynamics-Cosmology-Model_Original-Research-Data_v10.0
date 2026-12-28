@@ -1,6 +1,6 @@
 # O225 全鏈盲測審計報告（`o225-blind-audit-v1`）
 
-> **生成**：`scripts/96_audit_report.py`（可重跑；本檔由 `data/92–95` 之 JSON 生成，時間 2026-10-09 13:11）
+> **生成**：`scripts/96_audit_report.py`（可重跑；本檔由 `data/92–95` 之 JSON 生成，時間 2026-12-28 18:09）
 > **對象**：`scripts/`（全部有編號腳本＋審計引擎 92–96）、`docs/00–57`、`01_problem_record.md`（逐步重建版）
 > **唯讀聲明**：本輪審計不修改任何輪次之推導腳本與 docs；重建僅動 `01_problem_record.md`（已備份 `.bak`）。
 
@@ -67,7 +67,7 @@
   - `47_chain_index`：重跑 [6, 8]；凍結 None
 - 已知**時間序敏感**之審計器（非缺陷，屬設計）：
   - `37_closeout_docs`：CO1 要求 MANIFEST 為最後寫入（§28.5 唯讀收口）；掃描期間 MANIFEST 尚未刷新故 FAIL （**MANIFEST 刷新後複驗 = 10/10**）
-  - `47_chain_index`：C2 要求每支劇本皆有日誌、C5 要求 MANIFEST 覆蓋且 sha 當前；掃描期間新引擎尚未有日誌／MANIFEST 未刷新故 FAIL （**MANIFEST 刷新後複驗 = 8/8**）
+  - `47_chain_index`：C2 要求每支劇本皆有日誌、C5 要求 MANIFEST 覆蓋且 sha 當前；掃描期間新引擎尚未有日誌／MANIFEST 未刷新故 FAIL （**MANIFEST 刷新後複驗 = 7/8**）
 - 無凍結 JSON 可對（僅日誌承載）= 0 支。
 
 ## 四、B 段：宣稱 ↔ 證據綁定

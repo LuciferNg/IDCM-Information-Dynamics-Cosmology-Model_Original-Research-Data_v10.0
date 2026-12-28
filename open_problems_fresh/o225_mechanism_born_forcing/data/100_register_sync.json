@@ -11,19 +11,19 @@
    "tag": "S2",
    "name": "清冊九項於 register 齊備（MECH/Z10/STT 已閉；CRIT/MISC/PHYS 未閉）",
    "ok": true,
-   "detail": "register 非輪次項 = ['CLOSEOUT-2', 'CRIT-1', 'CRIT-2', 'CRIT-3', 'MECH-1', 'MECH-2', 'MISC-1', 'MISC-2', 'PHYS-1', 'STT-1', 'Z10-1', 'Z10-2']；缺 = 無"
+   "detail": "register 非輪次項 = ['CLOSEOUT-2', 'CRIT-1', 'CRIT-2', 'CRIT-3', 'MECH-1', 'MECH-2', 'MISC-1', 'MISC-2', 'PHYS-1', 'RB-1', 'STT-1', 'Z10-1', 'Z10-2']；缺 = 無"
   },
   {
    "tag": "S3",
    "name": "記錄之輪次集合 ⊇ register 之輪次集合（無單邊缺漏）",
    "ok": true,
-   "detail": "記錄 = ['CLOSEOUT-2', 'CLOSEOUT-1', 'CHAIN', 'R1', 'R2', 'R3'] …（36）"
+   "detail": "記錄 = ['CLOSEOUT-2', 'CHAIN', 'CLOSEOUT-1', 'R1', 'R2', 'R3'] …（36）"
   },
   {
    "tag": "S4",
    "name": "記錄 §三十七 清冊項 ↔ register 非輪次項互相覆蓋（CLOSEOUT-2 屬輪次不計）",
    "ok": true,
-   "detail": "記錄清冊 = ['CRIT-1', 'CRIT-2', 'CRIT-3', 'MECH-1', 'MECH-2', 'MISC-1', 'MISC-2', 'PHYS-1', 'STT-1', 'Z10-1', 'Z10-2']；register = ['CRIT-1', 'CRIT-2', 'CRIT-3', 'MECH-1', 'MECH-2', 'MISC-1', 'MISC-2', 'PHYS-1', 'STT-1', 'Z10-1', 'Z10-2']"
+   "detail": "記錄清冊 = ['CRIT-1', 'CRIT-2', 'CRIT-3', 'MECH-1', 'MECH-2', 'MISC-1', 'MISC-2', 'PHYS-1', 'RB-1', 'STT-1', 'Z10-1', 'Z10-2']；register = ['CRIT-1', 'CRIT-2', 'CRIT-3', 'MECH-1', 'MECH-2', 'MISC-1', 'MISC-2', 'PHYS-1', 'RB-1', 'STT-1', 'Z10-1', 'Z10-2']"
   },
   {
    "tag": "S5",
@@ -77,14 +77,15 @@
   "MISC-1",
   "MISC-2",
   "PHYS-1",
+  "RB-1",
   "STT-1",
   "Z10-1",
   "Z10-2"
  ],
  "rounds_rec": [
   "CLOSEOUT-2",
-  "CLOSEOUT-1",
   "CHAIN",
+  "CLOSEOUT-1",
   "R1",
   "R2",
   "R3",
@@ -128,6 +129,7 @@
   "MISC-1",
   "MISC-2",
   "PHYS-1",
+  "RB-1",
   "STT-1",
   "Z10-1",
   "Z10-2"

@@ -3,7 +3,7 @@
 <!-- registry
 pid:     O225
 title:   機制層 Born 權重／概率結構之強制（Mechanism-Level Born Forcing）
-state:   partial
+state:   closed
 verdict: -
 flags:   -
 owner:   O225
@@ -15,7 +15,7 @@ source:  O222 完整性 closeout 分流（調律者指令 2026-09-30：「開新
 -->
 <!-- 2026-10-09 更正：block state 原 registered（建檔期）→ partial（register 實況；R1–R33 全收口後僅 PHYS-1 待下游裁決）。原文值保留於 register 歷史。 -->
 
-> **狀態**: 📄 **已註冊 — 目標已定（依 O222 no-go 邊界憲章 `docs/45`）**｜**水位：R1–R23 全 DONE；R24–R26 已閉**
+> **狀態**: 📄 **已註冊 — 目標已定（依 O222 no-go 邊界憲章 `docs/45`）**｜**水位：R1–R33 全 DONE（R24–R33 已閉；狀態行同步 2026-12-28）**
 > **建立/更新**: 2026-09-30 / 重建 2026-10-01｜**位置**: `open_problems_fresh/o225_mechanism_born_forcing/`
 > **前置**: **O222 保留開放作最終裁決及整合**；本 o 承接憲章判決項：**B3 · 機制層 Born 權重缺席**
 > **目標權威來源**: `open_problems_fresh/o222_qm_evaluation_semantics/docs/45_no_go_boundary_charter.md`
@@ -69,6 +69,32 @@ source:  O222 完整性 closeout 分流（調律者指令 2026-09-30：「開新
 > 重跑引擎：`scripts/92_audit_sweep.py`（全支逐支重跑）＋ `scripts/93_audit_blind.py`（獨立重算＋精確 null）
 > ＋ `scripts/95_doc_binding.py`（宣稱↔證據綁定）；審計報告：`docs/57_audit_report.md`。
 > **水位：R1–R23 全 DONE**（close-out 第二輪 81=9/9、82=8/8）＋ **R24–R26 已閉**（MECH-1/2、Z10-1/2、STT-1；見 §三十四–§三十六）。
+> 事故與第一版還原見 `docs/54_doc_loss_incident_and_recovery.md`（register 有載）。
+
+
+---
+
+
+> ⚠️ **逐步重建說明（2026-10-01，第二版）**
+> §一–§七 = O222→O225 交接基石（逐字保留）；**§八–§三十六 = 由重跑實測重建**：每節列
+> 「合約／結果文檔 sha ＋ 三件套（合約閘／機器／審計）之**判決（當日重跑，或標示為歷史日誌）**」
+> 並摘錄該輪 results doc 之原文關鍵宣稱。**本重建不新增任何推導**。
+> 重跑引擎：`scripts/92_audit_sweep.py`（全支逐支重跑）＋ `scripts/93_audit_blind.py`（獨立重算＋精確 null）
+> ＋ `scripts/95_doc_binding.py`（宣稱↔證據綁定）；審計報告：`docs/57_audit_report.md`。
+> **狀態**：水位 **R1–R23 全 DONE**（close-out 第二輪 81=9/9、82=8/8）＋ **R24–R26 已閉**（MECH-1/2、Z10-1/2、STT-1；見 §三十四–§三十六）。
+> 事故與第一版還原見 `docs/54_doc_loss_incident_and_recovery.md`（register 有載）。
+
+
+---
+
+
+> ⚠️ **逐步重建說明（2026-10-01，第二版）**
+> §一–§七 = O222→O225 交接基石（逐字保留）；**§八–§三十六 = 由重跑實測重建**：每節列
+> 「合約／結果文檔 sha ＋ 三件套（合約閘／機器／審計）之**判決（當日重跑，或標示為歷史日誌）**」
+> 並摘錄該輪 results doc 之原文關鍵宣稱。**本重建不新增任何推導**。
+> 重跑引擎：`scripts/92_audit_sweep.py`（全支逐支重跑）＋ `scripts/93_audit_blind.py`（獨立重算＋精確 null）
+> ＋ `scripts/95_doc_binding.py`（宣稱↔證據綁定）；審計報告：`docs/57_audit_report.md`。
+> **狀態**：水位 **R1–R23 全 DONE**（close-out 第二輪 81=9/9、82=8/8）＋ **R24–R26 已閉**（MECH-1/2、Z10-1/2、STT-1；見 §三十四–§三十六）。
 > 事故與第一版還原見 `docs/54_doc_loss_incident_and_recovery.md`（register 有載）。
 
 
@@ -529,7 +555,7 @@ source:  O222 完整性 closeout 分流（調律者指令 2026-09-30：「開新
 ---
 
 ## 二十一、CHAIN（2026-10-01 重跑重建）
-> 合約／結果文檔：`docs/26_script_chain_index.md`（sha256 `95e78fe4fd56d447…`）
+> 合約／結果文檔：`docs/26_script_chain_index.md`（sha256 `90d9afea9202b559…`）
 > **重跑判決（2026-10-01）**：47_chain_index = 6/8（FAIL: C2,C5）
 
 **逐 tag 判決鏈（當日重跑；✓=PASS ✗=FAIL 原樣留痕）**：`47: ✓C1 ✗C2 ✓C3 ✓C4 ✗C5 ✓C7 ✓C8 ✓C6`
@@ -858,6 +884,10 @@ O225 R33 結果 —— `r33-closure-batch-v1`（五項收口批：5/5 全閉合�
 
 
 > **R33 後增量（append-only，見 `docs/71`）—— O225 五項 🟡 全閉合**：MECH-1 ✅ 否定閉合（512 完備類全測）；STT-1 ✅ **正面閉合**：`S_TT ≡ 0 ⟺ ∃` 階 2 `σ ∈ C(g)`（欄 a 域逐項反號）50/50＋非零 0/12（T4 no-go ✓）；Z10-1 ✅ **正面閉合**：`Z10` = φ-聯集（60 類、混合 0、5 對純類）；Z10-2 ✅（F2 複核 8 欄）；MISC-2 ✅ 否定閉合（4 元組混合格）。校正：R31 P2 ✗ = 88-子域假象；凍結 T3 0/50 = 全欄域判準（三者自洽）。~ 新 🔴 0 項見 `docs/71_r33_results.md` §三；餘 PHYS-1（跨 O 待下游裁決，書面判定見 `docs/71_r33_results.md` §三；已 handoff O222）。
+
+
+
+> **R34 增量（append-only，2026-12-28）**：**RB-1** ✅ closed —— `94` 重建縮水根因：`regp` 讀 repo 根 `problem_register`（已遷 `IDCM-Original/problem_register`）⟹ `reg_notes` 空 ⟹ 各輪「register 記載」行流失（118,692→116,392 bytes）；已加 fallback ＋ 兩道守衛（pre-backup exit 2／shrink exit 3）；重建 119,627 bytes。
 
 
 
