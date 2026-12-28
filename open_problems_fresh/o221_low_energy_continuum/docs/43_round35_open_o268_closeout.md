@@ -64,3 +64,7 @@
 | 8 | 上游入站 4 條 | ✅ 已回執 | register 2026-12-28 |
 
 **新開放**：O268（L-QFT 散射，registered，未開始）。
+
+## 五、commit 記錄
+
+- **c9a0a145**（R35 主 commit：O221 ─ 開 O268＋修復＋收尾；`git push origin master`，LOCAL/ORIGIN/LS-REM 三方 SHA 相同）＋ 本檔附註之 doc-only commit。
