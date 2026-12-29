@@ -1,0 +1,81 @@
+{
+ "fixed": {
+  "pos": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "values": [
+   "V09",
+   "E18",
+   "V01",
+   "F04"
+  ]
+ },
+ "N": 56800235584,
+ "max": 640,
+ "argmax": [
+  "E03",
+  "V05",
+  "F02",
+  "V08",
+  "F01",
+  "E18",
+  "V09",
+  "E18",
+  "V01",
+  "F04"
+ ],
+ "seconds_sum": 52116.75793361664,
+ "improved_over_640": false,
+ "shards": [
+  {
+   "i": 0,
+   "best": 496,
+   "seconds": 8648.602460622787
+  },
+  {
+   "i": 1,
+   "best": 496,
+   "seconds": 8698.475935459137
+  },
+  {
+   "i": 2,
+   "best": 528,
+   "seconds": 8699.944335460663
+  },
+  {
+   "i": 3,
+   "best": 640,
+   "seconds": 8689.382071733475
+  },
+  {
+   "i": 4,
+   "best": 448,
+   "seconds": 8689.672249555588
+  },
+  {
+   "i": 5,
+   "best": 544,
+   "seconds": 8690.680880784988
+  }
+ ],
+ "script": "45_e5_block6_exact",
+ "claims": [
+  {
+   "tag": "AF1",
+   "name": "6-BLOCK EXACT: fix (d,d',e,e') to the winner and enumerate all 62^6 = 56,800,235,584 assignments of (a,a',b,b',c,c') exactly",
+   "ok": true,
+   "detail": "N = 56800235584 ; max = 640/120 ; argmax = ['E03', 'V05', 'F02', 'V08', 'F01', 'E18', 'V09', 'E18', 'V01', 'F04'] ; wall-sum 52117 s"
+  },
+  {
+   "tag": "AF2",
+   "name": "CROSS-CHECK: incumbent (640) is inside the block and evaluates to 640/120",
+   "ok": true,
+   "detail": "|M5| = 640"
+  }
+ ],
+ "n_pass": 2,
+ "n_claims": 2
+}

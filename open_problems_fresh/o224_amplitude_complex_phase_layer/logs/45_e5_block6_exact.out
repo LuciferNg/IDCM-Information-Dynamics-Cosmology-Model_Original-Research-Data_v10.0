@@ -1,0 +1,4 @@
+  combine: K=6 ; total tuples = 56800235584 ; max |M5| = 640/120 at ['E03', 'V05', 'F02', 'V08', 'F01', 'E18', 'V09', 'E18', 'V01', 'F04'] ; wall-sum 52117 s
+[PASS] AF1     6-BLOCK EXACT: fix (d,d',e,e') to the winner and enumerate all 62^6 = 56,800,235,584 assignments of (a,a',b,b',c,c') exactly  --  N = 56800235584 ; max = 640/120 ; argmax = ['E03', 'V05', 'F02', 'V08', 'F01', 'E18', 'V09', 'E18', 'V01', 'F04'] ; wall-sum 52117 s
+[PASS] AF2     CROSS-CHECK: incumbent (640) is inside the block and evaluates to 640/120  --  |M5| = 640
+RESULT: 2/2 PASS  (0 FAIL)

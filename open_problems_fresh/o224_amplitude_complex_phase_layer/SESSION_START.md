@@ -543,3 +543,10 @@ cron `e36152fbb3a2` 2027-02-28 10:00 檢查。
 ## 三十七、2026-12-30 round 28：碰撞假說否證、無碰撞上限（append-only）
 
 `44_e5_round28.py` 4/4 PASS：AE4 640 tuple distinct 9/10；AE1 無碰撞 |M5| 上限 592；AE2 無碰撞 d=0（全 16 飽和、10 個全相異）⟹ 碰撞假說否證；AE3 d≤7 座標上升 560,d=13。docs/15 §16。
+
+
+---
+
+## 三十八、2026-12-31 round 29：6-塊精確枚舉 62⁶（append-only）
+
+`45_e5_block6_exact.py`（6 shards）2/2 PASS：固定 (d,d′,e,e′) → 全 62⁶ = 56,800,235,584 → max **640**（argmax = incumbent）；docs/15 §17。
