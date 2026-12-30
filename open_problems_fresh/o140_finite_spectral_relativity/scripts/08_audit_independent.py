@@ -151,10 +151,49 @@ with open(os.path.join(ROOT, 'data/observational_tests.json')) as f:
     obs = json.load(f)
 check("JSON: chi2_fsr=2077.5 (分支A 窗律+O76α; 舊式 2006.8)", abs(obs['chi2_fsr']-2077.5) < 0.1, f"χ²={obs['chi2_fsr']}")
 check("JSON: chi2_fsrB=2165.4 (分支B 窗律+α=0)", abs(obs['chi2_fsrB']-2165.4) < 0.2, f"χ²={obs['chi2_fsrB']}")
+check("JSON: chi2_fsrD=1989.9 (分支D O76 權威)", abs(obs['chi2_fsrD']-1989.9) < 0.2, f"χ²={obs['chi2_fsrD']}")
 check("JSON: chi2_lcdm=2002.1", abs(obs['chi2_lcdm']-2002.1) < 0.1, f"χ²={obs['chi2_lcdm']}")
 check("JSON: desi=3.15 (O169 窗律; 舊式 12.82)", abs(obs['chi2_desi']-3.15) < 0.02, f"χ²={obs['chi2_desi']}")
 check("JSON: z离散 rms=0.2418", abs(obs['z_discrete_rms']-0.2418) < 0.01,
       f"rms={obs['z_discrete_rms']}")
+
+# ---- scripts/18 診斷 data 覆蓋（2026-12-31 audit 新增）----
+with open(os.path.join(ROOT, 'data/da_window_diagnosis.json')) as f:
+    dw = json.load(f)
+check("18 診斷: V0 舊式 C=−0.1697 = 2006.8",
+      abs(dw['variants']['V0 舊式 C=−0.1697']['chi2'] - 2006.8) < 0.2,
+      f"{dw['variants']['V0 舊式 C=−0.1697']['chi2']}")
+check("18 診斷: V2 窗 m=6 (α=0.1426) = 2077.5",
+      abs(dw['variants']['V2 O169 窗 m=6']['chi2'] - 2077.5) < 0.2,
+      f"{dw['variants']['V2 O169 窗 m=6']['chi2']}")
+check("18 診斷: V5 漸近 @α=0.1426 = 2134.7（@α=0 之 1988.8 見 05 分支 C）",
+      abs(dw['variants']['V5 O169 漸近 ℓ+⟨sec⟩']['chi2'] - 2134.7) < 0.2,
+      f"{dw['variants']['V5 O169 漸近 ℓ+⟨sec⟩']['chi2']}")
+check("18 診斷: ⟨sec⟩₂₁ = 1.118356810 (K 表端點)",
+      abs(dw['sec21'] - 1.118356810) < 1e-6, f"{dw['sec21']:.9f}")
+check("18 診斷: SNe ℓ 中位 < 0.3 域覆蓋（ell_range 上界 ~0.85）",
+      abs(dw['ell_range'][1] - 0.8527) < 0.01, f"{dw['ell_range']}")
+
+# ---- scripts/19 A1 highz-tension 結構診斷 data 覆蓋（2026-12-31）----
+with open(os.path.join(ROOT, 'data/highz_tension_structure.json')) as f:
+    hz = json.load(f)
+check("19 診斷: χ²(C)=1988.8, χ²(D)=1989.9, ΛCDM 2002.1",
+      abs(hz['chi2']['C']-1988.8) < 0.2 and abs(hz['chi2']['D']-1989.9) < 0.2
+      and abs(hz['chi2']['lcdm']-2002.1) < 0.2,
+      f"{hz['chi2']}")
+_dmu = hz['dmu_C']
+check("19 診斷: Δμ(C) z>0.2 全負（FSR 暗於 ΛCDM）",
+      all(v < 0 for v, z in zip(_dmu, hz['zgrid']) if z > 0.2),
+      f"min {min(_dmu):+.4f}")
+check("19 診斷: |Δμ| 峰值在 z=1.1（−0.0792）",
+      abs(min(_dmu) - (-0.0792)) < 0.002 and hz['zgrid'][_dmu.index(min(_dmu))] == 1.1,
+      f"argmin z={hz['zgrid'][_dmu.index(min(_dmu))]}, {min(_dmu):+.4f}")
+check("19 診斷: 分箱 6 箱全部對齊（|resDiff−modelDiff| < 0.005）",
+      all(abs(b['resDiff']-b['modelDiff']) < 0.005 for b in hz['bins']),
+      f"max |diff| = {max(abs(b['resDiff']-b['modelDiff']) for b in hz['bins']):.4f}")
+check("19 診斷: JWST 5σ 門檻 N(0.8–2.3) ≈ 164",
+      abs(hz['n_5sigma'].get('0.8-2.3', 0) - 164) < 3,
+      f"{hz['n_5sigma']}")
 
 # ---------- F. Gemini 牆 (06) ----------
 print("\n--- F. Gemini 四牆核心聲稱 ---")

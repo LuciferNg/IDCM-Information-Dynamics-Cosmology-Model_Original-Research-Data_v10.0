@@ -17,7 +17,7 @@ FSR (零參數, α=0.857382):
   M = -19.3021
   χ² = 2077.5
   χ²/dof = 1.222
-  ✅ PASS: FSR χ² = 2077.5 (分支A: O169 窗律 + O76 α)
+  ✅ PASS: FSR χ² = 2077.5 (分支A: O169 窗律 + O76 α=0.1426 — ★α 已由 O76 2026-12-29 撤銷)
     2077.5  [舊式 C=−0.1697 得 2006.8]
 
 FSR 分支B (α=0, 標準 Etherington; E 仍為 O169 窗律):
@@ -33,6 +33,15 @@ FSR 分支C (O169 漸近式 ℓ+⟨sec⟩, 窗關閉; α=0):
   χ²/dof = 1.170
   ✅ PASS: FSR 分支C χ² = 1988.8 (漸近式+α=0)
     1988.8
+
+FSR 分支D (O76 現行權威 E=ℓ+1.11911398; α=0):
+  M = -19.4680
+  χ² = 1989.9
+  χ²/dof = 1.171
+  ✅ PASS: FSR 分支D χ² = 1989.9 (O76 權威；本 O 獨立重現)
+    1989.9
+  ✅ PASS: 1.11911398 = 1/⟨v_g⟩_{1..22} (O169 譜截距身份)
+    1/⟨v_g⟩ = 1.119113982
 
 ΛCDM Planck (H₀=67.4, Ωm=0.315):
   M = -19.4270
@@ -152,6 +161,6 @@ RMS 比: 0.4402
    RMS 偏差 = 0.2418
    隨機對比 RMS = 0.5492
 
-PASS=10 FAIL=3
+PASS=12 FAIL=3
 
 結果儲存至: /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o140_finite_spectral_relativity/data/observational_tests.json

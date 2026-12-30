@@ -1,5 +1,7 @@
 # FSR vs Standard SR/GR: Complete Derivation and Comparison
 
+> ⚠️ **讀者指引（2026-12-31）**：本文關於 Pantheon+ χ² = 2006.8 / Δχ² = +4.7 之段落屬**已淘汰之 D_A 式**；權威現值見 `docs/06` §重大更正（分支 C **1988.8**、分支 D **1989.9**、DESI 3.15）。本文 SR/GR 運動學與譜作用量推導**不受影響**（不涉 D_A）。
+
 > **Date**: 2026-08-30
 > **Status**: Derivation from FSR axioms; verification in scripts/03_sr_gr_comparison.py
 

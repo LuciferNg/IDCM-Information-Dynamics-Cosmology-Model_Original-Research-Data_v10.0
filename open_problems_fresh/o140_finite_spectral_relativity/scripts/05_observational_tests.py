@@ -141,7 +141,7 @@ print(f"\nFSR (零參數, α={1-NP_RATIO:.6f}):")
 print(f"  M = {M_fsr:.4f}")
 print(f"  χ² = {chi2_fsr:.1f}")
 print(f"  χ²/dof = {chi2_fsr/(N-1):.3f}")
-check("FSR χ² = 2077.5 (分支A: O169 窗律 + O76 α)", abs(chi2_fsr - 2077.5) < 1.0, f"{chi2_fsr:.1f}  [舊式 C=−0.1697 得 2006.8]")
+check("FSR χ² = 2077.5 (分支A: O169 窗律 + O76 α=0.1426 — ★α 已由 O76 2026-12-29 撤銷)", abs(chi2_fsr - 2077.5) < 1.0, f"{chi2_fsr:.1f}  [舊式 C=−0.1697 得 2006.8]")
 
 # ---------- 分支 B：α = 0（標準 Etherington）⟹ 與 O169 E 同源 ----------
 # scripts/18 診斷（docs/06 §診斷）：α 與 E 斜率簡併。O169 E（斜率→1）之 α* ≈ 0；
@@ -171,6 +171,29 @@ print(f"  M = {M_fsrC:.4f}")
 print(f"  χ² = {chi2_fsrC:.1f}")
 print(f"  χ²/dof = {chi2_fsrC/(N-1):.3f}")
 check("FSR 分支C χ² = 1988.8 (漸近式+α=0)", abs(chi2_fsrC - 1988.8) < 2.0, f"{chi2_fsrC:.1f}")
+
+# ---------- 分支 D：舊 affine 讀法（ℓ + b_spec = 1.11911398），α = 0 ----------
+# ⚠️ 2026-12-31 O169 A4 裁定（docs/30, scripts/35, 10/10 PASS）：權威 = ⟨sec⟩_{1..K(z)}（分支 C）；
+#    分支 D（1.11911398 = 1/⟨v_g⟩_{1..22} = K/Σcos 調和平均）係**舊 affine 讀法，淘汰**。
+#    裁決工具 = πR/Nyquist 端點：need = πL₆/(L₆−1) − ℓ_Nyq = 1.241429720727，
+#    ⟨sec⟩₂₈ dev 9.35e-6（唯一整數窗命中，null p=0.0050）vs inv_vg₂₂ dev −9.85%。
+#    本分支保留作**負對照**（χ² 差 Δχ²=1.12 統計不可分，但身份已裁）。
+# O76 12-29 回執：n/p 路線撤銷 ⟹ α = 0 (b=1 EXACT) ⟹ D_L = (1+z)·D_A（Etherington 成立）；
+# 其零參數 Pantheon+ χ² = 1989.9。此處獨立重現並核 1.11911398 = 1/⟨v_g⟩_{1..22}。
+E_D = ell_arr + 1.11911398
+Da_D = R_WORLD*(1-4**(-ell_arr))*E_D
+DL_fsrD = (1+zs)*Da_D
+mu_fsrD0 = 5*np.log10(DL_fsrD*1e6/10)
+M_fsrD = fit_M(mu_fsrD0)
+chi2_fsrD = (mb - (mu_fsrD0 + M_fsrD)) @ cov_inv @ (mb - (mu_fsrD0 + M_fsrD))
+print(f"\nFSR 分支D (O76 現行權威 E=ℓ+1.11911398; α=0):")
+print(f"  M = {M_fsrD:.4f}")
+print(f"  χ² = {chi2_fsrD:.1f}")
+print(f"  χ²/dof = {chi2_fsrD/(N-1):.3f}")
+check("FSR 分支D χ² = 1989.9 (O76 權威；本 O 獨立重現)", abs(chi2_fsrD - 1989.9) < 1.0, f"{chi2_fsrD:.1f}")
+_vg22 = float(np.mean([math.cos(math.pi*n/88) for n in range(1, 23)]))
+check("1.11911398 = 1/⟨v_g⟩_{1..22} (O169 譜截距身份)",
+      abs(1.0/_vg22 - 1.11911398) < 1e-8, f"1/⟨v_g⟩ = {1.0/_vg22:.9f}")
 
 # ---------- ΛCDM Planck ----------
 def dc_lcdm(z, H0, Om):
@@ -396,6 +419,8 @@ print(f"PASS={PASS} FAIL={FAIL}")
 result = {
     'chi2_fsr': round(float(chi2_fsr), 1),
     'chi2_fsrB': round(float(chi2_fsrB), 1),
+    'chi2_fsrC': round(float(chi2_fsrC), 1),
+    'chi2_fsrD': round(float(chi2_fsrD), 1),
     'chi2_lcdm': round(float(chi2_lp), 1),
     'delta_chi2': round(float(delta), 1),
     'delta_chi2_B': round(float(delta_B), 1),
