@@ -357,3 +357,31 @@ IDCM 最低峰 ℓ₁ = 220 ≫ ℓ* = 7 ⟹ 帶 ℓ ≤ L₄ 內 IDCM 模數 = 
    ⟹ docs/11 §六 hypothesis「開路徑 塊邊界/鍵比 ^2」由獨立掃描復現 + 詞彙內唯一
 🔴 但唯一性 ≠ 推導: 仍缺 ① Hamiltonian/作用量來源 ② 為何平方 ③ 奇峰未統一 (A2 判負)
 ```
+
+---
+
+## ★ 2026-12-30 動力學缺口發還 + 開新 O269
+
+依調律者指示：動力學問題發還到有歸屬之 O；無歸屬者開 v10 新 O。
+
+```
+【掃歸屬 (機核)】
+ register grep「振幅生成」= 0 命中；「權重生成」= 0 命中
+ ⟹ 級聯振幅之動力學來源 **無任何 O 認領**
+ 最近緣者: O9 (母函數) / O10 (峰幅度) / O36 (A_n=√γ_n=ω_n) / O80 (L_W) / P19 (L4 層)
+ DYNAMICS_GAP_INVENTORY.md 五層 (L1 反應/L2 傳輸/L3 凝聚/L4 場EOM/L5 非線性) 無此項
+
+【已發還 3 條 handoff】
+ P19  12-30  【歸屬裁定請求】A1-core 三缺口 (① (k+1)/(Bk−1) 算子來源 ② 為何平方 ③ 奇峰)
+             L4 (δS/δW, Γ_n; O265/O266) 收唔收？並告知 O269 已開
+ O36  12-30  【核對請求】O36 之 A_n=√γ_n 與 O83 之 w_m²=2A_m√γ_m ⟹ 兩「A」是否同一算子
+ O9   12-30  【發還·奇峰】m=3,5,7 無母函數 (A2/docs/10-11 判負) ⟹ 自證出處或撤回
+
+【開新 O】register next-number = 269 ⟹ **O269 振幅級聯動力學**
+ open_problems_fresh/o269_amplitude_cascade_dynamics/ (01_problem_record + SESSION_START)
+ state=registered (只開不做), owner 建議 P19, prereq O83/O80/O36/O10/O9
+ 四缺口: A1-core-① 算子來源 / ② 平方來源 / ③ 奇峰統一 / ④ A_n 是否同一算子
+ 禁區 (寫入 O269): φ-power 掃描、後驗 rational fit、以詞彙內唯一性當推導
+ ⚠ scaffold 先建 amplitude_cascade_dynamics/ → 已改名 o269_amplitude_cascade_dynamics/
+   (消除 register INFO-DB-ONLY; 兩檔內文「位置」行仍指舊路徑, 待用戶批准跨主題寫入後修)
+```

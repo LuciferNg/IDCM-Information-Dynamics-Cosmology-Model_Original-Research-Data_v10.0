@@ -347,3 +347,13 @@ scripts/20_a1core_graph_counting.py (5/5) + docs/13
 ⟹ A1-core 🟡: 詞彙內唯一 (結構讀法唯一, 非擬合), 但缺算子/作用量來源 ⟹ 未閉合
 A 系列其餘不變: A2 🔴 · A3/A3′/A3″ 🟢 · A4 🟢 · A5 🔴 (A5-core 跨 O) · A6 🟢 · A6′ 🔴
 ```
+
+### ★ 2026-12-30 動力學缺口發還 + 新開 O269
+
+```
+機核: register grep「振幅生成」/「權重生成」= 0 ⟹ 無 O 認領 A1-core 動力學來源
+發還 3 條 handoff: P19 (L4 歸屬裁定) · O36 (A_n=√γ_n 是否同一算子) · O9 (奇峰出處)
+開新 O: **O269 振幅級聯動力學** (o269_amplitude_cascade_dynamics, registered, owner 建議 P19)
+ 四缺口: ① (k+1)/(Bk−1) 算子來源 ② 為何平方 ③ 奇峰統一 ④ A_n 同一性
+ O83 側殘留因此清空至: A1-core 已發還 (O269), A5-core (跨 O, O256/O83)
+```
