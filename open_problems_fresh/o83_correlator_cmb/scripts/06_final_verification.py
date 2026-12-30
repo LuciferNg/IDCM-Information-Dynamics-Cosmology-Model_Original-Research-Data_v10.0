@@ -191,6 +191,7 @@ expected_scripts = [
     "17_peak_family_blindscan.py",
     "18_a1_mother_relation.py",
     "19_a5_bandlimited_rms.py",
+    "20_a1core_graph_counting.py",
 ]
 for s in expected_scripts:
     path = os.path.join(script_dir, s)
