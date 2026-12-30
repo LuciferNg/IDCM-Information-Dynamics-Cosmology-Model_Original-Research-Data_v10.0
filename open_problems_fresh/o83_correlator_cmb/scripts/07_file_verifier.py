@@ -59,6 +59,7 @@ expected_scripts = [
     "11_dual_chain_role.py",
     "12_absolute_normalization.py",
     "13_beta_layer_handoff.py",
+    "14_a6_metric_factor.py",
 ]
 for s in expected_scripts:
     path = os.path.join(SCRIPTS, s)
