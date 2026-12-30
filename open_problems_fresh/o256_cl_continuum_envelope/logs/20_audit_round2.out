@@ -1,0 +1,67 @@
+============================================================================
+A. 外部來源引文核 (docs/04-06 引用嘅原文數字真存在?)
+============================================================================
+  [PASS] P3_16 引文 token 存在 (8 個) missing=[]
+  [PASS] P3_10 引文 token 存在 (4 個) missing=[]
+  [PASS] P17_07 引文 token 存在 (1 個) missing=[]
+  [PASS] O83_09 引文 token 存在 (4 個) missing=[]
+  [PASS] O83_08 引文 token 存在 (2 個) missing=[]
+
+============================================================================
+B. script 18 事實獨立重算 (扇區互斥 / union / ℓ set / mod44)
+============================================================================
+  [PASS] C: 互斥 0 collisions 0
+  [PASS] D: union = 176-ring 全譜 (maxdev<1e-12) 0.00e+00
+  [PASS] D2: 88 distinct 
+  [PASS] E: A3′ ℓ set 22..1914 44 值 ≡22 mod44 
+  [PASS] F: TT 7 峰 0/7 ≡22 mod 44 [0, 9, 18, 2, 21, 20, 4]
+  [PASS] F2: rung peak set 正確 [220, 537, 810, 1014, 1121, 1340, 1412]
+  [PASS] I: O20 EE 6/7 在扇區內 6/7
+
+============================================================================
+C. script 19 事實獨立重算 (q_m / ΣG / ℓ<220 / λ 數值 / 88 格)
+============================================================================
+  [PASS] B: q_m = [5,12,18,23,25,30,32] [5, 12, 18, 23, 25, 30, 32]
+  [PASS] S1 56.2% (n=1..7) 56.24%
+  [PASS] q_m set ΣG 11.3% 11.28%
+  [PASS] ℓ<220 → n=1..4 ΣG 45.1% 45.13%
+  [PASS] λ(1418) 數值導數 ≈ 2758 (±30) 2757.8
+  [PASS] E: 88 格 G 統一 (dev<1e-12) 2.66e-16
+  (附) λ 閉式 1232.6·tan(πℓ/3872) vs 數值 = 2758.0
+
+============================================================================
+D. docs 04-06 自述數字 / logs RESULT 實讀
+============================================================================
+  [PASS] logs 17 RESULT 48/48 
+  [PASS] logs 18 RESULT 13/13 
+  [PASS] logs 19 RESULT 11/11 
+  [PASS] doc 自述: d4 ΔAIC 有載明 token=−37
+  [PASS] doc 自述: d4 R13 有載明 token=2.34%
+  [PASS] doc 自述: d4 3.4σ 有載明 token=3.4σ
+  [PASS] doc 自述: d5 script18 count 有載明 token=13/13
+  [PASS] doc 自述: d6 script19 count 有載明 token=11/11
+  [PASS] doc 自述: d6 45.1% 有載明 token=45.1%
+  [PASS] doc 自述: d6 11.3% 有載明 token=11.3%
+  [PASS] doc 自述: d6 λ 有載明 token=2758
+
+============================================================================
+E. 檔案對稱 (scripts 01-19 ↔ logs; docs 01-06)
+============================================================================
+  [PASS] scripts 數 = 20 (01-20) 20
+  [PASS] 每個 script 有同名 log missing=[]
+  [PASS] docs 01-07 存在 ['01_r1_integration_sum.md', '02_r1_verdict.md', '03_microband_verdict.md', '04_handoff_adjudication.md', '05_handoff_o83_20261230.md', '06_handoff_o83_q1_ellmap_test.md', '07_audit_round2.md']
+  [PASS] 存在 docs/01_r1_integration_sum.md 
+  [PASS] 存在 docs/02_r1_verdict.md 
+  [PASS] 存在 docs/03_microband_verdict.md 
+  [PASS] 存在 docs/04_handoff_adjudication.md 
+  [PASS] 存在 docs/05_handoff_o83_20261230.md 
+  [PASS] 存在 docs/06_handoff_o83_q1_ellmap_test.md 
+  [PASS] 存在 docs/07_audit_round2.md 
+  [PASS] 四件套存在: 01_problem_record.md 
+  [PASS] 四件套存在: SESSION_START.md 
+  [PASS] 四件套存在: README.md 
+  [PASS] 四件套存在: final_result.md 
+  [PASS] 四件套存在: problem_start.md 
+
+============================================================================
+RESULT: 44/44 PASS (FAIL=0)

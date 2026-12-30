@@ -8,7 +8,7 @@ verdict: partial
 flags:   -
 owner:   O256
 created: 2026-10-21
-updated: 2026-10-21
+updated: 2026-12-30
 prereq:  O202; O180; O48; O214
 source:  P3/high-l-tail-transfer 第二輪攻堅流向 + O202 R6 delivery C; 2026-10-21 開題只註冊禁推
 -->
@@ -86,3 +86,14 @@ source:  P3/high-l-tail-transfer 第二輪攻堅流向 + O202 R6 delivery C; 202
 
 > ⚠️ **本檔係起手式快照，唔係狀態權威。**
 > 當前狀態以 `open_problems_fresh/README.md` 為準；生命週期事件以 `problem_register/` 為準。
+
+---
+
+## 六、現況快照（2026-12-30；§〇–§五 為 2026-10-21 開題快照，原文保留）
+
+- **state=partial, verdict=partial**（register `v10.0/O256`）
+- **2026-10-21 R1 攻堅**（scripts 01–16）：S1 44 模態權重 43.8%；S2 飽和微帶 [1452,1476]；S6 λ₁=308.60；S8 Fibonacci 階梯；S5 微帶否證（Planck −7.8%）；階段性 closeout（partial），handoff ×3（P3/high-l-tail-transfer、O162、O48）
+- **2026-12-30 handoff 處理**（docs/04–06）：P3 R17 ⟹ S6/S7 降 🔴（形式層否證）；P3 R13 1ℓ PR4 強化 S5 否證（3.4σ）；P17 判負（K=δ）⟹ Q1 收窄；O83 A6 度量層封；O83 A3′ 44 奇模扇區核查（script 18）；Q1 殘留核驗（script 19）
+- **Q1 🔴 開放（殘留）**：剩 譜密度／連續化；Q2 判負；Q3 否證
+- 審計：scripts/17 48/48；scripts/20 44/44；scripts 01–20 全重跑無 Traceback
+- 殘留：Q1；O83 兩 ℓ 約定互斥待澄清（register receipt 已發）

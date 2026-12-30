@@ -1,3 +1,5 @@
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o256_cl_continuum_envelope/scripts/07_gamma_scan.py:111: RuntimeWarning: divide by zero encountered in scalar divide
+  print(f"  box 微帶 pure: λ(1418-1700) = {'n/a (全零)' if sl is None else -1/sl:.1f}")
 ============================================================================
 1. 微帶結構: ℓ∈[1452,1476], 密度 1.00/ℓ, 37 模態, Σw=2.02
 ============================================================================
@@ -55,8 +57,6 @@
 ============================================================================
 3. 結構比對: 微帶密度 (1/ℓ) 本身 give 咩 λ?
 ============================================================================
-/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o256_cl_continuum_envelope/scripts/07_gamma_scan.py:111: RuntimeWarning: divide by zero encountered in scalar divide
-  print(f"  box 微帶 pure: λ(1418-1700) = {'n/a (全零)' if sl is None else -1/sl:.1f}")
   box 微帶 pure: λ(1418-1700) = -inf
   full model γ_bg=38.25: λ1=70.4 (obs 308)
   full model γ_bg=25.0: λ1=60.3 (obs 308)

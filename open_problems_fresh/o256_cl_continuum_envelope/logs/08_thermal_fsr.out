@@ -1,19 +1,19 @@
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o256_cl_continuum_envelope/scripts/08_thermal_fsr.py:64: RuntimeWarning: overflow encountered in exp
+  occ = 1 + 2/(np.exp(beta*omega)-1)
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o256_cl_continuum_envelope/scripts/08_thermal_fsr.py:72: RuntimeWarning: overflow encountered in exp
+  occ = 1 + 2/(np.exp(beta*omega)-1)   # 熱佔有 (n=1..44)
 ============================================================================
 1. 熱佔有數權重: n_occ(n) = 1 + 2/(e^{βω_n}−1)
 ============================================================================
   β=   1.0: n_occ(n=1)=28.029, n_occ(n=7)=4.126, n_occ(n=44)=1.3130
   β=  10.0: n_occ(n=1)=2.920, n_occ(n=7)=1.014, n_occ(n=44)=1.0000
   β= 100.0: n_occ(n=1)=1.002, n_occ(n=7)=1.000, n_occ(n=44)=1.0000
-/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o256_cl_continuum_envelope/scripts/08_thermal_fsr.py:64: RuntimeWarning: overflow encountered in exp
-  occ = 1 + 2/(np.exp(beta*omega)-1)
   β=1000.0: n_occ(n=1)=1.000, n_occ(n=7)=1.000, n_occ(n=44)=1.0000
 
 ============================================================================
 2. C(ℓ) = 峰梳×熱佔有 + 34 模態背景×熱佔有
 ============================================================================
                              model       λ1       λ2       λ3       λ4
-/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o256_cl_continuum_envelope/scripts/08_thermal_fsr.py:72: RuntimeWarning: overflow encountered in exp
-  occ = 1 + 2/(np.exp(beta*omega)-1)   # 熱佔有 (n=1..44)
                   cold 峰only (β→∞)     94.0    332.0    578.8    883.3
                          cold 峰+背景     69.4    190.5    369.4    623.6
                     hot β=100 峰+背景     69.4    190.5    369.4    623.6

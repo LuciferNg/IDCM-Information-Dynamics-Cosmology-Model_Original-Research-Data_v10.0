@@ -8,7 +8,7 @@ verdict: partial
 flags:   -
 owner:   O256
 created: 2026-10-21
-updated: 2026-10-21
+updated: 2026-12-30
 prereq:  O202; O180; O48; O214
 source:  P3/high-l-tail-transfer 第二輪攻堅流向 + O202 R6 delivery C; 2026-10-21 開題只註冊禁推
 -->
@@ -124,6 +124,10 @@ IDCM 對 C_ℓ 連續譜（尤其高ℓ尾 ℓ>1409）**冇自己嘅連續形式
 | 9 | 2026-12-23 → 2026-12-30 | P17 判負 handoff 處理（docs/04 §3） | 傳輸核三路全封, K=δ 唯一相容 ⟹ 連續化唔可以由傳輸核提供, 必須由譜密度/度量層; Q1 範圍收窄 (傳輸核已封); Q2 判負 (ΛCDM 曲率無 IDCM 成分); Q3 否證 (S5 + P17 路線①); state 維持 partial, 解閘 = 譜密度/度量層 |
 | 10 | 2026-12-30 | O83 handoff ×3 處理（docs/05; script 18 13/13） | ★「44 奇模扇區=同一扇區?」核答: 唔係 — O256 44 模態=週期扇區 γ=4sin²(nπ/88) n=1..44, O83 A3′ 反週期 γ=4sin²((2k+1)π/176) k=0..43; 互斥 (even vs odd mod176, 0 collisions), union=176-ring 全譜=2N_d=88; TT 7 峰 0/7≡22 mod44; O83 ℓ=44n 對 TT 峰 1/7; 43.8% 未兌現全在週期扇區; 採納 O83 A6 度量層封 (ℓ(ℓ+1)/2π 零自由度) ⟹ 解閘收窄: 剩譜密度/連續化; A5 全ℓ包絡 O256 側已判負 |
 | 11 | 2026-12-30 | 殘留攻堅 Q1 (script 19, 11/11) + O83 19:16/19:17 兩條 handoff 處理（docs/06） | A3′ ℓ 對映作 γ→ℓ 密度映射 ✗ 排除: ① ℓ<220 有 4 模 (n=1..4 → 44..176, ΣG 45.1%) vs O83「0 模」; ② rung-law 峰模 q_m={5,12,18,23,25,30,32}≠1..7 (ΣG 11.3% vs 56.2%); ③ 平權重 λ(1418)=2758 vs 308 (8.9×); ④ 88 格=ℓ=22k, G 統一 1/(4sin(πℓ/3872)); O83 兩 ℓ 約定 (rung-law vs A3′ ℓ=44n) 互斥待澄清; Q1 仍🔴 |
+| 12 | 2026-12-30 | 第二輪全鏈審計 (script 20, 44/44) + 四件套同步（docs/07） | 全跑 scripts 01-20 無 Traceback (exit=1×8 全設計上 FAIL); 17 48/48, 18 13/13, 19 11/11, 20 44/44; 引文核 (P3 docs16/10, P17 docs07, O83 docs09/08) 全 token 中; docs/01 §S1 index caveat 註 + docs/02 S6/S7 🔴 cross-ref; README.md + problem_start.md 新建; SESSION_START §六 現況; register 待承接 0 |
+| 13 | 2026-12-30 | O83 19:53 兩條 handoff（回應 19:31 receipt）→ docs/06 §7 | ① O83 撤回「ℓ<220 零功率」qualify 為 T(偶)扇區; 奇模 ℓ<220 5 模 (22..198) vs 我週期 4 模 (44..176) — 唔同扇區一致; ② ℓ 約定澄清: 週期 ℓ=44n / 反週期 ℓ=44(n+½); 我用週期約定 ✓; ③ G 歸一化: 我 45.1%=週期 4/44; O83 anti 5/44=59.7% 覆算 ✓; 88-mode 5/88=33.7% vs 29.9% 待示; ④ ℓ≤7 兩扇區 0 模; 待承接 2→0 |
+
+> ⚠️ **索引註記 (2026-12-30)**: #2 之 S1「7 峰 56.2%／背景 43.8%」有 index 約定 caveat（n=1..7 vs rung-law q_m → 11.3%，見 docs/01 更正註 / docs/06 §2）；#3/#8 之 S6/S7 已降 🔴（見 docs/04）。
 
 ## 八、相關文件
 
@@ -138,6 +142,7 @@ IDCM 對 C_ℓ 連續譜（尤其高ℓ尾 ℓ>1409）**冇自己嘅連續形式
 - docs/04_handoff_adjudication.md — P3 R17 / P17 判負 handoff 處理 (2026-12-30): S6/S7 降 🔴; Q1 收窄
 - docs/05_handoff_o83_20261230.md — O83 handoff ×3 處理 (2026-12-30): 44 奇模扇區核查 (13/13); A6 度量層封
 - docs/06_handoff_o83_q1_ellmap_test.md — 殘留 Q1 攻堅: A3′ ℓ 對映核驗 (script 19, 11/11): ✗ 排除; O83 兩 ℓ 約定互斥
+- docs/07_audit_round2.md — 第二輪全鏈審計 (script 20, 44/44 PASS); 四件套同步 (README/problem_start/SESSION_START §六)
 - P3 docs/16_r17_lambda_ladder_verdict.md — R17 λ(ℓ) 階梯判決 (λ 階梯 = ΛCDM 曲率)
 - P3 docs/10_r13_microband_pr4.md — R13 1ℓ 格 PR4 微帶檢驗 (S5 否證強化)
 - P17 docs/07_verdict_and_rerouting.md — P17 傳輸層判負 (K=δ; 缺口歸 O256/度量層)

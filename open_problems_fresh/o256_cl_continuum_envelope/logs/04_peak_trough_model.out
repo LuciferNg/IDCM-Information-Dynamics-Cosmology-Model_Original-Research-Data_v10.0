@@ -1,3 +1,5 @@
+/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o256_cl_continuum_envelope/scripts/04_peak_trough_model.py:83: RuntimeWarning: divide by zero encountered in log
+  s1 = np.polyfit(l_grid[msk], np.log(C_peakonly[msk]), 1)[0]
 ============================================================================
 1. O48 峰+谷模型重現 (Q1.11: 峰梳−谷梳 ⊗ Gaussian σ=40)
 ============================================================================
@@ -9,8 +11,6 @@
   1418-1700      10.7      10.9     308
   1700-2000       3.6 -569554982918812672.0     410
   2000-2400       2.0 -1754159777025499136.0     420
-/home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o256_cl_continuum_envelope/scripts/04_peak_trough_model.py:83: RuntimeWarning: divide by zero encountered in log
-  s1 = np.polyfit(l_grid[msk], np.log(C_peakonly[msk]), 1)[0]
   2400-3000       nan 302249612972716992.0     646
 
 ============================================================================
