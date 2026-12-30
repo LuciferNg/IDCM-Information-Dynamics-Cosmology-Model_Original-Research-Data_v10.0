@@ -385,3 +385,14 @@ IDCM 最低峰 ℓ₁ = 220 ≫ ℓ* = 7 ⟹ 帶 ℓ ≤ L₄ 內 IDCM 模數 = 
  ⚠ scaffold 先建 amplitude_cascade_dynamics/ → 已改名 o269_amplitude_cascade_dynamics/
    (消除 register INFO-DB-ONLY; 兩檔內文「位置」行仍指舊路徑, 待用戶批准跨主題寫入後修)
 ```
+
+### ★ 2026-12-30 補：正式 handoff O83 → O269（4 條）
+
+```
+先前只發 P19/O36/O9 (歸屬裁定) — O269 本身 incoming = 0 ⟹ 補發正式移交:
+  ① 偶峰級聯精確式 A_{2k}=((k+1)/(Bk−1))² + 分子/分母原子 + 極限 1/B²  [docs/11, scripts/18]
+  ② 詞彙內唯一性 |F|=25, N_search=1,200 ⟹ 唯一命中; 密度 null 6.8e−4      [docs/13, scripts/20]
+  ③ 四缺口 (算子來源/平方/奇峰統一/A_n 同一性) + 禁區 (φ-power, 後驗 fit, 唯一性≠推導)
+  ④ 可引用已確立結構 (D_ℓ 口徑 50.6×、度量因子零自由度、Niven 收窄、ℓ₁=220 帶限空洞) + 建議首攻
+⟹ register: O269 incoming 4 條, **待承接 4**（讀回核實）
+```
