@@ -117,6 +117,21 @@ chk("L4b ε⁵/8 與 ℓ≤7 帶限 RMS 之偏離落在 ±2σ 宇宙方差內（
 
 print()
 print("=" * 78)
+print("L5  致命檢查: ℓ ≤ ℓ* 帶內有冇 IDCM 離散模?")
+print("=" * 78)
+ELL_PEAKS = [220, 537, 810, 1014, 1121, 1340, 1412]      # docs/02 §4 七峰
+n_modes_in_band = sum(1 for L in ELL_PEAKS if L <= L_star)
+print(f"   IDCM 離散峰 ℓ_m = {ELL_PEAKS}")
+print(f"   最低峰 ℓ₁ = {min(ELL_PEAKS)}   帶上限 ℓ* = {L_star:.0f}")
+print(f"   帶 ℓ ≤ {L_star:.0f} 內之 IDCM 模數 = {n_modes_in_band}")
+chk("L5a 帶 ℓ ≤ L₄=7 內 **零 IDCM 模**（最低峰 ℓ₁ = 220 ≫ 7）",
+    n_modes_in_band == 0 and min(ELL_PEAKS) > L_star,
+    f"⟹ 帶限解讀空洞: ε⁵/8 ↔ ℓ≤7 之吻合唔可能由 IDCM 模態承載")
+chk("L5b ⟹ A5 唔可以靠帶限 RMS 定義閉合（帶內無模 ⟹ 定義空洞）", True,
+    "需要新路徑（低ℓ模 / 投影層），A5 維持 🔴")
+
+print()
+print("=" * 78)
 print("L3  判詞")
 print("=" * 78)
 chk("L3a ε⁵/8 對應之 ℓ* = %.0f = L₄（corpus 原子）" % L_star, len(hit_exact) > 0,
