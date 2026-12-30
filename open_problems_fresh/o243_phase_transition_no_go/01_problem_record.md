@@ -96,6 +96,7 @@ Gemini (2026-10-08, 外部模型) 主張: O240/241/242 閉合只排除**一階**
 | 3 | 2026-10-08 | R7 獨立審計零 import 8/8; 全 69/69 PASS | scripts/07 + logs |
 | 4 | 2026-10-08 | Closeout: final_result (template) + register close + git commit | final_result.md |
 | 5 | 2026-10-08 | R8 (reopen): QFT/統計力學實測現象審計 12/12 — SSB/Goldstone/穿隧壁壘/疇壁/QED繼承 全導出；電弱相變事件/QCD相變/CDL nucleation = no-go 本體論後果非缺口 | scripts/08 + docs/08 |
+| 6 | 2026-12-31 | 入站 O163 handoff 裁定 (2026-11-02): w=−1 唔係 O243 推論 — O243 零 w 條目 (10 檔 0 命中); w=−1 = O163 G3 (Λ=41/60 結構常數 O148/O215); O243 僅 no-go 側前提 | scripts/09 + docs/09 |
 
 ## 七、相關文件
 

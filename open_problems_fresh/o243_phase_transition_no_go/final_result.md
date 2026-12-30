@@ -32,3 +32,11 @@ O39 → O204 → O212 → O213 → O241 → O242 → O240 → **O243**
 - ✅ **可導出 (結構對應物)**: 電弱 SSB 勢 (V_min=−L₁₀/2 EXACT, O82)、Goldstone m_θ=0 (O204 T4)、相位穿隧壁壘層級 (P14 GRT-47)、GL tanh 疇壁 (O223)、QED 繼承 (O139)、衰變通道穿隧 (O230)、新盲測 GL kink 壁能量 57.9828 (數值積分)。
 - 🔴 **冇對應 = no-go 本體論後果, 非缺口**: 電弱相變事件 (冇 T dial, O243 N2)、QCD 禁閉-退禁閉 (σ 未推導, 移交 O144)、CDL bubble nucleation (唯一極小冇 false vacuum, O243 N1)。
 - 語意分層: 「IDCM 導出實測 SSB/穿隧/域壁」成立全靠離散算子對應, 唔係「IDCM 真空發生相變」。
+
+---
+
+## 附註 2026-12-31 (入站 handoff O163 裁定, append-only)
+
+- O163 (2026-11-02) 問「w=−1 是否 O243 之推論」→ **否**。O243 零 w 條目 (docs/01-08 + 主檔共 10 檔, `w=−1` 字面 0 命中; scripts/09 5/5 PASS)。
+- w=−1 出處 = O163 G3 (docs/19; Λ=41/60 結構常數, O148/O215); O243 僅提供 no-go 側前提 (唯一極小 N1 / dof=1 N2 / 無 thermal history R8 G7) — 一致性, 非出處。
+- 已發 `handoff --receipt` 回 O163 (docs/09_inbound_handoff_o163.md)。O144 之 10-11 回覆已在 [回覆] 標記, 無待承接。
