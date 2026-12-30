@@ -13,7 +13,7 @@ prereq:  O202; O180; O48; O214
 source:  P3/high-l-tail-transfer 第二輪攻堅流向 + O202 R6 delivery C; 2026-10-21 開題只註冊禁推
 -->
 
-> **狀態**: 🟡 **partial — R1 攻堅 + 微帶檢驗 + 審計完成（2026-10-21 階段性 closeout；維持 partial，唔 close）**
+> **狀態**: 🟡 **partial — R1 攻堅 + 微帶檢驗 + 審計完成（2026-10-21）；2026-12-30 handoff 處理：S6/S7 降 🔴（P3 R17 形式層否證）、Q1 收窄（P17 傳輸核已封）；維持 partial**
 > **建立**: 2026-10-21
 > **前置**: O202; O180; O48; O214
 > **位置**: `open_problems_fresh/o256_cl_continuum_envelope/`
@@ -120,6 +120,8 @@ IDCM 對 C_ℓ 連續譜（尤其高ℓ尾 ℓ>1409）**冇自己嘅連續形式
 | 5 | 2026-10-21 | R3 偵察 | O162 R5 half-site shift (ghost 0.5/88.5, Wilson Π=i) 係 lensing displacement 候選; O222 無 lensing 先例 → R3 需獨立深推, 唔喺本 O 短攻內 |
 | 6 | 2026-10-21 | 全產物驗證+審計 (scripts 01-17 重跑, audit 17 48/48 PASS) | 重跑: exit=0×8 + 設計上 FAIL×8 (誠實負結果, 零 Traceback); 獨立重算: O83 峰位 7 峰 / 權重 43.8% / 飽和微帶 [1452,1476] / 半週期 148.5 EXACT / λ₁=308.60 (+0.031% vs 308.5) / λ₄=635.9 (−1.56%) / MC 100k p=0.0264 (seed 42) / band [289,316] mean RMSE 6.356%≈φ 6.371% (R12 維持); docs 01-03 ↔ logs 全數一致; 階梯近似 j≥5 <1% (漸進) |
 | 7 | 2026-10-21 | 階段性 closeout: final_result.md + register (partial + handoff ×3) | O256 → partial (close --verdict partial); handoff: 微帶 1ℓ 數據→P3/high-l-tail-transfer, R3 lensing 語義→O162, O83/O48 振幅分歧→O48; 解閘維持: 1ℓ 格高分辨數據 或 R3 完整建立; λ₂=410 身份待 R3 留本 O partial 殘餘 |
+| 8 | 2026-11-07 → 2026-12-30 | P3 R17 handoff 處理（docs/04 §2） | ★S6/S7 降 🔴 形式層否證: 三實驗 binned 偏好 M2 分段 (ΔAIC −37/−75/−306) 輸 M1 logistic; CAMB lensed 逐段 ≤13%, unlensed 亦升 (263→379) ⟹ λ 階梯 = Silk damping 曲率, 無 IDCM 特有成分; S5 否證強化 (P3 R13 1ℓ PR4 solo +2.34%±0.77%, 拒 +5% 預言 3.4σ); 1/F_j 階梯事實保留 / λ 連續化預言 🔴 |
+| 9 | 2026-12-23 → 2026-12-30 | P17 判負 handoff 處理（docs/04 §3） | 傳輸核三路全封, K=δ 唯一相容 ⟹ 連續化唔可以由傳輸核提供, 必須由譜密度/度量層; Q1 範圍收窄 (傳輸核已封); Q2 判負 (ΛCDM 曲率無 IDCM 成分); Q3 否證 (S5 + P17 路線①); state 維持 partial, 解閘 = 譜密度/度量層 |
 
 ## 八、相關文件
 
@@ -131,4 +133,8 @@ IDCM 對 C_ℓ 連續譜（尤其高ℓ尾 ℓ>1409）**冇自己嘅連續形式
 - P3 main_problems/p3_cmb_cl/docs/09_highl_tail_transfer.md — 兩輪攻堅全部詳細記錄
 - P3 高ℓ尾 scripts/09..20 + logs — 攻堅原始輸出
 - O241 docs/10_r10_high_ell_run.md — 9055 層級1 唯一合法用途
+- docs/04_handoff_adjudication.md — P3 R17 / P17 判負 handoff 處理 (2026-12-30): S6/S7 降 🔴; Q1 收窄
+- P3 docs/16_r17_lambda_ladder_verdict.md — R17 λ(ℓ) 階梯判決 (λ 階梯 = ΛCDM 曲率)
+- P3 docs/10_r13_microband_pr4.md — R13 1ℓ 格 PR4 微帶檢驗 (S5 否證強化)
+- P17 docs/07_verdict_and_rerouting.md — P17 傳輸層判負 (K=δ; 缺口歸 O256/度量層)
 ```
