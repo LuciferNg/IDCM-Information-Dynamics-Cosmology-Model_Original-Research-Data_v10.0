@@ -1,5 +1,18 @@
 # O245 — 2I ⊂ SU(2) finite-subgroup 身份驗證（IDCM↔LQG 升格收斂）
 
+<!-- registry
+pid:     O245
+title:   2I ⊂ SU(2) finite-subgroup 身份驗證（IDCM↔LQG 升格收斂）
+state:   closed
+verdict: closed
+flags:
+owner:   O188
+created: 2026-10-10
+updated: 2026-10-10
+prereq:  O188, O222
+source:  O188 closeout residual: 2I->SU(2) lift boundary; 用戶裁定開新 O 推①
+-->
+
 > **狀態**: 🟢 已閉合（2026-10-10, verdict=closed）
 > **建立**: 2026-10-10
 > **前置**: O188（2I 結構對應全鏈）、O222（quaternion 代數群）

@@ -1,5 +1,18 @@
 # O232 SESSION_START — 恆星年齡下界 vs IDCM 因果視界 (rendering window) — 13.8 Gyr 宇宙年齡張力之結構裁決
 
+<!-- registry
+pid:     O232
+title:   恆星年齡下界 vs IDCM 因果視界 (rendering window) — 13.8 Gyr 宇宙年齡張力之結構裁決
+state:   closed
+verdict: closed
+flags:   external-observational-test
+owner:   O232
+created: 2026-10-05
+updated: 2026-10-05
+prereq:  O51, O213, O73, O167, O76
+source:  arXiv:2607.00764 (Banik et al. 2026, MNRAS) 星系最老恆星普查；technews.tw 2026-07-20 報導
+-->
+
 > **Session**: 2026-10-05（新建立）
 > **狀態**: 🟢 **已閉合（2026-10-05 closeout；診斷性負面閉合 —— R1/R3/R4/R6 + Q1–Q4 全裁決；R5 已交 O213）**
 > **來源**: 使用者提供之 technews.tw 2026-07-20 報導節錄 → 追出原文 arXiv:2607.00764

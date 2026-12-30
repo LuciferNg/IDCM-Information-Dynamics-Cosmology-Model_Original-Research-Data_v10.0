@@ -1,5 +1,18 @@
 # P14 SESSION_START — 全域路由表（A5 晶網天球路由 + W-field 接入機制）
 
+<!-- registry
+pid:     P14
+title:   全域路由表（A5 晶網天球路由 + W-field 接入機制）
+state:   partial
+verdict: partial
+flags:   -
+owner:   P14
+created: 2026-10-05
+updated: 2026-10-23
+prereq:  O1, O3, O7
+source:  遷移自 global_routing_table（register 2026-10-05；alias main problem 14 2026-10-09）
+-->
+
 > **Session**: 2026-10-20（審計 + 修復 + 逐文檔審閱 session）＋ 2026-10-20 續（結構合規 + 重跑確認）
 > **狀態**: 🟡 partial (階段性 closeout 2026-10-22; register 權威: P14, verdict=partial)
 > **來源**: 前 session 修正 mode 22 幻覺 + grt_common 路徑 → 本 session 全面審計 → 續 session 結構合規 + 一次性全量重跑

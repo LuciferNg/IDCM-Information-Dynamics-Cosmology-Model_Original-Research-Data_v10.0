@@ -1,5 +1,18 @@
 # O{NNN} — {問題名}
 
+<!-- registry
+pid:     O{NNN}
+title:   {問題名，一行，≤120 字}
+state:   registered
+verdict: -
+flags:   -
+owner:   O{NNN}
+created: {YYYY-MM-DD}
+updated: {YYYY-MM-DD}
+prereq:  -
+source:  {由邊度註冊 — 例: O115 docs/02 §二 L7}
+-->
+
 > **狀態**: 📄 **已註冊 — 未開始**
 > **建立**: {YYYY-MM-DD}
 > **前置**: -

@@ -1,5 +1,18 @@
 # P14 — 全域路由表（A5 晶網天球路由 + W-field 接入機制）
 
+<!-- registry
+pid:     P14
+title:   P14 — 全域路由表（A5 晶網天球路由 + W-field 接入機制）
+state:   partial
+verdict: partial
+flags:   -
+owner:   P14
+created: 2026-10-05
+updated: 2026-10-23
+prereq:  O1, O3, O7
+source:  遷移自 global_routing_table（register 2026-10-05；alias main problem 14 2026-10-09）
+-->
+
 > **狀態**: 🟡 partial (階段性 closeout 2026-10-22; 76 scripts / 39 docs；定址層+寫入理論閉合，物理層/L0 開放項見 register)
 > **建立**: 2026-08-16（開題）｜register: 2026-10-05
 > **前置**: O1（天球路由）、O3（CMB 節點）、O7（阻挫邊重聯）

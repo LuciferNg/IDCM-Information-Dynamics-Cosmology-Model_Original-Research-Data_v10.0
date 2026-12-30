@@ -1,5 +1,18 @@
 # O244 — FSR-QFT 費曼圖求值與通用張量 (承接 O137 R23 尾巴)
 
+<!-- registry
+pid:     O244
+title:   O244 — FSR-QFT 費曼圖求值與通用張量 (承接 O137 R23 尾巴)
+state:   closed
+verdict: closed
+flags:   -
+owner:   O244
+created: 2026-10-09
+updated: 2026-10-10
+prereq:  -
+source:  -
+-->
+
 > **狀態**: 📄 **已註冊 — 本 session 開始推導 (2026-10-10)**
 > **建立**: 2026-10-09
 > **前置**: O137 docs/40 (FSR-QFT 對接 56/56) · O124 scripts/05 (4g 張量 N=88 特例) · O140 (FSR 有限譜, T4 待回覆)

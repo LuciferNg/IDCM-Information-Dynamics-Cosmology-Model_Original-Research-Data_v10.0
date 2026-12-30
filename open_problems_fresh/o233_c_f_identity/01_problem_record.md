@@ -1,5 +1,18 @@
 # O233 — C_f 結構身份：生成器 hunt → 鋸齒/Z₂ → lepton 槽 n≡1 (mod 4)
 
+<!-- registry
+pid:     O233
+title:   C_f 結構身份：生成器 hunt → 鋸齒/Z₂ → lepton 槽 n≡1 (mod 4)（由 O206 第10-15輪轉移）
+state:   partial
+verdict: partial
+flags:   -
+owner:   O233
+created: 2026-10-06
+updated: 2026-10-06
+prereq:  O120, O137, O206
+source:  O206 第10-15輪（O120 session 內越界完成, 2026-10-06, 調律者裁決轉移）
+-->
+
 > **狀態**: 🟡 **部分閉合 (2026-10-06 closeout, verdict=partial)**：5 項結構正結果閉合（鋸齒=輕子/夸克分離、γ階梯升序、u/d 身份穩健、輕子槽=T3×O210 群層 iso 🟡⁺、d/t 槽機制）；C_f 生成器 5 線全負 = 結構性負結果（無算子身份, docs/19 §三）——**生成器子問題負閉合，O233 整體 partial**
 > **建立**: 2026-10-06（轉移日）
 > **前置**: O120（C_f = m_f/(M₀γ_n) 之商定義）、O137（合法模式集 + R19 A₅ 指派）、O206（γ-階梯/塊層 v8-v10 推導）

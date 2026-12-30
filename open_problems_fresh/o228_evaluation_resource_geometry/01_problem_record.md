@@ -1,5 +1,19 @@
 # O228 — 求值語義之資源幾何與最小性（Resource Geometry & Minimality）
 
+<!-- registry
+pid:     O228
+title:   求值語義之資源幾何與最小性（Resource Geometry & Minimality）
+state:   partial
+verdict: partial
+flags:   -
+owner:   O228
+created: 2026-09-30
+updated: 2026-10-02
+prereq:  O222
+dir:     open_problems_fresh/o228_evaluation_resource_geometry/
+source:  O222 完整性 closeout 分流（調律者指令 2026-09-30：「開新o，把剩下開題分開幾個o解決，保留o222開放作為最終裁決及整合」）
+-->
+
 # O228 — 求值語義之資源幾何與最小性（Resource Geometry & Minimality）
 
 > **狀態**: 🟡 **部分閉合（partial）— R1–R14 已推；殘餘 5 項見 `final_result.md` §十五**（依 O222 no-go 邊界憲章 `docs/45`）

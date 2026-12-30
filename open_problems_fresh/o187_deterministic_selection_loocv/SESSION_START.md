@@ -1,5 +1,18 @@
 # O187 SESSION_START — Deterministic Selection Rule & LOOCV
 
+<!-- registry
+pid:     O187
+title:   Deterministic Selection Rule & LOOCV（原 O143 duplicate 搬移）
+state:   open
+verdict: -
+flags:   -
+owner:   O187
+created: 2026-10-04
+updated: 2026-10-04
+prereq:  O136, O65, O137
+source:  O143 duplicate 搬移 (o143_deterministic_selection → O187, 2026-10-04)
+-->
+
 > **Session**: 2026-10-04（搬移建立）
 > **狀態**: 🔴 開放研討（原 O143 分支）
 > **來源**: 重複編號清理 — 原 `o143_deterministic_selection` 搬移至 O187

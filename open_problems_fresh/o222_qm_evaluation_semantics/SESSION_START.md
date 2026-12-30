@@ -1,5 +1,18 @@
 # O222 SESSION_START — 求值語義層：Lazy Load → 量子態 (Evaluation Semantics: Lazy Load → Quantum State)
 
+<!-- registry
+pid:     O222
+title:   求值語義層：Lazy Load → 量子態 (Evaluation Semantics: Lazy Load → Quantum State)
+state:   partial
+verdict: partial
+flags:   -
+owner:   O222
+created: 2026-09-29
+P26-09-30
+prereq:  O210, O138, O126, O221, O143, O223, O41, O121, O212
+source:  調律者指令 2026-09-29（重用墓碑 O222）；缺口出處 = O221 docs/02「IDCM 係 QM 的離散實現，唔係導出 QM」
+-->
+
 > **Session**: 2026-09-29（新建立 — 墓碑編號重用，調律者明示）
 > **狀態**: 📄 **已註冊 — 未開始推導**（本 session 只交付：歸屬審計 + 目標/框架 + 問題記錄 + 目錄結構 + 生命週期註冊）
 > **來源**: 調律者指令「O221 是把 IDCM 連接到 GR，現在是時候開辟新戰線 O222，目標就是 QM」

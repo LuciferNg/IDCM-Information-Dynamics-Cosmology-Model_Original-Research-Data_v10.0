@@ -1,5 +1,18 @@
 # O235 SESSION_START — C_f 鋸齒 Z₂ 嘅 tick-宇稱/時間處理假説 (88-chain checkerboard/staggered 對偶)
 
+<!-- registry
+pid:     O235
+title:   C_f 鋸齒 Z₂ 嘅 tick-宇稱/時間處理假説 (88-chain checkerboard/staggered 對偶)
+state:   partial
+verdict: partial
+flags:   -
+owner:   O235
+created: 2026-10-07
+updated: 2026-10-07
+prereq:  O233（鋸齒閉合）
+source:  O233 鋸齒閉合 (輕子/夸克分離) + 2026-10-07 調律者: ODD/EVEN 自然需要時間處理 → T1 就地診斷 (O234 scripts/06)
+-->
+
 > **Session**: 2026-10-07（新建立）
 > **狀態**: 📄 **已註冊 — 未開始**（T2–T4 留待下一 session）
 > **來源**: O233（鋸齒閉合）→ 調律者 2026-10-07「既然涉及ODD和EVEN就自然需要時間處理」

@@ -1,5 +1,18 @@
 # 05 — 新O1 階段性 Closeout（2026-10-22）
 
+<!-- registry
+pid:     O1/edge-length
+title:   新O1: 邊長 26.09° — A₅ 群論精確閉合
+state:   closed
+verdict: closed
+flags:   -
+owner:   O1
+created: 2026-10-22
+updated: 2026-10-22
+prereq:  O1
+source:  scripts 01-12 + 04_audit_full
+-->
+
 ## 狀態
 
 🟢 **階段性 closeout 完成** — `closed` / verdict `closed`（register `O1/edge-length`，2026-10-22）

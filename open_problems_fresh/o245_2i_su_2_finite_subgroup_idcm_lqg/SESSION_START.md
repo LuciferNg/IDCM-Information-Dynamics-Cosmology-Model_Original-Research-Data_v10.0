@@ -1,5 +1,18 @@
 # O245 SESSION_START — 2I ⊂ SU(2) finite-subgroup 身份驗證
 
+<!-- registry
+pid:     O245
+title:   2I ⊂ SU(2) finite-subgroup 身份驗證（IDCM↔LQG 升格收斂）
+state:   closed
+verdict: closed
+flags:
+owner:   O188
+created: 2026-10-10
+updated: 2026-10-10
+prereq:  O188, O222
+source:  O188 closeout residual; 用戶裁定開新 O 推①再交接回 O188
+-->
+
 > **Session**: 2026-10-10（新建立）
 > **狀態**: 🟢 已閉合（2026-10-10, verdict=closed）
 > **來源**: O188 closeout 開放點（2I→SU(2) 升格 boundary）；用戶裁定開 O245 推①

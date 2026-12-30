@@ -1,5 +1,18 @@
 # O83 — SESSION START
 
+<!-- registry
+pid:     O83
+title:   Correlator ⟨φφ⟩ ↔ C_ℓ（propagator → CMB 角功率譜）
+state:   partial
+verdict: partial
+flags:   -
+owner:   O83
+created: 2026-08-27
+updated: 2026-12-30
+prereq:  O72, O80, O76
+source:  O72 Q5 移交 (docs/17, 18)
+-->
+
 > **Session**: 2026-08-25 (由 O72 移交)
 > **狀態**: 🔴 已註冊 — 待攻堅
 

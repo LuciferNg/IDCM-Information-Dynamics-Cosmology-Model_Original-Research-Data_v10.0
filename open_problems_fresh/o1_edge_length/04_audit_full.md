@@ -1,5 +1,18 @@
 # 04 — 新O1 全量審計報告（2026-10-22）
 
+<!-- registry
+pid:     O1/edge-length
+title:   新O1: 邊長 26.09° — A₅ 群論精確閉合
+state:   closed
+verdict: closed
+flags:   -
+owner:   O1
+created: 2026-10-22
+updated: 2026-10-22
+prereq:  O1
+source:  scripts 01-11 重跑
+-->
+
 ## 審計範圍
 
 | 類別 | 數量 | 對象 |

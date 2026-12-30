@@ -1,5 +1,18 @@
 # O189 SESSION_START — IDCM ↔ 細胞自動機結構對應
 
+<!-- registry
+pid:     O189
+title:   IDCM ↔ 細胞自動機結構對應（88-site 鏈作為 CA）
+state:   partial
+verdict: partial
+flags:   r1+r2+r3+r4-107ck
+owner:   O189
+created: 2026-10-04
+updated: 2026-10-10
+prereq:  O222, O231
+source:  用戶 O231 調查裁定開新 O（墓碑重用）
+-->
+
 > **Session**: 2026-10-04（新建立）
 > **狀態**: 🔴 已註冊 — 未開始
 > **來源**: O231 調查發現 IDCM 無 CA 對應 O 系列；調律者裁定開 O189（墓碑重用）

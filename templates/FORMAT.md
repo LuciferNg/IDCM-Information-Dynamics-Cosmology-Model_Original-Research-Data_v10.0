@@ -137,13 +137,16 @@ pid `M{n}`｜state `<state>`｜verdict `<verdict>`｜<日期>
 
 ---
 
-## 4 registry 機器塊（已廢除，2026-12-31）
+## 4 機器塊 `<!-- registry -->`（可選）
 
-調律者 2026-12-31 裁示：**全庫刪除所有 `<!-- registry -->` 機器塊**（v10＋v11，225 檔／226 塊）。
-本規格唔再要求、亦**唔准再加**此塊。state 權威 = `register.jsonl`；檔內狀態 = `## 狀態` 行／判詞表。
+`problem_register/register.py check` 只認此塊做 `state` 對帳（**`BLOCK-DRIFT`** 硬漂移的前提），
+`register.py blocks` 查覆蓋率同欄位齊全。
 
-- 舊 `register.py check` 之 `BLOCK-DRIFT`／`NO-BLOCK` 隨之退役（`NO-BLOCK` 係資訊級、唔算漂移）。
-- 舊 `_templates/` 之 `<!-- registry -->` 範本已一併移除。
+- **建議放 `SESSION_START.md` 一個**（v11 M65／M66 做法）；`01_problem_record.md` 唔另放（一個檔一個真相）。
+- 必填欄：`pid` `title` `state` `verdict` `flags` `owner` `created` `updated` `prereq` `source`。
+- 寫咗就要同 `register.jsonl` 完全一致：`state`／`verdict` 一改（close／partial／reopen）**同輪**改 block，
+  否則 `BLOCK-DRIFT`。
+- 唔寫唔算錯（`NO-BLOCK` 係資訊級）。
 
 ---
 
@@ -164,8 +167,9 @@ pid `M{n}`｜state `<state>`｜verdict `<verdict>`｜<日期>
 /usr/bin/python3 ~/.hermes/skills/idcm/idcm-readme-standards/scripts/check_readme_spec.py \
     ~/Projects/IDCM-Original/IDCM-v11.0--Reality-Architecture --all-series
 
-# register 對帳（BLOCK-DRIFT 已退役；只睇 HARD DRIFT）
+# register 對帳（BLOCK-DRIFT / NO-BLOCK）
 /usr/bin/python3 ~/Projects/IDCM-Original/problem_register/register.py check
+/usr/bin/python3 ~/Projects/IDCM-Original/problem_register/register.py blocks
 ```
 
 ---

@@ -52,6 +52,19 @@
 > | 47 | 2026-10-15 | O247 問題 handoff → O247, **不推**（調律者「O247問題 handoff 至O247 不推」）: O239 最終結論中 O247 承接問題正式移交, O239 唔再處理——①三水平簇生成規則（O206-OPEN-4）維持開放（R35 6/9 φ 池信號=O206 重現已裁唔宣稱）; ②核子層缺口 proton 938.272/neutron 939.565 MeV（O247 側已有原子層複合投影 5/5 + 原子存在性 5/5）; ③相位同步污染框架 Q3 已裁 no-go（O248, v10 無載體, 天然污染免死金牌已關）; ④O239 60% 殘差唔屬 O247 新範疇（freeze v3 + O136 + c/s outlier）。O247 維持只開不推, 等開推指示 → register handoff |
 > | 48 | 2026-10-16 | ★★數字審計 + 階段性 closeout（scripts/51 18/18, 調律者「O239先完成數字審計及階段性Closeout」）: ★獨立審計（零 import scripts/01–50, 由原始輸入重算全部 headline 數字）**18/18 PASS**——γ/β/α stair 結構值、γ/β 反解 k=1.9998/1.9996、LOOCV 0.4324/0.3335、結構池 φ²=1/φ⁻² 直讀、scale 2GeV {u,d,s} 3/9、freeze J1–J3 窗、block23 過擬合重現、M_comp 3.9325e13、污染因子 c 表 9 點一致（max dev 0.01%）; 初版 3 FAIL 全部係 audit 自身 bug（A5 算子優先/B2c 窗 check/C1b abs）——冇一個指向 O239 推導數字; 50 支 scripts 全鏈重跑落 logs_audit_recheck/; 未閉合項 inventory（freeze v3 等直量/逐點殘差 9/9/c-s outlier/O206-OPEN-4/核子層已交 O247/相位橋 no-go）; ★裁定: **🟡 階段性 closeout**——主鏈閉合維持, 唔 close 死, 等 freeze v3 lattice 直量; final_result.md 建立 → docs/44 |
 
+<!-- registry
+pid:     O239
+title:   挫阻缺陷張力凝聚體：A₅ 幾何層 → 質量層嘅生成機制承接 (mass ↔ A₅-tension bridge)
+state:   partial
+verdict: partial
+flags:   -
+owner:   O239
+created: 2026-10-12
+updated: 2026-10-16
+prereq:  O238 / O171 / O223 / O234
+source:  O238 docs/14 §七§八 交接 (2026-10-12) + 調律者綱領「物質 = 挫阻缺陷張力凝聚體，應充滿 A5 二十面體本徵同構」
+-->
+
 > **狀態**: 🟡 **部分閉合 — 階段性 closeout（主鏈閉合維持, freeze v3 lattice 直量待測）**
 > **建立**: 2026-10-12
 > **位置**: `open_problems_fresh/o239_a5_tension_condensate/`

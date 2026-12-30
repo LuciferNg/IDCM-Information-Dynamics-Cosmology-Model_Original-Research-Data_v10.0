@@ -1,5 +1,18 @@
 # O247 — 天然污染階梯：三水平簇生成規則 + 核子原子層缺口 + 相位同步污染框架
 
+<!-- registry
+pid:     O247
+title:   天然污染階梯：三水平簇生成規則 + 核子原子層缺口 + 相位同步污染框架
+state:   partial
+verdict: partial
+flags:   -
+owner:   O247
+created: 2026-10-12
+updated: 2026-10-16
+prereq:  O239 → O206-OPEN-4 (三水平簇生成規則) + O239 R36 (天然污染框架) + IDCM 複合粒子層缺口
+source:  調律者2026-10-12: O239 R36 遺留 + 開新O解決以上問題(只開不推)
+-->
+
 > **狀態**: 🟡 **部分閉合（2026-10-16 phase-closeout）** — Q1 關閉（簇=A₅ 偽影）；Q2 終態（三層 no-go + 原子存在性閉合 docs/06 + 複合投影 docs/07）；Q3 no-go 移交 O142（register handoff 2026-10-15）
 > **建立**: 2026-10-12
 > **前置**: O239 R36（docs/36）；O206 docs/17（三水平簇）；O136 scripts/69（質量生成）；O64（γ_n/F_proj 線）

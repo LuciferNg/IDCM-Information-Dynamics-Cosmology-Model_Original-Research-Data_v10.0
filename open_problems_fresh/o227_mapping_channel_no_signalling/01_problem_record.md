@@ -1,5 +1,19 @@
 # O227 — 連接通道：對映表、無信號與糾纏熵（Mapping Channel / No-Signalling）
 
+<!-- registry
+pid:     O227
+title:   連接通道：對映表、無信號與糾纏熵（Mapping Channel / No-Signalling）
+state:   partial
+verdict: partial
+flags:   -
+owner:   O227
+created: 2026-09-30
+updated: 2026-10-02
+prereq:  O222
+dir:     open_problems_fresh/o227_mapping_channel_no_signalling/
+source:  O222 完整性 closeout 分流（調律者指令 2026-09-30：「開新o，把剩下開題分開幾個o解決，保留o222開放作為最終裁決及整合」）
+-->
+
 # O227 — 連接通道：對映表、無信號與糾纏熵（Mapping Channel / No-Signalling）
 
 > **狀態**: 🟡 **部分閉合（R1 一輪；26 條 tag：✅ 19／🟡 1／🔴 6）** —— 🔴 之中 `S4a-orig` 為保留之原形式、`B5c` 為否證並更正之預註冊命題、`P2d` 為憲章繼承

@@ -1,5 +1,18 @@
 # O255 — c 結構上限 → no-signaling: 色散結構必然 v≤c, 非時空公設
 
+<!-- registry
+pid:     O255
+title:   c 結構上限 → no-signaling: 色散結構必然 v≤c, 非時空公設 (O254 scripts/03 概念結論)
+state:   partial
+verdict: partial
+flags:   -
+owner:   O255
+created: 2026-10-20
+updated: 2026-10-20
+prereq:  O73（c 第一性原理）, O254（scripts/03 + 否證）
+source:  O254 概念答覆 → 立項（用戶指示: 只開不推）
+-->
+
 > **狀態**: 🟡 **partial（closeout 2026-10-20）— c 結構上限定理 1941297/1941297 PASS + 獨立重驗 15/15**
 > **建立**: 2026-10-20
 > **前置**: O73（c 第一性原理: 光 = W-field Goldstone 相位模）、O254（scripts/03 + docs/01-03）

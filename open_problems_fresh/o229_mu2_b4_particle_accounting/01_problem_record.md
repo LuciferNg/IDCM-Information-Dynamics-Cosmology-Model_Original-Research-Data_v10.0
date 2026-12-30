@@ -1,5 +1,18 @@
 # O229 — μ² 與 B = 4 在粒子對賬中之具體實現（μ² & B=4 in Particle Accounting）
 
+<!-- registry
+pid:     O229
+title:   μ² 與 B = 4 在粒子對賬中之具體實現（μ² & B=4 in Particle Accounting）
+state:   closed
+verdict: closed
+flags:   -
+owner:   O229
+created: 2026-10-01
+updated: 2026-10-02
+prereq:  O95, O103, O124, O144, O204, O206, O221
+source:  調律者指令 2026-09-30：「再開一個新o -- o229， μ² 和B=4 在粒子對賬中的具體實現」
+-->
+
 # O229 — μ² 與 B = 4 在粒子對賬中之具體實現（μ² & B=4 in Particle Accounting）
 
 > **狀態**: 🟢 **已閉合（R1，2026-10-02）** — 五缺口全部二值判決；全鏈 233/234 PASS；殘餘 1 🔴（上游機制）+ 2 🟡

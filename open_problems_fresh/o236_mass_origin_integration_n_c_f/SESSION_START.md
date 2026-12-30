@@ -1,5 +1,18 @@
 # O236 SESSION_START — 質量來源推導路線（O235 續推）
 
+<!-- registry
+pid:     O236
+title:   質量來源推導路線 (O235 續推)
+state:   partial
+verdict: partial
+flags:   -
+owner:   O236
+created: 2026-10-07
+updated: 2026-10-07
+prereq:  O235（T1–T5 閉合資產）
+source:  O235 T5 續推（2026-10-07 調律者: 開O236, 把路線放進去, 下一session處理）
+-->
+
 > **Session**: 2026-10-07（重開；同日早前開 O236 被調律者撤回「不開」→ 而家明確授權重開）
 > **狀態**: 🔴 **開放 — 路線已列（docs/01, R1–R7），下一 session 處理**
 > **來源**: O235 T5（s1↔s3 對偶槽／雙重篩／C_f 代際塊）→ 調律者「開O236, 把路線放進去, 下一session處理」

@@ -1,5 +1,18 @@
 # O257 SESSION_START — 1/76 log10 修正機制: 點解 M_comp = M_pl·10^{-(1/γ₆−1/76)} 喺 log10 尺度出現 −1/76 加法修正
 
+<!-- registry
+pid:     O257
+title:   1/76 log10 修正機制: 點解 M_comp = M_pl·10^{-(1/γ₆−1/76)} 喺 log10 尺度出現 −1/76 加法修正
+state:   partial
+verdict: negative
+flags:   -
+owner:   O257
+created: 2026-10-21
+updated: 2026-10-21
+prereq:  P6, O66, O212, O179, O121
+source:  P6 docs/10_closeout_20261020.md 剩餘項 #2
+-->
+
 > **Session**: 2026-10-21（新建立，只開不推）
 > **狀態**: 📄 **已註冊 — 未開始**
 > **來源**: P6 docs/10_closeout_20261020.md 剩餘項 #2

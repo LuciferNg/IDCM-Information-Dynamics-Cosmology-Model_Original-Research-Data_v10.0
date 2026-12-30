@@ -1,5 +1,18 @@
 # SESSION_START — 新O1: 邊長 26.09° A₅ 群論閉合
 
+<!-- registry
+pid:     O1/edge-length
+title:   新O1: 邊長 26.09° — A₅ 群論精確閉合
+state:   closed
+verdict: closed
+flags:   -
+owner:   O1
+created: 2026-10-22
+updated: 2026-10-22
+prereq:  O1
+source:  o1_edge_length scripts 01-10 (2026-08-16)
+-->
+
 ## 狀態
 
 🟢 **已閉合** — `closed` / verdict `closed`（register 2026-10-22）

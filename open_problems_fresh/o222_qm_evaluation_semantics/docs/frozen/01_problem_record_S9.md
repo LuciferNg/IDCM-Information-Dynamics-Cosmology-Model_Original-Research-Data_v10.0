@@ -1,5 +1,18 @@
 # O222 — 求值語義層：Lazy Load → 量子態 (Evaluation Semantics: Lazy Load → Quantum State)
 
+<!-- registry
+pid:     O222
+title:   求值語義層：Lazy Load → 量子態 (Evaluation Semantics: Lazy Load → Quantum State)
+state:   registered
+verdict: -
+flags:   -
+owner:   O222
+created: 2026-09-29
+updated: 2026-09-29
+prereq:  O210, O138, O126, O221, O143, O223, O41, O121, O212
+source:  調律者指令 2026-09-29（重用墓碑 O222）；缺口出處 = O221 docs/02「IDCM 係 QM 的離散實現，唔係導出 QM」+ O138 測量層之下缺「求值語義層」
+-->
+
 > **狀態**: 📄 **已註冊 — 未開始**（本輪交付 = 目標/框架/問題記錄/目錄結構；推導另開一輪）
 > **建立**: 2026-09-29
 > **前置**: O210（𝒯 型別/運算）· O138（QM 測量層）· O126（runtime ISA 執行語義）· O221（連續化 L）· O143（ℓ-選擇律）· O223（Aut/殼層）· O41（觀察者預算）· O121（ker T_pipe）· O212（錨 dof = 1）

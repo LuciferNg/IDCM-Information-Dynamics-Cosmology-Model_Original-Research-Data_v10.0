@@ -1,5 +1,18 @@
 # O238 — 質量 = 代價^{φ²}：逆推質量譜 (mass as geometric cost)
 
+<!-- registry
+pid:     O238
+title:   質量 = 代價^{φ²}：逆推質量譜 (mass as geometric cost)
+state:   partial
+verdict: partial
+flags:   -
+owner:   O238
+created: 2026-10-11
+updated: 2026-10-11
+prereq:  O209 / O136
+source:  O209 docs/19 交接 (2026-10-11)
+-->
+
 > **狀態**: 📄 **已註冊 — 已推 R1–R12 + AUDIT 31/31 + T2-docs 39/39（partial，結構已裁決：數量級律+投影 signature；推無可推已確認）**
 > **建立**: 2026-10-11
 > **更新**: 2026-10-11（R9 終局裁決 + AUDIT 31/31）

@@ -1,5 +1,18 @@
 # O188 — IDCM ↔ LQG 結構對應
 
+<!-- registry
+pid:     O188
+title:   IDCM ↔ LQG 結構對應（離散晶格 vs 圈量子重力）
+state:   partial
+verdict: partial
+flags:   R1-L1L4; R2-4gaps; R3-5routes+hard4
+owner:   O188
+created: 2026-10-04
+updated: 2026-10-10
+prereq:  O222, O221, O86, O213
+source:  用戶 O231 調查裁定開新 O（墓碑重用）
+-->
+
 > **狀態**: 🔴 已註冊 — 未開始
 > **建立**: 2026-10-04
 > **前置**: O222, O221, O86, O213

@@ -1,5 +1,18 @@
 # O231 — 超楊-米爾斯 IDCM 解 vs QFT
 
+<!-- registry
+pid:     O231
+title:   超楊-米爾斯 IDCM 解 vs QFT
+state:   partial
+verdict: partial
+flags:   -
+owner:   O231
+created: 2026-10-04
+updated: 2026-10-04
+prereq:  O85, O142, O144
+source:  用戶發起 — Claude (Anthropic 2026-09-25) 九圈 N=4 SYM 振幅爲契機
+-->
+
 > **狀態**: 🟠 推導中
 > **建立**: 2026-10-04
 > **前置**: O85, O142, O144

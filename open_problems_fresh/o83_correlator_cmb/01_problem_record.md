@@ -1,5 +1,18 @@
 # O83 — Correlator ⟨φφ⟩ ↔ C_ℓ
 
+<!-- registry
+pid:     O83
+title:   Correlator ⟨φφ⟩ ↔ C_ℓ（propagator → CMB 角功率譜）
+state:   partial
+verdict: partial
+flags:   -
+owner:   O83
+created: 2026-08-27
+updated: 2026-12-30
+prereq:  O72, O80, O76
+source:  O72 Q5 移交 (docs/17, 18)
+-->
+
 > **創建日期**: 2026-08-25
 > **狀態**: 🔴 **待攻堅**
 > ⚠ **2026-12-30 加註（只加不改）**：上行 `🔴 待攻堅` 係 2026-08-25 原文**物證**，唔係現行狀態。

@@ -1,5 +1,18 @@
 # O252 SESSION_START — 視線遮蔽算子 τ(v): 世界環幾何 → 視線光深 (零新常數, 盲測 dip)
 
+<!-- registry
+pid:     O252
+title:   視線遮蔽算子 τ(v): 世界環幾何 → 視線光深 (零新常數, 盲測 dip)
+state:   partial
+verdict: partial
+flags:   -
+owner:   O252
+created: 2026-10-17
+updated: 2026-10-18
+prereq:  O180, O143, O179
+source:  p11_little_red_dots records 25-30 (死因定案: 遮蔽層從缺)
+-->
+
 > **Session**: 2026-10-17（新建立）
 > **狀態**: 🟡 **部分閉合**（R1-R13 + closeout 2026-10-17: 窗存在/窗寬閉合, 深度上限/中位命中, 窗中心身份 + 方向開放）
 > **來源**: p11_little_red_dots records 25-30（LRD 死因定案：遮蔽層從缺）

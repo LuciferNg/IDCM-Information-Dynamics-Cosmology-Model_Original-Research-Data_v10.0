@@ -1,5 +1,18 @@
 # O189 — IDCM ↔ 細胞自動機結構對應
 
+<!-- registry
+pid:     O189
+title:   IDCM ↔ 細胞自動機結構對應（88-site 鏈作為 CA）
+state:   partial
+verdict: partial
+flags:   r1+r2+r3+r4-107ck
+owner:   O189
+created: 2026-10-04
+updated: 2026-10-10
+prereq:  O222, O231
+source:  用戶 O231 調查裁定開新 O（墓碑重用）
+-->
+
 > **狀態**: 🟡 部分閉合（R1，2026-10-10；59/59 PASS，詳見 §八）
 > **建立**: 2026-10-04
 > **前置**: O222, O231

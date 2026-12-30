@@ -1,5 +1,18 @@
 # O246 — tan 家族開譜掃描：sin/cos → tan²(nπ/88) 全開放問題探針
 
+<!-- registry
+pid:     O246
+title:   tan 家族開譜掃描：sin/cos → tan²(nπ/88) 全開放問題探針
+state:   registered
+verdict: -
+flags:   -
+owner:   O246
+created: 2026-10-10
+updated: 2026-10-10
+prereq:  -
+source:  調律者 2026-10-10: 開新O掃全部開放問題; tan 分析示範
+-->
+
 > **狀態**: 📄 **已註冊 — 未開始（開完不推）**
 > **建立**: 2026-10-10
 > **前置**: -
