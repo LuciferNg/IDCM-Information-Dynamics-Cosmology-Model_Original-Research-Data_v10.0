@@ -1,7 +1,7 @@
 ==================================================================
 O20-11 全鏈重跑決定性核
 ==================================================================
-鏈: 01_polarization_peaks.py, 02_raw_ee_analysis.py, 03_ee_structural_formula.py, 04_final_closure.py, 05_b_lensing.py, 06_phase_analysis.py, 07_chiral_phase_closure.py, 09_canonical_state.py
+鏈: 01_polarization_peaks.py, 02_raw_ee_analysis.py, 03_ee_structural_formula.py, 04_final_closure.py, 05_b_lensing.py, 06_phase_analysis.py, 07_chiral_phase_closure.py, 09_canonical_state.py, 12_te_pair_structure.py, 13_ee_amplitude.py, 14_phase_generating_form.py, 15_bb_lensing_structure.py, 16_external_precision.py, 17_ladder_origin.py, 18_ladder_window.py, 19_re13_re9_subbin.py, 20_re15_lattice_alignment.py, 21_re14_acoustic_phase.py, 22_re10_amplitude_envelope.py, 23_re9_drift_diagnosis.py, 24_re16_acoustic_period.py, 25_re13_highell.py, 26_re13_act_dr6_b20.py, 27_re17_offset.py, 28_re18_discrimination.py, 29_re19_te_structure.py, 30_re20_lcdm_dk.py, 31_re20b_weighted.py, 32_re21_derive_dk.py, 33_o83_cross_check.py, 34_re12_bb_template_fit.py, 35_fourpiece_sweep.py
 排除（設計）: 98_independent_verify.py, 99_master_verify.py, 10_audit_verify.py, 11_chain_rerun.py
 [PASS] RR01 01_polarization_peaks.py 兩跑 stdout byte-identical | expected=c4700dbfa41f424d actual=c4700dbfa41f424d
 [PASS] RC01 01_polarization_peaks.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
@@ -17,10 +17,58 @@ O20-11 全鏈重跑決定性核
 [PASS] RC06 06_phase_analysis.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
 [PASS] RR07 07_chiral_phase_closure.py 兩跑 stdout byte-identical | expected=b00329eeaf4d4210 actual=b00329eeaf4d4210
 [PASS] RC07 07_chiral_phase_closure.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
-[PASS] RR09 09_canonical_state.py 兩跑 stdout byte-identical | expected=b9ba49fc7ffbc1ac actual=b9ba49fc7ffbc1ac
+[PASS] RR09 09_canonical_state.py 兩跑 stdout byte-identical | expected=c80b63a606df8d24 actual=c80b63a606df8d24
 [PASS] RC09 09_canonical_state.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR12 12_te_pair_structure.py 兩跑 stdout byte-identical | expected=5c9dc3b68675b58b actual=5c9dc3b68675b58b
+[PASS] RC12 12_te_pair_structure.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR13 13_ee_amplitude.py 兩跑 stdout byte-identical | expected=6ed684a5f84b9ad9 actual=6ed684a5f84b9ad9
+[PASS] RC13 13_ee_amplitude.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR14 14_phase_generating_form.py 兩跑 stdout byte-identical | expected=9b7a42c3f2a1c194 actual=9b7a42c3f2a1c194
+[PASS] RC14 14_phase_generating_form.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR15 15_bb_lensing_structure.py 兩跑 stdout byte-identical | expected=2a389f38a93f73d8 actual=2a389f38a93f73d8
+[PASS] RC15 15_bb_lensing_structure.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR16 16_external_precision.py 兩跑 stdout byte-identical | expected=26665dd7485c6328 actual=26665dd7485c6328
+[PASS] RC16 16_external_precision.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR17 17_ladder_origin.py 兩跑 stdout byte-identical | expected=9d3701945826b66f actual=9d3701945826b66f
+[PASS] RC17 17_ladder_origin.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR18 18_ladder_window.py 兩跑 stdout byte-identical | expected=192741dcf358f23c actual=192741dcf358f23c
+[PASS] RC18 18_ladder_window.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR19 19_re13_re9_subbin.py 兩跑 stdout byte-identical | expected=99a97428fedba6ce actual=99a97428fedba6ce
+[PASS] RC19 19_re13_re9_subbin.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR20 20_re15_lattice_alignment.py 兩跑 stdout byte-identical | expected=fdd0920e3309c4b8 actual=fdd0920e3309c4b8
+[PASS] RC20 20_re15_lattice_alignment.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR21 21_re14_acoustic_phase.py 兩跑 stdout byte-identical | expected=d3eaeba0d5132202 actual=d3eaeba0d5132202
+[PASS] RC21 21_re14_acoustic_phase.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR22 22_re10_amplitude_envelope.py 兩跑 stdout byte-identical | expected=1af72235315a7a34 actual=1af72235315a7a34
+[PASS] RC22 22_re10_amplitude_envelope.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR23 23_re9_drift_diagnosis.py 兩跑 stdout byte-identical | expected=c252a426f8d213b1 actual=c252a426f8d213b1
+[PASS] RC23 23_re9_drift_diagnosis.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR24 24_re16_acoustic_period.py 兩跑 stdout byte-identical | expected=ceb8f843f56110f6 actual=ceb8f843f56110f6
+[PASS] RC24 24_re16_acoustic_period.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR25 25_re13_highell.py 兩跑 stdout byte-identical | expected=5d6df43593d51c24 actual=5d6df43593d51c24
+[PASS] RC25 25_re13_highell.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR26 26_re13_act_dr6_b20.py 兩跑 stdout byte-identical | expected=2f8134f3316e45d1 actual=2f8134f3316e45d1
+[PASS] RC26 26_re13_act_dr6_b20.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR27 27_re17_offset.py 兩跑 stdout byte-identical | expected=f05b0e09bd1947b2 actual=f05b0e09bd1947b2
+[PASS] RC27 27_re17_offset.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR28 28_re18_discrimination.py 兩跑 stdout byte-identical | expected=7c9fe407e5aed16a actual=7c9fe407e5aed16a
+[PASS] RC28 28_re18_discrimination.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR29 29_re19_te_structure.py 兩跑 stdout byte-identical | expected=7ac85eb1ecc3ab4e actual=7ac85eb1ecc3ab4e
+[PASS] RC29 29_re19_te_structure.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR30 30_re20_lcdm_dk.py 兩跑 stdout byte-identical | expected=b0e1537870f8d5bc actual=b0e1537870f8d5bc
+[PASS] RC30 30_re20_lcdm_dk.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR31 31_re20b_weighted.py 兩跑 stdout byte-identical | expected=70f8fc4266d9e4da actual=70f8fc4266d9e4da
+[PASS] RC31 31_re20b_weighted.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR32 32_re21_derive_dk.py 兩跑 stdout byte-identical | expected=d06dd442c810190a actual=d06dd442c810190a
+[PASS] RC32 32_re21_derive_dk.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR33 33_o83_cross_check.py 兩跑 stdout byte-identical | expected=1a03f6276201503f actual=1a03f6276201503f
+[PASS] RC33 33_o83_cross_check.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR34 34_re12_bb_template_fit.py 兩跑 stdout byte-identical | expected=956e2aa23e258991 actual=956e2aa23e258991
+[PASS] RC34 34_re12_bb_template_fit.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
+[PASS] RR35 35_fourpiece_sweep.py 兩跑 stdout byte-identical | expected=d3215c5ca4354a53 actual=d3215c5ca4354a53
+[PASS] RC35 35_fourpiece_sweep.py 兩跑 rc == 0 | expected=[0, 0] actual=[0, 0]
 [PASS] DR1 全鏈第二輪產物 JSON sha256 與第一輪相同（零漂移） | expected={} actual={}
-    [info] 本輪開始時快照（腳本修訂前後可比對）: {'09_canonical_state.json': '3810fac42c89d667', 'b_lensing_peaks.json': '5dd86309a53b1352', 'ee_structural_formula.json': '178fbcbb2d68fec6', 'phase_analysis.json': '3d17dcef3b458081', 'phase_chiral_closure.json': '91c1e1652f55a813', 'polarization_final.json': 'e03a6b6046c525a3', 'polarization_peaks.json': '9c4ab1eab8bc9b82'}
-    [info] 第一輪全鏈後快照: {'09_canonical_state.json': '3810fac42c89d667', 'b_lensing_peaks.json': '5dd86309a53b1352', 'ee_structural_formula.json': '178fbcbb2d68fec6', 'phase_analysis.json': '3d17dcef3b458081', 'phase_chiral_closure.json': '91c1e1652f55a813', 'polarization_final.json': 'e03a6b6046c525a3', 'polarization_peaks.json': '9c4ab1eab8bc9b82'}
+    [info] 本輪開始時快照（腳本修訂前後可比對）: {'09_canonical_state.json': 'b2b8c1ea751dcdda', '12_te_pair_structure.json': '86d034d02b052648', '13_ee_amplitude.json': '7819c8583716fd8d', '14_phase_generating_form.json': '08f90878a002e730', '15_bb_lensing_structure.json': '48edbf6a19013816', '16_external_precision.json': '3a884502e04b0d9d', '17_ladder_origin.json': '26434697e3df3b1a', '18_ladder_window.json': '4d19cb22187e386f', '19_re13_re9_subbin.json': 'dc87202fca6b8d25', '20_re15_lattice_alignment.json': '5320ca1d8678c0c6', '21_re14_acoustic_phase.json': 'f8dd62cc7614caa8', '22_re10_amplitude_envelope.json': 'ae27d877d0fb6e3c', '23_re9_drift_diagnosis.json': '0cd6895f9f5a414c', '24_re16_acoustic_period.json': '3330b0df3b2e9811', '25_re13_highell.json': '69585e8f583a47a0', '26_re13_act_dr6_b20.json': '7c1b084f06ba44be', '27_re17_offset.json': 'e6e0f1309498ff75', '28_re18_discrimination.json': '5b59909935ea550a', '29_re19_te_structure.json': '789db533f4d66843', '30_re20_lcdm_dk.json': '3160ecc45b0308aa', '31_re20b_weighted.json': 'a0ebf385649b7557', '32_re21_derive_dk.json': '3ae5f527b7e71f92', '33_o83_cross_check.json': '62b0675947badea9', '34_re12_bb_template_fit.json': '52875ec2b25f1023', '35_fourpiece_sweep.json': '65c42528cb9569bd', 'b_lensing_peaks.json': '5dd86309a53b1352', 'ee_structural_formula.json': '178fbcbb2d68fec6', 'phase_analysis.json': '3d17dcef3b458081', 'phase_chiral_closure.json': '91c1e1652f55a813', 'polarization_final.json': 'e03a6b6046c525a3', 'polarization_peaks.json': '9c4ab1eab8bc9b82'}
+    [info] 第一輪全鏈後快照: {'09_canonical_state.json': 'b2b8c1ea751dcdda', '12_te_pair_structure.json': '86d034d02b052648', '13_ee_amplitude.json': '7819c8583716fd8d', '14_phase_generating_form.json': '08f90878a002e730', '15_bb_lensing_structure.json': '48edbf6a19013816', '16_external_precision.json': '3a884502e04b0d9d', '17_ladder_origin.json': '26434697e3df3b1a', '18_ladder_window.json': '4d19cb22187e386f', '19_re13_re9_subbin.json': 'dc87202fca6b8d25', '20_re15_lattice_alignment.json': '5320ca1d8678c0c6', '21_re14_acoustic_phase.json': 'f8dd62cc7614caa8', '22_re10_amplitude_envelope.json': 'ae27d877d0fb6e3c', '23_re9_drift_diagnosis.json': '0cd6895f9f5a414c', '24_re16_acoustic_period.json': '3330b0df3b2e9811', '25_re13_highell.json': '69585e8f583a47a0', '26_re13_act_dr6_b20.json': '7c1b084f06ba44be', '27_re17_offset.json': 'e6e0f1309498ff75', '28_re18_discrimination.json': '5b59909935ea550a', '29_re19_te_structure.json': '789db533f4d66843', '30_re20_lcdm_dk.json': '3160ecc45b0308aa', '31_re20b_weighted.json': 'a0ebf385649b7557', '32_re21_derive_dk.json': '3ae5f527b7e71f92', '33_o83_cross_check.json': '62b0675947badea9', '34_re12_bb_template_fit.json': '52875ec2b25f1023', '35_fourpiece_sweep.json': '65c42528cb9569bd', 'b_lensing_peaks.json': '5dd86309a53b1352', 'ee_structural_formula.json': '178fbcbb2d68fec6', 'phase_analysis.json': '3d17dcef3b458081', 'phase_chiral_closure.json': '91c1e1652f55a813', 'polarization_final.json': 'e03a6b6046c525a3', 'polarization_peaks.json': '9c4ab1eab8bc9b82'}
 ------------------------------------------------------------------
-RERUN RESULT: 17/17 PASS
+RERUN RESULT: 65/65 PASS

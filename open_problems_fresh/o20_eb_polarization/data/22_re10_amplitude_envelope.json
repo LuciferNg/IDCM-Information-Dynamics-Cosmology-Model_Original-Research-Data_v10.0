@@ -1,0 +1,55 @@
+{
+  "kind": "re10_amplitude_envelope",
+  "ell_A": 301.7286,
+  "camb_peaks": [
+    395,
+    688,
+    990,
+    1299,
+    1607,
+    1919,
+    2229
+  ],
+  "A_camb": [
+    21.602,
+    37.763,
+    42.38,
+    30.523,
+    20.732,
+    11.247,
+    6.129
+  ],
+  "A_data": [
+    2.929,
+    5.195,
+    5.954,
+    4.379,
+    3.046,
+    1.67,
+    0.918
+  ],
+  "sigma_camb": 647.88,
+  "sigma_data": 666.57,
+  "r2_camb": 0.9698,
+  "r2_data": 0.9657,
+  "ell0_fixed": 968,
+  "ell0_free_camb": [
+    950,
+    0.9688,
+    658.74
+  ],
+  "ell0_free_data": [
+    1000,
+    0.968,
+    646.85
+  ],
+  "sigma_camb_over_ellA": 2.1472,
+  "sigma_data_over_ellA": 2.2092,
+  "checks": {
+    "RC1 |σ_CAMB/σ_data − 1| ≤ 10% ⟹ σ 屬聲學阻尼（非 IDCM 專有）": true,
+    "RC2 MV2 形式對 CAMB 幅度 R² ≥ 0.90": true,
+    "RC3.1 ℓ₀ 自由時 CAMB σ 變化 ≤ 15%": true,
+    "RC3.2 ℓ₀ 自由時 DATA σ 變化 ≤ 15%": true,
+    "RC4 σ_data/ℓ_A 落 2.0–2.5": true
+  }
+}

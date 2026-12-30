@@ -1,0 +1,42 @@
+{
+  "kind": "re16_acoustic_period_hilbert",
+  "ell_A": 301.7286,
+  "periods": {
+    "EE_sigma60": 310.426,
+    "EE_sigma100": 312.469,
+    "EE_sigma150": 314.058,
+    "TE_sigma60": 311.876,
+    "TE_sigma100": 313.553,
+    "TE_sigma150": 314.683
+  },
+  "P_EE": 312.469,
+  "P_TE": 313.553,
+  "sigma_used": 100,
+  "peak_spacing_EE": 305.667,
+  "peak_spacing_TE_times2": 308.923,
+  "ratio_PEE_ellA": 1.0356,
+  "ratio_PTE_ellA": 1.0392,
+  "comb_diff_pct": 1.065,
+  "period_diff_pct": 0.347,
+  "phase_phi": [
+    0.3091,
+    0.2802,
+    0.2811,
+    0.3052,
+    0.326,
+    0.36,
+    0.3874
+  ],
+  "dphi": 0.0783,
+  "span_pred": 1834.0,
+  "span_obs": 1834.0,
+  "spacing_from_phase": 305.667,
+  "checks": {
+    "RC1a |P_EE/ℓ_A − 1| ≤ 1%": false,
+    "RC1b |P_TE/ℓ_A − 1| ≤ 1%": false,
+    "RC2 |P_EE − P_TE|/P_EE ≤ 1%（兩梳一致）": true,
+    "RC3 峰偵測步距與週期差 > 1%（包絡位移存在）": true,
+    "RC4 相位漂移解釋峰距：|ℓ_A(6+Δφ) − 實測跨度| ≤ 1%": true,
+    "RC5 φ 確有漂移（|Δφ| > 0.05）": true
+  }
+}

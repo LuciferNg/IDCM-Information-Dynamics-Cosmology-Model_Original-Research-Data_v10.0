@@ -1,0 +1,24 @@
+{
+  "kind": "re20b_weighted_posthoc",
+  "label": "POST-HOC",
+  "n": 10,
+  "chi2_77": 54.89,
+  "chi2_camb": 18.45,
+  "chi2_gain": 2.976,
+  "pearson_unweighted": 0.351,
+  "pearson_weighted": 0.868,
+  "subset_sigma_le_5": {
+    "n": 7,
+    "rms_77": 5.693,
+    "rms_camb": 3.257,
+    "gain": 1.748
+  },
+  "delta_25": 10.812,
+  "d_camb_mean": 74.591,
+  "checks": {
+    "QA 加權 χ² 改善 ≥ 2×": true,
+    "QB 加權 r ≥ 0.8": true,
+    "QC 精確子集 RMS 改善 ≥ 1.67×（CAMB 版 ≤ 0.6 × 77 版）": true,
+    "QD 加權 χ²/dof（CAMB 版）≤ 3": true
+  }
+}

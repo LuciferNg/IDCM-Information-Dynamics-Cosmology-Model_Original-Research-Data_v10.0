@@ -82,3 +82,17 @@ EE 峰位以 44 為基頻：ℓ_E = 44·n_int + φ。整數部分 n_int 有冇�
 - `open_problems_fresh/o20_eb_polarization/data/ee_structural_formula.json`（階段快照）
 - `open_problems_fresh/o20_eb_polarization/data/09_canonical_state.json`（canon）
 - `open_problems_fresh/o20_eb_polarization/scripts/_bak/20261226/03_ee_structural_formula.py`（pre-patch 備份）
+
+---
+
+## §符號更正 CR8（2026-12-26，append-only）
+
+本文檔（或其所引段落）寫「44 = 2N_d」，與 canonical 裁決相反。`main_problems/p3_cmb_cl/final_result.md` 第 33–35／59 行已明確裁定：
+
+```
+N_d = 44（K_Chain 維度）⟹ 2N_d = 88
+2π 全圈投影 = 2πR_H/λ_sync = 87.999113 = 88 = 2N_d   ← 兩者係唔同量，原文混淆
+ℓ_sync 標籤：「= 2N_d」→ N_d（ℓ_sync = 43.9996；2N_d = 88 係 2π 全圈）
+```
+
+**正確寫法：ℓ_sync = 44 = N_d；88 = 2N_d。** 本 O 腳本常數（`Nd = 44`、`N_CH = 88`）本身正確，無需改。原文保留，以本附註為準。詳見 `14_ladder_origin.md` §五。

@@ -1,0 +1,162 @@
+{
+  "kind": "re13_re9_v2",
+  "planck_ee_bins": 199,
+  "ee_ell_max": 1988.0,
+  "required_sigma": 11.0,
+  "RE13": [
+    {
+      "k": 1,
+      "pred": 395,
+      "status": "rejected",
+      "n_bins": 11
+    },
+    {
+      "k": 2,
+      "pred": 688,
+      "status": "ok",
+      "vertex": 678.6,
+      "sigma_l": 16.08,
+      "sigma_q": 2.6,
+      "sigma_tot": 16.29,
+      "dev": -9.4,
+      "dev_over_sigma": -0.58,
+      "resolvable": false
+    },
+    {
+      "k": 3,
+      "pred": 991,
+      "status": "ok",
+      "vertex": 1006.76,
+      "sigma_l": 6.36,
+      "sigma_q": 2.6,
+      "sigma_tot": 6.87,
+      "dev": 15.76,
+      "dev_over_sigma": 2.29,
+      "resolvable": true
+    },
+    {
+      "k": 4,
+      "pred": 1300,
+      "status": "rejected",
+      "n_bins": 11
+    },
+    {
+      "k": 5,
+      "pred": 1610,
+      "status": "ok",
+      "vertex": 1617.34,
+      "sigma_l": 5.16,
+      "sigma_q": 4.91,
+      "sigma_tot": 7.12,
+      "dev": 7.34,
+      "dev_over_sigma": 1.03,
+      "resolvable": true
+    },
+    {
+      "k": 6,
+      "pred": 1924,
+      "status": "rejected",
+      "n_bins": 6
+    },
+    {
+      "k": 7,
+      "pred": 2238,
+      "status": "no_coverage",
+      "n_bins": 0
+    }
+  ],
+  "n_fit_ok": 3,
+  "chi2_ee": 6.64,
+  "chi2_ee_over_dof": 2.214,
+  "p_ee": 0.0842,
+  "RE9_mid_dev": [
+    -6.0,
+    -15.5,
+    2.0,
+    -5.0,
+    4.5,
+    -1.5,
+    6.0
+  ],
+  "RE9_sep": [
+    158,
+    153,
+    158,
+    150,
+    155,
+    147,
+    150
+  ],
+  "null_rms": 12.702,
+  "re9_mid_rms": 7.209,
+  "chi2_null": 2.255,
+  "p_null": 0.0556,
+  "spearman_mid_k": 0.786,
+  "p_spearman": 0.0362,
+  "sep_mean": 153.0,
+  "sep_std": 4.24,
+  "sep_spearman_p": 0.0743,
+  "RE9_detector2": {
+    "pairs": [
+      [
+        395,
+        309,
+        468
+      ],
+      [
+        688,
+        595,
+        748
+      ],
+      [
+        991,
+        913,
+        1071
+      ],
+      [
+        1300,
+        1219,
+        1369
+      ],
+      [
+        1610,
+        1538,
+        1692
+      ],
+      [
+        1924,
+        1850,
+        1994
+      ],
+      [
+        2238,
+        2174,
+        2317
+      ]
+    ],
+    "mid_dev": [
+      -6.5,
+      -16.5,
+      1.0,
+      -6.0,
+      5.0,
+      -2.0,
+      7.5
+    ],
+    "sep_mean": 151.57,
+    "rho": 0.786,
+    "p": 0.0362
+  },
+  "re9_drift_detector_dependent": false,
+  "max_absdev": 16,
+  "note": "v1 之範疇錯：RE9 之極值係 CAMB 理論曲線，非觀測；改 null-model 統計",
+  "checks": {
+    "RA1 至少一峰 σ_tot 細於 bin 半寬 ⟹ sub-bin 有效": true,
+    "RA2 k ≥ 5 可判（σ_tot ≤ 11）": true,
+    "RA3 EE 全體峰位與 canon 相容（χ²/dof ≤ 3 且 p ≥ 0.05）": true,
+    "RB1 ±77 pair 中心優於 null（p ≤ 0.05）": false,
+    "RB2 漂移不可靠：兩探測器 ρ 不一致（|Δρ| > 0.2）": false,
+    "RB4 兩探測器皆支持間距 ≈ 154（偏 < 2%）": true,
+    "RB3 pair 間距 = 154（偏 < 2%）": true
+  }
+}

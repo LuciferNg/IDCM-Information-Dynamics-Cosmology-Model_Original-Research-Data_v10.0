@@ -1,0 +1,132 @@
+{
+  "kind": "re13_act_dr6_binning20",
+  "raw_file": "data/raw/act_b20/binning_20/combined/fg_subtracted_EE.dat",
+  "source": "ACT DR6.02 spectra_and_cov binning_20 (LAMBDA, 2025-03-18)",
+  "n_bins": 157,
+  "ell_range": [
+    593.0,
+    8319.0
+  ],
+  "bin_width": 21.0,
+  "quant_floor": 6.06,
+  "results": [
+    {
+      "k": 1,
+      "pred": 395,
+      "status": "no_coverage"
+    },
+    {
+      "k": 2,
+      "pred": 688,
+      "status": "ok",
+      "vertex": 692.26,
+      "sigma_l": 3.58,
+      "sigma_q": 6.06,
+      "sigma_tot": 7.04,
+      "dev": 4.26,
+      "dev_over_sigma": 0.61,
+      "resolvable": true
+    },
+    {
+      "k": 3,
+      "pred": 991,
+      "status": "ok",
+      "vertex": 993.08,
+      "sigma_l": 2.26,
+      "sigma_q": 6.06,
+      "sigma_tot": 6.47,
+      "dev": 2.08,
+      "dev_over_sigma": 0.32,
+      "resolvable": true
+    },
+    {
+      "k": 4,
+      "pred": 1300,
+      "status": "ok",
+      "vertex": 1300.57,
+      "sigma_l": 3.32,
+      "sigma_q": 6.06,
+      "sigma_tot": 6.91,
+      "dev": 0.57,
+      "dev_over_sigma": 0.08,
+      "resolvable": true
+    },
+    {
+      "k": 5,
+      "pred": 1610,
+      "status": "ok",
+      "vertex": 1611.83,
+      "sigma_l": 6.2,
+      "sigma_q": 6.06,
+      "sigma_tot": 8.67,
+      "dev": 1.83,
+      "dev_over_sigma": 0.21,
+      "resolvable": true
+    },
+    {
+      "k": 6,
+      "pred": 1924,
+      "status": "ok",
+      "vertex": 1930.72,
+      "sigma_l": 13.53,
+      "sigma_q": 6.06,
+      "sigma_tot": 14.82,
+      "dev": 6.72,
+      "dev_over_sigma": 0.45,
+      "resolvable": false
+    },
+    {
+      "k": 7,
+      "pred": 2238,
+      "status": "ok",
+      "vertex": 2225.96,
+      "sigma_l": 6.18,
+      "sigma_q": 6.06,
+      "sigma_tot": 8.66,
+      "dev": -12.04,
+      "dev_over_sigma": -1.39,
+      "resolvable": true
+    }
+  ],
+  "chi2": 2.66,
+  "chi2_over_dof": 0.443,
+  "resolvable_ks": [
+    2,
+    3,
+    4,
+    5,
+    7
+  ],
+  "discrimination": {
+    "2": {
+      "z_44": 5.64,
+      "z_22": 2.52
+    },
+    "3": {
+      "z_44": 6.48,
+      "z_22": 3.08
+    },
+    "4": {
+      "z_44": 6.29,
+      "z_22": 3.1
+    },
+    "5": {
+      "z_44": 4.86,
+      "z_22": 2.33
+    },
+    "6": {
+      "z_44": 2.52,
+      "z_22": 1.03
+    },
+    "7": {
+      "z_44": 3.69,
+      "z_22": 1.15
+    }
+  },
+  "checks": {
+    "VA k=5,6,7 全部成功擬合": true,
+    "VB k=5,6,7 皆可判（σ_tot ≤ 11）": false,
+    "VC 全體 χ²/dof ≤ 3": true,
+    "VD k=6,7 可排除移一格替代（z44 > 4）": false
+  }
+}

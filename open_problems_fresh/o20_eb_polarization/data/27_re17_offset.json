@@ -1,0 +1,197 @@
+{
+  "kind": "re17_offset_discrimination",
+  "data": "ACT DR6 binning_20 combined (fg-subtracted)",
+  "n_te_extrema": 11,
+  "te_extrema": [
+    {
+      "k": 2,
+      "side": "hi",
+      "pred": 765.0,
+      "vertex": 752.31,
+      "sig": 2.891,
+      "sigq": 6.06,
+      "dev": -12.69,
+      "z": -4.39,
+      "kind": "min"
+    },
+    {
+      "k": 3,
+      "side": "lo",
+      "pred": 914.0,
+      "vertex": 911.19,
+      "sig": 1.376,
+      "sigq": 6.06,
+      "dev": -2.81,
+      "z": -2.05,
+      "kind": "max"
+    },
+    {
+      "k": 3,
+      "side": "hi",
+      "pred": 1068.0,
+      "vertex": 1073.21,
+      "sig": 1.583,
+      "sigq": 6.06,
+      "dev": 5.21,
+      "z": 3.29,
+      "kind": "min"
+    },
+    {
+      "k": 4,
+      "side": "lo",
+      "pred": 1223.0,
+      "vertex": 1220.44,
+      "sig": 2.12,
+      "sigq": 6.06,
+      "dev": -2.56,
+      "z": -1.21,
+      "kind": "max"
+    },
+    {
+      "k": 4,
+      "side": "hi",
+      "pred": 1377.0,
+      "vertex": 1370.91,
+      "sig": 2.175,
+      "sigq": 6.06,
+      "dev": -6.09,
+      "z": -2.8,
+      "kind": "min"
+    },
+    {
+      "k": 5,
+      "side": "lo",
+      "pred": 1533.0,
+      "vertex": 1540.1,
+      "sig": 1.776,
+      "sigq": 6.06,
+      "dev": 7.1,
+      "z": 4.0,
+      "kind": "max"
+    },
+    {
+      "k": 5,
+      "side": "hi",
+      "pred": 1687.0,
+      "vertex": 1688.07,
+      "sig": 2.849,
+      "sigq": 6.06,
+      "dev": 1.07,
+      "z": 0.37,
+      "kind": "min"
+    },
+    {
+      "k": 6,
+      "side": "lo",
+      "pred": 1847.0,
+      "vertex": 1856.83,
+      "sig": 3.271,
+      "sigq": 6.06,
+      "dev": 9.83,
+      "z": 3.0,
+      "kind": "max"
+    },
+    {
+      "k": 6,
+      "side": "hi",
+      "pred": 2001.0,
+      "vertex": 1976.51,
+      "sig": 24.691,
+      "sigq": 6.06,
+      "dev": -24.49,
+      "z": -0.99,
+      "kind": "min"
+    },
+    {
+      "k": 7,
+      "side": "lo",
+      "pred": 2161.0,
+      "vertex": 2183.25,
+      "sig": 12.167,
+      "sigq": 6.06,
+      "dev": 22.25,
+      "z": 1.83,
+      "kind": "max"
+    },
+    {
+      "k": 7,
+      "side": "hi",
+      "pred": 2315.0,
+      "vertex": 2294.69,
+      "sig": 19.286,
+      "sigq": 6.06,
+      "dev": -20.31,
+      "z": -1.05,
+      "kind": "min"
+    }
+  ],
+  "d_stat": 76.034,
+  "sd_stat": 0.703,
+  "chi2_const": 72.27,
+  "dof_const": 10,
+  "chi2_const_over_dof": 7.23,
+  "sigma_inflate": 2.688,
+  "sd_inflated": 1.889,
+  "z77_inflated": -0.51,
+  "z_a4_inflated": 0.32,
+  "d_cons": 73.346,
+  "sd_cons": 2.237,
+  "z77_stat": -1.37,
+  "z_a4_stat": 0.86,
+  "z77_cons": -1.63,
+  "z_a4_cons": -0.93,
+  "ee_rows": [
+    {
+      "k": 2,
+      "pred": 688,
+      "vertex": 692.26,
+      "sig": 3.578,
+      "dev": 4.26
+    },
+    {
+      "k": 3,
+      "pred": 991,
+      "vertex": 993.08,
+      "sig": 2.257,
+      "dev": 2.08
+    },
+    {
+      "k": 4,
+      "pred": 1300,
+      "vertex": 1300.57,
+      "sig": 3.324,
+      "dev": 0.57
+    },
+    {
+      "k": 5,
+      "pred": 1610,
+      "vertex": 1611.83,
+      "sig": 6.198,
+      "dev": 1.83
+    },
+    {
+      "k": 6,
+      "pred": 1924,
+      "vertex": 1930.72,
+      "sig": 13.526,
+      "dev": 6.72
+    },
+    {
+      "k": 7,
+      "pred": 2238,
+      "vertex": 2225.96,
+      "sig": 6.185,
+      "dev": -12.04
+    }
+  ],
+  "delta_ee": 1.331,
+  "sdelta_ee": 1.538,
+  "off77": 77.0,
+  "off_ellA4": 75.43,
+  "checks": {
+    "WA d 與 77 相容（統計版 |z| ≤ 3）": true,
+    "WB d 與 75.43 相容（統計版 |z| ≤ 3）": true,
+    "WC 可判別（兩者只有一個 |z| ≤ 2）": false,
+    "WD EE 共享偏移 δ 與 0 相容（|z| ≤ 3）": true
+  }
+}

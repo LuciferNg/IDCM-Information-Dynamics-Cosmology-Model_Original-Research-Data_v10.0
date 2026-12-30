@@ -1,0 +1,205 @@
+{
+  "kind": "te_pair_structure",
+  "constants": {
+    "Nd": 44,
+    "L4": 7,
+    "step_ee": 308,
+    "half_pair": 154,
+    "offset": 77
+  },
+  "ell_E": [
+    395,
+    688,
+    991,
+    1300,
+    1610,
+    1924,
+    2238
+  ],
+  "te_extrema": [
+    {
+      "ell": 152,
+      "d_te_muK2": -6.232183,
+      "kind": "min"
+    },
+    {
+      "ell": 310,
+      "d_te_muK2": 16.31108,
+      "kind": "max"
+    },
+    {
+      "ell": 468,
+      "d_te_muK2": -10.266723,
+      "kind": "min"
+    },
+    {
+      "ell": 596,
+      "d_te_muK2": 4.372898,
+      "kind": "max"
+    },
+    {
+      "ell": 749,
+      "d_te_muK2": -18.836491,
+      "kind": "min"
+    },
+    {
+      "ell": 914,
+      "d_te_muK2": 8.938981,
+      "kind": "max"
+    },
+    {
+      "ell": 1072,
+      "d_te_muK2": -11.557655,
+      "kind": "min"
+    },
+    {
+      "ell": 1220,
+      "d_te_muK2": 1.745866,
+      "kind": "max"
+    },
+    {
+      "ell": 1370,
+      "d_te_muK2": -9.207003,
+      "kind": "min"
+    },
+    {
+      "ell": 1537,
+      "d_te_muK2": 1.796279,
+      "kind": "max"
+    },
+    {
+      "ell": 1692,
+      "d_te_muK2": -4.75212,
+      "kind": "min"
+    },
+    {
+      "ell": 1849,
+      "d_te_muK2": -0.102089,
+      "kind": "max"
+    },
+    {
+      "ell": 1996,
+      "d_te_muK2": -2.952564,
+      "kind": "min"
+    },
+    {
+      "ell": 2169,
+      "d_te_muK2": 0.030558,
+      "kind": "max"
+    },
+    {
+      "ell": 2319,
+      "d_te_muK2": -1.352813,
+      "kind": "min"
+    }
+  ],
+  "spacings_acoustic": [
+    158,
+    128,
+    153,
+    165,
+    158,
+    148,
+    150,
+    167,
+    155
+  ],
+  "spacing_mean": 153.5556,
+  "same_kind_spacings": [
+    286,
+    281,
+    318,
+    323,
+    306,
+    298,
+    317,
+    322
+  ],
+  "same_kind_mean": 306.375,
+  "hp1": [
+    {
+      "k": 1,
+      "ell_E": 395,
+      "pred_lo": 318,
+      "act_lo": 310,
+      "dev_lo": -8,
+      "pred_hi": 472,
+      "act_hi": 468,
+      "dev_hi": -4
+    },
+    {
+      "k": 2,
+      "ell_E": 688,
+      "pred_lo": 611,
+      "act_lo": 596,
+      "dev_lo": -15,
+      "pred_hi": 765,
+      "act_hi": 749,
+      "dev_hi": -16
+    },
+    {
+      "k": 3,
+      "ell_E": 991,
+      "pred_lo": 914,
+      "act_lo": 914,
+      "dev_lo": 0,
+      "pred_hi": 1068,
+      "act_hi": 1072,
+      "dev_hi": 4
+    },
+    {
+      "k": 4,
+      "ell_E": 1300,
+      "pred_lo": 1223,
+      "act_lo": 1220,
+      "dev_lo": -3,
+      "pred_hi": 1377,
+      "act_hi": 1370,
+      "dev_hi": -7
+    },
+    {
+      "k": 5,
+      "ell_E": 1610,
+      "pred_lo": 1533,
+      "act_lo": 1537,
+      "dev_lo": 4,
+      "pred_hi": 1687,
+      "act_hi": 1692,
+      "dev_hi": 5
+    },
+    {
+      "k": 6,
+      "ell_E": 1924,
+      "pred_lo": 1847,
+      "act_lo": 1849,
+      "dev_lo": 2,
+      "pred_hi": 2001,
+      "act_hi": 1996,
+      "dev_hi": -5
+    },
+    {
+      "k": 7,
+      "ell_E": 2238,
+      "pred_lo": 2161,
+      "act_lo": 2169,
+      "dev_lo": 8,
+      "pred_hi": 2315,
+      "act_hi": 2319,
+      "dev_hi": 4
+    }
+  ],
+  "hp1_absdev_max": 16,
+  "hp1_absdev_mean": 6.0714,
+  "hp2_window_2020_2310": [
+    {
+      "ell": 2169,
+      "d_te": 0.030558,
+      "kind": "max"
+    }
+  ],
+  "checks": {
+    "TP1": true,
+    "TP2": true,
+    "TP3": true
+  }
+}

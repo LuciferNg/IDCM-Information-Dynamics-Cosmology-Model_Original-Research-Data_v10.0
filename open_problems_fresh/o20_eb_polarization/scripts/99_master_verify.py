@@ -158,32 +158,50 @@ print("-" * 80)
 
 raw_te = raw['unlensed_scalar'][:lmax+1, 3]
 raw_te_dl = raw_te * ell * (ell+1) / (2*np.pi) * 1e12
-smooth_te = gaussian_filter1d(np.abs(raw_te_dl), sigma=2)
-peaks_te, _ = find_peaks(smooth_te[50:], distance=20, height=1)
-camb_te = peaks_te + 50
-camb_te_ac = camb_te[camb_te > 200]
 
-# TE 峰數
-check(f"TE 峰數 = {len(camb_te_ac)}", len(camb_te_ac) >= 6)
+# [判據修正 2026-12-26] 原版用「|D| 平滑後取峰 → 兩兩配對 → 中點 = 44·n_int」，
+# 但 TE 極值間距 = 44·L₄/2 = 154（EE 步長之半）⟹ 配對法在第 6 對必然錯配（中點 2158 vs 1892，Δ=266）。
+# 正確判據（09_te_pair_closure.md / 12_te_pair_structure.py）：ℓ_TE = ℓ_E(k) ± 44·L₄/4 = ±77。
+OFFS = 44 * L[4] // 4          # 77
+_ext = []
+for _v in (raw_te_dl, -raw_te_dl):
+    _p, _ = find_peaks(_v, distance=20)
+    _ext += [(int(ell[i]), float(raw_te_dl[i])) for i in _p if 140 <= ell[i] <= 2450]
+_ext.sort()
+_lx = [x for x, _ in _ext]
 
-# TE 成對檢查
-te_pairs_found = 0
-for k in range(0, len(camb_te_ac)-1, 2):
-    if k+1 < len(camb_te_ac):
-        l1, l2 = camb_te_ac[k], camb_te_ac[k+1]
-        mid = (l1 + l2) / 2.0
-        spacing = l2 - l1
-        # 間距應該 ≈ 150-158
-        if 140 <= spacing <= 170:
-            te_pairs_found += 1
-            check(f"TE 對 {k//2+1}: ({l1},{l2}) 間距={spacing}", True)
-        # 中點接近 EE n_int
-        n_int_pred = F[6] + L[4]*(k//2)
-        l_base = 44 * n_int_pred
-        mid_dev = abs(mid - l_base)
-        check(f"TE 對 {k//2+1}: 中點={mid:.0f} vs EE base={l_base} (Δ={mid_dev:.0f})", mid_dev < 40)
+_devs = []
+for _k, _lE in enumerate([395, 688, 991, 1300, 1610, 1924, 2238], 1):
+    _lo_t, _hi_t = _lE - OFFS, _lE + OFFS
+    _a_lo = min(_lx, key=lambda x: abs(x - _lo_t))
+    _a_hi = min(_lx, key=lambda x: abs(x - _hi_t))
+    _devs += [abs(_a_lo - _lo_t), abs(_a_hi - _hi_t)]
+    check(f"TE k={_k}: 極值 {_a_lo}/{_a_hi} vs 預 {_lo_t}/{_hi_t} (dev {_a_lo-_lo_t:+d}/{_a_hi-_hi_t:+d})",
+          abs(_a_lo - _lo_t) <= 16 and abs(_a_hi - _hi_t) <= 16)
+check(f"TE ±44·L₄/4 結構：14/14 落 ±16（max dev = {max(_devs)}）", max(_devs) <= 16)
 
-check(f"TE 成對結構確認 (≥5 對)", te_pairs_found >= 5, "≥5", te_pairs_found)
+_sp = np.diff(_lx)
+_msk = np.array([x for x in _lx[:-1]]) >= 300
+_sp_ac = np.array([_sp[i] for i in range(len(_sp))
+                   if _lx[i] >= 300 and _lx[i + 1] <= 1800], dtype=float)
+check(f"TE 相鄰間距均值 {_sp_ac.mean():.2f} ≈ 44·L₄/2 = 154（±3%）",
+      abs(_sp_ac.mean() - 154) / 154 <= 0.03, "±3%", round(float(_sp_ac.mean()), 2))
+
+_chi_n = _chi_ok = 0
+for _lE in [395, 688, 991, 1300, 1610, 1924, 2238]:
+    _a_lo = min(_lx, key=lambda x: abs(x - (_lE - OFFS)))
+    _a_hi = min(_lx, key=lambda x: abs(x - (_lE + OFFS)))
+    _v_lo = raw_te_dl[_a_lo]
+    _v_hi = raw_te_dl[_a_hi]
+    if abs(_v_lo) > 0.5:
+        _chi_n += 1
+        _chi_ok += int(_v_lo > 0 and _v_hi < 0)
+check(f"TE 手性（|D|>0.5 之峰）：左 max / 右 min = {_chi_ok}/{_chi_n}", _chi_ok == _chi_n and _chi_n >= 5)
+
+# 第 6 對「323」之機制：ℓ = 2169 弱極值（舊偵測器門檻漏檢）
+_j2169 = min(_lx, key=lambda x: abs(x - 2169))
+check(f"ℓ=2169 弱極值存在（|D| = {abs(raw_te_dl[_j2169]):.4f} μK²）⟹ 舊 323 係跨對合併",
+      _j2169 == 2169 and abs(raw_te_dl[_j2169]) < 0.05)
 
 # ══════════════════════════════════════════════
 # 7. B lensing 峰

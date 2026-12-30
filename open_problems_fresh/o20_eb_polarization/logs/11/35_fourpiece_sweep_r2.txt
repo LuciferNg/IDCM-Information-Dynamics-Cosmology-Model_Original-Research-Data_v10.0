@@ -1,0 +1,18 @@
+現算：canon 145｜98 88｜10 28｜99 81｜scripts 36｜data(編號) 27｜data(全部) 35｜docs 30
+  非編號 data（階段快照等）：['b_lensing_peaks.json', 'ee_structural_formula.json', 'independent_verify_report.json', 'master_verify_report.json', 'phase_analysis.json', 'phase_chiral_closure.json', 'polarization_final.json', 'polarization_peaks.json']
+
+==========================================================================================
+[PASS] GA1 現行三件套所報 canon 檢查數 == 現算
+[PASS] GA2 四件套所報 98 數 == 現算
+[PASS] GA3 四件套所報 10 數 == 現算
+[PASS] GA4 四件套所報 99 數 == 現算
+[PASS] GA5 現行三件套所報全鏈支數 == 11 之清單長度
+[PASS] GA6a 每支腳本 ≥1 文檔提及
+[PASS] GA6b 每份 data json ≥1 文檔提及
+[PASS] GA6c 文檔引用腳本編號全存在（斷鏈 0）
+[PASS] GA7 全部推導文檔在 README 列名
+[PASS] GA8 四件套內「帶判詞記號之 ±77 行」每行有撤回／降級標記
+[PASS] GA9 推導文檔編號連續 01..30
+==========================================================================================
+SWEEP: 11/11 PASS
+out -> data/35_fourpiece_sweep.json

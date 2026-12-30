@@ -1,0 +1,71 @@
+{
+  "kind": "re22_o83_cross_check",
+  "r": 6.857468,
+  "canon": {
+    "le": [
+      395,
+      688,
+      991,
+      1300,
+      1610,
+      1924,
+      2238
+    ],
+    "n_int": [
+      8,
+      15,
+      22,
+      29,
+      36,
+      43,
+      50
+    ],
+    "delta": [
+      21,
+      6,
+      1,
+      2,
+      4,
+      10,
+      16
+    ],
+    "base": [
+      374,
+      682,
+      990,
+      1298,
+      1606,
+      1914,
+      2222
+    ]
+  },
+  "o83_mapping": {
+    "formula": "44(n+1/2)=22(2n+1)",
+    "n_cap_claim": 43,
+    "ell_max_claim": 1914
+  },
+  "excess": 308.0,
+  "excess_in_steps": 1.0,
+  "odd_sector": {
+    "n_modes": 88,
+    "n_distinct": 44,
+    "pairing": "gamma_(87-n)=gamma_n",
+    "gamma50_eq_gamma37": true
+  },
+  "k7_observed": {
+    "vertex": 2225.96,
+    "sigma": 8.66,
+    "dev": -12.04,
+    "dev_over_sigma": -1.39,
+    "diff_to_base": 3.96
+  },
+  "checks": {
+    "AD1 ℓ_E − Δ = 44n+22（canon）": true,
+    "AD2 n_int = ⌊k·r⌋+2": true,
+    "AD3 O83 ℓ_n = 22(2n+1) 復現 base 7/7": true,
+    "AD4 越界 = 308 = 44×7（1 步）": true,
+    "AD5 γ_(87−n)=γ_n ⟹ 88 模/44 相異 ⟹ n=50 合法": true,
+    "AD6 k=7 已觀測（ACT DR6 b20）": true
+  },
+  "verdict": "A3' confirmed; A3'' = (a) n unbounded"
+}

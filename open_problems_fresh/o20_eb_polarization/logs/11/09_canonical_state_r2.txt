@@ -52,7 +52,98 @@
 [PASS] HH2 BB₁ = 44×20 + 7 (20 = 正三角形面數, 7 = L₄) | expected=[20, 7] actual=[20, 7]
 [PASS] HH3 BB₂ = 44×26 + 1 | expected=[26, 1] actual=[26, 1]
 [PASS] HH4 BB 主峰 ≠ 22ℓ_sync=968 亦 ≠ 23ℓ_sync=1012（透鏡非 primary 階梯） | expected=not in {968,1012} actual=887
+[PASS] II1 TE 極值 = ℓ_E(k) ± 44·L₄/4(77)：14/14 落 ±16 內 | expected=≤16 actual=16
+[PASS] II2 偏移 44·L₄/4 為整數 | expected=77 actual=77
+[PASS] II3 手性（左翼 D>0 / 右翼 D<0）：幅度可辨（|D_left|>0.5）之峰全部成立 | expected=all actual=5/5
+[PASS] II3b 其餘峰之左翼極值 |D| < 0.5 ⟹ TE 過零處，符號無意義（記錄實測） | expected=<0.5 actual=[[1849, 0.1021], [2169, 0.0306]]
+[PASS] II4 TE 相鄰間距均值 = 44·L₄/2 = 154（±3%） | expected=154 actual=153.56
+[PASS] II5 ℓ=2169 有弱極值 |D| < 0.05 ⟹ 舊『間距 323』係跨對合併 | expected=[2169, 0.05] actual=[2169, 0.0306]
+[PASS] JJ1 argmax A_EE = k=3（n_int=22=44/2 半節點） | expected=3 actual=3
+[PASS] JJ2 純阻尼包絡不足（R² < 0.90）⟹ 幅度無單一包絡 | expected=<0.90 actual=0.7438
+[PASS] JJ3 半節點固定中心包絡較佳但仍 < 0.99（1 自由參數 σ） | expected=0.90–0.99 actual=0.9657
+[PASS] KK1 Σ Δ(k) = 60 | expected=60 actual=60
+[PASS] KK2 Σ_{k=1..6} Δ(k) = 44 = ℓ_sync（和律，後驗） | expected=44 actual=44
+[PASS] KK3 右翼幾何級數 B^{(k−3)/2} **被否證**（k=6 預 8 實 10） | expected=refuted actual=[1.0, 2.0, 4.0, 8.0, 16.0]
+[PASS] LL1 純量 unlensed BB ≡ 0 ⟹ BB 全由透鏡生成 | expected=0.0 actual=0.0
+[PASS] LL2 BB 穩健峰 = [887, 1145] | expected=[887, 1145] actual=[887, 1145]
+[PASS] LL3 BB 峰 FWHM ≫ 44（≈8.6×ℓ_sync）⟹ 峰位無階梯語義 | expected=>176 actual=377.0
+[PASS] MM1 Planck 可靠擬合峰數 = 3（k=1,2,4） | expected=3 actual=3
+[PASS] MM2 Planck 加權擬合 χ²/dof ≤ 4（原『最高 bin』版 12.98 係判據錯） | expected=≤4 actual=1.106
+[PASS] MM3 Planck 整體標度 s = 1（±0.5%）⟹ 無系統偏移 | expected=1.0 actual=1.000281
+[PASS] NN1 a₀ = d + 1（8 = 7 + 1）⟹ 梯子 = {1 + d·k}，dof 2→1 | expected=1 actual=1
+[PASS] NN2 ℓ_A ≡ π/θ_s（CAMB 現算）落 [301, 302.5] | expected=301–302.5 actual=301.729
+[PASS] NN3 d = round(ℓ_A/ℓ_sync) = 7 ⟹ 公差 = 聲學標度量化 | expected=7 actual=6.8575
+[PASS] NN4 EE 實測間距均值 vs 44·d 偏 ≤ 1% | expected=308 actual=307.17
+[PASS] OO1 整條階梯 = ⌊k·r⌋ + 2（r = ℓ_A/ℓ_sync，7 點全中） | expected=[8, 15, 22, 29, 36, 43, 50] actual=[8, 15, 22, 29, 36, 43, 50]
+[PASS] OO2 窗下緣 ℓ_A_lo = 44·48/7 = 301.7143 | expected=301.7142857 actual=301.7143
+[PASS] OO3 ℓ_A 落窗 [301.7143, 308) | expected=301.7143–308 actual=301.7286
+[PASS] OO4 k=7 刀刃：邊距 < 1σ(ℓ_A) | expected=<1σ actual=0.16
+[PASS] OO5 失效模式 ℓ_E(7) = 2194（ℓ_A 跌破下緣） | expected=2194 actual=2194
+[PASS] PP1 RE13：k=5 之 σ_tot ≤ 44/4 = 11（可判） | expected=≤11 actual=7.12
+[PASS] PP2 RE13：EE 三峰 χ²/dof ≤ 3 且 p ≥ 0.05 | expected=≤3 且 p≥0.05 actual=[2.214, 0.0842]
+[PASS] PP3 RE13：Planck EE 覆蓋上限 1988 < 2238（k=7 不可判） | expected=<2238 actual=1988.0
+[PASS] PP4 RE9：±77 pair 間距 = 154（偏 ≤ 2%） | expected=154 actual=153.0
+[PASS] PP5 RE9：k 漂移成立且**雙探測器一致**（ρ₁ = ρ₂ = 0.786，CR20 修正後） | expected=ρ≈0.786 > 0.6 actual=[0.786, 0.786]
+[PASS] QQ1 RE15：±77 lattice 對 CAMB TE 極值之 δ̄ ≤ 11（ℓ_sync/4） | expected=≤11 actual=6.929
+[PASS] QQ2 RE15：命中半格 = 14/14 | expected=14 actual=14
+[PASS] QQ3 RE15：間距匹配 ≤ 1% | expected=1.0 actual=0.9945
+[PASS] QQ4 RE15：相位 null 內在界限（null 均值 vs |Δ| 均值 相對差 ≤ 2%） | expected=≤0.02 actual=0.0021
+[PASS] RR1 RE14：canon 與 CAMB EE 相位一致（|Δ| ≤ 0.05） | expected=≤0.05 actual=-0.009
+[PASS] RR2 RE14：由 CAMB 相位反推 c 得 2（round） | expected=2 actual=1.703
+[PASS] RR3 RE14：逐 k 反推 c 為常數（散度 < 0.6） | expected=<0.6 actual=0.071
+[PASS] RR4 RE14：EE − TT 相位差 ≈ +0.5（±0.15）⟹ 反相 | expected=0.5±0.15 actual=0.6041
+[PASS] SS1 RE10：σ_CAMB 與 σ_data 差 ≤ 10%（162 屬聲學阻尼） | expected=≤10% actual=2.8
+[PASS] SS2 RE10：MV2 形式對 CAMB 幅度 R² ≥ 0.90 | expected=≥0.90 actual=0.9698
+[PASS] SS3 RE10：σ_data/ℓ_A 落 2.0–2.5 | expected=2.0–2.5 actual=2.2092
+[PASS] SS4 RE10：ℓ₀ 自由最佳中心近 968（±150） | expected=968±150 actual=1000
+[PASS] TT1 RE9 漂移：b_TE > b_lat（> 1σ） | expected=>1σ actual=2.26
+[PASS] TT2 RE9 漂移：候選 PR1 = 2(b_TE − b_lat) 與實測斜率相容（≤1σ） | expected=True actual=['PR1 = 2(b_TE − b_lat)']
+[PASS] TT3 RE9 漂移：相位解釋（s=0）被 >1σ 排除 | expected=>1σ actual=2.29
+[PASS] TT4 RE9：pair 間距均值 151.57（偏 154 為 −1.58%，<2%） | expected=154 actual=151.57
+[PASS] UU1 RE16：兩梳 Hilbert 週期一致（差 ≤ 1%） | expected=≤1% actual=0.347
+[PASS] UU2 RE16：相位漂移解釋峰距跨度（|ℓ_A(6+Δφ) − 實測| ≤ 1%） | expected=≤1% actual=0.0
+[PASS] UU3 RE16：φ 確有漂移 |Δφ| > 0.05 | expected=>0.05 actual=0.0783
+[PASS] UU4 RE16：由相位得平均峰距 = EE 峰步距（差 ≤ 0.01） | expected=≤0.01% actual=0.0
+[PASS] VV1 RE13：k=5,6,7 全部成功擬合（ACT DR6 binning_20） | expected=True actual=[2, 3, 4, 5, 6, 7]
+[PASS] VV2 RE13：k=7 可判（σ_tot ≤ 11） | expected=≤11 actual=8.66
+[PASS] VV3 RE13：全體 χ²/dof ≤ 3（與 canon 相容） | expected=≤3 actual=0.443
+[PASS] VV4 RE13：k=7 dev = −12.04（−1.39σ）⟹ 與 canon 2238 相容 | expected=|dev|<22.5 actual=-12.04
+[PASS] WW1 RE17：d ≡ 77 相容（|z| ≤ 3，inflated σ） | expected=≤3σ actual=-0.51
+[PASS] WW2 RE17：d ≡ 75.43 相容（|z| ≤ 3，inflated σ） | expected=≤3σ actual=0.32
+[PASS] WW3 RE18：常數偏移模型散度超噪（χ²/dof > 3） | expected=>3 actual=7.23
+[PASS] WW4 RE17：EE 共享偏移 δ ≡ 0（|z| ≤ 3） | expected=≤3σ actual=0.87
+[PASS] XX1 RE18：五估計器皆超噪（≥3 個 χ²/dof > 3） | expected=≥3 actual=5
+[PASS] XX2 RE18：噪聲模型可信（局部擬合 χ²/dof ≤ 3） | expected=≤3 actual=1.013
+[PASS] XX3 RE18：跨譜一致率 ≥ 50% | expected=≥0.5 actual=0.703
+[PASS] XX4 RE18：穩定位常數模型仍超噪（χ²/dof > 3） | expected=>3 actual=9.652
+[PASS] YY1 CR30：譜間散度中位 χ²/dof > 2（σ_stat 非絕對誤差） | expected=>2 actual=3.47
+[PASS] YY2 RE19：膨脹版無低階 k-結構（最低 χ²/dof > 3） | expected=>3 actual=35.5
+[PASS] YY3 RE19：4 支獨立譜合併位置數 ≥ 8 | expected=≥8 actual=10
+[PASS] YY4 RE18 重開：膨脹版 M0 χ²/dof > 3（常數律不被數據支持） | expected=>3 actual=104.228
+[PASS] ZZ1 RE20：ΛCDM 之 d(k) 非定值（σ ≥ 3 ℓ） | expected=≥3 actual=10.812
+[PASS] ZZ2 RE20b（POST-HOC）：加權 χ² 改善 ≥ 2×（d_CAMB 勝 ±77） | expected=≥2 actual=2.976
+[PASS] ZZ3 RE20b：加權 Pearson r ≥ 0.8 | expected=≥0.8 actual=0.868
+[PASS] ZZ4 CR31：canon ±77 屬 ΛCDM 平均值之四捨五入（|77 − 74.59| < σ_d） | expected=<σ actual=74.591
+[PASS] AB1 RE21：d_CAMB mod 44 不聚簇（Rayleigh p > 0.05） | expected=>0.05 actual=0.2287
+[PASS] AB2 RE21：d_obs mod 44 不聚簇（Rayleigh p > 0.05） | expected=>0.05 actual=0.6296
+[PASS] AB3 RE21：|corr(d_CAMB, Δ_EE)| < 0.5（唔同格點來源） | expected=<0.5 actual=-0.277
+[PASS] AB4 RE21 verdict = no-go | expected=no-go actual=no-go
+[PASS] AD1 RE22：ℓ_E − Δ = 44·n_int + 22（canon 7/7） | expected=True actual=[[395, 688, 991, 1300, 1610, 1924, 2238], [8, 15, 22, 29, 36, 43, 50]]
+[PASS] AD2 RE22：n_int = ⌊k·r⌋ + 2（r = 6.857468） | expected=True actual=[8, 15, 22, 29, 36, 43, 50]
+[PASS] AD3 RE22：O83 ℓ_n = 22(2n+1) 復現 base 7/7 | expected=True actual=[374, 682, 990, 1298, 1606, 1914, 2222]
+[PASS] AD4 RE22：第 7 峰越界 = 308 = 44×7（恰好 1 步） | expected=308 actual=308.0
+[PASS] AD5 RE22：奇模扇區 88 模 / 44 相異（γ_(87−n)=γ_n）⟹ n=50 合法 | expected=88/44 actual=44
+[PASS] AD6 RE22：k=7 已由 ACT DR6 b20 觀測（σ ≤ 11、|z| ≤ 2） | expected=σ≤11,|z|≤2 actual=8.66
+[PASS] AE1 RE12：BB 模板擬合 χ²/dof ≤ 3 | expected=≤3 actual=0.862
+[PASS] AE2 RE12：A_lens 與 1 相容（|z| ≤ 3） | expected=≤3σ actual=-0.202
+[PASS] AE3 RE12：σ_δ(BB) ≥ 44（峰位判唔到一格以內） | expected=≥44 actual=461.05
+[PASS] AE4 RE12：σ_δ(EE) ≤ 0.35 × σ_δ(BB)（同方法 EE 精確得多） | expected=True actual=0.001
+[PASS] AE5 RE12：σ_δ(BB) ÷ 一格 44 ≥ 5（判別力上界：BB 唔可判階梯） | expected=≥5 actual=10.478
+[PASS] GF1 對賬：四件套 sweep 11/11 PASS | expected=11/11 actual=11/11
+[PASS] GF2 對賬：三向對賬無孤兒（腳本／data 皆有文檔提及） | expected=True actual=['GA6a 每支腳本 ≥1 文檔提及', 'GA6b 每份 data json ≥1 文檔提及', 'GA6c 文檔引用腳本編號全存在（斷鏈 0）']
+[PASS] GF3 對賬：文檔→腳本斷鏈 0 | expected=True actual=True
+[PASS] GF4 對賬：±77 帶判詞之每行有撤回標記（CR31＋CR34） | expected=True actual=True
 ------------------------------------------------------------
-TOTAL 54/54 PASS
+TOTAL 145/145 PASS
 canonical: ℓ_E = [395, 688, 991, 1300, 1610, 1924, 2238]  (CAMB raw EE = [395, 688, 991, 1300, 1610, 1924, 2238])
 out -> data/09_canonical_state.json

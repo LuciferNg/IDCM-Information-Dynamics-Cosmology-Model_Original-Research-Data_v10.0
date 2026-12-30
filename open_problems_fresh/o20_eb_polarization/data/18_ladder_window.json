@@ -1,0 +1,67 @@
+{
+  "kind": "ladder_generating_form_window",
+  "thetastar": 1.041198148681032,
+  "ell_A": 301.728605,
+  "r": 6.857468,
+  "k_r": [
+    6.857468,
+    13.714937,
+    20.572405,
+    27.429873,
+    34.287342,
+    41.14481,
+    48.002278
+  ],
+  "family_full_hits": {
+    "F1 ⌊k·r⌋+c": [
+      2
+    ],
+    "F2 ⌈k·r⌉+c": [
+      1
+    ],
+    "F3 round(k·r)+c": [],
+    "F4 k·d+c (d=round r)": [
+      1
+    ]
+  },
+  "n_full_solutions": 3,
+  "c_values": [
+    1,
+    2
+  ],
+  "window": {
+    "r_lo": 6.857143,
+    "r_hi": 7.0,
+    "ell_A_lo": 301.7143,
+    "ell_A_hi": 308.0
+  },
+  "margin_ellA": 0.0143,
+  "sigma_ellA": 0.0899,
+  "margin_sigma": 0.16,
+  "ladder_current": [
+    8,
+    15,
+    22,
+    29,
+    36,
+    43,
+    50
+  ],
+  "ell_E_current": [
+    395,
+    688,
+    991,
+    1300,
+    1610,
+    1924,
+    2238
+  ],
+  "failure_mode_ell_E7": 2194,
+  "checks": {
+    "RV1 階梯圖案 = ⌊k·r⌋（r 由 CAMB 現算）": true,
+    "RV2 全中方案 ≥ 1（c 有解）": true,
+    "RV3 窗條件存在（7−1/k ≤ r < 7）": true,
+    "RV4 加法常數 c 未被 r 決定（c 有多於一解）": true,
+    "RV5 k=7 刀刃（邊距 < 1σ）": true
+  }
+}

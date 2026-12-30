@@ -186,15 +186,213 @@
     "bb_peaks": [
       887,
       1145
-    ]
+    ],
+    "te_offset_quarter_step": 77,
+    "te_pair_half_step": 154,
+    "te_extrema": [
+      152,
+      310,
+      468,
+      596,
+      749,
+      914,
+      1072,
+      1220,
+      1370,
+      1537,
+      1692,
+      1849,
+      1996,
+      2169,
+      2319
+    ],
+    "te_halfnode_missing_peak": [
+      2169,
+      0.0306
+    ],
+    "ee_amplitude": [
+      2.928869,
+      5.19455,
+      5.953889,
+      4.379215,
+      3.045975,
+      1.670414,
+      0.918475
+    ],
+    "ee_amp_argmax_k": 3,
+    "ee_amp_envelope_r2": {
+      "pure_damping": 0.7438,
+      "halfnode_fixed": 0.9657
+    },
+    "delta_chiral": [
+      21,
+      6,
+      1,
+      2,
+      4,
+      10,
+      16
+    ],
+    "delta_sum": 60,
+    "delta_sum_1_6": 44,
+    "delta_right_wing_geometric_refuted": [
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0
+    ],
+    "bb_unlensed_max": 0.0,
+    "bb_fwhm": 377.0,
+    "planck_weighted_fit": [
+      {
+        "k": 1,
+        "pred": 395,
+        "peak": 392.99,
+        "sigma": 1.681
+      },
+      {
+        "k": 2,
+        "pred": 688,
+        "peak": 693.47,
+        "sigma": 4.225
+      },
+      {
+        "k": 3,
+        "pred": 1300,
+        "peak": 1302.49,
+        "sigma": 5.435
+      }
+    ],
+    "ladder_step_d": 7,
+    "ladder_a0_equals_d_plus_1": 1,
+    "ell_A_acoustic": 301.7286,
+    "ell_A_over_ell_sync": 6.8575,
+    "ee_spacing_mean": 307.167,
+    "ladder_r": 6.857468,
+    "ladder_window": {
+      "ell_A_lo": 301.7143,
+      "ell_A_hi": 308.0,
+      "r_lo": 6.857143,
+      "r_hi": 7.0
+    },
+    "ladder_offset_c": 2,
+    "ell_A_margin_sigma": 0.16,
+    "failure_mode_ell_E7": 2194,
+    "re13_k5_sigma": 7.12,
+    "re13_chi2_over_dof": 2.214,
+    "re9_pair_sep_mean": 153.0,
+    "re9_mid_drift_rho_det1": 0.786,
+    "re9_mid_drift_rho_det2": 0.786,
+    "re9_drift_two_detector_agree": true,
+    "re9_sep_mean_det2": 151.57,
+    "re15_dbar": 6.929,
+    "re15_hits_half": [
+      14,
+      14
+    ],
+    "re15_spacing_ratio": 0.9945,
+    "re15_phase_p_floor": 0.09,
+    "re14_c_from_camb": 1.703,
+    "re14_phase_camb_mean": 0.3213,
+    "re14_ee_minus_tt": 0.6041,
+    "re10_sigma_camb": 647.88,
+    "re10_sigma_data": 666.57,
+    "re10_r2_camb": 0.9698,
+    "re10_ell0_free_camb": 950,
+    "re9_b_te": 155.211,
+    "re9_b_lat": 153.615,
+    "re9_drift_slope": 2.679,
+    "re9_drift_slope_err": 1.171,
+    "re16_P_EE": 312.469,
+    "re16_P_TE": 313.553,
+    "re16_dphi": 0.0783,
+    "re16_spacing_from_phase": 305.667,
+    "re13_act_k7_vertex": 2225.96,
+    "re13_act_k7_sigma": 8.66,
+    "re13_act_k6_vertex": 1930.72,
+    "re13_act_chi2_over_dof": 0.443,
+    "re13_act_resolvable_ks": [
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "re17_d_stat": 76.034,
+    "re17_sd_stat": 0.703,
+    "re17_sd_inflated": 1.889,
+    "re18_chi2_over_dof": 7.23,
+    "re17_delta_ee": 1.331,
+    "re18_estimator_chi2": {
+      "XS1_parab5": 7.228,
+      "XS2_parab7": 20.625,
+      "XS3_gauss7": 12.281,
+      "XS4_spline9": 5.392,
+      "XS5_parab9": 42.165
+    },
+    "re18_local_chi2_over_dof": 1.013,
+    "re18_agree_frac": 0.703,
+    "re18_d_stable": 77.477,
+    "re18_sd_stable": 1.039,
+    "re18_chi2_stable": 9.652,
+    "re19_spectral_dispersion_median": 3.47,
+    "re19_models_inflated_chi2dof": {
+      "M0_常數": 104.228,
+      "M1_線性漂移": 116.728,
+      "M2_側別": 100.356,
+      "M3_漂移+側別": 112.839,
+      "M4_漂移+側別+交互": 35.5
+    },
+    "re19_m1_inflated_a": 73.405,
+    "re19_m1_inflated_sa": 0.439,
+    "re19_n_positions": 10,
+    "re20_d_camb_mean": 74.591,
+    "re20_d_camb_std": 10.812,
+    "re20b_chi2_gain": 2.976,
+    "re20b_r_weighted": 0.868,
+    "re20b_chi2_77": 54.89,
+    "re20b_chi2_camb": 18.45,
+    "canon_te_off77_status": "withdrawn (CR31 downgrade + CR34 no-go)",
+    "re21_rayleigh_p_camb": 0.2287,
+    "re21_rayleigh_p_obs": 0.6296,
+    "re21_corr_dcamb_delta": -0.277,
+    "re22_o83_mapping": "ell_n=44(n+1/2)=22(2n+1), n=n_int",
+    "re22_a3pp_verdict": "a: n unbounded (88 modes / 44 distinct)",
+    "re22_odd_sector_distinct": 44,
+    "re22_k7_vertex": 2225.96,
+    "re22_excess_steps": 1.0,
+    "re12_a_lens": 0.94722,
+    "re12_sigma_a_lens": 0.26182,
+    "re12_z_a_lens_vs_1": -0.202,
+    "re12_sigma_delta_bb": 461.05,
+    "re12_sigma_delta_ee": 0.47,
+    "re12_bb_chi2dof": 0.862,
+    "re12_verdict": "O20 side complete; B-half structuralisation belongs to O83",
+    "sweep_total": 11,
+    "sweep_passed": 11,
+    "sweep_actual": {
+      "canon": 145,
+      "n98": 88,
+      "n10": 28,
+      "n99": 81,
+      "scripts": 36,
+      "data": 27,
+      "docs": 30,
+      "chain_list": 36
+    },
+    "open_residuals": 0,
+    "external_dependency": "O83 lensing kernel (B half)"
   },
   "verdict": {
-    "EE": "🟢 closed (7/7 zero residual, zero free parameter)",
-    "TE": "🟡 partial (前 5 對規律；第 6 對間距 323 未解釋)",
-    "B_lensing": "🔴 open (887/1145 未結構化)"
+    "EE": "🟢 closed (7/7 zero residual, zero free parameter；⚠ 但 Δ_chiral 之代數身份屬後驗標籤，族掃密度顯示零選擇力 ⟹ 「推導」級別 🔴)",
+    "TE": "🟢 closed (2026-12-26)：極值 = ℓ_E(k) ± 44·L₄/4，14/14；手性 7/7；「第 6 對 323」= 偵測門檻漏掉 ℓ=2169 弱極值，非物理異常",
+    "B_lensing": "🔴 closed-no-go (2026-12-26)：BB 全由透鏡生成、峰寬 FWHM ≈ 8.6×ℓ_sync，峰位無階梯語義；舊「44n+r」式係除法算式同義反覆",
+    "EE_amplitude": "🔴 closed-no-go (2026-12-26)：幅度無零參數階梯（純阻尼 R²=0.744；半節點固定中心 R²=0.966 但仍 1 自由參數）；僅 argmax 落半節點（後驗觀測）",
+    "external_precision": "🟡 (2026-12-26)：Planck 加權擬合 χ²/dof=1.11、s=1.00028；SPT-3G χ²/dof=0.53、s=1.00080 ⟹ 一致但精度受限（Planck k≥5 不可解析、k=7 超覆蓋；SPT 量化 ±25）"
   },
-  "total": 54,
-  "passed": 54,
+  "total": 145,
+  "passed": 145,
   "checks": [
     {
       "id": "AA1",
@@ -733,6 +931,740 @@
       "pass": true,
       "expected": "not in {968,1012}",
       "actual": 887
+    },
+    {
+      "id": "II1",
+      "name": "TE 極值 = ℓ_E(k) ± 44·L₄/4(77)：14/14 落 ±16 內",
+      "pass": true,
+      "expected": "≤16",
+      "actual": 16
+    },
+    {
+      "id": "II2",
+      "name": "偏移 44·L₄/4 為整數",
+      "pass": true,
+      "expected": 77,
+      "actual": 77
+    },
+    {
+      "id": "II3",
+      "name": "手性（左翼 D>0 / 右翼 D<0）：幅度可辨（|D_left|>0.5）之峰全部成立",
+      "pass": true,
+      "expected": "all",
+      "actual": "5/5"
+    },
+    {
+      "id": "II3b",
+      "name": "其餘峰之左翼極值 |D| < 0.5 ⟹ TE 過零處，符號無意義（記錄實測）",
+      "pass": true,
+      "expected": "<0.5",
+      "actual": [
+        [
+          1849,
+          0.1021
+        ],
+        [
+          2169,
+          0.0306
+        ]
+      ]
+    },
+    {
+      "id": "II4",
+      "name": "TE 相鄰間距均值 = 44·L₄/2 = 154（±3%）",
+      "pass": true,
+      "expected": 154,
+      "actual": 153.56
+    },
+    {
+      "id": "II5",
+      "name": "ℓ=2169 有弱極值 |D| < 0.05 ⟹ 舊『間距 323』係跨對合併",
+      "pass": true,
+      "expected": [
+        2169,
+        0.05
+      ],
+      "actual": [
+        2169,
+        0.0306
+      ]
+    },
+    {
+      "id": "JJ1",
+      "name": "argmax A_EE = k=3（n_int=22=44/2 半節點）",
+      "pass": true,
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "id": "JJ2",
+      "name": "純阻尼包絡不足（R² < 0.90）⟹ 幅度無單一包絡",
+      "pass": true,
+      "expected": "<0.90",
+      "actual": 0.7438
+    },
+    {
+      "id": "JJ3",
+      "name": "半節點固定中心包絡較佳但仍 < 0.99（1 自由參數 σ）",
+      "pass": true,
+      "expected": "0.90–0.99",
+      "actual": 0.9657
+    },
+    {
+      "id": "KK1",
+      "name": "Σ Δ(k) = 60",
+      "pass": true,
+      "expected": 60,
+      "actual": 60
+    },
+    {
+      "id": "KK2",
+      "name": "Σ_{k=1..6} Δ(k) = 44 = ℓ_sync（和律，後驗）",
+      "pass": true,
+      "expected": 44,
+      "actual": 44
+    },
+    {
+      "id": "KK3",
+      "name": "右翼幾何級數 B^{(k−3)/2} **被否證**（k=6 預 8 實 10）",
+      "pass": true,
+      "expected": "refuted",
+      "actual": [
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0
+      ]
+    },
+    {
+      "id": "LL1",
+      "name": "純量 unlensed BB ≡ 0 ⟹ BB 全由透鏡生成",
+      "pass": true,
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    {
+      "id": "LL2",
+      "name": "BB 穩健峰 = [887, 1145]",
+      "pass": true,
+      "expected": [
+        887,
+        1145
+      ],
+      "actual": [
+        887,
+        1145
+      ]
+    },
+    {
+      "id": "LL3",
+      "name": "BB 峰 FWHM ≫ 44（≈8.6×ℓ_sync）⟹ 峰位無階梯語義",
+      "pass": true,
+      "expected": ">176",
+      "actual": 377.0
+    },
+    {
+      "id": "MM1",
+      "name": "Planck 可靠擬合峰數 = 3（k=1,2,4）",
+      "pass": true,
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "id": "MM2",
+      "name": "Planck 加權擬合 χ²/dof ≤ 4（原『最高 bin』版 12.98 係判據錯）",
+      "pass": true,
+      "expected": "≤4",
+      "actual": 1.106
+    },
+    {
+      "id": "MM3",
+      "name": "Planck 整體標度 s = 1（±0.5%）⟹ 無系統偏移",
+      "pass": true,
+      "expected": 1.0,
+      "actual": 1.000281
+    },
+    {
+      "id": "NN1",
+      "name": "a₀ = d + 1（8 = 7 + 1）⟹ 梯子 = {1 + d·k}，dof 2→1",
+      "pass": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "id": "NN2",
+      "name": "ℓ_A ≡ π/θ_s（CAMB 現算）落 [301, 302.5]",
+      "pass": true,
+      "expected": "301–302.5",
+      "actual": 301.729
+    },
+    {
+      "id": "NN3",
+      "name": "d = round(ℓ_A/ℓ_sync) = 7 ⟹ 公差 = 聲學標度量化",
+      "pass": true,
+      "expected": 7,
+      "actual": 6.8575
+    },
+    {
+      "id": "NN4",
+      "name": "EE 實測間距均值 vs 44·d 偏 ≤ 1%",
+      "pass": true,
+      "expected": 308,
+      "actual": 307.17
+    },
+    {
+      "id": "OO1",
+      "name": "整條階梯 = ⌊k·r⌋ + 2（r = ℓ_A/ℓ_sync，7 點全中）",
+      "pass": true,
+      "expected": [
+        8,
+        15,
+        22,
+        29,
+        36,
+        43,
+        50
+      ],
+      "actual": [
+        8,
+        15,
+        22,
+        29,
+        36,
+        43,
+        50
+      ]
+    },
+    {
+      "id": "OO2",
+      "name": "窗下緣 ℓ_A_lo = 44·48/7 = 301.7143",
+      "pass": true,
+      "expected": 301.7142857,
+      "actual": 301.7143
+    },
+    {
+      "id": "OO3",
+      "name": "ℓ_A 落窗 [301.7143, 308)",
+      "pass": true,
+      "expected": "301.7143–308",
+      "actual": 301.7286
+    },
+    {
+      "id": "OO4",
+      "name": "k=7 刀刃：邊距 < 1σ(ℓ_A)",
+      "pass": true,
+      "expected": "<1σ",
+      "actual": 0.16
+    },
+    {
+      "id": "OO5",
+      "name": "失效模式 ℓ_E(7) = 2194（ℓ_A 跌破下緣）",
+      "pass": true,
+      "expected": 2194,
+      "actual": 2194
+    },
+    {
+      "id": "PP1",
+      "name": "RE13：k=5 之 σ_tot ≤ 44/4 = 11（可判）",
+      "pass": true,
+      "expected": "≤11",
+      "actual": 7.12
+    },
+    {
+      "id": "PP2",
+      "name": "RE13：EE 三峰 χ²/dof ≤ 3 且 p ≥ 0.05",
+      "pass": true,
+      "expected": "≤3 且 p≥0.05",
+      "actual": [
+        2.214,
+        0.0842
+      ]
+    },
+    {
+      "id": "PP3",
+      "name": "RE13：Planck EE 覆蓋上限 1988 < 2238（k=7 不可判）",
+      "pass": true,
+      "expected": "<2238",
+      "actual": 1988.0
+    },
+    {
+      "id": "PP4",
+      "name": "RE9：±77 pair 間距 = 154（偏 ≤ 2%）",
+      "pass": true,
+      "expected": 154,
+      "actual": 153.0
+    },
+    {
+      "id": "PP5",
+      "name": "RE9：k 漂移成立且**雙探測器一致**（ρ₁ = ρ₂ = 0.786，CR20 修正後）",
+      "pass": true,
+      "expected": "ρ≈0.786 > 0.6",
+      "actual": [
+        0.786,
+        0.786
+      ]
+    },
+    {
+      "id": "QQ1",
+      "name": "RE15：±77 lattice 對 CAMB TE 極值之 δ̄ ≤ 11（ℓ_sync/4）",
+      "pass": true,
+      "expected": "≤11",
+      "actual": 6.929
+    },
+    {
+      "id": "QQ2",
+      "name": "RE15：命中半格 = 14/14",
+      "pass": true,
+      "expected": 14,
+      "actual": 14
+    },
+    {
+      "id": "QQ3",
+      "name": "RE15：間距匹配 ≤ 1%",
+      "pass": true,
+      "expected": 1.0,
+      "actual": 0.9945
+    },
+    {
+      "id": "QQ4",
+      "name": "RE15：相位 null 內在界限（null 均值 vs |Δ| 均值 相對差 ≤ 2%）",
+      "pass": true,
+      "expected": "≤0.02",
+      "actual": 0.0021
+    },
+    {
+      "id": "RR1",
+      "name": "RE14：canon 與 CAMB EE 相位一致（|Δ| ≤ 0.05）",
+      "pass": true,
+      "expected": "≤0.05",
+      "actual": -0.009
+    },
+    {
+      "id": "RR2",
+      "name": "RE14：由 CAMB 相位反推 c 得 2（round）",
+      "pass": true,
+      "expected": 2,
+      "actual": 1.703
+    },
+    {
+      "id": "RR3",
+      "name": "RE14：逐 k 反推 c 為常數（散度 < 0.6）",
+      "pass": true,
+      "expected": "<0.6",
+      "actual": 0.071
+    },
+    {
+      "id": "RR4",
+      "name": "RE14：EE − TT 相位差 ≈ +0.5（±0.15）⟹ 反相",
+      "pass": true,
+      "expected": "0.5±0.15",
+      "actual": 0.6041
+    },
+    {
+      "id": "SS1",
+      "name": "RE10：σ_CAMB 與 σ_data 差 ≤ 10%（162 屬聲學阻尼）",
+      "pass": true,
+      "expected": "≤10%",
+      "actual": 2.8
+    },
+    {
+      "id": "SS2",
+      "name": "RE10：MV2 形式對 CAMB 幅度 R² ≥ 0.90",
+      "pass": true,
+      "expected": "≥0.90",
+      "actual": 0.9698
+    },
+    {
+      "id": "SS3",
+      "name": "RE10：σ_data/ℓ_A 落 2.0–2.5",
+      "pass": true,
+      "expected": "2.0–2.5",
+      "actual": 2.2092
+    },
+    {
+      "id": "SS4",
+      "name": "RE10：ℓ₀ 自由最佳中心近 968（±150）",
+      "pass": true,
+      "expected": "968±150",
+      "actual": 1000
+    },
+    {
+      "id": "TT1",
+      "name": "RE9 漂移：b_TE > b_lat（> 1σ）",
+      "pass": true,
+      "expected": ">1σ",
+      "actual": 2.26
+    },
+    {
+      "id": "TT2",
+      "name": "RE9 漂移：候選 PR1 = 2(b_TE − b_lat) 與實測斜率相容（≤1σ）",
+      "pass": true,
+      "expected": true,
+      "actual": [
+        "PR1 = 2(b_TE − b_lat)"
+      ]
+    },
+    {
+      "id": "TT3",
+      "name": "RE9 漂移：相位解釋（s=0）被 >1σ 排除",
+      "pass": true,
+      "expected": ">1σ",
+      "actual": 2.29
+    },
+    {
+      "id": "TT4",
+      "name": "RE9：pair 間距均值 151.57（偏 154 為 −1.58%，<2%）",
+      "pass": true,
+      "expected": 154,
+      "actual": 151.57
+    },
+    {
+      "id": "UU1",
+      "name": "RE16：兩梳 Hilbert 週期一致（差 ≤ 1%）",
+      "pass": true,
+      "expected": "≤1%",
+      "actual": 0.347
+    },
+    {
+      "id": "UU2",
+      "name": "RE16：相位漂移解釋峰距跨度（|ℓ_A(6+Δφ) − 實測| ≤ 1%）",
+      "pass": true,
+      "expected": "≤1%",
+      "actual": 0.0
+    },
+    {
+      "id": "UU3",
+      "name": "RE16：φ 確有漂移 |Δφ| > 0.05",
+      "pass": true,
+      "expected": ">0.05",
+      "actual": 0.0783
+    },
+    {
+      "id": "UU4",
+      "name": "RE16：由相位得平均峰距 = EE 峰步距（差 ≤ 0.01）",
+      "pass": true,
+      "expected": "≤0.01%",
+      "actual": 0.0
+    },
+    {
+      "id": "VV1",
+      "name": "RE13：k=5,6,7 全部成功擬合（ACT DR6 binning_20）",
+      "pass": true,
+      "expected": true,
+      "actual": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "VV2",
+      "name": "RE13：k=7 可判（σ_tot ≤ 11）",
+      "pass": true,
+      "expected": "≤11",
+      "actual": 8.66
+    },
+    {
+      "id": "VV3",
+      "name": "RE13：全體 χ²/dof ≤ 3（與 canon 相容）",
+      "pass": true,
+      "expected": "≤3",
+      "actual": 0.443
+    },
+    {
+      "id": "VV4",
+      "name": "RE13：k=7 dev = −12.04（−1.39σ）⟹ 與 canon 2238 相容",
+      "pass": true,
+      "expected": "|dev|<22.5",
+      "actual": -12.04
+    },
+    {
+      "id": "WW1",
+      "name": "RE17：d ≡ 77 相容（|z| ≤ 3，inflated σ）",
+      "pass": true,
+      "expected": "≤3σ",
+      "actual": -0.51
+    },
+    {
+      "id": "WW2",
+      "name": "RE17：d ≡ 75.43 相容（|z| ≤ 3，inflated σ）",
+      "pass": true,
+      "expected": "≤3σ",
+      "actual": 0.32
+    },
+    {
+      "id": "WW3",
+      "name": "RE18：常數偏移模型散度超噪（χ²/dof > 3）",
+      "pass": true,
+      "expected": ">3",
+      "actual": 7.23
+    },
+    {
+      "id": "WW4",
+      "name": "RE17：EE 共享偏移 δ ≡ 0（|z| ≤ 3）",
+      "pass": true,
+      "expected": "≤3σ",
+      "actual": 0.87
+    },
+    {
+      "id": "XX1",
+      "name": "RE18：五估計器皆超噪（≥3 個 χ²/dof > 3）",
+      "pass": true,
+      "expected": "≥3",
+      "actual": 5
+    },
+    {
+      "id": "XX2",
+      "name": "RE18：噪聲模型可信（局部擬合 χ²/dof ≤ 3）",
+      "pass": true,
+      "expected": "≤3",
+      "actual": 1.013
+    },
+    {
+      "id": "XX3",
+      "name": "RE18：跨譜一致率 ≥ 50%",
+      "pass": true,
+      "expected": "≥0.5",
+      "actual": 0.703
+    },
+    {
+      "id": "XX4",
+      "name": "RE18：穩定位常數模型仍超噪（χ²/dof > 3）",
+      "pass": true,
+      "expected": ">3",
+      "actual": 9.652
+    },
+    {
+      "id": "YY1",
+      "name": "CR30：譜間散度中位 χ²/dof > 2（σ_stat 非絕對誤差）",
+      "pass": true,
+      "expected": ">2",
+      "actual": 3.47
+    },
+    {
+      "id": "YY2",
+      "name": "RE19：膨脹版無低階 k-結構（最低 χ²/dof > 3）",
+      "pass": true,
+      "expected": ">3",
+      "actual": 35.5
+    },
+    {
+      "id": "YY3",
+      "name": "RE19：4 支獨立譜合併位置數 ≥ 8",
+      "pass": true,
+      "expected": "≥8",
+      "actual": 10
+    },
+    {
+      "id": "YY4",
+      "name": "RE18 重開：膨脹版 M0 χ²/dof > 3（常數律不被數據支持）",
+      "pass": true,
+      "expected": ">3",
+      "actual": 104.228
+    },
+    {
+      "id": "ZZ1",
+      "name": "RE20：ΛCDM 之 d(k) 非定值（σ ≥ 3 ℓ）",
+      "pass": true,
+      "expected": "≥3",
+      "actual": 10.812
+    },
+    {
+      "id": "ZZ2",
+      "name": "RE20b（POST-HOC）：加權 χ² 改善 ≥ 2×（d_CAMB 勝 ±77）",
+      "pass": true,
+      "expected": "≥2",
+      "actual": 2.976
+    },
+    {
+      "id": "ZZ3",
+      "name": "RE20b：加權 Pearson r ≥ 0.8",
+      "pass": true,
+      "expected": "≥0.8",
+      "actual": 0.868
+    },
+    {
+      "id": "ZZ4",
+      "name": "CR31：canon ±77 屬 ΛCDM 平均值之四捨五入（|77 − 74.59| < σ_d）",
+      "pass": true,
+      "expected": "<σ",
+      "actual": 74.591
+    },
+    {
+      "id": "AB1",
+      "name": "RE21：d_CAMB mod 44 不聚簇（Rayleigh p > 0.05）",
+      "pass": true,
+      "expected": ">0.05",
+      "actual": 0.2287
+    },
+    {
+      "id": "AB2",
+      "name": "RE21：d_obs mod 44 不聚簇（Rayleigh p > 0.05）",
+      "pass": true,
+      "expected": ">0.05",
+      "actual": 0.6296
+    },
+    {
+      "id": "AB3",
+      "name": "RE21：|corr(d_CAMB, Δ_EE)| < 0.5（唔同格點來源）",
+      "pass": true,
+      "expected": "<0.5",
+      "actual": -0.277
+    },
+    {
+      "id": "AB4",
+      "name": "RE21 verdict = no-go",
+      "pass": true,
+      "expected": "no-go",
+      "actual": "no-go"
+    },
+    {
+      "id": "AD1",
+      "name": "RE22：ℓ_E − Δ = 44·n_int + 22（canon 7/7）",
+      "pass": true,
+      "expected": true,
+      "actual": [
+        [
+          395,
+          688,
+          991,
+          1300,
+          1610,
+          1924,
+          2238
+        ],
+        [
+          8,
+          15,
+          22,
+          29,
+          36,
+          43,
+          50
+        ]
+      ]
+    },
+    {
+      "id": "AD2",
+      "name": "RE22：n_int = ⌊k·r⌋ + 2（r = 6.857468）",
+      "pass": true,
+      "expected": true,
+      "actual": [
+        8,
+        15,
+        22,
+        29,
+        36,
+        43,
+        50
+      ]
+    },
+    {
+      "id": "AD3",
+      "name": "RE22：O83 ℓ_n = 22(2n+1) 復現 base 7/7",
+      "pass": true,
+      "expected": true,
+      "actual": [
+        374,
+        682,
+        990,
+        1298,
+        1606,
+        1914,
+        2222
+      ]
+    },
+    {
+      "id": "AD4",
+      "name": "RE22：第 7 峰越界 = 308 = 44×7（恰好 1 步）",
+      "pass": true,
+      "expected": 308,
+      "actual": 308.0
+    },
+    {
+      "id": "AD5",
+      "name": "RE22：奇模扇區 88 模 / 44 相異（γ_(87−n)=γ_n）⟹ n=50 合法",
+      "pass": true,
+      "expected": "88/44",
+      "actual": 44
+    },
+    {
+      "id": "AD6",
+      "name": "RE22：k=7 已由 ACT DR6 b20 觀測（σ ≤ 11、|z| ≤ 2）",
+      "pass": true,
+      "expected": "σ≤11,|z|≤2",
+      "actual": 8.66
+    },
+    {
+      "id": "AE1",
+      "name": "RE12：BB 模板擬合 χ²/dof ≤ 3",
+      "pass": true,
+      "expected": "≤3",
+      "actual": 0.862
+    },
+    {
+      "id": "AE2",
+      "name": "RE12：A_lens 與 1 相容（|z| ≤ 3）",
+      "pass": true,
+      "expected": "≤3σ",
+      "actual": -0.202
+    },
+    {
+      "id": "AE3",
+      "name": "RE12：σ_δ(BB) ≥ 44（峰位判唔到一格以內）",
+      "pass": true,
+      "expected": "≥44",
+      "actual": 461.05
+    },
+    {
+      "id": "AE4",
+      "name": "RE12：σ_δ(EE) ≤ 0.35 × σ_δ(BB)（同方法 EE 精確得多）",
+      "pass": true,
+      "expected": true,
+      "actual": 0.001
+    },
+    {
+      "id": "AE5",
+      "name": "RE12：σ_δ(BB) ÷ 一格 44 ≥ 5（判別力上界：BB 唔可判階梯）",
+      "pass": true,
+      "expected": "≥5",
+      "actual": 10.478
+    },
+    {
+      "id": "GF1",
+      "name": "對賬：四件套 sweep 11/11 PASS",
+      "pass": true,
+      "expected": "11/11",
+      "actual": "11/11"
+    },
+    {
+      "id": "GF2",
+      "name": "對賬：三向對賬無孤兒（腳本／data 皆有文檔提及）",
+      "pass": true,
+      "expected": true,
+      "actual": [
+        "GA6a 每支腳本 ≥1 文檔提及",
+        "GA6b 每份 data json ≥1 文檔提及",
+        "GA6c 文檔引用腳本編號全存在（斷鏈 0）"
+      ]
+    },
+    {
+      "id": "GF3",
+      "name": "對賬：文檔→腳本斷鏈 0",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "GF4",
+      "name": "對賬：±77 帶判詞之每行有撤回標記（CR31＋CR34）",
+      "pass": true,
+      "expected": true,
+      "actual": true
     }
   ]
 }

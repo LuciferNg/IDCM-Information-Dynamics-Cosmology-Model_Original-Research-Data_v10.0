@@ -1,0 +1,95 @@
+{
+  "kind": "re14_acoustic_phase",
+  "ell_A": 301.7286,
+  "r": 6.857468,
+  "camb_ee_peaks": [
+    394.64,
+    687.87,
+    990.26,
+    1298.53,
+    1607.34,
+    1919.31,
+    2229.15
+  ],
+  "rows": [
+    {
+      "k": 1,
+      "canon": 395.0,
+      "camb": 394.64,
+      "diff": -0.36,
+      "phase_canon": 0.3091,
+      "phase_camb": 0.3079
+    },
+    {
+      "k": 2,
+      "canon": 688.0,
+      "camb": 687.87,
+      "diff": -0.13,
+      "phase_canon": 0.2802,
+      "phase_camb": 0.2798
+    },
+    {
+      "k": 3,
+      "canon": 991.0,
+      "camb": 990.26,
+      "diff": -0.74,
+      "phase_canon": 0.2844,
+      "phase_camb": 0.2819
+    },
+    {
+      "k": 4,
+      "canon": 1300.0,
+      "camb": 1298.53,
+      "diff": -1.47,
+      "phase_canon": 0.3085,
+      "phase_camb": 0.3036
+    },
+    {
+      "k": 5,
+      "canon": 1610.0,
+      "camb": 1607.34,
+      "diff": -2.66,
+      "phase_canon": 0.3359,
+      "phase_camb": 0.3271
+    },
+    {
+      "k": 6,
+      "canon": 1924.0,
+      "camb": 1919.31,
+      "diff": -4.69,
+      "phase_canon": 0.3766,
+      "phase_camb": 0.361
+    },
+    {
+      "k": 7,
+      "canon": 2238.0,
+      "camb": 2229.15,
+      "diff": -8.85,
+      "phase_canon": 0.4173,
+      "phase_camb": 0.3879
+    }
+  ],
+  "phase_canon_mean": 0.3303,
+  "phase_camb_mean": 0.3213,
+  "offset_c2": 110.0,
+  "offset_c2_over_ellA": 0.3646,
+  "c_from_camb": 1.703,
+  "c_per_k": [
+    1.992,
+    1.997,
+    1.983,
+    1.967,
+    1.94,
+    1.893,
+    1.799
+  ],
+  "c_std": 0.071,
+  "tt_phase_mean": -0.2828,
+  "ee_minus_tt": 0.6041,
+  "checks": {
+    "RE14-A canon 相位與 CAMB 相位一致（|Δphase| ≤ 0.05）": true,
+    "RE14-B 由 CAMB 相位反推 c 得 2（round）": true,
+    "RE14-C 逐 k 反推 c 為常數（散度 < 0.6）": true,
+    "RE14-D EE 與 TT 相位差 ≈ +0.5（±0.15）：反相關係確認": true
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "kind": "re12_bb_template_fit",
+  "data": "ACT DR6 binning_20 combined fg-subtracted BB/EE",
+  "fit_range": [
+    600.0,
+    2500.0
+  ],
+  "bin_width": 21.0,
+  "camb_template": {
+    "H0": 67.36,
+    "ombh2": 0.02237,
+    "omch2": 0.12,
+    "tau": 0.0544,
+    "ns": 0.9649,
+    "As": 2.1e-09,
+    "lmax": 2500
+  },
+  "BB": {
+    "A": 0.94722,
+    "sigA": 0.26182,
+    "z_vs_1": -0.202,
+    "delta": 120.0,
+    "sigdelta": 461.05,
+    "chi2": 75.872,
+    "dof": 88,
+    "chi2dof": 0.862,
+    "n": 90,
+    "sigdelta_over_cell": 10.478
+  },
+  "EE": {
+    "A": 1.00188,
+    "sigA": 0.00305,
+    "delta": 0.0,
+    "sigdelta": 0.47,
+    "chi2dof": 1.331,
+    "n": 90
+  },
+  "robustness_600_2000": {
+    "A": 0.9492,
+    "sigA": 0.26451,
+    "delta": 120.0,
+    "sigdelta": 472.84,
+    "chi2dof": 0.939
+  },
+  "checks": {
+    "BA1 BB χ²/dof ≤ 3": true,
+    "BA2 A_lens 與 1 相容（|z| ≤ 3）": true,
+    "BA3 σ_δ(BB) ≥ 44（峰位判唔到一格以內）": true,
+    "BA4 σ_δ(EE) ≤ 0.35 × σ_δ(BB)": true
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "kind": "re13_highell_spt3g_actdr6",
+  "raw_file": "data/raw/EE_data_2026feb.dat",
+  "source": "LAMBDA EE power spectrum data (2026-02 version)",
+  "experiments": [
+    "SPT-3G_D1_2025",
+    "ACT_DR6_2025"
+  ],
+  "coverage": {
+    "ACT_DR6_2025": [
+      600.5,
+      7525.5
+    ],
+    "SPT_3G_D1_2025": [
+      424.5,
+      3974.5
+    ]
+  },
+  "bin_width": 50.0,
+  "quant_floor": 14.43,
+  "required_sigma": 11.0,
+  "results": {
+    "SPT-3G_D1_2025": [
+      {
+        "k": 1,
+        "pred": 395,
+        "status": "no_coverage",
+        "n": 3
+      },
+      {
+        "k": 2,
+        "pred": 688,
+        "status": "ok",
+        "vertex": 685.57,
+        "sigma_tot": 14.49,
+        "dev": -2.43,
+        "dev_over_sigma": -0.17,
+        "resolvable": false,
+        "n": 5
+      },
+      {
+        "k": 3,
+        "pred": 991,
+        "status": "ok",
+        "vertex": 988.18,
+        "sigma_tot": 14.5,
+        "dev": -2.82,
+        "dev_over_sigma": -0.19,
+        "resolvable": false,
+        "n": 5
+      },
+      {
+        "k": 4,
+        "pred": 1300,
+        "status": "ok",
+        "vertex": 1305.94,
+        "sigma_tot": 14.54,
+        "dev": 5.94,
+        "dev_over_sigma": 0.41,
+        "resolvable": false,
+        "n": 5
+      },
+      {
+        "k": 5,
+        "pred": 1610,
+        "status": "ok",
+        "vertex": 1607.99,
+        "sigma_tot": 14.53,
+        "dev": -2.01,
+        "dev_over_sigma": -0.14,
+        "resolvable": false,
+        "n": 5
+      },
+      {
+        "k": 6,
+        "pred": 1924,
+        "status": "ok",
+        "vertex": 1916.08,
+        "sigma_tot": 14.55,
+        "dev": -7.92,
+        "dev_over_sigma": -0.54,
+        "resolvable": false,
+        "n": 5
+      },
+      {
+        "k": 7,
+        "pred": 2238,
+        "status": "ok",
+        "vertex": 2211.19,
+        "sigma_tot": 15.04,
+        "dev": -26.81,
+        "dev_over_sigma": -1.78,
+        "resolvable": false,
+        "n": 5
+      }
+    ],
+    "ACT_DR6_2025": [
+      {
+        "k": 1,
+        "pred": 395,
+        "status": "no_coverage",
+        "n": 0
+      },
+      {
+        "k": 2,
+        "pred": 688,
+        "status": "ok",
+        "vertex": 693.65,
+        "sigma_tot": 14.46,
+        "dev": 5.65,
+        "dev_over_sigma": 0.39,
+        "resolvable": false,
+        "n": 5
+      },
+      {
+        "k": 3,
+        "pred": 991,
+        "status": "ok",
+        "vertex": 993.82,
+        "sigma_tot": 14.45,
+        "dev": 2.82,
+        "dev_over_sigma": 0.2,
+        "resolvable": false,
+        "n": 5
+      },
+      {
+        "k": 4,
+        "pred": 1300,
+        "status": "ok",
+        "vertex": 1299.66,
+        "sigma_tot": 14.45,
+        "dev": -0.34,
+        "dev_over_sigma": -0.02,
+        "resolvable": false,
+        "n": 5
+      },
+      {
+        "k": 5,
+        "pred": 1610,
+        "status": "ok",
+        "vertex": 1603.72,
+        "sigma_tot": 14.48,
+        "dev": -6.28,
+        "dev_over_sigma": -0.43,
+        "resolvable": false,
+        "n": 5
+      },
+      {
+        "k": 6,
+        "pred": 1924,
+        "status": "rejected",
+        "n": 5
+      },
+      {
+        "k": 7,
+        "pred": 2238,
+        "status": "no_coverage",
+        "n": 3
+      }
+    ]
+  },
+  "consistency": {
+    "2": {
+      "diff": -8.08,
+      "sigma": 20.47,
+      "z": -0.39
+    },
+    "3": {
+      "diff": -5.64,
+      "sigma": 20.47,
+      "z": -0.28
+    },
+    "4": {
+      "diff": 6.28,
+      "sigma": 20.5,
+      "z": 0.31
+    },
+    "5": {
+      "diff": 4.27,
+      "sigma": 20.51,
+      "z": 0.21
+    }
+  },
+  "checks": {
+    "SA k=6 可判（SPT-3G σ ≤ 11）": false,
+    "SA k=7 可判（SPT-3G σ ≤ 11）": false,
+    "SB 兩實驗一致（所有共有 k 之 |z| ≤ 2）": true,
+    "SC SPT-3G 全體 χ²/dof ≤ 3": true
+  }
+}

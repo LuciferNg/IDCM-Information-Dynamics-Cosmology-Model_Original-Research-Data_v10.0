@@ -197,10 +197,23 @@ ALLOW = {"D1", "T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9",
          "T19", "T20", "T21", "T22", "T23"}  # D1 = SPT-3G 數據集名；T1..T23 = 99 內既有測試標籤（只向後適用）
 newdocs = ["03_ee_peak_detection.md", "04_ee_integer_ladder.md", "05_phase_chiral_closure.md",
            "06_te_pair_structure.md", "07_b_lensing_residual.md",
-           "08_independent_verification_record.md", "problem_start.md"]
+           "08_independent_verification_record.md", "problem_start.md",
+           # 2026-12-26 殘留攻堅輪（掃描域收緊至全部新建文檔）
+           "09_te_pair_closure.md", "10_ee_amplitude_nogo.md",
+           "11_phase_generating_nogo.md", "12_bb_lensing_nogo.md",
+           "13_external_precision.md", "14_ladder_origin.md", "15_ladder_window.md", "16_re13_re9_closure.md", "17_re15_lattice_alignment.md", "18_re14_acoustic_phase.md", "19_re10_amplitude_envelope.md", "20_re9_drift_diagnosis.md", "21_re16_acoustic_period.md", "22_re13_high_ell_act_dr6.md", "23_re17_offset.md", "24_re18_discrimination.md", "25_re19_te_structure.md", "26_re20_lcdm_dk.md", "27_re21_derive_dk_no_go.md", "28_o83_handoff_adjudication.md", "29_re12_bb_lensing_anchor.md", "30_full_chain_audit_sweep.md"]
+# [判據修正 2026-12-26 CR11] 外部儀器／實驗名（含字母+數字）唔係內部碼，
+# 掃描前先消毒，否則假陽性（實錄：`CMB-S4` 被判為內部碼 `S4`）。
+# [判據修正 2026-12-30 CR35] 外部記錄之殘留碼（O83 之 A3′／A3″／A6）唔係本 O 內部碼，
+# 引用時必命中 ⟹ 掃描前消毒（同 CR11 處理 CMB-S4 之做法；原文引用不可改）。
+EXT_TOKENS = ("CMB-S4", "CMB-S3", "CMB-S2", "SPT-3G", "SPT-SZ", "ACT-DR6", "ACT-DR4",
+              "DR4", "DR6", "DESI-DR2", "WMAP9", "LiteBIRD", "Simons-4",
+              "A3′", "A3″", "A6′", "A6″", "A3", "A6")
 viol = {}
 for d in newdocs:
     t = DOC_TEXT[d]
+    for _tok in EXT_TOKENS:
+        t = t.replace(_tok, "_EXT_")
     hits = [m.group(0) for m in re.finditer(r"\b([A-Z])(\d)\b", t)
             if m.group(0) not in ALLOW and m.group(1) not in "FLBHGNOM"]
     if hits:

@@ -1,0 +1,29 @@
+{
+  "kind": "fourpiece_and_triple_link_sweep",
+  "actual": {
+    "canon": 145,
+    "n98": 88,
+    "n10": 28,
+    "n99": 81,
+    "scripts": 36,
+    "data": 27,
+    "docs": 30,
+    "chain_list": 36
+  },
+  "checks": {
+    "GA1 現行三件套所報 canon 檢查數 == 現算": true,
+    "GA2 四件套所報 98 數 == 現算": true,
+    "GA3 四件套所報 10 數 == 現算": true,
+    "GA4 四件套所報 99 數 == 現算": true,
+    "GA5 現行三件套所報全鏈支數 == 11 之清單長度": true,
+    "GA6a 每支腳本 ≥1 文檔提及": true,
+    "GA6b 每份 data json ≥1 文檔提及": true,
+    "GA6c 文檔引用腳本編號全存在（斷鏈 0）": true,
+    "GA7 全部推導文檔在 README 列名": true,
+    "GA8 四件套內「帶判詞記號之 ±77 行」每行有撤回／降級標記": true,
+    "GA9 推導文檔編號連續 01..30": true
+  },
+  "details": {},
+  "total": 11,
+  "passed": 11
+}

@@ -1,7 +1,7 @@
 {
   "kind": "chain_rerun",
-  "total": 17,
-  "passed": 17,
+  "total": 65,
+  "passed": 65,
   "checks": [
     {
       "id": "RR01",
@@ -147,12 +147,492 @@
       "id": "RR09",
       "name": "09_canonical_state.py 兩跑 stdout byte-identical",
       "pass": true,
-      "expected": "b9ba49fc7ffbc1ac",
-      "actual": "b9ba49fc7ffbc1ac"
+      "expected": "c80b63a606df8d24",
+      "actual": "c80b63a606df8d24"
     },
     {
       "id": "RC09",
       "name": "09_canonical_state.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR12",
+      "name": "12_te_pair_structure.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "5c9dc3b68675b58b",
+      "actual": "5c9dc3b68675b58b"
+    },
+    {
+      "id": "RC12",
+      "name": "12_te_pair_structure.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR13",
+      "name": "13_ee_amplitude.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "6ed684a5f84b9ad9",
+      "actual": "6ed684a5f84b9ad9"
+    },
+    {
+      "id": "RC13",
+      "name": "13_ee_amplitude.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR14",
+      "name": "14_phase_generating_form.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "9b7a42c3f2a1c194",
+      "actual": "9b7a42c3f2a1c194"
+    },
+    {
+      "id": "RC14",
+      "name": "14_phase_generating_form.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR15",
+      "name": "15_bb_lensing_structure.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "2a389f38a93f73d8",
+      "actual": "2a389f38a93f73d8"
+    },
+    {
+      "id": "RC15",
+      "name": "15_bb_lensing_structure.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR16",
+      "name": "16_external_precision.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "26665dd7485c6328",
+      "actual": "26665dd7485c6328"
+    },
+    {
+      "id": "RC16",
+      "name": "16_external_precision.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR17",
+      "name": "17_ladder_origin.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "9d3701945826b66f",
+      "actual": "9d3701945826b66f"
+    },
+    {
+      "id": "RC17",
+      "name": "17_ladder_origin.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR18",
+      "name": "18_ladder_window.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "192741dcf358f23c",
+      "actual": "192741dcf358f23c"
+    },
+    {
+      "id": "RC18",
+      "name": "18_ladder_window.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR19",
+      "name": "19_re13_re9_subbin.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "99a97428fedba6ce",
+      "actual": "99a97428fedba6ce"
+    },
+    {
+      "id": "RC19",
+      "name": "19_re13_re9_subbin.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR20",
+      "name": "20_re15_lattice_alignment.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "fdd0920e3309c4b8",
+      "actual": "fdd0920e3309c4b8"
+    },
+    {
+      "id": "RC20",
+      "name": "20_re15_lattice_alignment.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR21",
+      "name": "21_re14_acoustic_phase.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "d3eaeba0d5132202",
+      "actual": "d3eaeba0d5132202"
+    },
+    {
+      "id": "RC21",
+      "name": "21_re14_acoustic_phase.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR22",
+      "name": "22_re10_amplitude_envelope.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "1af72235315a7a34",
+      "actual": "1af72235315a7a34"
+    },
+    {
+      "id": "RC22",
+      "name": "22_re10_amplitude_envelope.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR23",
+      "name": "23_re9_drift_diagnosis.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "c252a426f8d213b1",
+      "actual": "c252a426f8d213b1"
+    },
+    {
+      "id": "RC23",
+      "name": "23_re9_drift_diagnosis.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR24",
+      "name": "24_re16_acoustic_period.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "ceb8f843f56110f6",
+      "actual": "ceb8f843f56110f6"
+    },
+    {
+      "id": "RC24",
+      "name": "24_re16_acoustic_period.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR25",
+      "name": "25_re13_highell.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "5d6df43593d51c24",
+      "actual": "5d6df43593d51c24"
+    },
+    {
+      "id": "RC25",
+      "name": "25_re13_highell.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR26",
+      "name": "26_re13_act_dr6_b20.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "2f8134f3316e45d1",
+      "actual": "2f8134f3316e45d1"
+    },
+    {
+      "id": "RC26",
+      "name": "26_re13_act_dr6_b20.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR27",
+      "name": "27_re17_offset.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "f05b0e09bd1947b2",
+      "actual": "f05b0e09bd1947b2"
+    },
+    {
+      "id": "RC27",
+      "name": "27_re17_offset.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR28",
+      "name": "28_re18_discrimination.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "7c9fe407e5aed16a",
+      "actual": "7c9fe407e5aed16a"
+    },
+    {
+      "id": "RC28",
+      "name": "28_re18_discrimination.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR29",
+      "name": "29_re19_te_structure.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "7ac85eb1ecc3ab4e",
+      "actual": "7ac85eb1ecc3ab4e"
+    },
+    {
+      "id": "RC29",
+      "name": "29_re19_te_structure.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR30",
+      "name": "30_re20_lcdm_dk.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "b0e1537870f8d5bc",
+      "actual": "b0e1537870f8d5bc"
+    },
+    {
+      "id": "RC30",
+      "name": "30_re20_lcdm_dk.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR31",
+      "name": "31_re20b_weighted.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "70f8fc4266d9e4da",
+      "actual": "70f8fc4266d9e4da"
+    },
+    {
+      "id": "RC31",
+      "name": "31_re20b_weighted.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR32",
+      "name": "32_re21_derive_dk.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "d06dd442c810190a",
+      "actual": "d06dd442c810190a"
+    },
+    {
+      "id": "RC32",
+      "name": "32_re21_derive_dk.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR33",
+      "name": "33_o83_cross_check.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "1a03f6276201503f",
+      "actual": "1a03f6276201503f"
+    },
+    {
+      "id": "RC33",
+      "name": "33_o83_cross_check.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR34",
+      "name": "34_re12_bb_template_fit.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "956e2aa23e258991",
+      "actual": "956e2aa23e258991"
+    },
+    {
+      "id": "RC34",
+      "name": "34_re12_bb_template_fit.py 兩跑 rc == 0",
+      "pass": true,
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "RR35",
+      "name": "35_fourpiece_sweep.py 兩跑 stdout byte-identical",
+      "pass": true,
+      "expected": "d3215c5ca4354a53",
+      "actual": "d3215c5ca4354a53"
+    },
+    {
+      "id": "RC35",
+      "name": "35_fourpiece_sweep.py 兩跑 rc == 0",
       "pass": true,
       "expected": [
         0,
@@ -179,7 +659,31 @@
     "05_b_lensing.py",
     "06_phase_analysis.py",
     "07_chiral_phase_closure.py",
-    "09_canonical_state.py"
+    "09_canonical_state.py",
+    "12_te_pair_structure.py",
+    "13_ee_amplitude.py",
+    "14_phase_generating_form.py",
+    "15_bb_lensing_structure.py",
+    "16_external_precision.py",
+    "17_ladder_origin.py",
+    "18_ladder_window.py",
+    "19_re13_re9_subbin.py",
+    "20_re15_lattice_alignment.py",
+    "21_re14_acoustic_phase.py",
+    "22_re10_amplitude_envelope.py",
+    "23_re9_drift_diagnosis.py",
+    "24_re16_acoustic_period.py",
+    "25_re13_highell.py",
+    "26_re13_act_dr6_b20.py",
+    "27_re17_offset.py",
+    "28_re18_discrimination.py",
+    "29_re19_te_structure.py",
+    "30_re20_lcdm_dk.py",
+    "31_re20b_weighted.py",
+    "32_re21_derive_dk.py",
+    "33_o83_cross_check.py",
+    "34_re12_bb_template_fit.py",
+    "35_fourpiece_sweep.py"
   ],
   "excluded": [
     "98_independent_verify.py",
@@ -260,8 +764,248 @@
     },
     {
       "script": "09_canonical_state.py",
-      "stdout_sha_r1": "b9ba49fc7ffbc1ac",
-      "stdout_sha_r2": "b9ba49fc7ffbc1ac",
+      "stdout_sha_r1": "c80b63a606df8d24",
+      "stdout_sha_r2": "c80b63a606df8d24",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "12_te_pair_structure.py",
+      "stdout_sha_r1": "5c9dc3b68675b58b",
+      "stdout_sha_r2": "5c9dc3b68675b58b",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "13_ee_amplitude.py",
+      "stdout_sha_r1": "6ed684a5f84b9ad9",
+      "stdout_sha_r2": "6ed684a5f84b9ad9",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "14_phase_generating_form.py",
+      "stdout_sha_r1": "9b7a42c3f2a1c194",
+      "stdout_sha_r2": "9b7a42c3f2a1c194",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "15_bb_lensing_structure.py",
+      "stdout_sha_r1": "2a389f38a93f73d8",
+      "stdout_sha_r2": "2a389f38a93f73d8",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "16_external_precision.py",
+      "stdout_sha_r1": "26665dd7485c6328",
+      "stdout_sha_r2": "26665dd7485c6328",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "17_ladder_origin.py",
+      "stdout_sha_r1": "9d3701945826b66f",
+      "stdout_sha_r2": "9d3701945826b66f",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "18_ladder_window.py",
+      "stdout_sha_r1": "192741dcf358f23c",
+      "stdout_sha_r2": "192741dcf358f23c",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "19_re13_re9_subbin.py",
+      "stdout_sha_r1": "99a97428fedba6ce",
+      "stdout_sha_r2": "99a97428fedba6ce",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "20_re15_lattice_alignment.py",
+      "stdout_sha_r1": "fdd0920e3309c4b8",
+      "stdout_sha_r2": "fdd0920e3309c4b8",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "21_re14_acoustic_phase.py",
+      "stdout_sha_r1": "d3eaeba0d5132202",
+      "stdout_sha_r2": "d3eaeba0d5132202",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "22_re10_amplitude_envelope.py",
+      "stdout_sha_r1": "1af72235315a7a34",
+      "stdout_sha_r2": "1af72235315a7a34",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "23_re9_drift_diagnosis.py",
+      "stdout_sha_r1": "c252a426f8d213b1",
+      "stdout_sha_r2": "c252a426f8d213b1",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "24_re16_acoustic_period.py",
+      "stdout_sha_r1": "ceb8f843f56110f6",
+      "stdout_sha_r2": "ceb8f843f56110f6",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "25_re13_highell.py",
+      "stdout_sha_r1": "5d6df43593d51c24",
+      "stdout_sha_r2": "5d6df43593d51c24",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "26_re13_act_dr6_b20.py",
+      "stdout_sha_r1": "2f8134f3316e45d1",
+      "stdout_sha_r2": "2f8134f3316e45d1",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "27_re17_offset.py",
+      "stdout_sha_r1": "f05b0e09bd1947b2",
+      "stdout_sha_r2": "f05b0e09bd1947b2",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "28_re18_discrimination.py",
+      "stdout_sha_r1": "7c9fe407e5aed16a",
+      "stdout_sha_r2": "7c9fe407e5aed16a",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "29_re19_te_structure.py",
+      "stdout_sha_r1": "7ac85eb1ecc3ab4e",
+      "stdout_sha_r2": "7ac85eb1ecc3ab4e",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "30_re20_lcdm_dk.py",
+      "stdout_sha_r1": "b0e1537870f8d5bc",
+      "stdout_sha_r2": "b0e1537870f8d5bc",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "31_re20b_weighted.py",
+      "stdout_sha_r1": "70f8fc4266d9e4da",
+      "stdout_sha_r2": "70f8fc4266d9e4da",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "32_re21_derive_dk.py",
+      "stdout_sha_r1": "d06dd442c810190a",
+      "stdout_sha_r2": "d06dd442c810190a",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "33_o83_cross_check.py",
+      "stdout_sha_r1": "1a03f6276201503f",
+      "stdout_sha_r2": "1a03f6276201503f",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "34_re12_bb_template_fit.py",
+      "stdout_sha_r1": "956e2aa23e258991",
+      "stdout_sha_r2": "956e2aa23e258991",
+      "rc": [
+        0,
+        0
+      ],
+      "identical": true
+    },
+    {
+      "script": "35_fourpiece_sweep.py",
+      "stdout_sha_r1": "d3215c5ca4354a53",
+      "stdout_sha_r2": "d3215c5ca4354a53",
       "rc": [
         0,
         0
@@ -270,7 +1014,31 @@
     }
   ],
   "artifacts_before": {
-    "09_canonical_state.json": "3810fac42c89d667",
+    "09_canonical_state.json": "b2b8c1ea751dcdda",
+    "12_te_pair_structure.json": "86d034d02b052648",
+    "13_ee_amplitude.json": "7819c8583716fd8d",
+    "14_phase_generating_form.json": "08f90878a002e730",
+    "15_bb_lensing_structure.json": "48edbf6a19013816",
+    "16_external_precision.json": "3a884502e04b0d9d",
+    "17_ladder_origin.json": "26434697e3df3b1a",
+    "18_ladder_window.json": "4d19cb22187e386f",
+    "19_re13_re9_subbin.json": "dc87202fca6b8d25",
+    "20_re15_lattice_alignment.json": "5320ca1d8678c0c6",
+    "21_re14_acoustic_phase.json": "f8dd62cc7614caa8",
+    "22_re10_amplitude_envelope.json": "ae27d877d0fb6e3c",
+    "23_re9_drift_diagnosis.json": "0cd6895f9f5a414c",
+    "24_re16_acoustic_period.json": "3330b0df3b2e9811",
+    "25_re13_highell.json": "69585e8f583a47a0",
+    "26_re13_act_dr6_b20.json": "7c1b084f06ba44be",
+    "27_re17_offset.json": "e6e0f1309498ff75",
+    "28_re18_discrimination.json": "5b59909935ea550a",
+    "29_re19_te_structure.json": "789db533f4d66843",
+    "30_re20_lcdm_dk.json": "3160ecc45b0308aa",
+    "31_re20b_weighted.json": "a0ebf385649b7557",
+    "32_re21_derive_dk.json": "3ae5f527b7e71f92",
+    "33_o83_cross_check.json": "62b0675947badea9",
+    "34_re12_bb_template_fit.json": "52875ec2b25f1023",
+    "35_fourpiece_sweep.json": "65c42528cb9569bd",
     "b_lensing_peaks.json": "5dd86309a53b1352",
     "ee_structural_formula.json": "178fbcbb2d68fec6",
     "phase_analysis.json": "3d17dcef3b458081",
@@ -279,7 +1047,31 @@
     "polarization_peaks.json": "9c4ab1eab8bc9b82"
   },
   "artifacts_after": {
-    "09_canonical_state.json": "3810fac42c89d667",
+    "09_canonical_state.json": "b2b8c1ea751dcdda",
+    "12_te_pair_structure.json": "86d034d02b052648",
+    "13_ee_amplitude.json": "7819c8583716fd8d",
+    "14_phase_generating_form.json": "08f90878a002e730",
+    "15_bb_lensing_structure.json": "48edbf6a19013816",
+    "16_external_precision.json": "3a884502e04b0d9d",
+    "17_ladder_origin.json": "26434697e3df3b1a",
+    "18_ladder_window.json": "4d19cb22187e386f",
+    "19_re13_re9_subbin.json": "dc87202fca6b8d25",
+    "20_re15_lattice_alignment.json": "5320ca1d8678c0c6",
+    "21_re14_acoustic_phase.json": "f8dd62cc7614caa8",
+    "22_re10_amplitude_envelope.json": "ae27d877d0fb6e3c",
+    "23_re9_drift_diagnosis.json": "0cd6895f9f5a414c",
+    "24_re16_acoustic_period.json": "3330b0df3b2e9811",
+    "25_re13_highell.json": "69585e8f583a47a0",
+    "26_re13_act_dr6_b20.json": "7c1b084f06ba44be",
+    "27_re17_offset.json": "e6e0f1309498ff75",
+    "28_re18_discrimination.json": "5b59909935ea550a",
+    "29_re19_te_structure.json": "789db533f4d66843",
+    "30_re20_lcdm_dk.json": "3160ecc45b0308aa",
+    "31_re20b_weighted.json": "a0ebf385649b7557",
+    "32_re21_derive_dk.json": "3ae5f527b7e71f92",
+    "33_o83_cross_check.json": "62b0675947badea9",
+    "34_re12_bb_template_fit.json": "52875ec2b25f1023",
+    "35_fourpiece_sweep.json": "65c42528cb9569bd",
     "b_lensing_peaks.json": "5dd86309a53b1352",
     "ee_structural_formula.json": "178fbcbb2d68fec6",
     "phase_analysis.json": "3d17dcef3b458081",

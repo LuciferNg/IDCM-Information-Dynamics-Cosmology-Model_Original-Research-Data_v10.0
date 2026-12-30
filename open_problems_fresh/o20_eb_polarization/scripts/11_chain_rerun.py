@@ -25,7 +25,46 @@ DATA = os.path.join(O20, "data")
 LOGS = os.path.join(O20, "logs", "11")
 CHAIN = ["01_polarization_peaks.py", "02_raw_ee_analysis.py", "03_ee_structural_formula.py",
          "04_final_closure.py", "05_b_lensing.py", "06_phase_analysis.py",
-         "07_chiral_phase_closure.py", "09_canonical_state.py"]
+         "07_chiral_phase_closure.py", "09_canonical_state.py",
+         # 2026-12-26 殘留攻堅輪新增（RE1/RE2/RE3/RE4/RE5/RE7）
+         "12_te_pair_structure.py", "13_ee_amplitude.py", "14_phase_generating_form.py",
+         "15_bb_lensing_structure.py", "16_external_precision.py",
+         # 第三輪：RE11（階梯起源）＋ RE9（±77 偏差）
+         "17_ladder_origin.py",
+         # 第三輪下：RE14 窗條件
+         "18_ladder_window.py",
+         # 第三輪末：RE13（sub-bin 精度）＋ RE9（pair 統計）
+         "19_re13_re9_subbin.py",
+         # 第三輪末：RE15 去配對化 lattice alignment
+         "20_re15_lattice_alignment.py",
+         # 第三輪末：RE14 收尾（聲學相位）
+         "21_re14_acoustic_phase.py",
+         # 第四輪：RE10 收尾（幅度包絡）
+         "22_re10_amplitude_envelope.py",
+         # 第四輪：RE9 漂移診斷
+         "23_re9_drift_diagnosis.py",
+         # 第四輪：RE16（聲學週期 / 相位漂移）
+         "24_re16_acoustic_period.py",
+         # 第五輪：RE13 高 ℓ（SPT-3G D1 2025 / ACT DR6 binning_20）
+         "25_re13_highell.py",
+         "26_re13_act_dr6_b20.py",
+         # 第五輪續：RE17 共享偏移（77 vs ℓ_A/4）
+         "27_re17_offset.py",
+         # 第六輪：RE18 判別（估計器／噪聲模型／跨譜）
+         "28_re18_discrimination.py",
+         # 第七輪：RE19 TE 殘差結構 + CR30 譜間散度
+         "29_re19_te_structure.py",
+         # 第八輪：RE20 ΛCDM 自身之 d(k) ＋ 加權版
+         "30_re20_lcdm_dk.py",
+         "31_re20b_weighted.py",
+         # 第九輪：RE21 d(k) 可導出性（no-go）
+         "32_re21_derive_dk.py",
+         # 第十輪：RE22 O83 入站（A3′ 對映 / A3″ 裁定）
+         "33_o83_cross_check.py",
+         # 第十一輪：RE12 BB lensing 觀測錨
+         "34_re12_bb_template_fit.py",
+         # 第十二輪：全鏈一致性 sweep（四件套 ＋ 三向對賬 ＋ 撤回標記）
+         "35_fourpiece_sweep.py"]
 EXCLUDED = ["98_independent_verify.py", "99_master_verify.py", "10_audit_verify.py",
             "11_chain_rerun.py"]
 
