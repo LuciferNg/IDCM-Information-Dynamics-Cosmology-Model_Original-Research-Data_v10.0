@@ -358,3 +358,21 @@ MANIFEST（重建後自審 0 不符）。
 **全鏈重算**（先備份→跑→比對→恢復）：25/25 支、**475/491、0 差異**；era 閘 391/407、closeout 154/154、MANIFEST 自審 0。
 環境修正：`problem_register/` 已遷至 `IDCM-Original/problem_register/`，12/17/21/25 加 `REG` 路徑解析（判據未改）。
 全部細節見 **`docs/32_handoff_adjudication_intake.md`** 及 **`docs/31` R5-N3**。
+
+**2026-12-30 附註四（append-only，audit-verify 輪）**：對本對話全部 session 之推導鏈做全鏈審計
+（腳本清單／文檔數字／引用斷鏈／register／MANIFEST）。
+- 清單：scripts 25（01–25）、docs 33（00–32）、data 33、logs 41 齊；四件套補齊（`README.md`、`problem_start.md` 新立）。
+- **實捉漂移**：12/17/21/25 之 docs 計數斷言硬編 `==32`，對現時 33 份 docs 永久 FAIL ⟹ 改連續性一般式（`00..max`）。
+- 上游新回覆：O85 2026-12-05 重建（SU(12) 12 = 3+2+7；舊 PS 路線作廢）、O38/m0-scale 收官（`M₀` 單位制 artifact）、
+  P6 2026-11-06 表述修正（`m = A·γ_eff²`）⟹ 分別記 `docs/32` §六、`docs/01` §8；**數值零改變，下游重算 = 0**。
+- 全鏈重算 25/25 支、**475/491、0 差異**（先備份→跑→比對→恢復 era 正典）。
+- register：incoming 8 全部處置（本輪前待承接 2 = P6、O38/m0-scale；已發 2 條 `handoff_receipt`）⟹ 待承接 **0**；
+  `SESSION_START.md` ghost handoff **0**。
+- 本輪報告：`AUDIT_VERIFY_20261230.md`；審計腳本：`verify/audit_verify_20261230.py`（段 A–G，獨立）。
+- 殘留現況見 `problem_start.md` §四。
+
+**2026-12-30 附註五（append-only，R6 殘留攻堅：R5-D 之形式不變量檢定）**：合約 `docs/33_r6_contract.md` 凍結並 register 預註冊；引擎 `scripts/26_r6_leftover.py`（9/9 PASS）。
+- 問題（`docs/31` §R5-D）：端點鎖三項式之常數項 `+1`、及 `B²` 項，是否凍結類之**不變量**？
+- 結果：凍結類 112 項、命中 270 形；含常數項 `1` 者 33（237 形完全無常數項）；含 `B²` 項者 23（任何值 16 項者 39）；canonical 三項集合出現 1 次。
+- 判決：**兩者皆非不變量**（D1 否、D2 否）⟹ 「`+1` 之結構身份」與「`B²` 項獨立性」皆屬固定形式下之言（R5-② 已證形式非唯一）⟹ 關閉。
+- 殘留：O229 內部殘留 0；無新增外部依賴（本輪無新 handoff）。詳 `docs/34_r6_verdicts.md`。

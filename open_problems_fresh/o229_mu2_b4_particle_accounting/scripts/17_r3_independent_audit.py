@@ -143,8 +143,16 @@ p("\n[F] 清單與寫入範圍")
 files=[os.path.relpath(os.path.join(dp,f),BASE) for dp,_,fs in os.walk(BASE) for f in fs]
 sc=sorted(os.path.basename(f) for f in files if f.startswith("scripts"))
 dc=sorted(os.path.basename(f) for f in files if f.startswith("docs"))
-chk("F1 scripts = 25 個（01–25 完備，全鏈 closeout 2026-10-03 擴充）", len(sc)==25 and all(re.match(rf"^{i:02d}_",s) for i,s in zip(range(1,26),sc)), f"n={len(sc)}")
-chk("F2 docs = 32 個（00–31）", len(dc)==32, f"n={len(dc)}: {dc}")
+# AMENDMENT 2026-12-30: scripts 名單由 25 擴至 26（R6）⟹ 改連續性一般式
+_n=len(sc)
+chk("F1 scripts 編號連續 01–%02d（一般式；現行 %d 支）" % (_n,_n),
+    all(re.match(rf"^{i:02d}_",s) for i,s in zip(range(1,_n+1),sc)) and _n>=25, f"n={_n}")
+# AMENDMENT 2026-12-30: 原判準「docs = 32（00–31）」係快照；docs/32 於 2026-10-29 加入後永久失效
+#   ⟹ 改為連續性一般式（00..max，冇跳號、冇多餘），唔再寫死份數。
+_mx=max(int(s[:2]) for s in dc)
+chk("F2 docs 編號連續 00–%02d（一般式；現行 %d 份）" % (_mx,len(dc)),
+    all(re.match(rf"^{i:02d}_",s) for i,s in zip(range(_mx+1),dc)) and len(dc)==_mx+1,
+    f"n={len(dc)}: {dc}")
 PRE={re.match(r"^(\d\d)_",s).group(1) for s in sc}
 dd=[os.path.basename(f) for f in files if f.startswith("data")]; ll=[os.path.basename(f) for f in files if f.startswith("logs")]
 dpre={x[:2] for x in dd if re.match(r"^\d\d_",x)}; lpre={x[:2] for x in ll if re.match(r"^\d\d_",x)}

@@ -177,7 +177,11 @@ _d18=json.load(open(os.path.join(BASE,"data","18_r4_chain_family.json"),encoding
 _d24=json.load(open(os.path.join(BASE,"data","24_r5_discrimination.json"),encoding="utf-8"))
 _fam=_d18["family"]
 _scr_n=len([f for f in os.listdir(os.path.join(BASE,"scripts")) if re.match(r"^\d\d_",f)])
-chk("25 (scripts 01–25 名單長度) 之派生身分", _scr_n==25, f"n={_scr_n}")
+# AMENDMENT 2026-12-30: scripts 名單由 R5 之 25 擴至 R6 之 26 ⟹ 改連續性一般式（唔再寫死 25）
+_scr_n=len([f for f in os.listdir(os.path.join(BASE,"scripts")) if re.match(r"^\d\d_",f)])
+chk("%d (scripts 名單長度；R5 時 25) 之派生身分 — 名單連續" % _scr_n,
+    _scr_n>=25 and sorted(f[:2] for f in os.listdir(os.path.join(BASE,"scripts")) if re.match(r"^\d\d_",f))
+    ==[f"{i:02d}" for i in range(1,_scr_n+1)], f"n={_scr_n}")
 chk("28 (鏈長族 7 鏈 × 4 殘域 {0,M/4,M/2,3M/4} = 7×4) 之派生身分",
     len(_fam)==7 and 28==7*4, f"family={_fam}")
 _b0=min(B for B in range(1,60) if 2**B > 1152*(B**4+B**3+B**2+B+1)+272)

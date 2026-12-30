@@ -205,3 +205,45 @@ R4-③ 硬測試重審 🔴 2 條預註冊否證（保留）: ①寬池**忠實�
             → 25 = **23/23**（D1 逐形式 0 分歧；lock(137)=228、max=737 @ 16 與 24 全表一致）
 2026-10-03（第三路線）verify/third_route_arbiter.py（sympy real_roots ＋ 精確代入掃描）⟹ 與 24 逐項一致
 ```
+
+---
+
+## 十一、2026-10-04 還原修正（append-only；承 docs/31 R5-N2／N3）
+
+- 正典 `logs/NN_*.out` 已還原為 R1–R5 era 記錄（05 25/25、08 45/45、12 21/21、17 18/18、21 18/18、25 23/23）；
+  `data/` 六檔標 `_era_restored`。§十 之「最終閘門」＝ closeout 尾檔閘（`logs/closeout_*`，154/154）；era 閘 = **391/407**。
+- ★本 O 之 scripts **自寫 logs/＋data/** ⟹ 任何重跑都會覆寫正典 ⟹ 驗證一律「先備份 → 跑 → 比對 → 恢復」。
+- 詳 `docs/31` **R5-N／R5-N2／R5-N3**。
+
+## 十二、2026-10-29 handoff 裁決收錄＋全鏈重算（append-only）
+
+- 12 條 outbound handoff 全核：✅ 11 閉合／改道、⏳ 1（O208 方法論）、0 否證；數值層 0 改變。
+- 殘餘 3 更新：破缺機制 → O85；`μ²` 索引身份 → O218 鏈身份；R5-A → O218 二值裁定（半結構維持）。
+- 全鏈重算 25/25 支、475/491、0 差異；路徑腐化修 4 支核對器（`REG` 解析，判據未改）。
+- 詳 `docs/32_handoff_adjudication_intake.md`。
+
+## 十三、2026-12-30 audit-verify 輪（append-only）
+
+**範圍**：本對話全部 session 之推導鏈腳本／文檔／數字／引用／register。
+
+- **清單**：scripts 25 支（01–25）全部在 `scripts/`；logs 25 正典 ＋ closeout／chain／legacy；data 25 正典 ＋ 6 closeout ＋ pre_ 系；docs 00–32（33 份）；四件套補齊（`README.md`、`problem_start.md` 本次新立）。
+- **實捉漂移**：`scripts/12/17/21/25` 之 docs 計數斷言硬編 `==32（00–31）`；`docs/32` 於 2026-10-29 加入後該斷言永久失效
+  ⟹ 改為連續性一般式（`00..max`）；修正後四支重跑 21/21、18/18、18/18、23/23。
+- **全鏈重算**（先備份 → 跑 → 比對 → 恢復 era）：25/25 支、**475/491、0 差異**。
+- **register**：incoming 8 條全部處置（本輪前待承接 2 = P6、O38/m0-scale）；已發 2 條 `handoff_receipt` ⟹ 待承接 **0**；
+  另 O85（2026-12-05 重建）、O38/O124/O144 為回覆類。ghost handoff（`SESSION_START.md` 直接 append）**0**。
+- **影響**：P6 表述修正（`m = A·γ_eff²`）記 `docs/01` §8，O229 內零下游重算；O85 新鏈（SU(12)，12 = 3+2+7）記 `docs/32` §六；
+  O38/m0-scale 收官（`M₀` = 單位制 artifact）記 `docs/32` §六。
+- 本輪審計：`verify/audit_verify_20261230.py`（段 A–G，獨立）＋ `AUDIT_VERIFY_20261230.md`；`MANIFEST` 已重建（自審 0 不符）。
+
+## 十四、2026-12-30 R6 殘留攻堅（append-only）
+
+- 對象：`docs/31` §R5-D（此前唯一未攻擊之面）— 端點鎖之 `+1` 常數項與 `B²` 項之**形式不變量**檢定。
+- 合約 `docs/33_r6_contract.md`（凍結 sha `bb3a98e5…`；register 預註冊 note；後驗補完明標）。
+- 引擎 `scripts/26_r6_leftover.py`（**9/9 PASS**）：112 項凍結類 → 270 命中；含常數 1 者 33（無常數者 237）；
+  含 `B²` 者 23（任一值 16 之項 39）；canonical 三項集合出 1 次。
+- 判決：D1／D2 皆 **否**（非不變量）⟹ 兩問屬「固定形式」下之言（R5-② 已證形式 270 形）⟹ **關閉**。
+- 連帶：`scripts/05` 之 scripts 名單長度斷言、`scripts/08/12/17/21/25` 之 F1/E1 名單斷言由硬編 25
+  改為**連續性一般式**（AMENDMENT 2026-12-30；判據方向不變）；六支重跑：29/29、45/45、21/21、18/18、18/18、23/23。
+- 殘留：O229 內部 0；無新 handoff。詳 `docs/34_r6_verdicts.md`。
+

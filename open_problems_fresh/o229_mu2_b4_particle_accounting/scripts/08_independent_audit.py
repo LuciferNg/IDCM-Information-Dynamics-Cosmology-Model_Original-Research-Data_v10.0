@@ -181,7 +181,9 @@ _d=sorted(os.path.basename(f) for f in files if f.startswith("data"))
 _l=sorted(os.path.basename(f) for f in files if f.startswith("logs"))
 _SCRPRE=sorted(re.match(r"^(\d\d)_",os.path.basename(f)).group(1) for f in files
                 if f.startswith("scripts") and re.match(r"^(\d\d)_",os.path.basename(f)))
-chk("scripts 檔 = 25 (01–25, 全鏈 closeout 2026-10-03 擴充)", _SCRPRE==[f"{i:02d}" for i in range(1,26)], f"n={len(_SCRPRE)}")
+# AMENDMENT 2026-12-30: scripts 名單由 25 擴至 26（R6）⟹ 改連續性一般式，唔再寫死 25
+chk("scripts 編號連續 01–%02d（一般式；現行 %d 支）" % (len(_SCRPRE), len(_SCRPRE)),
+    _SCRPRE==[f"{i:02d}" for i in range(1, len(_SCRPRE)+1)] and len(_SCRPRE)>=25, f"n={len(_SCRPRE)}")
 _okd=all((re.match(r"^\d\d_",x) and x[:2] in set(_SCRPRE)) or re.match(r"^closeout_",x) for x in _d)
 _okl=all((re.match(r"^\d\d_",x) and x[:2] in set(_SCRPRE)) or re.match(r"^(chain_|legacy_|closeout_)",x) for x in _l)
 _fulld=set(_SCRPRE)-{x[:2] for x in _d}

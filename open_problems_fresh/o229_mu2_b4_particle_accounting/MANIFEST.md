@@ -1,12 +1,12 @@
 # MANIFEST — O229（R1 ＋ R2 ＋ R3 ＋ R4 ＋ R5）
 
-> **日期**: 2026-10-29 ｜ **檔案數**: 142 件（唔含本 MANIFEST 自身）
+> **日期**: 2026-12-30 ｜ **檔案數**: 153 件（唔含本 MANIFEST 自身）
 > **凍結合約 R1** `docs/00_contract.md` sha256 `e3f18caac665984bbdb7ffd0a71a5e00131396ee771b75f7094633928743b449`
 > **凍結合約 R2** `docs/08_r2_contract.md` sha256 `cd2e8af286d3bceae947cb8355cbc1828d8e29e790617c37c3f3ed0cd1ccbd96`
 > **凍結合約 R3** `docs/14_r3_contract.md` sha256 `a1ee4af87565432627539912983bb21982c475806835aec252823f589d04e3d3`
 > **凍結合約 R4** `docs/20_r4_contract.md` sha256 `58aa031d84ef81742a0b58fc9e580c8662eb090e6b1ce03c7eb5962cea045953`
 > **凍結合約 R5** `docs/26_r5_contract.md` sha256 `ab53e38fc7fce72050a8fade3e90372096375c7fa929efd2460f54e6506a4a10`
-> **規則版本**: o229-r1+r2+r3+r4+r5 contract v1 + closeout-2026-10-29
+> **規則版本**: o229-r1+r2+r3+r4+r5 contract v1 + closeout-2026-12-30
 
 ## 一、閘門
 **R1** = 233/234（8 引擎）
@@ -43,18 +43,21 @@
 23_r5_form_class                   RESULT: 8/8 PASS
 24_r5_discrimination               RESULT: 3/8 PASS
 25_r5_independent_audit            RESULT: 23/23 PASS
+26_r6_leftover                     RESULT: 9/9 PASS
 ```
 
 ★ 各輪 closeout 時**整體重跑**，逐項 RESULT 與本表一致。
 ★ 預註冊 FAIL 原樣保留 ＋ `-c` 校正（承 §F「無效才是正確」）：R1 1 條、R2 2 條、R3 6 條、R4 2 條、R5 5 條。
-★ 規模: (root) 3｜data 33｜docs 33｜logs 41｜scripts 25｜verify 7
+★ 規模: (root) 6｜data 34｜docs 35｜logs 42｜scripts 26｜verify 10
 
 ## 二、檔案清單（sha256 / bytes）
 
 | 檔 | bytes | sha256 |
 |:--|--:|:--|
-| `01_problem_record.md` | 30196 | `c2974caed6807893…` |
-| `SESSION_START.md` | 14967 | `73bfb8898af106c8…` |
+| `01_problem_record.md` | 32251 | `1b745f9c457c9fc4…` |
+| `AUDIT_VERIFY_20261230.md` | 6519 | `d251fe963050c7c5…` |
+| `README.md` | 2024 | `a0057f25a25be599…` |
+| `SESSION_START.md` | 18451 | `f77185e964a5a428…` |
 | `data/01_atom_identity.json` | 377 | `b15f3951e4671071…` |
 | `data/02_roles_graph.json` | 4524 | `07342eb50098f749…` |
 | `data/03_gap1_degeneracy.json` | 762 | `e6244deaaf51daeb…` |
@@ -82,6 +85,7 @@
 | `data/24_r5_discrimination.json` | 7621 | `d6c099b2371f42db…` |
 | `data/24_r5_discrimination.pre_rerun.json` | 7621 | `d6c099b2371f42db…` |
 | `data/25_r5_independent_audit.json` | 3059 | `57ea2fc10987d823…` |
+| `data/26_r6_leftover.json` | 1155 | `fd8f102555eff89c…` |
 | `data/closeout_05_gap3_completeness.json` | 4218 | `d921b42db5358709…` |
 | `data/closeout_08_independent_audit.json` | 758 | `f324dd616c94b555…` |
 | `data/closeout_12_r2_independent_audit.json` | 1222 | `a9908ce154b7fce2…` |
@@ -89,7 +93,7 @@
 | `data/closeout_21_r4_independent_audit.json` | 1254 | `1b3ae2d3904e903d…` |
 | `data/closeout_25_r5_independent_audit.json` | 2868 | `1a4d7261cd5fae32…` |
 | `docs/00_contract.md` | 7468 | `e3f18caac665984b…` |
-| `docs/01_accounting_table.md` | 8294 | `2bbb0b3ff5b8aceb…` |
+| `docs/01_accounting_table.md` | 9178 | `82a93045feb687c9…` |
 | `docs/02_gap1_degeneracy.md` | 4112 | `22f145cfcae0879e…` |
 | `docs/03_gap2_mu2_identity.md` | 4966 | `d62578e2264f884f…` |
 | `docs/04_gap4_rigidity.md` | 3522 | `1807507cfd14d9eb…` |
@@ -113,15 +117,17 @@
 | `docs/22_r4_mu2_support.md` | 3072 | `747ef29afb2a2368…` |
 | `docs/23_r4_hardtest_reaudit.md` | 3787 | `0f07c07259cc7463…` |
 | `docs/24_r4_verdicts.md` | 2782 | `2943c5d55f84ef18…` |
-| `docs/25_r4_residuals.md` | 2438 | `c730018a842ce2c8…` |
+| `docs/25_r4_residuals.md` | 2847 | `86e7b840ae32eb0f…` |
 | `docs/26_r5_contract.md` | 5016 | `ab53e38fc7fce720…` |
 | `docs/27_r5_endpoint_anatomy.md` | 2434 | `b0817fa833474dcb…` |
 | `docs/28_r5_form_class.md` | 3574 | `2bc992cb3414a359…` |
 | `docs/29_r5_discrimination.md` | 3026 | `41f2f167620540e2…` |
 | `docs/30_r5_verdicts.md` | 4224 | `bca378d3c691cbdb…` |
-| `docs/31_r5_residuals.md` | 16783 | `1f4747769021c4b3…` |
-| `docs/32_handoff_adjudication_intake.md` | 8895 | `f98efd2228d59406…` |
-| `final_result.md` | 16976 | `8fbfc440be1e305d…` |
+| `docs/31_r5_residuals.md` | 17384 | `fd850f184a2fd6da…` |
+| `docs/32_handoff_adjudication_intake.md` | 11201 | `6e855b6ea008f746…` |
+| `docs/33_r6_contract.md` | 1990 | `bb3a98e53d9142c1…` |
+| `docs/34_r6_verdicts.md` | 2266 | `3efa2beae110cb57…` |
+| `final_result.md` | 20282 | `9c9dff7c7d0307c4…` |
 | `logs/01_atom_identity.out` | 3975 | `2c2fc03d1cdedb62…` |
 | `logs/02_roles_graph.out` | 4868 | `e7f1b0ce9a985210…` |
 | `logs/03_gap1_degeneracy.out` | 2613 | `6fb8ca447b6219d9…` |
@@ -150,6 +156,7 @@
 | `logs/24_r5_discrimination.pre_rerun.json` | 7621 | `d6c099b2371f42db…` |
 | `logs/24_r5_discrimination.pre_rerun.out` | 3362 | `32e2aac0a352beb3…` |
 | `logs/25_r5_independent_audit.out` | 3396 | `5cad993d4d4955ef…` |
+| `logs/26_r6_leftover.out` | 2358 | `c985af3d1fd0c609…` |
 | `logs/chain_01_path_hygiene.out` | 698 | `2188e94bae36e713…` |
 | `logs/chain_02_numeric_producer.out` | 1181 | `b0f7ed2fc63c053a…` |
 | `logs/chain_03_trail_integrity.out` | 724 | `b5ab6b6a0a5a413a…` |
@@ -163,31 +170,36 @@
 | `logs/closeout_25_r5_independent_audit.out` | 3148 | `5fff405aa9578a40…` |
 | `logs/legacy_24_pre_c2_aborted.out` | 2144 | `fcac1c90bdcfd33c…` |
 | `logs/legacy_diag24_c6_signature.out` | 4353 | `f7518b7350339572…` |
+| `problem_start.md` | 4764 | `317129ce30970941…` |
 | `scripts/01_atom_identity.py` | 9343 | `bbe8563cd6f3dca6…` |
 | `scripts/02_roles_graph.py` | 9930 | `0da2cf78f5080a0e…` |
 | `scripts/03_gap1_degeneracy.py` | 5147 | `3f105db40f5f14ce…` |
 | `scripts/04_gap2_mu2_identity.py` | 7346 | `791f18994674c1b5…` |
-| `scripts/05_gap3_completeness.py` | 13122 | `021d6317e62ef77c…` |
+| `scripts/05_gap3_completeness.py` | 13502 | `0bf62423905307b6…` |
 | `scripts/06_gap4_rigidity.py` | 8672 | `317d33f61797559e…` |
 | `scripts/07_gap5_density.py` | 8550 | `2d8e42eddf9e564c…` |
-| `scripts/08_independent_audit.py` | 11889 | `e1982de20184178e…` |
+| `scripts/08_independent_audit.py` | 12064 | `cc37aab6cfadf766…` |
 | `scripts/09_r2_index_identity_and_routes.py` | 8849 | `5b47d107d2de9a18…` |
 | `scripts/10_r2_vmin_and_qed_sum.py` | 6229 | `53ef6648d7c3f4c4…` |
 | `scripts/11_r2_two_param_rigidity.py` | 9928 | `31c13bc80048db86…` |
-| `scripts/12_r2_independent_audit.py` | 11190 | `39b5aeed0d175535…` |
+| `scripts/12_r2_independent_audit.py` | 11643 | `e192282073ad11c0…` |
 | `scripts/13_r3_y_uniqueness.py` | 9672 | `fef3aac715758a0e…` |
 | `scripts/14_r3_spectrum_family.py` | 8527 | `ad1ccc1e0b879dc2…` |
 | `scripts/15_r3_polysemy_classification.py` | 9045 | `4bee5ab57de585a6…` |
 | `scripts/16_r3_density_atom_pool.py` | 4529 | `7a9fe63fadf5ede7…` |
-| `scripts/17_r3_independent_audit.py` | 10103 | `8bf9fcf35f61e4d5…` |
+| `scripts/17_r3_independent_audit.py` | 10567 | `fd291ddbe6e3dab5…` |
 | `scripts/18_r4_chain_family.py` | 4893 | `1d58a29a148e7206…` |
 | `scripts/19_r4_mu2_support.py` | 6383 | `e665ef88fea7509d…` |
 | `scripts/20_r4_hardtest_reaudit.py` | 7621 | `1ab0e0317121038f…` |
-| `scripts/21_r4_independent_audit.py` | 9803 | `7a6d74fb41d2cfd1…` |
+| `scripts/21_r4_independent_audit.py` | 10275 | `0e79bb286bc5e0b7…` |
 | `scripts/22_r5_endpoint_anatomy.py` | 5230 | `0dea6f5f8f101f02…` |
 | `scripts/23_r5_form_class.py` | 7146 | `e814c3643c4aa2e3…` |
 | `scripts/24_r5_discrimination.py` | 9283 | `dff305b252ec4ed2…` |
-| `scripts/25_r5_independent_audit.py` | 16389 | `c7e10a02ce6d6dbf…` |
+| `scripts/25_r5_independent_audit.py` | 16970 | `1166d88b18f34c77…` |
+| `scripts/26_r6_leftover.py` | 6220 | `10cc82eed3aa20d9…` |
+| `verify/audit_verify_20261230.json` | 4637 | `ec5ee8169144d843…` |
+| `verify/audit_verify_20261230.out` | 3188 | `cb0d6e414140719e…` |
+| `verify/audit_verify_20261230.py` | 14237 | `6f2f84f0a5c289a2…` |
 | `verify/build_manifest.py` | 7461 | `a4ee909b17e6b474…` |
 | `verify/chain_session_provenance.py` | 3635 | `96010167c8353418…` |
 | `verify/diag24_c6_signature.py` | 2461 | `84dfbc35b14e8b2d…` |

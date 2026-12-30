@@ -1,0 +1,207 @@
+{
+ "script": "verify/audit_verify_20261230",
+ "pass": 38,
+ "fail": 0,
+ "total": 38,
+ "sections": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G"
+ ],
+ "checks": [
+  {
+   "name": "A1 scripts 編號連續 01–26（一般式；現行 26 支）",
+   "ok": true,
+   "detail": "n=26"
+  },
+  {
+   "name": "A2 docs 編號連續 00–34（一般式；現行 35 份）",
+   "ok": true,
+   "detail": "n=35"
+  },
+  {
+   "name": "A3 data 覆蓋 01–26 全部前綴",
+   "ok": true,
+   "detail": "缺=[]"
+  },
+  {
+   "name": "A4 logs 覆蓋 01–26 全部前綴",
+   "ok": true,
+   "detail": "缺=[]"
+  },
+  {
+   "name": "A5 四件套＋問題記錄入口齊（README/problem_start 本次新立）",
+   "ok": true,
+   "detail": "缺=[]"
+  },
+  {
+   "name": "A6 每支 script 有 shebang＋docstring",
+   "ok": true,
+   "detail": "缺=[]"
+  },
+  {
+   "name": "A7 verify/ 工具齊（MANIFEST 重建器／第三路線／本輪審計）",
+   "ok": true,
+   "detail": "缺=[]"
+  },
+  {
+   "name": "B1 data/02 B_routes = 14 ⟺ docs/01 寫「14 條路線」",
+   "ok": true,
+   "detail": "len=14"
+  },
+  {
+   "name": "B2 data/02 independent_routes = 9 ⟺ docs/01 寫「9 條」獨立鎖",
+   "ok": true,
+   "detail": "len=9"
+  },
+  {
+   "name": "B3 data/02 mu2_routes = 8 ⟺ docs/01 §4 列 M1–M8",
+   "ok": true,
+   "detail": "len=8"
+  },
+  {
+   "name": "B4 data/07 MC hits = 13 ⟺ docs/05 載命中數 13",
+   "ok": true,
+   "detail": "hits=13"
+  },
+  {
+   "name": "B5 data/16 q_atom = 4/34（11.76%）⟺ docs/18 寫「11.76%」",
+   "ok": true,
+   "detail": "q_atom=[4, 34]"
+  },
+  {
+   "name": "B6 data/19 獨立支撐 = 2 ⟺ docs/22 載「獨立支撐 = 2」",
+   "ok": true,
+   "detail": "ind=2"
+  },
+  {
+   "name": "B7 data/22 非傳遞分解 = 34 種 ⟺ docs/30 載「34 種」",
+   "ok": true,
+   "detail": "n=34"
+  },
+  {
+   "name": "B8 data/24 express(137) = 270 ⟺ docs/29 載 270",
+   "ok": true,
+   "detail": "v=270"
+  },
+  {
+   "name": "B9 data/24 lock(137) = 228 ∧ max 737@16 ⟺ docs/29 載 228／737",
+   "ok": true,
+   "detail": "lock137=228 max=737"
+  },
+  {
+   "name": "B10 data/24 p_value_sizematched = 0.6238 ⟺ docs/29 載 0.6238",
+   "ok": true,
+   "detail": "p=0.623762"
+  },
+  {
+   "name": "B11 data/12 V_min = −61.5 ⟺ docs/12 載 61.5",
+   "ok": true,
+   "detail": "Vmin=-61.5"
+  },
+  {
+   "name": "B12 data/22 |S₅| = 120 ∧ C(16,2) = 120 ⟺ docs/27 載 120",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "C1 文檔內 docs/NN_*.md 引用全部存在",
+   "ok": true,
+   "detail": "n=36 缺=[]"
+  },
+  {
+   "name": "C2 文檔內 scripts/NN_*.py 引用全部存在",
+   "ok": true,
+   "detail": "n=27 缺=[]"
+  },
+  {
+   "name": "C3 markdown 連結目標存在",
+   "ok": true,
+   "detail": "n=0 缺=[]"
+  },
+  {
+   "name": "C4 每份 docs 至少被其他文檔／四件套引用一次",
+   "ok": true,
+   "detail": "未引用=[]"
+  },
+  {
+   "name": "D1 MANIFEST 每件存在且 sha256 相符",
+   "ok": true,
+   "detail": "n=153 不符=[]"
+  },
+  {
+   "name": "D2 磁碟每件（除 MANIFEST 自身）已列入 MANIFEST",
+   "ok": true,
+   "detail": "未列=[]"
+  },
+  {
+   "name": "D3 MANIFEST file_count == 清單件數",
+   "ok": true,
+   "detail": "153 vs 153"
+  },
+  {
+   "name": "E1 incoming 至 O229 = 8 條（逐條見 register log）",
+   "ok": true,
+   "detail": "n=8"
+  },
+  {
+   "name": "E2 register 待承接 = 0（收據已發）",
+   "ok": true,
+   "detail": "pending=0"
+  },
+  {
+   "name": "E3 outbound handed_off = 12 ∧ 全部 ref 存在",
+   "ok": true,
+   "detail": "n=12 缺=[]"
+  },
+  {
+   "name": "E4 本輪回執：P6 ∧ O38/m0-scale（handoff_receipt，不計對方待承接）",
+   "ok": true,
+   "detail": "targets=['O38/m0-scale', 'P6']"
+  },
+  {
+   "name": "E5 incoming 全部 v10（無 v11 來源；版本隔離）",
+   "ok": true,
+   "detail": "異常=[]"
+  },
+  {
+   "name": "F1 docs/01 §8 載 P6 更正（γ_eff ＋ 0.112895021）",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "F2 docs/32 §六 載 O85 新鏈 SU(12) 及本輪日期",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "F3 SESSION_START 已同步至 2026-12-30",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "F4 final_result 已同步至 2026-12-30",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "F5 01_problem_record 已載 2026-12-30 附註",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "F6 R6 落盤：docs/33–34 存在 ∧ scripts/26 9/9 ∧ data/26 一致",
+   "ok": true,
+   "detail": "has_const1=33 has_B2=23"
+  },
+  {
+   "name": "G1 機械自查：PASS 數 = RES 計數 ∧ FAIL = 0",
+   "ok": true,
+   "detail": "PASS=38 FAIL=0 total=38"
+  }
+ ]
+}
