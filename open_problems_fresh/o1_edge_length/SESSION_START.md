@@ -173,3 +173,16 @@ source:  o1_edge_length scripts 01-10 (2026-08-16)
 | L134 | MR5 · MR6 基礎失效 | **已重立**（§9.3）：37 值 = 階2(15/15)+階3(20/10)+階5(24/12) 成立 |
 
 **handoff 層面核查**：入向 5 條（O1 主號）+ 12 條（edge-length）**全部已回應，待承接 0**；12 個出向 handoff（11-04 舊判據）已由 P4 11-05T02:06 更正覆蓋；O2 19:33 更正回執（`a5_nodes_true` |G|=60）已接受並修 `scripts/23`（基準近鄰 n_nb=3）；O4 18:23 撤回通知已收訖；MR7 已封存（P4 SUPERSEDED）。
+
+---
+
+## ✅ audit-verify 全綠 + 五件套同步 (2026-12-31) — append-only
+
+| 項 | 終態 |
+|:--|:--|
+| 全鏈 | `run_chain.sh --execute` 26 步全 rc=0 |
+| 四數 | L1 **23/23** · L2 **73 keys** + 8/8 · L3 **71/71** · audit **59/59** |
+| 漂移 | 文檔 0／腳本 0／斷鏈 0／缺檔 0（`22` 白名單 +`26.0927`）|
+| 五件套 | 全部同步：狀態 🟢；`final_result` L1 23/23；`README` 未推導→已完成 |
+| 幽靈 handoff | **0**（SESSION_START 全 block 有 register 對照）|
+| register 待承接 | **0** |

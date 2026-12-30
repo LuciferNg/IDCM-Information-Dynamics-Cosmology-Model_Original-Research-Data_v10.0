@@ -1,11 +1,11 @@
 # O1 — 邊長 26.09° 精確結構公式
 
-**狀態**: 🟡 部分閉合（3-fold 式閉合 ✅；2-fold / 5-fold 屬已作廢 orbit，待 RID 重算 ⚪️）
+**狀態**: 🟢 已閉合（三軸三式 RID 重算全成立：3-fold/2-fold = 短邊、5-fold = 長邊）
 
 **主題**: 60 節點 A₅ 軌道（RID）最近鄰角距離 26.09° 嘅**零參數**結構公式。冷斑位置碼 → δ3 → 球面三角 120° 旋轉距離閉合。
 
-**水位**: scripts = 24 NN（01–10、12–25）｜ docs = 11 ｜ data = 17 檔（含 `l1/` 46 個雙跑輸出）
-**分層驗證**: L1 23/23 雙跑 identical（NN 24 支 − 審計器自身）｜ L2 73 keys + 8/8 identities ｜ L3 71/71 claims（11 份）｜ AUDIT 59/59（唯一未過 A12a 待 commit）見 `data/audit_results.json`
+**水位**: scripts = 23 NN + 19 審計器（01–10、12–25）｜ docs = 11 ｜ data = 17 檔（含 `l1/` 46 個雙跑輸出）
+**分層驗證**: L1 23/23 雙跑 identical（NN 23 支全入跑集）｜ L2 73 keys + 8/8 identities ｜ L3 71/71 claims（11 份）｜ AUDIT 59/59（A1–A14b 全 PASS）｜ 漂移 0／斷鏈 0（`22` 自檢 5/5）見 `data/audit_results.json`
 
 ## 核心結果
 
@@ -43,7 +43,7 @@ a5_nodes.txt = RID（rhombicosidodecahedron）：60v / 120e / 62f / degree 4
 
 ```bash
 cd open_problems_fresh/o1_edge_length
-bash scripts/run_chain.sh --execute        # 21 支 NN 腳本全鏈
+bash scripts/run_chain.sh --execute        # 23 支 NN 腳本全鏈
 /usr/bin/python3 scripts/l2_independent_verify.py   # 獨立重算（mpmath dps=50）
 /usr/bin/python3 scripts/l3_doc_crosscheck.py       # 文檔對賬
 /usr/bin/python3 scripts/19_audit_verify.py         # 四層審計
@@ -53,8 +53,7 @@ bash scripts/run_chain.sh --execute        # 21 支 NN 腳本全鏈
 
 ## 未推導（⚪️）
 
-- 3-5 軸角（RID 軸集下）
-- 群角距離譜完整分類（RID 87 個相異值，chiral 偏轉致分裂）
+- （無）— 3-5 軸角 = **37.377322356°**；群角距離譜 = **37 值**（階2 15/15·階3 20/10·階5 24/12）已完成（`scripts/25`）
 
 ## 否證（🔴 不得重推）
 

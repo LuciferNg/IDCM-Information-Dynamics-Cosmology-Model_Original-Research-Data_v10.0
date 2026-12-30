@@ -306,3 +306,18 @@ O2 本輪同時完成首次 audit 建鏈。**明示「無需 O1 進一步行動�
 | L294 引 O3 | 「a5_nodes_true 不是任何 A₅ orbit」 | O4 11-06 note 已撤回該句；O2 scripts/36（tol 1e-2）⟹ **|G|=60、傳遞 60/60**，係精確 A₅ orbit（只係非選圖）|
 
 **handoff 核查（register 實測）**：`O1` incoming 5 / 待承接 **0**；`O1/edge-length` incoming 12 / 待承接 **0**。出向 12 條（11-04 舊判據）已由 P4 更正覆蓋；MR7 → P4 已封存。
+
+---
+
+## ✅ audit-verify 全綠 + 五件套同步 (2026-12-31) — append-only
+
+| 項 | 終態 |
+|:--|:--|
+| 全鏈重跑 | `run_chain.sh --execute` 26 步全 rc=0（23 NN + l2 + l3 + 22）|
+| 四數 | L1 **23/23** byte-identical · L2 **73 keys** + 8/8 · L3 **71/71** · audit **59/59** |
+| 漂移／斷鏈 | 文檔未匹配 **0** ｜ 腳本未匹配 **0** ｜ 斷鏈 **0** ｜ 缺檔 **0**（`22` 自檢 5/5；白名單補 `26.0927` = l3 MARKERS 負面例子字面）|
+| 同步修正 | `final_result` L1 22/22 → **23/23**；`README` 狀態 🟡→**🟢**、水位 23 NN + 19 審計器、未推導 → **已完成**；`problem_start` 🟡→**🟢** |
+| 幽靈 handoff | **0** — SESSION_START 全部 block 皆有 register 對應（入向 5 + 12 全已回執）|
+| register | 待承接 **0**（O1 3 條、O1/edge-length 9 條已回應）|
+
+**判詞不變**：🟢 已閉合；三軸三式全成立（3-fold 26.091332455° · 2-fold 26.091320605° · 5-fold 26.166387426°）。

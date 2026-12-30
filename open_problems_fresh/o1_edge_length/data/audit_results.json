@@ -1,7 +1,7 @@
 {
  "mode": "normal",
- "pass": 59,
- "fail": 0,
+ "pass": 58,
+ "fail": 1,
  "warn": 0,
  "rows": [
   [
@@ -137,7 +137,7 @@
   [
    "PASS",
    "A2 22_chain_drift_audit ×2 byte-identical",
-   "2228B"
+   "2153B"
   ],
   [
    "PASS",
@@ -265,9 +265,9 @@
    "state=closed"
   ],
   [
-   "PASS",
+   "FAIL",
    "A12a 工作區 vs HEAD 零差異（排除審計自身產物）",
-   "乾淨"
+   "M open_problems_fresh/o1_edge_length/01_problem_record.md\n M open_problems_fresh/o1_edge_length/06_open_problems.md\n M o"
   ],
   [
    "PASS",

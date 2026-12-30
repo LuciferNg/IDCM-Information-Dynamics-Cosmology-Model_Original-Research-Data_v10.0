@@ -27,7 +27,7 @@ O1/edge-length 全鏈審計
 [PASS] A2 18_true_orbit_closure ×2 byte-identical  865B
 [PASS] A2 20_residual_mr4_mr5 ×2 byte-identical  3681B
 [PASS] A2 21_residual_r1_attack ×2 byte-identical  1366B
-[PASS] A2 22_chain_drift_audit ×2 byte-identical  2228B
+[PASS] A2 22_chain_drift_audit ×2 byte-identical  2153B
 [PASS] A2 23_rid_correction_verify ×2 byte-identical  1944B
 [PASS] A2 24_rid_three_axes ×2 byte-identical  668B
 [PASS] A2 25_rid_residual_attack ×2 byte-identical  3149B
@@ -53,7 +53,9 @@ O1/edge-length 全鏈審計
 [PASS] A10 產物時序（log ≥ producer）  23 支全通過
 [PASS] A11 三份狀態皆可讀  {'01_problem_record.md': 'closed(block)', 'final_result.md': '🟢(line)', 'SESSION_START.md': '🟢(line)'}
 [PASS] A11b 01 機器塊 state = closed  state=closed
-[PASS] A12a 工作區 vs HEAD 零差異（排除審計自身產物）  乾淨
+[FAIL] A12a 工作區 vs HEAD 零差異（排除審計自身產物）  M open_problems_fresh/o1_edge_length/01_problem_record.md
+ M open_problems_fresh/o1_edge_length/06_open_problems.md
+ M o
 [PASS] A12b 追蹤檔全在磁碟（無缺失）  115 檔全在
 [PASS] A12c final_result 關鍵歷史內容無丟失  10/10 全在
 [PASS] A12d 內容回退 ≤ 已知白名單且歷史內容完整  12 個相異版本，無重現
@@ -62,6 +64,6 @@ O1/edge-length 全鏈審計
 [PASS] A14b final_result 有 🔴 否證段（若有被判死路線）  ✅ 有
 
 ==============================================================================
-AUDIT: PASS=59  FAIL=0  WARN=0
+AUDIT: PASS=58  FAIL=1  WARN=0
 ==============================================================================
 JSON → /home/wsl/Projects/IDCM-Original/IDCM-v10.0--It-From-Beat/open_problems_fresh/o1_edge_length/data/audit_results.json
