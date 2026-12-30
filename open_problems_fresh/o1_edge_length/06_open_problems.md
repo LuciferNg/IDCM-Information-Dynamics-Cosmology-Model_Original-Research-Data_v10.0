@@ -1,18 +1,5 @@
 # 06 — 新O1 開放問題整理（2026-11-04）
 
-<!-- registry
-pid:     O1/edge-length
-title:   新O1: 邊長 26.09° — A₅ 群論精確閉合
-state:   closed
-verdict: closed
-flags:   posthoc
-owner:   O1
-created: 2026-10-22
-updated: 2026-11-04
-prereq:  O1
-source:  scripts 13-18 開放問題審計
--->
-
 ## 摘要（先講結論）
 
 整理全部開放問題後，**原結論（θ = 26.091357°，偏差 0.000011°）數學上正確，但其對象有 4 個實質錯誤**（本輪 audit 揭發）。核心公式成立，**「邊長」身份與 5-fold 軸定義不成立**。

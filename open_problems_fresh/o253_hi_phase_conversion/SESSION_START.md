@@ -1,18 +1,5 @@
 # O253 SESSION_START — HI→H₂ 相變瓶頸與宇宙恆星形成率衰減
 
-<!-- registry
-pid:     O253
-title:   HI→H2 相變瓶頸與宇宙恆星形成率衰減 — 轉換效率算子身份及宇宙時間演化
-state:   partial
-verdict: partial
-flags:   -
-owner:   O253
-created: 2026-10-22
-updated: 2026-10-22
-prereq:  O121, O173, O210, O76, O168
-source:  調律者 2026-10-22 指令；觀測源 arXiv:2607.05326
--->
-
 > **Session**: 2026-10-22（新建立 · Round 1 + 2 + 3 已跑）
 > **狀態**: 🟡 **Round 3 完成：R5 FAIL、R6 結構不覆蓋已記錄；維持 partial（待外部觸發器）**
 > **來源**: 調律者指令「現有IDCM框架是否能解釋 / IDCM v10開新O, 編號O253」

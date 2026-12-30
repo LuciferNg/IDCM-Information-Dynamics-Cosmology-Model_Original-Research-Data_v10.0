@@ -1,18 +1,5 @@
 # O248 SESSION_START — 相位橋: W-field 相位模 → 觀測質量污染 (相位同步污染框架形式化, 承接 O247 Q3)
 
-<!-- registry
-pid:     O248
-title:   相位橋: W-field 相位模 → 觀測質量污染 (相位同步污染框架形式化, 承接 O247 Q3)
-state:   closed
-verdict: negative
-flags:   -
-owner:   O248
-created: 2026-10-12
-updated: 2026-10-13
-prereq:  O247 Q3 (docs/01) + O239 R36 + O73 + O204
-source:  調律者2026-10-12: O247 Q3 移交開新O, 推導用新session
--->
-
 > **Session**: 2026-10-12（新建立）
 > **狀態**: 🟢 **已閉合 (2026-10-13, verdict=negative — P1 明確 no-go：相位模質量無關, v10 無載體)**
 > **來源**: 調律者 2026-10-12「開新o 接相位橋，推導用新session」——O247 Q3 移交

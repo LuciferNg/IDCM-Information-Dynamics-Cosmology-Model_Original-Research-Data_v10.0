@@ -1,18 +1,5 @@
 # O257 — 1/76 log10 修正機制: 點解 M_comp = M_pl·10^{-(1/γ₆−1/76)} 喺 log10 尺度出現 −1/76 加法修正
 
-<!-- registry
-pid:     O257
-title:   1/76 log10 修正機制: 點解 M_comp = M_pl·10^{-(1/γ₆−1/76)} 喺 log10 尺度出現 −1/76 加法修正
-state:   partial
-verdict: negative
-flags:   -
-owner:   O257
-created: 2026-10-21
-updated: 2026-10-21
-prereq:  P6, O66, O212, O179, O121
-source:  P6 docs/10_closeout_20261020.md 剩餘項 #2
--->
-
 > **狀態**: 🔴 **negative — 核心問題假問題（R1-R5 完成, 2026-10-21）**
 > **建立**: 2026-10-21
 > **R5 產物**: docs/05_round5_root78_verdict.md、scripts/13-14；R1-R4: docs/01-04、scripts/01-12

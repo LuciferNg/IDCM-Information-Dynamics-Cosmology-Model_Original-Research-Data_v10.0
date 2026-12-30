@@ -1,18 +1,5 @@
 # O246 SESSION_START — tan 家族開譜掃描：sin/cos → tan²(nπ/88) 全開放問題探針
 
-<!-- registry
-pid:     O246
-title:   tan 家族開譜掃描：sin/cos → tan²(nπ/88) 全開放問題探針
-state:   registered
-verdict: -
-flags:   -
-owner:   O246
-created: 2026-10-10
-updated: 2026-10-10
-prereq:  -
-source:  調律者 2026-10-10: 開新O掃全部開放問題; tan 分析示範
--->
-
 > **Session**: 2026-10-10（新建立）
 > **狀態**: 📄 **已註冊 — 未開始（開完不推）**
 > **來源**: 調律者 telegram 2026-10-10: 「開新o, 把所有開放問題掃一遍就知道了，剛才就當作示範，記錄在新o中，叫新o再驗證後交接到歸屬o, 同樣開完不推」

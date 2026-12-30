@@ -1,18 +1,5 @@
 # O269 SESSION_START — 振幅級聯動力學 — (k+1)/(Bk−1)² 之作用量/算子來源
 
-<!-- registry
-pid:     O269
-title:   振幅級聯動力學 — (k+1)/(Bk−1)² 之作用量/算子來源
-state:   registered
-verdict: -
-flags:   -
-owner:   P19
-created: 2026-12-30
-updated: 2026-12-30
-prereq:  O83, O80, O36, O10, O9
-source:  O83 A1-core 殘留 (2026-12-30): 詞彙內唯一命中但無動力學來源; 動力學層 L4 無主 ⟹ 新開
--->
-
 > **Session**: 2026-12-30（新建立）
 > **狀態**: 📄 **已註冊 — 未開始（只開不做）**
 > **來源**: O83 A1-core 殘留三缺口（O83 docs/11、docs/13）

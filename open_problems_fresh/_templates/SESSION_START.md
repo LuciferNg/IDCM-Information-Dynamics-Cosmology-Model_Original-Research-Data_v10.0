@@ -1,18 +1,5 @@
 # O{NNN} SESSION_START — {問題名}
 
-<!-- registry
-pid:     O{NNN}
-title:   {問題名，一行，≤120 字}
-state:   registered
-verdict: -
-flags:   -
-owner:   O{NNN}
-created: {YYYY-MM-DD}
-updated: {YYYY-MM-DD}
-prereq:  -
-source:  {由邊度註冊}
--->
-
 > **Session**: {YYYY-MM-DD}（{新建立 | 接手上一個 session}）
 > **狀態**: 📄 **已註冊 — 未開始**
 > **來源**: {移交自邊個 O 或邊條開放問題 #}

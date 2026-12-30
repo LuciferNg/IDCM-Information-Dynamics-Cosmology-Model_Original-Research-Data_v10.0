@@ -1,18 +1,5 @@
 # O107 — 6 extra U(1) 物理意義
 
-<!-- registry
-pid:     O107
-title:   6 extra U(1) 物理意義
-state:   closed
-verdict: falsified
-flags:   -
-owner:   O107
-created: 2026-09-08
-updated: 2026-12-05
-prereq:  O85, O90, O96
-source:  O96 剩餘開放問題 #3
--->
-
 > **狀態**: ⬛ **falsified（2026-12-05）** — 「6 extra U(1)」建於已死 tensor 鏈；正解 **7 = L₄**
 > **詳細推導鏈**: `docs/01_problem_record.md`（歷史）＋ `docs/11_o85_handoff_supersession.md`（判詞）
 > **機核**: `scripts/11_rank_theorem_verify.py` **32/32 PASS**

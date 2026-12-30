@@ -19,6 +19,19 @@
 「四件套」＝ 1,2,4,5（v10 舊制）；2026-12 起加 `problem_start.md` → **五件套**。
 五檔外仲有 `docs/NN_*.md` ↔ `scripts/NN_*.py`（一對一）、`data/`、`logs/`。
 
+### 1.1 五件套各自之存在目的（定義，2026-12-31）
+
+| 檔 | 存在目的（一句） | 佢回答咩問題 | 冇佢會點 |
+|:--|:--|:--|:--|
+| `README.md` | 目錄門牌 | 「呢個記錄係咩、現在咩狀態、要讀邊份、依賴邊個？」 | 外人／新 session 冇入口 |
+| `01_problem_record.md` | 問題與判準之時序索引（append-only） | 「原本問咩？缺口出自邊？每輪點判？」 | 判詞冇出處、可被回溯改寫 |
+| `problem_start.md` | 開題卡（問題入口） | 「3 分鐘上手：問題／邊界／入口／快照」 | 每次都要重讀全史 |
+| `SESSION_START.md` | 起手式（操作層） | 「下一步做咩？硬界線／入站出站／誰開過工？」 | 接手者越界或重做 |
+| `final_result.md` | 當前結果態唯一摘要（零歷史） | 「今日答案係咩（唔帶歷史）」 | 判詞散落 docs |
+
+**權威分配**：生命週期狀態 → `register.jsonl`；結果態 → `final_result.md`；時序／判準 → `01_problem_record.md`；
+操作入口 → `SESSION_START.md`；導引 → `README.md`；`problem_start.md` = 入口卡（投影，非新真相）。
+
 ---
 
 ## 2 通用鐵律
@@ -124,16 +137,13 @@ pid `M{n}`｜state `<state>`｜verdict `<verdict>`｜<日期>
 
 ---
 
-## 4 機器塊 `<!-- registry -->`（可選）
+## 4 registry 機器塊（已廢除，2026-12-31）
 
-`problem_register/register.py check` 只認此塊做 `state` 對帳（**`BLOCK-DRIFT`** 硬漂移的前提），
-`register.py blocks` 查覆蓋率同欄位齊全。
+調律者 2026-12-31 裁示：**全庫刪除所有 `<!-- registry -->` 機器塊**（v10＋v11，225 檔／226 塊）。
+本規格唔再要求、亦**唔准再加**此塊。state 權威 = `register.jsonl`；檔內狀態 = `## 狀態` 行／判詞表。
 
-- **建議放 `SESSION_START.md` 一個**（v11 M65／M66 做法）；`01_problem_record.md` 唔另放（一個檔一個真相）。
-- 必填欄：`pid` `title` `state` `verdict` `flags` `owner` `created` `updated` `prereq` `source`。
-- 寫咗就要同 `register.jsonl` 完全一致：`state`／`verdict` 一改（close／partial／reopen）**同輪**改 block，
-  否則 `BLOCK-DRIFT`。
-- 唔寫唔算錯（`NO-BLOCK` 係資訊級）。
+- 舊 `register.py check` 之 `BLOCK-DRIFT`／`NO-BLOCK` 隨之退役（`NO-BLOCK` 係資訊級、唔算漂移）。
+- 舊 `_templates/` 之 `<!-- registry -->` 範本已一併移除。
 
 ---
 
@@ -154,9 +164,8 @@ pid `M{n}`｜state `<state>`｜verdict `<verdict>`｜<日期>
 /usr/bin/python3 ~/.hermes/skills/idcm/idcm-readme-standards/scripts/check_readme_spec.py \
     ~/Projects/IDCM-Original/IDCM-v11.0--Reality-Architecture --all-series
 
-# register 對帳（BLOCK-DRIFT / NO-BLOCK）
+# register 對帳（BLOCK-DRIFT 已退役；只睇 HARD DRIFT）
 /usr/bin/python3 ~/Projects/IDCM-Original/problem_register/register.py check
-/usr/bin/python3 ~/Projects/IDCM-Original/problem_register/register.py blocks
 ```
 
 ---

@@ -1,18 +1,5 @@
 # O236 — 質量來源推導路線（O235 續推：R1–R7）
 
-<!-- registry
-pid:     O236
-title:   質量來源推導路線 (O235 續推)
-state:   partial
-verdict: partial
-flags:   -
-owner:   O236
-created: 2026-10-07
-updated: 2026-10-07
-prereq:  O235（T1–T5 閉合資產）
-source:  O235 T5 續推（2026-10-07 調律者: 開O236, 把路線放進去, 下一session處理）
--->
-
 > **狀態**: 🟡 **部分閉合 (2026-10-07 closeout, verdict=partial)：R1–R6 全部執行（6 script 89 checks PASS）；R5/R6 負閉合；R7 等數據（O234 觸發已註冊）。**
 > **建立**: 2026-10-07（重開；同日早前 retract 已撤銷）
 > **前置**: O235（tick 宇稱＋質量來源整合，partial 閉合）

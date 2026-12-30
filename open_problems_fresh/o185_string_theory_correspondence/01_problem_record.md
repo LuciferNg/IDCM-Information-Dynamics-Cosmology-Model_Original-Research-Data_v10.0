@@ -1,18 +1,5 @@
 # O185 — IDCM ↔ 弦論家族結構對應
 
-<!-- registry
-pid:     O185
-title:   IDCM ↔ 弦論家族結構對應（全弦論/M理論/AdS-CFT）
-state:   closed
-verdict: closed
-flags:   S1-done S2-done S3-done IF2-done IF3-done IF4-done IF5-done IF6-done IF7-done
-owner:   O185
-created: 2026-10-04
-updated: 2026-10-10
-prereq:  O147, O151, O222, O121, O134, O137
-source:  調律者批准 O185 三軸方案（墓碑重用）
--->
-
 > **狀態**: 🟢 **CLOSED（2026-10-10 closeout）** — 三軸 + 對接層 R1-R6 + IF2-IF7（119/119 PASS, 0 FAIL）；docs/01-10 + scripts/01-10 + logs/01-10
 > **主體判決**: 對接層完成；S3「IDCM 投影 = bulk reconstruction」判定 = 部分（docs/01）；剩餘 = G3 數值層（外部依賴，需弦論側 α'）+ S3 形式化深化（移交建議已記 docs/01 §6，唔開新 O）
 > **建立**: 2026-10-04 ｜ **完成**: 2026-10-10

@@ -1,18 +1,5 @@
 # O240 — 真空能閉合攻堅: V_Λ 鏈審計 + 5 殘餘 (Δ/19/γ-VEV/V_Λ-SSB) + 標籤審計
 
-<!-- registry
-pid:     O240
-title:   真空能閉合攻堅: V_Lambda 鏈審計 + 5 殘餘 (Delta/19/gamma-VEV/V_Lambda-SSB) + 標籤審計
-state:   closed
-verdict: closed
-flags:   -
-owner:   O240
-created: 2026-10-07
-updated: 2026-10-08
-prereq:  O39, O41, O62, O84, O86, O148, O212
-source:  2026-10-07 調律者提問:「IDCM 是否足以解釋真空能」; 能力評估主線 O39/O41/O84/O86/O148
--->
-
 > **狀態**: 📄 **已註冊 — 未開始**
 > **建立**: 2026-10-07
 > **前置**: O39, O41, O62, O84, O86, O148, O212

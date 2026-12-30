@@ -1,18 +1,5 @@
 # O254 SESSION_START — 晶體拓撲同步 — 兩塊分離晶體之間嘅拓撲非局域同步(共享陳數)可行性
 
-<!-- registry
-pid:     O254
-title:   晶體拓撲同步 — 兩塊分離晶體之間嘅拓撲非局域同步(共享陳數)可行性
-state:   registered
-verdict: -
-flags:   -
-owner:   O254
-created: 2026-10-20
-updated: 2026-10-20
-prereq:  P14
-source:  P14 後段 55-64 + docs/29/30 (2026-10-20 逐文檔審閱註冊)
--->
-
 > **Session**: 2026-10-20（新建立——由 P14 註冊）
 > **狀態**: 📄 **已註冊 — 未開始**
 > **來源**: P14（global_routing_table）docs/29 + docs/30 + docs/32

@@ -1,18 +1,5 @@
 # 新O1: 邊長 26.09° — 精確結構公式
 
-<!-- registry
-pid:     O1/edge-length
-title:   新O1: 邊長 26.09° — A₅ 群論精確閉合
-state:   closed
-verdict: closed
-flags:   -
-owner:   O1
-created: 2026-10-22
-updated: 2026-10-22
-prereq:  O1
-source:  o1_edge_length scripts 01-10 (2026-08-16)
--->
-
 ## 問題陳述
 
 60 節點 A₅ 軌道 (Rhombicosidodecahedron) 嘅邊長 = 26.09°（冷斑最近鄰距離, 4 個, 座標系無關）。呢個係真正嘅結構量，需要精確公式。

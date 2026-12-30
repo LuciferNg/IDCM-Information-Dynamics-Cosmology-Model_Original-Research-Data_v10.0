@@ -1,18 +1,5 @@
 # O268 SESSION_START — L-QFT 散射：細化流極限下之散射振幅與 S 矩陣
 
-<!-- registry
-pid:     O268
-title:   L-QFT 散射：細化流極限下之散射振幅與 S 矩陣（continuum-limit scattering）
-state:   registered
-verdict: -
-flags:   opened-only (no derivation); prereq O221 L/L-WP; discrete precedent O244/O125/O231-Q1
-owner:   O268
-created: 2026-12-28
-updated: 2026-12-28
-prereq:  O221, O244, O125, O231, O140
-source:  調律者指令 2026-12-28（O221 殘留「L-QFT 散射」獨立成 O；只開不做）
--->
-
 > **Session**: 2026-12-28（新建立 — 調律者明示：O221 殘留 L-QFT 散射獨立成 O）
 > **狀態**: 📄 **registered（只開不做）** — 推導未開始
 > **來源**: 調律者 2026-12-28「L-QFT 開新O, 其餘繼續在O221內」

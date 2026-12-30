@@ -1,19 +1,5 @@
 # O226 — 回滾與退相干之時間結構（Rollback & Decoherence Time Structure）
 
-<!-- registry
-pid:     O226
-title:   回滾與退相干之時間結構（Rollback & Decoherence Time Structure）
-state:   partial
-verdict: partial
-flags:   closeout-2026-10-02; residual-4 (k=2 數據選定 / 單一錨 / T8 範圍外 / T9 負結果) see docs/19
-owner:   O226
-created: 2026-09-30
-updated: 2026-10-02
-prereq:  O222
-dir:     open_problems_fresh/o226_rollback_decoherence_time/
-source:  O222 完整性 closeout 分流（調律者指令 2026-09-30：「開新o，把剩下開題分開幾個o解決，保留o222開放作為最終裁決及整合」）
--->
-
 # O226 — 回滾與退相干之時間結構（Rollback & Decoherence Time Structure）
 
 > **狀態**: 🟡 **R1–R5 已判決 ＋ closeout 審計完成（partial，2026-10-02）** — 目標：依 O222 憲章 `docs/45` 之時間結構側（回滾 = 深度 1 vs tick／預算守恆／「退相干 = 帳本陳舊」之精確表述）；**殘餘 4 項見 `docs/19`**

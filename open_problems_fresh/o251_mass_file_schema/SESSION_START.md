@@ -1,18 +1,5 @@
 # O251 SESSION_START — 質量檔案 schema：譜點/標度/算子/拓撲/標籤五層格式規範 (讀數 reframe, 承接 O237 pipeline + O248 讀數裁決)
 
-<!-- registry
-pid:     O251
-title:   質量檔案 schema：譜點/標度/算子/拓撲/標籤五層格式規範 (讀數 reframe, 承接 O237 pipeline + O248 讀數裁決)
-state:   retracted
-verdict: -
-flags:   migrated-to-v11-m1
-owner:   O251
-created: 2026-10-14
-updated: 2026-10-14
-prereq:  O237 (mass pipeline) + O248 (讀數裁決) + O239 + O140 + O212 + O216 + O144
-source:  調律者2026-10-13: 開新O 承接質量檔案schema五層格式 (只開不推, 推導留新session)
--->
-
 > **Session**: 2026-10-14（新建立）
 > **狀態**: ❌ **已遷移 → v11 Reality-Architecture main_problems/m1（2026-10-14, retracted；推導喺 v11 新 session）**
 > **來源**: 調律者 2026-10-13「開新o, 但不直接推」——承接「質量 = 讀數/dof=1 ⟹ 推質量檔案嘅函數結構同變量」reframe（blender 類比）

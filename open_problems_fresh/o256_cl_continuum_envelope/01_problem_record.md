@@ -1,18 +1,5 @@
 # O256 — C_ℓ 連續譜包絡 (lensed Silk 複合形式) — 由 K_Chain/K_Tree 推出, 閉合 O202 R6
 
-<!-- registry
-pid:     O256
-title:   C_ℓ 連續譜包絡 (lensed Silk 複合形式) — 由 K_Chain/K_Tree 推出, 閉合 O202 R6
-state:   partial
-verdict: partial
-flags:   -
-owner:   O256
-created: 2026-10-21
-updated: 2026-12-30
-prereq:  O202; O180; O48; O214
-source:  P3/high-l-tail-transfer 第二輪攻堅流向 + O202 R6 delivery C; 2026-10-21 開題只註冊禁推
--->
-
 > **狀態**: 🟡 **partial — R1 攻堅 + 微帶檢驗 + 審計完成（2026-10-21）；2026-12-30 handoff 處理：S6/S7 降 🔴（P3 R17 形式層否證）、Q1 收窄（P17 傳輸核已封；O83 A6 度量層封，剩譜密度/連續化）；維持 partial**
 > **建立**: 2026-10-21
 > **前置**: O202; O180; O48; O214

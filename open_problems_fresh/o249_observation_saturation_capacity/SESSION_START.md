@@ -1,18 +1,5 @@
 # O249 SESSION_START — 觀測飽和容量 (Observation Saturation Capacity)
 
-<!-- registry
-pid:     O249
-title:   觀測飽和容量 (Observation Saturation Capacity)
-state:   registered
-verdict: -
-flags:   -
-owner:   O249
-created: 2026-10-13
-updated: 2026-10-13
-prereq:  O151, O147, O206
-source:  O247 session: 調律者提出微觀投影通道總容量 + 多望遠鏡同拍抖動 → 已查文獻 (VLBI common-clock / HBT / frame theory / array limits) → 開 O249 集中研究宏觀與微觀觀測嘅飽和容量
--->
-
 > **Session**: 2026-10-13（新建立）
 > **狀態**: 📄 **已註冊 — 未開始**
 > **來源**: O247 session — 調律者「開O249研究，把所有論文和報告文件轉移到O249中，研究宏觀和微觀觀測的飽和容量」

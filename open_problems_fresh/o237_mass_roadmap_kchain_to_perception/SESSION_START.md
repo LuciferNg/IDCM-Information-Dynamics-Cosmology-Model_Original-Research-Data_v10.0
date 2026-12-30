@@ -1,18 +1,5 @@
 # O237 SESSION_START — 質量路線圖：由 K-Chain 駐波到質量測量/感知
 
-<!-- registry
-pid:     O237
-title:   質量路線圖:由K-Chain駐波到質量測量/感知(全鏈步驟+未知數盤點)
-state:   partial
-verdict: partial
-flags:   -
-owner:   O237
-created: 2026-10-07
-updated: 2026-10-24
-prereq:  O210(O36,O235,O137,O234,O236,R1-R6,O147,O212,O49/O57/O66,O213,O121,O206,O124/O85,O65)
-source:  2026-10-07 調律者:「要先有路線圖，用整個由K-Chain駐波生成到測量/感知到質量的每一個步驟還有什麼是未知數為目的來開新o」
--->
-
 > **Session**: 2026-10-07（新建立）
 > **狀態**: 🟡 **部分閉合 — 七輪推完（範圍內 done）；餘下跨 O handoff（U1→O170／U5→O206／U7→O147／U2→O234）**
 > **來源**: 調律者明示「先有路線圖」→ 開 O237 為路線圖 charter

@@ -1,14 +1,5 @@
 # M{n} — problem_start（開題卡）
 
-<!-- registry（可選；寫就要同 register.jsonl 一致）
-pid:     M{n}
-state:   <open>
-verdict: <partial>
-owner:   M{n}
-created: <YYYY-MM-DD>
-title:   <一句問題>
--->
-
 > 本檔＝五件套之開題卡。**正文**在 `01_problem_record.md`（§一–§十）；本卡只載開題陳述／邊界／入口／快照。
 > 數字與判詞以 `01_problem_record.md` 及各 `docs/NN` 為準（本卡不含推導）。
 

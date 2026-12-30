@@ -1,18 +1,5 @@
 # O250 — 重整化次數與 K-Tree 關聯性：IDCM-native running 階數對應探針
 
-<!-- registry
-pid:     O250
-title:   重整化次數與 K-Tree 關聯性：IDCM-native running 階數對應探針
-state:   partial
-verdict: partial
-flags:   -
-owner:   O250
-created: 2026-10-14
-updated: 2026-10-23
-prereq:  O139, O231/Q4, O124, O84, O156
-source:  調律者 2026-10-11: 開新O研究重整化次數和K-Tree的關聯性; 先查上游是否No-Go; 只註冊不推導
--->
-
 > **狀態**: 📄 **已註冊 — 未開始（只註冊、禁推導）**
 > **建立**: 2026-10-14
 > **前置**: O139（running = 繞數, 已閉合）、O231/Q4（結構耦合 vs RGE running, 已閉合）、O124（β 結構式）、O84（renorm scheme）、O156（RGE 第一性原理, β_top 已死）

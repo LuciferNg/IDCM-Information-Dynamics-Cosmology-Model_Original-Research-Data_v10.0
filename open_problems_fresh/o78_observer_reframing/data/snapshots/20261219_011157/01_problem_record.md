@@ -1,17 +1,5 @@
 # O78 — 觀察者 re-framing（44 因果視界 / 88 波相位對偶）
 
-<!-- registry
-pid:     O78
-title:   觀察者 re-framing（44 因果視界 / 88 波相位對偶）
-state:   closed
-verdict: closed
-flags:   -
-owner:   O78
-created: 2026-08-25
-updated: 2026-12-17
-prereq:  O34, O39, O41, O62, O72
-source:  O72 docs/19_unfinished_inventory.md A3 ／ docs/12 H8
--->
 > **日期**: 2026-08-25（權威重寫 2026-12-17，append-only 時序見 §四）
 > **狀態**: 🟢 **已閉合** — H8 re-framing 完成；命名已恢復原意（44=因果視界，88=波相位對偶）
 > **來源**: O72 H8 移交（`o72_kchain_ktree_reality/docs/12_H_series_framework.md` H8；`docs/19` A3）

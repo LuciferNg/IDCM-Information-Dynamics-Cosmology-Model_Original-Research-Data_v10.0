@@ -1,18 +1,5 @@
 # O244 SESSION_START — O244 — FSR-QFT 費曼圖求值與通用張量 (承接 O137 R23 尾巴)
 
-<!-- registry
-pid:     O244
-title:   O244 — FSR-QFT 費曼圖求值與通用張量 (承接 O137 R23 尾巴)
-state:   closed
-verdict: closed
-flags:   -
-owner:   O244
-created: 2026-10-09
-updated: 2026-10-10
-prereq:  -
-source:  -
--->
-
 > **Session**: 2026-10-09（承接 O137 R23）
 > **狀態**: 📄 **已註冊 — 未開始**
 > **來源**: O137 — FSR-QFT 對接尾巴（調律者指示「直接開新O244交接」）

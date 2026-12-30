@@ -1,18 +1,5 @@
 # O235 01_problem_record — C_f 鋸齒 Z₂ 嘅 tick-宇稱/時間處理假説 (88-chain checkerboard/staggered 對偶)
 
-<!-- registry
-pid:     O235
-title:   C_f 鋸齒 Z₂ 嘅 tick-宇稱/時間處理假説 (88-chain checkerboard/staggered 對偶)
-state:   partial
-verdict: partial
-flags:   -
-owner:   O235
-created: 2026-10-07
-updated: 2026-10-07
-prereq:  O233（鋸齒閉合）
-source:  O233 鋸齒閉合 (輕子/夸克分離) + 2026-10-07 調律者: ODD/EVEN 自然需要時間處理 → T1 就地診斷 (O234 scripts/06)
--->
-
 > **狀態**: 🟡 **部分閉合 (2026-10-07 closeout, verdict=partial)**：tick 算子譜半徑=2=μ² EXACT + tick=T_ring/88=λ_sync/c EXACT + tick 相位 ℤ₄ 機制層閉合（deficit 類選取⟹輕子 ≡1 第二條獨立機制鏈, B−L 零輸入）；T4 嚴格式判死（C_f ∉ 兩步不動點, R=0.68）⟹ 值層時性假説死, pattern 層存活 = O233 鋸齒 tick 重讀; **統計層維持 O233 1/56/0.1204 不變**
 > **建立**: 2026-10-07
 > **前置**: O233（鋸齒 Z₂ = 輕子/夸克分離，已閉合 partial）

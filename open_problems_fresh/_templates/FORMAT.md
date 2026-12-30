@@ -21,46 +21,14 @@
 
 ---
 
-## 二、機器塊（唯一可解析來源）
+## 二、機器塊（已廢除，2026-12-31）
 
-每個 `01_problem_record.md` 同 `SESSION_START.md` 開頭（第一行標題之後）必須有一個 HTML comment：
+調律者 2026-12-31 裁示：**全庫刪除所有 `<!-- registry -->` 機器塊**（v10＋v11，225 檔／226 塊）。
+本節舊規格（必填欄位、欄位定義、鐵律 4 條）已失效；`_templates/` 之機器塊範本已一併移除。
 
-```markdown
-<!-- registry
-pid:     O213
-title:   動力學層：世界演化方程
-state:   partial
-verdict: -
-flags:   -
-owner:   O213
-created: 2026-09-19
-updated: 2026-09-27
-prereq:  O115, O208, O210
-source:  O115 docs/02 §二 L7
--->
-```
-
-### 欄位定義
-
-| 欄 | 必填 | 允許值 | 說明 |
-|:---|:----:|:-------|:-----|
-| `pid` | ✅ | `O<n>` 或 `<theme>/<item>` | 問題鍵；theme 例 `bbn/he3` |
-| `title` | ✅ | ≤120 字，一行 | 問題名（**索引柄**，唔係內容） |
-| `state` | ✅ | `registered` `open` `partial` `closed` `merged` `retracted` `tombstone` | 生命週期狀態 |
-| `verdict` | ✅ | `-` `closed` `negative` `partial` `falsified` | `-` = 未有結論 |
-| `flags` | ✅ | `-` 或逗號集（`posthoc`） | 標記，**永不覆蓋 verdict** |
-| `owner` | ✅ | `O<n>` 或 theme 名 | 當前擁有者 |
-| `created` | ✅ | `YYYY-MM-DD` | 註冊日 |
-| `updated` | ✅ | `YYYY-MM-DD` | 最後更新日 |
-| `prereq` | ✅ | `-` 或逗號分隔 pid | 前置；**冇就寫 `-`，唔准留空** |
-| `source` | ✅ | 文字 ≤200 字 | 由邊度註冊（哪個 O 的哪份 doc） |
-
-### 鐵律
-
-1. **只加不改** — 機器塊係新增；舊 prose 一律保留喺下面，**唔准改寫**（歷史完整性）。
-2. **缺席 ≠ 錯誤** — 未有機器塊 = 未遷移；`register.py check` 報 `NO-BLOCK`（資訊級）。
-3. **一致性** — 機器塊同人讀 header 唔一致 → `check` 報 `BLOCK-DRIFT`（硬漂移）。
-4. **README emoji 仍係狀態權威** — 機器塊同 README 唔一致 → `check` 報 `STATUS-DRIFT`。
+- state 權威 = `register.jsonl`（`problem_register/`）；檔內狀態 = `## 狀態` 行／`final_result.md` 判詞表。
+- `register.py check` 之 `BLOCK-DRIFT`／`NO-BLOCK` 隨之退役（`NO-BLOCK` 係資訊級）。
+- 新五件套格式規格（v11 最新標準）→ `IDCM-v10.0--It-From-Beat/templates/FORMAT.md`。
 
 ---
 

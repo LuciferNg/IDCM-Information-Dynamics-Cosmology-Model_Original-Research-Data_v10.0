@@ -1,18 +1,5 @@
 # O249 — 觀測飽和容量 (Observation Saturation Capacity)
 
-<!-- registry
-pid:     O249
-title:   觀測飽和容量 (Observation Saturation Capacity)
-state:   registered
-verdict: -
-flags:   -
-owner:   O249
-created: 2026-10-13
-updated: 2026-10-13
-prereq:  O151 (全息信道容量), O147 (528 全息信道), O206 (第二拍頻否定)
-source:  O247 session — 調律者提出微觀投影通道總容量 + 多望遠鏡同拍抖動 → 已查文獻 → 開 O249
--->
-
 > **狀態**: 📄 **已註冊 — 未開始**
 > **建立**: 2026-10-13
 > **前置**: O151 / O147 / O206（IDCM 側已有全息信道容量閉合）

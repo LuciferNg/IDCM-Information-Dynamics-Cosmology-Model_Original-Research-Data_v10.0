@@ -1,18 +1,5 @@
 # M{n} SESSION_START — <主題名稱>
 
-<!-- registry（可選；寫就要同 register.jsonl 一致；close／partial 同輪改 state／verdict）
-pid:     M{n}
-title:   <主題名稱>
-state:   <open>
-verdict: <partial>
-flags:   <tag; tag>
-owner:   M{n}
-created: <YYYY-MM-DD>
-updated: <YYYY-MM-DD>
-prereq:  <O##, O## (v10); M##, M## (v11)>
-source:  <調律者原句／上游 doc:line>
--->
-
 > **狀態**：<🟡 partial（<一句>）>
 > 源頭：`01_problem_record.md`｜判詞：`final_result.md`
 

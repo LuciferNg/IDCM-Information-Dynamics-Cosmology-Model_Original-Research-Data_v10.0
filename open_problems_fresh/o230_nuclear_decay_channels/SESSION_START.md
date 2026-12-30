@@ -1,18 +1,5 @@
 # O230 SESSION_START — 核衰變通道算子身份 (Nuclear Decay Channel Operator Identity)
 
-<!-- registry
-pid:     O230
-title:   核衰變通道算子身份 (Nuclear Decay Channel Operator Identity)
-state:   partial
-verdict: partial
-flags:   -
-owner:   O230
-created: 2026-10-05
-updated: 2026-10-05
-prereq:  O122, O144
-source:  調律者 2026-10-05 指示（GUT 殘餘：核衰變通道無主 → 開新 O；O89/O90 不併入）
--->
-
 > **Session**: 2026-10-08（接手上一個 session — R1 已完成）
 > **狀態**: 🟡 **R1 完成 (partial) — 率／α／相空間 🔴 上游阻塞**
 > **來源**: 調律者 2026-10-05 指示（GUT 殘餘攻堅）

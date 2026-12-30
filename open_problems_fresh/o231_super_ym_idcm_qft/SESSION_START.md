@@ -1,18 +1,5 @@
 # O231 SESSION_START — 超楊-米爾斯 IDCM 解 vs QFT
 
-<!-- registry
-pid:     O231
-title:   超楊-米爾斯 IDCM 解 vs QFT
-state:   partial
-verdict: partial
-flags:   -
-owner:   O231
-created: 2026-10-04
-updated: 2026-10-04
-prereq:  O85, O142, O144
-source:  用戶發起 O231
--->
-
 > **Session**: 2026-10-04（新建立）
 > **狀態**: 🟠 推導中
 > **來源**: 調律者發起 — Claude (Anthropic, 2026-09-25) 計算了 planar N=4 Super Yang-Mills 九圈六粒子散射振幅，本 O 以此為契機，從 IDCM 角度重新詮釋散射振幅結構，並與標準 QFT 比較

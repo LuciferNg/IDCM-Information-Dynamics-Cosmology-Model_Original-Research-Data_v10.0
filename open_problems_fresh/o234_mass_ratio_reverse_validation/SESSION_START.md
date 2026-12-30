@@ -1,18 +1,5 @@
 # O234 SESSION_START — 質量公式檢驗方法反推: RG-invariant 質量比驗證協議 (FLAG/PDG 凍結觀測層)
 
-<!-- registry
-pid:     O234
-title:   質量公式檢驗方法反推: RG-invariant 質量比驗證協議 (FLAG/PDG 凍結觀測層)
-state:   closed
-verdict: closed
-flags:   -
-owner:   O234
-created: 2026-10-06
-updated: 2026-10-07
-prereq:  O120, O233, O136, O137
-source:  O233 C_f 無檢驗能力 → 驗證方法反推 (2026-10-06 調律者指示)
--->
-
 > **Session**: 2026-10-06（新建立）
 > **狀態**: 🟠 **方案設計中 — 第一輪已交付（凍結層 + 前向 z-score + 反推引擎 v1）**
 > **來源**: O233 C_f hunt（調律者: 「剛才的C_f, 並沒有檢驗能力」→「以檢驗方法來反推」→「開新資料夾 O234 來檢驗方法」）

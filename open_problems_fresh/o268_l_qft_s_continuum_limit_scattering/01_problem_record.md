@@ -1,18 +1,5 @@
 # O268 — L-QFT 散射：細化流極限下之散射振幅與 S 矩陣
 
-<!-- registry
-pid:     O268
-title:   L-QFT 散射：細化流極限下之散射振幅與 S 矩陣（continuum-limit scattering）
-state:   registered
-verdict: -
-flags:   opened-only (no derivation); prereq O221 L/L-WP; discrete precedent O244/O125/O231-Q1
-owner:   O268
-created: 2026-12-28
-updated: 2026-12-28
-prereq:  O221, O244, O125, O231, O140
-source:  調律者指令 2026-12-28（O221 殘留「L-QFT 散射」獨立成 O；只開不做）
--->
-
 ## 一、問題陳述（原始）
 
 由 **O221 之細化流極限 L** 出發，在 ℓ→∞ 之**連續層**定義並計算散射量：

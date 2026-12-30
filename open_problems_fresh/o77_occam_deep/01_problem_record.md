@@ -12,19 +12,6 @@
 > **下游消費者**: O72 (H7 狀態) · O115 (框架完備清單) · O202 (譜表徵前提) · O79/O160 (工具引用)
 > **優先度**: ★★
 
-<!-- registry
-pid:     O77
-title:   Occam 對照深化 — ΛCDM 6 參數 ↔ IDCM 結構
-state:   partial
-verdict: partial
-flags:   -
-owner:   O77
-created: 2026-08-25
-updated: 2026-12-17
-prereq:  O72, O73, O76, O9, O41
-source:  O72 docs/19_unfinished_inventory.md A2
--->
-
 ---
 
 ## 一、問題
