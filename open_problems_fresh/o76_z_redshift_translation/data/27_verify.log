@@ -60,6 +60,7 @@ O76/27 - 文檔審計 (唯讀)
   [OK] A0 d53 存在   docs/53_o14_cf4_bulkflow.md
   [OK] A0 d54 存在   docs/54_o169_q_check_and_o5_des.md
   [OK] A0 d55 存在   docs/55_o8_csp_nir.md
+  [OK] A0 d56 存在   docs/56_o6_quasar_dla_ladder.md
 
 ==============================================================================
 A. 數值: doc vs data/*.json
@@ -99,7 +100,7 @@ B. 時序: 執行鏈 (script -> data -> doc)
   [OK] B1  scripts/24 <= data/24.json   1789820656 <= 1798656800
   [OK] B2  scripts/25 <= data/25.json   1789821442 <= 1798656919
   [OK] B3  scripts/26 <= data/26.json   1789822650 <= 1798656920
-  [OK] B6  docs/03 <= final_result.md   1798636215 <= 1798663813
+  [OK] B6  docs/03 <= final_result.md   1798636215 <= 1798675092
   [INFO] data/26 <= docs/02, docs/03 嘅 mtime 檢查**已降級為內容檢查**
          (重跑腳本會更新 data 檔 mtime -> mtime 序唔可靠; 依技能 pitfall 改內容斷言)
   [OK] B4' data/24 值 2.4528 (DESI NEW) 出現喺 docs/02   2.4528
@@ -111,11 +112,11 @@ B. 時序: 執行鏈 (script -> data -> doc)
 ==============================================================================
 C. 範圍: 本 O 目錄檔案集
 ==============================================================================
-  [OK] C1 docs/ 檔案集 = 預期   have=['docs/01_problem_record.md', 'docs/02_o169_correction_reverification.md', 'docs/03_open_problems_round1.md', 'docs/04_audit_round2.md', 'docs/05_gemini_verification.md', 'docs/06_residual_push_round8.md', 'docs/07_o11_attack_round9.md', 'docs/08_zhd_convention_correction.md', 'docs/09_zhd_closeout_and_da_caliber.md', 'docs/10_population_and_calibrator_scale.md', 'docs/11_calibrator_h0_direct.md', 'docs/12_alpha_survey_attribution.md', 'docs/13_shape_vs_survey_offsets.md', 'docs/14_vpec_sensitivity_lowz.md', 'docs/15_calibrator_robustness_dMB.md', 'docs/16_z_ladder_zhd_retest.md', 'docs/17_lcdm_survey_freedom.md', 'docs/18_highz_attribution.md', 'docs/19_R_three_way.md', 'docs/20_alpha_calibrator_projection.md', 'docs/21_residual_attribution_final.md', 'docs/22_lowz_profile_shape.md', 'docs/23_bulkflow_cepheids.md', 'docs/24_flow_vs_shape.md', 'docs/25_time_dilation_mechanism.md', 'docs/26_caliber_conflict.md', 'docs/27_inflight_redshift_theorem.md', 'docs/28_dipole_monopole.md', 'docs/29_dipole_direction.md', 'docs/30_pipeline_benchmark.md', 'docs/31_residual_vs_alpha.md', 'docs/32_lowz_bin_dissect.md', 'docs/33_lowz_bin_channels.md', 'docs/34_calibrator_profile.md', 'docs/35_calibrator_channel.md', 'docs/36_h_local_caliber_handoff.md', 'docs/37_dipole_jackknife.md', 'docs/38_jackknife_validation.md', 'docs/39_dipole_vs_calibrator.md', 'docs/40_mass_step.md', 'docs/41_subset_gls_correction.md', 'docs/42_host_grouping.md', 'docs/43_host_attributes.md', 'docs/44_pv_jitter.md', 'docs/45_e0_law_o12_resolution.md', 'docs/46_o12_closure_newlaw.md', 'docs/47_o13_b_newlaw.md', 'docs/48_b_zbins.md', 'docs/49_o13_reading_discriminant.md', 'docs/50_o13_clock_base_closure.md', 'docs/51_o14_dipole_probe.md', 'docs/52_o1_o2_alpha_verdict.md', 'docs/53_o14_cf4_bulkflow.md', 'docs/54_o169_q_check_and_o5_des.md', 'docs/55_o8_csp_nir.md']
+  [OK] C1 docs/ 檔案集 = 預期   have=['docs/01_problem_record.md', 'docs/02_o169_correction_reverification.md', 'docs/03_open_problems_round1.md', 'docs/04_audit_round2.md', 'docs/05_gemini_verification.md', 'docs/06_residual_push_round8.md', 'docs/07_o11_attack_round9.md', 'docs/08_zhd_convention_correction.md', 'docs/09_zhd_closeout_and_da_caliber.md', 'docs/10_population_and_calibrator_scale.md', 'docs/11_calibrator_h0_direct.md', 'docs/12_alpha_survey_attribution.md', 'docs/13_shape_vs_survey_offsets.md', 'docs/14_vpec_sensitivity_lowz.md', 'docs/15_calibrator_robustness_dMB.md', 'docs/16_z_ladder_zhd_retest.md', 'docs/17_lcdm_survey_freedom.md', 'docs/18_highz_attribution.md', 'docs/19_R_three_way.md', 'docs/20_alpha_calibrator_projection.md', 'docs/21_residual_attribution_final.md', 'docs/22_lowz_profile_shape.md', 'docs/23_bulkflow_cepheids.md', 'docs/24_flow_vs_shape.md', 'docs/25_time_dilation_mechanism.md', 'docs/26_caliber_conflict.md', 'docs/27_inflight_redshift_theorem.md', 'docs/28_dipole_monopole.md', 'docs/29_dipole_direction.md', 'docs/30_pipeline_benchmark.md', 'docs/31_residual_vs_alpha.md', 'docs/32_lowz_bin_dissect.md', 'docs/33_lowz_bin_channels.md', 'docs/34_calibrator_profile.md', 'docs/35_calibrator_channel.md', 'docs/36_h_local_caliber_handoff.md', 'docs/37_dipole_jackknife.md', 'docs/38_jackknife_validation.md', 'docs/39_dipole_vs_calibrator.md', 'docs/40_mass_step.md', 'docs/41_subset_gls_correction.md', 'docs/42_host_grouping.md', 'docs/43_host_attributes.md', 'docs/44_pv_jitter.md', 'docs/45_e0_law_o12_resolution.md', 'docs/46_o12_closure_newlaw.md', 'docs/47_o13_b_newlaw.md', 'docs/48_b_zbins.md', 'docs/49_o13_reading_discriminant.md', 'docs/50_o13_clock_base_closure.md', 'docs/51_o14_dipole_probe.md', 'docs/52_o1_o2_alpha_verdict.md', 'docs/53_o14_cf4_bulkflow.md', 'docs/54_o169_q_check_and_o5_des.md', 'docs/55_o8_csp_nir.md', 'docs/56_o6_quasar_dla_ladder.md']
   [OK] C2 root .md 檔案集 = 預期   have=['01_problem_record.md', 'README.md', 'SESSION_START.md', 'final_result.md', 'problem_start.md']
-  [OK] C3 scripts 編號連續 (無跳號)   idx=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86]
-  [OK] C4 scripts 01-86 齊全 (推導腳本)   n_scripts=86
-  [OK] C5 data json 01-86 齊全 (推導輸出)   json_idx=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86]
+  [OK] C3 scripts 編號連續 (無跳號)   idx=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87]
+  [OK] C4 scripts 01-87 齊全 (推導腳本)   n_scripts=87
+  [OK] C5 data json 01-87 齊全 (推導輸出)   json_idx=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87]
   [OK] C6 無寫入本 O 以外 (檔案集內全部屬 o76/)   OK
 
 ==============================================================================
@@ -203,6 +204,7 @@ F. 編碼完整性
   [OK] F1 d53 冇 U+FFFD
   [OK] F1 d54 冇 U+FFFD
   [OK] F1 d55 冇 U+FFFD
+  [OK] F1 d56 冇 U+FFFD
 
 ==============================================================================
 G. 修正註記: 被取代值有 ⚠️ 標記
@@ -267,10 +269,10 @@ J. 防回滾: 建檔 scaffold 殘留檢測
 ==============================================================================
 K. 覆蓋閘: 全部腳本 / 輸出 / 文檔 已審計 (無未覆蓋項)
 ==============================================================================
-  [OK] K1 scripts 27/28/29 齊全 (審計/重算/外部驗證)   n_scripts=86
-  [OK] K2 data json 27/28/29 齊全   n_json=86
-  [OK] K3 scripts <-> data json 一一配對   scripts=86 json=86 unmatched=[]
-  [OK] K4 data/verify4/ 全鏈輸出 86 檔   n=86
+  [OK] K1 scripts 27/28/29 齊全 (審計/重算/外部驗證)   n_scripts=87
+  [OK] K2 data json 27/28/29 齊全   n_json=87
+  [OK] K3 scripts <-> data json 一一配對   scripts=87 json=87 unmatched=[]
+  [OK] K4 data/verify4/ 全鏈輸出 87 檔   n=87
   [OK] K5 verify4 全鏈零 Traceback   tb=[]
   [OK] K6 scripts/24 tally 38/38 已記錄於文檔   38/38
   [OK] K6 scripts/25 tally 8/8 已記錄於文檔   8/8
@@ -333,7 +335,8 @@ K. 覆蓋閘: 全部腳本 / 輸出 / 文檔 已審計 (無未覆蓋項)
   [OK] K6 scripts/84 tally 10/10 已記錄於文檔   10/10
   [OK] K6 scripts/85 tally 11/11 已記錄於文檔   11/11
   [OK] K6 scripts/86 tally 12/12 已記錄於文檔   12/12
-  [OK] K7 README 列出全部 docs (55/55)   docs=['01_problem_record.md', '02_o169_correction_reverification.md', '03_open_problems_round1.md', '04_audit_round2.md', '05_gemini_verification.md', '06_residual_push_round8.md', '07_o11_attack_round9.md', '08_zhd_convention_correction.md', '09_zhd_closeout_and_da_caliber.md', '10_population_and_calibrator_scale.md', '11_calibrator_h0_direct.md', '12_alpha_survey_attribution.md', '13_shape_vs_survey_offsets.md', '14_vpec_sensitivity_lowz.md', '15_calibrator_robustness_dMB.md', '16_z_ladder_zhd_retest.md', '17_lcdm_survey_freedom.md', '18_highz_attribution.md', '19_R_three_way.md', '20_alpha_calibrator_projection.md', '21_residual_attribution_final.md', '22_lowz_profile_shape.md', '23_bulkflow_cepheids.md', '24_flow_vs_shape.md', '25_time_dilation_mechanism.md', '26_caliber_conflict.md', '27_inflight_redshift_theorem.md', '28_dipole_monopole.md', '29_dipole_direction.md', '30_pipeline_benchmark.md', '31_residual_vs_alpha.md', '32_lowz_bin_dissect.md', '33_lowz_bin_channels.md', '34_calibrator_profile.md', '35_calibrator_channel.md', '36_h_local_caliber_handoff.md', '37_dipole_jackknife.md', '38_jackknife_validation.md', '39_dipole_vs_calibrator.md', '40_mass_step.md', '41_subset_gls_correction.md', '42_host_grouping.md', '43_host_attributes.md', '44_pv_jitter.md', '45_e0_law_o12_resolution.md', '46_o12_closure_newlaw.md', '47_o13_b_newlaw.md', '48_b_zbins.md', '49_o13_reading_discriminant.md', '50_o13_clock_base_closure.md', '51_o14_dipole_probe.md', '52_o1_o2_alpha_verdict.md', '53_o14_cf4_bulkflow.md', '54_o169_q_check_and_o5_des.md', '55_o8_csp_nir.md'] 缺=[]
+  [OK] K6 scripts/87 tally 11/11 已記錄於文檔   11/11
+  [OK] K7 README 列出全部 docs (56/56)   docs=['01_problem_record.md', '02_o169_correction_reverification.md', '03_open_problems_round1.md', '04_audit_round2.md', '05_gemini_verification.md', '06_residual_push_round8.md', '07_o11_attack_round9.md', '08_zhd_convention_correction.md', '09_zhd_closeout_and_da_caliber.md', '10_population_and_calibrator_scale.md', '11_calibrator_h0_direct.md', '12_alpha_survey_attribution.md', '13_shape_vs_survey_offsets.md', '14_vpec_sensitivity_lowz.md', '15_calibrator_robustness_dMB.md', '16_z_ladder_zhd_retest.md', '17_lcdm_survey_freedom.md', '18_highz_attribution.md', '19_R_three_way.md', '20_alpha_calibrator_projection.md', '21_residual_attribution_final.md', '22_lowz_profile_shape.md', '23_bulkflow_cepheids.md', '24_flow_vs_shape.md', '25_time_dilation_mechanism.md', '26_caliber_conflict.md', '27_inflight_redshift_theorem.md', '28_dipole_monopole.md', '29_dipole_direction.md', '30_pipeline_benchmark.md', '31_residual_vs_alpha.md', '32_lowz_bin_dissect.md', '33_lowz_bin_channels.md', '34_calibrator_profile.md', '35_calibrator_channel.md', '36_h_local_caliber_handoff.md', '37_dipole_jackknife.md', '38_jackknife_validation.md', '39_dipole_vs_calibrator.md', '40_mass_step.md', '41_subset_gls_correction.md', '42_host_grouping.md', '43_host_attributes.md', '44_pv_jitter.md', '45_e0_law_o12_resolution.md', '46_o12_closure_newlaw.md', '47_o13_b_newlaw.md', '48_b_zbins.md', '49_o13_reading_discriminant.md', '50_o13_clock_base_closure.md', '51_o14_dipole_probe.md', '52_o1_o2_alpha_verdict.md', '53_o14_cf4_bulkflow.md', '54_o169_q_check_and_o5_des.md', '55_o8_csp_nir.md', '56_o6_quasar_dla_ladder.md'] 缺=[]
   [OK] K8 README 有四件套表 (problem_start + 四件套 + 時序索引 = 5 檔全列)
   [OK] K9 README 有殘留/開放項清單 (O1-O10)
   [OK] K10 README 有 handoff 表 (O140/O79/O91/O72 四條)
@@ -343,6 +346,6 @@ K. 覆蓋閘: 全部腳本 / 輸出 / 文檔 已審計 (無未覆蓋項)
   [OK] K14 反向: 全部 scripts/docs 至少被一份文檔提及   unmentioned=[]
 
 ==============================================================================
-O76/27 文檔審計: PASS = 290  FAIL = 0
+O76/27 文檔審計: PASS = 293  FAIL = 0
 ==============================================================================
 -> data/27_doc_audit.json

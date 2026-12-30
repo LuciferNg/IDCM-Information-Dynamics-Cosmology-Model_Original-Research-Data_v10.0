@@ -60,3 +60,21 @@ curl -s "https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J/AJ/154/211/IRPhot&-
 
 ## 用途（追加）
 - `scripts/86_o8_csp_nir.py`（第 65 輪）— O8：CSP DR3 光學 vs NIR 殘差 + Δm15 標準化 + 顏色相關檢定。
+
+## 第 67 輪（O6）新增 — QSO 發射紅移 ＋ DLA 吸收系
+
+| 檔 | 來源 | 欄 | 樣本 | 入庫 | sha256 |
+|:--|:--|:--|--:|:--|:--|
+| `dr16q_raw.tsv` | VizieR **`J/ApJS/250/8`** = SDSS **DR16Q**（Lyke+2020, ApJS 250, 8） | SDSS, z, r_z, QSO, Class | **994,974** 行（46 MB） | ✗ **留碟唔上傳**（`.gitignore`）| `d60eb150b887671e40d8476bcf53b5eba8eb62e31e5559b44da1fca56221df78` |
+| `dr16q_z.npz` | 同上精簡 | `z` (float32), `qso` (int8) | 994,974 列（3.2 MB） | ✓ | `e3928d94716ae4cb3962a42af0c5c24f9c026f1e4b950cacc03ba599b344c260` |
+| `dla_raw.tsv` | VizieR **`J/A+A/547/L1`** = SDSS-III **DR9 DLA**（Noterdaeme+2012, A&A 547, L1） | zqso, zabs, logNHI, CNR, BI | **12,081**（z 1.951–5.343；logN(HI) ≥ 20）| ✓ | `4b9bead7eb0a040274523066442e85c214924895f01849ab7fb593ffbee25652` |
+
+```
+curl -s "https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J/ApJS/250/8&-out=SDSS,z,r_z,QSO,Class&-out.max=unlimited"
+curl -s "https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=J/A+A/547/L1&-out=zqso,zabs,logNHI,CNR,BI&-out.max=unlimited"
+```
+★ 坑：DR16Q 之 `r_z` 係**旗標字串**（例 `PIPE`）唔係誤差；z 有極少數負值（−0.0106）⟹ 用 `0.3<z<5` 作主樣本。
+★ 數據政策：raw 46 MB 留碟唔上傳（`.gitignore`），精簡 `.npz` 入庫（政策：`.npz` 要上傳）。
+
+## 用途（追加）
+- `scripts/87_o6_external.py`（第 67 輪）— O6：錨定統計量（距最近階比例 vs 平移 null）＋ 功率檢定 ＋ 週期掃描。
