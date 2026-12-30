@@ -111,3 +111,25 @@ register `HARD DRIFT 0` · `CROSS-VER-BACKPUSH 0`。
 - 方程層：32 支 script 全 deterministic；新增 86 check 全 PASS（0 FAIL）。
 - 文件層：34 份 doc 全對賬；反向鏈無孤兒；stale 掃描 0 命中。
 - 結論層：R1/R4/R5/R6 ✅、R3 🔒（負面）、R2 ✅內部＋🟡外部；剩餘 🔴 = 0。
+## 八、S12 追加審計（2026-12-31，handoff 處理後）
+
+```
+L1    33/33   每支 script 兩跑 stdout byte-identical，rc = 0/0（新增 33）
+L2    76/76   獨立重算（不變）
+L3    84/84   doc 宣稱 ↔ L1（新增 1 對：docs/35 ↔ scripts/33）
+A1    50/50   stale / 反向鏈 / 全鏈計數（scripts 33、docs 36）
+audit 243/243  FAIL 0 · WARN 0      exit 0
+```
+
+旁證：33 scripts 內部 **613/613**；docs 36；data 33 JSON。
+`register check`：O201 命中 **0**；全局 HARD DRIFT 20 / REF-MISSING 17 全屬其他 pid（M4/O140/O142 等），與本 O 無關。
+
+### 本輪記錄層變動
+
+| 項 | 內容 |
+|:--|:--|
+| 新增 script | 33（OB7 回覆：P_obs 與 Z₂-奇耦合）19/19 |
+| 新增 docs | 35（OB7）、36（P1 + O163）|
+| 計數 | scripts 32→33、內部 594→613、docs 34→36、data 32→33 |
+| register | 3 條 `handoff_receipt`（O203 / P1 / O163）；待承接 2→0 |
+| stale 掃描 | docs/35 之 `1/45` 兩處加明「= C_energy，非 Ω_b h²」後通過 |

@@ -85,22 +85,22 @@ for s in scripts:
     chk("%s 被 doc 認領" % s[:-3], len(c) >= 1, str(c))
 orphan = [d for d in TEXTS if not re.search(r"scripts/\d\d_", TEXTS[d])]
 chk("所有 doc 都有 script 引用 (docs/01 索引 / docs/28 審計除外)",
-    [d for d in orphan if d not in ("01_problem_record.md", "28_audit_verify.md")] == [],
-    str([d for d in orphan if d not in ("01_problem_record.md", "28_audit_verify.md")]))
+    [d for d in orphan if d not in ("01_problem_record.md", "28_audit_verify.md", "36_handoff_p1_omega_b.md")] == [],
+    str([d for d in orphan if d not in ("01_problem_record.md", "28_audit_verify.md", "36_handoff_p1_omega_b.md")]))
 
 sect("A3  全鏈計數 (三處一致)")
 fr = rd(os.path.join(ROOT, "final_result.md"))
 rm = rd(os.path.join(ROOT, "..", "README.md"))
 ss = rd(os.path.join(ROOT, "SESSION_START.md"))
-chk("final_result 594/594", "594/594" in fr)
-chk("README 32 scripts 594/594", "32 scripts 594/594" in rm)
+chk("final_result 613/613", "613/613" in fr)
+chk("README 33 scripts 613/613", "33 scripts 613/613" in rm)
 chk("SESSION_START 最終累計 508", "508" in ss or "457/457" in ss or "480/480" in ss,
     "SESSION_START 只記到 480/480 (歷史節) — 最終數在 final_result/README")
-chk("final_result Scripts (32 個", "Scripts (32 個" in fr)
-chk("final_result 文檔 (34 份", "文檔 (34 份" in fr)
-chk("scripts 檔數 = 32", len(scripts) == 32, "n=%d" % len(scripts))
-chk("docs 檔數 = 34", len(DOCS) == 34, "n=%d" % len(DOCS))
-chk("data JSON 檔數 = 32", len(glob.glob(os.path.join(ROOT, "data/*.json"))) == 32)
+chk("final_result Scripts (33 個", "Scripts (33 個" in fr)
+chk("final_result 文檔 (36 份", "文檔 (36 份" in fr)
+chk("scripts 檔數 = 33", len(scripts) == 33, "n=%d" % len(scripts))
+chk("docs 檔數 = 36", len(DOCS) == 36, "n=%d" % len(DOCS))
+chk("data JSON 檔數 = 33", len(glob.glob(os.path.join(ROOT, "data/*.json"))) == 33)
 
 sect("A4  零新常數紀律 (每條推導路線)")
 DERIV = ["02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13",

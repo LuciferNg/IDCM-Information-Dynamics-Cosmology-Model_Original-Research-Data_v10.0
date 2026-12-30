@@ -86,6 +86,7 @@ PAIRS = [
     ("docs/32_r2_omegab_tension.md", "31_r2_omegab_tension"),
     ("docs/33_r5_Fgamma_rebuild.md", "30_r5_Fgamma_rebuild"),
     ("docs/34_r6_c1_metric.md", "32_r6_c1_metric"),
+    ("docs/35_handoff_ob7_operator.md", "33_handoff_ob7_operator"),
 ]
 for doc, scr in PAIRS:
     txt = rd(os.path.join(ROOT, doc))
@@ -168,17 +169,17 @@ chk("docs/26 Δ 數值 = data/25", m is not None and abs(mp.mpf(m.group(1)) - mp
 sect("L3-C  跨檔一致性 / 全鏈")
 fr = rd(os.path.join(ROOT, "final_result.md"))
 total = sum(a for a, b in TOT.values())
-chk("L1 各 script 總計之和 = 594", total == 594, "sum=%d" % total)
-chk("final_result 宣稱 594/594", "594/594" in fr)
+chk("L1 各 script 總計之和 = 613", total == 613, "sum=%d" % total)
+chk("final_result 宣稱 613/613", "613/613" in fr)
 m = re.search(r"Scripts \((\d+) 個", fr)
 chk("final_result script 數 = 26", m is not None and int(m.group(1)) == len(TOT), "doc=%s actual=%d" % (m.group(1) if m else "?", len(TOT)))
 m = re.search(r"文檔 \((\d+) 份", fr)
 docs = sorted(glob.glob(os.path.join(ROOT, "docs/*.md")))
 chk("final_result doc 數 = 27 = 實際", m is not None and int(m.group(1)) == len(docs), "doc=%s actual=%d" % (m.group(1) if m else "?", len(docs)))
 nums = [int(os.path.basename(d)[:2]) for d in docs]
-chk("docs 編號連續 01..34 無缺無重", nums == list(range(1, 35)), str(nums))
+chk("docs 編號連續 01..36 無缺無重", nums == list(range(1, 37)), str(nums))
 datas = sorted(glob.glob(os.path.join(ROOT, "data/*.json")))
-chk("data JSON 數 = 32 (每 script 一份)", len(datas) == 32, "n=%d" % len(datas))
+chk("data JSON 數 = 33 (每 script 一份)", len(datas) == 33, "n=%d" % len(datas))
 miss = [n for n in TOT if not glob.glob(os.path.join(ROOT, "data", n[:2] + "_*.json"))]
 chk("每個 script 有對應 data JSON (按編號前綴)", not miss, "missing=%s" % miss)
 # data total 與 L1 一致
@@ -198,7 +199,7 @@ chk("data.total.pass 與 L1 總計一致 (有記錄者)", not bad, str(bad))
 readme = rd(os.path.join(ROOT, "..", "README.md"))
 row = [l for l in readme.splitlines() if l.startswith("| **O201**")]
 chk("README O201 列存在且唯一", len(row) == 1)
-chk("README 宣稱 32 scripts 594/594", "32 scripts 594/594" in row[0] if row else False)
+chk("README 宣稱 33 scripts 613/613", "33 scripts 613/613" in row[0] if row else False)
 chk("README 宣稱 剩餘 🔴 = 0", "剩餘 🔴 = 0" in row[0] if row else False)
 ss = rd(os.path.join(ROOT, "SESSION_START.md"))
 CN = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8,

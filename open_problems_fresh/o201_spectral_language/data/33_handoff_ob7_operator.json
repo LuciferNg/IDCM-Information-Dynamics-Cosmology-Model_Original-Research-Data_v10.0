@@ -1,0 +1,63 @@
+{
+ "T1": {
+  "TrL_path44": 86.0
+ },
+ "T2": {
+  "commutator": 0.0,
+  "dim_odd": 22,
+  "dim_even": 22,
+  "Tr_L_Pobs": 44.0
+ },
+ "T3": {
+  "TrJL": -2.0,
+  "alt44": 1.9999999999999982,
+  "gamma22": 1.9999999999999996,
+  "sum_half44": 90.0
+ },
+ "T4": [
+  {
+   "conv": "path44 (矩陣跡)",
+   "Tr": 86.0,
+   "TrJL": -2.0,
+   "ratio": -0.023255813953488372
+  },
+  {
+   "conv": "ring44 (矩陣跡)",
+   "Tr": 88.0,
+   "TrJL": 4.0,
+   "ratio": 0.045454545454545456
+  },
+  {
+   "conv": "ring88 (矩陣跡)",
+   "Tr": 176.0,
+   "TrJL": 4.0,
+   "ratio": 0.022727272727272728
+  },
+  {
+   "conv": "half-44 譜和 (Σ=90)",
+   "Tr": 90.0,
+   "TrJL": 1.9999999999999982,
+   "ratio": 0.022222222222222202
+  },
+  {
+   "conv": "half-88 譜和 (Σ=178)",
+   "Tr": 178.0,
+   "TrJL": 2.0,
+   "ratio": 0.011235955056179775
+  }
+ ],
+ "T5": {
+  "spatial_even": true,
+  "charge_odd": true,
+  "max_b": 1.302417070637808
+ },
+ "T6": {
+  "existence": "not derivable (boundary)",
+  "coefficient": "conditional; half-44 → 1/45, path44 → 1/43"
+ },
+ "total": {
+  "pass": 19,
+  "n": 19
+ },
+ "test": "O201/33 Handoff O203/OB7: P_obs 與 Z₂-奇耦合存在性"
+}

@@ -44,7 +44,7 @@ O169 (來源 + 裁決方法論 + 回歸 test set) → O51 (譜基) → O192/O193
 - 有量綱層 9 個 (M_Pl/G/T_CMB/m_p/m_7/a_0/r_d/ω_ring/H0) = **語言邊界** (維度論證, 結構性)
 - 無量綱層 **0 個真反例**; one_over_137 = 語法表達力邊界 (需倒數-組合規則, 唔係反例)
 
-**本 O 最終狀態 (S11)**: 32 scripts **594/594** · docs 34 · **Audit-verify 240/240**（L1 32/32, L2 76/76, L3 83/83, A1 49/49, FAIL 0, WARN 0）· 剩餘 🔴 = 0（R1–R6 全部閉合）。
+**本 O 最終狀態 (S12)**: 33 scripts **613/613** · docs 36 · **Audit-verify 243/243**（L1 33/33, L2 76/76, L3 84/84, A1 50/50, FAIL 0, WARN 0）· 剩餘 🔴 = 0（R1–R6 閉合；handoff 待承接 0）。
 
 ## 剩餘 🔴
 **0** — 語言層、界面層、扇區會計全部清空。
@@ -68,7 +68,7 @@ equipartition 由 🔴 轉 **🔒 No-Go + 精確差額**：`⟨W⟩²/41 = 3/2` 
 ★ 能量超額精確閉式 **T⁰₀ − Σγ = (cot(π/176) − 56)/2 ≈ 1/(2·60)** (界面律第三次現身);
 O163「T⁰₀ − Σγ = δ/2」量綱錯 (101×)。C1–C4 **唔覆蓋** (測度選擇/equipartition 屬動力學)。
 
-## Scripts (32 個, 全部 exit 0)
+## Scripts (33 個, 全部 exit 0)
 ```
 o201_basis.py                       共用譜基 (2382 原子池 / depth1-2 引擎 / null control)
 01_spectral_dictionary.py           譜字典掃描                    24/24
@@ -103,10 +103,11 @@ o201_basis.py                       共用譜基 (2382 原子池 / depth1-2 引�
 30_r5_Fgamma_rebuild.py            ★★ R5 F(γ) 三路重算            13/13
 31_r2_omegab_tension.py            ★★ R2 ω_b 張力分解             12/12
 32_r6_c1_metric.py                 ★★ R6 C1 metric 退役           15/15
-                                                    總計 594/594 PASS
+33_handoff_ob7_operator.py         ★★ OB7 回覆: P_obs 與 Z₂ 耦合   19/19
+                                                    總計 613/613 PASS
 ```
 
-## 文檔 (34 份)
+## 文檔 (36 份)
 ```
 01_problem_record   開題 + 攻擊路線 + 完整推導時序索引 (Session 1-6, append-only)
 02-08               Session 2 (路線 1-6 + 目標集審計)
@@ -118,6 +119,7 @@ o201_basis.py                       共用譜基 (2382 原子池 / depth1-2 引�
 24-27               Session 7-10 (信息=能量 / 5% 來源 / equipartition / Ω 會計)
 28                  Audit-verify (四層審計報告)
 29-34               Session 11 (R1 / R4 / R3 / R2 / R5 / R6 殘餘攻堅)
+35-36               Handoff 處理 (OB7 回覆 / P1+O163 回覆)
 ```
 
 ## 本輪 (Session 6 + 審計) 修正記錄
