@@ -161,3 +161,14 @@ DM 誤差**六項全部**已是 Table 6 值（含 Lyα `D_M` 0.531、QSO `D_M` 0
 - `SESSION_START.md` — O170 交回段（含 file:line 定位）
 - 上游：`o170_phase_depth_distance/docs/04_falsifications_open_items.md` §1 F2
 - 數據源：`o170_phase_depth_distance/data/01_desi_dr2_radial_data.md`
+
+---
+
+## §2026-12-31 審計補註（append-only）
+
+- §五「✅ 保留」列「3D 各向異性非問題（AP χ² = 4.65/5 dof，與誤差集無關）→ 維持」：該**證據編號**已於
+  `docs/05` §三 判作廢（建於證偽 D_M 律 + 作廢 DH 式 + 錯 Lyα σ）；結論「3D 各向異性非問題」維持，
+  但現行框架重算 = 1.71/5。原文保留。
+- §五「DM/rd 誤差集正確」屬 O169 + DESI（`docs/05` §二），非本 O 之功。原文保留。
+- 本輪另修：`scripts/05` cos-sum 解析式 `cos(7π/44)`（原 `cos(7π/88)`）→ Match True；
+  `scripts/12` vacuous check 實算化（4/4 不變）。

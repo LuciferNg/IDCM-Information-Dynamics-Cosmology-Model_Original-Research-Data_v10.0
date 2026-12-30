@@ -1,0 +1,25 @@
+{
+  "script": "16_o169_handoff_adjudication.py",
+  "date": "2026-12-31",
+  "handoff": "O169->O117 2026-12-30 (O18 R15c D_H tension)",
+  "values": {
+    "chi2_DM_O169_m6": "3.62558971331",
+    "chi2_DH_via_dDMdz": "55.6967152532",
+    "chi2_DH_arch": "3.47119659614",
+    "ratio_R": "15.362112",
+    "lyalpha_DH_dDMdz": "9.321999233",
+    "lyalpha_DH_arch": "8.601633072",
+    "lyalpha_pull_sigma0101": "6.83168",
+    "lyalpha_pull_sigma0532": "1.29699",
+    "lyalpha_pull_arch": "-0.300663",
+    "R_Mpc": "4129.94",
+    "r_d_Mpc": "147.088302979"
+  },
+  "verdict": {
+    "i_sigma": "0.101 is canon (DESI DR2 Table 6; O117 docs/03); 0.532 was the Lyalpha D_M sigma (row-order swap).",
+    "ii_domain": "O118-type D_H 'tension' is the derivative relation D_H=dD_M/dz which O117 docs/05 declared invalid in IDCM -> not a failure of O169's D_M law.",
+    "iii_alignment": "D_M: O169 E(l) (chi2 3.6256/6); D_H: O170 arch kernel M(l) (chi2 3.4712/6, Lyalpha -0.30 sigma). Independent projections; no derivative bridge."
+  },
+  "pass": 9,
+  "fail": 0
+}

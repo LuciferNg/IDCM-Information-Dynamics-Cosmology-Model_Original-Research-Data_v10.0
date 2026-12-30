@@ -62,6 +62,8 @@
 **狀態**: [ ] 未重驗
 > 只加註, 未改本 O 結論檔 (01_problem_record.md / docs/ / final_result.md); 重驗後由本 O 自行寫入。
 
+> **處理狀況 (2026-12-31, append-only)**：已重驗並結案 —— `scripts/10`（7/7 PASS，`docs/03`）Lyα σ 0.101 修正 → O117 式 χ² 29.50/6；`scripts/11`（6/6，`docs/04`）`C_DM`/`C_DH` 重推 = 無對象（O170 arch 核 3.4712/6 取代；4/3 被 W 掃描排除 17.2375 vs 3.4712）；`scripts/12`（4/4，`docs/05`）三項存活覆核 → 唯一存活 `D_H ≠ dD_A/dz`。register note 補登（2026-12-31）。
+
 ---
 
 ## ⚠️ O170 證偽交回 (2026-09-24) — 待本 O 重驗
@@ -98,6 +100,8 @@
 
 **狀態**: [~] 部分已執行 (2026-09-24 誤差修正 + 2026-09-26 徑向核裁決)
 > 只加註, 未改本 O 結論檔; 重驗後由本 O 自行寫入。
+
+> **處理狀況 (2026-12-31, append-only)**：已重驗並結案（見下列「已執行」全項）—— Lyα σ 0.101 重算 29.50/6（`scripts/10`、`docs/03`）；徑向核裁決 arch 核 3.4712/6、4/3 排除（`scripts/11`、`docs/04`）；三項「仍然成立」覆核（`scripts/12` 4/4、`docs/05`）→ 唯一存活 `D_H ≠ dD_A/dz`。殘留 0；register note 補登（2026-12-31）。
 
 ### 已執行
 
@@ -175,3 +179,20 @@
 
 **憑證**: `scripts/12_closure_adjudication.py`（4/4 PASS）、`docs/05_closure_verdict.md`、
 `docs/01` §推導時序索引、`RESULT.md`。
+
+---
+
+## §2026-12-31 審計與 handoff 處理（append-only）
+
+- **audit-verify**：`scripts/15_audit_verify.py`（A–F 六層）→ `docs/09_audit_verify_20261231.md`；
+  scripts 01–14 + 16 全重跑 exit 0；C 段首原理重算全 PASS；A4/A5 覆蓋 0 斷鏈。
+- **handoff 入站**：O246→O117（2026-10-11，tan 家族）→ `docs/06` 否決；O18→O117（2026-12-28 通知）→ 已回執；
+  O169→O117（2026-12-30，D_H σ/域/對齊）→ `docs/08` 裁定（9/9 PASS）＋ 回執。待承接 **0**。
+- **幽靈 handoff**：本檔 O169 2026-09-15、O170 2026-09-24 兩段已於 2026-09-24/26 重驗完成；本輪於該兩段下
+  append「處理狀況」＋ register note 補登（2026-12-31）。
+- **新增**：`docs/08`、`docs/09`、`scripts/15`、`scripts/16`、`data/15`、`data/16`；
+  補建四件套 `problem_start.md`、`README.md`、`final_result.md`（`docs/01_problem_record.md` 保留原位）。
+- **判詞**：不變 — 🟢 已閉合（診斷性）；唯一存活 `D_H ≠ dD_A/dz`；零物理數值改動。
+- **發還（2026-12-31 03:02）**：O117→O18 / O169 / O170 三條（R15c 數據側、E(ℓ) 形狀＋R21＋D_V、D_H 徑向律歸屬）→ `docs/09` §七。
+- **O169 回覆（03:13，docs/28）**：R21 確認（D_M 剔 Lyα 0.6639/5 穩健）；D_V 與 11 點 BAO H(z) 建於無效 `D_H=c/H_eff` 導數路，O169 無 D_H 律 ⟹ 不能在其域結案；
+  O117 為診斷性閉合、不擁有徑向律 ⟹ 已轉 O170 域跟進（register handoff；`docs/08` §八、`docs/09` §九）。O117 判詞／數字不變。

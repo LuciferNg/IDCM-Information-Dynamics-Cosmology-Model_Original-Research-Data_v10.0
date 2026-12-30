@@ -217,3 +217,15 @@ O170 docs/06 — M(ℓ) = sec(π·n_c(ℓ)/88),  n_c = N_d/2 + B·sin(πℓ) | N
 - 取代者：`o170_phase_depth_distance/docs/06_arch_kernel_closure.md`
 - 證偽清單：`o170_phase_depth_distance/docs/04_falsifications_open_items.md` §1 F2–F4
 - O169 新身份：`o169_da_spectral_first_principles/docs/02_delta_spectral_closure.md` §五
+
+---
+
+## §2026-12-31 審計補註（append-only）
+
+- §六「✅ 保留」列「3D 各向異性非問題（AP χ² = 4.65/5 dof）→ 維持」與「DM/rd 誤差集正確」：
+  證據編號／歸屬已由 `docs/05` §二–§三 覆核（AP 4.65 作廢、現行框架 1.71/5；DM 誤差集屬 O169 + DESI）。
+  結論「3D 各向異性非問題」維持；原文保留。
+- §一「深極限判別」所用 O117 側 `M(∞) = ln4` 只對**不含 δ_gd 之 v9.0 形式**成立
+  （含 δ_gd 之全式 δ_gd ∝ ℓ 發散，無有限深極限）；裁定主據 = χ² 3.4712 vs 29.50 + W 掃描 4/3 排除，
+  判詞不變。
+- 本輪 audit-verify：`scripts/15` → `docs/09_audit_verify_20261231.md`。

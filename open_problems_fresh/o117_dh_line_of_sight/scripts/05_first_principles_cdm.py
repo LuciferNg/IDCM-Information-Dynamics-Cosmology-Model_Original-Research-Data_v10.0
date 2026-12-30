@@ -263,10 +263,10 @@ print(f"{'='*72}")
 # Σw·γ = Σ 4sin²(πn/88)/cos(πn/88) = 4[Σ sec(πn/88) - Σ cos(πn/88)]
 
 # Σ cos(πn/88) for n=1..27:
-# = sin(27π/176)/sin(π/176) · cos(14π/176)
-# = sin(27π/176)/sin(π/176) · cos(7π/88)
+# = sin(27π/176)/sin(π/176) · cos(28π/176)
+# = sin(27π/176)/sin(π/176) · cos(7π/44)
 
-cos_sum_exact = math.sin(27*math.pi/176)/math.sin(math.pi/176) * math.cos(7*math.pi/88)
+cos_sum_exact = math.sin(27*math.pi/176)/math.sin(math.pi/176) * math.cos(7*math.pi/44)
 print(f"  Σ cos(πn/88), n=1..27 (analytic) = {cos_sum_exact:.10f}")
 print(f"  Σ cos(πn/88), n=1..27 (numeric)  = {cos_sum:.10f}")
 print(f"  Match: {abs(cos_sum_exact-cos_sum) < 1e-10}")

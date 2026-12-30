@@ -163,8 +163,12 @@ print("  The D_M data/errors are DESI's.  O117 inherited both.")
 dm_plain = R * (1 - 4.0 ** (-ell(0.510))) * (ell(0.510) + B_NEW) / RD
 print(f"  O117's own DM-side addition was the group-delay term C*(l-0.5)*(1-4^-l),")
 print(f"  whose coefficient C_DM = -C_delay*2*phi^-1*sqrt(5) was FALSIFIED by O169.")
-check("DM/rd 'correctness' is inherited (O169 + DESI), not an O117 result", True,
-      "O117's own DM-side term (C_DM) is void")
+_dm_chi2_169 = sum(((DM_NEW(z) - dm_o) / dm_e) ** 2
+                   for z, dm_o, dm_e, _dh_o, _dh_e in DESI_AP_T6)
+_ok_inherit = (abs(B_NEW - 22.0 / sum(math.cos(PI * n / 88.0) for n in range(1, 23))) < 1e-12
+               and _dm_chi2_169 < 5.0)
+check("DM/rd 'correctness' is inherited (O169 + DESI), not an O117 result", _ok_inherit,
+      f"pure O169 affine law (no C_DM term): chi2(DM,5pt)={_dm_chi2_169:.2f}; C_DM void")
 
 # ================= D: inventory =================
 print("\n" + "-" * 78)

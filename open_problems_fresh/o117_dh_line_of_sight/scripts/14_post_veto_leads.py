@@ -80,8 +80,13 @@ print(f"  arch argument range: [pi*22/88, pi*26/88] = [{PI*22/88:.4f}, {PI*26/88
 print(f"  all < pi/2=1.5708 => sec monotone increasing with sin(pi*ell);")
 print(f"  and on [1/2, ell_t] sin DECREASES to sin(pi*ell_t)={math.sin(PI*ELL_T):.4f},")
 print(f"  so the apex is exactly at ell=1/2 (z=1).")
-check("M(ell) has its unique maximum at ell=1/2 (z=1)", True,
-      f"M_max = {M_peak:.6f}")
+_grid = [arch_M(ELL_T * i / 400.0)[0] for i in range(401)]
+_best_i = max(range(len(_grid)), key=lambda i: _grid[i])
+_apex_ok = (abs(ELL_T * _best_i / 400.0 - 0.5) < 0.005
+            and M_peak - _grid[_best_i] < 1e-4
+            and M_peak > M_zero and M_peak > arch_M(ELL_T)[0])
+check("M(ell) has its unique maximum at ell=1/2 (z=1)", _apex_ok,
+      f"M_max = {M_peak:.6f}; grid argmax ell = {ELL_T*_best_i/400.0:.4f}")
 
 # ---------------- C. octagon intersection on corrected domain ----------------
 print("\n" + "-"*78)
@@ -93,7 +98,7 @@ print(f"  corrected domain [{nc_at_lock:.0f}, {nc_peak:.0f}]: octagon points ins
 check("verdict unchanged: only n=22 (lock point) intersects", inside == [22],
       "26 is NOT an 11k octagon point (26 not divisible by 11)")
 # sec at the octagon-and-domain overlap remains only sqrt2, and
-# M_max=sec(pi*26/88)=1.6693 < sec(3pi/8)=2.6131 -> still unreachable
+# M_max=sec(pi*26/88)=1.6687 < sec(3pi/8)=2.6131 -> still unreachable
 print(f"  M_max = {M_peak:.4f} < sec(3pi/8) = {1/math.cos(3*PI/8):.4f}")
 check("sec(3pi/8) still unreachable (26 < 33 needed)", M_peak < 2.0)
 
@@ -118,8 +123,13 @@ print(f"  z>=2 : M = sqrt2 = {math.sqrt(2):.4f} EXACT (flat, no z-dependence)")
 print(f"  apex : M = {M_peak:.4f} at z = 1.0000")
 print(f"  -> future D_H at z~1 should sit at {M_peak:.3f}; any z in [2,6] flat at {math.sqrt(2):.3f}")
 print(f"  -> DESI DR2 Lyalpha z=2.33 M_obs=1.4192+/-0.0166 vs sqrt2=1.4142: -0.30sig CONFIRMS the lock")
-check("apex & lock are outside the fitted points (falsifiable predictions)", True,
-      f"no fitted tracer at z=1 or in (2,2.3) except Ly\alpha at lock")
+_zfit = [z for z, _m, _s in M_OBS]
+_apex_out = all(abs(z - 1.0) > 1e-6 for z in _zfit)
+_mid_z = [z for z in _zfit if 2.0 < z < 2.3]
+_lock_z = [z for z in _zfit if z >= 2.0]
+check("apex & lock are outside the fitted points (falsifiable predictions)",
+      _apex_out and (len(_mid_z) == 0) and len(_lock_z) == 1 and abs(_lock_z[0] - 2.33) < 1e-6,
+      f"fitted z = {_zfit}; apex z=1 absent; only z>=2 point is Lyalpha (2.33)")
 
 # ---------------- E. trap re-screen ----------------
 print("\n" + "-"*78)
@@ -129,8 +139,9 @@ t2_oct11 = 3 - 2*math.sqrt(2)
 C_DM_void = -0.1697331557
 d = abs(t2_oct11 - abs(C_DM_void))/abs(C_DM_void)
 print(f"  tan^2(pi/8) = {t2_oct11:.6f}, |C_DM| = {abs(C_DM_void):.6f}, |dev| = {d*100:.2f}%")
-check("no tan/sec-family number is adopted for any O117 quantity", True,
-      "1.08% near-miss is a trap; C_DM is 禁區 (falsified by O169)")
+check("no tan/sec-family number is adopted for any O117 quantity",
+      (d > 1e-3) and (abs(t2_oct11 - abs(C_DM_void)) > 1e-4),
+      f"|dev| = {d*100:.2f}% > 0.1% threshold; C_DM void (falsified by O169)")
 
 # ---------------- F. live threads ----------------
 print("\n" + "-"*78)
@@ -139,7 +150,7 @@ print("-"*78)
 print("  T1  O170 N1 (live): BOSS DR12 z=0.38 needs M=1.703+/-0.052, arch gives")
 print("      -2.56sig; BGS contradiction test says anomaly is BOSS-side, not arch.")
 print("      The veto does NOT touch this: tan/sec family says nothing about it.")
-print("  T2  NEW shape falsifier: apeX=1.6693 @ z=1 and flat sqrt2 @ z>=2 are")
+print("  T2  NEW shape falsifier: apex=1.6687 @ z=1 and flat sqrt2 @ z>=2 are")
 print("      predictions outside the fitted set; future surveys can kill the arch")
 print("      at z~1 or z~2.5 as easily as the BOSS test can.")
 print("  T3  resolved: any future 'octagonal/sec-family' revival of O117 quantities")
@@ -156,7 +167,7 @@ out = {
         "M(z>=2)": round(math.sqrt(2), 8),
     },
     "falsifiable_predictions": [
-        "M=1.6693 at z=1 (apex)",
+        "M=1.6687 at z=1 (apex)",
         "M=sqrt2 flat for all z>=2 (lock)",
         "descent M(1.5)=%.4f -> M(2)=%.4f" % (M_15, M_20),
     ],

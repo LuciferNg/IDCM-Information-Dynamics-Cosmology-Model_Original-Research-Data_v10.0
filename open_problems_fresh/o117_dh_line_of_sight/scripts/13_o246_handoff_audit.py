@@ -131,8 +131,14 @@ print("  and sec(π/4)=√2 is N-independent. The octagon grid is a (trivial) co
 print("  of N=88=8×11 factorization; it adds no constraint on n_c(ℓ) dynamics.")
 for Nn, pt in cf:
     print(f"    N={Nn:>3d}: tan(π/4)=1 at n={int(pt)}")
-check("tan²=sec²−1 does NOT derive the arch argument map n_c(ℓ)", True,
-      "identity is argument-blind")
+_eq_angles = [0.1 + 0.01 * k for k in range(140)]   # 0.10 .. 1.49 rad, away from the pole
+_ident_ok = all(abs(math.tan(a) ** 2 - (1.0 / math.cos(a) ** 2 - 1.0)) < 1e-12 for a in _eq_angles)
+_cf_ok = all(abs(math.tan(PI * (Nn / 4.0) / Nn) ** 2 - 1.0) < 1e-12
+             and abs(1.0 / math.cos(PI * (Nn / 4.0) / Nn) - math.sqrt(2.0)) < 1e-12
+             for Nn, _pt in cf)
+check("tan²=sec²−1 does NOT derive the arch argument map n_c(ℓ)",
+      _ident_ok and _cf_ok,
+      "140 arbitrary angles hold identity; N=8m counterfactual n=N/4 gives tan²=1, sec=√2")
 
 # ---------------- E. PREDICTIVE ----------------
 print("\n" + "-"*78)
@@ -147,8 +153,12 @@ print("  no new observable, no conditional statement that could be falsified.")
 # n_c max in domain = 26 (at ℓ=0.5) < 33, so sec(33π/88)=2.6131 is NEVER in domain.
 print(f"  strongest charitable reading: M(ℓ*) = sec(3π/8) = {1/math.cos(3*PI/8):.4f}")
 print(f"  requires n_c=33, but max n_c in domain = {nc_max:.2f} < 33  -> impossible")
-check("no octagon sec value other than √2 is reachable in the arch domain", True,
-      "octagon sec(π/8)=1.082, sec(3π/8)=2.613 outside [M(0),M(ℓ_t)]")
+_Mmax_e = 1.0 / math.cos(PI * 26.0 / 88.0)
+_oct_sec = {n: 1.0 / math.cos(PI * n / 88.0) for n in oct_n}
+_reach = [n for n in oct_n if math.sqrt(2.0) - 1e-12 <= _oct_sec[n] <= _Mmax_e + 1e-12]
+check("no octagon sec value other than √2 is reachable in the arch domain",
+      _reach == [22],
+      f"reachable={_reach}; arch M range [sqrt2, {_Mmax_e:.5f}]")
 # and the one reachable (√2=sec(π/4)) is the ALREADY KNOW deep limit from O170.
 print("  the only reachable octagon value is √2=sec(π/4)=M(∞), already O170's deep limit")
 
