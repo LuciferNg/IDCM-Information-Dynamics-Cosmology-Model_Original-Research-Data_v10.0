@@ -1,0 +1,10 @@
+PASS  K1  ρ = N_gen/L₅ = 3/11 EXACT
+PASS  K2  γ₂₀ = 1.7153703234534; λ_max = 35.417035501706
+PASS  K3  Λ_IDCM = ρ√λ_max·M₀ = 45.28486934 MeV
+PASS  K4  σ_macro = 88Λ² = 0.180463306399 GeV²
+PASS  K5  σ/σ_link = 231.820596 = λ_max·72/11 = 231.820596
+PASS  K6  (12m−65) mod 3 ∈ {1}; 176 之階 3 因子 = [] ⟹ 無 Z₃ 子格
+PASS  K7  mod-4 類計數 = (3, 4, 2, 3) = (N_c,B,B−2,N_gen)
+PASS  K8  G8 已閉 (O144: 靜態禁閉定理 + 事件 no-go; O142 v16c/v18: σ 解封); O243 域內殘留 = 0
+
+SUMMARY: 8/8
