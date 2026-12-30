@@ -186,6 +186,8 @@ expected_scripts = [
     "12_absolute_normalization.py",
     "13_beta_layer_handoff.py",
     "14_a6_metric_factor.py",
+    "15_odd_sector_ell_map.py",
+    "16_a6prime_metric_space.py",
 ]
 for s in expected_scripts:
     path = os.path.join(script_dir, s)

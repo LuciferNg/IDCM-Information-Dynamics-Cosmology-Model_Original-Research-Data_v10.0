@@ -261,3 +261,27 @@ A6′🔴 w_n² 口徑 (每對數區間 vs 每模式) ← 新
 /usr/bin/python3 scripts/14_a6_metric_factor.py    # 8/8 PASS (A6)
 /usr/bin/python3 scripts/07_file_verifier.py       # 期望 90/90 PASS
 ```
+
+### ★ 2026-12-30 第二輪殘留攻堅（append-only）
+
+```
+A3′ 🟡 → 🟢: 反週期扇區 ℓ 對映導出 ℓ_n = 44(n+½) = 22(2n+1), n=0..43
+              (ℓ = 22,66,…,1914, 全 ≡22 mod 44)；O20 EE 階梯 base 7/7 對齊
+              (n = 8,15,…,50, n≡1 mod 7, 步 = L₄ = 7 = O20 獨立導出值)
+A3″ 🟡 新立: 第 7 峰 n=50 越 44 模譜上限 43 (ℓ 2222 > 1914)，超出恰好 1 步 (308)
+              → register 問 O20 (扇區上限 / 外推)；暫不可由觀測判 (Planck EE 止 ~1682–1988)
+A6′ 🔴 ill-posed: Niven 封計數原子 + 口徑差 λ_{ℓ_m}/2π 逐峰不同 + A_m 係反解
+              ⟹ 判別須 w_n 算子身份 (A1) ⟹ 併入 A1 子項, 唔獨立計
+新檔: scripts/15_odd_sector_ell_map.py (11/11), scripts/16_a6prime_metric_space.py (4/4)
+      docs/09_a3prime_ell_map_and_a6prime_verdict.md
+```
+
+### 開放問題現況（A 系列，2026-12-30 第二輪後）
+
+```
+A1 🟡 母函數 a_k={Z₂,N_gen,B} 第一性（k≤3）  ← A6′ 併入
+A2 🟡 峯位族盲掃未做
+A3 🟢   A3′ 🟢 (ℓ 對映 + O20 對齊 6/7)   A3″ 🟡 (第 7 峰越界, 待 O20)
+A4 🟢   A5 🔴 (阻塞: RMS 觀測量未定義 + 全ℓ包絡 → O256)
+A6 🟢   A6′ 🔴 → 併入 A1
+```
