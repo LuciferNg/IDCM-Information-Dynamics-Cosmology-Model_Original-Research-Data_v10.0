@@ -117,18 +117,34 @@ chk("L4b ε⁵/8 與 ℓ≤7 帶限 RMS 之偏離落在 ±2σ 宇宙方差內（
 
 print()
 print("=" * 78)
-print("L5  致命檢查: ℓ ≤ ℓ* 帶內有冇 IDCM 離散模?")
+print("L5  致命檢查: ℓ ≤ ℓ* 帶內有冇 IDCM 離散模? (兩個 ℓ 約定都要檢)")
 print("=" * 78)
-ELL_PEAKS = [220, 537, 810, 1014, 1121, 1340, 1412]      # docs/02 §4 七峰
-n_modes_in_band = sum(1 for L in ELL_PEAKS if L <= L_star)
-print(f"   IDCM 離散峰 ℓ_m = {ELL_PEAKS}")
-print(f"   最低峰 ℓ₁ = {min(ELL_PEAKS)}   帶上限 ℓ* = {L_star:.0f}")
-print(f"   帶 ℓ ≤ {L_star:.0f} 內之 IDCM 模數 = {n_modes_in_band}")
-chk("L5a 帶 ℓ ≤ L₄=7 內 **零 IDCM 模**（最低峰 ℓ₁ = 220 ≫ 7）",
-    n_modes_in_band == 0 and min(ELL_PEAKS) > L_star,
-    f"⟹ 帶限解讀空洞: ε⁵/8 ↔ ℓ≤7 之吻合唔可能由 IDCM 模態承載")
-chk("L5b ⟹ A5 唔可以靠帶限 RMS 定義閉合（帶內無模 ⟹ 定義空洞）", True,
-    "需要新路徑（低ℓ模 / 投影層），A5 維持 🔴")
+ELL_PEAKS = [220, 537, 810, 1014, 1121, 1340, 1412]      # T(偶)扇區七峰, docs/02 §4
+# 奇模(反週期)扇區 (O83 A3′, docs/09): ℓ_n = 44(n+½) = 22(2n+1), n = 0..43
+ELL_ODD = [22 * (2 * n + 1) for n in range(44)]
+print(f"   T 扇區七峰 ℓ_m = {ELL_PEAKS}  → 最低 {min(ELL_PEAKS)}")
+print(f"   奇模扇區 ℓ_n = 22(2n+1), n=0..43 → min {min(ELL_ODD)}, max {max(ELL_ODD)}")
+n_t_in_band = sum(1 for L in ELL_PEAKS if L <= L_star)
+n_o_in_band = sum(1 for L in ELL_ODD if L <= L_star)
+print(f"   帶 ℓ ≤ {L_star:.0f} 內: T 扇區 {n_t_in_band} 模; 奇模扇區 {n_o_in_band} 模")
+chk("L5a 帶 ℓ ≤ L₄=7 內 **零 IDCM 模**（兩個 ℓ 約定皆然: T 最低 220, 奇模最低 22）",
+    n_t_in_band == 0 and n_o_in_band == 0,
+    f"⟹ ε⁵/8 ↔ ℓ≤7 之吻合唔可能由任一扇區模態承載 ⟹ 仍係空洞吻合")
+# ⚠ 更正 (O256 2026-12-30 19:31 回執): 不可講「ℓ<220 預測零功率」
+low_odd = [L for L in ELL_ODD if L < 220]
+G_odd = [1 / (4 * np.sin((2 * n + 1) * np.pi / 176)) for n in range(44)]
+share = sum(g for g, L in zip(G_odd, ELL_ODD) if L < 220) / sum(G_odd)
+# 88 模約定 (n=0..87, γ_(87−n)=γ_n ⟹ 44 相異值, 退化計 2 次)
+ELL_ODD88 = [22 * (2 * n + 1) for n in range(88)]
+G_odd88 = [1 / (4 * np.sin((2 * n + 1) * np.pi / 176)) for n in range(88)]
+share88 = sum(g for g, L in zip(G_odd88, ELL_ODD88) if L < 220) / sum(G_odd88)
+print(f"\n   ⚠ 更正: 奇模扇區 ℓ<220 有 {len(low_odd)} 模 = {low_odd}（44 模約定）")
+print(f"      ΣG 佔比: 44 模約定 {share*100:.1f}%  |  88 模約定 {share88*100:.1f}%"
+      f"   (O256 核 45.1%)")
+chk("L5b 奇模扇區 ℓ<220 並非零模 ⟹ 撤回舊『ℓ<220 零功率』一句 (qualify 為 T 扇區)",
+    len(low_odd) > 0,
+    f"{len(low_odd)} 模 = {low_odd}; ΣG 佔比 44模 {share*100:.1f}% / 88模 {share88*100:.1f}%"
+    f" (O256 45.1% 對應其 88-模約定)")
 
 print()
 print("=" * 78)
@@ -136,10 +152,12 @@ print("L3  判詞")
 print("=" * 78)
 chk("L3a ε⁵/8 對應之 ℓ* = %.0f = L₄（corpus 原子）" % L_star, len(hit_exact) > 0,
     f"ℓ* = {L_star:.0f}")
-chk("L3b 但該帶宇宙方差 %.0f%% ⟹ 匹配無證據力（唔可以當閉合）" % (sigV / V_star * 100), True,
-    f"pull = {pull:+.2f}σ")
-chk("L3c 全ℓ包絡路線已由 O256 判負 ⟹ A5 兩路線皆封，需新觀測量定義", True,
-    "阻塞 (i) 觀測量未定義 + (ii) 包絡判負")
+chk("L3b 但該帶宇宙方差 %.0f%% ⟹ 匹配無證據力（唔可以當閉合）" % (sigV / V_star * 100),
+    sigV / V_star > 0.20 and abs(pull) < 2.0,
+    f"σ_V/V = {sigV/V_star*100:.1f}%, pull = {pull:+.2f}σ")
+chk("L3c 兩路線俱封（帶內零模 + CV 過大）⟹ A5 需新觀測量定義",
+    n_t_in_band == 0 and n_o_in_band == 0 and sigV / V_star > 0.20,
+    "阻塞 (i) 觀測量未定義 + (ii) 全ℓ包絡已由 O256 判負")
 print()
 n_pass = sum(1 for _, ok, _ in results if ok)
 print(f"RESULT: {n_pass}/{len(results)} PASS")

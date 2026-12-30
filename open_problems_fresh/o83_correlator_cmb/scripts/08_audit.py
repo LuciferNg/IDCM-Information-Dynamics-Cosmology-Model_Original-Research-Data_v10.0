@@ -65,7 +65,8 @@ for f in sorted(os.listdir(SCRIPTS)):
     tree = ast.parse(open(p, encoding="utf-8").read())
     n_site = 0
     for node in ast.walk(tree):
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "check":
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) \
+                and node.func.id in ("check", "chk"):
             n_site += 1
             total_checks += 1
             if len(node.args) >= 2:
@@ -253,6 +254,157 @@ rec("🟢" if os.path.exists(d3p) else "🔴", "docs/03 審計報告存在",
     f"{os.path.getsize(d3p)} bytes")
 rec("🟢" if "🟡 partial" in root01 else "🟡", "root/01 已標審計裁決",
     "原 🔴 待攻堅 → 🟡 partial")
+
+# ──────────────────────────────────────────────
+# [I]–[N] 2026-12-30 六輪攻堅 (docs/08–13, scripts 14–20) 獨立重算
+# ──────────────────────────────────────────────
+import numpy as _np
+print("\n─── [I] A6 度量因子 (docs/08, scripts/14) ───")
+_PEAK = [220, 537, 810, 1014, 1121, 1340, 1412]
+_casc = [Fraction(1), Fraction(4, 9), Fraction(18, 41), Fraction(9, 49),
+         Fraction(3, 14), Fraction(16, 121), Fraction(1, 7)]
+_ld = [Fraction(2 * L + 1, 2 * (L + 1)) for L in _PEAK]
+_ld_dev = max(abs(float(x - 1)) for x in _ld) * 100
+rec("🟢" if _ld_dev <= 0.25 else "🔴", "L_ℓ/D_ℓ = (2ℓ+1)/(2(ℓ+1)) 精確, 最大差 ≤0.25%",
+    f"{_ld_dev:.4f}%")
+_bin = os.path.join(os.path.dirname(BASE),
+                    "o171_a5_partition_theory/data/planck/COM_PowerSpect_CMB-TT-binned_R3.01.txt")
+if os.path.exists(_bin):
+    _d = _np.loadtxt(_bin)
+    _eb, _Db = _d[:, 0], _d[:, 1]
+    _pick = [(L, _eb[int(_np.argmin(abs(_eb - L)))], _Db[int(_np.argmin(abs(_eb - L)))])
+             for L in _PEAK]
+    _Dv = [p[2] for p in _pick]
+    _Cv = [2 * _np.pi * p[2] / (p[1] * (p[1] + 1)) for p in _pick]
+    _Lv = [p[1] * (2 * p[1] + 1) * c / (4 * _np.pi) for p, c in zip(_pick, _Cv)]
+    _rms = {}
+    for nm, vv in (("C", _Cv), ("D", _Dv), ("L", _Lv)):
+        _dev = [(vv[i] / vv[0] - float(_casc[i])) / float(_casc[i]) * 100
+                for i in range(7)]
+        _rms[nm] = float(_np.sqrt(_np.mean(_np.square(_dev))))
+    rec("🟢" if _rms["D"] < 5 and _rms["C"] / _rms["D"] > 5 else "🔴",
+        "級聯坐 D_ℓ 非 C_ℓ (Planck binned 獨立重算)",
+        f"RMS: C {_rms['C']:.2f}% / D {_rms['D']:.3f}% / L {_rms['L']:.3f}%"
+        f"  ⟹ C 差 {_rms['C']/_rms['D']:.1f}×")
+else:
+    rec("🟡", "Planck binned 譜未找到", _bin)
+
+print("\n─── [J] A3′ 奇模扇區 ℓ 對映 (docs/09, scripts/15) ───")
+_odd = [22 * (2 * i + 1) for i in range(44)]
+rec("🟢" if all(x % 44 == 22 for x in _odd) and max(_odd) == 1914 else "🔴",
+    "ℓ_n = 22(2n+1) 全 ≡22 (mod 44), max 1914",
+    f"n=0..43, min {min(_odd)}, max {max(_odd)}")
+_base = [44 * (8 + 7 * (k - 1)) + 22 for k in range(1, 8)]
+_ns = [Fraction(b, 44) - Fraction(1, 2) for b in _base]
+rec("🟢" if all(x.denominator == 1 and int(x) % 7 == 1 for x in _ns) else "🔴",
+    "O20 EE base 7/7 落奇模座標, n ≡1 (mod 7)",
+    f"n = {[int(x) for x in _ns]}; 越界 2222−1914 = {2222-1914} = 44×7")
+
+print("\n─── [K] A6′ 口徑 (docs/08 §L5, scripts/16) ───")
+_irr = [sp.sin(sp.pi * sp.Rational(mm, 88)).is_rational for mm in range(1, 8)]
+rec("🟢" if not any(_irr) else "🔴", "sin(mπ/88) 對 m=1..7 全無理 (Niven)",
+    "⟹ w_m² 無理 ⟹ 口徑判別須 w_n 算子身份")
+
+print("\n─── [L] A2 峰位公式族 (docs/10, scripts/17) ───")
+def _tri(mm):
+    a = 9 - mm
+    return a * (a - 1) // 2
+_pred = [44 * (33 - _tri(mm)) + ((mm - 1) * 9) % 25 for mm in range(1, 8)]
+_hit = sum(1 for p, o in zip(_pred, _PEAK) if p == o)
+rec("🟢" if _hit == 6 else "🔴", "峰位公式 6/7 整數命中 (m=5 pred 1199 vs 1121)",
+    f"hits {_hit}/7")
+_n1 = [22, 25, 28, 29, 30, 33, 36, 40, 44, 45, 88, 90]
+_n_search = len(_n1) * sum(q - 1 for q in (22, 25, 44, 88))
+_full = _six = 0
+for _n1v in _n1:
+    for _qv in (22, 25, 44, 88):
+        for _bv in range(1, _qv):
+            _p = [44 * (_n1v - _tri(mm)) + ((_bv * (mm - 1)) % _qv) for mm in range(1, 8)]
+            _k = sum(1 for a, o in zip(_p, _PEAK) if a == o)
+            if _k == 7:
+                _full += 1
+            elif _k == 6:
+                _six += 1
+rec("🟢" if _n_search == 2100 and _full == 0 and _six == 1 else "🔴",
+    "事前宣告族 N_search=2,100 ⟹ 7/7 命中 0、6/7 命中 1 (公式本身)",
+    f"full={_full}, six={_six}")
+
+print("\n─── [M] A1 母函數 + 詞彙唯一性 (docs/11,13, scripts/18,20) ───")
+_even_ok = all(Fraction(k + 1, 4 * k - 1) ** 2 == _casc[2 * k - 1] for k in (1, 2, 3))
+rec("🟢" if _even_ok else "🔴", "A_{2k} = ((k+1)/(4k−1))² 對 k=1,2,3 精確",
+    "4/9, 9/49, 16/121")
+_F = {"V": lambda k: 4 * k, "E_path": lambda k: 4 * k - 1, "E_ring": lambda k: 4 * k,
+      "blocks": lambda k: k, "boundaries": lambda k: k + 1, "kB+B": lambda k: 4 * k + 4,
+      "kB-B": lambda k: 4 * k - 4, "kB/2": lambda k: 2 * k, "3k": lambda k: 3 * k,
+      "3k-1": lambda k: 3 * k - 1, "3k+1": lambda k: 3 * k + 1, "2k": lambda k: 2 * k,
+      "2k-1": lambda k: 2 * k - 1, "2k+1": lambda k: 2 * k + 1, "kB-2": lambda k: 4 * k - 2,
+      "kB+1": lambda k: 4 * k + 1, "44-k": lambda k: 44 - k, "44+k": lambda k: 44 + k,
+      "22-k": lambda k: 22 - k, "k(2k+1)": lambda k: k * (2 * k + 1),
+      "k(k+1)/2": lambda k: k * (k + 1) // 2, "k²": lambda k: k * k,
+      "5+k": lambda k: 5 + k, "5k": lambda k: 5 * k, "7+k": lambda k: 7 + k,
+      "7k": lambda k: 7 * k}
+_F = {kk: vv for kk, vv in _F.items() if all(vv(k) > 0 for k in (1, 2, 3))}
+_hitsM = []
+_nM = 0
+for _e in (1, 2):
+    for _a in _F:
+        for _b in _F:
+            if _a == _b:
+                continue
+            _nM += 1
+            if all(Fraction(_F[_a](k), _F[_b](k)) ** _e == _casc[2 * k - 1] for k in (1, 2, 3)):
+                _hitsM.append((_a, _b, _e))
+rec("🟢" if len(_F) == 25 and _nM == 1200 and len(_hitsM) == 1 else "🔴",
+    "詞彙 |F|=25, N_search=1,200 ⟹ 唯一命中 (boundaries/E_path)²",
+    f"|F|={len(_F)}, N={_nM}, hits={_hitsM}")
+
+print("\n─── [N] A5 帶限 RMS (docs/12, scripts/19) ───")
+_phi = (1 + 5 ** 0.5) / 2
+_eps = 1 / (4 * _phi)
+_e58 = _eps ** 5 / 8
+rec("🟢" if abs(_eps - 0.1545084972) < 1e-9 and abs(_e58 - 1.1007e-5) < 1e-8 else "🔴",
+    "ε = 1/(4φ) = 0.1545084972；ε⁵/8 = 1.10071e-5", f"{_e58:.6e}")
+_full_p = os.path.join(os.path.dirname(BASE),
+                       "o171_a5_partition_theory/data/planck/COM_PowerSpect_CMB-TT-full_R3.01.txt")
+if os.path.exists(_full_p):
+    _fd = _np.loadtxt(_full_p)
+    _el, _Dl = _fd[:, 0], _fd[:, 1]
+    _Cl = 2 * _np.pi * _Dl / (_el * (_el + 1))
+    _vp = (2 * _el + 1) * _Cl / (4 * _np.pi)
+    _cum = _np.cumsum(_vp)
+    _Tc = 2.7255e6
+    _istar = int(_np.argmax(_np.sqrt(_cum) >= _e58 * _Tc))
+    _Lstar = _el[_istar]
+    _varv = (2 / (2 * _el + 1)) * _vp ** 2
+    _msk = _el <= _Lstar
+    _sv = _np.sqrt(_varv[_msk].sum()) / _vp[_msk].sum()
+    rec("🟢" if abs(_Lstar - 7) < 0.5 and _sv > 0.20 else "🔴",
+        "ε⁵/8 反解帶限 ℓ* = 7 = L₄；該帶 CV > 20% ⟹ 吻合無證據力",
+        f"ℓ* = {_Lstar:.0f}, σ_V/V = {_sv*100:.1f}%, 全帶 RMS = {_np.sqrt(_cum[-1])/1:.3f} μK")
+    _npk = [220, 537, 810, 1014, 1121, 1340, 1412]
+    _nodd = [22 * (2 * i + 1) for i in range(44)]
+    _inb = sum(1 for L in _npk if L <= _Lstar) + sum(1 for L in _nodd if L <= _Lstar)
+    rec("🟢" if _inb == 0 else "🔴", "兩扇區在 ℓ ≤ ℓ* 帶內皆零模 (T 最低 220, 奇模最低 22)",
+        f"帶內模數 = {_inb} ⟹ 帶限解讀空洞 (A5 維持 🔴)")
+else:
+    rec("🟡", "Planck full 譜未找到", _full_p)
+
+print("\n─── [O] 文檔完整性 (docs/04–13 + 四件套) ───")
+for fn, must in (("04_current_gaps.md", "O256"), ("05_w_n_and_thermal_derivation.md", "母函數"),
+                 ("06_a3_a5_a6_attack.md", "14.57"), ("07_o253_beta_layer_handoff_response.md", "β"),
+                 ("08_a6_metric_factor.md", "ℓ(ℓ+1)"), ("09_a3prime_ell_map_and_a6prime_verdict.md", "22(2n+1)"),
+                 ("10_a2_peak_family_blindscan.md", "2,100"), ("11_a1_mother_relation_and_odd_peaks.md", "4k−1"),
+                 ("12_receipts_and_a5_observable.md", "ℓ* = 7"), ("13_a1core_graph_counting_uniqueness.md", "1,200")):
+    _p = os.path.join(DOCS, fn)
+    ok = os.path.exists(_p)
+    txt = open(_p, encoding="utf-8").read() if ok else ""
+    rec("🟢" if ok and must in txt else "🔴", f"docs/{fn}",
+        f"{os.path.getsize(_p) if ok else 0} bytes, marker '{must}'="
+        f"{'✓' if must in txt else '✗'}")
+for fn in ("01_problem_record.md", "SESSION_START.md", "README.md", "final_result.md"):
+    _p = os.path.join(BASE, fn)
+    rec("🟢" if os.path.exists(_p) else "🔴", f"四件套 {fn}",
+        f"{os.path.getsize(_p) if os.path.exists(_p) else 0} bytes")
 
 # ──────────────────────────────────────────────
 # 總結

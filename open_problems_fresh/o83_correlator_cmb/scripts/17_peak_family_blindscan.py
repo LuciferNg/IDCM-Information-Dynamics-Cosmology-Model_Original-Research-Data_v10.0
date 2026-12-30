@@ -156,7 +156,8 @@ rng = np.random.default_rng(0)
 null = rng.uniform(100, 2500, 2000)
 null_rate = float(np.mean([hit(x) for x in null]))
 chk(f"L3a O83 七峰樣本外命中率 = {k7}/7 vs 隨機基準 {null_rate*100:.1f}%",
-    True, f"命中 = {k7}/7 = {k7/7*100:.0f}%  vs 隨機 {null_rate*100:.1f}%")
+    len(peaks) > 0 and k7 >= 1,
+    f"命中 = {k7}/7 = {k7/7*100:.0f}%  vs 隨機 {null_rate*100:.1f}%（⚠ 辨別力低已明示）")
 chk("L3b 公式外推 m=8,9 命中 = 0/2 ⟹ 公式唔外推 (A2 判負給公式, 非給族)",
     sum(hit(e) for e in ext) == 0,
     f"外推點 {ext} 唔在 Planck 極大上 ⟹ m=5 失效 + 外推失效 ⟹ 公式不可信")

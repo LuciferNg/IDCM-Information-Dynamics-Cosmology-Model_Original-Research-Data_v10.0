@@ -75,6 +75,12 @@ Correlator ⟨φφ⟩ ↔ C_ℓ — 由 O72 未完成工作移交。
 > 本 O 之 session **有權刪去或改寫本節**（上方內容不受影響）——但如果決定保留，
 > 請在 GATE / 下輪 round doc 裏明文記下「已接納 / 已處理」。
 
+**★ 2026-12-30 處理狀況（append-only）**：**已接納並已處理**。
+- 兩處 ghost call site（`01`/`06`/`07` 之 `/home/wsl/Projects/IDCM/IDCM-v10.0/` 硬編碼）已於 2026-10-23 改為
+  `BASE = dirname(dirname(abspath(__file__)))` 相對路徑；`08_audit.py` [A] 每輪掃 ghost path，現時 **0 命中**。
+- 本節屬**幽靈 handoff**（直接 append 入 `SESSION_START.md`，register 無對應事件）⟹ 已於 2026-12-30 補登
+  `problem_register` note（ref 指向本檔），並在此處補記處理狀況（依調律者 12-30 指示）。
+
 ---
 
 ## ★ 2026-10-23 審計後狀態（append-only，上方原文不動）

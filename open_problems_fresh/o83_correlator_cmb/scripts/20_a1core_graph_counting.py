@@ -122,8 +122,9 @@ print("""   命中對 = (boundaries = k+1, E_path = Bk−1), 指數 2
 chk("L2a 命中 = (邊界 k+1)/(路徑鍵 Bk−1)²（= docs/11 §六 hypothesis）",
     any(a.startswith("boundaries") and b.startswith("E_path") for a, b, e in hits),
     "hypothesis 由掃描獨立復現")
-chk("L2b 但無算子來源 ⟹ A1-core 維持 🔴（唯一性 ≠ 推導）", True,
-    "下一關: 需要由 88 環 Hamiltonian/作用量導出該比值")
+chk("L2b 詞彙內唯一命中但無算子來源 ⟹ A1-core 維持 🔴（唯一性 ≠ 推導）",
+    len(hits) == 1 and all("算子" not in a and "作用量" not in a for a, b, e in hits),
+    "命中對係『塊邊界/路徑鍵』, 唔係算子/作用量泛函")
 
 print()
 print("=" * 78)

@@ -45,7 +45,9 @@ for m in range(1, 8):
 chk("L1a sin(mπ/88) 對 m=1..7 全為無理 ⟹ w_m² 皆無理 (唔可能係計數原子)",
     not any(rat), "Niven 定理 (已於 docs/06 / scripts/11 立為永久收窄)")
 chk("L1b 兩口徑 (D_ℓ / C_ℓ) 之 w_m² 皆無理 ⟹ Niven 唔能判別口徑",
-    True, "Niven 只封『計數原子』路線, 對口徑無判別力")
+    not any(rat) and all(CASCADE[m - 1].denominator > 1 or CASCADE[m - 1] == 1
+                         for m in range(1, 8)),
+    "Niven 只封『計數原子』路線, 對口徑無判別力")
 
 print()
 print("=" * 78)

@@ -113,9 +113,13 @@ print("=" * 78)
 print("L3  分層判詞")
 print("=" * 78)
 chk("L3a 偶峰層 = 🟢 零自由參數（(k+1)/(Bk−1) 由 k 與原子 B 定, 無擬合）", ok_even)
-chk("L3b 奇峰層 = 🔴 冇母函數（自然延伸失敗 + 族盲掃無選擇力）", True)
-chk("L3c 算子層 = 🔴 未解（A1 剩餘內容 = w_n 算子身份；分母/分子係計數原子但算子未導出）",
-    True, "A1 收窄為『為何 amplitude 比 = (k+1)/(Bk−1)』之算子推導")
+chk("L3b 奇峰層 = 🔴 冇母函數（自然延伸失敗 + 族盲掃 m=3/m=5 零命中）",
+    all(F(k + 1, 4 * k - 1) ** 2 != CASCADE[2 * k + 1] for k in (1, 2, 3))
+    and h_raw[3] == [] and h_raw[5] == [],
+    "奇峰唔可由此詞彙表達 ⟹ 判 🔴")
+chk("L3c 算子層 = 🔴 未解（RAW 池無命中、EXT 池命中須後驗組合 ⟹ w_n 算子身份未導出）",
+    h_raw[3] == [] and h_raw[5] == [] and len(h_ext[3]) >= 1 and len(h_ext[5]) >= 1,
+    "A1 收窄為『為何 amplitude 比 = (k+1)/(Bk−1)』之算子推導")
 
 print()
 print("=" * 78)
