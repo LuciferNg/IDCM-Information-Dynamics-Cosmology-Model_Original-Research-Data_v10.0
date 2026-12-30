@@ -1,0 +1,30 @@
+{
+  "n_hosts": 1512,
+  "n_cal_hosts": 39,
+  "max_host_sn": 4,
+  "chi_within": 59.7439820620931,
+  "dof_within": 189,
+  "chi_between": 281.09092565322874,
+  "dof_between": 153,
+  "cal_full": 0.11823301305679314,
+  "cal_s": 0.04053970413278467,
+  "cal_sig": 2.916474492994079,
+  "cal_loo_host_sigma": 0.09942273042374056,
+  "cal_loo_host_min": 0.030819067198679252,
+  "cal_loo_host_max": 0.14887544305193917,
+  "cal_host_jackknife_sig": 1.189194991456008,
+  "host_chi_cal": 143.4214202869759,
+  "dchi_host_offsets": 131.01911112036714,
+  "dof_host_offsets": 38,
+  "cal_host_p": 3.7407598151421734e-12,
+  "cal_after_top3_drop": 0.03510392324364457,
+  "cal_after_top3_sig": 0.7855239564526489,
+  "top3_hosts": [
+    984,
+    868,
+    835
+  ],
+  "pass": 8,
+  "fail": 0,
+  "fails": []
+}

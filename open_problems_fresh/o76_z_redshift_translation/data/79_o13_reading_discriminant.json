@@ -1,0 +1,30 @@
+{
+  "readings": [
+    {
+      "name": "A 在途能量衰減",
+      "r_E_exp": "1",
+      "r_R_exp": "0",
+      "b": "0",
+      "alpha": "-1/2"
+    },
+    {
+      "name": "B 光子數稀釋",
+      "r_E_exp": "1",
+      "r_R_exp": "1",
+      "b": "1",
+      "alpha": "0"
+    },
+    {
+      "name": "C 靜態鐘率階梯",
+      "r_E_exp": "1",
+      "r_R_exp": "1",
+      "b": "1",
+      "alpha": "0"
+    }
+  ],
+  "B_vs_C_identical": true,
+  "survivor": "C (static clock-rate hierarchy)",
+  "pass": 6,
+  "fail": 0,
+  "fails": []
+}

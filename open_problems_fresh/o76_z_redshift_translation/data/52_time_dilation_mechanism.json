@@ -1,0 +1,25 @@
+{
+  "alpha_equals_b_minus_1_over_2": true,
+  "b_from_O76": {
+    "M1": [
+      1.070872,
+      0.061094
+    ],
+    "M3": [
+      1.085148,
+      0.061136
+    ]
+  },
+  "b_external_DES5yr": {
+    "b": 1.003,
+    "stat": 0.005,
+    "sys": 0.01,
+    "tot": 0.011180339887498949,
+    "source": "White et al. 2024, MNRAS 533, 3365 (1504 SN Ia, 0.1<z<1.2)"
+  },
+  "pull_O76_vs_DES": 1.3217719653633007,
+  "F_identical_max_rel": 4.3704001812217306e-16,
+  "pass": 10,
+  "fail": 0,
+  "fails": []
+}

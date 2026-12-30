@@ -1,0 +1,21 @@
+{
+  "n_calibrator": 77,
+  "ceph_dist_median": 32.3302,
+  "mean_dmu": -0.18644699342231233,
+  "err_dmu": 0.039994605646471906,
+  "chi2_consistency": 31.455236605485577,
+  "lambda": 0.9177208555380969,
+  "H_slope_implied": 70.67926711448757,
+  "H_anchor_implied": 79.09815606779858,
+  "z_vs_shoes": {
+    "slope": -1.4168311397121554,
+    "anchor": 3.3844983505735478
+  },
+  "anchor_caliber_model_offset": [
+    -0.4308186023276888,
+    0.039994605646471906
+  ],
+  "pass": 4,
+  "fail": 0,
+  "fails": []
+}

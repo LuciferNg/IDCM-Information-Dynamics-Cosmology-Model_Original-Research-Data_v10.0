@@ -276,3 +276,20 @@ scripts/26_open_problems.py         14/14 PASS
 本輪小計                            60/60 PASS
 O76 累計 (scripts 01-26)            見 01_problem_record.md §時序索引
 ```
+
+---
+
+## ⚠️ 附註 (2026-12-30, 第 31 輪, append-only 更正 — 原文不動)
+
+**§A.4「ΛCDM 有效 b = 3 ⟹ α = +1」與 `docs/09` 之更正衝突。**
+
+- `docs/09` 已證：O76 之「`D_A(ℓ)`」其實係 **comoving `D_M`**（唔係 angular-diameter `d_A`）。
+- 用同一口徑（`D_A ≡ D_M`）：ΛCDM 之 `D_L = (1+z)² d_A = (1+z) D_M`
+  ⟹ **ΛCDM 亦係 `α = 0`、`b = 1`**，同 IDCM **完全一樣**。
+- §A.4 之「`α = +1` / `b = 3`」**只在 angular-diameter 口徑**（`D_A ≡ d_A`）成立。
+- ⟹ §A.4 末句「兩者嘅分別完全由『膨脹 vs 靜態』決定」**唔成立**（就 α/b 而言）：
+  該「分別」係口徑 artifact。詳見 `docs/26`（`scripts/53` 5/5 PASS）。
+
+**另外 §A.5 之引用**：「Gupta et al. 2026, arXiv:2609.10582」係二級引用；
+DES 5-yr 之原文為 **White et al. 2024, MNRAS 533, 3365**（1504 SN Ia, 0.1≲z≲1.2），
+`b = 1.003 ± 0.005(stat) ± 0.010(sys)`（數值相同，以原文為準）。見 `docs/25`。

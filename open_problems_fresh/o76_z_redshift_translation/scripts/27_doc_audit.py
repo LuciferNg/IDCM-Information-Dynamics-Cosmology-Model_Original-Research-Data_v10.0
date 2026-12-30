@@ -39,6 +39,57 @@ DOCS = {
     'd03':      'docs/03_open_problems_round1.md',
     'd04':      'docs/04_audit_round2.md',
     'd05':      'docs/05_gemini_verification.md',
+    'readme':   'README.md',
+    'd06':      'docs/06_residual_push_round8.md',
+    'd07':      'docs/07_o11_attack_round9.md',
+    'd08':      'docs/08_zhd_convention_correction.md',
+    'd09':      'docs/09_zhd_closeout_and_da_caliber.md',
+    'd10':      'docs/10_population_and_calibrator_scale.md',
+    'd11':      'docs/11_calibrator_h0_direct.md',
+    'd12':      'docs/12_alpha_survey_attribution.md',
+    'd13':      'docs/13_shape_vs_survey_offsets.md',
+    'd14':      'docs/14_vpec_sensitivity_lowz.md',
+    'd15':      'docs/15_calibrator_robustness_dMB.md',
+    'd16':      'docs/16_z_ladder_zhd_retest.md',
+    'd17':      'docs/17_lcdm_survey_freedom.md',
+    'd18':      'docs/18_highz_attribution.md',
+    'd19':      'docs/19_R_three_way.md',
+    'd20':      'docs/20_alpha_calibrator_projection.md',
+    'd21':      'docs/21_residual_attribution_final.md',
+    'd22':      'docs/22_lowz_profile_shape.md',
+    'd23':      'docs/23_bulkflow_cepheids.md',
+    'd24':      'docs/24_flow_vs_shape.md',
+    'd25':      'docs/25_time_dilation_mechanism.md',
+    'd26':      'docs/26_caliber_conflict.md',
+    'd27':      'docs/27_inflight_redshift_theorem.md',
+    'd28':      'docs/28_dipole_monopole.md',
+    'd29':      'docs/29_dipole_direction.md',
+    'd30':      'docs/30_pipeline_benchmark.md',
+    'd31':      'docs/31_residual_vs_alpha.md',
+    'd32':      'docs/32_lowz_bin_dissect.md',
+    'd33':      'docs/33_lowz_bin_channels.md',
+    'd34':      'docs/34_calibrator_profile.md',
+    'd35':      'docs/35_calibrator_channel.md',
+    'd36':      'docs/36_h_local_caliber_handoff.md',
+    'd37':      'docs/37_dipole_jackknife.md',
+    'd38':      'docs/38_jackknife_validation.md',
+    'd39':      'docs/39_dipole_vs_calibrator.md',
+    'd40':      'docs/40_mass_step.md',
+    'd41':      'docs/41_subset_gls_correction.md',
+    'd42':      'docs/42_host_grouping.md',
+    'd43':      'docs/43_host_attributes.md',
+    'd44':      'docs/44_pv_jitter.md',
+    'd45':      'docs/45_e0_law_o12_resolution.md',
+    'd46':      'docs/46_o12_closure_newlaw.md',
+    'd47':      'docs/47_o13_b_newlaw.md',
+    'd48':      'docs/48_b_zbins.md',
+    'd49':      'docs/49_o13_reading_discriminant.md',
+    'd50':      'docs/50_o13_clock_base_closure.md',
+    'd51':      'docs/51_o14_dipole_probe.md',
+    'd52':      'docs/52_o1_o2_alpha_verdict.md',
+    'd53':      'docs/53_o14_cf4_bulkflow.md',
+    'd54':      'docs/54_o169_q_check_and_o5_des.md',
+    'd55':      'docs/55_o8_csp_nir.md',
 }
 TXT = {}
 for k, p in DOCS.items():
@@ -145,17 +196,19 @@ print("=" * 78)
 want_docs = set(v for v in DOCS.values() if v.startswith('docs/'))
 have_docs = set(str(Path(p).relative_to(BASE)) for p in glob.glob(str(BASE / 'docs' / '*.md')))
 chk("C1 docs/ 檔案集 = 預期", have_docs == want_docs, f"have={sorted(have_docs)}")
-want_root = {'01_problem_record.md', 'SESSION_START.md', 'final_result.md'}
+# ★ 第 66 輪: 四件套新制 = problem_start.md（問題入口）+ SESSION_START + README + final_result
+#   ；01_problem_record.md 另存為 append-only 時序索引 ⟹ root 五檔
+want_root = {'problem_start.md', '01_problem_record.md', 'SESSION_START.md', 'final_result.md', 'README.md'}
 have_root = set(os.path.basename(p) for p in glob.glob(str(BASE / '*.md')))
 chk("C2 root .md 檔案集 = 預期", have_root == want_root, f"have={sorted(have_root)}")
 have_scripts = set(os.path.basename(p) for p in glob.glob(str(BASE / 'scripts' / '*.py')))
 idx = sorted(int(s[:2]) for s in have_scripts if s[:2].isdigit())
 chk("C3 scripts 編號連續 (無跳號)", idx == list(range(1, len(idx) + 1)), f"idx={idx}")
-chk("C4 scripts 01-26 齊全 (推導腳本)", all(f"{i:02d}_" in "".join(have_scripts) for i in range(1, 27)),
+chk("C4 scripts 01-86 齊全 (推導腳本)", all(f"{i:02d}_" in "".join(have_scripts) for i in range(1, 87)),
     f"n_scripts={len(have_scripts)}")
 have_json = set(os.path.basename(p) for p in glob.glob(str(BASE / 'data' / '*.json')))
 jidx = sorted(int(f[:2]) for f in have_json if f[:2].isdigit())
-chk("C5 data json 01-26 齊全 (推導輸出)", all(i in jidx for i in range(1, 27)), f"json_idx={jidx}")
+chk("C5 data json 01-86 齊全 (推導輸出)", all(i in jidx for i in range(1, 87)), f"json_idx={jidx}")
 # 跨目錄寫入檢查: 本 session 只寫過 O76
 chk("C6 無寫入本 O 以外 (檔案集內全部屬 o76/)",
     all('o76_z_redshift_translation' in str(p) for p in glob.glob(str(BASE / '**' / '*'), recursive=True)),
@@ -179,9 +232,16 @@ for k, t in TXT.items():
     for m in re.finditer(r'(\d+)\s*/\s*(\d+)\s*PASS', norm(t)):
         denoms.add(int(m.group(2)))
 print(f"  (自動掃描到嘅分母: {sorted(denoms)})")
+# ★ 2026-12-29 (第 7 輪) 重構: 原本「每個分母一項 chk」會自指
+#   (宣告總數 N 本身就係分母之一 ⟹ 改 N 就改檢查總數 ⟹ 無不動點, 兩輪反覆污染)。
+#   改為**單項聚合斷言**: 仍然逐個分母驗唯一, 但唔再令檢查總數依賴分母集合。
+_bad_den = []
 for denom in sorted(denoms):
     v = tally(denom)
-    chk(f"D1 {denom} 分母嘅 tally 文檔間唯一", len(v) <= 1, f"values={sorted(v)}")
+    if len(v) > 1:
+        _bad_den.append((denom, sorted(v)))
+chk(f"D1 全部 {len(denoms)} 個分母嘅 tally 文檔間唯一 (聚合斷言)",
+    not _bad_den, f"分母={sorted(denoms)} bad={_bad_den}")
 chk("D2 計數沿革保留 (第 1 輪 10/10)", '10/10' in norm(ALL), "10/10")
 chk("D3 計數沿革保留 (第 1 輪 17/17)", '17/17' in norm(ALL), "17/17")
 chk("D4 計數沿革保留 (第 1 輪 5/5)", '5/5' in norm(ALL), "5/5")
@@ -258,7 +318,7 @@ def open_ids(txt, mode):
     """只抽**開放問題區塊**嘅編號, 唔掃全檔 (避免抓到 O51/O72/O169 等引用)"""
     ids = set()
     if mode == 'table':        # root01: markdown 表列 | O<n> | ...
-        for m in _re.finditer(r'(?m)^\|\s*O(\d+)\s*\|', txt):
+        for m in _re.finditer(r'(?m)^\|\s*\*{0,2}O(\d+)\*{0,2}\s*\|', txt):
             ids.add(int(m.group(1)))
     elif mode == 'indent':     # final_result: code block 內「  O<n>  ...」
         for m in _re.finditer(r'(?m)^\s+O(\d+)\s{2,}', txt):
@@ -277,15 +337,21 @@ print(f"  session開放項 = {sorted(s_o)}")
 chk("I1  root01 開放項集合 = final 開放項集合", r_o == f_o, f"{sorted(r_o)} vs {sorted(f_o)}")
 chk("I2  ★三份文檔開放項集合完全一致", r_o == f_o == s_o,
     f"root={sorted(r_o)} final={sorted(f_o)} session={sorted(s_o)}")
-chk("I3  開放項總數 = 10 (O1-O10)", len(r_o) == 10, f"n = {len(r_o)}")
+chk("I3  開放項總數 = 14 (O1-O14; O11 ⚫ 併 O12 ⟹ 有效 13)", len(r_o) == 14, f"n = {len(r_o)}")
 chk("I4  有 §開放問題總表", '開放問題總表' in TXT['root01'], "")
 chk("I5  總表標明「共同權威清單」", '共同權威' in TXT['root01'], "")
-chk("I6  🟡 7 / 🔴 3 計數一致 (root01)",
-    ('🟡 7' in TXT['root01'] and '🔴 3' in TXT['root01']), "")
+chk("I6  🟢 2 / 🟡 6 (第 30 輪 O13 新立) / 🔴 4 計數一致 (root01)",
+    ('🟡 6' in TXT['root01'] and '🔴 4' in TXT['root01'] and '🟢 2' in TXT['root01']), "")
+chk("I6c ★ 第 23 輪之 🟡 5 記錄仍在 (append-only)",
+    ('🟡 5' in TXT['root01']), "")
+chk("I6b ★ O11 標記 ⚫ 併 O12 (root01)",
+    ('⚫ 併 O12' in TXT['root01']), "")
 chk("I7  final_result 開放段引用總表位置",
     '開放問題總表' in TXT['final'], "")
-chk("I8  final_result 開放項數 = 10", len(f_o) == 10, f"n = {len(f_o)}")
-chk("I9  session 列明開放項數 (🟡7/🔴3)", ('🟡 7' in TXT['session'] and '🔴 3' in TXT['session']), "")
+chk("I8  final_result 開放項數 = 14", len(f_o) == 14, f"n = {len(f_o)}")
+chk("I9  session 列明開放項數 (🟢2/🟡6/🔴4; 13 列有效 12)",
+    ('🟡 **6**' in TXT['session'] and '🔴 4' in TXT['session'] and '🟢 2' in TXT['session']), "")
+chk("I9b ★ O11 併入 O12 亦記於 session", ('O11 併入 O12' in TXT['session']), "")
 chk("I10 三份文檔都引用 docs/05", all('docs/05' in TXT[k] for k in ('root01', 'final', 'session')),
     "")
 chk("I11 檔案清單 scripts 範圍 = 01-29", 'scripts/01-29' in TXT['root01'], "")
@@ -336,6 +402,94 @@ chk("J-count  root01 非證據行無「已註冊 — 待攻堅」",
     not any('已註冊 — 待攻堅' in l for l in TXT['root01'].split('\n')
             if not any(m in l for m in EVIDENCE_MARK)),
     "")
+
+# ================= K. 覆蓋閘 (第 7 輪) =================
+print("\n" + "=" * 78)
+print("K. 覆蓋閘: 全部腳本 / 輸出 / 文檔 已審計 (無未覆蓋項)")
+print("=" * 78)
+have_sc = sorted(os.path.basename(x) for x in glob.glob(str(BASE / 'scripts' / '*.py')))
+have_js = sorted(os.path.basename(x) for x in glob.glob(str(BASE / 'data' / '*.json')))
+
+chk("K1 scripts 27/28/29 齊全 (審計/重算/外部驗證)",
+    all(any(s.startswith(f"{i:02d}_") for s in have_sc) for i in (27, 28, 29)),
+    f"n_scripts={len(have_sc)}")
+chk("K2 data json 27/28/29 齊全",
+    all(any(s.startswith(f"{i:02d}_") for s in have_js) for i in (27, 28, 29)),
+    f"n_json={len(have_js)}")
+unmatched = [s for s in have_sc if not any(j.startswith(s[:2] + '_') for j in have_js)]
+chk("K3 scripts <-> data json 一一配對", not unmatched and len(have_sc) == len(have_js),
+    f"scripts={len(have_sc)} json={len(have_js)} unmatched={unmatched}")
+
+v4 = BASE / 'data' / 'verify4'
+outs = sorted(v4.glob('*.out')) if v4.exists() else []
+chk("K4 data/verify4/ 全鏈輸出 86 檔", len(outs) == 86, f"n={len(outs)}")
+# ★ 2026-12-29 修正: 用真 traceback 標頭做模式 (唔用單詞 'Traceback', 否則本檔自身輸出
+#   (含檢查標籤字樣) 會被下一輪掃到 ⟹ K5 自我觸發), 並排除本審計自身輸出檔。
+_TB = 'Traceback (most recent call last)'
+_tb = [o.name for o in outs
+       if o.name != '27_doc_audit.out'
+       and _TB in o.read_text(encoding='utf-8', errors='replace')]
+chk("K5 verify4 全鏈零 Traceback", not _tb, f"tb={_tb}")
+
+for lab, needle in [('24', '38/38'), ('25', '8/8'), ('26', '14/14'),
+                    ('28', '37/37'), ('29', '22/22'), ('30', '23/23'), ('31', '10/10'),
+                    ('33', '6/6'), ('34', '9/9'), ('35', '10/10'),
+                    ('36', '5/5'), ('37', '4/4'), ('38', '5/5'), ('39', '7/7'),
+                    ('40', '7/7'), ('41', '5/5'), ('42', '7/7'), ('43', '7/7'),
+                    ('44', '6/6'), ('45', '7/7'), ('46', '5/5'), ('47', '12/12'),
+                    ('48', '4/4'), ('49', '6/6'), ('50', '5/5'), ('51', '6/6'),
+                    ('52', '10/10'), ('53', '5/5'), ('54', '5/5'), ('55', '9/9'), ('56', '9/9'),
+                    ('57', '5/5'), ('58', '6/6'), ('59', '3/3'), ('60', '6/6'), ('61', '4/4'),
+                    ('62', '4/4'), ('63', '4/4'), ('64', '6/6'), ('65', '7/7'), ('66', '8/8'),
+                    ('67', '9/9'), ('68', '4/4'), ('69', '8/8'), ('70', '5/5'), ('71', '5/5'),
+                    ('72', '8/8'), ('73', '10/10'), ('74', '4/4'), ('75', '6/6'),
+                    ('76', '5/5'), ('77', '3/3'), ('78', '3/3'), ('79', '6/6'), ('80', '8/8'), ('81', '16/16'), ('82', '7/7'), ('83', '10/10'), ('84', '10/10'), ('85', '11/11'), ('86', '12/12')]:
+    chk(f"K6 scripts/{lab} tally {needle} 已記錄於文檔", norm(needle) in norm(ALL), needle)
+
+# 文檔覆蓋: 每個 docs/*.md 都要有審計段引用 + 列入 README 表
+_rd = TXT.get('readme', '')
+_have_docs = sorted(os.path.basename(x) for x in glob.glob(str(BASE / 'docs' / '*.md')))
+chk("K7 README 列出全部 docs (55/55)", all(d in _rd for d in _have_docs),
+    f"docs={_have_docs} 缺={[d for d in _have_docs if d not in _rd]}")
+chk("K8 README 有四件套表 (problem_start + 四件套 + 時序索引 = 5 檔全列)",
+    all(x in _rd for x in ('problem_start.md', '01_problem_record.md', 'SESSION_START.md',
+                           'README.md', 'final_result.md')), "")
+chk("K9 README 有殘留/開放項清單 (O1-O10)",
+    all(x in _rd for x in ('O1', 'O10', 'O6', 'O8')), "")
+chk("K10 README 有 handoff 表 (O140/O79/O91/O72 四條)",
+    all(x in _rd for x in ('O140', 'O79', 'O91', 'O72')), "")
+chk("K11 README 標明狀態 emoji", bool(re.search(r'## 狀態:\s*[🟢🟡🔴]', _rd)), "")
+chk("K12 README 零 scaffold 殘留 (證據行豁免)", not residue(_rd), f"{residue(_rd)[:2]}")
+
+# --- K13/K14: 引用斷鏈 (第 7 輪新增) ---
+# ★ 第 58 輪修正: 外部限定路徑 (e.g. main_problems/p10_ktree_structure/docs/00_...md,
+#   open_problems_fresh/o169_.../docs/16_...md) 唔屬本 O 之 docs/ 斷鏈 ⟹ 用 lookbehind 排除。
+#   (修正前 K13 誤報 dangling ('d','00') — 屬核對器 bug, 非文檔錯)
+_QEXT = r'(?<![A-Za-z0-9_/)])'          # 前面唔可以係路徑字元
+_refs = set()
+for _k, _t in TXT.items():
+    for _m in re.finditer(_QEXT + r'scripts/(\d{2})[A-Za-z0-9_]*\.py|' + _QEXT + r'scripts/(\d{2})\b', _t):
+        _refs.add(('s', _m.group(1) or _m.group(2)))
+    for _m in re.finditer(_QEXT + r'docs/(\d{2})[A-Za-z0-9_]*\.md', _t):
+        _refs.add(('d', _m.group(1)))
+_have_s = set(f[:2] for f in have_sc)
+_have_d = set(f[:2] for f in sorted(os.path.basename(x) for x in glob.glob(str(BASE / 'docs' / '*.md'))))
+_dang = [r for r in _refs if (r[0] == 's' and r[1] not in _have_s) or (r[0] == 'd' and r[1] not in _have_d)]
+# 外部引用豁免: 第 24 輪起本 O 自建 docs/19 (R 三路測定) ⟹ 豁免表清空
+# (原豁免: docs/19 屬 O72 之未完成清單; O72 之檔現以問題編號 O72 引用, 唔用檔號)
+_EXT_DOC = {}
+_dang_in = [r for r in _dang if r[1] not in _EXT_DOC]
+_ext_ok = True
+for _k, _t in TXT.items():
+    for _line in _t.split('\n'):
+        if any(f'docs/{n}' in _line for n in _EXT_DOC) and _EXT_DOC['19'] not in _line:
+            _ext_ok = False
+chk("K13 引用無斷鏈 (本 O scripts/docs 全存在; 豁免表已清空)",
+    not _dang and _ext_ok, f"dangling={_dang} ext_qualified={_ext_ok}")
+_men_s = set(r[1] for r in _refs if r[0] == 's')
+_men_d = set(r[1] for r in _refs if r[0] == 'd')
+_unmen = sorted(list(_have_s - _men_s) + ['docs/' + d for d in sorted(_have_d - _men_d)])
+chk("K14 反向: 全部 scripts/docs 至少被一份文檔提及", not _unmen, f"unmentioned={_unmen}")
 
 # ================= 總結 =================
 print("\n" + "=" * 78)

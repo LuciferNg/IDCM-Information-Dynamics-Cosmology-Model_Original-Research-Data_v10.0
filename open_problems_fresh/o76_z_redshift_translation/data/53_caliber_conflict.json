@@ -1,0 +1,14 @@
+{
+  "alpha_LCDM_D_M_convention": 0.0,
+  "alpha_LCDM_dA_convention": 0.9999999999999997,
+  "b_DES": [
+    1.003,
+    0.0112
+  ],
+  "pull_b0": 89.55357142857142,
+  "pull_b1": 0.2678571428571332,
+  "correction": "docs/03 §A.4 之 ΛCDM α=+1 只在 angular-diameter 口徑成立; docs/09 更正後 (D_A≡D_M) ΛCDM 亦 α=0/b=1",
+  "pass": 5,
+  "fail": 0,
+  "fails": []
+}

@@ -1,0 +1,14 @@
+{
+  "theorem": "static+homogeneous+achromatic+time-independent in-flight redshift => arrival rate unchanged => b=0",
+  "b_arrival_exact": 0,
+  "z_of_toy": 3.0,
+  "DES": {
+    "b": 1.003,
+    "se": 0.0112
+  },
+  "pull_b0": 89.55357142857142,
+  "pull_b1": 0.2678571428571332,
+  "pass": 5,
+  "fail": 0,
+  "fails": []
+}
