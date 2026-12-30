@@ -72,6 +72,9 @@ L3 文檔 claim 對賬（期望值只來自 L2）
 [PASS] 06_open_problems.md: rid_theta_72_deg = 26.166387426 (L2=26.1663874255, mode=rel, tol=1e-8)
 [PASS] 01_problem_record.md: rid_theta_120_deg = 26.091332 (L2=26.0913324548, mode=rel, tol=1e-7)
 [PASS] 01_problem_record.md: rid_theta_72_deg = 26.166387 (L2=26.1663874255, mode=rel, tol=1e-7)
+[PASS] 06_open_problems.md: axis35_ideal_closed_deg = 37.377368140649696 (L2=37.3773681406, mode=rel, tol=1e-8)
+[PASS] 06_open_problems.md: axis32_ideal_closed_deg = 20.905157447889299 (L2=20.9051574479, mode=rel, tol=1e-8)
+[PASS] 06_open_problems.md: axis52_ideal_closed_deg = 31.717474411461005 (L2=31.7174744115, mode=rel, tol=1e-8)
 
 ==============================================================================
 A8a 舊值標註掃描（每出現點須帶標註詞）
@@ -91,7 +94,7 @@ A8a 舊值標註掃描（每出現點須帶標註詞）
   03_delta_closure.md        4/4  100.0%  ✅
   04_audit_full.md           4/4  100.0%  ✅
   05_closeout.md             4/4  100.0%  ✅
-  06_open_problems.md        27/27  100.0%  ✅
+  06_open_problems.md        30/30  100.0%  ✅
   07_r2_upstream_fix_spec.md 3/3  100.0%  ✅
   README.md                  3/3  100.0%  ✅
   SESSION_START.md           4/4  100.0%  ✅
@@ -102,7 +105,7 @@ A8a 舊值標註掃描（每出現點須帶標註詞）
 無 claim 的 doc：無
 
 ==============================================================================
-L3 CLAIMS: 71/71 PASS   FAIL=0
+L3 CLAIMS: 74/74 PASS   FAIL=0
 A8a: 已標註 10 / 未標註 0
 (C) 身份層: 已標註 4 / 未標註 0
 ==============================================================================

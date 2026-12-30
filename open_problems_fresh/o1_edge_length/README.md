@@ -4,8 +4,8 @@
 
 **主題**: 60 節點 A₅ 軌道（RID）最近鄰角距離 26.09° 嘅**零參數**結構公式。冷斑位置碼 → δ3 → 球面三角 120° 旋轉距離閉合。
 
-**水位**: scripts = 23 NN + 19 審計器（01–10、12–25）｜ docs = 11 ｜ data = 17 檔（含 `l1/` 46 個雙跑輸出）
-**分層驗證**: L1 23/23 雙跑 identical（NN 23 支全入跑集）｜ L2 73 keys + 8/8 identities ｜ L3 71/71 claims（11 份）｜ AUDIT 59/59（A1–A14b 全 PASS）｜ 漂移 0／斷鏈 0（`22` 自檢 5/5）見 `data/audit_results.json`
+**水位**: scripts = 25 NN + 19 審計器（01–10、12–27）｜ docs = 11 ｜ data = 17 檔（含 `l1/` 46 個雙跑輸出）
+**分層驗證**: L1 25/25 雙跑 identical（NN 25 支全入跑集）｜ L2 76 keys + 8/8 identities ｜ L3 74/74 claims（11 份）｜ AUDIT 60/60（A1–A14b 全 PASS）｜ 漂移 0／斷鏈 0（`22` 自檢 5/5）見 `data/audit_results.json`
 
 ## 核心結果
 
@@ -43,7 +43,7 @@ a5_nodes.txt = RID（rhombicosidodecahedron）：60v / 120e / 62f / degree 4
 
 ```bash
 cd open_problems_fresh/o1_edge_length
-bash scripts/run_chain.sh --execute        # 23 支 NN 腳本全鏈
+bash scripts/run_chain.sh --execute        # 25 支 NN 腳本全鏈
 /usr/bin/python3 scripts/l2_independent_verify.py   # 獨立重算（mpmath dps=50）
 /usr/bin/python3 scripts/l3_doc_crosscheck.py       # 文檔對賬
 /usr/bin/python3 scripts/19_audit_verify.py         # 四層審計

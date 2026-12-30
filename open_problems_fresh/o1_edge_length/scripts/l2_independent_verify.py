@@ -434,6 +434,10 @@ _C3 = [_center(sorted(s)) for s in _setS]
 _C5_ = [_center(sorted(s)) for s in _setL]
 _ang35 = min(ang(a, b) for a in _C3 for b in _C5_)
 put("rid_axis_3_5_angle_deg", _ang35)
+# 26: 軸角三閉式（理想 A₅ 幾何）
+put("axis35_ideal_closed_deg", degrees(acos(phi**2/sqrt(3*(phi+2)))))
+put("axis32_ideal_closed_deg", degrees(acos(phi/sqrt(3))))
+put("axis52_ideal_closed_deg", degrees(acos(sqrt((5+sqrt(5))/10))))
 
 out = {
     "dps": mp.dps,

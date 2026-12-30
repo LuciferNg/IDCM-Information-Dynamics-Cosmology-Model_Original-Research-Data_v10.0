@@ -1,0 +1,39 @@
+═══ L1: 01-18, 20 各跑 2 次 ═══
+  01_edge_measure                          IDENTICAL
+  02_formula_search                        IDENTICAL
+  03_seed_dependence                       IDENTICAL
+  04_rotation_test                         IDENTICAL
+  05_exact_formula                         IDENTICAL
+  06_group_theory                          IDENTICAL
+  07_edge_formula_verify                   IDENTICAL
+  08_verify_closure                        IDENTICAL
+  09_delta_formula                         IDENTICAL
+  10_delta_group_word                      IDENTICAL
+  12_audit_independent                     IDENTICAL
+  13_open_problem_graph_identity           IDENTICAL
+  14_graph_structure_v2                    IDENTICAL
+  15_verify_cycle_axis                     IDENTICAL
+  16_verify_orbit_provenance               IDENTICAL
+  17_audit_true_axes                       IDENTICAL
+  18_true_orbit_closure                    IDENTICAL
+  20_residual_mr4_mr5                      IDENTICAL
+  21_residual_r1_attack                    IDENTICAL
+  22_chain_drift_audit                     IDENTICAL
+  23_rid_correction_verify                 IDENTICAL
+  24_rid_three_axes                        IDENTICAL
+  25_rid_residual_attack                   IDENTICAL
+  26_rid_closed_forms                      IDENTICAL
+  27_mr6_rid_rescan                        IDENTICAL
+L1: 25/25
+═══ L2 ═══
+  rc=0
+L2 完成: 70 derived keys, 8 identities
+IDENTITIES: 8/8
+═══ L3 ═══
+  rc=0
+L3 CLAIMS: 74/74 PASS   FAIL=0
+A8a: 已標註 10 / 未標註 0
+(C) 身份層: 已標註 4 / 未標註 0
+═══ audit ═══
+  rc=1
+AUDIT: PASS=60  FAIL=1  WARN=0

@@ -73,6 +73,8 @@ run 22_chain_drift_audit           22_chain_drift_audit.py  # 數字漂移 + 引
 run 23_rid_correction_verify       23_rid_correction_verify.py # a5_nodes = RID 身份獨立覆核 (P4 撤回後)
 run 24_rid_three_axes              24_rid_three_axes.py      # RID 三軸三式重算 (a5_nodes 自身軸)
 run 25_rid_residual_attack         25_rid_residual_attack.py # RID 殘留 A/B/C (3-5 軸角 + 角譜階分類 + MR5/MR6)
+run 26_rid_closed_forms            26_rid_closed_forms.py    # RID 軸角三閉式 + θ 等價恆等式
+run 27_mr6_rid_rescan              27_mr6_rid_rescan.py      # MR6 重做 (RID 值集 858 檢驗 + null)
 
 # ── L2 獨立重算 / L3 文檔對賬（canonical 由 shell redirect 產生）──
 run l2_independent_verify  l2_independent_verify.py

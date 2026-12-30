@@ -102,6 +102,9 @@ WHITELIST = {
     "10.295551": "角譜值", "42.1087": "角譜值（180° 元素）",
     # 2026-12-31: l3 MARKERS 字面（負面例子 "真 δ5"/"**26.0927"）— 係 a5_nodes_true δ5 截斷
     "26.0927": "a5_nodes_true δ5 截斷（作廢 orbit，l3 MARKERS 負面例子字面）",
+    # 2026-12-31 26/27: icosa 邊角（理想 5-fold 軸構造基元）— 幾何常數
+    "63.4349": "icosa 邊角（2-fold 軸篩選常數）",
+    "63.43494882292201": "icosa 邊角（2-fold 軸篩選常數，scripts/26）",
 }
 WL_TOK = sorted(WHITELIST.keys(), key=len, reverse=True)
 

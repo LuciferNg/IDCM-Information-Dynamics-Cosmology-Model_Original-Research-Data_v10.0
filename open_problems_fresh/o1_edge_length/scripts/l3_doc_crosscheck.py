@@ -143,6 +143,10 @@ CLAIMS = [
     ("06_open_problems.md", "rid_theta_72_deg", "26.166387426", "1e-8", "rel", "**26.166387426°**"),
     ("01_problem_record.md", "rid_theta_120_deg", "26.091332", "1e-7", "rel", "**26.091332**"),
     ("01_problem_record.md", "rid_theta_72_deg", "26.166387", "1e-7", "rel", "**26.166387**"),
+    # 26/27 殘留攻堅
+    ("06_open_problems.md", "axis35_ideal_closed_deg", "37.377368140649696", "1e-8", "rel", "3-5 : **37.377368140649696**"),
+    ("06_open_problems.md", "axis32_ideal_closed_deg", "20.905157447889299", "1e-8", "rel", "3-2 : **20.905157447889299**"),
+    ("06_open_problems.md", "axis52_ideal_closed_deg", "31.717474411461005", "1e-8", "rel", "5-2 : **31.717474411461005**"),
 ]
 
 # ══════════ (B) 舊值掃描（A8a：每出現點須帶標註詞）══════════

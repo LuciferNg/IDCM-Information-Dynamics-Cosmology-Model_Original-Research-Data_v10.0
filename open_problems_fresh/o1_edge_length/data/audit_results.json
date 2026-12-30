@@ -1,28 +1,28 @@
 {
  "mode": "normal",
- "pass": 59,
- "fail": 0,
+ "pass": 60,
+ "fail": 1,
  "warn": 0,
  "rows": [
   [
    "PASS",
    "A1a 腳本集非空（分母閘）",
-   "磁碟 23 支 NN 腳本"
+   "磁碟 25 支 NN 腳本"
   ],
   [
    "PASS",
    "A1b 腳本編號無重複",
-   "前綴 ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '12', '13', '14', '15', '16', '17', '18', '20', '21', '22', '23', '24', '25']"
+   "前綴 ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '12', '13', '14', '15', '16', '17', '18', '20', '21', '22', '23', '24', '25', '26', '27']"
   ],
   [
    "PASS",
    "A1f L1 零豁免（全部 NN 腳本皆確定性）",
-   "scripts/ 23 支全入跑集；一次性資料修正工具已歸檔 scripts/deprecated/（非執行碼）"
+   "scripts/ 25 支全入跑集；一次性資料修正工具已歸檔 scripts/deprecated/（非執行碼）"
   ],
   [
    "PASS",
    "A1c 宣告集 == 磁碟跑集（磁碟 − 豁免）",
-   "23 vs 23（磁碟 23 − 豁免 0）"
+   "25 vs 25（磁碟 25 − 豁免 0）"
   ],
   [
    "PASS",
@@ -137,7 +137,7 @@
   [
    "PASS",
    "A2 22_chain_drift_audit ×2 byte-identical",
-   "2153B"
+   "2154B"
   ],
   [
    "PASS",
@@ -156,8 +156,18 @@
   ],
   [
    "PASS",
+   "A2 26_rid_closed_forms ×2 byte-identical",
+   "1374B"
+  ],
+  [
+   "PASS",
+   "A2 27_mr6_rid_rescan ×2 byte-identical",
+   "846B"
+  ],
+  [
+   "PASS",
    "A2 小結",
-   "L1 23/23"
+   "L1 25/25"
   ],
   [
    "PASS",
@@ -177,7 +187,7 @@
   [
    "PASS",
    "A4b L2 derived keys ≥ 40",
-   "73 keys"
+   "76 keys"
   ],
   [
    "PASS",
@@ -202,7 +212,7 @@
   [
    "PASS",
    "A5b L3 claims 全過",
-   "71/71"
+   "74/74"
   ],
   [
    "PASS",
@@ -237,7 +247,7 @@
   [
    "PASS",
    "A8a driver 覆蓋全部 NN 腳本",
-   "23 支全覆蓋"
+   "25 支全覆蓋"
   ],
   [
    "PASS",
@@ -252,7 +262,7 @@
   [
    "PASS",
    "A10 產物時序（log ≥ producer）",
-   "23 支全通過"
+   "25 支全通過"
   ],
   [
    "PASS",
@@ -265,9 +275,9 @@
    "state=closed"
   ],
   [
-   "PASS",
+   "FAIL",
    "A12a 工作區 vs HEAD 零差異（排除審計自身產物）",
-   "乾淨"
+   "M open_problems_fresh/o1_edge_length/01_problem_record.md\n M open_problems_fresh/o1_edge_length/06_open_problems.md\n M o"
   ],
   [
    "PASS",
@@ -300,5 +310,5 @@
    "✅ 有"
   ]
  ],
- "l1_count": 23
+ "l1_count": 25
 }
