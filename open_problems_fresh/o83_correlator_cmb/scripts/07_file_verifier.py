@@ -63,6 +63,7 @@ expected_scripts = [
     "15_odd_sector_ell_map.py",
     "16_a6prime_metric_space.py",
     "17_peak_family_blindscan.py",
+    "18_a1_mother_relation.py",
 ]
 for s in expected_scripts:
     path = os.path.join(SCRIPTS, s)
