@@ -120,6 +120,7 @@ O166 投影閉合 T = f(Ω_b, ω_ring, η_B, m_p, **G**) 中, G = 6.67430e-11 �
 | 47 | ★e 命中數 p 值 (12-31, scripts/39 4/4): 229,376 值集 `φ^±k·a·b/c`，窗 ±1.64e-4 → **e 命中 4 條**（含候選在邊界）；null = 4,000 個 log-uniform 隨機目標 → 平均 **6.55**（sd 9.55）；**P(≥4)=0.604** ⟹ 完全不顯著。⟹ **P6 無結構信號**；e 底改述為「純經驗輸入，無結構亦無逼近優勢」 | scripts/39 → docs/39 | 待 commit | 🔴 |
 | 48 | ★26/27 每站因子機制 — 譜比值掃描 (12-31, scripts/40 4/4): 譜量池 264（γ_n/cos/2cos/sin²/1−γ₄/cot, n=1..44）→ 69,696 比值對；**<1e-5 命中 0**（最佳 tan_10/2cos13 dev 8.58e-5）；per-step 26/(27φ²)=0.3678191 vs 1/e dev 1.64e-4；無譜量 ≈ P（最近 5.2e-3）。⟹ **26/27 唔係譜比值、機制未找到 (negative)**；P6 維持 🔴 | scripts/40 → docs/40 | 待 commit | 🔴 |
 | 49 | ★audit 閘 catch-up (2) (12-31): L2 keys **52→57**（dev_11_22_89 / dev_phi_11_53_347 / dev_phim2_11sq_17 / perstep_2627 / dev_best_ratio_2627）；L3 claims **53→60**（docs/38×3, docs/40×2）。全鏈重跑：40 logs、**497 檢查項 / 493 PASS / 4 FAIL**（23×3, 32×1 誠實）；L2 11/11、L3 60/60 | docs/41 + l2/l3 | 待 commit | ✅ |
+| 50 | ★★P6 no-go 定理 (12-31, scripts/41 3/3): γ₁ minpoly deg **20**（ℚ(ζ₈₈)⁺）、φ deg 2（ℚ(√5)）；PSLQ [1,e,e²,e³,e⁴] → None。任何有限算子代數運算 ∈ K ⊆ algebraic；Hermite e 超越 ⟹ **無有限表達 = e**；唯一逃生 = 無窮極限（n≤88 有限 ⟹ 關）。⟹ **P6 判負 (closed-negative)**；4 個 e 點 = 外部超越輸入；**O168 殘留 1 → 0** | scripts/41 → docs/42 | 待 commit | 🔴 判負 |
 
 ## 六、半整數機制攻堅 (收歸本 O, scripts/07-12 + docs/06-11)
 

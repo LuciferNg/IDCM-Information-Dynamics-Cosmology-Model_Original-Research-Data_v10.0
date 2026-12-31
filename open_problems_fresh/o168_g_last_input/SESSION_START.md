@@ -200,3 +200,12 @@
 - L2 keys 52→57; L3 claims 53→60
 - 全鏈 40 logs: 497 檢查項 / 493 PASS / 4 FAIL (23×3, 32×1 誠實)
 - L2 11/11, L3 60/60
+
+---
+
+## 12-31 P6 no-go 定理 (scripts/41 3/3, docs/42)
+
+- γ₁ minpoly deg 20; φ deg 2; PSLQ [1,e,e²,e³,e⁴] None
+- 定理: 有限算子代數 ∈ K ⊆ algebraic; e 超越 ⟹ 無有限表達 = e
+- 逃生 = 無窮極限 (n≤88 有限 ⟹ 關)
+- ⟹ P6 判負 closed-negative; 殘留 1 → 0

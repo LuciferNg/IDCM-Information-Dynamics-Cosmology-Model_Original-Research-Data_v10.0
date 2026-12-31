@@ -227,3 +227,10 @@ O166 (T 投影閉合, 移交 G) → O165 (反秘數) → O38 (M₀ 公式) → O
 - L2 keys 52→57；L3 claims 53→60
 - 全鏈 40 logs：**497 檢查項 / 493 PASS / 4 FAIL**（23×3、32×1 誠實）
 - L2 11/11 FAIL 0｜L3 60/60 FAIL 0
+
+## 後續 25 (12-31, P6 no-go 定理; scripts/41 3/3, docs/42)
+
+- γ₁ minpoly deg **20**（ℚ(ζ₈₈)⁺）；φ deg 2（ℚ(√5)）；PSLQ [1,e,e²,e³,e⁴] → None
+- 定理：有限算子代數運算 ∈ K ⊆ algebraic；Hermite：e 超越 ⟹ **無有限表達 = e**
+- 唯一逃生 = 無窮極限 lim(1+1/n)^n，但框架 n ≤ 88 有限 ⟹ 關閉
+- ⟹ **P6 判負（closed-negative）**；4 個 e 點 = 外部超越輸入；**O168 殘留 1 → 0**
