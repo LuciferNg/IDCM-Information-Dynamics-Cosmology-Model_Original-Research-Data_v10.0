@@ -34,6 +34,7 @@ run "logs/verify/34_kchain_spectrum_vs_n.out" "scripts/34_kchain_spectrum_vs_n.p
 run "logs/verify/35_p6_ebase_ladder.out" "scripts/35_p6_ebase_ladder.py"
 run "logs/verify/36_3049_structure_search.out" "scripts/36_3049_structure_search.py"
 run "logs/verify/37_3049_pslq_cf.out" "scripts/37_3049_pslq_cf.py"
+run "logs/verify/38_e_coincidence_density.out" "scripts/38_e_coincidence_density.py"
 # L2 / L3（必跑閘）
 # ⚠️ 兩支腳本自己 write_text 到 data/run_l2.log｜run_l3.log
 #    ⟹ driver 唔可以用 `> 同一個檔`（會雙寫撞位 → NUL 填充）；改 /dev/null
