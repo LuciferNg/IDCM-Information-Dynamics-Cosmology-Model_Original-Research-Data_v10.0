@@ -1,0 +1,30 @@
+{
+  "docs_checked": [
+    "54",
+    "55",
+    "56",
+    "57",
+    "58"
+  ],
+  "refs_scripts": 90,
+  "refs_json": 35,
+  "dangling_scripts": [],
+  "dangling_json": [],
+  "unmentioned_scripts": [],
+  "alpha_caliber": {
+    "85_no_step": [
+      0.0029940614346158304,
+      0.015477917060270309
+    ],
+    "89_with_step": [
+      0.0030038892206557233,
+      0.0154971716577873
+    ],
+    "delta_alpha": 9.82778603989291e-06,
+    "delta_alpha_sigma": 0.0006349553367952519,
+    "delta_sigma": 1.9254597516990546e-05
+  },
+  "pass": 18,
+  "fail": 0,
+  "fails": []
+}
