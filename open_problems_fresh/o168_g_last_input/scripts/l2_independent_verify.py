@@ -124,6 +124,16 @@ DERIVE = {
     "comp181":        lambda I: mp.mpf("137") + mp.mpf(I["N_d"]),
     "diff73":         lambda I: 2 * (mp.mpf(I["K_tree"]) + mp.mpf(I["B"])) - 1,
     "beta210":        lambda I: 4 * mp.mpf(I["N_d"]) + 2 * (mp.mpf(I["F7"]) + mp.mpf(I["B"])),
+    # — 12-31: e-殘餘族 / K_chain 譜 / P6 (docs/32-34) —
+    "delta_e":        lambda I: mp.log(mp.e) - 2 * mp.log((1 + mp.sqrt(5)) / 2) - mp.log(mp.mpf(27) / 26),
+    "r44_pct":        lambda I: abs(mp.exp(44 * (mp.log(mp.e) - 2 * mp.log((1 + mp.sqrt(5)) / 2) - mp.log(mp.mpf(27) / 26))) - 1) * 100,
+    "r33_pct":        lambda I: abs(mp.exp(-33 * (mp.log(mp.e) - 2 * mp.log((1 + mp.sqrt(5)) / 2) - mp.log(mp.mpf(27) / 26))) - 1) * 100,
+    "r53_pct":        lambda I: abs(((1 + mp.sqrt(5)) / 2) ** 2 * (mp.mpf(26) / 27) ** mp.mpf("25.5") * mp.exp(-mp.mpf("25.5") * (mp.log(mp.e) - 2 * mp.log((1 + mp.sqrt(5)) / 2) - mp.log(mp.mpf(27) / 26))) - 1) * 100,
+    "n0_ladder":      lambda I: 1 / (2 * abs(mp.log(mp.e) - 2 * mp.log((1 + mp.sqrt(5)) / 2) - mp.log(mp.mpf(27) / 26))),
+    "sum_gamma_chain": lambda I: mp.mpf(I["B"]) * (mp.mpf(I["N_d"]) + 1) / 2,
+    "sum_even_chain": lambda I: mp.mpf(I["N_d"]) + mp.mpf(I["mu2"]),
+    "sum_odd_chain":  lambda I: mp.mpf(I["N_d"]),
+    "ephi2_dev_pct":  lambda I: abs(mp.e / ((1 + mp.sqrt(5)) / 2) ** 2 / (mp.mpf(27) / 26) - 1) * 100,
 }
 
 # ============================================================================

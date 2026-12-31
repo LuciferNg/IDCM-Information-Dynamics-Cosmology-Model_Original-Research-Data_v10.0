@@ -61,6 +61,16 @@ CLAIMS = [
     {"doc": "docs/30_n_law_completion_phase3.md", "key": "comp318", "label": "528−210 = 318 = 2N_gen·k"},
     {"doc": "docs/30_n_law_completion_phase3.md", "key": "comp181", "label": "528−ΣN = 181 = 137+N_d"},
     {"doc": "docs/30_n_law_completion_phase3.md", "key": "diff73", "label": "210−137 = 73"},
+    # M. e-殘餘族 / K_chain 譜 / P6 (docs/32-34, 12-31)
+    {"doc": "docs/32_n_law_exponent_family.md", "key": "delta_e", "label": "δ = ln e − 2ln φ − ln(27/26)"},
+    {"doc": "docs/32_n_law_exponent_family.md", "key": "r44_pct", "label": "r44 = 0.7189%"},
+    {"doc": "docs/32_n_law_exponent_family.md", "key": "r33_pct", "label": "r33 = 0.5426%"},
+    {"doc": "docs/32_n_law_exponent_family.md", "key": "r53_pct", "label": "r53 = 0.4236%"},
+    {"doc": "docs/33_kchain_spectrum_vs_n.md", "key": "sum_gamma_chain", "label": "Σγ = 90"},
+    {"doc": "docs/33_kchain_spectrum_vs_n.md", "key": "sum_even_chain", "label": "Σ_even = 46"},
+    {"doc": "docs/33_kchain_spectrum_vs_n.md", "key": "sum_odd_chain", "label": "Σ_odd = 44"},
+    {"doc": "docs/34_p6_ebase_ladder.md", "key": "ephi2_dev_pct", "label": "e/φ² vs 27/26 dev 0.0164%"},
+    {"doc": "docs/34_p6_ebase_ladder.md", "key": "n0_ladder", "label": "n0 = 3049.1876"},
 ]
 
 TOK = re.compile(r"(\d+(?:\.\d+)?)(?:[eE]([+\u2212-]?\d+))?")

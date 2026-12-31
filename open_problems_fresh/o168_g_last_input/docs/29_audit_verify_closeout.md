@@ -64,3 +64,18 @@
 - 已判層（10-16 + 10-27 全部重驗成立）：η_B 否證／Ω_b=1/20 權威／H₀ 鎖 BBN≡CMB (0.0013%)／α-跑動 Δα⁻¹=9 強迫／18π 預算／70+67=137 EXACT／M_P(ω_ring) 算子 0.057% 無結構殘餘（1/1749 已盲測否證 🔴）
 - **O168 內剩餘 🟡**：N-規律統一（docs/24/25 — 兩兩和 70+67=137 EXACT 半閉合、92+118=210 精細結構意義未閉環）— 屬本 O 自家最後一項，非他 O
 - **執行體剩餘**：M₀ 標度 → O38/m0-scale（O168 禁推，register 發還中）
+
+---
+
+## 九、12-31 續推 catch-up（audit 閘更新）
+
+10-27 之後新增 5 支 script + 5 份 doc，本節補齊必跑閘：
+
+| 項 | 狀態 |
+|:--|:--|
+| scripts | 01–35（+ 33/34/35）+ l2/l3 + run_chain.sh |
+| docs | 01–34（+ 31/32/33/34；docs/31 = 入站分診） |
+| L2 | 52 keys（+ delta_e/r44_pct/r33_pct/r53_pct/n0_ladder/sum_gamma_chain/sum_even_chain/sum_odd_chain/ephi2_dev_pct）— 11/11 FAIL 0 |
+| L3 | 53 claims（+ docs/32 4、docs/33 3、docs/34 2）— 53/53 FAIL 0 |
+
+**殘留狀態更新（12-31）**：docs/30 §剩餘 三項 → ① K_chain 譜 negative（docs/33）｜③ e-殘餘族單一 δ（docs/32）｜P6 e 底（docs/34，🔴 精確化為素數 3049）→ **本 O 殘留僅餘 P6 一條**。

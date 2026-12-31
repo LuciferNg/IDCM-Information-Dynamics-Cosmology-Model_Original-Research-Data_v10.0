@@ -33,6 +33,15 @@
 [PASS] C.30_n_law_complet.528−210 = 318 = 2N_gen·k  |  L2 318 ↔ 文檔 318（rel 0.0e+00）
 [PASS] C.30_n_law_complet.528−ΣN = 181 = 137+N_d  |  L2 181 ↔ 文檔 181（rel 0.0e+00）
 [PASS] C.30_n_law_complet.210−137 = 73  |  L2 73 ↔ 文檔 73（rel 0.0e+00）
+[PASS] C.32_n_law_exponen.δ = ln e − 2ln φ − ln(27/26)  |  L2 -0.000163978 ↔ 文檔 0.000163978（rel 3.3e-10）
+[PASS] C.32_n_law_exponen.r44 = 0.7189%  |  L2 0.718907 ↔ 文檔 0.7189（rel 9.8e-06）
+[PASS] C.32_n_law_exponen.r33 = 0.5426%  |  L2 0.542594 ↔ 文檔 0.5426（rel 1.0e-05）
+[PASS] C.32_n_law_exponen.r53 = 0.4236%  |  L2 0.423567 ↔ 文檔 0.4236（rel 7.7e-05）
+[PASS] C.33_kchain_spectr.Σγ = 90  |  L2 90 ↔ 文檔 90（rel 0.0e+00）
+[PASS] C.33_kchain_spectr.Σ_even = 46  |  L2 46 ↔ 文檔 46（rel 0.0e+00）
+[PASS] C.33_kchain_spectr.Σ_odd = 44  |  L2 44 ↔ 文檔 44（rel 0.0e+00）
+[PASS] C.34_p6_ebase_ladd.e/φ² vs 27/26 dev 0.0164%  |  L2 0.0163965 ↔ 文檔 0.0164（rel 2.2e-04）
+[PASS] C.34_p6_ebase_ladd.n0 = 3049.1876  |  L2 3049.19 ↔ 文檔 3049.19（rel 9.1e-09）
 
 ==============================================================================
 §2 逐檔命中率
@@ -51,8 +60,11 @@
 [PASS] F.docs/13_ebase_bridge.md 全命中（1/1）
 [PASS] F.docs/19_anomaly_phase.md 全命中（1/1）
 [PASS] F.docs/30_n_law_completion_phase3.md 全命中（5/5）
+[PASS] F.docs/32_n_law_exponent_family.md 全命中（4/4）
+[PASS] F.docs/33_kchain_spectrum_vs_n.md 全命中（3/3）
+[PASS] F.docs/34_p6_ebase_ladder.md 全命中（2/2）
 
 ==============================================================================
 §3 匯總
 ==============================================================================
-檢查項 = 41，FAIL = 0
+檢查項 = 53，FAIL = 0
