@@ -35,6 +35,8 @@ run "logs/verify/35_p6_ebase_ladder.out" "scripts/35_p6_ebase_ladder.py"
 run "logs/verify/36_3049_structure_search.out" "scripts/36_3049_structure_search.py"
 run "logs/verify/37_3049_pslq_cf.out" "scripts/37_3049_pslq_cf.py"
 # L2 / L3（必跑閘）
-run "data/run_l2.log" "scripts/l2_independent_verify.py"
-run "data/run_l3.log" "scripts/l3_doc_crosscheck.py"
+# ⚠️ 兩支腳本自己 write_text 到 data/run_l2.log｜run_l3.log
+#    ⟹ driver 唔可以用 `> 同一個檔`（會雙寫撞位 → NUL 填充）；改 /dev/null
+run "/dev/null" "scripts/l2_independent_verify.py"
+run "/dev/null" "scripts/l3_doc_crosscheck.py"
 echo "全鏈完畢（L1 01-28=368/371 + 29=48/48 + 30 判決 + L2/L3）"
