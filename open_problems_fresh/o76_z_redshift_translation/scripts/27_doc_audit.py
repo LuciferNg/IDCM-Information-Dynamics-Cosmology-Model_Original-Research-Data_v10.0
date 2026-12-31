@@ -92,6 +92,7 @@ DOCS = {
     'd55':      'docs/55_o8_csp_nir.md',
     'd56':      'docs/56_o6_quasar_dla_ladder.md',
     'd57':      'docs/57_o169_o7_o9_verdict.md',
+    'd58':      'docs/58_alpha_m_degeneracy.md',
 }
 TXT = {}
 for k, p in DOCS.items():
@@ -206,11 +207,11 @@ chk("C2 root .md 檔案集 = 預期", have_root == want_root, f"have={sorted(hav
 have_scripts = set(os.path.basename(p) for p in glob.glob(str(BASE / 'scripts' / '*.py')))
 idx = sorted(int(s[:2]) for s in have_scripts if s[:2].isdigit())
 chk("C3 scripts 編號連續 (無跳號)", idx == list(range(1, len(idx) + 1)), f"idx={idx}")
-chk("C4 scripts 01-88 齊全 (推導腳本)", all(f"{i:02d}_" in "".join(have_scripts) for i in range(1, 89)),
+chk("C4 scripts 01-89 齊全 (推導腳本)", all(f"{i:02d}_" in "".join(have_scripts) for i in range(1, 90)),
     f"n_scripts={len(have_scripts)}")
 have_json = set(os.path.basename(p) for p in glob.glob(str(BASE / 'data' / '*.json')))
 jidx = sorted(int(f[:2]) for f in have_json if f[:2].isdigit())
-chk("C5 data json 01-88 齊全 (推導輸出)", all(i in jidx for i in range(1, 89)), f"json_idx={jidx}")
+chk("C5 data json 01-89 齊全 (推導輸出)", all(i in jidx for i in range(1, 90)), f"json_idx={jidx}")
 # 跨目錄寫入檢查: 本 session 只寫過 O76
 chk("C6 無寫入本 O 以外 (檔案集內全部屬 o76/)",
     all('o76_z_redshift_translation' in str(p) for p in glob.glob(str(BASE / '**' / '*'), recursive=True)),
@@ -424,7 +425,7 @@ chk("K3 scripts <-> data json 一一配對", not unmatched and len(have_sc) == l
 
 v4 = BASE / 'data' / 'verify4'
 outs = sorted(v4.glob('*.out')) if v4.exists() else []
-chk("K4 data/verify4/ 全鏈輸出 88 檔", len(outs) == 88, f"n={len(outs)}")
+chk("K4 data/verify4/ 全鏈輸出 89 檔", len(outs) == 89, f"n={len(outs)}")
 # ★ 2026-12-29 修正: 用真 traceback 標頭做模式 (唔用單詞 'Traceback', 否則本檔自身輸出
 #   (含檢查標籤字樣) 會被下一輪掃到 ⟹ K5 自我觸發), 並排除本審計自身輸出檔。
 _TB = 'Traceback (most recent call last)'
@@ -445,13 +446,13 @@ for lab, needle in [('24', '38/38'), ('25', '8/8'), ('26', '14/14'),
                     ('62', '4/4'), ('63', '4/4'), ('64', '6/6'), ('65', '7/7'), ('66', '8/8'),
                     ('67', '9/9'), ('68', '4/4'), ('69', '8/8'), ('70', '5/5'), ('71', '5/5'),
                     ('72', '8/8'), ('73', '10/10'), ('74', '4/4'), ('75', '6/6'),
-                    ('76', '5/5'), ('77', '3/3'), ('78', '3/3'), ('79', '6/6'), ('80', '8/8'), ('81', '16/16'), ('82', '7/7'), ('83', '10/10'), ('84', '10/10'), ('85', '11/11'), ('86', '12/12'), ('87', '11/11'), ('88', '10/10')]:
+                    ('76', '5/5'), ('77', '3/3'), ('78', '3/3'), ('79', '6/6'), ('80', '8/8'), ('81', '16/16'), ('82', '7/7'), ('83', '10/10'), ('84', '10/10'), ('85', '11/11'), ('86', '12/12'), ('87', '11/11'), ('88', '10/10'), ('89', '12/12')]:
     chk(f"K6 scripts/{lab} tally {needle} 已記錄於文檔", norm(needle) in norm(ALL), needle)
 
 # 文檔覆蓋: 每個 docs/*.md 都要有審計段引用 + 列入 README 表
 _rd = TXT.get('readme', '')
 _have_docs = sorted(os.path.basename(x) for x in glob.glob(str(BASE / 'docs' / '*.md')))
-chk("K7 README 列出全部 docs (57/57)", all(d in _rd for d in _have_docs),
+chk("K7 README 列出全部 docs (58/58)", all(d in _rd for d in _have_docs),
     f"docs={_have_docs} 缺={[d for d in _have_docs if d not in _rd]}")
 chk("K8 README 有四件套表 (problem_start + 四件套 + 時序索引 = 5 檔全列)",
     all(x in _rd for x in ('problem_start.md', '01_problem_record.md', 'SESSION_START.md',
