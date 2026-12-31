@@ -143,6 +143,26 @@
     "pass": true,
     "detail": "L2 3049.19 ↔ 文檔 3049.19（rel 9.1e-09）"
   },
+  "C.38_e_coincidence.11·22/89 dev 3.014e-4": {
+    "pass": true,
+    "detail": "L2 0.000301402 ↔ 文檔 0.0003014（rel 6.1e-06）"
+  },
+  "C.38_e_coincidence.φ·11·53/347 dev 7.423e-5": {
+    "pass": true,
+    "detail": "L2 7.42342e-05 ↔ 文檔 7.423e-05（rel 5.7e-05）"
+  },
+  "C.38_e_coincidence.φ⁻²·11²/17 dev 1.536e-4": {
+    "pass": true,
+    "detail": "L2 0.000153563 ↔ 文檔 0.0001536（rel 2.4e-04）"
+  },
+  "C.40_2627_spectral.per-step 26/(27φ²) = 0.3678191": {
+    "pass": true,
+    "detail": "L2 0.367819 ↔ 文檔 0.367819（rel 6.0e-08）"
+  },
+  "C.40_2627_spectral.best ratio dev 8.58e-5": {
+    "pass": true,
+    "detail": "L2 8.58319e-05 ↔ 文檔 8.58e-05（rel 3.7e-04）"
+  },
   "F.docs/17_mp_absolute_scale.md 全命中（1/1）": {
     "pass": true,
     "detail": ""
@@ -211,8 +231,16 @@
     "pass": true,
     "detail": ""
   },
+  "F.docs/38_e_coincidence_density.md 全命中（3/3）": {
+    "pass": true,
+    "detail": ""
+  },
+  "F.docs/40_2627_spectral_scan.md 全命中（2/2）": {
+    "pass": true,
+    "detail": ""
+  },
   "_summary": {
-    "checks": 53,
+    "checks": 60,
     "fail": 0,
     "by_doc": {
       "docs/17_mp_absolute_scale.md": [
@@ -280,6 +308,14 @@
         3
       ],
       "docs/34_p6_ebase_ladder.md": [
+        2,
+        2
+      ],
+      "docs/38_e_coincidence_density.md": [
+        3,
+        3
+      ],
+      "docs/40_2627_spectral_scan.md": [
         2,
         2
       ]

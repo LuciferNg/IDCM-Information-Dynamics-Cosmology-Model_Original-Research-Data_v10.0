@@ -71,6 +71,12 @@ CLAIMS = [
     {"doc": "docs/33_kchain_spectrum_vs_n.md", "key": "sum_odd_chain", "label": "Σ_odd = 44"},
     {"doc": "docs/34_p6_ebase_ladder.md", "key": "ephi2_dev_pct", "label": "e/φ² vs 27/26 dev 0.0164%"},
     {"doc": "docs/34_p6_ebase_ladder.md", "key": "n0_ladder", "label": "n0 = 3049.1876"},
+    # N. e numerology / 26-27 spectral scan (docs/38-40, 12-31)
+    {"doc": "docs/38_e_coincidence_density.md", "key": "dev_11_22_89", "label": "11·22/89 dev 3.014e-4"},
+    {"doc": "docs/38_e_coincidence_density.md", "key": "dev_phi_11_53_347", "label": "φ·11·53/347 dev 7.423e-5"},
+    {"doc": "docs/38_e_coincidence_density.md", "key": "dev_phim2_11sq_17", "label": "φ⁻²·11²/17 dev 1.536e-4"},
+    {"doc": "docs/40_2627_spectral_scan.md", "key": "perstep_2627", "label": "per-step 26/(27φ²) = 0.3678191"},
+    {"doc": "docs/40_2627_spectral_scan.md", "key": "dev_best_ratio_2627", "label": "best ratio dev 8.58e-5"},
 ]
 
 TOK = re.compile(r"(\d+(?:\.\d+)?)(?:[eE]([+\u2212-]?\d+))?")

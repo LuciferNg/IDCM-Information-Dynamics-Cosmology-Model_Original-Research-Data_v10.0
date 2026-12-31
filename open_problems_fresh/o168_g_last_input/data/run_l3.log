@@ -42,6 +42,11 @@
 [PASS] C.33_kchain_spectr.Σ_odd = 44  |  L2 44 ↔ 文檔 44（rel 0.0e+00）
 [PASS] C.34_p6_ebase_ladd.e/φ² vs 27/26 dev 0.0164%  |  L2 0.0163965 ↔ 文檔 0.0164（rel 2.2e-04）
 [PASS] C.34_p6_ebase_ladd.n0 = 3049.1876  |  L2 3049.19 ↔ 文檔 3049.19（rel 9.1e-09）
+[PASS] C.38_e_coincidence.11·22/89 dev 3.014e-4  |  L2 0.000301402 ↔ 文檔 0.0003014（rel 6.1e-06）
+[PASS] C.38_e_coincidence.φ·11·53/347 dev 7.423e-5  |  L2 7.42342e-05 ↔ 文檔 7.423e-05（rel 5.7e-05）
+[PASS] C.38_e_coincidence.φ⁻²·11²/17 dev 1.536e-4  |  L2 0.000153563 ↔ 文檔 0.0001536（rel 2.4e-04）
+[PASS] C.40_2627_spectral.per-step 26/(27φ²) = 0.3678191  |  L2 0.367819 ↔ 文檔 0.367819（rel 6.0e-08）
+[PASS] C.40_2627_spectral.best ratio dev 8.58e-5  |  L2 8.58319e-05 ↔ 文檔 8.58e-05（rel 3.7e-04）
 
 ==============================================================================
 §2 逐檔命中率
@@ -63,8 +68,10 @@
 [PASS] F.docs/32_n_law_exponent_family.md 全命中（4/4）
 [PASS] F.docs/33_kchain_spectrum_vs_n.md 全命中（3/3）
 [PASS] F.docs/34_p6_ebase_ladder.md 全命中（2/2）
+[PASS] F.docs/38_e_coincidence_density.md 全命中（3/3）
+[PASS] F.docs/40_2627_spectral_scan.md 全命中（2/2）
 
 ==============================================================================
 §3 匯總
 ==============================================================================
-檢查項 = 53，FAIL = 0
+檢查項 = 60，FAIL = 0

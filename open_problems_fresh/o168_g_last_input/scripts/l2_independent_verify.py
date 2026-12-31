@@ -134,6 +134,13 @@ DERIVE = {
     "sum_even_chain": lambda I: mp.mpf(I["N_d"]) + mp.mpf(I["mu2"]),
     "sum_odd_chain":  lambda I: mp.mpf(I["N_d"]),
     "ephi2_dev_pct":  lambda I: abs(mp.e / ((1 + mp.sqrt(5)) / 2) ** 2 / (mp.mpf(27) / 26) - 1) * 100,
+    # — 12-31 numerology/spectral tests (docs/38-40) —
+    "dev_11_22_89":    lambda I: abs(mp.mpf(11 * 22) / 89 / mp.e - 1),
+    "dev_phi_11_53_347": lambda I: abs((1 + mp.sqrt(5)) / 2 * 11 * 53 / 347 / mp.e - 1),
+    "dev_phim2_11sq_17": lambda I: abs(((1 + mp.sqrt(5)) / 2) ** -2 * 121 / 17 / mp.e - 1),
+    "perstep_2627":    lambda I: 26 / (27 * ((1 + mp.sqrt(5)) / 2) ** 2),
+    "dev_best_ratio_2627": lambda I: abs(
+        (mp.cos(2 * mp.pi * 10 / 88) / mp.sin(2 * mp.pi * 10 / 88)) / (2 * mp.cos(2 * mp.pi * 13 / 88)) - mp.mpf(26) / 27),
 }
 
 # ============================================================================
