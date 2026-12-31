@@ -31,6 +31,7 @@ run "logs/verify/31_n_law_completion.out" "scripts/31_n_law_completion.py"
 run "logs/verify/32_n_law_ring_anchor.out" "scripts/32_n_law_ring_anchor.py"
 run "logs/verify/33_n_law_exponent_family.out" "scripts/33_n_law_exponent_family.py"
 run "logs/verify/34_kchain_spectrum_vs_n.out" "scripts/34_kchain_spectrum_vs_n.py"
+run "logs/verify/35_p6_ebase_ladder.out" "scripts/35_p6_ebase_ladder.py"
 # L2 / L3（必跑閘）
 run "data/run_l2.log" "scripts/l2_independent_verify.py"
 run "data/run_l3.log" "scripts/l3_doc_crosscheck.py"
